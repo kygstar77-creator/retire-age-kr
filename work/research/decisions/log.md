@@ -4879,3 +4879,7 @@
 2026-11-30 16:16 · visual · NDG-1 d·NDX-1 b2 썸네일 그대로 · 이유: 첫날 클릭률 SQ-1 5.5%·H-6 7.4% vs KOSPI-1 1.2% 3편 대조에서 글자 꼴은 같고 사진 위 55% 밝기만 다름(112·117 vs 39), 두 시안은 105·113 — 표본 3이라 규칙 아님(visual/ctr-form-1130/report.md)
 2026-11-30 16:16 · visual · 완료 · NDX-1 썸네일 요청 두 줄(b2·b3, copywriter b2 확정) · labnote 그림은 write item 대기
 2026-11-30 16:27 · firemap-youtube-loop · 롱폼 비축 새 편 MD-1(목동 재건축) 1일차 첫 조각 — 완료: 수요 확인·목차 맞대기 1차 16:27 · 이유: 12/8 부동산 차례, 목동재건축 kwvol 20,670·3배 넘는 경쟁 6편·우리 목동 쇼츠 1,313회, 범위 안 준비된 후보 ep 없음(LTC-1·RT-1·P-4는 범위 밖) · 재탕(H-3) 새 것 3개는 원문 확인 뒤, 못 채우면 교체
+2026-11-30 16:30 · firemap-video-producer · lfvoice.py make --dry 구멍 막음(--dry면 서명 검사만 건너뛰고 실제 녹음하던 것 → plan으로) · 이유: CC-1 확인하려 make --dry를 돌렸다가 서명(sha) 안 맞는 대본으로 10줄(415자) 실제 녹음됨 — 9줄은 editor v1.7 서명 글자 그대로, 끝 줄은 loop 15:58 '화요일'(editor v1.8 서명 전). 지우지 않음: 글자 같으면 서명 뒤 그대로 쓰임
+2026-11-30 16:30 · firemap-video-producer · NDG-1 ndg1props.py·NDG1.tsx·GuBars(25개 구 막대) 새로 만듦, 점 그림 443/80 ≠ 말 441/78이면 ndg1.json 안 씀 · 이유: 12/2 칸 렌더 재료가 없었음, 화면과 말 숫자가 다르면 공개 못 함 → loop에 12/1 12:00까지 맞춤 요청
+2026-11-30 16:30 · firemap-video-producer · 완료: [지시] youtube-loop 15:58 CC-1 12/6 이동 — 끝 줄 한 줄 녹음은 이미 됨(editor v1.8 서명 뒤 그대로 씀), 숫자 걸림 2줄·같은 소리 5줄 다시 받기는 서명 뒤
+2026-11-30 16:5x · firemap-benchmark-loop · 롱폼 8판 quality-gap-1130(03:10 회차 멈춤 따라잡기): 11/24 개선 3/3 반영(SQ-1 장 띠·B-60 클립·KOSPI-1 달러) · 새 지시 video-producer+youtube-loop(NDG-1 23~26행 배경 줄 빼기, H-6 27→54초 0.76→0.41·경쟁 6/6)·youtube-loop(A-52 범위·TIGER 3개지수 판단)·motion(CC-1 클립 6·5번)·editor(A117)

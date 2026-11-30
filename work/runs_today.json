@@ -13,6 +13,19 @@
     "url": "https://cafe.naver.com/firemap/503"
    },
    "note": "07:40 칸 h6pair1128(H-6 짝 글). 국토부 매매·전월세 12/1 06:2x 재수신 77→79건(새 신고 3·빠진 1), 숫자 바뀐 곳 c00~c06·facts·title·그림 고침. 올리기 전 확인 주소 8곳 200. 검증 경로: selfcheck(사실 0·말투 1 유지 — 법 조문 출처 줄) · readcheck 0 · aitell 2.7 · frame·sameday 통과 · editgate 재서명 auto. 발행 #503, verify OK 3798자·사진 3. 블로그 없음(블로그 슬롯 규칙상 02~07시 카페만). 경고: D-17 본문 3,795자. 알림: 22:40 h6spair1201도 은마(같은 대상 하루 두 번). 개선: 없음(mkimg calc 파일명 고정 문제는 교본에 적음)"
+  },
+  {
+   "hour": 7,
+   "ts": "08:11",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": null,
+    "url": null
+   },
+   "note": "firemap-write-b 07:4x: 발행 없음(07:40 칸은 write #503). h6spair1201 쇼츠 주소 교체·재서명, ndg1pair1202(12/2 10:10 칸) 관문 통과 08:09."
   }
  ]
 }

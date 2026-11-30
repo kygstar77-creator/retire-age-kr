@@ -1,67 +1,18 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "runs": [
   {
-   "hour": 15,
-   "ts": "16:43",
+   "hour": 6,
+   "ts": "07:33",
    "blog": {
     "title": null,
     "url": null
    },
    "cafe": {
-    "title": "올림픽파크포레온 실거래가, 입주 2년 몇 건이었을까?",
-    "url": "https://cafe.naver.com/firemap/500"
+    "title": "은마아파트 시세 실거래 79건 전부 모아 보니",
+    "url": "https://cafe.naver.com/firemap/503"
    },
-   "note": "16:10 칸(장부 없던 칸에 비축 forenon1128 배정) · 11/28~30 자동화 멈춤 뒤 첫 회차 · 국토부 11/30 15:5x 다시 받음(포레온 145건·중간값 그대로, 비교 단지 1줄만 바뀜·본문 미사용) · 날짜 2곳·그림 조회일 고쳐 재서명 6da8f949 · readcheck 0·aitell 2.3·selfcheck 사실 4→0(준공연도 facts 추가) · 교차검증은 11/27 crosscheck 결과 그대로(숫자 안 바뀜) · 발행 16:42(jitter 41분) verify OK 1848/1848·사진 3/3 · 블로그 하루 상한·대기 없음 · 0-a 일감표 건너뜀(시간) · 개선: 없음"
-  },
-  {
-   "hour": 16,
-   "ts": "16:55",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": null,
-    "url": null
-   },
-   "note": "write-b 정기 16:4x · 발행 몫 없음 · 12/1 22:40 TBD-배당 칸 ccetf1130 지음(관문 통과 16:55, 기한 12/1 16:40 안) · 개선: 표지 겹침 cover_board로 잡아 바탕 바꿈"
-  },
-  {
-   "hour": 16,
-   "ts": "17:3x",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": null,
-    "url": null
-   },
-   "note": "write-b 16:4x 두 번째 회차(16:58~) · 발행 몫 없음 · 범위 안 카페 비축 vtvoo1130 'VT vs VOO, 5년씩 들고 있던 결과 정리' 지음(관문 통과·editgate aa23dc6b) → 카페 비축 2/2 · crosscheck Gemini 시간 초과→selfcheck 0 · 개선: 이해 시험 심사관이 그림으로 계산 오류(8%p 넘게 뒤진 해 4→5) 잡음 — 목록 수는 calc 출력에서 기계로 센다"
-  },
-  {
-   "hour": 18,
-   "ts": "18:45",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": "나스닥100 SCHD 섞는 비율별 결과 정리",
-    "url": "https://cafe.naver.com/firemap/501"
-   },
-   "note": "18:40 칸 sq1pair1128(SQ-1 짝 글) — 회의 결정 4로 --same-ok · 올리기 전 확인: fetch 다시(미국 최신 종가 11/27 그대로, 출처 야후 QQQ·SCHD·ECOS·법제처·유튜브 oembed 5곳) · 교차검증은 11/27 관문 때 실행(check_gpt/gemini), 이번엔 숫자 바뀜 없어 재실행 안 함 · c06 끝 관련 영상 qXwnz1RbLRk 한 줄 · 재서명 auto 8ee0bd28 · verify OK 2866/2866자·사진 3/3 · 블로그 없음(DAY_CAP·카페 전용 체계) · 개선: playbook에 영상 주소 자리(A36)·월요일 미국 종가 메모"
-  },
-  {
-   "hour": 21,
-   "ts": "22:43",
-   "blog": null,
-   "cafe": {
-    "title": "코스피 폭락한 날 나눠 넣기, 몇 번이 나았을까?",
-    "url": "https://cafe.naver.com/firemap/502"
-   },
-   "note": "22:40 칸 k1split1128(KOSPI-1 쇼츠 2hQvu6fV0oQ 짝, 공개 oEmbed 200) 22:42 발행 · verify OK 1451/1451자·사진 3/3 · 올리기 전 확인·재서명은 write-b 19:45(ECOS 11/27 종가, diff 0) · 확인 창 '계속할까요' 8초 대기 실패 로그 있으나 발행·verify 정상 · 블로그 없음(하루 1편 규칙·카페 칸 운영) · 새 자료조사 없음(관문 통과 비축 발행 회차) · 개선: 없음"
+   "note": "07:40 칸 h6pair1128(H-6 짝 글). 국토부 매매·전월세 12/1 06:2x 재수신 77→79건(새 신고 3·빠진 1), 숫자 바뀐 곳 c00~c06·facts·title·그림 고침. 올리기 전 확인 주소 8곳 200. 검증 경로: selfcheck(사실 0·말투 1 유지 — 법 조문 출처 줄) · readcheck 0 · aitell 2.7 · frame·sameday 통과 · editgate 재서명 auto. 발행 #503, verify OK 3798자·사진 3. 블로그 없음(블로그 슬롯 규칙상 02~07시 카페만). 경고: D-17 본문 3,795자. 알림: 22:40 h6spair1201도 은마(같은 대상 하루 두 번). 개선: 없음(mkimg calc 파일명 고정 문제는 교본에 적음)"
   }
  ]
 }

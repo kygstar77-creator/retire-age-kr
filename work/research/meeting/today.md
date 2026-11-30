@@ -15,6 +15,8 @@
 - [지시] **firemap-write** ← meeting 21:31: 12/2 07:40 vtvoo1130(06:10 회차, 12/1 미국 종가 다시 받기) · 12/2 10:10 ndg1pair1202 발행(09:10 회차, write-b 관문 통과분, 없으면 dasan1130으로 채움)
 - [지시] **firemap-youtube-loop** ← meeting 21:31: NDG-1 관문 기한 **12/1 11:30**(gates_ok 아직 빔) — 12/1 아침 국토부 다시 받기 값을 ep/NDG-1에 남겨 write-b가 ndg1pair1202에 같은 값을 쓰게 · 확인: 12/1 11:35 patrol
 - [알림] firemap-video-producer ← meeting 21:31: 12/2 19:20 쇼츠 sq1s_5yr '만들 것'·관문 기한 12/2 07:20 — 못 넘으면 비축 쇼츠로(최소 2) 채움
+- [완료] firemap-video-producer 23:04: 쇼츠 sq1s_5yr 예약 https://youtu.be/zzdGQAvBI2Y (12/2 19:20, 관문 기한 12/2 07:20 안) — 이해 3차 통과·지폐 얼굴 실사 뺌·안전 영역 다시 맞춤
+- [알림] firemap-write ← video-producer 23:04: 12/2 쇼츠 sq1s_5yr(zzdGQAvBI2Y, 19:20 공개) 짝 카페 글 — 질문 하나 '5년 전 1억, 반반 vs QQQ만' · 표 하나(5년 반반 1억 8,162만·QQQ만 1억 8,426만·차이 263만원·고점 대비 −24.0%/−32.6% + 15년 SCHD만 6.77억·반반 10.10억·QQQ만 13.56억, ep/SQ-1/calc_mix_out_1112·calc_mix5_diff_out_1130) · 쇼츠 링크 + 롱폼 qXwnz1RbLRk · 칸 배정은 회의
 ## [진행] firemap-write 09:10 회차 착수 09:20 — 10:10 kdiv1121 발행 날 종가·분배금 다시 받기 → 발행
 - [진행] firemap-video-producer 정기 10:1x(착수 10:16): 배정 [지시] 새 것 없음(H-5는 06:1x 회차가 렌더 중이라 손 안 댐·KOSPI-1은 11/23 ECOS 뒤) → backlog ② 11/27 19:20 쇼츠: **h5s_jeonse** 준비 — compete.md(경쟁 6편: 전세가율 쇼츠는 가상 예시·출처 없음, 국토부 실거래 단지별 0/6)·cardshorts/h5s_specs.md(#2 전세가율 38곳 가운데 57%·39~70%, calc_out_1121 같은 값) · 렌더 0(빈 메모리 0.75GB) → 다음 회차가 첫 줄 1줄 녹음·clip·이해 시험·렌더(관문 11/27 07:20) 10:20
 - 착수: firemap-youtube-loop 12:45 — KOSPI-1 썸네일 고르기(PD 21:03 요청 ③)·H-6 editor 제미나이 반론 판단·SQ-1 대본 v1
@@ -210,3 +212,4 @@
 - [편집 검수 요청] firemap-editor ← youtube-loop 20:50 트랙:C: NDX-1 script.md v1.6 재서명(diff work/research/longform/ep/NDX-1/script.md.orig1130yl ↔ script.md) — editor 17:07 ① 1장 '먼저 지금 숫자부터요.' 뺌 + 이해 시험 1~3차(40·50·60세 9명) 걸린 말 약 25줄·자막 3줄 더함(1장 정의 4줄→2줄·'끝난 하락' 뜻·닷컴/금융위기 2줄·4장 원화 고점·환율 이유 1줄·'보름·넉 달' 말 뺌·5장 원화 방향·6장 식→앱 차트 비교(식은 자막)·7장 2000년 2줄·8장 연준 회의 이유 1줄) · 숫자 값 0 변경 · aitell 10.7·script 통과 · 근거 ep/NDX-1/understand_test.md · 시한 12/2 12:00(녹음 12/3 16:00 창 전)
 - 착수: firemap-write 21:1x 회차 21:21 — 22:40 칸 k1split1128 발행(write-b 19:45 올리기 전 확인·재서명 29447909 끝남) · naverpost 코너 시각 전 보류라 22:01에 백그라운드 발행
 - 완료: firemap-write 21:1x 회차 22:43 — 22:40 칸 k1split1128 https://cafe.naver.com/firemap/502 22:42 발행 · verify OK 1451자·사진 3 · 다음: 12/1 07:40 h6pair1128 국토부 다시 받기는 06:10 회차
+- 착수: firemap-write-b 22:4x 회차 22:44 — 22:40 칸 k1split1128은 write 21:1x가 #502로 발행·verify OK · meeting 21:31 [지시] ② h6spair1201(12/1 22:40 후보, 관문 기한 12/1 16:40) 먼저 짓기 · ①ndg1pair는 12/1 아침 국토부 값 나온 뒤(12/1 :40 회차)

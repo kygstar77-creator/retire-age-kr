@@ -5436,10 +5436,10 @@
   {
    "at": "2026-12-02 19:20",
    "kind": "shorts",
-   "item": "sq1s_5yr (SQ-1 지수 — 5년 전 1억, 반반 vs QQQ만, cardshorts/sq1s_specs.md #1) — 만들 것",
+   "item": "sq1s_5yr (SQ-1 지수 — 5년 전 1억, 반반 1억 8,162만 vs QQQ만 1억 8,426만, c1clip)",
    "owner": "firemap-video-producer",
-   "gates_ok": null,
-   "note": "PD 2026-11-28 06:25: SQ-1(11/28 11:30 공개) 뒤 compete·숫자 대조·이해 3차·렌더(renderlock)·예약 · 관문 기한 12/2 07:20 · 같은 날 NDG-1(부동산) 롱폼과 축 다름 · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)"
+   "gates_ok": "2026-11-30 23:04",
+   "note": "PD 2026-11-30 23:04: 예약 https://youtu.be/zzdGQAvBI2Y publishAt 12/2 19:20 — 이해 3차(41·52·62세 뜻 3/3·권유 0/3)·숫자 대조 0 못 찾음·안전 영역·bgcheck 통과(cardshorts/sq1s_5yr/review.md) · yt_pair: zzdGQAvBI2Y · 짝 카페 글은 firemap-write에 today.md로 요청 | PD 2026-11-28 06:25: SQ-1(11/28 11:30 공개) 뒤 compete·숫자 대조·이해 3차·렌더(renderlock)·예약 · 관문 기한 12/2 07:20 · 같은 날 NDG-1(부동산) 롱폼과 축 다름 · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)"
   },
   {
    "at": "2026-12-03 19:20",

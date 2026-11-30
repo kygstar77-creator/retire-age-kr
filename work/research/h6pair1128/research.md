@@ -81,6 +81,14 @@
 | 영상 75건 | H-6 calc_out.txt(11/19 받음) 은마 75건 | S8 ../longform/ep/H-6/cafe.md |
 
 # 올리기 전 확인
+- 2026-12-01 06:26 firemap-write(발행 날 — 07:40 칸) · 국토부 매매·전월세 다시 받아 calc(calc_out_1201.txt)·mkimg 다시, 숫자 바뀐 곳 c00~c06·facts·title 고침
+- 다시 연 주소: https://www.data.go.kr/data/15126469/openapi.do (200, 매매 API 12/1 06:2x 받음) · https://www.data.go.kr/data/15126474/openapi.do (200, 전월세 API 받음) · https://www.gangnam.go.kr/board/B_000031/1075184/view.do (200) · https://www.gangnam.go.kr/board/B_000031/1075588/view.do (200) · https://www.law.go.kr/법령/부동산거래신고등에관한법률/제3조 (200) · https://rt.molit.go.kr (200) · https://www.law.go.kr/법령/재건축초과이익환수에관한법률/제15조 (200) · https://youtu.be/YE6FXSezHXc (oEmbed 200 공개 확인 12/1)
+- 기준일: 국토교통부 실거래 2026-12-01 06:2x 조회(서울 강남구 매매·전월세 계약 2025-10~2026-11, 11월 매매 80건·전월세 972건 신고분)
+- 바뀐 것: 11/26 자료 대비 은마 77건 → 79건 · 84㎡ 끝 묶음 10건 → 12건(가운데 34.50억 그대로) · 5층 이상 84㎡ 35.15억(4건) → 35.00억(6건) · 9~10월 35건 45% → 36건 46% · 강남구 9~10월 평균 144.0 → 144.5 · 대조군 23곳 −5.9%(16·7) → 26곳 −5.1%(16·10), 은마 −19.4% 두 번째 그대로 · 11/26에 있던 2026.11.07 77㎡ 31.80억 7층 한 건이 이번 자료에 없음
+- 새로 찾은 것: 새 신고 3건(2026.10.27 77㎡ 31.90억 10층 · 2026.11.07 84㎡ 35.00억 8층 · 2026.11.20 84㎡ 34.00억 5층)
+- 조사 뒤 공표: 없음(실거래는 상시 공개)
+
+## 지난 확인(11/26)
 - 2026-11-26 22:5x firemap-write-b(조사·작성 날 = 발행 전전날, 11/28 07:40 발행 회차가 당일 다시 열 것 — 국토부 다시 받아 calc·mkimg 다시, 숫자 바뀌면 c0*·facts·재서명)
 - 다시 연 주소: https://www.data.go.kr/data/15126469/openapi.do (매매 API 11/26 22:4x 받음) · https://www.data.go.kr/data/15126474/openapi.do (전월세 API 11/26 22:4x 받음) · https://www.gangnam.go.kr/board/B_000031/1075184/view.do (200, raw/src_a2af51cd.html) · https://www.gangnam.go.kr/board/B_000031/1075588/view.do (200, raw/src_44f5b2f0.html) · https://www.law.go.kr/법령/부동산거래신고등에관한법률/제3조 (200) · https://rt.molit.go.kr (200) · https://www.law.go.kr/법령/재건축초과이익환수에관한법률/제15조 (200) · https://youtu.be/YE6FXSezHXc (oEmbed 200 공개 확인 11/26 22:5x)
 - 기준일: 국토교통부 실거래 2026-11-26 22:4x 조회(서울 강남구 매매·전월세 계약 2025-10~2026-11, 11월 매매 57건·전월세 774건 신고분)

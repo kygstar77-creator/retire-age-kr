@@ -96,13 +96,6 @@
       "",
       237,
       "ink"
-     ],
-     [
-      "인가 탓이라고",
-      "말하기 어렵다",
-      "",
-      332,
-      "ink"
      ]
     ]
    },
@@ -124,15 +117,9 @@
      "text": "하락의 절반쯤은, 인가가 나기도 전에 온 거예요.",
      "audio": "audio/h-6/5a534c7f3c61d006.wav",
      "frames": 93
-    },
-    {
-     "n": 7,
-     "text": "그러니 인가가 나서 값이 꺾였다고 말하기는 어렵습니다.",
-     "audio": "audio/h-6/1a68cde1bb072e98.wav",
-     "frames": 102
     }
    ],
-   "frames": 450
+   "frames": 348
   }
  ],
  "bg": [
@@ -167,17 +154,11 @@
    "start": 0
   },
   {
-   "src": "bg/h6/cut/15082793_3_r93.mp4",
+   "src": "bg/h6/cut/38259259_20_r129.mp4",
    "from": 595,
-   "frames": 93,
-   "start": 0
-  },
-  {
-   "src": "bg/h6/cut/38259259_20_r138.mp4",
-   "from": 688,
-   "frames": 138,
+   "frames": 129,
    "start": 0
   }
  ],
- "credits": "Jueon Kim 김주언 · Lucas Park · vignesh srivatsav (Pexels License)"
+ "credits": "Jueon Kim 김주언 · vignesh srivatsav (Pexels License)"
 }

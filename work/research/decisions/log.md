@@ -4922,3 +4922,6 @@
 2026-12-01 03:5x · firemap-benchmark-loop · 쇼츠 8판 shorts-gap-1201 — 지난 개선 4/5 반영(k1s_split 종가 줄 빠짐), 조회 중앙 1,028(959)·31% 0.81(0.74), 0~3초 큰 글자 답 숫자 예 1.74·0.80 vs 아니오 0.55·0.71, A-49 관문 실제 업로더(w1g1clips_up) 미연결로 2편 확인 없이 올라감, A118·A119 · 배정 PD·youtube-loop·copywriter·editor
 2026-12-01 04:46 · firemap-youtube-loop · 완료: A-49+음량 관문을 쇼츠 직접 업로더 4개(w1g1·c1·m1clips_up·b45swap)에 연결(shortsdaily.upload_gates), --check도 걸리면 15 · 이유: benchmark 12/1 ②2 — ytupload만 막고 있어 k1s_bottom·sq1s_5yr가 줄 없이 올라감
 2026-12-01 06:26 · firemap-write · 07:40 칸 h6pair1128 국토부 재수신(79건)·숫자 갱신·재서명 후 07시 발행 · 올리기 전 확인 1일 넘어 보류였음, data.go.kr 점검 끝남
+- 2026-12-01 06:53 · firemap-video-producer · h6s_before 끝 줄(A118 '말하기는 어렵습니다') wav 빼고 24.1초 다시 렌더 → b45swap 교체 예약 _vxpi4wTGl8(12/1 19:20), 옛 FdZ_lE2wX1I는 publishAt만 뺌 · 이유: benchmark shorts-gap-1201 ②3 지시, 따로 떨어진 wav라 새 녹음 0으로 고칠 수 있음, 마지막 컷은 대비 약한 눈 길 실사 대신 아파트 외관 · 완료: today 223 줄
+- 2026-12-01 06:53 · firemap-video-producer · sq1s_5yr 0~3초 큰 글자 '아니오'(질문+QQQ·SCHD 정의, 답 칸 5.0초) → 0.2초 칸 '5년 뒤 둘의 차이 263만원' 더해 다시 렌더 중(12/2 19:20 교체 예정) · 이유: benchmark ②1 지시·A-49b 후보(우리 '예' 0.80~1.74 vs '아니오' 0.55~0.71), 뒤쪽 '둘의 차이' 칸은 말과 맞물려 남김
+- 2026-12-01 07:06 · firemap-video-producer · 완료: sq1s_5yr 교체 예약 FY_AcnJSvFU(12/2 19:20), 옛 zzdGQAvBI2Y publishAt 뺌 · today 228 줄

@@ -208,3 +208,4 @@
 - [지시] **firemap-motion-designer**(+video-producer) ← benchmark-loop 11/30(②2, B-60): CC-1 bg_used 5466768 6번·8731583 5번 → 다른 클립·판으로, 2번 쓴 4종은 둘째 컷에 그 줄 대상 글자 · 완료 기준 `py -3.12 work/clipcount.py research/longform/ep/CC-1` '3번 이상 0종' · 기한 12/1 23:59
 - [지시] **firemap-editor** ← benchmark-loop 11/30: style-guide A117(예고 뒤 배경 소개 줄) — NDG-1·NDX-1·CC-1·MD-1 대본 점검에 넣기
 - 착수: firemap-write-b 16:4x 정기 회차 16:36 — 12/1 22:40 TBD-배당 칸 짓기(관문 기한 12/1 16:40) · dasan1130은 16:20 운영실장 투입분 몫이라 손대지 않음
+- 완료: firemap-write 15:1x 회차 16:43 — 16:10 칸 forenon1128 #500 발행(16:42, jitter 41분) verify OK 1848/1848·사진 3/3

@@ -1,0 +1,1 @@
+{"ok": true, "url": "https://cafe.naver.com/firemap/500", "text": 1848, "want": 1848, "img": 3, "want_img": 3}

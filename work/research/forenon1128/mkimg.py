@@ -9,7 +9,7 @@ fm.fontManager.addfont(F + r'\pd500.ttf'); fm.fontManager.addfont(F + r'\pd700.t
 plt.rcParams['font.family'] = fm.FontProperties(fname=F + r'\pd500.ttf').get_name()
 def Bs(n): return fm.FontProperties(fname=F + r'\pd700.ttf', size=n)
 INK, SUBC, ORG = '#111827', '#6B7280', '#EA580C'
-SRC = '국토교통부 아파트 매매 실거래 · 서울 강동구 · 2024년 11월~2026년 11월 계약(11/27 받음, 취소 뺌) · 파이어맵 계산'
+SRC = '국토교통부 아파트 매매 실거래 · 서울 강동구 · 2024년 11월~2026년 11월 계약(11/30 받음, 취소 뺌) · 파이어맵 계산'
 TOPIC_PX, NUM_PX = 50, 40
 txt = open('calc_out.txt', encoding='utf-8').read()
 m84 = re.search(r'포레온 84㎡대 \d+건: (.*)', txt).group(1)
@@ -31,7 +31,7 @@ for i, y in enumerate(v):
 ax.set_ylim(16, 33); ax.set_xlim(-0.6, 2.6); ax.axis('off')
 fig.text(0.07, 0.19, f'입주 2년, 매매 신고 {total}건', fontproperties=Bs(NUM_PX), color='white')
 fig.text(0.07, 0.125, '그중 97건이 올해 4~5월', fontproperties=Bs(28), color='#FDBA74')
-fig.text(0.07, 0.05, '국토부 실거래(11/27 조회) · 파이어맵 계산', fontsize=17, color='#D1E7DD')
+fig.text(0.07, 0.05, '국토부 실거래(11/30 조회) · 파이어맵 계산', fontsize=17, color='#D1E7DD')
 fig.savefig('pkg/img/00.png', dpi=100, facecolor=fig.get_facecolor()); plt.close(fig)
 json.dump({'type': 'chart', 'source': '국토교통부 아파트 매매 실거래 API(서울 강동구 11740, 올림픽파크포레온) 2024-11~2026-11 계약, 취소 뺌, 전용 84㎡대 기간 묶음 중간 가격 — calc_out.txt, 파이어맵 직접 계산',
            'made_at': '2026-11-27', 'by': 'research/forenon1128/mkimg.py', 'out': 'img/00.png', 'topic': '올림픽파크포레온 34평', 'num': f'입주 2년, 매매 신고 {total}건',

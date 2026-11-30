@@ -9,8 +9,8 @@ with contextlib.redirect_stdout(_Sink()):
     ns = runpy.run_path(os.path.join(here, 'calc.py'))
 res = ns['res']; rat = [x[4] for x in res]
 out = dict(src='calc.py ③ (국토교통부 실거래, work/research/rt)', n=len(res), median=round(st.median(rat)*100, 1),
-           over=sum(1 for x in rat if x >= 1), under80=sum(1 for x in rat if x < 0.8),
+           over=sum(1 for x in rat if round(x, 9) >= 1), under80=sum(1 for x in rat if round(x, 9) < 0.8),
            per_gu={g: dict(n=len([x for x in res if x[0][0]==g]), median=round(st.median([x[4] for x in res if x[0][0]==g])*100, 1)) for g in ns['GU'].values()},
-           dots=[dict(gu=x[0][0], r=round(x[4], 4)) for x in res])
+           dots=[dict(gu=x[0][0], r=round(x[4], 6)) for x in res])
 json.dump(out, open(os.path.join(here, 'calc_dots_out.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print({k: v for k, v in out.items() if k != 'dots'})

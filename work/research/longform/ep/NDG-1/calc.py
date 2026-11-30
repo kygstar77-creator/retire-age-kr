@@ -38,7 +38,7 @@ for k, v in g.items():
         res.append((k, max(p21), st.median(now), len(now), st.median(now) / max(p21)))
 res.sort(key=lambda x: -x[3])
 rat = [x[4] for x in res]
-print(f'묶음 {len(res)}개 · 지금/2021최고 가운데 {st.median(rat)*100:.1f}% · 넘은 묶음 {sum(1 for x in rat if x>=1)}개 · 80% 밑 {sum(1 for x in rat if x<0.8)}개')
+print(f'묶음 {len(res)}개 · 지금/2021최고 가운데 {st.median(rat)*100:.1f}% · 넘은 묶음 {sum(1 for x in rat if round(x,9)>=1)}개 · 80% 밑 {sum(1 for x in rat if round(x,9)<0.8)}개')
 for gname in GU.values():
     rr = [x[4] for x in res if x[0][0] == gname]
     if rr: print(f'  {gname}: 묶음 {len(rr)} · 가운데 {st.median(rr)*100:.1f}% · 범위 {min(rr)*100:.0f}~{max(rr)*100:.0f}%')

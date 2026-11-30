@@ -4892,3 +4892,4 @@
 2026-11-30 16:46 · firemap-youtube-loop · NDG-1 렌더에서 23·24·26행 wav 빼고 정의는 자막으로(A117) · 26행 v1.7 녹음 취소 · 대본 글자 v1.8 맞춤은 12/1 올리기 전 확인 때
 2026-11-30 16:55 · firemap-write-b · 12/1 22:40 배당 칸에 커버드콜 ETF 10년(QYLD·QQQ·XYLD·SPY) · kwvol 커버드콜ETF 8,140·QYLD 1,260, 경쟁 상위 8편 모두 1년·가정 — 10년 실제 꺼내 쓰기 합 0편, hidiv(VYM·HDV·SPYD)와 상품 안 겹침
 2026-11-30 17:05 · visual · CC-1 썸네일 cc1_b1 그대로 · 사진 위 55% 밝기 83(가설선 80 위, 표본 3이라 규칙 아님)·11/26 짝 비교 2:0 통과본 · labnote 그림은 write item 아직 없음
+2026-11-30 17:07 · editor · 완료: A117 점검 NDG-1·CC-1·NDX-1 통과(NDX-1 24행 빈 예고 빼기 loop에 권함, MD-1 미리 알림) · 표본 ccetf1130 고침 1(cc25dbe0)·dasan1130 통과 · 이유: benchmark-loop 11/30 지시·표본 1/3 규칙

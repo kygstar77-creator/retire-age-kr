@@ -1,0 +1,27 @@
+[오늘 찾은 것]
+2026-11-30 · 야후 파이낸스 chart API VT·SPY·VOO·VEU·VXUS 일별 종가·adjclose(배당 다시 산 값)·분배 events(~2026-11-27 종가) 받음 · raw/*.json · https://query1.finance.yahoo.com/v8/finance/chart/VT · https://query1.finance.yahoo.com/v8/finance/chart/SPY · https://query1.finance.yahoo.com/v8/finance/chart/VOO · https://query1.finance.yahoo.com/v8/finance/chart/VEU
+2026-11-30 · 야후 파이낸스 chart API EFA·SPY 2001~2008 adjclose(EFA 첫 거래일 2001-08-27) · raw/EFA_2001_2008.json · https://query1.finance.yahoo.com/v8/finance/chart/EFA
+2026-11-30 · 뱅가드 VT 공식(vmf API): 설정일 2008-06-24 · 총보수 0.0600%(2026-02-27 기준) · 나라별 비중 2026-10-31 미국 63.0·일본 5.9·대만 3.2·영국 3.2·캐나다 3.1·중국 2.5·한국 2.1% · 주식 종목 수 10,143(2026-10-31) · 연평균 10년 12.36%(2026-10-31) · 올해 11/27까지 시장가 7.38% · raw/vmf_VT_*.json · https://investor.vanguard.com/vmf/api/VT/profile · https://investor.vanguard.com/vmf/api/VT/diversification · https://investor.vanguard.com/vmf/api/VT/portfolio-holding/stock · https://investor.vanguard.com/vmf/api/VT/performance
+2026-11-30 · 뱅가드 VOO 공식: 설정일 2010-09-07 · 총보수 0.0300%(2026-04-28 기준) · 연평균 10년 15.40%(2026-10-31) · raw/vmf_VOO_*.json · https://investor.vanguard.com/vmf/api/VOO/profile · https://investor.vanguard.com/vmf/api/VOO/performance
+2026-11-30 · 네이버페이 증권 해외 종가 11/27: VT 150.18 · SPY 728.32 · VOO 669.79 = 야후와 같음 · raw/nv_*.json · https://api.stock.naver.com/stock/VT/price · https://api.stock.naver.com/stock/SPY/price · https://api.stock.naver.com/stock/VOO/price
+
+[사실표] (adjclose = 배당을 배당락일에 같은 ETF로 다시 산 값 · 달러 기준·환율 뺌·세전 · calc.py → calc_out.txt, calc2.py → calc2_out.txt, calc3.py → calc3_out.txt)
+1. 2008-06-26 종가에 1억원 → 2026-11-27 종가: VT 4억 4,448만원(4.44배, 연평균 8.44%) · SPY 7억 9,150만원(7.92배, 연평균 11.89%) · VEU(미국 밖) 2억 5,210만원[계산]
+2. 5년 구간(시작일 하루씩, 2008-06-26~): 3,380개 중 VT가 SPY보다 많이 남은 구간 0개 · 10년 구간 2,121개 중 0개 · VOO 기준 5년 구간(2010-09-09~) 2,825개 중 0개[계산]
+3. 해마다(전해 마지막 거래일 → 그해 마지막 거래일, adjclose): 온전한 17해(2009~2025) 중 VT가 앞선 해 5해 — 2009 VT 32.7·SPY 26.4 · 2012 17.1·16.0 · 2017 24.5·21.7 · 2022 -18.0·-18.2 · 2025 22.4·17.7(%)[계산]
+4. 앞선 해 차이 0.2~6.3%p · 뒤진 해 중 2011(-7.5 vs 1.9) · 2013(22.9 vs 32.3) · 2014(3.7 vs 13.5) · 2021(18.3 vs 28.7) · 2024(16.5 vs 24.9) 8%p 넘게 벌어짐 = 5해[계산]
+5. 최대 낙폭(고점 대비, 2009-03-09 바닥): VT -50.3% · SPY -47.2% · VEU -54.3%[계산]
+6. VOO 나온 뒤(2010-09-09~2026-11-27) 1억원: VT 5억 289만원 · VOO 8억 7,994만원[계산]
+7. 방법 대조 10년 연평균(2016-10-31~2026-10-30 adjclose): VT 12.36% = 뱅가드 12.36% · VOO 15.41% vs 뱅가드 15.40%[계산]
+8. 2002-01-02 → 2007-12-31 1억원: EFA(미국 밖 선진국) 2억 2,006만원 · SPY 1억 4,056만원[계산]
+9. VT 나라별 비중(2026-10-31, 뱅가드): 미국 63.0 · 일본 5.9 · 대만 3.2 · 영국 3.2 · 한국 2.1% · 미국 밖 37.0%
+10. VT 주식 종목 수 10,143(2026-10-31, 뱅가드)
+11. 총보수 VT 0.06% · VOO 0.03% → 1억원이면 1년 6만원·3만원[계산]
+12. 최근 1년 분배(배당락 2025-12-19~2026-09-18 4번): VT 2.413달러 ÷ 150.18 = 1.61% · VOO 7.428달러 ÷ 669.79 = 1.11%[계산]
+13. VT 고점(2008-06-26~2009-03-09)은 첫 거래일 2008-06-26 → 낙폭 -50.3%는 처음 넣은 날 대비[계산]
+13-1. 설정일 VT 2008-06-24(첫 거래 기록 2008-06-26) · VOO 2010-09-07(첫 거래 기록 2010-09-09) · VOO·SPY 모두 S&P500 지수를 따름
+14. 18년 차이 7억 9,150만 − 4억 4,448만 = 3억 4,702만원[계산]
+15. 최근 고점 대비 11/27 종가(adjclose): SPY 2026-10-06 779.09 → 728.32 -6.5% · VT 2026-08-13 161.97 → 150.18 -7.3%[계산] · calc4_out.txt
+16. 5년 구간 마지막 시작일 2021-11-26(3,380번째) → '2008년 6월부터 2021년 11월 사이'[계산]
+17. 원·달러(야후 KRW=X 종가) 2008-06-26 1,041.10 → 2026-11-27 1,343.53(반올림 1,344원), 1.2905배 → 원화 VT 5억 7,360만 · SPY 10억 2,142만원[계산] · calc5_out.txt · raw/KRWX.json · https://query1.finance.yahoo.com/v8/finance/chart/KRW=X
+18. VOO 운용 뱅가드 · SPY 운용 스테이트스트리트(SSGA) · VEU = FTSE 미국 제외 전 세계(신흥국 포함) · EFA = 미국 밖 선진국

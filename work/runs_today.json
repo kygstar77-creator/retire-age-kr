@@ -26,6 +26,19 @@
     "url": null
    },
    "note": "write-b 정기 16:4x · 발행 몫 없음 · 12/1 22:40 TBD-배당 칸 ccetf1130 지음(관문 통과 16:55, 기한 12/1 16:40 안) · 개선: 표지 겹침 cover_board로 잡아 바탕 바꿈"
+  },
+  {
+   "hour": 16,
+   "ts": "17:3x",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": null,
+    "url": null
+   },
+   "note": "write-b 16:4x 두 번째 회차(16:58~) · 발행 몫 없음 · 범위 안 카페 비축 vtvoo1130 'VT vs VOO, 5년씩 들고 있던 결과 정리' 지음(관문 통과·editgate aa23dc6b) → 카페 비축 2/2 · crosscheck Gemini 시간 초과→selfcheck 0 · 개선: 이해 시험 심사관이 그림으로 계산 오류(8%p 넘게 뒤진 해 4→5) 잡음 — 목록 수는 calc 출력에서 기계로 센다"
   }
  ]
 }

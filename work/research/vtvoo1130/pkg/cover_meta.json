@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "야후 파이낸스 chart API VT·SPY 일별 adjclose(11/30 받음, 네이버페이 증권 11/27 종가와 대조, 같은 방법 10년 연평균이 뱅가드 공시와 같음 VT 12.36·VOO 15.41 vs 15.40)로 2008-06-26~2026-11-27 1억원 직접 계산, calc_out.txt",
+ "made_at": "2026-11-30",
+ "by": "research/vtvoo1130/mkimg.py",
+ "out": "img/00.png",
+ "topic": "VT vs S&P500, 18년 결과",
+ "num": "4억 4,448만 · 7억 9,150만 (넣은 돈 1억)",
+ "topic_px": 48,
+ "num_px": 34,
+ "follows": "경쟁 2 gogooma80- 첫 그림(두 상품 수익 비교 화면) + 경쟁 5 blackzaket 비교 카드 → 숫자 막대 두 개(ccetf1130 막대 틀), 바탕 짙은 초록"
+}

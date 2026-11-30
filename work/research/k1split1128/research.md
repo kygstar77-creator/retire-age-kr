@@ -61,6 +61,12 @@
 | 올해 2월 2일 5% 넘게 빠짐 · 1년 안 됨 | 20260202 -5.26% · 198거래일 | S1 https://ecos.bok.or.kr/#/SearchStat · S2 |
 
 # 올리기 전 확인
+- 2026-11-30 19:45 firemap-write-b(발행 날 — 11/30 22:40 칸, 쇼츠 2hQvu6fV0oQ 11/28 공개)
+- 다시 연 주소: https://ecos.bok.or.kr/#/SearchStat (11/30 19:45 apis.ecos 802Y001 다시 받음 8,065일, 마지막 11/27 — 11/30 종가는 아직 ECOS에 없음, 사이트 200) · https://blog.naver.com/mirandbfk12/224462118868 (11/30 200) · https://blog.naver.com/divfree/224493129080 (11/30 200) · https://blog.naver.com/archimania13/224475464536 (11/30 200)
+- 기준일: 2026-11-27 종가
+- 바뀐 것: 기준일 11/25 → 11/27 종가(11/26 +0.3%·11/27 +4.3%) · 하루 5% 넘게 빠진 날 새로 없음 · calc_out.txt 숫자 전부 같음(diff 0) · 본문 c00·c05 날짜 두 곳만 고침 · 2026-02-02는 200거래일로 여전히 1년 안 됨
+- 새로 찾은 것: 11/27 코스피 4,915.68(하루 +4.3%) — 글 계산에는 영향 없음
+- 조사 뒤 공표: 없음(ECOS 일별 종가는 매일 쌓임)
 - 2026-11-26 19:5x firemap-write-b(조사·작성 날 — 발행 날 11/28 22:40 회차가 ECOS를 다시 받아 calc.py·mkimg.py 다시 돌리고 바뀐 것 반영, 1일 안 규칙)
 - 다시 연 주소: https://ecos.bok.or.kr/#/SearchStat (11/26 19:4x apis.ecos 802Y001 8,063일 받음) · https://blog.naver.com/mirandbfk12/224462118868 (11/26 200) · https://blog.naver.com/divfree/224493129080 (11/26 200) · https://blog.naver.com/archimania13/224475464536 (11/26 200)
 - 기준일: 2026-11-25 종가

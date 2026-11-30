@@ -11,7 +11,7 @@ plt.rcParams['font.family'] = fm.FontProperties(fname=F + r'\pd500.ttf').get_nam
 def Bs(n): return fm.FontProperties(fname=F + r'\pd700.ttf', size=n)
 INK, SUBC, ORG, BG = '#111827', '#6B7280', '#EA580C', '#2B1B3F'
 SRC = '한국은행 경제통계시스템 코스피 일별 종가(원자료 한국거래소) · 파이어맵 계산 · 지수 값만(배당·세금·수수료 뺌)'
-rows = json.load(open('raw/kospi_daily_ecos_1126.json'))
+rows = json.load(open('raw/kospi_daily_ecos_1130.json'))
 ch = [(rows[i][0], rows[i][1], (rows[i][1]/rows[i-1][1]-1)*100, i) for i in range(1, len(rows))]
 eps = []; last = -999
 for d, v, c, i in ch:
@@ -44,7 +44,7 @@ ax.set_xlim(-0.6, 3.9); ax.set_ylim(0, 2.95e7); ax.axis('off')
 fig.text(0.07, 0.095, '나눌수록 가장 나쁜 해는 덜 잃고, 좋은 해는 덜 벌었다', fontproperties=Bs(25), color='white')
 fig.text(0.07, 0.045, '막대 위 가장 좋았을 때 · 아래 가장 나빴을 때 · 동그라미 가운데 값', fontsize=16, color='#FED7AA')
 fig.savefig('pkg/img/00.png', dpi=100, facecolor=fig.get_facecolor()); plt.close(fig)
-json.dump({'type': 'chart', 'source': '한국은행 ECOS 802Y001/0001000 코스피 일별 종가(raw/kospi_daily_ecos_1126.json)로 calc.py가 센 1년 뒤 값, calc_out.txt',
+json.dump({'type': 'chart', 'source': '한국은행 ECOS 802Y001/0001000 코스피 일별 종가(raw/kospi_daily_ecos_1130.json)로 calc.py가 센 1년 뒤 값, calc_out.txt',
            'made_at': str(D.date.today()), 'by': 'research/k1split1128/mkimg.py', 'out': 'img/00.png', 'topic': '코스피 폭락한 날 1천만원',
            'num': '나눈 횟수별 1년 뒤 가장 나빴을 때~가장 좋았을 때', 'topic_px': TOPIC_PX, 'num_px': NUM_PX,
            'follows': '경쟁 1 divfree 첫 그림(정액분할 표) · 경쟁 3 mirandbfk12 글자 카드(한 번에 살까 나눠서 살까) + 우리 잘된 글 k200etf1126·ndxetf1122 막대 차트 표지'},

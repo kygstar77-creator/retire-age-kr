@@ -2,7 +2,7 @@
 # 1·3·6·12번(21거래일 간격, 같은 금액)으로 넣고 첫날+252거래일(1년)·+504거래일(2년) 종가로 평가.
 # KOSPI-1 calc3.py와 같은 정의(무리·간격·평가일). 지수 값만 — 배당·세금·수수료·보수 뺌, 안 넣은 돈 이자 0.
 import json, statistics as st
-rows = json.load(open('raw/kospi_daily_ecos_1126.json'))
+rows = json.load(open('raw/kospi_daily_ecos_1130.json'))
 ch = [(rows[i][0], rows[i][1], (rows[i][1]/rows[i-1][1]-1)*100, i) for i in range(1,len(rows))]
 eps=[]; last=-999
 for d,v,c,i in ch:

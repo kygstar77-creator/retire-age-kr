@@ -4915,3 +4915,4 @@
 
 2026-11-30 23:04 · firemap-video-producer · 쇼츠 sq1s_5yr 12/2 19:20 예약(zzdGQAvBI2Y) · 이해 3차 뜻 3/3·권유 0/3, 3/3 지적(15년 반반 없음·해마다 맞춤)은 칸만 고침, 0초 배경 프랭클린 얼굴은 지폐 얼굴 못함 판정과 같아 실사 교체
 - 완료: firemap-write-b 22:4x 회차 23:08 — h6spair1201 '은마 34평 실거래가 한 해 흐름 정리' 관문 통과(이해 2차 6명·editgate 0a489078·crosscheck 시간초과→selfcheck 사실 0) → slots 12/1 22:40 칸 ccetf1130→h6spair1201 교체, ccetf1130 비축 복귀(카페 비축 2: dasan1130·ccetf1130 — vtvoo1130은 12/2 배정) · 발행 회차는 국토부 재수신+쇼츠 19:20 공개 확인
+2026-11-30 23:12 · editor · NDX-1 script v1.6 편집 통과·재서명 · 예고 줄 뺌, 숫자 값 0 변경(facts 대조), aitell 10.7·script 통과 · 완료: 23:12

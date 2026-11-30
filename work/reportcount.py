@@ -39,6 +39,9 @@ def main():
 
     # 1b 발행 편수 · 지난 칸 · 올릴 수 있는 묶음
     rt = load(os.path.join(HERE, 'runs_today.json'), {}) or {}
+    if isinstance(rt, list):  # 11/28 write 회차가 목록 꼴로 덮어써 회차가 죽었다 — 날짜를 줄에서 읽는다
+        ds = {r.get('date') for r in rt if isinstance(r, dict) and r.get('date')}
+        rt = {'date': ds.pop() if len(ds) == 1 else None, 'runs': rt}
     runs = rt.get('runs', []) if rt.get('date') == today else []
     n = {k: len({(r.get(k) or {}).get('url') for r in runs if (r.get(k) or {}).get('url')}) for k in ('blog', 'cafe')}
     past = [x for x in W._slots().get('slots', []) if x.get('kind') == 'cafe' and not x.get('skip') and x.get('at', '')[:10] == today

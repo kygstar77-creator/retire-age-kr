@@ -40,6 +40,7 @@ def main():
 
     # 발행
     rt = load(os.path.join(HERE, 'runs_today.json'), {'runs': []}) or {}
+    if isinstance(rt, list): rt = {'date': None, 'runs': rt}  # 11/28 목록 꼴로 덮어써져 죽었다
     runs = rt.get('runs', [])
     # 2026-10-12 report: PC가 10/11 저녁~10/12 18:33 멈춰 write가 새 날 파일을 안 만들었다.
     # 그런데 어제 파일의 카페 5편을 '오늘 5/8'로 찍었다 — 실제 오늘은 0편. 날짜가 다르면 오늘 것은 0이다.

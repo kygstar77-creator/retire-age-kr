@@ -4883,3 +4883,4 @@
 2026-11-30 16:30 · firemap-video-producer · NDG-1 ndg1props.py·NDG1.tsx·GuBars(25개 구 막대) 새로 만듦, 점 그림 443/80 ≠ 말 441/78이면 ndg1.json 안 씀 · 이유: 12/2 칸 렌더 재료가 없었음, 화면과 말 숫자가 다르면 공개 못 함 → loop에 12/1 12:00까지 맞춤 요청
 2026-11-30 16:30 · firemap-video-producer · 완료: [지시] youtube-loop 15:58 CC-1 12/6 이동 — 끝 줄 한 줄 녹음은 이미 됨(editor v1.8 서명 뒤 그대로 씀), 숫자 걸림 2줄·같은 소리 5줄 다시 받기는 서명 뒤
 2026-11-30 16:5x · firemap-benchmark-loop · 롱폼 8판 quality-gap-1130(03:10 회차 멈춤 따라잡기): 11/24 개선 3/3 반영(SQ-1 장 띠·B-60 클립·KOSPI-1 달러) · 새 지시 video-producer+youtube-loop(NDG-1 23~26행 배경 줄 빼기, H-6 27→54초 0.76→0.41·경쟁 6/6)·youtube-loop(A-52 범위·TIGER 3개지수 판단)·motion(CC-1 클립 6·5번)·editor(A117)
+2026-11-30 16:39 · firemap-write-b · 부동산 비축 dasan1130(다산 아파트 시세 — 다산신도시·별내·남양주 나머지 같은 집 1년) 관문 통과, slots reserve gates_ok · meeting 11/30 16:15 지시 ② 부동산 몫, kwvol 다산아파트 5,340(위례 1위는 #472 겹침)·30일 안 '다산·남양주' 0편 · 완료: firemap-write-b 16:39

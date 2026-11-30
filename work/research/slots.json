@@ -524,7 +524,7 @@
    },
    {
     "item": "h6pair1128",
-    "status": "2026-11-28 07:46 비축 — 11/28 07:40 칸에서 뺌(data.go.kr 점검으로 올리기 전 재수신 불가). 11/30 06:00 뒤 fetch.py·calc.py·mkimg.py 다시, 숫자 바뀌면 c0*·facts 고치고 재서명 · H-6 짝 글(YE6FXSezHXc)",
+    "status": "2026-11-30 소진 — 12/1 07:40 칸 배정(회의 11/30) | 2026-11-28 07:46 비축 — 11/28 07:40 칸에서 뺌(data.go.kr 점검으로 올리기 전 재수신 불가). 11/30 06:00 뒤 fetch.py·calc.py·mkimg.py 다시, 숫자 바뀌면 c0*·facts 고치고 재서명 · H-6 짝 글(YE6FXSezHXc)",
     "by": "firemap-write-b",
     "at": "2026-11-28 07:46",
     "gates_ok": "2026-11-26 23:01"
@@ -5292,6 +5292,15 @@
    "note": "firemap-write 2026-11-30 15:51: 11/28~30 자동화 멈춤으로 11/30 카페 칸 장부에 없음 → 11/28 16:10 비축(관문 11/27 통과) 국토부 다시 받아(포레온 숫자 같음) 날짜 고쳐 재서명 6da8f949"
   },
   {
+   "at": "2026-11-30 18:40",
+   "kind": "cafe",
+   "item": "sq1pair1128",
+   "owner": "firemap-write",
+   "gates_ok": "2026-11-27 07:34",
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · SQ-1 짝 글(영상 끝 '비율별 전체 표는 카페에' 약속) · 11/30 종가로 다시 계산·재서명 · 같은 대상 가드 #477(SCHD)은 이 편만 --same-ok 허락(회의 결정, 근거 meeting/2026-11-30-decisions.md 4) · 칸 담당=18:10 write 회차 · yt_pair: qXwnz1RbLRk"
+  },
+  {
    "at": "2026-11-30 19:20",
    "kind": "shorts",
    "item": "k1s_bottom (KOSPI-1 지수 3장 — 하루 -5% 빠진 첫날 15번 중 14번 1년 안에 더 내려감, c1clip)",
@@ -5300,12 +5309,75 @@
    "note": "yt_pair: VCOVO7ZSnMw (from_long bBoh8J1Ru_4) · PD 2026-11-28 06:25: 예약 https://youtu.be/VCOVO7ZSnMw publishAt 11/30 19:20 — 비축(11/24 관문 통과) · ECOS 지난 기록이라 숫자 그대로 · 같은 날 CC-1(배당) 롱폼과 축 다름 · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)"
   },
   {
+   "at": "2026-11-30 22:40",
+   "kind": "cafe",
+   "item": "k1split1128",
+   "owner": "firemap-write",
+   "gates_ok": "2026-11-26 20:03",
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · KOSPI-1 쇼츠 k1s_split(2hQvu6fV0oQ, 11/28 공개) 짝 글 · 11/30 종가로 다시 계산 · 칸 담당=21:10 write 회차(칸 앞에 깨는 회차) · yt_pair: 2hQvu6fV0oQ"
+  },
+  {
+   "at": "2026-12-01 07:40",
+   "kind": "cafe",
+   "item": "h6pair1128",
+   "owner": "firemap-write",
+   "gates_ok": "2026-11-26 23:01",
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · H-6 짝 글(부동산) · 국토부 실거래 다시 받기(data.go.kr 점검 11/30 06:00 끝) · 칸 담당=06:10 write 회차 · yt_pair: YE6FXSezHXc"
+  },
+  {
+   "at": "2026-12-01 10:10",
+   "kind": "cafe",
+   "item": "hidiv1128",
+   "owner": "firemap-write",
+   "gates_ok": "2026-11-27 14:02",
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 배당(VYM·HDV·SPYD) · 11/30 종가·분배금 다시 받기 · 칸 담당=09:10 write 회차"
+  },
+  {
+   "at": "2026-12-01 12:40",
+   "kind": "cafe",
+   "item": "krndx1129",
+   "owner": "firemap-write",
+   "gates_ok": "2026-11-28 09:49",
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 지수(국내상장 나스닥100 환노출 vs (H)) · 11/30 종가로 다시 계산 · 칸 담당=12:10 write 회차"
+  },
+  {
+   "at": "2026-12-01 16:10",
+   "kind": "cafe",
+   "item": "gmnew1125",
+   "owner": "firemap-write",
+   "gates_ok": "2026-11-23 20:01",
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 부동산(광명 새 단지, h4s_new15 sIY27ZuckhU 11/29 공개 짝) · 국토부 다시 받기 · 칸 담당=15:10 write 회차 · yt_pair: sIY27ZuckhU"
+  },
+  {
+   "at": "2026-12-01 18:40",
+   "kind": "cafe",
+   "item": "spxyield1128",
+   "owner": "firemap-write",
+   "gates_ok": "2026-11-27 17:08",
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 지수배당(S&P500 배당률) · 11/30 종가로 다시 계산 · 칸 담당=18:10 write 회차"
+  },
+  {
    "at": "2026-12-01 19:20",
    "kind": "shorts",
    "item": "h6s_before (H-6 부동산 — 은마 34평 1년 사이 42.80억→34.50억, c1clip)",
    "owner": "firemap-video-producer",
    "gates_ok": null,
    "note": "PD 2026-11-28 06:25: 비축(11/26 관문 통과) 배정 — 예약 전 국토부 실거래 다시 받아 숫자 확인(11/28 06시 data.go.kr HTTP_ERROR 04로 못 받음, ep/H-6/fetch_1128.py) → 같으면 w1g1clips_up.py h6s_before · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)"
+  },
+  {
+   "at": "2026-12-01 22:40",
+   "kind": "cafe",
+   "item": "TBD-배당",
+   "owner": "firemap-write-b",
+   "gates_ok": null,
+   "published": null,
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 배당 새 글(범위 안, kwvol·같은 축 중앙 조회 근거, 12/1 10:10 hidiv와 다른 상품) · 관문 기한 16:40 · 칸 담당=write-b 13:40·16:40 회차 · 못 채우면 비움(미달 공개 금지)"
   },
   {
    "at": "2026-12-02 11:30",

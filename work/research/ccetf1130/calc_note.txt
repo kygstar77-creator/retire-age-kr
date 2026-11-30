@@ -1,0 +1,1 @@
+calc.py 출력(calc_out.txt)이 사실표 숫자의 원본. mkimg.py가 같은 규칙으로 다시 셈하고 assert로 맞춤.

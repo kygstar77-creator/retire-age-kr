@@ -13,6 +13,19 @@
     "url": "https://cafe.naver.com/firemap/500"
    },
    "note": "16:10 칸(장부 없던 칸에 비축 forenon1128 배정) · 11/28~30 자동화 멈춤 뒤 첫 회차 · 국토부 11/30 15:5x 다시 받음(포레온 145건·중간값 그대로, 비교 단지 1줄만 바뀜·본문 미사용) · 날짜 2곳·그림 조회일 고쳐 재서명 6da8f949 · readcheck 0·aitell 2.3·selfcheck 사실 4→0(준공연도 facts 추가) · 교차검증은 11/27 crosscheck 결과 그대로(숫자 안 바뀜) · 발행 16:42(jitter 41분) verify OK 1848/1848·사진 3/3 · 블로그 하루 상한·대기 없음 · 0-a 일감표 건너뜀(시간) · 개선: 없음"
+  },
+  {
+   "hour": 16,
+   "ts": "16:55",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": null,
+    "url": null
+   },
+   "note": "write-b 정기 16:4x · 발행 몫 없음 · 12/1 22:40 TBD-배당 칸 ccetf1130 지음(관문 통과 16:55, 기한 12/1 16:40 안) · 개선: 표지 겹침 cover_board로 잡아 바탕 바꿈"
   }
  ]
 }

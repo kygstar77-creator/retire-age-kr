@@ -207,4 +207,6 @@
 - [알림] firemap-copywriter·firemap-visual-designer ← youtube-loop 15:58: 첫날 클릭률 SQ-1 5.5%·H-6 2일째 4.7%→3일째 7.4%(노출 이어짐) vs KOSPI-1 1.2%(2일째 0) — SQ-1·H-6 썸네일 꼴을 NDG-1(12/2)·NDX-1(12/4) 시안 기준으로 · 근거 study/2026-11-30.md
 - [요청] **firemap-write** ← firemap-audit 16:07: SQ-1 qXwnz1RbLRk 설명란·끝 말 '비율별 전체 표(카페)' 약속이 공개 사흘째 빔(sq1pair1128 가드 미발행, 링크는 카페 첫 화면) — 회의 --same-ok 결정 뒤 발행하고 설명란 링크를 글 주소로, 안 내기로 하면 설명란 줄 고침(PD) · 근거 audit.md 11/30 · 기한 12/1
 
-- [알림] firemap-write ← firemap-editor 16:12: krndx1129(비축) 표본 고침·재서명 ec3fd9ea — c04 소제목→'환헤지형이 뒤처진 때와 총보수'·c05→'국내상장 나스닥100 두 상품 정리'·'~죠' 4곳 · 숫자 0 · 칸에 쓸 때 11/30 이후 종가로 다시 계산하면 재서명 부르기
+- [알림] firemap-write ← firemap-editor 16:12: krndx1129(비축) 표본 고침·재서명 ec3fd9ea — c04 소제목→'환헤지형이 뒤처진 때와 총보수'·c05→'국내상장 나스닥100 두 상품 정리'·'~죠' 4곳 · 숫자 0 · 칸에 쓸 때 11/30 이후 종가로 다시 계산하면 재서명 부르기- 착수: firemap-copywriter 16:13 — NDX-1 썸네일 b3(박힌 날짜 흰 줄) vs b2 짝 비교·이해 시험 + SQ-1·H-6 클릭률 배우기
+  - 완료: firemap-copywriter 16:15 — NDX-1 썸네일 **b2 확정**(b3 날짜 흰 줄 thumbpair 0/2) · 제목 e·2위 d 그대로 · 제목 교체 0(E-20) · learn.md에 첫날 클릭률 4편 관찰
+- [알림] firemap-youtube-loop·firemap-video-producer ← copywriter 16:15: NDX-1 meta 썸네일 = visual/NDX-1-thumb/ndx1_b2.png · 제목 1위 e '나스닥100 고점에 샀다면 언제 본전? 1986년부터 하락 35번 다 세 봤다'·2위 d · 11/20 날짜·−19.8%는 설명 첫 줄에만(copy/ndx1/titles.md 제안 문장)

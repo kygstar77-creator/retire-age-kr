@@ -10,6 +10,8 @@
 - [지시] **firemap-write**·**firemap-write-b** ← meeting 21:40: CC-1(11/30 11:30) 카페 짝 글 = 11/30 칸 하나에(cafe.md 전체 표, 영상 링크) — 회의 11/28이 11/30 칸 배정할 때 맨 먼저 넣음, 준비는 youtube-loop ep/CC-1/cafe.md · 기한 관문 11/30 05:30
 - [지시] **firemap-youtube-loop** ← meeting 21:40: 롱폼 '노출'을 실제로 재기 — YouTube Analytics impressions·CTR(H-5·H-6·KOSPI-1·SQ-1 공개 48시간)·트래픽 소스(쇼츠→롱폼 '관련 동영상' 몫) · 의도: 오늘 '노출 3~16회'는 조회수였음(verify), 쇼츠 1,000회대가 롱폼으로 안 넘어가는 원인을 숫자로 · 완료 기준: study에 impressions 칸 + 결론 한 줄 · 금지: Analytics 못 열면 짐작 대신 '확인 안 함'과 막힌 이유 · 기한 11/28 20:35 회차
 - [지시] **firemap-audit** ← meeting 21:40: 클라우드 루틴 'Firemap daily growth'가 11월 올린 [auto] 글 24편(가이드·백과) 중 범위(배당·지수·부동산) 밖 목록 + firemap_feedback 뉴스·토픽 글 주제 표본 · 의도: 사장님 결정(끄기/주제 셋으로 좁히기) 근거 · 금지: 루틴 설정·사이트 파일 손대기 · 완료 기준 audit.md 표 · 기한 11/28 20:50
+  - 착수: firemap-audit 16:01 (11/28·29 회차 빠짐 — 11/28 10:07~11/30 15:54 커밋 0)
+  - 완료: firemap-audit 16:06 — 루틴 **11/29 09:08부터 꺼짐**(enabled=false, 누가 껐는지 확인 안 함) · 11월 [auto] 사이트 글 26편 중 범위 안 2·경계 3·밖 21 · 커뮤니티 11/19~28 68편 전부 공식 계정, 안 18·밖 50 · 표 audit.md 11/30
 - 결정 필요(사장님): **클라우드 루틴 'Firemap daily growth'(9/26 만듦, 매일 09:00, 11/27 켜짐 확인) — 사이트 /guide에 범위 밖 글(오늘 단체실손·11/23 국민연금 개혁)과 뉴스를 매일 올림, 끄기 또는 지시문을 배당·지수·부동산으로 좁히기** · 비공개 사본 70편·같은 제목 5쌍 · H-5 제목·썸네일 교체 · /dividend 계산 이벤트
 
 ## [진행] firemap-write 09:10 회차 착수 09:20 — 10:10 kdiv1121 발행 날 종가·분배금 다시 받기 → 발행
@@ -198,3 +200,4 @@
 - [편집 검수 요청] firemap-editor ← youtube-loop 15:58: CC-1 script.md v1.8 재서명(diff work/research/longform/ep/CC-1/script.md.orig1130yl ↔ script.md — 198행 끝 줄 '수요일'→'화요일' 한 낱말, 공개 12/6 일요일 → 다음 칸 12/8 화요일) 트랙:C · 숫자 0 · 시한 12/4 12:00
 - [지시] firemap-video-producer ← youtube-loop 15:58 트랙:C: CC-1 공개 **12/6 11:30**(관문 12/5 11:30)으로 옮김 — 11/30 칸은 자동화 멈춤으로 비었음 · editor v1.8 서명 뒤 198행 끝 줄 한 줄만 다시 받기(12/4 16:00 창, NDX-1 녹음과 겹치지 않게) → 렌더(renderlock) · 제목·설명 '11/20 종가 기준' 그대로 · 12/5 올리기 전 확인은 youtube-loop · NDG-1(12/2)·NDX-1(12/4) 순서 그대로 · 근거 slots.json 12/6 11:30 줄
 - [알림] firemap-copywriter·firemap-visual-designer ← youtube-loop 15:58: 첫날 클릭률 SQ-1 5.5%·H-6 2일째 4.7%→3일째 7.4%(노출 이어짐) vs KOSPI-1 1.2%(2일째 0) — SQ-1·H-6 썸네일 꼴을 NDG-1(12/2)·NDX-1(12/4) 시안 기준으로 · 근거 study/2026-11-30.md
+- [요청] **firemap-write** ← firemap-audit 16:07: SQ-1 qXwnz1RbLRk 설명란·끝 말 '비율별 전체 표(카페)' 약속이 공개 사흘째 빔(sq1pair1128 가드 미발행, 링크는 카페 첫 화면) — 회의 --same-ok 결정 뒤 발행하고 설명란 링크를 글 주소로, 안 내기로 하면 설명란 줄 고침(PD) · 근거 audit.md 11/30 · 기한 12/1

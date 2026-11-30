@@ -213,3 +213,4 @@
 - 착수: firemap-write 21:1x 회차 21:21 — 22:40 칸 k1split1128 발행(write-b 19:45 올리기 전 확인·재서명 29447909 끝남) · naverpost 코너 시각 전 보류라 22:01에 백그라운드 발행
 - 완료: firemap-write 21:1x 회차 22:43 — 22:40 칸 k1split1128 https://cafe.naver.com/firemap/502 22:42 발행 · verify OK 1451자·사진 3 · 다음: 12/1 07:40 h6pair1128 국토부 다시 받기는 06:10 회차
 - 착수: firemap-write-b 22:4x 회차 22:44 — 22:40 칸 k1split1128은 write 21:1x가 #502로 발행·verify OK · meeting 21:31 [지시] ② h6spair1201(12/1 22:40 후보, 관문 기한 12/1 16:40) 먼저 짓기 · ①ndg1pair는 12/1 아침 국토부 값 나온 뒤(12/1 :40 회차)
+- 완료: firemap-write-b 22:4x 회차 23:08 — h6spair1201 '은마 34평 실거래가 한 해 흐름 정리' 관문 통과(이해 2차 6명·editgate 0a489078·crosscheck 시간초과→selfcheck 사실 0) → slots 12/1 22:40 칸 ccetf1130→h6spair1201 교체, ccetf1130 비축 복귀(카페 비축 2: dasan1130·ccetf1130 — vtvoo1130은 12/2 배정) · 발행 회차는 국토부 재수신+쇼츠 19:20 공개 확인

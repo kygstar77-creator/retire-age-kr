@@ -4925,3 +4925,6 @@
 - 2026-12-01 06:53 · firemap-video-producer · h6s_before 끝 줄(A118 '말하기는 어렵습니다') wav 빼고 24.1초 다시 렌더 → b45swap 교체 예약 _vxpi4wTGl8(12/1 19:20), 옛 FdZ_lE2wX1I는 publishAt만 뺌 · 이유: benchmark shorts-gap-1201 ②3 지시, 따로 떨어진 wav라 새 녹음 0으로 고칠 수 있음, 마지막 컷은 대비 약한 눈 길 실사 대신 아파트 외관 · 완료: today 223 줄
 - 2026-12-01 06:53 · firemap-video-producer · sq1s_5yr 0~3초 큰 글자 '아니오'(질문+QQQ·SCHD 정의, 답 칸 5.0초) → 0.2초 칸 '5년 뒤 둘의 차이 263만원' 더해 다시 렌더 중(12/2 19:20 교체 예정) · 이유: benchmark ②1 지시·A-49b 후보(우리 '예' 0.80~1.74 vs '아니오' 0.55~0.71), 뒤쪽 '둘의 차이' 칸은 말과 맞물려 남김
 - 2026-12-01 07:06 · firemap-video-producer · 완료: sq1s_5yr 교체 예약 FY_AcnJSvFU(12/2 19:20), 옛 zzdGQAvBI2Y publishAt 뺌 · today 228 줄
+- 2026-12-01 07:11 · editor · NDG-1 v1.8 편집 통과(숫자만, calc_out_1201 대조) · 12/1 14:00 시한, PD 16:00 녹음 창
+- 2026-12-01 07:11 · editor · aitell A118 끝 줄 검사 넣음(benchmark 12/1 ③) · 지시한 세 줄 걸리고 공개 쇼츠 끝 줄 오탐 0
+- 2026-12-01 07:11 · editor · h6spair1201 소제목 '한눈에 정리' 교체·재서명, h6pair1128은 발행 직전이라 손대지 않고 정정 후보만 write에 · 서명 뒤 발행 30분 전 묶음을 고치면 칸이 빈다

@@ -60,6 +60,10 @@ def skip_blocks(text):
 
 A97_SHAPE = re.compile(r'(?<![가-힣])(왜|이유|사정)[^\n.!]{0,40}?(자료|원문|기록|칸|공시)[에엔은는이가도]?\s?(?:[가-힣]{1,4}\s)?(없|나오지\s?않|나와\s?있지\s?않|적혀\s?있지\s?않)')
 
+# A118(12/1 editor, benchmark-loop [지시], 근거 cardshorts/shorts-gap-1201.md N3·style-guide A118): 끝 줄을 해석 부정·면책·유보로 닫기.
+#   iq5Y '끝났다는 뜻은 아니었던 거죠'·2hQv '말씀드리려는 게 아니라'·h6s_before '말하기는 어렵습니다' — 사전 0.0점이었다. 끝 줄은 숫자로 닫는다. 마지막 문장만 본다.
+A118_END = re.compile(r'뜻은\s?아니|말씀드리려는\s?(?:게|건|것은)\s?아니|말하기는\s?어렵')
+
 
 def score(text, skip_list=False):
     """점수와 걸린 곳 목록. 점수는 1,000자당(짧은 글은 원점수). skip_list면 목록·법 문구 줄은 끝맺음 반복에서 뺀다."""
@@ -83,6 +87,8 @@ def score(text, skip_list=False):
     # 문구 사전('이유가 적혀 있지 않')만으로는 h2s_jamsil·h2s_banpo·h5s_half 세 줄이 0.0이었다. 사전 말과 겹치는 곳은 세지 않는다.
     a97 = [m.group(0) for m in A97_SHAPE.finditer(text) if '적혀 있지 않' not in m.group(0)]
     if a97: pts += 3 * len(a97); hits.append(f'A97 꼴(왜→자료에 없음) ×{len(a97)} — "{a97[0][-40:]}"')
+    last = [x for x in sentences(text) if re.search(r'[가-힣]', x)]
+    if last and A118_END.search(last[-1]): pts += 3; hits.append(f'A118 끝 줄 유보·면책 — "{last[-1][-40:]}" (끝 줄은 숫자로)')
     # 문단 맺음 틀: 문단 마지막 문장이 같은 맺음 말로 끝나는 게 두 번 넘으면
     paras = [p for p in re.split(r'\n\s*\n', text) if p.strip()]
     closes = collections.Counter()
@@ -926,6 +932,8 @@ def script_habits(lines, said=None, screen_titles=None):
     if len(early) >= 2: hits += [('A86 앞머리 예고 쌓기', i, l) for i, l in early]
     qt = [t for t in (screen_titles or []) if '?' in t or '？' in t]
     if len(qt) >= 5: hits.append(('A87 물음표 판', 0, f'판 제목에 ? {len(qt)}장 (5장 이상 — J-1 9장)'))
+    sp = [(i, l) for i, l in enumerate(lines, 1) if re.search(r'[가-힣]', l)]
+    if sp and A118_END.search(sp[-1][1]): hits.append(('A118 끝 줄 유보·면책', sp[-1][0], sp[-1][1]))
     hits += [('A45 빈 이음말', i, l) for i, l in enumerate(lines, 1) if _A45.search(l)]
     hits += [('A44 끝 정리하면', i, l) for i, l in enumerate(lines, 1) if i > n - 8 and re.match(r'\s*-?\s*(정리하면|정리해 보면|요약하면)', l)]
     # A47 같은 판 제목 3번 이상(C-2 '누구라면' 4장) — 판 제목은 그 판의 내용으로.

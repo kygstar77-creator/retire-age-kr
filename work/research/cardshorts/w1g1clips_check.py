@@ -18,6 +18,8 @@ def _flat(x, out):
 _c1 = []; _flat(json.load(open(os.path.join(WORK, 'video', _J), encoding='utf-8'))['scenes'], _c1)
 SRC += '\n' + '\n'.join(_c1)
 if os.path.exists(os.path.join(EP, 'calc2_out.txt')): SRC += '\n' + open(os.path.join(EP, 'calc2_out.txt'), encoding='utf-8').read()   # R-1 세후 계산
+for _a in sys.argv[1:]:   # 11/30 PD: --src=<파일> 올리기 전 다시 받은 계산 출력(예 H-6 calc2_out_1130.txt)도 원문으로
+    if _a.startswith('--src='): SRC += chr(10) + open(_a[6:], encoding='utf-8').read()
 FLAT = SRC.replace(',', '')
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 # 원문 숫자(쉼표 뺀 값) 모음

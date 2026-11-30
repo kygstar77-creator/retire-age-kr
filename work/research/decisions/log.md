@@ -4894,3 +4894,7 @@
 2026-11-30 17:05 · visual · CC-1 썸네일 cc1_b1 그대로 · 사진 위 55% 밝기 83(가설선 80 위, 표본 3이라 규칙 아님)·11/26 짝 비교 2:0 통과본 · labnote 그림은 write item 아직 없음
 2026-11-30 17:07 · editor · 완료: A117 점검 NDG-1·CC-1·NDX-1 통과(NDX-1 24행 빈 예고 빼기 loop에 권함, MD-1 미리 알림) · 표본 ccetf1130 고침 1(cc25dbe0)·dasan1130 통과 · 이유: benchmark-loop 11/30 지시·표본 1/3 규칙
 2026-11-30 17:3x · write-b · 완료: 카페 비축 vtvoo1130(VT vs VOO 5년 구간 3,380번·지수 축) 관문 통과 editgate aa23dc6b → 범위 안 카페 비축 2/2(dasan1130·vtvoo1130) · 이유: meeting 11/30 16:15 지시 ② 비축 2 · slot.txt 없음(회의 배정)
+
+2026-11-30 18:33 · firemap-video-producer · h6s_before 국토부 11/30 다시 받기로 숫자 바뀜(34.50→34.30억·8억 3천→5천) → 롱폼 옛 녹음 '8억 5천' 줄로 다시 렌더해 FdZ_lE2wX1I 12/1 19:20 예약 · 이유: 회의 11/30 원칙⑤ 비축분은 칸 전 다시 받기, 바뀐 숫자 그대로 공개 금지 · 완료: 회의 지시 ①(h4s_new15 public·k1s_bottom 예약 정상)②
+2026-11-30 18:33 · firemap-video-producer · NDG-1 A117 — ndg1props.py에서 23·24·26행 wav 뺌, 지도 판 위 말 없는 정의 자막+㎡당 작은 줄(507.7초) · 이유: benchmark/loop 11/30 지시(첫 장 첫 줄 배경 소개가 곡선 떨어뜨림) · ③ 예약은 loop 숫자 맞춤 뒤
+2026-11-30 18:33 · firemap-video-producer · w1g1clips_check.py에 --src=<파일> 더함 · 이유: 올리기 전 다시 받은 calc 출력을 숫자 대조 원문으로 쓰려고

@@ -130,7 +130,13 @@ scenes = []
 # 0 여는 질문 (0~6)
 scenes += [broll('30975009', [0], '같은 주, 정반대 두 이야기', blur=SIGN), board('claims', [1, 2, 3]), board('question', [4, 5]), broll('8103672', [6], '내 단지 값 보는 법')]
 # 1 노도강은 어떤 곳 (7~16)
-scenes += [silent_ask(1), board('seoul3', [7, 8]), broll('30975009', [9], '오래된 아파트 동네', blur=SIGN), board('count', [10, 11, 12]),
+# 11/30 PD A117(benchmark-loop·youtube-loop 16:46 지시, quality-gap-1130 ②1): 23·24·26행(voice 7·8·9 — 노도강 정의·동네 소개·㎡당 낮은 쪽) wav 뺌, 다시 녹음 없음.
+#   정의는 지도 판 위 말 없는 자막 한 줄, ㎡당 자막(script 27행 [자막])은 그 판 아래 작은 줄(cap)로 남김 · 말은 29행(voice 10)부터 · 실사 30975009 한 컷도 같이 빠짐
+A117_DEF = {'text': '노도강 = 노원·도봉·강북 · 서울 북동쪽 세 구', 'audio': None, 'frames': 105, 'i': None,
+            'cap': '2026년 아파트 매매 ㎡당 가운데 값 · 서울 1,310만원 · 낮은 순 1 도봉 788만 · 3 강북 936만 · 6 노원 1,064만'}
+_seoul3 = board('seoul3', []); _seoul3['lines'] = [A117_DEF]; _seoul3['frames'] = A117_DEF['frames']
+USED.update({7, 8, 9})   # 뺀 줄 — '안 쓴 줄' 검사에 걸리지 않게
+scenes += [silent_ask(1), _seoul3, board('count', [10, 11, 12]),
            broll('5611884', [13], '근거도 달랐다'), board('claims2', [14, 15, 16])]
 # 2 거래는 정말 끊겼나 (17~37)
 scenes += [silent_ask(2), broll('3150371', [17], '거래가 끊겼다?'), board('m2026', [18, 19, 20]), broll('3150371', [21], '여기까지만 보면'),

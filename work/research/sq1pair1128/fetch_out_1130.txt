@@ -1,0 +1,7 @@
+  ts = [datetime.datetime.utcfromtimestamp(x).date().isoformat() for x in r['timestamp']]
+  out[t] = dict(ts=ts, adj=adj, close=cl, divs={datetime.datetime.utcfromtimestamp(int(k)).date().isoformat(): v['amount'] for k, v in divs.items()})
+QQQ 10/30 690.49 → 2026-11-27 650.99 수정종가 변화 -5.72% 분배 {}
+SCHD 10/30 35.78 → 2026-11-27 35.67 수정종가 변화 -0.31% 분배 {}
+15년 달러 기준 SCHD 100%: 10/30 6.77억 → 2026-11-27 6.75억 (10/30 비율 그대로, 리밸런싱 없음)
+15년 달러 기준 SCHD 50%: 10/30 10.10억 → 2026-11-27 9.80억 (10/30 비율 그대로, 리밸런싱 없음)
+15년 달러 기준 SCHD 0%: 10/30 13.56억 → 2026-11-27 12.78억 (10/30 비율 그대로, 리밸런싱 없음)

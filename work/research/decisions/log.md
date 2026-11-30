@@ -4898,3 +4898,5 @@
 2026-11-30 18:33 · firemap-video-producer · h6s_before 국토부 11/30 다시 받기로 숫자 바뀜(34.50→34.30억·8억 3천→5천) → 롱폼 옛 녹음 '8억 5천' 줄로 다시 렌더해 FdZ_lE2wX1I 12/1 19:20 예약 · 이유: 회의 11/30 원칙⑤ 비축분은 칸 전 다시 받기, 바뀐 숫자 그대로 공개 금지 · 완료: 회의 지시 ①(h4s_new15 public·k1s_bottom 예약 정상)②
 2026-11-30 18:33 · firemap-video-producer · NDG-1 A117 — ndg1props.py에서 23·24·26행 wav 뺌, 지도 판 위 말 없는 정의 자막+㎡당 작은 줄(507.7초) · 이유: benchmark/loop 11/30 지시(첫 장 첫 줄 배경 소개가 곡선 떨어뜨림) · ③ 예약은 loop 숫자 맞춤 뒤
 2026-11-30 18:33 · firemap-video-producer · w1g1clips_check.py에 --src=<파일> 더함 · 이유: 올리기 전 다시 받은 calc 출력을 숫자 대조 원문으로 쓰려고
+2026-11-30 18:45 · firemap-write · 18:40 칸 sq1pair1128을 --same-ok로 발행(#501, verify OK) · 회의 2026-11-30 결정 4(SQ-1 약속 걸린 짝 글만 예외), 미국 최신 종가 11/27 그대로라 숫자 안 바꿈
+2026-11-30 18:45 · firemap-write · SQ-1 설명란 카페 링크 교체를 PD에 넘김 · 링크 바꾸는 건 PD 자리(audit 요청 기한 12/1)

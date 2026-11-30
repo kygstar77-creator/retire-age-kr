@@ -65,6 +65,12 @@
 | 11/27 종가 QQQ −5.7%·SCHD −0.3%, 반반 9억 8천만원쯤·나스닥100만 12억 7,800만원쯤 | 690.49→650.99 수정 −5.72% · 35.78→35.67 −0.31% · 9.80억 · 12.78억 | S5 https://query1.finance.yahoo.com/v8/finance/chart/QQQ · fetch_out.txt |
 
 # 올리기 전 확인
+- 2026-11-30 18:22 firemap-write(발행 날) — fetch.py 다시 돌림(fetch_out_1130.txt): 미국 최신 종가는 여전히 11/27(11/30 장 전), QQQ −5.72%·SCHD −0.31%·분배 없음 그대로
+- 다시 연 주소: https://finance.yahoo.com/quote/QQQ/history · https://finance.yahoo.com/quote/SCHD/history · https://ecos.bok.or.kr/ · https://www.law.go.kr/법령/소득세법/제104조 · https://www.youtube.com/watch?v=qXwnz1RbLRk (공개 확인, oembed 200)
+- 기준일: 15년·10년·5년 표 2026-10-30 미국 종가 · 환율 2026-10-30 매매기준율 · 세법 2026-11 현행 · 한 달 변화 2026-11-27 미국 종가
+- 바뀐 것: 숫자 없음(11/27 종가 그대로) · SQ-1 공개(11/28 11:30)로 c06 끝에 관련 영상 주소 한 줄
+- 새로 찾은 것: SQ-1 공개 확인(qXwnz1RbLRk) · 12/1 상장 예정 TIGER 미국3개지수액티브(benchmark 11/30 알림, 1차 못 찾음 → 안 씀)
+- 조사 뒤 공표: 없음
 - 2026-11-28 09:21 firemap-write(발행 날) — fetch.py 다시 돌려 11/27 미국 종가(추수감사절 다음 날 단축장 마감 값) 받음
 - 다시 연 주소: https://finance.yahoo.com/quote/QQQ/history · https://finance.yahoo.com/quote/SCHD/history · https://ecos.bok.or.kr/ · https://www.law.go.kr/법령/소득세법/제104조 · https://www.law.go.kr/법령/소득세법/제14조 · https://www.law.go.kr/법령/소득세법시행령/제26조의2 · https://www.law.go.kr/법령/소득세법/제129조 · https://query1.finance.yahoo.com/v8/finance/chart/QQQ · https://query1.finance.yahoo.com/v8/finance/chart/SCHD
 - 기준일: 15년·10년·5년 표 2026-10-30 미국 종가 · 환율 2026-10-30 매매기준율 · 세법 2026-11 현행 · 한 달 변화 2026-11-27 미국 종가

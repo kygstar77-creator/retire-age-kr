@@ -52,6 +52,16 @@
     "url": "https://cafe.naver.com/firemap/501"
    },
    "note": "18:40 칸 sq1pair1128(SQ-1 짝 글) — 회의 결정 4로 --same-ok · 올리기 전 확인: fetch 다시(미국 최신 종가 11/27 그대로, 출처 야후 QQQ·SCHD·ECOS·법제처·유튜브 oembed 5곳) · 교차검증은 11/27 관문 때 실행(check_gpt/gemini), 이번엔 숫자 바뀜 없어 재실행 안 함 · c06 끝 관련 영상 qXwnz1RbLRk 한 줄 · 재서명 auto 8ee0bd28 · verify OK 2866/2866자·사진 3/3 · 블로그 없음(DAY_CAP·카페 전용 체계) · 개선: playbook에 영상 주소 자리(A36)·월요일 미국 종가 메모"
+  },
+  {
+   "hour": 21,
+   "ts": "22:43",
+   "blog": null,
+   "cafe": {
+    "title": "코스피 폭락한 날 나눠 넣기, 몇 번이 나았을까?",
+    "url": "https://cafe.naver.com/firemap/502"
+   },
+   "note": "22:40 칸 k1split1128(KOSPI-1 쇼츠 2hQvu6fV0oQ 짝, 공개 oEmbed 200) 22:42 발행 · verify OK 1451/1451자·사진 3/3 · 올리기 전 확인·재서명은 write-b 19:45(ECOS 11/27 종가, diff 0) · 확인 창 '계속할까요' 8초 대기 실패 로그 있으나 발행·verify 정상 · 블로그 없음(하루 1편 규칙·카페 칸 운영) · 새 자료조사 없음(관문 통과 비축 발행 회차) · 개선: 없음"
   }
  ]
 }

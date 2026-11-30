@@ -58,10 +58,19 @@ def unschedule(vid):
     return back
 
 
+def gates(d, up):
+    """A-49 + 음량 관문(shortsdaily.upload_gates). 이 편 폴더의 review.md를 바로 넘긴다 — mp4 이름 앞머리 짐작에 기대지 않음."""
+    import shortsdaily
+    ok, msgs = shortsdaily.upload_gates(os.path.join(REPO, up['mp4']), os.path.join(d, 'review.md'))
+    for m in msgs: print(m)
+    return ok, msgs
+
 def main(name, check_only=False):
     d = os.path.join(HERE, name); up = json.load(open(os.path.join(d, 'upload.json'), encoding='utf-8'))
     yt = ytupload.service()
     if check_only:
+        g_ok, g_msgs = gates(d, up)   # 12/1: --check도 A-49·음량을 먼저 잰다(올린 편 점검·올리기 전 점검)
+        if not g_ok and '--fix' not in sys.argv: print('멈춤: A-49·음량 관문 걸림 — review.md 줄을 렌더 프레임으로 재서 채우거나 교체 판(--replace)'); return 15
         if not up.get('id'): print('아직 안 올림'); return 1
         v = show(yt, up['id'])
         if '--fix' in sys.argv: up['synth_update_echo'] = fix_synth(up['id'], up); v = show(yt, up['id'])
@@ -85,6 +94,8 @@ def main(name, check_only=False):
     print(msg)
     if ytplaceholder.find(title + '\n' + desc): print('올리지 않는다: 자리표시자', ytplaceholder.find(title + '\n' + desc)); return 7
     mp4 = os.path.join(REPO, up['mp4'])
+    g_ok, _ = gates(d, up)   # 12/1 benchmark ②2: A-49(review.md 'A-49:'·'끝 줄:'·'0~3초 큰 글자:') + 음량 B-42 — ytupload.upload와 같은 값
+    if not g_ok: print('올리지 않는다: A-49·음량 관문'); return 15
     import safezone   # 10/16 사장님 '숏츠는 영상이 왜 이렇게 잘려' — 글자 상자가 유튜브 버튼·제목 밑(위 288·아래 672·왼쪽 48·오른쪽 192px)이나 화면 끝에 있으면 막는다(research/cardshorts/safe-zone-1016.md)
     ok_sz, msg_sz = safezone.gate(mp4)
     print(msg_sz)

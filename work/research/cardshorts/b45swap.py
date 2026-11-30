@@ -21,6 +21,9 @@ def main(name):
     ok, msg, hits = aitell.gate_text(re.sub(r'https?://\S+', ' ', title + '\n\n' + desc), False); print(msg)
     if not ok: return 6
     if ytplaceholder.find(title + '\n' + desc): print('자리표시자'); return 7
+    import shortsdaily   # 12/1 benchmark ②2: A-49·음량 관문 — 다른 쇼츠 업로더와 같은 값
+    okg, ms = shortsdaily.upload_gates(mp4, os.path.join(d, 'review.md')); [print(m) for m in ms]
+    if not okg: print('올리지 않는다: A-49·음량 관문'); return 15
     for g in (safezone.gate, bgcheck.gate, emptyscan.gate_fade0):
         okg, m = g(mp4); print(m)
         if not okg: print('올리지 않는다:', g.__module__); return 12

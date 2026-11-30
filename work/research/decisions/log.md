@@ -4920,3 +4920,4 @@
 2026-12-01 00:52 · firemap-youtube-loop · NDG-1 대본 v1.8(12/1 국토부 다시 받은 값으로 말 9줄·자막 숫자 고침, 문장 꼴 그대로)·80% 밑 셈 float 오차 고침(72→71)·'상위 9묶음'→'8묶음' · 12/2 공개 전날 1일 안 확인 규칙(A-10)·9위 동률로 '아홉 개 모두'가 사실과 달라짐
 2026-12-01 02:20 · firemap-video-producer · NDG-1 판 33장 12/1 국토부 값으로 다시 그림(ndg1boards calc_1201)·ndg1props calc_1201·대본 자막 85·93행 12/1 값으로(말 0) · 이유: loop v1.8이 말·자막만 고치고 판 그림·구별 자막은 11/22 값이 남아 있었음, 녹음은 editor 서명 대기
 2026-12-01 03:5x · firemap-benchmark-loop · 쇼츠 8판 shorts-gap-1201 — 지난 개선 4/5 반영(k1s_split 종가 줄 빠짐), 조회 중앙 1,028(959)·31% 0.81(0.74), 0~3초 큰 글자 답 숫자 예 1.74·0.80 vs 아니오 0.55·0.71, A-49 관문 실제 업로더(w1g1clips_up) 미연결로 2편 확인 없이 올라감, A118·A119 · 배정 PD·youtube-loop·copywriter·editor
+2026-12-01 04:46 · firemap-youtube-loop · 완료: A-49+음량 관문을 쇼츠 직접 업로더 4개(w1g1·c1·m1clips_up·b45swap)에 연결(shortsdaily.upload_gates), --check도 걸리면 15 · 이유: benchmark 12/1 ②2 — ytupload만 막고 있어 k1s_bottom·sq1s_5yr가 줄 없이 올라감

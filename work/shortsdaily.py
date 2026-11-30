@@ -250,13 +250,13 @@ def a49_review(mp4):
         if base.startswith(d.lower()) and os.path.exists(rv) and (best is None or len(d) > len(best[0])): best = (d, rv)
     return best[1] if best else None
 
-def a49_check(mp4):
+def a49_check(mp4, rv=None):
     """(ok, 메시지). review.md에 'A-49: 답 첫 등장 N초 · 곁가지 N줄' 한 줄이 있어야 하고 답 ≤5초·곁가지 0이어야 한다.
     근거 registry A-49(11/19 판정): 우리 쇼츠 24편 31% 지점 — 곁가지·늦은 답 6편 0.41~0.53 vs 질문 안 18편 0.52~1.46.
     새 녹음 없이 못 고치는 편은 'A-49 예외: <사유>' 줄로 통과(경고) — n3s_family v1 공개처럼 칸을 비우지 않으려고."""
     import datetime as _d
     if _d.date.today().isoformat() < A49_FROM: return True, f'A-49 관문: {A49_FROM}부터'
-    rv = a49_review(mp4)
+    rv = rv if (rv and os.path.exists(rv)) else a49_review(mp4)
     if not rv: return False, f'A-49 관문: {os.path.basename(mp4)}에 맞는 research/cardshorts/<편>/review.md 없음'
     t = open(rv, encoding='utf-8').read(); m = A49_RE.search(t)
     if not m: return False, f'A-49 관문: {os.path.relpath(rv, HERE)}에 "A-49: 답 첫 등장 N.N초 · 곁가지 N줄" 줄 없음(대본 줄 시각으로 잰 값)'
@@ -273,6 +273,16 @@ def a49_check(mp4):
     ex = re.search(r'A-49 예외:\s*(\S.{4,})', t)
     if ex: return True, f'A-49 관문 경고(예외 통과): 답 {ans}초 · 곁가지 {side} — {ex[1][:80]}' + note
     return False, f'A-49 관문: 답 {ans}초(≤5) · 곁가지 {side}줄(0) — 줄 순서를 바꾸거나 곁가지 줄을 빼고, 못 하면 "A-49 예외: 사유"' + note
+
+
+def upload_gates(mp4, rv=None):
+    """쇼츠 업로더 공통 관문(12/1 benchmark ②2 지시): A-49(review.md 줄) + 음량(B-42 loudnorm). (ok, [메시지]).
+    ytupload.upload만 부르던 것을 cardshorts/*_up.py(videos.insert 직접)도 같은 값으로 막으려고 — 실측 k1s_bottom·sq1s_5yr가 줄 없이 올라감."""
+    msgs = []; ok = True
+    o, m = a49_check(mp4, rv); msgs.append(m); ok &= o
+    sys.path.insert(0, os.path.join(HERE, 'video')); import loudnorm
+    o, m = loudnorm.gate(mp4); msgs.append(m); ok &= o
+    return ok, msgs
 
 def build_desc(spec):
     """설명란 글. spec "cafe_line": false면 카페 주소 줄을 뺀다(없으면 true — 기존 쇼츠 그대로).

@@ -50,8 +50,12 @@ import {H5, H5Props, h5Frames} from './H5';
 import h5 from '../h5.json';
 import {H6, H6Props, h6Frames} from './H6';
 import h6 from '../h6.json';
+import {NDG1, NDG1Props, ndg1Frames} from './NDG1';
+import ndg1 from '../ndg1.json';
 import {KOSPI1, KOSPI1Props, kospi1Frames} from './KOSPI1';
 import kospi1 from '../kospi1.json';
+import {CC1, CC1Props, cc1Frames} from './CC1';
+import cc1 from '../cc1.json';
 import {SQ1, SQ1Props, sq1Frames} from './SQ1';
 import sq1 from '../sq1.json';
 import {P1, P1Props, p1Frames} from './P1';
@@ -99,7 +103,9 @@ export const Root: React.FC = () => {
   const jjt1 = jt1 as unknown as JT1Props;
   const hh5 = h5 as unknown as H5Props;
   const hh6 = h6 as unknown as H6Props;
+  const nd1 = ndg1 as unknown as NDG1Props;
   const kk1 = kospi1 as unknown as KOSPI1Props;
+  const ccq = cc1 as unknown as CC1Props;
   const sqq = sq1 as unknown as SQ1Props;
   const pp1 = p1 as unknown as P1Props;
   const tp1 = t1 as unknown as T1Props;
@@ -184,9 +190,15 @@ export const Root: React.FC = () => {
     <Composition id="SQ1" component={SQ1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={sq1Frames(sqq)} fps={sqq.fps}
       width={1920} height={1080} defaultProps={sqq as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: sq1Frames(pp as unknown as SQ1Props)})} />
+    <Composition id="CC1" component={CC1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={cc1Frames(ccq)} fps={ccq.fps}
+      width={1920} height={1080} defaultProps={ccq as unknown as Record<string, unknown>}
+      calculateMetadata={({props: pp}) => ({durationInFrames: cc1Frames(pp as unknown as CC1Props)})} />
     <Composition id="KOSPI1" component={KOSPI1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={kospi1Frames(kk1)} fps={kk1.fps}
       width={1920} height={1080} defaultProps={kk1 as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: kospi1Frames(pp as unknown as KOSPI1Props)})} />
+    <Composition id="NDG1" component={NDG1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={ndg1Frames(nd1)} fps={nd1.fps}
+      width={1920} height={1080} defaultProps={nd1 as unknown as Record<string, unknown>}
+      calculateMetadata={({props: pp}) => ({durationInFrames: ndg1Frames(pp as unknown as NDG1Props)})} />
     <Composition id="H6" component={H6 as unknown as React.FC<Record<string, unknown>>} durationInFrames={h6Frames(hh6)} fps={hh6.fps}
       width={1920} height={1080} defaultProps={hh6 as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: h6Frames(pp as unknown as H6Props)})} />

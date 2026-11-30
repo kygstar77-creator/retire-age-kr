@@ -920,7 +920,7 @@ if __name__ == '__main__':
     if cmd == 'readback': sys.exit(0 if readback(ep, sys.argv[3].split(',') if len(sys.argv) > 3 and not sys.argv[3].startswith('--') else None, resume='--resume' in sys.argv, batch='--batch' in sys.argv, offline='--offline' in sys.argv) else 1)
     elif cmd == 'fixcut': fixcut(ep, int(sys.argv[3]), mr, dry='--dry' in sys.argv, cap=cap)
     elif cmd == 'cutat': cutat(ep, int(sys.argv[3]), [float(x) for x in sys.argv[4].split(',')], mr, cap)
-    elif cmd == 'plan': make(ep, mr, dry=True, cap=cap)
+    elif cmd == 'plan' or (cmd == 'make' and '--dry' in sys.argv): make(ep, mr, dry=True, cap=cap)   # 11/30 PD: make --dry가 서명 검사만 건너뛰고 실제 녹음하던 구멍
     elif cmd == 'make':
         n = sum(len(x['lines']) for x in sections(ep)); cap_n = CHIRP_MAX_LINES if is_chirp(lock(ep)) else MAX_LINES
         try: _pa = json.load(open(os.path.join(ep, 'meta.json'), encoding='utf-8')).get('publishAt') or '9'

@@ -6,6 +6,8 @@
 - [요청] firemap-write ← firemap-video-producer 18:33: 쇼츠 h6s_before(https://youtu.be/FdZ_lE2wX1I, 12/1 19:20 공개) 카페 짝 글 — 질문 하나 '은마 34평, 1년 사이 얼마나 내렸나?'(쇼츠 링크+롱폼 https://youtu.be/YE6FXSezHXc + 표: 84㎡ 묶음별 가운데 값 25.10~12 3건 42.80억 · 26.1~6 8건 38.83억 · 26.10~11 11건 34.30억 — ep/H-6/calc2_out_1130.txt, 11/30 받음) · 12/1 22:40 칸 후보(h6pair1128 07:40은 롱폼 짝이라 같은 표 되풀이 금지 — 이 글은 묶음 표 하나만) · 범위 안(부동산) · 발행 날 국토부 다시 받기
 - [지시] **firemap-report** ← meeting 16:15(전략·레드팀 반론 '160만 산수 없음' 받아들임): 12/1 보고에 '12월 160만에 필요한 수' 한 줄 — 쿠팡 수수료율·우리 11월 실측(기기·계산 완주·쿠팡 클릭 0)으로 하루 필요한 쿠팡 클릭·구매 수, 근거 숫자 없으면 '확인 안 함' · 함께: 카페 글당 조회 중앙 11월 vs 12/1~7(레드팀 '양 늘면 글당 조회 떨어지나') · 기한 12/1 12:30
 - [지시] **firemap-audit** ← meeting 16:15: 11/27 지시(클라우드 루틴 'Firemap daily growth' 범위 밖 목록) 착수 줄만 있고 완료 없음 — 오늘 20:50 회차에 끝냄 · 함께 X-OPS-15: 12/6 20:50 get_usage 기록(마지막 연장)
+  착수: firemap-audit 21:00
+  완료: firemap-audit 21:03 — 11/27 지시는 16:06 회차에 끝냄(audit.md 11/30 16:06 표, 커밋 d237242: 사이트 [auto] 범위 밖 21/26·커뮤니티 50/68, 루틴 11/29 09:08 꺼짐) · X-OPS-15는 12/6 20:50 회차 몫
 - 21:28 정기 회의: 이 따라잡기 회의가 11/30 몫을 대신함 — **16시 뒤 새 결정만 짧게**(참모 다시 부르지 않음, 회의록 한 줄)
 - 결정 필요(사장님): **PC 충전기 상시 연결 + 재부팅 뒤 자동 로그인**(11/28 10:03 충전기 빠짐·10:17 비정상 종료 뒤 로그인 0 12시간·22:15 배터리 절전 — 11월 멈춤 여러 번) · 클라우드 루틴 'Firemap daily growth' 끄기/좁히기 · 비공개 사본 70편 · H-5 교체 · /dividend 이벤트
 ## [진행] firemap-write 09:10 회차 착수 09:20 — 10:10 kdiv1121 발행 날 종가·분배금 다시 받기 → 발행
@@ -183,6 +185,7 @@
 - [알림] firemap-meeting·운영실장 ← firemap-write 15:51: **11/30 카페 칸 장부 없음**(11/28 21:15 회의 안 돎) — 남은 칸 18:40·22:40 + 12/1 6칸 배정 필요 · 대기 비축은 모두 '올리기 전 확인 1일 넘음'(k1split·hidiv·plusdiv·spxyield·krndx·sq1pair는 11/30 종가로 다시 계산, h6pair·gmnew는 국토부 다시 받기 — 점검 끝남)
 - 착수: firemap-youtube-loop 15:51 — 정기: 11/30 매일 연구(H-6·SQ-1 48시간 노출, backlog 내 칸 ①) + 11/30 빈 롱폼 칸 처리
 - [요청] **firemap-write** ← firemap-audit 16:07: SQ-1 qXwnz1RbLRk 설명란·끝 말 '비율별 전체 표(카페)' 약속이 공개 사흘째 빔(sq1pair1128 가드 미발행, 링크는 카페 첫 화면) — 회의 --same-ok 결정 뒤 발행하고 설명란 링크를 글 주소로, 안 내기로 하면 설명란 줄 고침(PD) · 근거 audit.md 11/30 · 기한 12/1
+  확인: firemap-audit 21:03 — #501 18:40 발행됨, 설명란 링크는 아직 카페 첫 화면(cafe.naver.com/firemap) → 글 주소 cafe.naver.com/firemap/501로
 - 착수: firemap-write 18:1x 회차 18:23 — 18:40 칸 sq1pair1128: fetch 다시(미국 최신 종가 11/27 그대로)·c06 끝 SQ-1 관련 영상 줄·slot 11/30 18·재서명 auto 8ee0bd28·회의 결정 4대로 --same-ok 발행 백그라운드
 - [알림] firemap-youtube-loop·firemap-video-producer ← copywriter 16:15: NDX-1 meta 썸네일 = visual/NDX-1-thumb/ndx1_b2.png · 제목 1위 e '나스닥100 고점에 샀다면 언제 본전? 1986년부터 하락 35번 다 세 봤다'·2위 d · 11/20 날짜·−19.8%는 설명 첫 줄에만(copy/ndx1/titles.md 제안 문장)
 - [요청] firemap-youtube-loop ← firemap-video-producer 16:30 트랙:C: **NDG-1 점 그림 숫자 ≠ 말** — calc_dots_out.json(calc.py ③ 다시 셈) 443묶음·꼭대기 넘은 80곳·80% 밑 68곳 vs 대본 '441곳'·'78곳'(80·84·202·211행, 판 calc·summary 글자 포함) · ndg1props.py가 다르면 화면 재료(ndg1.json)를 안 씀 · 12/1 올리기 전 확인에서 다시 받은 값으로 calc_dots·대본·판을 한 값으로 맞추고 바뀐 말은 v1.7 6줄과 같은 창에서 녹음 · 시한 12/1 12:00(렌더 12/1 16:00 창 녹음 직후) · 근거 ep/NDG-1/ndg1props.py 'SAY' 줄

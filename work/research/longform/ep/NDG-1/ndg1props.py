@@ -18,7 +18,7 @@ GAP_TRIM = 3
 END_PAD = 20 * 30 - TAIL
 SCRIPT = open(os.path.join(EP, 'script.md'), encoding='utf-8').read()
 SRCDOC = SCRIPT + ''.join(open(os.path.join(EP, f), encoding='utf-8').read() for f in (
-    'calc_out_1122.txt', 'calc3_out_1123.txt', 'calc_seoul_out_1124.txt', 'calc_age_price_out_1127.txt', 'research.md'))
+    'calc_out_1201.txt', 'calc3_out_1201.txt', 'calc_seoul_out_1201.txt', 'calc_age_price_out_1201.txt', 'research.md'))
 V = json.load(open(os.path.join(EP, 'voice.json'), encoding='utf-8'))
 ALL = [l for s in V['sections'] for l in s['lines']]
 assert len(ALL) == 127, len(ALL)
@@ -111,7 +111,7 @@ def dots(idx, **at):
     return S('mo', idx, part='bundle', p=p, title=at.get('title') or DOTS['title'], sub=None, source=DOTS['source'], chapter=DOTS['chapter'])
 
 
-SEOUL = open(os.path.join(EP, 'calc_seoul_out_1124.txt'), encoding='utf-8').read()
+SEOUL = open(os.path.join(EP, 'calc_seoul_out_1201.txt'), encoding='utf-8').read()
 GU = [(m.group(1), float(m.group(2))) for m in re.finditer(r'^\s*\d+\.\s+(\S+구)\s+([\d.]+)%', SEOUL, re.M)]
 assert len(GU) == 25 and [v for _, v in GU] == sorted(v for _, v in GU), GU
 ALLV = float(re.search(r'서울 전체: 꼭대기 대비 가운데 ([\d.]+)%', SEOUL).group(1)); assert round(ALLV) == 104   # 대본 '꼭대기를 조금 넘었어요'

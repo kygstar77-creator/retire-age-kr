@@ -1,6 +1,6 @@
 """NDG-1 장면 판 — visual-designer 2026-11-27. H-6 판(h6boards)과 같은 꼴·같은 부품(k1boards):
 구겨진 종이 바탕 · 펜 빗금 막대(hatch_bar) · 주황 #FF5A00은 그 화면의 답 하나 · 손 동그라미·밑줄 · 상자·카드 판 없음(쪽지는 기울인 종이).
-숫자는 ep/NDG-1 calc_out_1122.txt·calc3_out_1123.txt·calc_seoul_out_1124.txt와 script.md v1.7 [자막]·(화면) 줄 값만.
+숫자는 ep/NDG-1 calc_out_1201.txt·calc3_out_1201.txt·calc_seoul_out_1201.txt와 script.md v1.8(12/1 PD: 국토부 12/1 다시 받은 값으로 바꿈, 옛판 .pre1201pd) [자막]·(화면) 줄 값만.
 calc 출력 파일을 그대로 읽고 assert(옮겨 적지 않음). 보도·법 글은 script.md와 글자 그대로 대조.
 판은 '답이 열린 마지막 모습' — '?' → 열림은 PD가 Remotion에서. 파일 이름은 shot_plan.md 장면 계획 '파일' 칸 그대로.
 seoul3(구 지도) — 경계 geoBoundaries KOR ADM2(gbOpen, CC BY 3.0, 출처 citypopulation.de) osm/kor_adm2.geojson(11/28 받음), 자체 그림.
@@ -20,45 +20,45 @@ OUT = os.path.join(WORK, 'video', 'public', 'bg', 'ndg1', 'board')
 LINE = (206, 198, 186)
 BLUE = (36, 74, 140)          # 80% 밑 묶음 — shot_plan '짙은 파랑'(주황 짝)
 rd = lambda fn: open(os.path.join(EP, fn), encoding='utf-8').read()
-SRC_RT = '국토교통부 아파트 매매 실거래 · 노원·도봉·강북 · 2026-11-22 받음 · 해제·공공기관 매수 뺌'
+SRC_RT = '국토교통부 아파트 매매 실거래 · 노원·도봉·강북 · 2026-12-01 받음 · 해제·공공기관 매수 뺌'
 
 # ── calc 출력에서 그대로 읽기 ─────────────────────────────────────────
-_c1, _c3, _cs, _sc = rd('calc_out_1122.txt'), rd('calc3_out_1123.txt'), rd('calc_seoul_out_1124.txt'), rd('script.md')
+_c1, _c3, _cs, _sc = rd('calc_out_1201.txt'), rd('calc3_out_1201.txt'), rd('calc_seoul_out_1201.txt'), rd('script.md')
 MON = {m: (int(a), int(b), int(c), int(s)) for m, a, b, c, s in
        re.findall(r'(\d{6}) 노원구 (\d+) · 도봉구 (\d+) · 강북구 (\d+) · 합 (\d+)', _c1)}
 M = {m: v[3] for m, v in MON.items()}
 YEAR = ast.literal_eval(re.search(r"연도 합 (\{.*\})", _c1).group(1))
-assert len(M) == 71 and sum(M.values()) == 38022 and '38022건' in _c1
-assert YEAR == {'2021': 6588, '2022': 1469, '2023': 4467, '2024': 6348, '2025': 8355, '2026': 10795}
-Y26_10 = sum(v for m, v in M.items() if '202601' <= m <= '202610'); assert Y26_10 == 10574
-assert M['202604'] == 1612 and (M['202608'], M['202609'], M['202610']) == (824, 709, 803)
-AUT = (M['202608'] + M['202609'] + M['202610']) / 3; assert round(AUT) == 779 and round(100 * AUT / M['202604'], 1) == 48.3
+assert len(M) == 71 and sum(M.values()) == 38202 and '38202건' in _c1
+assert YEAR == {'2021': 6588, '2022': 1469, '2023': 4467, '2024': 6348, '2025': 8355, '2026': 10975}
+Y26_10 = sum(v for m, v in M.items() if '202601' <= m <= '202610'); assert Y26_10 == 10603
+assert M['202604'] == 1612 and (M['202608'], M['202609'], M['202610']) == (824, 709, 832)
+AUT = (M['202608'] + M['202609'] + M['202610']) / 3; assert round(AUT) == 788 and round(100 * AUT / M['202604'], 1) == 48.9
 assert (M['202101'], M['202112'], min(v for m, v in M.items() if m[:4] == '2022'), M['202209']) == (969, 107, 69, 69)
-assert (M['202407'], M['202506'], M['202611']) == (1074, 1243, 221)
+assert (M['202407'], M['202506'], M['202611']) == (1074, 1243, 372)
 GRP = re.search(r'묶음 (\d+)개 · 지금/2021최고 가운데 ([\d.]+)% · 넘은 묶음 (\d+)개 · 80% 밑 (\d+)개', _c1).groups()
-assert GRP == ('441', '90.0', '78', '68')
+assert GRP == ('460', '90.0', '85', '71')
 GU = {g: (int(n), float(p)) for g, n, p in re.findall(r'  (\S+구): 묶음 (\d+) · 가운데 ([\d.]+)%', _c1)}
-assert GU == {'노원구': (277, 91.6), '도봉구': (120, 85.0), '강북구': (44, 92.5)}
+assert GU == {'노원구': (286, 91.7), '도봉구': (127, 85.5), '강북구': (47, 92.1)}
 CARD = {}
 for gu, nm, a, v0, v1, n, p in re.findall(r'  (\S+구) (.+?) (\d+)㎡ · 2021 최고 ([\d.]+) · 2026-07~11 중앙 ([\d.]+)\((\d+)건\) · ([\d.]+)%', _c1):
     CARD[nm.split(' ', 1)[1] + f' {a}'] = (gu, nm.split(' ', 1)[0], int(a), float(v0), float(v1), int(n), float(p))
-assert CARD['미성 50'][3:] == (8.75, 9.90, 22, 113.1) and CARD['주공2 45'][3:] == (5.83, 3.87, 39, 66.4)
-assert CARD['태강아파트(아이파크) 50'][3:] == (6.50, 6.48, 32, 99.8) and CARD['주공17단지 36'][3:] == (5.99, 3.90, 33, 65.1)
-NEW = re.search(r'신고가 묶음 (\d+)개 \(2026년 거래가 있는 묶음 (\d+)개 중\)', _c1).groups(); assert NEW == ('350', '1103')
-NEWGU = dict(re.findall(r'  (\S+구): (\d+)개', _c1)); assert NEWGU == {'노원구': '206', '도봉구': '77', '강북구': '67'}
+assert CARD['미성 50'][3:] == (8.75, 9.93, 24, 113.4) and CARD['주공2 45'][3:] == (5.83, 3.87, 39, 66.4)
+assert CARD['태강아파트(아이파크) 50'][3:] == (6.50, 6.50, 34, 100.0) and CARD['주공17단지 36'][3:] == (5.99, 3.92, 34, 65.5)
+NEW = re.search(r'신고가 묶음 (\d+)개 \(2026년 거래가 있는 묶음 (\d+)개 중\)', _c1).groups(); assert NEW == ('355', '1105')
+NEWGU = dict(re.findall(r'  (\S+구): (\d+)개', _c1)); assert NEWGU == {'노원구': '209', '도봉구': '78', '강북구': '68'}
 TOP = re.findall(r'  (\S+구) (\S+) (.+?) (\d+)㎡ · 이전 최고 ([\d.]+) → 2026 ([\d.]+) \((\d+)건, 처음 (\d{6})\)', _c1)
-TOP9 = TOP[:9]; assert len(TOP) == 12 and all(t[1] == '월계동' for t in TOP9) and TOP[9][1] != '월계동'
-assert TOP9[1][2:7] == ('한진한화그랑빌', '85', '10.50', '12.50', '36')
+TOP9 = TOP[:8]; assert len(TOP) == 12 and all(t[1] == '월계동' for t in TOP9) and TOP[9][1] != '월계동' and TOP[8][6] == TOP[9][6] == '19'  # 12/1: 9위 동률(월계 미성 33·하계 장미) → 상위 8
+GRANVIL = next(t for t in TOP if t[2:4] == ('한진한화그랑빌', '85')); assert GRANVIL[4:7] == ('10.50', '12.50', '36')
 FIRST = ast.literal_eval(re.search(r"처음 넘은 달 (\{.*\})", _c1).group(1))
-assert sum(FIRST.values()) == 350 and max(FIRST, key=FIRST.get) == '202610' and FIRST['202610'] == 50 and FIRST['202611'] == 16
+assert sum(FIRST.values()) == 355 and max(FIRST, key=FIRST.get) == '202610' and FIRST['202610'] == 52 and FIRST['202611'] == 19
 DONG = ast.literal_eval(re.search(r'동별 상위 (\[.*\])', _c3).group(1))
-assert DONG == [('공릉동', 58), ('창동', 51), ('상계동', 48), ('월계동', 42), ('미아동', 36), ('중계동', 31)]
-WG = tuple(int(x) for x in re.search(r'월계동 2026 거래 묶음 (\d+) · 그중 신고가 (\d+)', _c3).groups()); assert WG == (96, 42)
+assert DONG == [('공릉동', 59), ('창동', 51), ('상계동', 48), ('월계동', 43), ('미아동', 37), ('중계동', 32)]
+WG = tuple(int(x) for x in re.search(r'월계동 2026 거래 묶음 (\d+) · 그중 신고가 (\d+)', _c3).groups()); assert WG == (97, 43)
 MAX = {g: ast.literal_eval(re.search(g + r' 2026 최고 (\[.*?\]) · 20억↑ 0', _c3).group(1))[0] for g in ('노원구', '도봉구', '강북구')}
 assert [MAX[g][4] for g in ('노원구', '도봉구', '강북구')] == [18.5, 14.0, 14.4]
 assert '서울 전체: 꼭대기 대비 가운데 104.0%' in _cs
-for s in ('38,022건', '1,612건', '48.3%', '10,574건', '1,469건', '709건', '441묶음', '가운데 90.0%', '104.0%', '350 / 2026년 거래가 있는 묶음 1,103(32%)',
-          '96 중 신고가 42(44%)', '10.50억 → 2026 최고 12.50억', '광운대역 물류부지', '15년 만에 착공', '156,491㎡', '내 손안에 서울 2024-10-25',
+for s in ('38,202건', '1,612건', '48.9%', '10,603건', '1,469건', '709건', '460묶음', '가운데 90.0%', '104.0%', '355 / 2026년 거래가 있는 묶음 1,105(32%)',
+          '97 중 신고가 43(44%)', '10.50억 → 2026 최고 12.50억', '광운대역 물류부지', '15년 만에 착공', '156,491㎡', '내 손안에 서울 2024-10-25',
           'HDC현대산업개발 본사 이전', '2028년 하반기 전체 시설 준공', '목표 — 확정 아님', '30일 이내 신고', '20억 이상 0건', 'rt.molit.go.kr'):
     assert s in _sc, s
 
@@ -148,11 +148,11 @@ def m2026(im):             # 2026년 1~10월 — 4월 1,612 · 가을 석 달 �
     T(d, (X(3), Y(1612) - 110), '4월', 52, INK, F_B)
     yb = Y(AUT); dashed_h(d, X(7) - 60, X(9) + 60, yb, OR, 6)
     ya = Y(1480)
-    T(d, (X(8), ya - 40), '석 달 평균 779건', 60, OR, F_X)
+    T(d, (X(8), ya - 40), f'석 달 평균 {round(AUT)}건', 60, OR, F_X)
     T(d, (X(8), ya + 30), '4월의 절반', 60, OR, F_X)
     hand_ellipse(d, (X(7) - 95, ya - 95, X(9) + 95, ya + 85), seed=21)
     hand_arrow(d, (X(8), ya + 90), (X(8), yb - 70), OR, 6)
-    source(d, SRC_RT + ' · 8월 824 · 9월 709 · 10월 803 · 평균은 4월의 48.3% · 막대는 0건부터')
+    source(d, SRC_RT + f" · 8월 824 · 9월 709 · 10월 {M['202610']} · 평균은 4월의 {100 * AUT / M['202604']:.1f}% · 막대는 0건부터")
 
 @board
 def years(im):             # 해마다 — 2026년 1~10월 10,574 > 2021년 6,588
@@ -213,9 +213,9 @@ def lag(im):               # 30일 안 신고 — 11월은 덜 들어옴
     d, X, Y = mbars(im, rows, lambda m: (GREY, True) if m == '202611' else (INK, False), lambda m: 60,
                     box=(360, 320, 1560, 840), vmax=1300, seed=70, lab_size=44, year_row=False)
     T(d, (X(4) - 40, Y(1150)), '아직 덜 들어옴', 56, OR, F_X)
-    hand_arrow(d, (X(4), Y(1150) + 40), (X(4), Y(221) - 60), OR, 6)
+    hand_arrow(d, (X(4), Y(1150) + 40), (X(4), Y(M['202611']) - 60), OR, 6)
     T(d, (W // 2, 960), '계약하고 30일 안에 신고', 64, INK, F_B)
-    source(d, '부동산 거래신고법 제3조 — 계약 체결일부터 30일 이내 · 2026-11 221건은 11/22까지 들어온 신고')
+    source(d, '부동산 거래신고법 제3조 — 계약 체결일부터 30일 이내 · 2026-11 372건은 12/1까지 들어온 신고'); assert M['202611'] == 372
 
 # ── 3. 2021년 꼭대기의 몇 % ─────────────────────────────────────────
 @board
@@ -254,7 +254,7 @@ def cards_a(im):           # 같은 노원 — 월계동 미성 113% vs 중계�
 @board
 def cards_b(im):           # 공릉동 태강 100% vs 창동 주공17 65%
     d = _cards(im, ('태강아파트(아이파크) 50', '주공17단지 36'), '거래 서른 건 넘게 쌓인 두 곳')
-    source(d, '국토교통부 실거래 · 2026-11-22 받음 · 태강아파트(아이파크) · 2021년 최고 vs 2026-07~11 가운데')
+    source(d, '국토교통부 실거래 · 2026-12-01 받음 · 태강아파트(아이파크) · 2021년 최고 vs 2026-07~11 가운데')
 
 # ── 4. 신고가 350곳은 어디 ──────────────────────────────────────────
 @board
@@ -263,7 +263,7 @@ del B['defn']
 def _def(im):              # 신고가 정의 — 부등호 하나 크게
     d = ImageDraw.Draw(im); T(d, (W // 2, 130), '신고가는 이렇게 셌어요', 92, INK, F_X)
     T(d, (W // 2, 250), '2026년 팔린 값  >  2021~2025년 그 묶음의 가장 비싼 값', 56, INK, F_B)
-    g = TOP9[1]; T(d, (W // 2, 420), f'예) {g[1]} {g[2]} {g[3]}㎡', 60, GREY, F_B)
+    g = GRANVIL; T(d, (W // 2, 420), f'예) {g[1]} {g[2]} {g[3]}㎡', 60, GREY, F_B)
     T(d, (480, 560), '2026년', 60, INK, F_B); T(d, (480, 680), eok(float(g[5])), 110, INK, F_X)
     T(d, (W // 2, 640), '>', 220, OR, F_X)
     T(d, (1440, 560), '2021~2025년 최고', 60, INK, F_B); T(d, (1440, 680), eok(float(g[4])), 110, INK, F_X)
@@ -278,7 +278,7 @@ def n350(im):              # 350곳 / 1,103곳
     hand_ellipse(d, (470, 270, 1450, 650), seed=81)
     T(d, (W // 2, 720), f'2026년 거래가 있는 묶음 {int(NEW[1]):,}곳 중 · 셋 중 하나', 60, INK, F_B)
     T(d, (W // 2, 840), f"노원 {NEWGU['노원구']} · 도봉 {NEWGU['도봉구']} · 강북 {NEWGU['강북구']}", 72, INK, F_X)
-    source(d, SRC_RT + ' · 350 ÷ 1,103 = 32%')
+    source(d, SRC_RT + f' · {NEW[0]} ÷ {int(NEW[1]):,} = {round(100 * int(NEW[0]) / int(NEW[1]))}%')
 
 @board
 def dong(im):              # 동별 신고가 묶음 — 공릉동 맨 위, 월계동 밑줄
@@ -291,12 +291,13 @@ def dong(im):              # 동별 신고가 묶음 — 공릉동 맨 위, 월�
         T(d, (x1 + 30, y + 40), f'{n}곳', 64, c, F_X, 'lm')
         if dn == '월계동': hand_under(d, x0 - 260, x0 - 20, y + 95, seed=91)
     d.line([(x0, 230), (x0, 980)], fill=GREY, width=4)
-    source(d, SRC_RT + ' · 신고가 묶음 350곳 중 많은 동 여섯 · 막대는 0곳부터')
+    source(d, SRC_RT + f' · 신고가 묶음 {NEW[0]}곳 중 많은 동 여섯 · 막대는 0곳부터')
 
 @board
 def wolgye(im):            # 월계동 96묶음 중 42 — 바둑판
     d = ImageDraw.Draw(im); TF(d, (W // 2, 100), '월계동은 절반 가까이', 100, INK, F_X)
-    n, k = WG; cols = 16; r = 30; gx, gy = 96, 120; x0 = 170; y0 = 300
+    n, k = WG; cols = 17;  # 12/1: 97점 — 16칸이면 7줄째가 출처 줄에 닿음
+    r = 30; gx, gy = 96, 120; x0 = 170; y0 = 300
     for i in range(n):
         cx, cy = x0 + (i % cols) * gx * 0.62, y0 + (i // cols) * gy
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=OR if i < k else (186, 178, 166))
@@ -307,7 +308,7 @@ def wolgye(im):            # 월계동 96묶음 중 42 — 바둑판
 
 @board
 def top9(im):              # 신고가 거래 많은 묶음 아홉 — 모두 월계동(11/27 심사 못함: 동 칸·타원 → 제목으로)
-    d = ImageDraw.Draw(im); T(d, (W // 2, 80), '신고가 거래가 많은 아홉 묶음', 76, INK, F_X); T(d, (W // 2, 170), '아홉 곳 모두 월계동', 84, OR, F_X)
+    d = ImageDraw.Draw(im); T(d, (W // 2, 80), '신고가 거래가 많은 여덟 묶음', 76, INK, F_X); T(d, (W // 2, 170), '여덟 곳 모두 월계동', 84, OR, F_X)
     y0, rh = 300, 130
     T(d, (200, y0), '단지 · 면적', 44, GREY, F_B, 'lm'); T(d, (1500, y0), '그전 최고 → 2026 최고', 44, GREY, F_B, 'rm'); T(d, (1720, y0), '넘은 거래', 44, GREY, F_B, 'rm')
     for i, (gu, dn, nm, a, v0, v1, n, _) in enumerate(TOP9[:4]):
@@ -317,7 +318,7 @@ def top9(im):              # 신고가 거래 많은 묶음 아홉 — 모두 �
         T(d, (1720, y), f'{n}건', 60, INK, F_X, 'rm')
         d.line([(180, y + rh / 2), (1740, y + rh / 2)], fill=LINE, width=2)
     T(d, (W // 2, y0 + 110 + 4 * rh), f'외 {len(TOP9) - 4}곳 — 역시 모두 월계동', 56, GREY, F_B)
-    source(d, SRC_RT + ' · 10위 공릉동 태강 59㎡·미아동 삼성래미안트리베라2단지 59㎡ 각 17건')
+    source(d, SRC_RT + ' · 9위 월계동 미성 33㎡·하계동 장미(시영6) 50㎡ 각 19건')
 
 @board
 def firstmonth(im):        # 처음 넘은 달 — 10월 50곳
@@ -325,7 +326,7 @@ def firstmonth(im):        # 처음 넘은 달 — 10월 50곳
     rows = sorted(FIRST.items())
     d, X, Y = mbars(im, rows, lambda m: (GREY, True) if m == '202611' else ((OR, False) if m == '202610' else (INK, False)),
                     lambda m: 84 if m == '202610' else 44, vmax=56, seed=110, year_row=False)
-    source(d, SRC_RT + ' · 2026년 신고가 묶음 350곳 · 11월은 신고 기한 안 · 막대는 0곳부터')
+    source(d, SRC_RT + f' · 2026년 신고가 묶음 {NEW[0]}곳 · 11월은 신고 기한 안 · 막대는 0곳부터')
 
 # ── 5. 월계동에서 무슨 일이 ─────────────────────────────────────────
 @board
@@ -423,7 +424,7 @@ def calc(im):              # 따라 셈 — 9억 ÷ 10억 = 90%
     T(d, (W // 2 - 20, 680), '9억 ÷ 10억 =', 110, INK, F_X, 'rm'); T(d, (W // 2 + 80, 680), '90%', 170, OR, F_X, 'lm')
     hand_ellipse(d, (W // 2 + 20, 555, W // 2 + 560, 815), seed=151)
     T(d, (W // 2, 900), f'노도강 {GRP[0]}곳의 가운데쯤', 64, INK, F_B)
-    source(d, '예시 계산 · 441곳 가운데 90.0%(2021 최고 대비 2026-07~11 가운데 값)')
+    source(d, f'예시 계산 · {GRP[0]}곳 가운데 90.0%(2021 최고 대비 2026-07~11 가운데 값)')
 
 # ── 7. 함정과 직접 확인 ─────────────────────────────────────────────
 TRAPS = (('호가 ≠ 실거래', '매물 가격과 팔린 가격은 다르다'), ('이번 달 숫자', '신고는 30일 안 — 아직 덜 들어옴'),
@@ -475,7 +476,7 @@ def summary(im):           # 정리 표 세 줄
         T(d, (420, y), k, 72, GREY, F_B, 'rm'); TF(d, (480, y), v, 84, OR if i == 1 else INK, F_X, 'lm', maxw=1340)
         if i < 2: d.line([(200, y + 100), (1760, y + 100)], fill=LINE, width=2)
     T(d, (W // 2, 920), '서울 전체는 꼭대기의 104%', 56, INK, F_B)
-    source(d, '국토교통부 실거래(2026-11-22·24)·서울시·법제처 · 계산·비교 자료이며 매수·매도 권유가 아닙니다')
+    source(d, '국토교통부 실거래(2026-12-01)·서울시·법제처 · 계산·비교 자료이며 매수·매도 권유가 아닙니다')
 
 def main(names):
     os.makedirs(OUT, exist_ok=True)

@@ -249,3 +249,4 @@
 - 12/1: 정비사업 단계는 서울시 정비몽땅 lscrMainIndx.do?pageSize=2000을 브라우저 fetch로 받아 자치구·이름으로 거르면 1차 단계표가 한 번에 나온다(뉴스 2차보다 먼저).
 - 2026-12-01: 유튜브 분석 'SUBSCRIBER' 유입은 홈 피드+구독 — 결론 전 insightTrafficSourceDetail로 what-to-watch/my_subscriptions 나눠 본다.
 - 2026-12-01 youtube-loop: 정비구역·고시 날짜는 토지이음 고시정보(eum.go.kr gvGosiList.jsp POST zonenm=cp949) '목동' 검색 한 번이면 단지별 원문이 다 나온다 — 뉴스 2차 날짜(1~3단지 12/4)를 원문 번호(제2025-673~675호)로 바꿔 적는다. 목록에 없는 단지(5·9)는 날짜를 말하지 않는다.
+- 2026-12-02 youtube-loop: 대본 첫 판은 쓰자마자 aitell script부터 — MD-1 v1이 숫자 125/1,000(기준 92)·2개↑ 31%로 걸렸다. 반복되는 '14개 단지'·'1년'·단지 번호를 말에서 빼고 화면이 가리키게 하니 46·6%. 법 조문은 lawweb.py <법> 제N조 <파일>로 바로 받힌다(API OC=test는 막힘). 8분 바닥은 말 글자 수로 미리 잰다(NDX-1 8,663자=8.0분).

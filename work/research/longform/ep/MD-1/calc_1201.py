@@ -36,3 +36,8 @@ for k in D:
 # 월별 거래 수(14단지 합)
 from collections import Counter
 c=Counter(r['ym'] for r in rows); print('월별',sorted(c.items()))
+# (12/2 덧붙임) 84㎡대 그 전 1년 가운데 거래값 — 최근 1년과 같은 단지
+for k in D:
+    a=[r['amt'] for r in rows if r['k']==k and not new(r) and 80<=r['ar']<=90]
+    b=[r['amt'] for r in rows if r['k']==k and new(r) and 80<=r['ar']<=90]
+    if a: print(f'{k}단지 84㎡대 그전1년 {len(a)}건 가운데 {st.median(a)/1e8:.2f}억 · 최근1년 {len(b)}건')

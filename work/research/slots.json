@@ -5510,11 +5510,11 @@
   {
    "at": "2026-12-03 10:10",
    "kind": "cafe",
-   "item": "TBD",
+   "item": "haeundae1203",
    "owner": "firemap-write-b",
-   "gates_ok": null,
+   "gates_ok": "2026-12-01 23:28",
    "published": null,
-   "note": "firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 부동산 하루 2칸 이상 중 1, 관문 기한 12/3 04:10"
+   "note": "firemap-write-b 2026-12-01 23:28: 관문 통과 — 해운대 아파트 시세 1년 동네별(부동산, form 4) · kwvol 해운대 4,630, 30일 안 해운대 0편(일산·판교는 11/17·11/22에 씀) · 국토부 실거래 26350 71개월 19,623건, 같은 평형 358쌍 +3.5%(좌동 +7.5%~반여 -0.6%) · readcheck 지적 없음·selfcheck·aitell·이해 시험 2회 통과·editgate stamp · 발행 회차 write 09:10: 국토부 다시 받아 calc 대조 | firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 부동산 하루 2칸 이상 중 1, 관문 기한 12/3 04:10"
   },
   {
    "at": "2026-12-03 12:40",

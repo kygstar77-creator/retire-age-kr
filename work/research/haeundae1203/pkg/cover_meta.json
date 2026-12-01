@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "국토교통부 아파트 매매 실거래 API(부산 해운대구 26350) 2025.6~10월 vs 2026.6~10월 계약, calc_out.txt — 파이어맵 직접 계산",
+ "made_at": "2026-12-01",
+ "by": "research/haeundae1203/mkimg.py",
+ "out": "img/00.png",
+ "topic": "해운대 아파트 시세",
+ "num": "+7.5% / -0.6%",
+ "topic_px": 58,
+ "num_px": 34,
+ "follows": "경쟁 7 krsongc1/224496182545 구별 변동률 막대 · 3 shoien629/224497364609 순위 표"
+}

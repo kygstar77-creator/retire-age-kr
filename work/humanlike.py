@@ -62,7 +62,10 @@ if __name__ == '__main__':
     ref, nf = ref_stats()
     if len(sys.argv) < 2 or sys.argv[1] == '--ref':
         print(f'기준: 사람 채널 받아쓰기 {nf}개 · 문장 {ref["n"]}'); print(ref); sys.exit()
-    me = stats(sentences(open(sys.argv[1], encoding='utf-8').read()))
+    raw = open(sys.argv[1], encoding='utf-8').read()
+    if os.path.basename(sys.argv[1]).startswith('script') and re.search(r'^- ', raw, flags=re.M):
+        raw = '\n'.join(l[2:] for l in raw.splitlines() if l.startswith('- '))   # 롱폼 대본은 말 줄('- ')만 — 머리 메모·자막·화면 줄이 '같은 끝맺음 연속'을 잘못 걸던 것(12/2 editor, MD-1)
+    me = stats(sentences(raw))
     print(f'기준(사람 채널 받아쓰기 {nf}개, 문장 {ref["n"]}) vs 이 대본(문장 {me["n"]})')
     print(f'  문장 길이 중앙: 기준 {ref["len_med"]} · 우리 {me["len_med"]}  (상위 10%: {ref["len_p90"]} · {me["len_p90"]})')
     print(f'  질문 문장 비율: 기준 {ref["q"]}% · 우리 {me["q"]}%')

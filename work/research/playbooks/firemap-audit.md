@@ -78,3 +78,4 @@
 - 2026-11-27: 국내 ETF 종가 대조는 m.stock.naver.com/api/stock/<코드>/price(공식 일별 종가)로 — fchart siseJson은 분배 반영 수정주가라 과거·최근 값 모두 원값과 다르다(TIGER 11/25 14,820 vs 실제 14,850). 대조 자료가 계산과 다르면 자료 쪽 성격(수정주가?)부터 의심한다.
 - 2026-11-30: 클라우드 루틴 상태는 RemoteTrigger list/get(enabled·updated_at)으로 실물 확인 — 회의 '켜짐' 문장을 옮기지 않는다. 파이어맵 DB는 프로젝트 고정 커넥터(Supabase-Firemap, project_id 칸 없는 쪽)로 select만 — project_id 받는 Supabase 커넥터는 다른 프로젝트라 권한 오류. 감사 회차가 이틀 빠지면 범위를 마지막 audit 커밋 시각부터 잡는다.
 - 2026-11-30 21시: 네이버 블로그 RSS 맨 위 pubDate는 채널 빌드 시각일 수 있다 — <item> 안 pubDate로 새 글을 센다(11/21 오보와 같은 함정). 계산 파일 표지 날짜와 파일 시각이 다르면 숫자부터 대조하고 표지는 참고로만 적는다.
+- 2026-12-01: 원격 루틴은 상태가 바뀔 수 있다 — 회차마다 RemoteTrigger get + git log --grep='[auto]' 최근 2일을 같이 본다. ETF·지수 종가 1차 대조는 야후 v8 chart(period1/period2) 원값으로 빠르게.

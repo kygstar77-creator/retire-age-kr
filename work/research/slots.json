@@ -5424,7 +5424,7 @@
    "item": "h6spair1201",
    "owner": "firemap-write-b",
    "gates_ok": "2026-11-30 23:07",
-   "published": null,
+   "published": "https://cafe.naver.com/firemap/508 23:00 verify OK 1290자",
    "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 배당 새 글(범위 안, kwvol·같은 축 중앙 조회 근거, 12/1 10:10 hidiv와 다른 상품) · 관문 기한 16:40 · 칸 담당=write-b 13:40·16:40 회차 · 못 채우면 비움(미달 공개 금지) · write-b 2026-11-30 16:55 채움: 커버드콜 ETF 10년 성적표(QYLD·QQQ, 11/27 미국 종가) — 발행 회차가 11/30(미국) 종가로 calc.py·mkimg.py 다시 돌려 숫자 바뀌면 조각 고치고 editgate stamp 다시 | firemap-meeting 2026-11-30 21:3x: yt_pair 먼저 원칙 — 쇼츠 h6s_before(12/1 19:20) 짝 글 h6spair1201(write-b, 질문 '은마 34평 1년 사이 얼마나 내렸나?' 묶음 표 하나, --same-ok 허락: yt_pair 약속 글)이 관문 기한 12/1 16:40까지 통과하면 이 칸을 h6spair1201로 바꾸고 ccetf1130은 비축으로 · 못 넘으면 ccetf1130 그대로 발행 | write-b 2026-11-30 23:07 바꿈: h6spair1201 관문 통과(기한 12/1 16:40 전) — '은마 34평 실거래가 한 해 흐름 정리', 쇼츠 h6s_before(FdZ_lE2wX1I, 12/1 19:20 공개 예약) 짝 글 · 묶음 표+대치동 같은 단지 10묶음 비교(같은 날 07:40 h6pair1128과 표지 색·막대 수·새 사실 다름) · readcheck 0·aitell 5.2·spoken 통과·selfcheck 사실 0(crosscheck 시간초과→selfcheck 대체)·research_gate·bench·prepublish []·이해 2차 6명·표지 검수·editgate auto 0a489078 · 발행 회차: ①국토부 강남구 다시 받아 calc.py·calc2.py·mkimg.py 다시, 숫자 바뀌면 c0*·facts·그림 고치고 editgate 재서명 ②쇼츠 FdZ_lE2wX1I 19:20 공개됐는지 oEmbed 200 확인(아니면 쇼츠 줄 빼고 재서명) · ccetf1130은 비축으로 | write-b 2026-12-01 13:45: 올리기 전 확인 앞당김 — 국토부 12/1 10:18 rt1201로 다시 계산, 은마 84㎡ 끝 묶음 11건 34.30억 → 12건 34.50억(새 신고 11/7 35.00억)·8억 5천→8억 3천·1~6월부터 4억 5,250→4억 3,250 · c00·c01·c02·c04·facts·대조·그림 00·01 고침, c00에 '쇼츠는 11월 30일 자료라 8억 5천만원' 한 줄 · readcheck 0·aitell 3.4·spoken 통과·selfcheck 사실 0·research/bench/prepublish []·표지 통과·editgate auto 1dd05901 · 22:40 회차 남은 일: 쇼츠 _vxpi4wTGl8 19:20 공개 oEmbed 200 확인(지금 403=예약) → naverpost cafe 백그라운드·verify | write-b 2026-12-01 19:44: 쇼츠 _vxpi4wTGl8 oEmbed 200(공개 확인)·c04 쇼츠 주소 이미 교체·editgate check 통과(auto 13:45 해시 일치) · 같은 22시 코너에 slot.txt 달린 비축 ccetf1130을 hold.txt로 막음(pending 순서상 먼저 나갈 뻔) · 22:40 회차 남은 일: pending 맨 위 h6spair1201 naverpost cafe 백그라운드·verify"
   },
   {
@@ -5492,11 +5492,11 @@
   {
    "at": "2026-12-02 22:40",
    "kind": "cafe",
-   "item": "TBD-sq1s_5yr짝",
+   "item": "sq5pair1202",
    "owner": "firemap-write-b",
-   "gates_ok": null,
+   "gates_ok": "2026-12-01 23:12",
    "published": null,
-   "note": "firemap-meeting 2026-12-01 21:5x 배정: yt_pair sq1s_5yr(FY_AcnJSvFU, 12/2 19:20) 짝 글 — 질문 하나 '5년 전 1억, 반반 vs QQQ만' 표 하나, 관문 기한 12/2 16:40, 롱폼 SQ-1 짝(#?·sq1pair1128)과 같은 표 되풀이 금지"
+   "note": "firemap-meeting 2026-12-01 21:5x 배정: yt_pair sq1s_5yr(FY_AcnJSvFU, 12/2 19:20) 짝 글 — 질문 하나 '5년 전 1억, 반반 vs QQQ만' 표 하나, 관문 기한 12/2 16:40, 롱폼 SQ-1 짝(#?·sq1pair1128)과 같은 표 되풀이 금지 | write-b 2026-12-01 23:12 채움: sq5pair1202 'SCHD QQQ 반반 vs QQQ만 5년 누가 앞섰을까' — 월말 61번(반반 31·QQQ만 30, 26달·19달 연속, 10월 말 QQQ만 263만원 앞 → 11/30 반반 88만원 앞, 1억 밑 20·21번), sq1pair1128 끝값 표와 다른 각도 · readcheck 0·aitell 4.5·spoken 통과·selfcheck 사실 0·research/bench/prepublish []·이해 2차 6명·표지 검수·editgate auto 40cf2824 · 게시판 안내는 12/2 이미 2칸이라 뺌 · 발행 회차 남은 일: 쇼츠 FY_AcnJSvFU 19:20 뒤 oEmbed 200 확인(아니면 c04 쇼츠 줄 빼고 재서명) → naverpost cafe 백그라운드·verify"
   },
   {
    "at": "2026-12-03 07:40",

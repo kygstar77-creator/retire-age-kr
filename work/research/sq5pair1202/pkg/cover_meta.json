@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "야후 파이낸스 QQQ·SCHD 수정 종가 월말 61번 — calc_out_1201.txt, 파이어맵 직접 계산",
+ "made_at": "2026-12-01",
+ "by": "research/sq5pair1202/mkimg.py",
+ "out": "img/00.png",
+ "topic": "SCHD QQQ 반반 vs QQQ만",
+ "num": "반반이 앞선 달 31번, QQQ만 30번",
+ "topic_px": 44,
+ "num_px": 40,
+ "follows": "경쟁 1위 표지(bench.md) 계산 차트 꼴 → 두 줄 선 그래프, 짝 쇼츠와 같은 질문"
+}

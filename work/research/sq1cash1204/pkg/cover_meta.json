@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "QQQ 나스닥 배당 API·SCHD 분배 집계 2곳(최근 4회) ÷ Yahoo 11/30 종가 × 1억 — calc2_out_1201.txt, 파이어맵 직접 계산",
+ "made_at": "2026-12-01",
+ "by": "research/sq1cash1204/mkimg.py",
+ "out": "img/00.png",
+ "topic": "SCHD QQQ 반반, 1억이면",
+ "num": "반반이면 약 172만원",
+ "topic_px": 50,
+ "num_px": 44,
+ "follows": "경쟁 글 표지(bench.md) 숫자 카드·표 꼴 → 세 막대 차트, 짝 쇼츠와 같은 질문"
+}

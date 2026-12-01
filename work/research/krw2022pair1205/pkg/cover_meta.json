@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "야후 파이낸스 QQQ·133690.KS·304940.KS 월말 수정종가(네이버 증권 월봉 대조) × 한국은행 ECOS 731Y001 월말 매매기준율 — calc_out_1202.txt, 파이어맵 직접 계산",
+ "made_at": "2026-12-02",
+ "by": "research/krw2022pair1205/mkimg.py",
+ "out": "img/00.png",
+ "topic": "2022년 나스닥100, 원화로는",
+ "num": "환헤지형이 가장 많이 빠졌어요",
+ "topic_px": 46,
+ "num_px": 40,
+ "follows": "경쟁 글 표지(bench.md) 비교 표·막대 꼴 → 네 막대 차트, 짝 쇼츠와 같은 2022년 질문"
+}

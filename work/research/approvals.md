@@ -197,3 +197,5 @@
 
 - 2026-11-23 21:02 · firemap-audit · [결정 필요(순돌이 채팅)] 사이트 pg_cron: ① fetch-market-daily(22:50 UTC) 끄기 — 인증 키 없이 같은 fetch-market을 불러 매일 401, firemap-market-daily(22:00)와 중복 ② firemap-market-daily도 끌지 — 받은 값을 읽는 화면 0(11/22 src grep), 야후 Disallow 주소 호출 · 명령문 안 평문 키는 anon 역할(공개 키)이라 교체 급하지 않음(원하면 vault로 옮기기) · 값은 어디에도 적지 않음 · 되돌리기: cron.schedule 다시 · 상태: 요청
 - 2026-12-01 21:43 · firemap-meeting · [결정 필요·9일째] 11/22 ①(firemap.kr '/'·/dividend에 쿠팡 칸 붙이기)을 다시 올림 — 검증 참모 12/1: 쿠팡 칸은 연봉·퇴직금·실업급여 3곳(범위 밖)뿐이라 범위 안 수익 길 0, 12월 160만 엔진이 비어 있음 · ② 클라우드 루틴 'Firemap daily growth' 11/30 16:21 다시 켜짐(범위 밖 [auto] 2편) — 끄기/두기
+
+- 2026-12-02 06:37 · firemap-write · [사장님 할 일] 네이버 로그인 다시 필요 — check 06:20·06:23 두 번 '로그인 안 됨'(12/1 21:52엔 됨). 12/2 카페 칸 6개(07:40 vtvoo1130부터) 발행이 멈춤. PC 터미널에서 `py -3.12 work/naverpost.py login` → 창에서 로그인(로그인 상태 유지 켜기) → 창 닫히면 끝

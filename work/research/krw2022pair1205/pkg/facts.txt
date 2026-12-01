@@ -1,0 +1,28 @@
+[오늘 찾은 것]
+- 2026-12-02 한국은행 ECOS 731Y001 원/달러 매매기준율 일별 3,742행(2011-10-04~2026-12-01, 12/1 1,333.7원) — raw/ecos_usdkrw_1202.json (fetch.py)
+- 2026-12-02 야후 파이낸스 chart API 월봉 수정종가 QQQ·133690.KS(TIGER 미국나스닥100)·304940.KS(KODEX 미국나스닥100선물(H)) — raw/*_1mo_1202.json
+- 2026-12-02 네이버 증권 siseJson 월봉 종가 133690 85,430→59,385(-30.5%)·304940 20,747→13,196(-36.4%) (2021-12-30→2022-12-29) — 야후 값과 같음, raw/naver_*_month.txt
+- 2026-12-02 toprank '나스닥100 환헤지 환노출' 블로그 상위 8 — 전부 최근 1년(2026) 비교, 2022년·회복 기간·15년 해마다를 다룬 글 0편 (toprank.txt)
+- 2026-12-02 WebSearch '원달러 환율 12월 1일 2026'·'QQQ November 2026' — 2026년 12월 1일 마감 기사·11월 QQQ 월간 자료 못 찾음(옛 해 자료만) → 숫자는 ECOS·야후 원자료만 씀
+- 2026-12-02 우리 카페 #505(12/1, krndx1129) '국내상장 나스닥100 환노출형은 왜 올해 마이너스일까?' — 올해 구간은 거기서 다룸, 이 글은 2022년·회복·15년
+
+[사실표] (모두 calc_out_1202.txt — 월말 수정종가 × 월말 매매기준율, 세금·환전 수수료 빼지 않음)
+1. QQQ 2021-12말→2022-12말 달러 -32.6% · 원화 -27.9% · 환율 1,185.5→1,267.3원(+6.9%)
+2. 1억 × (1-0.279) = 7,210만원
+3. 2022 TIGER 미국나스닥100(환노출) -30.5% · KODEX 미국나스닥100선물(H) -36.4% (야후·네이버 같음)
+4. H - QQQ원화 = -8.5%p · H - QQQ달러 = -3.8%p · TIGER - QQQ원화 = -2.6%p
+5. 국내 2022 마지막 거래일 12/29, 미국 12/30 (네이버 월봉 날짜·ECOS 20221230)
+6. 2021-12말 수준 회복(월말): QQQ 원화 2023-06 · TIGER 2023-06 · QQQ 달러 2023-12 · KODEX(H) 2024-02
+7. 2026-11말 / 2021-12말: QQQ 원화 +90.5% · QQQ 달러 +68.4% · TIGER +85.4% · KODEX(H) +41.3%
+8. 2012~2026(11월까지) 15번 중 환율 내린 해 6번(2012·2013·2017·2020·2025·2026), 6번 모두 원화 < 달러, 그 6번 QQQ 달러 모두 플러스
+9. 2017 달러 +32.7% · 환율 -11.3% · 원화 +17.6%
+10. 2026(11월까지) 달러 +6.3% · 환율 1,434.9→1,341.1(-6.5%) · 원화 -0.6%
+11. QQQ 달러 마이너스 해 2018(-0.1%, 원화 +4.2%)·2022(-32.6%, 원화 -27.9%), 두 해 환율 +4.4%·+6.9%
+12. 2023 환율 +1.7%(1,267.3→1,289.4)
+
+[출처]
+- 한국은행 ECOS 731Y001 https://ecos.bok.or.kr/
+- 야후 파이낸스 https://query1.finance.yahoo.com/v8/finance/chart/QQQ · https://query1.finance.yahoo.com/v8/finance/chart/133690.KS · https://query1.finance.yahoo.com/v8/finance/chart/304940.KS
+- 네이버 증권 https://api.finance.naver.com/siseJson.naver?symbol=133690&requestType=1&startTime=20211201&endTime=20230131&timeframe=month · https://api.finance.naver.com/siseJson.naver?symbol=304940&requestType=1&startTime=20211201&endTime=20230131&timeframe=month
+- 미래에셋자산운용 TIGER 미국나스닥100 https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7133690008
+- 삼성자산운용 KODEX 미국나스닥100선물(H) https://www.samsungfund.com/etf/product/view.do?id=2ETF52

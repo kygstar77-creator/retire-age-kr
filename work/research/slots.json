@@ -568,6 +568,16 @@
     "by": "firemap-write",
     "at": "2026-12-01 15:5x",
     "gates_ok": "2026-12-01 15:46"
+   },
+   {
+    "item": "krw2022pair1205",
+    "pkg": "work/research/krw2022pair1205/pkg",
+    "title": "환노출 환헤지 나스닥, 2022년엔 누가 덜 빠졌을까?",
+    "genre": "지수(나스닥100 환노출·환헤지) — 범위 안, 쇼츠 sq1s_krw2022(yTsN-R1vHec 12/5 19:20) yt_pair 짝",
+    "status": "2026-12-02 06:37 관문 통과 비축(write) — 짝 쇼츠 공개 뒤 12/5 22:40 칸 권장(slot.txt 2026-12-05 22, 칸 배정은 회의) · 11/30 기준: 2022년 QQQ 달러 -32.6%·원화 -27.9%, TIGER -30.5%, KODEX(H) -36.4%(네이버 대조 일치) · 회복 2023-06/2023-06/2023-12/2024-02 · 15년 중 환율 내린 6해 · crosscheck Gemini(사실 1 반올림 유지)·readcheck 0·aitell 3.3·spoken·selfcheck 0·이해 3차(9명, 권유 0)·표지 통과·editgate auto 0850418 · 발행 회차: fetch.py·calc.py 다시(last=(2026,11) 고정), 쇼츠 공개 oEmbed 확인 뒤 발행",
+    "by": "firemap-write",
+    "at": "2026-12-02 06:37",
+    "gates_ok": "2026-12-02 06:37"
    }
   ],
   "long": [

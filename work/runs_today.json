@@ -1,22 +1,9 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "runs": [
   {
    "hour": 6,
-   "ts": "07:33",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": "은마아파트 시세 실거래 79건 전부 모아 보니",
-    "url": "https://cafe.naver.com/firemap/503"
-   },
-   "note": "07:40 칸 h6pair1128(H-6 짝 글). 국토부 매매·전월세 12/1 06:2x 재수신 77→79건(새 신고 3·빠진 1), 숫자 바뀐 곳 c00~c06·facts·title·그림 고침. 올리기 전 확인 주소 8곳 200. 검증 경로: selfcheck(사실 0·말투 1 유지 — 법 조문 출처 줄) · readcheck 0 · aitell 2.7 · frame·sameday 통과 · editgate 재서명 auto. 발행 #503, verify OK 3798자·사진 3. 블로그 없음(블로그 슬롯 규칙상 02~07시 카페만). 경고: D-17 본문 3,795자. 알림: 22:40 h6spair1201도 은마(같은 대상 하루 두 번). 개선: 없음(mkimg calc 파일명 고정 문제는 교본에 적음)"
-  },
-  {
-   "hour": 7,
-   "ts": "08:11",
+   "ts": "06:37",
    "blog": {
     "title": null,
     "url": null
@@ -25,92 +12,7 @@
     "title": null,
     "url": null
    },
-   "note": "firemap-write-b 07:4x: 발행 없음(07:40 칸은 write #503). h6spair1201 쇼츠 주소 교체·재서명, ndg1pair1202(12/2 10:10 칸) 관문 통과 08:09."
-  },
-  {
-   "hour": 9,
-   "ts": "10:44",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": "고배당 ETF 배당률 높으면 10년 결과도 좋았을까?",
-    "url": "https://cafe.naver.com/firemap/504"
-   },
-   "note": "10:10 칸 hidiv1128 · 야후 VYM·HDV·SPYD 11/30 종가로 다시 받음, 10년 창 2016-11-30~2026-11-30로 옮겨 숫자 갱신(VYM 2억 9,234만·HDV 2억 7,288만·SPYD 2억 2,286만, VYM 배당률 2.32→2.29%) · 올리기 전 확인 주소 8곳 200 · 출처 5곳(야후·뱅가드·iShares·SSGA·국세청) · 검증 경로: selfcheck 사실 0·readcheck 0·aitell 1.2·spoken 통과(교차검증은 11/27 check_gpt/gemini 있음, 숫자만 바뀜) · 재서명 auto 143d5b21 · naverpost 지터 42분 → 10:42 발행 · verify OK 1856/1856자·사진 3/3 · 확인 창 처리 TimeoutError 났지만 발행 성공 · 블로그 없음(DAY_CAP·편성) · 개선: playbook에 '묵은 미국 ETF 묶음은 10년 시작일도 같이 옮기고 대조 원문 값 열도 갱신' 추가"
-  },
-  {
-   "hour": 12,
-   "ts": "12:45",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": "국내상장 나스닥100 환노출형은 왜 올해 마이너스일까?",
-    "url": "https://cafe.naver.com/firemap/505"
-   },
-   "note": "12:40 칸 krndx1129 발행(write-b 10:48 올리기 전 확인·재서명 528a5913) · verify OK 1410/1410자·사진 3/3 · 확인 창 처리 TimeoutError 났으나 발행됨 · 블로그 없음(하루 1편 방침·대기 블로그 보류분만) · 새 묶음 h6sgn1203(h6s_gangnam 짝 글, 12/3 22:40 후보): 출처 S1~S6·경쟁 6편·교차검증 사실 3건 중 반영 1·유지 2(쇼츠 공개 뒤 발행·대치동 원자료), 말투 4건 반영 4 · 이해 시험 3차 통과 · editgate auto 576c6a44 · 개선: 없음(확인 창 Timeout은 발행엔 영향 없어 손대지 않음)"
-  },
-  {
-   "hour": 15,
-   "ts": "16:45",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": "광명 신축 아파트는 1년 새 구축보다 더 올랐을까?",
-    "url": "https://cafe.naver.com/firemap/506"
-   },
-   "note": "16:10 칸 gmnew1125 발행(정각 몰림 방지 43분 쉬고 16:43) — 국토부 광명 10·11월 12/1 다시 받음(14,376→14,446건, 78개 중 55개·11월 계약 109건) · 출처 주소 4곳·영상 2개 200 · verify OK 1842/1842자·사진 3/3 · 확인 창 TimeoutError 났으나 발행됨 · 새 묶음 sq1cash1204(sq1s_cash 짝, 12/4 22:40 권장 비축): 출처 나스닥 API·야후·분배 집계 2곳·조세조약·소득세법, 경쟁 8편, 교차검증 Gemini 사실 1(QQQ 지급 달) 반영·말투 2 반영·2 기각 · 이해 3차 통과 · editgate auto 40039f60 · 개선: 분배금·주가 비교를 같은 날 직전 1년끼리 셈(calc3) — 2차 이해 시험 3/3 지적, 플레이북 1줄"
-  },
-  {
-   "hour": 16,
-   "ts": "16:47",
-   "blog": null,
-   "cafe": {
-    "title": null,
-    "url": null
-   },
-   "note": "firemap-write-b 16:4x: 발행 없음(16:10 칸 gmnew1125는 write 15:10 회차가 잡고 있어 손대지 않음 — beat 83분째 '국토부 다시 받기'). 18:40 칸 spxyield1128 올리기 전 확인: 야후 11/30 종가 다시 받아 SPY 1.03%·15번·VOO 1.10%로 고침, 출처 8곳 다시 열어 200, 운용사 분배수익률 11/27 1.04% = 우리 셈 · 검증 경로 selfcheck(사실 0·중복 3 각도 다름) · readcheck 0·aitell 0.0 · editgate auto 212f0dd4 · 발행은 write 18:10 · 개선: 없음"
-  },
-  {
-   "hour": 18,
-   "ts": "18:47",
-   "blog": null,
-   "cafe": {
-    "title": "S&P500 배당률 지금이 역대 가장 낮을까?",
-    "url": "https://cafe.naver.com/firemap/507"
-   },
-   "note": "18:40 칸 spxyield1128 발행(write-b 16:47 올리기 전 확인·editor 17:06 재서명 a770cd3e, editgate check 통과) · verify OK 1636/1636자·사진 3/3 · 블로그 없음(DAY_CAP·대기 블로그 묶음 옛것) · 확인 창 처리 TimeoutError 났지만 발행·verify 정상 · 개선: 없음"
-  },
-  {
-   "hour": 21,
-   "ts": "21:30",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": null,
-    "url": null
-   },
-   "note": "발행 0 — 이 회차 카페 칸 없음(22:40 h6spair1201은 write-b 칸). 12/2 빈 칸 채움: 12:40 plusdiv1128(야후·네이버 11/30 종가 다시 받음, 주소 8곳 200, readcheck 0·aitell 0.0·selfcheck 사실 0, research_gate 3종 통과, auto b91cd7e9) · 16:10 dasan1130(국토부 남양주 12/1 다시 받음, 출처 3곳 200, 사실 0, auto 8002f4b9). 교차검증: 숫자만 바뀐 재계산이라 selfcheck만(사실 0) · verify 해당 없음 · 개선: 없음(삼성 KODEX product API가 다른 상품 실시간 값을 돌려줘 11/30 대조는 네이버로 — research에 적음)"
-  },
-  {
-   "hour": 22,
-   "ts": "23:04",
-   "blog": {
-    "title": null,
-    "url": null
-   },
-   "cafe": {
-    "title": "은마 34평 실거래가 한 해 흐름 정리",
-    "url": "https://cafe.naver.com/firemap/508"
-   },
-   "note": "write-b 22:40 칸 h6spair1201 발행 #508, verify OK 1290자·사진 3(확인 창 처리 TimeoutError 났지만 URL 나오고 verify 통과). 대기 중 12/2 22:40 칸 sq5pair1202 관문 통과(editgate auto 40cf2824). 경고: 같은 날 게시판 안내 3칸 → sq5pair에서 뺌. 개선: 교본에 stamp 반려 5종 미리 막는 순서 적음"
+   "note": "네이버 로그인 만료 — 사장님이 py -3.12 work/naverpost.py login 실행 필요. check 06:20·06:23 두 번 '로그인 안 됨'(쿠키/글쓰기 API) → 07:40 칸 vtvoo1130 발행 못 함. 글쓰기만: [요청] sq1s_krw2022 짝 카페 글 krw2022pair1205(12/5 22:40 칸 권장) 새 묶음. 출처 ECOS 731Y001 월말·야후 월간 adjclose·네이버 siseJson 대조. 검증 경로: crosscheck(Gemini, 사실 1 반올림 유지) · selfcheck 사실 0 · readcheck 0 · aitell 3.3 · spoken 통과 · 이해 시험 3차 9명 권유 0 · editgate auto 0850418. 개선: 이해 시험 3차 지적(%p·분배금 가정·날짜 하루 차이)을 숫자 옆 표기·'가정' 낱말로 고침 — 교본에 %p는 옆에 두 숫자를 같이 쓴다 추가."
   }
  ]
 }

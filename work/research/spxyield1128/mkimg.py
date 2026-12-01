@@ -1,5 +1,5 @@
 # spxyield1128 그림 — 00 표지(SPY 1년 배당수익률 1994~2026 선), 01 주가·배당금 늘어난 배(10·20·30년), 02 해마다 배당 합(줄어든 해 주황).
-# 숫자는 raw/SPY.json(야후, 11/25 종가까지)에서 calc.py와 같은 셈으로 다시 뽑는다 — 발행 회차가 fetch.py 다시 돌리면 이 파일만 다시 돌리면 됨.
+# 숫자는 raw/SPY.json(야후, 12/1 받음·11/30 종가까지)에서 calc.py와 같은 셈으로 다시 뽑는다 — 발행 회차가 fetch.py 다시 돌리면 이 파일만 다시 돌리면 됨.
 import os, json, glob, datetime as dt
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -48,7 +48,7 @@ ax.grid(axis='y', color='#1F5554', lw=1)
 fig.text(0.07, 0.085, '배당금은 늘었는데 주가가 더 올라서', fontproperties=Bs(28), color='white')
 fig.text(0.07, 0.035, f'{ES} 종가 · SPY 지난 1년 배당 ÷ 주가 · 달마다 마지막 날', fontsize=17, color='#A7F3D0')
 fig.savefig('pkg/img/00.png', dpi=100, facecolor=fig.get_facecolor()); plt.close(fig)
-json.dump({'type': 'chart', 'source': f'야후 파이낸스 chart API SPY 일별 종가·배당 events(11/27 받음)로 1994-01~{last[0]} 달마다 지난 1년 배당수익률 직접 계산, calc_out.txt · 지금 값은 스테이트스트리트 SPY 분배수익률 1.06%와 같음',
+json.dump({'type': 'chart', 'source': f'야후 파이낸스 chart API SPY 일별 종가·배당 events(12/1 받음, 11/30 종가까지)로 1994-01~{last[0]} 달마다 지난 1년 배당수익률 직접 계산, calc_out.txt · 11/27 값 1.04%는 스테이트스트리트 SPY 분배수익률(11/27 기준) 1.04%와 같음',
            'made_at': str(dt.date.today()), 'by': 'research/spxyield1128/mkimg.py', 'out': 'img/00.png', 'topic': 'S&P500 배당률 33년',
            'num': f'지금 {cur:.2f}% · 2000년 8월 {mn[1]:.2f}% · 2009년 2월 {mx[1]:.2f}%', 'topic_px': 50, 'num_px': 30,
            'follows': '경쟁 2 donview 표지(S&P500 수익률 글자 카드) + 경쟁 5 hwakseye1(댓글 76) 첫 줄 SPY 분배율 숫자 + hidiv1128 큰 숫자 차트'},

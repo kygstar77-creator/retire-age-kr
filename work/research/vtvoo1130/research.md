@@ -54,33 +54,35 @@
 ## 한계
 - 첫 거래일 2008-06-26 종가에 소수 주까지 산 것으로 침(실제 1주 단위·매매 수수료 뺌) · 배당은 배당락일 종가로 다시 삼(adjclose)
 - 본문 금액은 달러 기준(원화 환산은 ※ 한 줄, 두 날 종가 환율만 씀·환전 수수료 뺌) · 세금 뺌(미국 원천징수·국내 양도세) — 실제 손에 쥔 돈은 더 적음
-- 지난 18년 결과일 뿐, 앞으로를 말하지 않음 · 11/27 이후 값 바뀜
+- 지난 18년 결과일 뿐, 앞으로를 말하지 않음 · 12/1 이후 값 바뀜
 - 국내 상장 '한국판 VT'·S&P500 ETF(원화·세후)는 안 다룸
 - 2002~07 비교는 VT가 없어 EFA(미국 밖 선진국만, 신흥국 빠짐)로 셈
 
 ## 대조
 | 글 값 | 원문 값 | 출처 |
 |---|---|---|
-| 1억원 → VT 4억 4,448만 · SPY 7억 9,150만원 | 44,448 · 79,150만 | S5 calc_out.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/VT · https://query1.finance.yahoo.com/v8/finance/chart/SPY |
-| 5년 구간 3,380번 모두 S&P500 | 3,380 중 VT 0 | S5 calc_out.txt |
-| VOO 나온 뒤 VT 5억 289만 · VOO 8억 7,994만원 | 50,289 · 87,994만 | S5 calc2_out.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/VOO |
-| 10월 말 기준 VT 12.36% 똑같이 · VOO 15.40%와 0.01%p 차이 | 12.36 vs 12.36 · 15.41 vs 15.40 | S5 calc2_out.txt · S1 https://investor.vanguard.com/vmf/api/VT/performance · S2 https://investor.vanguard.com/vmf/api/VOO/performance |
+| 1억원 → VT 4억 5,061만 · SPY 8억 316만원 | 45,061 · 80,316만 | S5 calc_out_1202.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/VT · https://query1.finance.yahoo.com/v8/finance/chart/SPY |
+| 5년 구간 3,383번 모두 S&P500 | 3,383 중 VT 0 | S5 calc_out_1202.txt |
+| VOO 나온 뒤 VT 5억 982만 · VOO 8억 9,248만원 | 50,982 · 89,248만 | S5 calc2_out_1202.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/VOO |
+| 11월 말 기준 VT 11.91% vs 뱅가드 11.92% · VOO 14.62% vs 14.64% | 11.91 vs 11.92 · 14.62 vs 14.64 | S5 calc2_out_1202.txt · S1 https://investor.vanguard.com/vmf/api/VT/performance · S2 https://investor.vanguard.com/vmf/api/VOO/performance |
 | 1만 143개 종목 · 미국 63.0 · 일본 5.9 · 대만 3.2 · 영국 3.2 · 한국 2.1% | 10,143 · 63.0·5.9·3.2·3.2·2.1 | S1 https://investor.vanguard.com/vmf/api/VT/portfolio-holding/stock · https://investor.vanguard.com/vmf/api/VT/diversification |
-| VEU 2억 5,210만원 | 25,210만 | S5 calc_out.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/VEU |
+| VEU 2억 5,592만원 | 25,592만 | S5 calc_out_1202.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/VEU |
 | 17해 중 5해 · 2009 32.7/26.4 · 2012 17.1/16.0 · 2017 24.5/21.7 · 2022 -18.0/-18.2 · 2025 22.4/17.7 | 같음 | S5 calc_out.txt |
 | 차이 많아야 6.3%p · 8%p 넘게 뒤진 해 다섯 번 | 2011 -7.5/1.9 · 2013 22.9/32.3 · 2014 3.7/13.5 · 2021 18.3/28.7 · 2024 16.5/24.9 | S5 calc_out.txt |
 | 2009년 3월 9일 바닥 VT 50.3% · SPY 47.2% | -50.3 · -47.2 | S5 calc_out.txt |
 | 2002~2007 EFA 2억 2,006만원 | 22,006만 · SPY 14,056만 | S5 calc2_out.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/EFA |
 | 보수 VT 0.06% · VOO 0.03% | 0.0600 · 0.0300 | S1 https://investor.vanguard.com/vmf/api/VT/profile · S2 https://investor.vanguard.com/vmf/api/VOO/profile |
-| 배당 VT 1.61% · VOO 1.11% | 2.413÷150.18 · 7.428÷669.79 | S5 calc3_out.txt · S4 https://api.stock.naver.com/stock/VT/price · https://api.stock.naver.com/stock/VOO/price |
-| 원화 VT 5억 7,360만 · SPY 10억 2,142만 · 환율 1,041원 → 1,344원 | 1,041.10 · 1,343.53 · 1.2905배 | S5 calc5_out.txt · https://query1.finance.yahoo.com/v8/finance/chart/KRW=X |
-| 그림 끝: 최근 고점보다 SPY 6.5% · VT 7.3% 낮음 | SPY 2026-10-06 779.09→728.32 · VT 2026-08-13 161.97→150.18 | S5 calc4_out.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/SPY · https://query1.finance.yahoo.com/v8/finance/chart/VT |
+| 배당 VT 1.58% · VOO 1.09% | 2.413÷152.25 · 7.428÷679.33 | S5 calc3_out_1202.txt · S4 https://api.stock.naver.com/stock/VT/price · https://api.stock.naver.com/stock/VOO/price |
+| 원화 VT 5억 7,442만 · SPY 10억 2,383만 · 환율 1,041원 → 1,327원 | 1,041.10 · 1,327.15 · 1.2748배 | S5 calc5_out_1202.txt · https://query1.finance.yahoo.com/v8/finance/chart/KRW=X |
+| 그림 끝: 최근 고점보다 SPY 5.1% · VT 6.0% 낮음 | SPY 2026-10-06 779.09→739.05 · VT 2026-08-13 161.97→152.25 | S5 calc4_out_1202.txt · S3 https://query1.finance.yahoo.com/v8/finance/chart/SPY · https://query1.finance.yahoo.com/v8/finance/chart/VT |
 
 # 올리기 전 확인
-- 확인일: 2026-11-30 17:3x (write-b) — 비축, 발행일 미정. 발행 회차가 그날 다시 열면 이 칸을 고침
-- 기준일: 2026-11-27 미국 종가(11/30 한국 오후엔 미국 11/30 장 전)
+- 확인일: 2026-12-02 07:47 (write-b) — 07:40 칸 회차. 대조 칸 주소 15곳(야후 VT·SPY·VOO·VEU·EFA·KRW=X, 뱅가드 VT profile·diversification·portfolio-holding·performance, VOO profile·performance, 네이버 VT·VOO·SPY) 다시 열어 모두 200
+- 기준일: 2026-12-01 미국 종가(네이버페이 증권 VT 152.25·SPY 739.05·VOO 679.33 = 야후와 같음)
+- 바뀐 것: 1억원 VT 4억 4,448만→4억 5,061만 · SPY 7억 9,150만→8억 316만 · VOO 뒤 VT 5억 289만→5억 982만 · VOO 8억 7,994만→8억 9,248만 · VEU 2억 5,210만→2억 5,592만 · 5년 구간 3,380→3,383번(여전히 VT 0) · 최근 고점 대비 SPY -6.5→-5.1% · VT -7.3→-6.0% · 배당 VT 1.61→1.58% · VOO 1.11→1.09% · 환율 1,344→1,327원 · 원화 VT 5억 7,360만→5억 7,442만 · SPY 10억 2,142만→10억 2,383만 · 뱅가드 10년 연평균 기준일 10/31→11/30(VT 12.36→11.92 · VOO 15.40→14.64), 같은 기간 우리 계산 11.91·14.62로 다시 대조 · 나라별 비중·종목 수(10/31)·보수는 같음 · 그림 00·01·02 다시 그림(mkimg.py assert 4.5061·8.0316)
+- 새로 찾은 것: 뱅가드 performance가 월말(11/30)로 바뀌어 대조 문장도 따라 바꿈 — 비축 글이 '10년 수익률 대조' 문장을 쓰면 월이 바뀔 때마다 기준일 확인 필요
+- (이전) 확인일: 2026-11-30 17:3x (write-b) · 기준일 2026-11-27 미국 종가
 - 다시 연 주소: https://query1.finance.yahoo.com/v8/finance/chart/VT · https://query1.finance.yahoo.com/v8/finance/chart/SPY · https://query1.finance.yahoo.com/v8/finance/chart/VOO · https://investor.vanguard.com/vmf/api/VT/profile · https://investor.vanguard.com/vmf/api/VT/diversification · https://investor.vanguard.com/vmf/api/VOO/profile · https://api.stock.naver.com/stock/VT/price · https://api.stock.naver.com/stock/VOO/price · https://ac.search.naver.com/nx/ac?q=vt+etf&st=100&r_format=json · https://investor.vanguard.com/vmf/api/VT/performance · https://investor.vanguard.com/vmf/api/VOO/performance · https://investor.vanguard.com/vmf/api/VT/portfolio-holding/stock · https://query1.finance.yahoo.com/v8/finance/chart/VEU · https://query1.finance.yahoo.com/v8/finance/chart/EFA · https://api.stock.naver.com/stock/SPY/price
-- 바뀐 것: 처음 계산이라 없음 — 발행 회차가 그날 마지막 종가로 다시 계산
 - 다시 연 주소(추가): https://query1.finance.yahoo.com/v8/finance/chart/KRW=X (원·달러, 이해 시험 1·2차 6명 중 5명이 원화 금액을 물어 더함)
 - 새로 찾은 것: 뱅가드 /investment-products/…/api/ 주소는 HTML만 줌 → /vmf/api/로 받음 · 네이버 해외 시세는 VT.O·VOO.K 대신 맨 티커로 받아짐
 - 조사 뒤 공표: data/release_calendar.json 해당 없음(VT·VOO 다음 분배는 12월 하순)

@@ -24,9 +24,9 @@ def ld(f):
 e, s = ld(D / "EFA_2001_2008.json"), ld(D / "SPY_2001_2008.json")
 ds = sorted(set(e) & set(s)); a = [d for d in ds if d >= "2002-01-01"][0]; b = [d for d in ds if d <= "2007-12-31"][-1]
 print(f"{a}~{b}: EFA(미국 밖 선진국) 1억→{e[b]/e[a]*1e4:,.0f}만원 · SPY 1억→{s[b]/s[a]*1e4:,.0f}만원  첫날 {ds[0]}")
-# 방법 대조: 뱅가드 공시 10년 연평균(2026-10-31 기준, 시장가 아님 NAV) vs 우리 계산(시장가 adjclose)
+# 방법 대조: 뱅가드 공시 10년 연평균(2026-11-30 기준(12/2 다시 받음), 시장가 아님 NAV) vs 우리 계산(시장가 adjclose)
 for t, s in [("VT", vt), ("VOO", voo)]:
-    ds = sorted(s); b = [d for d in ds if d <= "2026-10-31"][-1]; a = [d for d in ds if d <= "2016-10-31"][-1]
+    ds = sorted(s); b = [d for d in ds if d <= "2026-11-30"][-1]; a = [d for d in ds if d <= "2016-11-30"][-1]
     print(f"방법 대조 {t} {a}~{b} 10년 연평균 {((s[b]/s[a])**0.1-1)*100:.2f}%")
 # VOO로 5년 구간
 ds = sorted(set(vt) & set(voo)); w = n = 0

@@ -13,6 +13,17 @@
     "url": null
    },
    "note": "네이버 로그인 만료 — 사장님이 py -3.12 work/naverpost.py login 실행 필요. check 06:20·06:23 두 번 '로그인 안 됨'(쿠키/글쓰기 API) → 07:40 칸 vtvoo1130 발행 못 함. 글쓰기만: [요청] sq1s_krw2022 짝 카페 글 krw2022pair1205(12/5 22:40 칸 권장) 새 묶음. 출처 ECOS 731Y001 월말·야후 월간 adjclose·네이버 siseJson 대조. 검증 경로: crosscheck(Gemini, 사실 1 반올림 유지) · selfcheck 사실 0 · readcheck 0 · aitell 3.3 · spoken 통과 · 이해 시험 3차 9명 권유 0 · editgate auto 0850418. 개선: 이해 시험 3차 지적(%p·분배금 가정·날짜 하루 차이)을 숫자 옆 표기·'가정' 낱말로 고침 — 교본에 %p는 옆에 두 숫자를 같이 쓴다 추가."
+  },
+  {
+   "hour": 7,
+   "ts": "07:50",
+   "by": "write-b",
+   "blog": null,
+   "cafe": {
+    "title": "VT vs VOO, 5년씩 들고 있던 결과 정리",
+    "url": null
+   },
+   "note": "write-b 07:40 칸: naverpost check 07:43·07:46 '로그인 안 됨'(write 06:20·06:23에 이어 4번째) → 발행 못 함, 사장님이 PC에서 py -3.12 work/naverpost.py login 필요. 대신 칸 글 vtvoo1130 '올리기 전 확인' 12/2로 다시: 야후·네이버 12/1 미국 종가(VT 152.25·SPY 739.05·VOO 679.33 일치)로 calc 다시 → 1억 VT 4억 5,061만·SPY 8억 316만·5년 구간 3,383번 VT 0 · 뱅가드 10년 연평균이 11/30 기준(VT 11.92·VOO 14.64)으로 바뀌어 같은 기간 우리 계산 11.91·14.62로 대조 문장 바꿈 · 그림 00·01·02 다시 · 출처 15곳 200 · 검증 경로: crosscheck(Gemini) 사실 2건 유지(63% 소제목에 있음·2002~07 6개 해 맞음)·말투 1건 반영(바뀐 문장) · selfcheck 사실 0 · readcheck 0 · aitell 1.0 · spoken 통과 · research strict·bench·prepublish [] · editgate auto be035579 · pending block 없음(slot now) → 로그인 풀리면 바로 나감(12/3까지 유효). 개선: 뱅가드 10년 수익률 대조 문장은 월말마다 기준일이 바뀐다는 점 research.md에 적음."
   }
  ]
 }

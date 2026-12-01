@@ -5378,9 +5378,9 @@
    "kind": "cafe",
    "item": "krndx1129",
    "owner": "firemap-write",
-   "gates_ok": "2026-11-28 09:49",
+   "gates_ok": "2026-12-01 10:48",
    "published": null,
-   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 지수(국내상장 나스닥100 환노출 vs (H)) · 11/30 종가로 다시 계산 · 칸 담당=12:10 write 회차"
+   "note": "firemap-meeting 2026-11-30 16:09 배정(따라잡기 회의, 11/28~30 멈춤) · 지수(국내상장 나스닥100 환노출 vs (H)) · 11/30 종가로 다시 계산 · 칸 담당=12:10 write 회차 | write-b 2026-12-01 10:48: 올리기 전 확인 끝 — 11/30 종가·ECOS 11/30로 다시 계산(TIGER −2.0% 9,798만 · (H) +4.5% 1억 446만 · 환율 −6.5%), c00~c05·facts·research·그림 3장 고침, readcheck 0·aitell 3.1·selfcheck 사실 0·editgate auto 528a5913 · slot.txt 12/1 12 · 발행은 칸 담당 write 12:10 회차(naverpost 코너 시각 전 보류 풀리면 바로)"
   },
   {
    "at": "2026-12-01 16:10",

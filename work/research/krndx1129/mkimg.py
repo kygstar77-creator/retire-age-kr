@@ -12,16 +12,16 @@ plt.rcParams['font.family'] = fm.FontProperties(fname=F + r'\pd500.ttf').get_nam
 def Bs(n): return fm.FontProperties(fname=F + r'\pd700.ttf', size=n)
 INK, SUBC, ORG, NAVY, GRY = '#111827', '#6B7280', '#EA580C', '#1E3A5F', '#94A3B8'
 BG = '#E3EEF8'  # 11/28: 남색(#14324A)이 옆 sq1pair1128·JEPI 남색과 겹쳐 연하늘로
-SRC = '야후 파이낸스·네이버 증권 분배 반영 종가(2026.11.27까지) · 한국은행 원·달러 매매기준율 · 파이어맵 계산'
+SRC = '야후 파이낸스·네이버 증권 분배 반영 종가(2026.11.30까지) · 한국은행 원·달러 매매기준율 · 파이어맵 계산'
 def load(n):
     r = json.load(open(f'raw/{n}_1d.json', encoding='utf-8'))['chart']['result'][0]; tz = r['meta']['gmtoffset']
     ts = [D.datetime.utcfromtimestamp(x + tz).date() for x in r['timestamp']]
-    return {d: a for d, a in zip(ts, r['indicators']['adjclose'][0]['adjclose']) if a}
+    return {d: a for d, a in zip(ts, r['indicators']['adjclose'][0]['adjclose']) if a and d <= D.date(2026, 11, 30)}
 Q, T, H = load('QQQ'), load('133690.KS'), load('448300.KS')
-d0k, d0u, d1 = D.date(2025, 12, 30), D.date(2025, 12, 31), D.date(2026, 11, 27)
+d0k, d0u, d1 = D.date(2025, 12, 30), D.date(2025, 12, 31), D.date(2026, 11, 30)  # 12/1 write-b 다시 계산
 r = lambda s, a, b: s[b] / s[a] - 1
 rq, rt, rh = r(Q, d0u, d1), r(T, d0k, d1), r(H, d0k, d1)
-assert round(rq * 100, 1) == 6.3 and round(rt * 100, 1) == -2.2 and round(rh * 100, 1) == 3.2, (rq, rt, rh)
+assert round(rq * 100, 1) == 7.5 and round(rt * 100, 1) == -2.0 and round(rh * 100, 1) == 4.5, (rq, rt, rh)
 def man(v):
     m = round(v / 1e4)
     if m >= 10000: return f'{m//10000}억 {m%10000:,}만' if m % 10000 else f'{m//10000}억'
@@ -31,7 +31,7 @@ print('1억 ->', man(vt), man(vh), '7/1까지', round(r(T, d0k, D.date(2026, 7, 
 # 00 표지
 fig = plt.figure(figsize=(9, 9), dpi=100); fig.patch.set_facecolor(BG)
 fig.text(0.07, 0.86, '국내상장 나스닥100', fontproperties=Bs(50), color=INK)
-fig.text(0.07, 0.785, '올해 1억 넣었다면 (12/30 → 11/27)', fontproperties=Bs(28), color='#B45309')
+fig.text(0.07, 0.785, '올해 1억 넣었다면 (12/30 → 11/30)', fontproperties=Bs(28), color='#B45309')
 ax = fig.add_axes([0.08, 0.2, 0.84, 0.52]); ax.set_facecolor(BG)
 R = [('환노출\nTIGER 미국나스닥100', vt / 1e8, '#64748B'), ('환헤지\nTIGER 미국나스닥100(H)', vh / 1e8, ORG)]
 ax.bar(range(2), [v - 0.6 for _, v, _ in R], bottom=0.6, color=[c for _, _, c in R], width=0.55)
@@ -41,9 +41,9 @@ for i, (n, v, _) in enumerate(R):
 ax.axhline(1.0, color='#B45309', lw=2, ls='--'); ax.text(1.95, 0.997, '넣은 돈 1억', ha='right', va='top', fontproperties=Bs(18), color='#B45309')
 ax.set_ylim(0.48, 1.1); ax.set_xlim(-0.6, 1.95); ax.axis('off')
 fig.text(0.07, 0.085, '같은 나스닥100인데 갈린 건 환율', fontproperties=Bs(30), color=INK)
-fig.text(0.07, 0.035, '2026.11.27 종가 · 분배금 반영 · 세금·수수료 전', fontsize=17, color='#B45309')
+fig.text(0.07, 0.035, '2026.11.30 종가 · 분배금 반영 · 세금·수수료 전', fontsize=17, color='#B45309')
 fig.savefig('pkg/img/00.png', dpi=100, facecolor=fig.get_facecolor()); plt.close(fig)
-json.dump({'type': 'chart', 'source': '야후 파이낸스 chart API 133690.KS·448300.KS 수정종가(네이버 증권 siseJson 수정주가와 대조) 2025-12-30→2026-11-27 직접 계산, calc2_out.txt',
+json.dump({'type': 'chart', 'source': '야후 파이낸스 chart API 133690.KS·448300.KS 수정종가(네이버 증권 siseJson 수정주가와 대조) 2025-12-30→2026-11-30 직접 계산, calc2_out.txt',
            'made_at': D.datetime.now().strftime('%Y-%m-%d %H:%M'), 'by': 'research/krndx1129/mkimg.py', 'out': 'img/00.png', 'topic': '국내상장 나스닥100',
            'num': f'{man(vt)}원 · {man(vh)}원 (넣은 돈 1억)', 'topic_px': 50, 'num_px': 34,
            'follows': '경쟁 1 healthy_life_365·6 whduddnd49 표지(환노출 vs 환헤지 두 상품 비교) + plusdiv1128 막대 위 큰 숫자'},
@@ -63,7 +63,7 @@ ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 3, 5, 7, 9, 11])); ax
 ax.tick_params(labelsize=12); ax.grid(axis='y', color='#E5E7EB')
 for s_ in ('top', 'right'): ax.spines[s_].set_visible(False)
 ax.legend(loc='upper left', frameon=False, prop=Bs(12.5)); ax.set_ylim(88, 132); ax.set_xlim(d0k, D.date(2026, 12, 31))
-frame(fig, '올해 같은 나스닥100, 두 상품 흐름', '작년 마지막 거래일 = 100 · 분배금 반영 · 원·달러 환율 1,433.9원 → 1,342.7원')
+frame(fig, '올해 같은 나스닥100, 두 상품 흐름', '작년 마지막 거래일 = 100 · 분배금 반영 · 원·달러 환율 1,433.9원 → 1,341.1원')
 fig.subplots_adjust(top=0.84, bottom=0.11, left=0.08, right=0.95); fig.savefig('pkg/img/01.png', dpi=100); plt.close(fig)
 # 02 올해 고점 — 3칸 목록
 def pkd(s):
@@ -78,7 +78,7 @@ for i, (n, k, v, c) in enumerate(G):
     ax.text(4.6, yy, f'{k.month}월 {k.day}일', fontproperties=Bs(22), color=c, va='center')
     ax.text(7.4, yy, f'{v:.1f}%', fontproperties=Bs(22), color=c, va='center')
     if i < 1: ax.plot([0.3, 9.7], [yy - 0.5, yy - 0.5], color='#E5E7EB', lw=1.5)
-frame(fig, '고점도 다른 날 찍었어요', '2026.11.27 종가 · 분배금 반영 · 원·달러 환율 올해 최고 7월 2일 1,554.4원')
+frame(fig, '고점도 다른 날 찍었어요', '2026.11.30 종가 · 분배금 반영 · 원·달러 환율 올해 최고 7월 2일 1,554.4원')
 fig.subplots_adjust(top=0.8, bottom=0.08, left=0.02, right=0.98); fig.savefig('pkg/img/02.png', dpi=100); plt.close(fig)
 from PIL import Image
 im = Image.open('pkg/img/00.png'); im.resize((100, 100)).save('pkg/cover_100.png')

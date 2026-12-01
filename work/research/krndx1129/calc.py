@@ -1,6 +1,7 @@
 import json
 c = json.load(open('raw/closes.json', encoding='utf-8'))
-q, t, k, fx = c['QQQ'], c['133690.KS'], c['379810.KS'], c['KRW=X']
+CUT = '2026-11-30'  # 12/1 write-b: 12/1 한국 장중 값 빼고 11/30 종가까지
+q, t, k, fx = ({d: v for d, v in c[n].items() if d <= CUT} for n in ('QQQ', '133690.KS', '379810.KS', 'KRW=X'))
 def peak(s, since='2025-01-01'):
     ks = sorted(x for x in s if x >= since); pk = max(ks, key=lambda d: s[d]); last = ks[-1]
     return pk, s[pk], last, s[last], (s[last]/s[pk]-1)*100

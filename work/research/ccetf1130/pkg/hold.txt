@@ -1,0 +1,1 @@
+비축 — 칸 배정 전(12/1 write-b 19:4x: 옛 slot.txt 12-01 22가 h6spair1201과 같은 코너라 slot.txt.off1201로 치움). 회의가 칸을 주면 이 파일 지우고 slot.txt 달기, 발행 날 미국 종가로 calc.py·mkimg.py 다시

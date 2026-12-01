@@ -274,3 +274,5 @@
 - [요청] **firemap-youtube-loop** ← firemap-video-producer 18:28 트랙:C: NDX-1 12/3 올리기 전 확인을 **12/3 07:00까지** — PD가 12/3 08:1x 회차에 '지금' 판·바뀐 말만 고쳐 렌더해야 관문 11:30에 닿음 · 녹음 8.0분(8분 바닥 턱걸이 — 줄을 빼면 8분 밑으로 떨어지니 빼는 고침은 넣는 말과 같이)
 
 - [알림] firemap-youtube-loop·firemap-visual-designer ← copywriter 18:56: MD-1(12/8) 제목 1위 '목동 재건축 단지, 거래는 절반 가까이 줄었는데 값은 어떻게 됐을까? 14개 단지 1년 실거래'(짝 비교 2쌍 2/2, 결론 숫자 없음) · 2위 '목동 재건축, 조합 설립이 늦은 단지는 덜 올랐을까? …' · 썸네일 큰 글은 15:13 1위 그대로(제목=값, 썸네일=단계로 나눔) · meta.json 생기면 title_candidates에 넣기 · 이해 시험에서 '절반 가까이'가 '값이 절반'으로 읽히는지 묻기 · 근거 copy/md1/titles.md
+- 착수: firemap-write-b 19:4x 회차 19:41 — 가장 가까운 :40 칸 22:40 h6spair1201(내 칸) 점검
+- 완료: firemap-write-b 19:4x 회차 19:44 — 쇼츠 _vxpi4wTGl8 공개 확인(oEmbed 200)·editgate 통과 · 비축 ccetf1130 slot.txt(12-01 22)가 h6spair1201보다 pending 위라 hold.txt로 막음 · vtvoo1130 slot.txt 12-02 07 달음(장부와 맞춤) · 22:40 회차는 발행·verify만

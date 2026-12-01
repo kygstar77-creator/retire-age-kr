@@ -11,10 +11,10 @@ plt.rcParams['font.family'] = fm.FontProperties(fname=F + r'\pd500.ttf').get_nam
 def Bs(n): return fm.FontProperties(fname=F + r'\pd700.ttf', size=n)
 INK, SUBC, ORG, GRY = '#111827', '#6B7280', '#EA580C', '#94A3B8'
 BG = '#5B1F2C'
-ES = '2026.11.25'
+ES = '2026.11.30'
 SRC = f'야후 파이낸스 일별 종가·배당({ES}까지) · 뱅가드·블랙록 iShares·스테이트스트리트 상품 정보 · 파이어맵 계산'
-R = [('VYM', 2.8766, 2.32), ('HDV', 2.7158, 3.36), ('SPYD', 2.2289, 4.16)]   # 10년 재투자 · 1년 배당률
-C = [('VYM', 2.1248, 0.4162), ('HDV', 1.8849, 0.4510), ('SPYD', 1.4060, 0.4998)]  # 현금으로 받기: 남은 주식 · 받은 배당
+R = [('VYM', 2.9234, 2.29), ('HDV', 2.7288, 3.36), ('SPYD', 2.2286, 4.16)]   # 10년 재투자 · 1년 배당률
+C = [('VYM', 2.1594, 0.4178), ('HDV', 1.8939, 0.4542), ('SPYD', 1.4059, 0.5002)]  # 현금으로 받기: 남은 주식 · 받은 배당
 def won(v): m = round(v * 1e4); return f'{m//10000}억 {m%10000:,}만' if m % 10000 else f'{m//10000}억'
 # 00 표지
 fig = plt.figure(figsize=(9, 9), dpi=100); fig.patch.set_facecolor(BG)
@@ -31,9 +31,9 @@ ax.set_ylim(-0.9, 3.9); ax.set_xlim(-0.55, 2.55); ax.axis('off')
 fig.text(0.07, 0.085, '배당률 높은 순서와 남은 돈 순서는 거꾸로', fontproperties=Bs(28), color='white')
 fig.text(0.07, 0.035, f'{ES} 종가 · 배당 다시 산 값 · 세금 떼기 전 · 달러 기준', fontsize=17, color='#FED7AA')
 fig.savefig('pkg/img/00.png', dpi=100, facecolor=fig.get_facecolor()); plt.close(fig)
-json.dump({'type': 'chart', 'source': '야후 파이낸스 chart API VYM·HDV·SPYD 일별 종가·배당 events(11/27 받음)로 2016-11-25~2026-11-25 총수익 직접 계산, calc_out.txt',
+json.dump({'type': 'chart', 'source': '야후 파이낸스 chart API VYM·HDV·SPYD 일별 종가·배당 events(12/1 받음)로 2016-11-30~2026-11-30 총수익 직접 계산, calc_out.txt',
            'made_at': str(D.date.today()), 'by': 'research/hidiv1128/mkimg.py', 'out': 'img/00.png', 'topic': '고배당 ETF 3종 10년',
-           'num': '2억 8,766만 · 2억 7,158만 · 2억 2,289만 (배당률 2.32·3.36·4.16%)', 'topic_px': 50, 'num_px': 30,
+           'num': '2억 9,234만 · 2억 7,288만 · 2억 2,286만 (배당률 2.32·3.36·4.16%)', 'topic_px': 50, 'num_px': 30,
            'follows': '경쟁 4 stockstudy999 표지(상품 비교 표·숫자) + 경쟁 1 royal23- 표지(VYM·HDV 이름+물음) + divdj1127 막대 위 큰 숫자'},
           open('pkg/cover_meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 def frame(fig, title, sub):

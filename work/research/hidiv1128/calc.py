@@ -33,9 +33,9 @@ def run(start,tax=0.0):
 print('END',END)
 for t in N:
     px,dv=data[t]; print(t,'첫 종가',min(px),'배당 첫',min(dv),'수',len(dv))
-for s in [D.date(2015,10,22),D.date(2016,11,25),D.date(2021,11,26),D.date(2024,11,26),D.date(2025,11,26),D.date(2026,1,2)]:
+for s in [D.date(2015,10,22),D.date(2016,11,30),D.date(2021,11,26),D.date(2024,11,26),D.date(2025,12,1),D.date(2026,1,2)]:
     print('# 세전',s); run(s)
-print('# 세후 15% 2016-11-25'); run(D.date(2016,11,25),tax=0.15)
+print('# 세후 15% 2016-11-25'); run(D.date(2016,11,30),tax=0.15)
 print('# 해마다(재투자, 전년 마지막 거래일 대비)')
 for y in range(2016,2027):
     row=[]

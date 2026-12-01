@@ -1,0 +1,5 @@
+200 https://www.data.go.kr/data/15126469/openapi.do
+200 https://www.law.go.kr/법령/부동산거래신고등에관한법률/제3조
+200 https://rt.molit.go.kr
+200 https://www.youtube.com/oembed?url=https://youtu.be/YE6FXSezHXc
+403 https://www.youtube.com/oembed?url=https://youtu.be/_vxpi4wTGl8

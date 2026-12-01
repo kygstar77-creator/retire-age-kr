@@ -1,6 +1,6 @@
 {
  "type": "chart",
- "source": "국토교통부 아파트 매매 실거래 API(경기 남양주시 41360) 2025.6~10월 vs 2026.6~10월 계약 같은 집 중간값(calc_out.txt)",
+ "source": "국토교통부 아파트 매매 실거래 API(경기 남양주시 41360) 2025.6~10월 vs 2026.6~10월 계약 같은 집 중간값(calc_out_1201.txt, 12/1 다시 받음)",
  "made_at": "2026-11-30",
  "by": "research/dasan1130/mkimg.py",
  "out": "img/00.png",

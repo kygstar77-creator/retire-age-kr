@@ -10,7 +10,7 @@ fm.fontManager.addfont(F + r'\pd500.ttf'); fm.fontManager.addfont(F + r'\pd700.t
 plt.rcParams['font.family'] = fm.FontProperties(fname=F + r'\pd500.ttf').get_name()
 def Bs(n): return fm.FontProperties(fname=F + r'\pd700.ttf', size=n)
 BLUE, INK, SUBC, ORG, GREY = '#1D4ED8', '#111827', '#6B7280', '#EA580C', '#94A3B8'
-SRC = '국토교통부 아파트 매매 실거래 · 경기 남양주시(11/30 받음, 취소된 거래 뺌) · 파이어맵 계산'
+SRC = '국토교통부 아파트 매매 실거래 · 경기 남양주시(12/1 받음, 취소된 거래 뺌) · 파이어맵 계산'
 TOPIC_PX, NUM_PX = 58, 44
 BG = '#134E4A'
 fig = plt.figure(figsize=(9, 9), dpi=100); fig.patch.set_facecolor(BG)
@@ -27,7 +27,7 @@ ax.set_ylim(-5, 23); ax.set_xlim(-0.6, 2.6); ax.axis('off')
 fig.text(0.07, 0.1, '같은 단지·같은 넓이 중간값 · 2025년 6~10월 → 2026년 6~10월', fontproperties=Bs(20), color='white')
 fig.text(0.07, 0.045, '국토부 실거래 · 파이어맵 계산', fontsize=17, color='#CCFBF1')
 fig.savefig('pkg/img/00.png', dpi=100, facecolor=fig.get_facecolor()); plt.close(fig)
-json.dump({'type': 'chart', 'source': '국토교통부 아파트 매매 실거래 API(경기 남양주시 41360) 2025.6~10월 vs 2026.6~10월 계약 같은 집 중간값(calc_out.txt)',
+json.dump({'type': 'chart', 'source': '국토교통부 아파트 매매 실거래 API(경기 남양주시 41360) 2025.6~10월 vs 2026.6~10월 계약 같은 집 중간값(calc_out_1201.txt, 12/1 다시 받음)',
            'made_at': '2026-11-30', 'by': 'research/dasan1130/mkimg.py', 'out': 'img/00.png', 'topic': '다산 아파트 시세', 'num': '+17% / +5% / +2%',
            'topic_px': TOPIC_PX, 'num_px': NUM_PX, 'follows': '경쟁 5 real_estate_story/224468221815 요약 상자 · 8 ost1334/224489762564 순위 카드 · 7 fra04/224489246554 표·그래프'},
           open('pkg/cover_meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -38,7 +38,7 @@ def frame(fig, title, sub):
 import numpy as np
 # 01 2021년 하반기 대비 갈래별
 fig, ax = plt.subplots(figsize=(9, 6.4), dpi=100)
-labs = ['다산신도시 (평형 35개)', '다산동 오래된 단지 (평형 42개)', '별내동 (평형 41개)', '남양주 나머지 (평형 414개)']; v = [5.1, -3.4, -13.1, -19.6]
+labs = ['다산신도시 (평형 35개)', '다산동 오래된 단지 (평형 42개)', '별내동 (평형 41개)', '남양주 나머지 (평형 414개)']; v = [5.1, -3.0, -13.1, -19.6]
 txt = ['약 +5%', '약 -3%', '약 -13%', '약 -20%']
 y = list(range(4))[::-1]
 ax.barh(y, v, color=['#FB923C', '#93C5FD', GREY, GREY], height=0.55)

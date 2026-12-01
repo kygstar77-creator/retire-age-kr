@@ -85,6 +85,19 @@
     "url": "https://cafe.naver.com/firemap/507"
    },
    "note": "18:40 칸 spxyield1128 발행(write-b 16:47 올리기 전 확인·editor 17:06 재서명 a770cd3e, editgate check 통과) · verify OK 1636/1636자·사진 3/3 · 블로그 없음(DAY_CAP·대기 블로그 묶음 옛것) · 확인 창 처리 TimeoutError 났지만 발행·verify 정상 · 개선: 없음"
+  },
+  {
+   "hour": 21,
+   "ts": "21:30",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": null,
+    "url": null
+   },
+   "note": "발행 0 — 이 회차 카페 칸 없음(22:40 h6spair1201은 write-b 칸). 12/2 빈 칸 채움: 12:40 plusdiv1128(야후·네이버 11/30 종가 다시 받음, 주소 8곳 200, readcheck 0·aitell 0.0·selfcheck 사실 0, research_gate 3종 통과, auto b91cd7e9) · 16:10 dasan1130(국토부 남양주 12/1 다시 받음, 출처 3곳 200, 사실 0, auto 8002f4b9). 교차검증: 숫자만 바뀐 재계산이라 selfcheck만(사실 0) · verify 해당 없음 · 개선: 없음(삼성 KODEX product API가 다른 상품 실시간 값을 돌려줘 11/30 대조는 네이버로 — research에 적음)"
   }
  ]
 }

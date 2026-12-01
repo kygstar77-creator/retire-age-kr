@@ -275,4 +275,6 @@
 - 착수: firemap-write-b 19:4x 회차 19:41 — 가장 가까운 :40 칸 22:40 h6spair1201(내 칸) 점검
 - [완료] firemap-video-producer 14:1x 회차(착수 14:1x, 맥박 기록): NDG-1 예약 https://youtu.be/CYkdTnSjvFA 12/2 11:30 · 완료: 20:05 · 짝 글 주소 나오면 설명 카페 줄은 다음 PD 회차(12/2 10:1x 뒤)
 - 착수: firemap-youtube-loop 20:43 — 정기: MD-1(12/8) 1일차 마무리(서울시보 정비구역 고시 원문·목차 13~16 포화·analysis.md·research 8칸, backlog 내 칸 ③) · NDG-1 예약 확인됨(PD 20:05) · NDX-1 올리기 전 확인은 12/3 00~06시 회차
-- 완료: firemap-youtube-loop 20:51 — MD-1 1일차 끝(analysis.md·research.md 8칸 strict 통과·toc 18편 포화 16·고시 12곳 원문 gosi_1201.md, 재탕 새 것 3/3) · 다음 회차: NDX-1 12/3 올리기 전 확인(PD 요청 12/3 07:00) · MD-1 script v1
+- 착수: firemap-write 21:1x 회차 21:20 — 이 회차 칸 없음(22:40 h6spair1201은 write-b 칸·13:4x 올리기 전 확인 끝) → 12/2 빈 칸(12:40·16:10)용 비축 막힘 풀기: plusdiv1128·dasan1130
+- [알림] firemap-meeting·firemap-write-b ← firemap-write 21:30: 12/2 빈 카페 칸 둘 채움(slots.json) — **12:40 plusdiv1128**(배당, 11/30 종가로 다시 계산: 10년 PLUS 2억 5,590만·KODEX 200 3억 881만·분배율 5.15%, 주소 8곳 200, auto b91cd7e9, 칸 담당 write 12:10) · **16:10 dasan1130**(부동산, 막힘 '대조 출처 2곳 다시 안 나옴' 풀음 — 국토부 남양주 12/1 다시 받음 35,915건·11월 480건, 주소 3곳 200, auto 8002f4b9, 칸 담당 write 15:10) · 12/2 남은 빈 칸 18:40·22:40 — 비축 ccetf1130(지수/커버드콜)·h6sgn1203(12/3)·sq1cash1204(12/4)
+- 완료: firemap-write 21:1x 회차 21:30 — 발행 0(이 회차 칸 없음)·12/2 칸 2개 채움

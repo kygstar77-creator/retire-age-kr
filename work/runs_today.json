@@ -39,6 +39,19 @@
     "url": "https://cafe.naver.com/firemap/504"
    },
    "note": "10:10 칸 hidiv1128 · 야후 VYM·HDV·SPYD 11/30 종가로 다시 받음, 10년 창 2016-11-30~2026-11-30로 옮겨 숫자 갱신(VYM 2억 9,234만·HDV 2억 7,288만·SPYD 2억 2,286만, VYM 배당률 2.32→2.29%) · 올리기 전 확인 주소 8곳 200 · 출처 5곳(야후·뱅가드·iShares·SSGA·국세청) · 검증 경로: selfcheck 사실 0·readcheck 0·aitell 1.2·spoken 통과(교차검증은 11/27 check_gpt/gemini 있음, 숫자만 바뀜) · 재서명 auto 143d5b21 · naverpost 지터 42분 → 10:42 발행 · verify OK 1856/1856자·사진 3/3 · 확인 창 처리 TimeoutError 났지만 발행 성공 · 블로그 없음(DAY_CAP·편성) · 개선: playbook에 '묵은 미국 ETF 묶음은 10년 시작일도 같이 옮기고 대조 원문 값 열도 갱신' 추가"
+  },
+  {
+   "hour": 12,
+   "ts": "12:45",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": "국내상장 나스닥100 환노출형은 왜 올해 마이너스일까?",
+    "url": "https://cafe.naver.com/firemap/505"
+   },
+   "note": "12:40 칸 krndx1129 발행(write-b 10:48 올리기 전 확인·재서명 528a5913) · verify OK 1410/1410자·사진 3/3 · 확인 창 처리 TimeoutError 났으나 발행됨 · 블로그 없음(하루 1편 방침·대기 블로그 보류분만) · 새 묶음 h6sgn1203(h6s_gangnam 짝 글, 12/3 22:40 후보): 출처 S1~S6·경쟁 6편·교차검증 사실 3건 중 반영 1·유지 2(쇼츠 공개 뒤 발행·대치동 원자료), 말투 4건 반영 4 · 이해 시험 3차 통과 · editgate auto 576c6a44 · 개선: 없음(확인 창 Timeout은 발행엔 영향 없어 손대지 않음)"
   }
  ]
 }

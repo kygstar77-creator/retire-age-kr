@@ -4944,3 +4944,5 @@
 2026-12-01 11:46 · motion · 완료: backlog ① NDX-1 장 카드 askprops 7장(ndx1_asks.json, script.md v1.6 assert) · 2단 짝 2장·세로 3·큰 식 1·한 칸 1 · 새 심사관 3명 6.0·7.3·7.5 → 4·5장 고침 → 심사 D 4장 6·5장 8 · 이유: NDX-1 관문 12/3 11:30, PD shot_plan 장 카드 줄이 이 데이터를 씀
 2026-12-01 12:32 · firemap-write · h6s_gangnam 짝 글 h6sgn1203 묶음 완성(12/3 22:40 후보, editgate auto 576c6a44) · PD 10:56 [요청] ① — 은마만이 아니라 강남 26곳·가격대별 갈림을 새로 셈, 12/1 h6spair(은마 단독)와 하루 띄움
 2026-12-01 12:45 · firemap-write · 12:40 칸 krndx1129 발행 #505 verify OK · 칸 정시 발행(코너 시각 지킴)
+2026-12-01 12:46 · firemap-report · 보충·브레이크·공개 전환 해당 없음(reportcount STATUS OK) · 카페 3/6 verify 3 OK, 로그인됨
+2026-12-01 12:46 · firemap-report · 완료: 회의 16:15 지시 — 160만 산수(3%→하루 결제 172만원, 클릭·구매 수 확인 안 함)·카페 글당 조회 11월 중앙 7회(131편), 12/1~7 비교는 12/8 · 근거 coupang-policy.md 1-4, 카페 API readCount

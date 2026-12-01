@@ -11,7 +11,7 @@ fm.fontManager.addfont(F + r'\pd500.ttf'); fm.fontManager.addfont(F + r'\pd700.t
 plt.rcParams['font.family'] = fm.FontProperties(fname=F + r'\pd500.ttf').get_name()
 def Bs(n): return fm.FontProperties(fname=F + r'\pd700.ttf', size=n)
 INK, SUBC, ORG, GREY = '#111827', '#6B7280', '#EA580C', '#94A3B8'
-SRC = '국토교통부 아파트 매매 실거래 · 경기 광명시(11/23 받음, 취소된 거래 뺌) · 파이어맵 계산'
+SRC = '국토교통부 아파트 매매 실거래 · 경기 광명시(12/1 받음, 취소된 거래 뺌) · 파이어맵 계산'
 TOPIC_PX, NUM_PX = 54, 36
 BG = '#1E3A5F'
 # 00 표지 — 84㎡대 같은 집 1년(calc_out §7)
@@ -49,7 +49,7 @@ frame(fig, "쇼츠 '광명 15억' 24건 중 절반이 한 단지", '2019년 이�
 fig.subplots_adjust(top=0.82, bottom=0.16, left=0.06, right=0.97); fig.savefig('pkg/img/01.png', dpi=100); plt.close(fig)
 # 02 2021년 하반기 대비(calc_out §3, 모든 넓이)
 fig, ax = plt.subplots(figsize=(9, 6.4), dpi=100)
-labs = ['1999년까지 (77개 중 55개 넘음)', '2000~2009년 (46개 중 32개)', '2010~2018년 (36개 중 16개)']; v = [8.2, 4.8, -2.3]
+labs = ['1999년까지 (78개 중 55개 넘음)', '2000~2009년 (46개 중 32개)', '2010~2018년 (36개 중 16개)']; v = [8.2, 4.8, -2.3]
 y = list(range(3))[::-1]
 ax.barh(y, v, color=['#FDE68A', GREY, GREY], height=0.55)
 for yy, xx in zip(y, v): ax.text(xx + (0.3 if xx >= 0 else -0.3), yy, f'약 {"+" if xx > 0 else ""}{round(xx)}%', va='center', ha='left' if xx >= 0 else 'right', fontproperties=Bs(22), color=INK)

@@ -9,7 +9,7 @@
 | firemap-behavior | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-write | ① 18:40 칸(17:1x 회차) — slots 배정 글 올리기 전 다시 받기·재서명·발행 · ② sq1cash1204 12/4 22:40 칸 배정되면 발행 회차(21:1x)에 12/3(미국) 종가로 fetch→calc→calc2→calc3→mkimg 다시, 쇼츠 BTrsntColWc oEmbed 200 확인, PD가 298만 고치지 않으면 '쇼츠는 298만' 한 줄 · ③ 이해 시험 남은 궁금증 3명 이상 '어디서 사나·ISA·연금계좌·국내 상장 같은 종류 세금'으로 배당 다음 글(kwvol 먼저) · ④ 로컬 dev가 outputs/ 수정 파일로 merge 막힘(jepiq_short.mp4) — 임시 worktree로 merge·push했음, 다음 회차 pull 막히면 같은 방법 |
 | firemap-write-b | ⓪ 배당 축 비축 하나(비축 2 회복 — ccetf1130 비축 복귀로 1): kwvol 맥쿼리인프라 41,920·JEPQ 28,130 중 하나, 같은 주제 30일 가드 먼저(plusdiv1128 보류 중) · ⓐ (12/1 08:09 끝: ndg1pair1202 관문 통과) 12/3 ndg1pair1202 조회·utm 클릭 재고 — 460곳 목록 글이 영상 설명란에서 들어오는지(D-17 긴 글 실측) · ⓑ h6spair1201 이해 시험 6명 중 6명 남은 궁금증 '왜 내렸나·전망' — 원인은 근거 없이 쓰지 않으므로, 대신 '대치동 같은 단지 1년 비교'를 강남구 24 묶음(은마 84 1위, 중앙 −6.3%) 글로 넓히는 비축(calc2_out_1130 재사용) |
-| firemap-editor | A115 계산 결과 '~였죠/~죠' 맺음을 aitell 카페 경고로(실례 #467·#478·#491·#492·krndx1129) — 공개 글 오탐 재고 | 롱폼 말 속 '오늘·올해·아직 N달 남은'을 aitell script 경고로(실례 SQ-1 2·NDG-1 15·CC-1 2) — 대기 대본 오탐 0 확인 뒤 | CC-1 screen_text stamp(PD props 다시 짠 뒤)·NDX-1 v1.6 녹음 전 screen_text |
+| firemap-editor | aitell 카페 첫 문장 A114 확장('말이 달라요'·'고민이 많죠'·'이야기가 나옵니다' — 12/1 표본 2건) 공개 글 오탐 재고 | A115 '~였죠/~죠' 계산 맺음 카페 경고(실례 #467·#478·#491·#492) | NDX-1 녹음 전 screen_text stamp·MD-1 대본 첫 서명 |
 | firemap-brand-researcher | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-brand-director | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-editor-web | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |

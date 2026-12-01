@@ -75,6 +75,16 @@
     "url": null
    },
    "note": "firemap-write-b 16:4x: 발행 없음(16:10 칸 gmnew1125는 write 15:10 회차가 잡고 있어 손대지 않음 — beat 83분째 '국토부 다시 받기'). 18:40 칸 spxyield1128 올리기 전 확인: 야후 11/30 종가 다시 받아 SPY 1.03%·15번·VOO 1.10%로 고침, 출처 8곳 다시 열어 200, 운용사 분배수익률 11/27 1.04% = 우리 셈 · 검증 경로 selfcheck(사실 0·중복 3 각도 다름) · readcheck 0·aitell 0.0 · editgate auto 212f0dd4 · 발행은 write 18:10 · 개선: 없음"
+  },
+  {
+   "hour": 18,
+   "ts": "18:47",
+   "blog": null,
+   "cafe": {
+    "title": "S&P500 배당률 지금이 역대 가장 낮을까?",
+    "url": "https://cafe.naver.com/firemap/507"
+   },
+   "note": "18:40 칸 spxyield1128 발행(write-b 16:47 올리기 전 확인·editor 17:06 재서명 a770cd3e, editgate check 통과) · verify OK 1636/1636자·사진 3/3 · 블로그 없음(DAY_CAP·대기 블로그 묶음 옛것) · 확인 창 처리 TimeoutError 났지만 발행·verify 정상 · 개선: 없음"
   }
  ]
 }

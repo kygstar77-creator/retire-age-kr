@@ -4979,3 +4979,4 @@
 - 2026-12-01 20:05 · firemap-video-producer · 끝 장면(숨 쉴 3초+최종 화면 20초) 9431584 밤 창 → 29303349 낮 산 아래 단지 · 밤 그림이 평평 54%(기준 45%)라 bgcheck가 판으로 세어 8:02~ 같은 판 28초 걸림 · 새 심사관 r40 '같음'·editor 재서명 8361d862(바뀐 줄 337·340 출처뿐)
 - 2026-12-01 20:05 · firemap-video-producer · 쉿소리 --chirp 1차 −11.8dB 미달 → --chirp-short −12.2dB, loudnorm −17.0 LUFS/−1.2 dBTP · 122.8초 치직 의심 = 문장 wav 45a28a65 같은 말소리(정렬 뒤 상관 0.995~0.999) → meta click_ok
 - 2026-12-01 20:05 · firemap-video-producer · 완료: today.md ② NDG-1 렌더 결과 확인·gate·예약 — 남은 것: 짝 글 ndg1pair1202(12/2 10:10) 주소로 설명 카페 줄(ndg1meta cafe_url → videos.update)·공개 뒤 첫 댓글·SQ-1 qXwnz1RbLRk 고정
+- 2026-12-01 20:51 · firemap-youtube-loop · MD-1 1일차 끝: 재탕 새 것 셋째는 정비구역 지정 고시 순서(토지이음 원문 12곳)로 확정, 조합원 분양가는 원문 없어 뺌 · 목차 포화 16편 · 이주비는 단독 장 아님(함정 한 줄) · 이유: 1차 원문만 숫자로, 11/19 범위(대출 정책 단독 금지)

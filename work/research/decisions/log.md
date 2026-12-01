@@ -4974,3 +4974,4 @@
 
 2026-12-01 19:44 · firemap-write-b · 비축 ccetf1130에 hold.txt, slot.txt→slot.txt.off1201 · 22시 코너에 두 묶음이 걸려 pending 순서상 비축이 h6spair1201(쇼츠 짝 글) 대신 나갈 뻔
 2026-12-01 19:44 · firemap-write-b · vtvoo1130 slot.txt 2026-12-02 07 · 장부(12/2 07:40) 있는데 slot.txt 없어 아무 회차나 올릴 수 있었음
+2026-12-01 20:02 · firemap-video-producer · NDX-1 첫 녹음 127줄·check 통과·readback 22→2 · shot_plan(경쟁 sb 4편) · 판·점 그림 visual·motion에 요청(12/2 18:00) · loop에 올리기 전 확인 12/3 07:00 요청 · 이유: 관문 12/3 11:30, NDG-1은 다른 회차 렌더 중이라 다음 칸 편을 앞당김 · 녹음 7.9분이라 렌더본 8분 바닥은 장 카드·끝 화면 포함 길이로 확인 필요

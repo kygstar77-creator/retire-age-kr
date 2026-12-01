@@ -247,3 +247,4 @@
 - 12/01 관문은 '부르는 곳'까지 센다: a49_check가 ytupload에만 있어 직접 videos.insert 하는 업로더 4개가 비어 있었다 — 새 관문은 grep 'videos().insert'로 모든 업로더에 걸었는지 확인
 - 2026-12-01: '넘은 N곳'처럼 경계가 있는 말은 계산식 부등호(>= vs >)와 맞춘다 — NDG-1 85곳 중 8곳이 정확히 100%였다. 숫자를 다시 받을 때 말의 부등호도 함께 본다.
 - 12/1: 정비사업 단계는 서울시 정비몽땅 lscrMainIndx.do?pageSize=2000을 브라우저 fetch로 받아 자치구·이름으로 거르면 1차 단계표가 한 번에 나온다(뉴스 2차보다 먼저).
+- 2026-12-01: 유튜브 분석 'SUBSCRIBER' 유입은 홈 피드+구독 — 결론 전 insightTrafficSourceDetail로 what-to-watch/my_subscriptions 나눠 본다.

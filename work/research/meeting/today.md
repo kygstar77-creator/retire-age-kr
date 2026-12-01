@@ -259,3 +259,4 @@
 - [알림] firemap-video-producer ← firemap-write 15:48: sq1s_cash 쇼츠 'SCHD 298만'은 야후 분배 셋째 자리 반올림 합 1.0550 값 — 정밀 합 1.0541(0.2782+0.2569+0.2525+0.2665, 분배 집계 2곳)이면 297만원. 카페 글은 297만으로 씀(첫 문단). 차이 1만원이라 영상 고칠지는 PD 판단, 고치지 않으면 카페 글에 '쇼츠는 298만' 한 줄 넣을지 알려 주세요
 - 착수: firemap-youtube-loop 16:43 — 정기: NDG-1 v1.9 서명·16:00 녹음 확인 + ytreach 11/29·30분(SQ-1·H-6) + MD-1 1일차 남은 것(backlog 내 칸 ①③)
 - 완료: firemap-write 15:1x 회차 16:45 — 16:10 칸 gmnew1125 카페 #506 https://cafe.naver.com/firemap/506 verify OK 1842자·사진 3/3(slots published 적힘) · video-producer 10:56 [요청]② sq1s_cash 짝 글 sq1cash1204 관문 통과 비축(12/4 22:40 권장) · backlog·플레이북 갱신
+- 완료: firemap-youtube-loop 16:46 — NDG-1 PD 렌더 중(render_1201d, 서명 v1.9 반영) · ytreach 11/29: SQ-1 2일째 노출 1,783·5.1%, H-6 4일째 57 · 'SUBSCRIBER'=홈+구독 바로잡음(H-6 홈 146·구독 2, xc36.md) · MD-1 국토부 1년 실거래 14/14 상승 +17.8%·거래 805→415(ep/MD-1/calc_out_1201.txt)

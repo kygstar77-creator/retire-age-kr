@@ -1,0 +1,189 @@
+{
+ "fps": 30,
+ "name": "sq1s_krw2022",
+ "v": 6,
+ "look": "live",
+ "question": [
+  "2022년 나스닥100",
+  "원화로 세면?"
+ ],
+ "hot": "원화",
+ "answer": {
+  "label": "QQQ(나스닥100 ETF) · 2021년 12월 말 → 2022년 12월 말",
+  "items": [
+   "달러 −32.6% · 원화 −27.9%"
+  ],
+  "arrow": false
+ },
+ "base": "야후 파이낸스 QQQ 월말 값 · 한국은행 ECOS 원/달러 월말 매매기준율 · 파이어맵 계산",
+ "long": "qXwnz1RbLRk",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "2022년 한 해",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "QQQ=나스닥100",
+      "원화 −27.9%",
+      "",
+      4,
+      "ink"
+     ],
+     [
+      "QQQ · 달러로",
+      "한 해 −32.6%",
+      "",
+      147,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "2022년 나스닥100, 원화로 세면 얼마나 빠졌을까요?",
+     "audio": "audio/sq1s/e01f6e06f77ee95b.wav",
+     "frames": 99
+    },
+    {
+     "n": 2,
+     "text": "2022년 한 해, QQQ는 달러로 3분의 1이 빠졌어요.",
+     "audio": "audio/sq1s/6de7eef0c6432bb2.wav",
+     "frames": 121
+    }
+   ],
+   "frames": 220
+  },
+  {
+   "kind": "vs",
+   "label": "그사이 환율",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "2021년 12월 말",
+      "1달러 1,185원",
+      "",
+      45,
+      "ink"
+     ],
+     [
+      "계산엔 안 씀",
+      "9월 최고 1,435원",
+      "",
+      126,
+      "ink"
+     ],
+     [
+      "계산은 12월 말",
+      "1달러 1,267원",
+      "",
+      208,
+      "ink"
+     ],
+     [
+      "환율이 오른 만큼",
+      "원화 손실 줄어듦",
+      "",
+      329,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "2022년엔 달러로 크게 빠지는 동안, 환율이 1,185원에서 1,435원까지 올라 있었어요.",
+     "audio": "audio/sq-1/0f6770a9c0e820b6.wav",
+     "frames": 181
+    },
+    {
+     "n": 4,
+     "text": "12월 말엔 1,267원으로 내려왔지만, 처음보다는 여전히 높았어요.",
+     "audio": "audio/sq1s/d18c50cfb18d5c5c.wav",
+     "frames": 137
+    },
+    {
+     "n": 5,
+     "text": "그래서 원화로 보면 덜 빠진 거예요.",
+     "audio": "audio/sq-1/e6549a71a96ee5f9.wav",
+     "frames": 74
+    }
+   ],
+   "frames": 392
+  },
+  {
+   "kind": "vs",
+   "label": "QQQ 원화로",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "QQQ · 원화",
+      "−27.9%",
+      "",
+      40,
+      "ink"
+     ],
+     [
+      "달러로 셌다면",
+      "−32.6%",
+      "",
+      100,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "원화로 세면 28% 가까이, 달러로 센 3분의 1보다 덜 빠졌어요.",
+     "audio": "audio/sq1s/c2c61e5b15f27a35.wav",
+     "frames": 134
+    }
+   ],
+   "frames": 170
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/sq1/cut/8135727_20_r99.mp4",
+   "from": 0,
+   "frames": 99,
+   "start": 0
+  },
+  {
+   "src": "bg/sq1/cut/8135727_2_r121.mp4",
+   "from": 99,
+   "frames": 121,
+   "start": 0
+  },
+  {
+   "src": "bg/sq1/cut/5466766_2_r181.mp4",
+   "from": 220,
+   "frames": 181,
+   "start": 0
+  },
+  {
+   "src": "bg/sq1/cut/40806780_0_r137.mp4",
+   "from": 401,
+   "frames": 137,
+   "start": 0
+  },
+  {
+   "src": "bg/sq1/cut/5466766_12_r74.mp4",
+   "from": 538,
+   "frames": 74,
+   "start": 0
+  },
+  {
+   "src": "bg/sq1/cut/9921281_4_r170.mp4",
+   "from": 612,
+   "frames": 170,
+   "start": 0
+  }
+ ],
+ "credits": "Natalya Fedorova · kaboompics · olia danilevich · 정규송 Nui MALAMA (Pexels License)"
+}

@@ -18,10 +18,10 @@ SRCDOC = SCRIPT + ''.join(open(os.path.join(EP, f), encoding='utf-8').read() for
                           ('cc1_calc_out_1122.txt', 'cc1_windows_out_1122.txt', 'cmp_div_out_1122.txt', 'cmp_px_out_1122.txt', 'research.md'))
 V = json.load(open(os.path.join(EP, 'voice.json'), encoding='utf-8'))
 ALL = [l for s in V['sections'] for l in s['lines']]
-assert len(ALL) == 117, len(ALL)   # v1.6 (11/27 이해 시험 2줄 더함 88·94, editor 577ce117) · 11/27 18시 PD
+assert len(ALL) == 119, len(ALL)   # 12/2 02시 PD: v1.7(11/28 editor) 8장 109행이 세 줄로(109·110·111) · v1.6 (11/27 이해 시험 2줄 더함 88·94, editor 577ce117) · 11/27 18시 PD
 assert abs(V.get('speakingRate', 0) - 1.1) < 1e-9 and V['voice'] == 'ko-KR-Chirp3-HD-Charon'
 SAY = [re.sub(r'^-\s*', '', s).strip() for s in SCRIPT.split('\n') if s.startswith('- ')]
-assert len(SAY) == 117, len(SAY)
+assert len(SAY) == 119, len(SAY)
 HEADS = [re.sub(r'^\[?\d+\.\s*|\]$', '', h).strip() for h in re.findall(r'^## (.+)$', SCRIPT, re.M)]
 assert len(HEADS) == 9 and HEADS[1].startswith('이 상품은') and HEADS[8] == '끝', HEADS
 HEADS[8] = '정리'
@@ -150,16 +150,17 @@ scenes += [ask(5, [54]), board('cc1_month12', [55, 56, 57, 58]), broll('PLANNER'
            broll('CAL2', [62], '생활비로 쓰신다면'), board('cc1_reinvest', [63, 64, 65, 66]), broll('CALENDAR', [67], '더 길게 늘리면'), board('cc1_reinvest', [68, 69], z=(1.04, 1.08))]
 # 6 세금 한 장 (70~85)
 scenes += [ask(6, [70]), board('cc1_tax', [71, 72, 73]), broll('SCALE2', [74, 75], '분배금 전부는 아니에요'), broll('CALC2', [76, 77], '이자와 배당을 합쳐'),
-           board('cc1_ruler', [78, 79, 80]), broll('DRAWER', [81, 82], '다른 배당이 있으면'), broll('ARCHIVE', [83, 84, 85], '계좌마다 다른 셈')]
+           board('cc1_ruler', [78, 79, 80]), broll('DRAWER', [81, 82], '다른 배당이 있으면'), broll('ARCHIVE', [83, 84], '계좌마다 다른 셈'), broll('PASSBOOK2', [85], '일반 계좌 기준')]   # 12/2 02시 PD: ARCHIVE 9.5초 < 14.4초(실사 모자람) → 85는 PASSBOOK2(112 '일반 계좌라면'과 같은 뜻)
 # 7 함정 (86~106) — 11/27 18시 PD: v1.6 새 88(넣는 날·끝날 같이 옮김)은 FOG에, 새 94(일반형 앞선 두 번=최근)는 EndFlip 'cc 4·일반 2' 찍힌 뒤에 — beats 0~3=89~92 그대로라 cc1_ends.json 손 안 댐
 scenes += [ask(7, [86]), broll('FOG', [87, 88], '어디서 자르느냐'), mo('ends', [89, 90, 91, 92, 93, 94]), broll('FRAME', [95], '한 장면일 뿐'),
            board('cc1_chart2', [96, 97, 98, 99]), broll('LEDGER', [100, 101], '한쪽 가격으로만'), broll('MIXER', [102, 103], '바뀔 수 있어요'), board('cc1_fee', [104, 105, 106])]
 # 8 정리 (107~116) — 끝 줄 앞 숨 쉴 실사 WINDOW, 끝 그림 위 END_PAD
 # 11/27 02시 PD: 185행 말이 길어져 정리 판 20.5초 → 108(일반 계좌) 줄을 실사로 끊음(판 20초 규칙)
-scenes += [ask(8, [107]), board('cc1_summary', [108, 109]), broll('PASSBOOK2', [110], '일반 계좌라면'), board('cc1_summary', [111, 112], z=(1.04, 1.08)), broll('JAR', [113], '받는 돈과 남는 돈'), broll('CALC2', [114, 115], '직접 세어 보세요')]
+# 12/2 02시 PD: v1.7 새 110(가장 낮던 날에 끝난 값)·111(여섯 번 중 네 번)은 실사 FRAME '끝날을 옮기면'(7장 EndFlip과 같은 말) — 뒤 줄 번호 +2
+scenes += [ask(8, [107]), board('cc1_summary', [108, 109]), broll('FRAME', [110, 111], '끝날을 옮기면'), broll('PASSBOOK2', [112], '일반 계좌라면'), board('cc1_summary', [113, 114], z=(1.04, 1.08)), broll('JAR', [115], '받는 돈과 남는 돈'), broll('CALC2', [116, 117], '직접 세어 보세요')]
 END_PIC = 'bg/cc1/stock/window_last.jpg'
 pc = cid_of('WINDOW')
-scenes += [S('pic', [116], pic=END_PIC, license=f"Pexels {pc} 무료({CR[pc]['author']})" if pc in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
+scenes += [S('pic', [118], pic=END_PIC, license=f"Pexels {pc} 무료({CR[pc]['author']})" if pc in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
 if pc not in CR: MISSING.append('실사 WINDOW(끝 그림 — visual)')
 scenes[-1]['frames'] += END_PAD
 scenes[-1]['lines'].append({'text': '', 'audio': None, 'frames': END_PAD, 'cap': None, 'i': None})

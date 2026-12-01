@@ -55,13 +55,13 @@
    "kind": "broll",
    "lines": [
     {
-     "text": "그런데 분배금만 놓고 보면, 커버드콜 쪽이 훨씬 많이 줬습니다.",
-     "audio": "audio/cc-1/99a2df295bf60958.wav",
-     "frames": 119,
+     "text": "그런데 분배금만 놓고 보면, 커버드콜 쪽이 훨씬 많이 나왔습니다.",
+     "audio": "audio/cc-1/b0b390170fe75339.wav",
+     "frames": 117,
      "cap": null
     }
    ],
-   "frames": 119,
+   "frames": 117,
    "data": {
     "src": "bg/cc1/stock/5466768.mp4",
     "license": "Pexels 5466768 무료(olia danilevich)",
@@ -151,11 +151,11 @@
    ],
    "frames": 106,
    "data": {
-    "src": "bg/cc1/stock/5466768.mp4",
-    "license": "Pexels 5466768 무료(olia danilevich)",
+    "src": "bg/cc1/stock/8369980.mp4",
+    "license": "Pexels 8369980 무료(RDNE Stock project)",
     "say": "배당에 더해져서",
     "side": "left",
-    "from": 90
+    "from": 0
    }
   },
   {
@@ -258,13 +258,13 @@
    "frames": 170,
    "data": {
     "q": "최근 1년, 같은 날 1억",
-    "top": "2025년 11월 20일 · 두 상품에 1억씩",
+    "top": "2025년 11월 20일에 두 상품에 1억씩 · 1년 뒤",
     "cells": [
      "커버드콜?",
      "일반형?"
     ],
     "mark": -1,
-    "foot": "분배금 + 평가액",
+    "foot": "세후 분배금 + 평가액",
     "seed": "cc1ask2",
     "n": "2장",
     "head": "최근 1년, 같은 날 1억",
@@ -437,25 +437,27 @@
    "kind": "ask",
    "lines": [
     {
-     "text": "1년은 짧다는 분도 계시죠. 그래서 더 길게도 세어 봤습니다.",
-     "audio": "audio/cc-1/f7a94435e68d49e1.wav",
-     "frames": 113,
+     "text": "1년은 짧다는 분도 계시죠. 그래서 더 길게도 계산해 봤습니다.",
+     "audio": "audio/cc-1/461526c5c4404d77.wav",
+     "frames": 115,
      "cap": null
     }
    ],
-   "frames": 113,
+   "frames": 115,
    "data": {
-    "q": "2023년 6월부터",
-    "top": "더 길게 보면 · 같은 날 1억씩",
+    "q": "더 길게 보면",
+    "top": "2023-06-20 → 2026-11-20 · 같은 날 1억씩",
     "cells": [
-     "받은 분배금?",
-     "남은 돈?"
+     "커버드콜?",
+     "일반형?"
     ],
-    "mark": 1,
+    "mark": -1,
+    "layout": "col",
+    "foot": "분배금 + 평가액",
     "seed": "cc1ask3",
     "n": "3장",
     "head": "더 길게 보면",
-    "end": 113
+    "end": 115
    }
   },
   {
@@ -586,13 +588,13 @@
    "kind": "broll",
    "lines": [
     {
-     "text": "분배금을 받을 때마다 다시 사들였어도 거의 같아서, 1억 5천만원에 조금 못 미쳤고요.",
-     "audio": "audio/cc-1/d282a99e8dcf7ba5.wav",
-     "frames": 159,
+     "text": "분배금을 받을 때마다 다시 사들였다면 금액이 늘긴 했지만, 그래도 1억 5천만원에 조금 못 미쳤고요.",
+     "audio": "audio/cc-1/90a19a002f8b755d.wav",
+     "frames": 170,
      "cap": null
     }
    ],
-   "frames": 159,
+   "frames": 170,
    "data": {
     "src": "bg/cc1/stock/6963484.mp4",
     "license": "Pexels 6963484 무료(Mikhail Nilov)",
@@ -917,11 +919,11 @@
    ],
    "frames": 153,
    "data": {
-    "src": "bg/cc1/stock/5466768.mp4",
-    "license": "Pexels 5466768 무료(olia danilevich)",
+    "src": "bg/cc1/stock/9057574.mp4",
+    "license": "Pexels 9057574 무료(SHVETS production)",
     "say": "고르게 들어온 돈",
     "side": "left",
-    "from": 180
+    "from": 0
    }
   },
   {
@@ -936,11 +938,11 @@
     {
      "text": "일반형은 달마다 들쭉날쭉해서, 많은 달은 30만원, 적은 달은 20만원 정도였어요.",
      "audio": "audio/cc-1/409dc240214c9709.wav",
-     "frames": 185,
+     "frames": 165,
      "cap": null
     }
    ],
-   "frames": 291,
+   "frames": 271,
    "data": {
     "pic": "bg/cc1/board/cc1_month12.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -967,11 +969,11 @@
    ],
    "frames": 181,
    "data": {
-    "src": "bg/cc1/stock/8731583.mp4",
-    "license": "Pexels 8731583 무료(Mikhail Nilov)",
+    "src": "bg/cc1/stock/7310973.mp4",
+    "license": "Pexels 7310973 무료(kaboompics)",
     "say": "생활비로 쓰신다면",
     "side": "left",
-    "from": 90
+    "from": 0
    }
   },
   {
@@ -1079,13 +1081,13 @@
    ],
    "frames": 174,
    "data": {
-    "q": "세금은 들어올 때 이미 떼고",
+    "q": "세금으로만 ? 나갔어요",
     "top": "1억이면 · 분배금 × 15.4%",
     "cells": [
      "커버드콜?",
      "일반형?"
     ],
-    "mark": 0,
+    "mark": -1,
     "seed": "cc1ask6",
     "n": "6장",
     "head": "세금 한 장",
@@ -1096,15 +1098,15 @@
    "kind": "pic",
    "lines": [
     {
-     "text": "1억이면 커버드콜은 세금으로만 140만원 넘게 떼였어요.",
-     "audio": "audio/cc-1/f52041ddf4a4c9a1.wav",
-     "frames": 123,
+     "text": "1억이면 커버드콜은 세금으로만 140만원 넘게 나갔어요.",
+     "audio": "audio/cc-1/1d9b70db05ef3b29.wav",
+     "frames": 111,
      "cap": null
     },
     {
      "text": "같은 1억이어도 일반형은 50만원대였고요.",
      "audio": "audio/cc-1/4f8459734948b930.wav",
-     "frames": 79,
+     "frames": 92,
      "cap": null
     },
     {
@@ -1114,7 +1116,7 @@
      "cap": null
     }
    ],
-   "frames": 360,
+   "frames": 361,
    "data": {
     "pic": "bg/cc1/board/cc1_tax.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -1135,7 +1137,7 @@
     {
      "text": "다만 운용사 설명을 보면, 분배금 전부에 매기는 건 아니라고 돼 있어요.",
      "audio": "audio/cc-1/68c721e77689e65e.wav",
-     "frames": 116,
+     "frames": 125,
      "cap": null
     },
     {
@@ -1145,13 +1147,13 @@
      "cap": null
     }
    ],
-   "frames": 275,
+   "frames": 284,
    "data": {
-    "src": "bg/cc1/stock/8731583.mp4",
-    "license": "Pexels 8731583 무료(Mikhail Nilov)",
+    "src": "bg/cc1/stock/5636967.mp4",
+    "license": "Pexels 5636967 무료(Sora Shimazaki)",
     "say": "분배금 전부는 아니에요",
     "side": "left",
-    "from": 166
+    "from": 0
    }
   },
   {
@@ -1172,11 +1174,11 @@
    ],
    "frames": 239,
    "data": {
-    "src": "bg/cc1/stock/5466768.mp4",
-    "license": "Pexels 5466768 무료(olia danilevich)",
+    "src": "bg/cc1/stock/6963965.mp4",
+    "license": "Pexels 6963965 무료(Mikhail Nilov)",
     "say": "이자와 배당을 합쳐",
     "side": "left",
-    "from": 270
+    "from": 0
    }
   },
   {
@@ -1195,13 +1197,13 @@
      "cap": null
     },
     {
-     "text": "일반형은 그 두 배를 훌쩍 넘게 넣어야 닿고요.",
-     "audio": "audio/cc-1/26bdaf2682bf6269.wav",
-     "frames": 97,
+     "text": "일반형은 그 두 배보다 훨씬 많이 넣어야 그 선을 넘고요.",
+     "audio": "audio/cc-1/872e9bd81460935d.wav",
+     "frames": 89,
      "cap": null
     }
    ],
-   "frames": 388,
+   "frames": 380,
    "data": {
     "pic": "bg/cc1/board/cc1_ruler.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -1226,13 +1228,13 @@
      "cap": null
     },
     {
-     "text": "일반 계좌에 커버드콜을 크게 담을 생각이라면, 이 선부터 세어 봐야 하는 이유예요.",
-     "audio": "audio/cc-1/596203501f07c534.wav",
-     "frames": 133,
+     "text": "일반 계좌에 커버드콜을 크게 담을 생각이라면, 이 선부터 따져 봐야 하는 이유예요.",
+     "audio": "audio/cc-1/0bdb375064e4b6f6.wav",
+     "frames": 143,
      "cap": null
     }
    ],
-   "frames": 257,
+   "frames": 267,
    "data": {
     "src": "bg/cc1/stock/6550666.mp4",
     "license": "Pexels 6550666 무료(Tima Miroshnichenko)",
@@ -1255,7 +1257,20 @@
      "audio": "audio/cc-1/0ca4a9825286cdaa.wav",
      "frames": 104,
      "cap": null
-    },
+    }
+   ],
+   "frames": 266,
+   "data": {
+    "src": "bg/cc1/stock/6550134.mp4",
+    "license": "Pexels 6550134 무료(Tima Miroshnichenko)",
+    "say": "계좌마다 다른 셈",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
     {
      "text": "그래서 이 영상의 숫자는 모두 일반 계좌 기준이고, 그 계좌들은 계산에 넣지 않았습니다.",
      "audio": "audio/cc-1/be9062baeb2ecbda.wav",
@@ -1263,13 +1278,13 @@
      "cap": null
     }
    ],
-   "frames": 431,
+   "frames": 165,
    "data": {
     "src": "bg/cc1/stock/8731583.mp4",
     "license": "Pexels 8731583 무료(Mikhail Nilov)",
-    "say": "계좌마다 다른 셈",
+    "say": "일반 계좌 기준",
     "side": "left",
-    "from": 9
+    "from": 90
    }
   },
   {
@@ -1284,13 +1299,13 @@
    ],
    "frames": 62,
    "data": {
-    "q": "함정",
+    "q": "조심할 곳이 세 군데",
     "cells": [
-     "기간을 어디서 자르느냐",
-     "앱 차트에 나오는 가격",
-     "액티브 상품"
+     "기간을 어디서 자르느냐 → 답이 뒤집힌다",
+     "앱 차트에 나오는 가격 → 틀린 답이 나옵니다",
+     "액티브 상품 → 지금과 다르게 굴러갈 수 있다"
     ],
-    "mark": 1,
+    "mark": -1,
     "layout": "col",
     "num": true,
     "seed": "cc1ask7",
@@ -1330,7 +1345,7 @@
     {
      "text": "1년 끝을 2025년 12월로 자르면 커버드콜이 훨씬 앞섰습니다.",
      "audio": "audio/cc-1/ab25504f41f65dbc.wav",
-     "frames": 124,
+     "frames": 132,
      "cap": null
     },
     {
@@ -1364,7 +1379,7 @@
      "cap": null
     }
    ],
-   "frames": 790,
+   "frames": 798,
    "data": {
     "part": "ends",
     "p": {
@@ -1419,7 +1434,7 @@
      ],
      "unit": "%",
      "max": 48,
-     "end": 790
+     "end": 798
     },
     "title": "기간을 어디서 자르느냐 · 1년 총수익",
     "sub": null,
@@ -1511,7 +1526,7 @@
     "license": "Pexels 5466768 무료(olia danilevich)",
     "say": "한쪽 가격으로만",
     "side": "left",
-    "from": 360
+    "from": 90
    }
   },
   {
@@ -1545,7 +1560,7 @@
     {
      "text": "지금 총보수는 0.19%인데, 상품 화면을 보실 때 그때 숫자를 한 번 더 확인해 보세요.",
      "audio": "audio/cc-1/eb785663af7f19c1.wav",
-     "frames": 176,
+     "frames": 188,
      "cap": null
     },
     {
@@ -1561,7 +1576,7 @@
      "cap": null
     }
    ],
-   "frames": 442,
+   "frames": 454,
    "data": {
     "pic": "bg/cc1/board/cc1_fee.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -1611,13 +1626,13 @@
      "cap": null
     },
     {
-     "text": "이번에 센 두 기간 모두 남은 돈은 일반형이 많았지만, 끝날을 앞당기면 커버드콜이 앞선 때도 많았어요.",
-     "audio": "audio/cc-1/d4d8ec05c7f78c0c.wav",
-     "frames": 172,
+     "text": "이번에 센 두 기간 모두 남은 돈은 일반형이 많았어요.",
+     "audio": "audio/cc-1/333e1fc99cb7fb72.wav",
+     "frames": 98,
      "cap": null
     }
    ],
-   "frames": 265,
+   "frames": 191,
    "data": {
     "pic": "bg/cc1/board/cc1_summary.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -1636,6 +1651,31 @@
    "kind": "broll",
    "lines": [
     {
+     "text": "다만 둘 다 커버드콜 가격이 최근 1년 중 가장 낮던 날에 끝난 값이에요.",
+     "audio": "audio/cc-1/aab52ccfcf5e9273.wav",
+     "frames": 138,
+     "cap": null
+    },
+    {
+     "text": "끝날을 옮겨 가며 1년씩 여섯 번 다시 세면, 네 번은 커버드콜이 앞섰고요.",
+     "audio": "audio/cc-1/425863114d15e158.wav",
+     "frames": 137,
+     "cap": null
+    }
+   ],
+   "frames": 275,
+   "data": {
+    "src": "bg/cc1/stock/37224949.mp4",
+    "license": "Pexels 37224949 무료(Jakub Zerdzicki)",
+    "say": "끝날을 옮기면",
+    "side": "left",
+    "from": 90
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
      "text": "일반 계좌라면 분배금이 많은 만큼 종합과세 선에도 먼저 닿습니다.",
      "audio": "audio/cc-1/0961ada30b91924e.wav",
      "frames": 119,
@@ -1648,7 +1688,7 @@
     "license": "Pexels 8731583 무료(Mikhail Nilov)",
     "say": "일반 계좌라면",
     "side": "left",
-    "from": 322
+    "from": 180
    }
   },
   {
@@ -1707,7 +1747,7 @@
     {
      "text": "내 분배금과 가격을 넣어서 남는 돈을 직접 세어 보고 싶으시면, 설명란에 걸어 둔 파이어맵 배당 계산기에서 해 보실 수 있어요.",
      "audio": "audio/cc-1/6c1cdb192c585075.wav",
-     "frames": 212,
+     "frames": 215,
      "cap": null
     },
     {
@@ -1717,22 +1757,22 @@
      "cap": null
     }
    ],
-   "frames": 315,
+   "frames": 318,
    "data": {
-    "src": "bg/cc1/stock/5466768.mp4",
-    "license": "Pexels 5466768 무료(olia danilevich)",
+    "src": "bg/cc1/stock/6963965.mp4",
+    "license": "Pexels 6963965 무료(Mikhail Nilov)",
     "say": "직접 세어 보세요",
     "side": "left",
-    "from": 438
+    "from": 21
    }
   },
   {
    "kind": "pic",
    "lines": [
     {
-     "text": "수요일 오전 11시 반에는 부동산 이야기입니다. 그때 뵙겠습니다.",
-     "audio": "audio/cc-1/cf31c37e203a43b8.wav",
-     "frames": 117,
+     "text": "화요일 오전 11시 반에는 부동산 이야기입니다. 그때 뵙겠습니다.",
+     "audio": "audio/cc-1/786ad38735aa61a4.wav",
+     "frames": 116,
      "cap": null
     },
     {
@@ -1742,7 +1782,7 @@
      "cap": null
     }
    ],
-   "frames": 717,
+   "frames": 716,
    "data": {
     "pic": "bg/cc1/stock/window_last.jpg",
     "license": "Pexels 30763459 무료(Frank Litschel)",
@@ -1793,14 +1833,14 @@
    }
   ],
   "starts": [
-   808,
-   2010,
-   3255,
-   5092,
-   6630,
-   8554,
-   10678,
-   13382
+   806,
+   2008,
+   3253,
+   5103,
+   6641,
+   8545,
+   10681,
+   13405
   ],
   "total": 8,
   "topic": null,
@@ -1808,41 +1848,41 @@
   "dark": [
    [
     0,
-    16232
+    16458
    ]
   ],
   "hide": [
    [
-    793,
-    979
+    791,
+    977
    ],
    [
-    1995,
-    2180
+    1993,
+    2178
    ],
    [
-    3240,
+    3238,
     3368
    ],
    [
-    5077,
-    5225
+    5088,
+    5236
    ],
    [
-    6615,
-    6731
+    6626,
+    6742
    ],
    [
-    8539,
-    8728
+    8530,
+    8719
    ],
    [
-    10663,
-    10740
+    10666,
+    10743
    ],
    [
-    13367,
-    13528
+    13390,
+    13551
    ]
   ],
   "top": 3,

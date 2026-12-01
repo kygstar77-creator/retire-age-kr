@@ -1,0 +1,2 @@
+gemini-3.5-flash-lite | 2022년 한 해 QQQ는 달러로 1/3이 빠졌어요.
+gemini-3.8-flash ERR HTTP Error 429: Too Many Requests

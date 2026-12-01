@@ -1,0 +1,8 @@
+200 https://m.samsungfund.com/api/v1/kodex/divid-info.do?id=2ETF01
+200 https://m.samsungfund.com/api/v1/kodex/product/2ETF01.do
+200 https://m.stock.naver.com/api/stock/069500/price
+200 https://m.stock.naver.com/api/stock/161510/price
+200 https://query1.finance.yahoo.com/v8/finance/chart/069500.KS
+200 https://query1.finance.yahoo.com/v8/finance/chart/161510.KS
+200 https://www.law.go.kr/법령/소득세법/제129조
+200 https://www.plusetf.co.kr/product/detail?n=006273

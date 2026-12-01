@@ -5009,3 +5009,4 @@
 2026-12-02 07:09 · editor · humanlike.py 롱폼 script*.md는 '- ' 말 줄만 잰다 · MD-1 '같은 끝맺음 6연속'이 머리 작업 메모를 센 오검출이었음(말 줄 최장 4)
 2026-12-02 07:09 · editor · 표본 haeundae1203 c00 제목 되풀이 첫 질문 뺌·krw2022pair1205 '한눈에 정리' 소제목 바꿈 · 재서명
 2026-12-02 07:18 · visual · NDX-1 판 22장 ndx1boards.py로 그림(--check 재료 다 있음) · price_vs_etf는 막대 대신 두 칸 글(배당·보수 크기 자료 없음 — 지어낸 높이 금지)
+2026-12-02 07:28 · motion · NDX-1 점 그림 ndx1_dots.json 완료 — DealDots를 갈라 kind 'draw'면 DrawDots(가로 바닥%·세로 날수), 2000은 축 밖 위 꼬리·이름표 두 줄 · 날짜 축 DealDots에 억지로 넣지 않고 같은 이름으로 넘겨 PD 코드 무변경

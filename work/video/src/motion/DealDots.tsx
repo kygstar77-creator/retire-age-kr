@@ -8,6 +8,7 @@
 import React from 'react';
 import {interpolate, useCurrentFrame, Easing, random} from 'remotion';
 import {T, F, CL, HandCircle} from '../parts/fm';
+import {DrawDots, type DrawDotsProps} from './DrawDots';   // 12/2 NDX-1: kind 'draw'면 하락 점 그림(가로 %·세로 날수)
 
 export type Deal = {d: string; v: number; fl: number};
 export type DealDotsProps = {
@@ -27,7 +28,9 @@ const io = Easing.inOut(Easing.cubic), out = Easing.out(Easing.cubic);
 const g = (f: number, a: number, d = 14, e = out) => interpolate(f, [a, a + d], [0, 1], {...CL, easing: e});
 const day = (s: string) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
 
-export const DealDots: React.FC<DealDotsProps> = (p) => {
+export const DealDots: React.FC<DealDotsProps | DrawDotsProps> = (p) => ('kind' in p && p.kind === 'draw' ? <DrawDots {...p} /> : <DealDotsDate {...(p as DealDotsProps)} />);
+
+const DealDotsDate: React.FC<DealDotsProps> = (p) => {
   const f = useCurrentFrame();
   const r = (k: string) => random(p.seed + k);
   const B = p.beats; const at = (x: number) => { if (x < 0) return -1e9; const i = Math.floor(x); const a = B[i] ?? 1e9; const n = (B[i + 1] ?? a + 150) - a; return a + n * (x - i); };

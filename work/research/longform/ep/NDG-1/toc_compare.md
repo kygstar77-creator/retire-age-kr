@@ -58,14 +58,14 @@
 # 우리 목차
 | 장 | 시간(어림) | 질문·내용 | 근거(경쟁·수요) |
 |---|---|---|---|
-| 0 여는 말 | 0:00 | 고정 첫 줄 + "노도강, 거래가 끊겼다는 말과 신고가가 나온다는 말, 둘 다 맞을까요?" → 같은 주 나온 두 주장 화면(제목 글자 없이 '주장 A·B'로) · '국토부 실거래 신고 기준, 호가 아님' 한 줄 | https://www.youtube.com/watch?v=_Qxy66N-yHc · https://www.youtube.com/watch?v=oCFrGLNSSuw (같은 주 정반대 주장) |
+| 0 여는 질문 | 0:00 | 고정 첫 줄 + "노도강, 거래가 끊겼다는 말과 신고가가 나온다는 말, 둘 다 맞을까요?" → 같은 주 나온 두 주장 화면(제목 글자 없이 '주장 A·B'로) · '국토부 실거래 신고 기준, 호가 아님' 한 줄 | https://www.youtube.com/watch?v=_Qxy66N-yHc · https://www.youtube.com/watch?v=oCFrGLNSSuw (같은 주 정반대 주장) |
 | 1 노도강은 어떤 곳 | 0:40 | 처음 보는 분용: 노원·도봉·강북 세 구, 이 편이 센 범위(아파트 매매, 해제·공공 매수 뺌, 2021-01~2026-11 38,022건) · 두 주장이 든 근거 한 줄씩 | https://www.youtube.com/watch?v=ihpmQU33A_g (동네 기초, 배수 12.1) · https://www.youtube.com/watch?v=BHX-OBkk-3o (배수 114.9) |
 | 2 거래는 정말 끊겼나 | 2:00 | 월별 건수 막대: 2026년 열 달 10,574건 vs 2021년 한 해 6,588건 · 4월 1,612 → 8~10월 절반 · 11월은 신고 30일 기한 | https://www.youtube.com/watch?v=_Qxy66N-yHc (3:00 거래량 1년) · https://www.youtube.com/watch?v=e-dceDD09Us (07:19) |
 | 3 2021년 꼭대기의 몇 % | 4:00 | 같은 단지·면적 441묶음, 가운데 90.0% · 구별 차이 · 넘은 78 vs 80% 밑 68 · 단지 예 2~3개(이름·면적·건수와 함께) | https://www.youtube.com/watch?v=uZu3nKnMmBM (단지별 2021 대비 — 우리는 묶음 전부) · https://www.youtube.com/watch?v=cZBAKSnRkvs |
-| 4 신고가 350곳은 어디 | 6:00 | 구별 206·77·67 · 상위 9개 모두 월계동(11/24 고침) · 처음 넘은 달 분포(10월 50곳) · '한 건 신고가 ≠ 단지 전체' | https://www.youtube.com/watch?v=QJA1EYScJFE (18:00 신고가 사례) · https://www.youtube.com/watch?v=oCFrGLNSSuw (노원 신고가) |
-| 5 왜 월계동 | 8:00 | 원문으로 확인되는 계획만(광운대역 일대 개발·GTX-C — 서울시·국토부 공식 자료), 없으면 '이유는 원문 확인 안 됨'이라 말함 | https://www.youtube.com/watch?v=QIW7Den1dVM (24:26 월계동, 배수 6.2) · https://www.youtube.com/watch?v=BHX-OBkk-3o (15:42 광운대역) |
+| 4 신고가 355곳은 어디 | 6:00 | 구별 206·77·67 · 상위 9개 모두 월계동(11/24 고침) · 처음 넘은 달 분포(10월 50곳) · '한 건 신고가 ≠ 단지 전체' | https://www.youtube.com/watch?v=QJA1EYScJFE (18:00 신고가 사례) · https://www.youtube.com/watch?v=oCFrGLNSSuw (노원 신고가) |
+| 5 월계동에서 무슨 일이 | 8:00 | 원문으로 확인되는 계획만(광운대역 일대 개발·GTX-C — 서울시·국토부 공식 자료), 없으면 '이유는 원문 확인 안 됨'이라 말함 | https://www.youtube.com/watch?v=QIW7Den1dVM (24:26 월계동, 배수 6.2) · https://www.youtube.com/watch?v=BHX-OBkk-3o (15:42 광운대역) |
 | 6 누구라면 | 9:30 | 갖고 계신 분(내 단지·면적을 같은 방법으로 대조하는 법) / 사려는 분(전세 오른 값과 매수 비용을 나란히 놓는 틀, 취득세·대출 제도 숫자만) — 권유 없음 | https://www.youtube.com/watch?v=e-dceDD09Us (13:50 비교) · https://www.youtube.com/watch?v=-1DZQXTFDE0 (13:30 비교) |
-| 7 함정 | 11:00 | 호가 ≠ 실거래 · 최근 달은 30일 늦게 다 잡힘 · 해제 거래 · 증여성 거래 · 같은 단지도 면적마다 다름 · 지난 값은 앞날을 말하지 않음 | https://www.youtube.com/watch?v=k32bNBSekgU (증여 의심 뺌) · https://www.youtube.com/watch?v=uZu3nKnMmBM ('호가와 다를 수 있다') |
+| 7 함정과 직접 확인 | 11:00 | 호가 ≠ 실거래 · 최근 달은 30일 늦게 다 잡힘 · 해제 거래 · 증여성 거래 · 같은 단지도 면적마다 다름 · 지난 값은 앞날을 말하지 않음 | https://www.youtube.com/watch?v=k32bNBSekgU (증여 의심 뺌) · https://www.youtube.com/watch?v=uZu3nKnMmBM ('호가와 다를 수 있다') |
 | 8 끝 | 12:00 | 세 숫자 한 번 · 마음으로 닫는 한 줄 · 고정 끝 줄 | https://www.youtube.com/watch?v=ihpmQU33A_g&t=1450 · https://www.youtube.com/watch?v=k32bNBSekgU&t=635 |
 
 # 경쟁 비교 3줄

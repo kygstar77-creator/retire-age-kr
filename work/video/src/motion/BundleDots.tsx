@@ -88,13 +88,13 @@ export const BundleDots: React.FC<BundleDotsProps> = (p) => {
       {/* 눈금 글자 — 늘 보인다(바닥 자른 축) */}
       {p.ticks.map((t) => <div key={t} style={lab({left: X0 - 150, top: Y(t) - 18, width: 120, textAlign: 'right', fontWeight: t === 100 ? 700 : 500, fontSize: 30, color: t === 100 ? T.ink : T.ink3, opacity: g(f, 4, 12)})}>{t}%</div>)}
       <div style={lab({left: X0 - 150, top: YT - 40, fontWeight: 700, fontSize: 34, color: T.ink2, opacity: g(f, 4, 12)})}>{p.axis}</div>
-      <div style={lab({left: X1 - 600, top: Y(100) - 58, width: 600, textAlign: 'right', fontWeight: 700, fontSize: 36, color: T.ink, opacity: g(f, 20, 12) * (1 - oO * 0.6)})}>{p.topLine}</div>
+      <div style={lab({left: X0 + 24, top: Y(100) - 58, width: 600, textAlign: 'left', fontWeight: 700, fontSize: 36, color: T.ink, opacity: g(f, 20, 12) * (1 - oO * 0.6)})}>{p.topLine}</div>
       <div style={lab({left: X1 - 400, top: Y(p.lowLine.v) + 12, width: 400, textAlign: 'right', fontWeight: 700, fontSize: 36, color: T.ink, opacity: g(f, lA + 16, 12)})}>{p.lowLine.text}</div>
       {/* 답 자리 '?' → 가운데 값 */}
       <div style={lab({left: xm - 140, top: ym + 44, width: 280, textAlign: 'center', fontWeight: 700, fontSize: 96, color: T.ink2, opacity: askO})}>{p.mid.ask}</div>
-      <div style={lab({left: xm - 200, top: ym + 40 + (1 - midO) * 14, width: 400, textAlign: 'center', fontWeight: 700, fontSize: 104, letterSpacing: -2, color: midAcc ? T.accent : T.ink, opacity: midO * (1 - 0.65 * oO)})}>{p.mid.text}</div>
+      <div style={lab({left: xm - 200, top: ym + 40 + (1 - midO) * 14, width: 400, textAlign: 'center', fontWeight: 700, fontSize: 104, letterSpacing: -2, color: midAcc ? T.accent : T.ink, opacity: midO * (1 - 0.65 * oO) * (1 - g(f, lA, 14))})}>{p.mid.text}</div>
       {/* 넘은 곳 · 80% 아래 — 점 무리 옆에 개수 */}
-      <div style={lab({left: X0 + (X1 - X0) * (1 - nOver / N) - 40, top: Y(Math.min(p.max - 6, 118)) - 120 + (1 - oO) * 12, width: 420, textAlign: 'center', fontWeight: 700, fontSize: 72, color: T.accent, opacity: oO})}>{p.over.text}</div>
+      <div style={lab({left: X0 + (X1 - X0) * (1 - nOver / N) - 460, top: Y(118) - 60 + (1 - oO) * 12, width: 420, textAlign: 'right', fontWeight: 700, fontSize: 72, color: T.accent, opacity: oO})}>{p.over.text}</div>
       <div style={lab({left: X0 + (X1 - X0) * (nUnder / N) + 30, top: Y(p.min + 6) - 20 + (1 - uO) * 12, fontWeight: 700, fontSize: 72, color: T.ink, opacity: uO})}>{p.under.text}</div>
     </div>
   );

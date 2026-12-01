@@ -1,0 +1,36 @@
+노도강 아파트, 거래 끊겼다는데 신고가는 어디서 나왔을까?
+
+노원·도봉·강북 아파트 매매 3만 8천 건(2021년 1월~2026년 11월, 국토교통부 실거래)을 다 세어 '거래 끊겼다'와 '신고가' 두 이야기를 맞대 봤어요.
+같은 단지·같은 면적 460묶음은 가운데쯤이 2021년 꼭대기의 90%였고, 신고가 거래가 많은 여덟 묶음은 모두 월계동이었어요.
+노도강 아파트를 사거나 팔라는 뜻이 아닙니다. 지난 실거래 값만 정리했습니다.
+
+노도강 묶음 전체 표(카페): https://cafe.naver.com/firemap
+파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=ndg-1
+직접 보기: 국토교통부 실거래가 공개시스템 https://rt.molit.go.kr → 아파트 → 서울 노원구·도봉구·강북구 → 단지·면적·기간
+
+0:00 여는 질문
+0:23 노도강은 어떤 곳
+0:53 거래는 정말 끊겼나
+2:08 2021년 꼭대기의 몇 %
+3:52 신고가 355곳은 어디
+5:17 월계동에서 무슨 일이
+6:01 누구라면
+6:44 함정과 직접 확인
+7:39 정리
+
+출처
+· 매매 실거래: 국토교통부 아파트 매매 실거래 상세(공공데이터포털 RTMSDataSvcAptTradeDev, 노원·도봉·강북 2021.01~2026.11, 서울 25개 구 비교 포함, 2026-12-01 받음, 해제 거래 뺌)
+· 신고 기한: 부동산 거래신고 등에 관한 법률 제3조① https://www.law.go.kr/법령/부동산거래신고등에관한법률/제3조
+· 광운대역 물류부지 개발: 서울시 '내 손안에 서울' https://mediahub.seoul.go.kr/archives/2012569
+영상 일부: FREE VIDEO HAPPY / Pexels (https://www.pexels.com/video/trains-crossing-a-railway-bridge-over-han-river-in-korea-12079562/)
+영상 일부: 성창 남 / Pexels (https://www.pexels.com/video/aerial-view-of-urban-cityscape-on-clear-day-29303349/)
+영상 일부: Stephen Leonardi / Pexels (https://www.pexels.com/video/aerial-view-of-urban-skyline-with-mountain-backdrop-30975009/)
+영상 일부: Nothing Ahead / Pexels (https://www.pexels.com/video/urban-train-passing-elevated-track-35186773/)
+영상 일부: FREE VIDEO HAPPY / Pexels (https://www.pexels.com/video/pedestrian-walking-by-korean-shopfronts-37600923/)
+영상 일부: FREE VIDEO HAPPY / Pexels (https://www.pexels.com/video/cityscape-with-forest-view-at-twilight-39618230/)
+영상 일부: Aleksandr Morozov / Pexels (https://www.pexels.com/video/video-of-a-swing-during-autumn-5611884/)
+영상 일부: Kindel Media / Pexels (https://www.pexels.com/video/a-person-computing-using-a-calculator-7651886/)
+영상 일부: mohammad hassan  tabatabaei jafari / Pexels (https://www.pexels.com/video/an-apartment-building-at-night-9431584/)
+계산 가정: 묶음 = 같은 단지·같은 전용면적 · 가운데 값 = 그 기간 거래를 값 순서로 줄 세운 한가운데 값 · 2026년 7~11월 가운데 값 ÷ 2021년 최고가 · 계약일 기준 · 최근 한 달은 신고 기한(30일) 안이라 건수가 늘 수 있음
+
+내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요. 숫자는 모두 위 원문에서 가져와 파이어맵이 계산했습니다.

@@ -277,3 +277,4 @@
 - 착수: firemap-write-b 19:4x 회차 19:41 — 가장 가까운 :40 칸 22:40 h6spair1201(내 칸) 점검
 - 완료: firemap-write-b 19:4x 회차 19:44 — 쇼츠 _vxpi4wTGl8 공개 확인(oEmbed 200)·editgate 통과 · 비축 ccetf1130 slot.txt(12-01 22)가 h6spair1201보다 pending 위라 hold.txt로 막음 · vtvoo1130 slot.txt 12-02 07 달음(장부와 맞춤) · 22:40 회차는 발행·verify만
   완료: firemap-video-producer 20:02 — NDX-1 녹음 127줄·check 통과·readback 걸림 2(4:16·8:0, 다음 회차 다시 받기)·shot_plan.md · NDG-1 손 안 댐(14:1x 회차 렌더 19:4x 끝 예정)
+- [완료] firemap-video-producer 14:1x 회차(착수 14:1x, 맥박 기록): NDG-1 예약 https://youtu.be/CYkdTnSjvFA 12/2 11:30 · 완료: 20:05 · 짝 글 주소 나오면 설명 카페 줄은 다음 PD 회차(12/2 10:1x 뒤)

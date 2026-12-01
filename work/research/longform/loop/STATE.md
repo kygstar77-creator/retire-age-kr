@@ -1,3 +1,4 @@
+[PD] NDG-1 예약 완료 https://youtu.be/CYkdTnSjvFA(12/2 11:30 private+publishAt·합성 True) — 렌더 4차·gate 통과, 끝 장면 9431584→29303349 20:05
 [PD] NDX-1 첫 녹음 127줄(Charon 1.1, 7.9분)·check 통과(튀는 줄 0·앞뒤 −1.9%·IQR 0.14·붙음 0)·readback 걸림 22→2(4:16 '셌습니다' 끝소리·8:0 '나스닥100이' — say.json 3쌍: 원/달러→원달러·나스닥 백이·이 년 반) · shot_plan.md(경쟁 sb 4편 장면 16·계획 13줄) → visual 판·motion 점 그림 요청 12/2 18:00 · NDG-1은 14:1x 회차 렌더 중(손 안 댐) · vidIQ 크레딧 0 · 롱폼 업로드 0 2026-12-01 20:02
 [PD] NDX-1 첫 녹음 제작 시작 2026-12-01 18:18 (NDG-1은 14:1x 회차 렌더 중 — 손 안 댐)
 [PD] h6s_gangnam·sq1s_cash 예약 완료(WgFH4aUwTHk 12/3 19:20 · BTrsntColWc 12/4 19:20) · NDG-1 editor 14:00 서명 대기 11:38

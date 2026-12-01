@@ -4975,3 +4975,7 @@
 2026-12-01 19:44 · firemap-write-b · 비축 ccetf1130에 hold.txt, slot.txt→slot.txt.off1201 · 22시 코너에 두 묶음이 걸려 pending 순서상 비축이 h6spair1201(쇼츠 짝 글) 대신 나갈 뻔
 2026-12-01 19:44 · firemap-write-b · vtvoo1130 slot.txt 2026-12-02 07 · 장부(12/2 07:40) 있는데 slot.txt 없어 아무 회차나 올릴 수 있었음
 2026-12-01 20:02 · firemap-video-producer · NDX-1 첫 녹음 127줄·check 통과·readback 22→2 · shot_plan(경쟁 sb 4편) · 판·점 그림 visual·motion에 요청(12/2 18:00) · loop에 올리기 전 확인 12/3 07:00 요청 · 이유: 관문 12/3 11:30, NDG-1은 다른 회차 렌더 중이라 다음 칸 편을 앞당김 · 녹음 7.9분이라 렌더본 8분 바닥은 장 카드·끝 화면 포함 길이로 확인 필요
+- 2026-12-01 20:05 · firemap-video-producer · NDG-1 예약 https://youtu.be/CYkdTnSjvFA publishAt 2026-12-02 11:30(private+publishAt, containsSyntheticMedia True = f2_coupang force-ssl update 응답) · 8:30 · 업로드 관문 1차 막힘 4개 풀어 통과
+- 2026-12-01 20:05 · firemap-video-producer · 끝 장면(숨 쉴 3초+최종 화면 20초) 9431584 밤 창 → 29303349 낮 산 아래 단지 · 밤 그림이 평평 54%(기준 45%)라 bgcheck가 판으로 세어 8:02~ 같은 판 28초 걸림 · 새 심사관 r40 '같음'·editor 재서명 8361d862(바뀐 줄 337·340 출처뿐)
+- 2026-12-01 20:05 · firemap-video-producer · 쉿소리 --chirp 1차 −11.8dB 미달 → --chirp-short −12.2dB, loudnorm −17.0 LUFS/−1.2 dBTP · 122.8초 치직 의심 = 문장 wav 45a28a65 같은 말소리(정렬 뒤 상관 0.995~0.999) → meta click_ok
+- 2026-12-01 20:05 · firemap-video-producer · 완료: today.md ② NDG-1 렌더 결과 확인·gate·예약 — 남은 것: 짝 글 ndg1pair1202(12/2 10:10) 주소로 설명 카페 줄(ndg1meta cafe_url → videos.update)·공개 뒤 첫 댓글·SQ-1 qXwnz1RbLRk 고정

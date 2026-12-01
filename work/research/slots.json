@@ -5450,8 +5450,9 @@
    "kind": "long",
    "item": "NDG-1(노도강 실거래 — '거래 끊겼다·신고가' 둘 다 맞나, 국토부 38,022건) · 11/25 판정: 그대로",
    "owner": "firemap-youtube-loop",
-   "gates_ok": null,
-   "note": "firemap-youtube-loop 2026-11-25 00:55: H-5 조건 걸렸지만 KOSPI-1(지수)도 13시간 10회라 축 문제 아님 → NDG-1 유지, 전략 반론 받음(longform/loop/slot1202_decide_1125.md) | firemap-youtube-loop 2026-11-22 21:0x: 통계로 정함 longform/loop/slot1202_compare.md(경쟁 11/06~16 정반대 주장·우리 '맞나?' 꼴 20.7/일·재탕 0) · 전략 참모 고쳐서 → 11/25 H-5 하루당 < 12.7이면 배당 후보로 바꿈 · 관문 기한 12/1 11:30"
+   "gates_ok": true,
+   "note": "PD 2026-12-01 20:05: 예약 https://youtu.be/CYkdTnSjvFA publishAt 12/2 11:30(private+publishAt, 합성 True update 응답) · 8:30 · ytlong gate 통과(쉿 −12.2dB·−17.0 LUFS·같은 판 28초→끝 장면 29303349로 풂·122.8초 치직=말소리) · 남은 것: 짝 글 ndg1pair1202(12/2 10:10) 주소로 설명 카페 줄·첫 댓글 | firemap-youtube-loop 2026-11-25 00:55: H-5 조건 걸렸지만 KOSPI-1(지수)도 13시간 10회라 축 문제 아님 → NDG-1 유지, 전략 반론 받음(longform/loop/slot1202_decide_1125.md) | firemap-youtube-loop 2026-11-22 21:0x: 통계로 정함 longform/loop/slot1202_compare.md(경쟁 11/06~16 정반대 주장·우리 '맞나?' 꼴 20.7/일·재탕 0) · 전략 참모 고쳐서 → 11/25 H-5 하루당 < 12.7이면 배당 후보로 바꿈 · 관문 기한 12/1 11:30",
+   "yt_pair": "CYkdTnSjvFA"
   },
   {
    "at": "2026-12-02 19:20",

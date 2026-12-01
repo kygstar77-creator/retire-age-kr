@@ -36,8 +36,9 @@ for sub in ('h4', 'h6', 'ndg1'):
 for k, c in CR.items():
     c.setdefault('desc_line', f"영상 일부: {c['author'].strip()} / Pexels ({c.get('page') or c.get('url')})")
 HAVE = {}
-END_CLIP = '9431584'
-END_PIC = 'bg/ndg1/stock/9431584_last.jpg'
+END_CLIP = '29303349'   # 12/1 17:31 PD: 9431584 밤 창(평평 54% → bgcheck가 판으로 셈, 끝 28초 같은 판 걸림) → 심사 통과한 낮 노도강 같은 산 아래 단지(평평 12%)
+END_PIC = 'bg/ndg1/stock/29303349_last.jpg'
+SIGN2 = [{'x': 0, 'y': 200, 'w': 1920, 'h': 300}, {'x': 1380, 'y': 480, 'w': 540, 'h': 240}, {'x': 0, 'y': 480, 'w': 700, 'h': 330}]   # 12/1 PD 37600923 상호·전화번호·상표(LG·SONY 등) 줄 — 눈 확인 4초 장면
 SIGN = [{'x': 20, 'y': 560, 'w': 210, 'h': 110}, {'x': 340, 'y': 800, 'w': 150, 'h': 90}]   # 30975009 상호·유리 건물 글자(H-6 11/22 눈 확인 그대로)
 
 
@@ -88,7 +89,7 @@ def broll(cid, idx, say=None, frm=None, blur=None, quiet=0):
     if h is None or cid not in CR: MISSING.append(f'실사 {cid}(파일·credits)'); return s
     k = USEDBG.get(cid, 0); USEDBG[cid] = k + 1; h -= 0.5
     sec = s['frames'] / FPS
-    lo = 6 if cid == '3150371' else 0   # shot_plan: 3150371은 앞쪽 영어 간판 — 6초 뒤부터만
+    lo = 0   # 12/1 PD: 3150371(영국 간판) 뺌 — 새 심사관 '외국 거리' 못함
     if frm is None: frm = lo if k == 0 else max(lo, min(max(0, h - sec), lo + k * 4))   # 같은 클립을 다시 쓰면 다른 구간
     s['data']['from_'] = int(frm * FPS); s['data']['_need'] = round(sec + frm, 1); s['data']['_have'] = h
     return s
@@ -128,46 +129,46 @@ def gu(idx):
 
 scenes = []
 # 0 여는 질문 (0~6)
-scenes += [broll('30975009', [0], '같은 주, 정반대 두 이야기', blur=SIGN), board('claims', [1, 2, 3]), board('question', [4, 5]), broll('8103672', [6], '내 단지 값 보는 법')]
+scenes += [broll('30975009', [0], '같은 주, 정반대 두 이야기', blur=SIGN), board('claims', [1, 2, 3]), board('question', [4, 5]), broll('29303349', [6], '내 단지 값 보는 법')]
 # 1 노도강은 어떤 곳 (7~16)
 # 11/30 PD A117(benchmark-loop·youtube-loop 16:46 지시, quality-gap-1130 ②1): 23·24·26행(voice 7·8·9 — 노도강 정의·동네 소개·㎡당 낮은 쪽) wav 뺌, 다시 녹음 없음.
 #   정의는 지도 판 위 말 없는 자막 한 줄, ㎡당 자막(script 27행 [자막])은 그 판 아래 작은 줄(cap)로 남김 · 말은 29행(voice 10)부터 · 실사 30975009 한 컷도 같이 빠짐
 A117_DEF = {'text': '노도강 = 노원·도봉·강북 · 서울 북동쪽 세 구', 'audio': None, 'frames': 105, 'i': None,
-            'cap': '2026년 아파트 매매 ㎡당 가운데 값 · 서울 1,310만원 · 낮은 순 1 도봉 788만 · 3 강북 936만 · 6 노원 1,064만'}
+            'cap': '2026년 아파트 매매 ㎡당 가운데 값 · 서울 1,311만원 · 낮은 순 1 도봉 788만 · 3 강북 935만 · 6 노원 1,065만'}
 _seoul3 = board('seoul3', []); _seoul3['lines'] = [A117_DEF]; _seoul3['frames'] = A117_DEF['frames']
 USED.update({7, 8, 9})   # 뺀 줄 — '안 쓴 줄' 검사에 걸리지 않게
 scenes += [silent_ask(1), _seoul3, board('count', [10, 11, 12]),
            broll('5611884', [13], '근거도 달랐다'), board('claims2', [14, 15, 16])]
 # 2 거래는 정말 끊겼나 (17~37)
-scenes += [silent_ask(2), broll('3150371', [17], '거래가 끊겼다?'), board('m2026', [18, 19, 20]), broll('3150371', [21], '여기까지만 보면'),
+scenes += [silent_ask(2), broll('37600923', [17], '거래가 끊겼다?', blur=SIGN2), board('m2026', [18, 19, 20]), broll('37600923', [21], '여기까지만 보면', blur=SIGN2),
            board('years', [22, 23, 24]), broll('30975009', [25], '진짜 끊겼던 해', blur=SIGN), board('y2021', [26, 27, 28, 29, 30]),
-           broll('35286690', [31], '가장 적던 달도'), board('vs', [32]), board('peaks', [33, 34]), broll('3150371', [35], '신고까지 시간이 걸린다'), board('lag', [36]),
+           broll('12079562', [31], '가장 적던 달도'), board('vs', [32]), board('peaks', [33, 34]), broll('37600923', [35], '신고까지 시간이 걸린다', blur=SIGN2), board('lag', [36]),
            broll('7651886', [37], '어느 달과 비교했나')]
 # 3 2021년 꼭대기의 몇 % (38~61)
 scenes += [silent_ask(3), broll('5611884', [38], '정말 뚝뚝 떨어졌을까'), board('method', [39, 40, 41]), broll('9431584', [42], '꼭대기 한 건과 요즘 가운데'),
            dots([43, 44, 45, 46], dropAt=0.02, sortAt=0.5, **{'mid.at': 1.3, 'lowLine.at': NEVER, 'over.at': NEVER, 'under.at': NEVER}),
            broll('7651886', [47], '가장 깐깐하게 잰 숫자'), gu([48, 49]), broll('30975009', [50], '회복이 늦은 쪽', blur=SIGN),
            dots([51, 52, 53], dropAt=DONE, sortAt=DONE, **{'mid.at': DONE, 'lowLine.at': 0.4, 'over.at': 1.1, 'under.at': 2.15}),
-           broll('35286690', [54], '같은 노원구 안에서도'), board('cards_a', [55, 56]), broll('5611884', [], None, quiet=30), board('cards_b', [57, 58]),
-           broll('5611884', [59], '한두 건 우연이 아니다'), broll('35286690', [60, 61], '내 단지, 내 면적으로')]
+           broll('29303349', [54], '같은 노원구 안에서도'), board('cards_a', [55, 56]), broll('5611884', [], None, quiet=30), board('cards_b', [57, 58]),
+           broll('5611884', [59], '한두 건 우연이 아니다'), broll('12079562', [60, 61], '내 단지, 내 면적으로')]
 # 4 신고가 350곳은 어디 (62~83)
-scenes += [silent_ask(4), broll('35286690', [62, 63], '이제 신고가 이야기'), board('def', [64]), board('n350', [65, 66, 67]),
-           broll('30975009', [68], '노원에서만', blur=SIGN), board('dong', [69, 70]), board('wolgye', [71]), broll('14134326', [72], '훨씬 높은 편'),
-           board('top9', [73, 74, 75, 76]), broll('7651886', [77, 78], '한 건만 넘어도'), broll('35286690', [79], '몇 건이 팔렸는지'), board('firstmonth', [80, 81, 82, 83])]
+scenes += [silent_ask(4), broll('35186773', [62, 63], '이제 신고가 이야기'), board('def', [64]), board('n350', [65, 66, 67]),
+           broll('30975009', [68], '노원에서만', blur=SIGN), board('dong', [69, 70]), board('wolgye', [71]), broll('39618230', [72], '훨씬 높은 편'),
+           board('top9', [73, 74, 75]), broll('9431584', [76], '한 건짜리가 아니다'), broll('7651886', [77, 78], '한 번만 넘어도'), broll('35186773', [79], '몇 건이 팔렸는지'), board('firstmonth', [80, 81, 82, 83])]
 # 5 월계동에서 무슨 일이 (84~95)
-scenes += [silent_ask(5), broll('14134326', [84, 85, 86], '왜 월계동일까'), board('seoulpr', [87, 88]), board('target', [89, 90, 91]),
-           broll('3150371', [92], '집값 이유라고는 못 한다'), board('max3', [93, 94, 95])]
+scenes += [silent_ask(5), broll('39618230', [84, 85, 86], '왜 월계동일까'), board('seoulpr', [87, 88]), board('target', [89, 90, 91]),
+           broll('37600923', [92], '집값 이유라고는 못 한다', blur=SIGN2), board('max3', [93, 94, 95])]
 # 6 누구라면 (96~107)
 scenes += [silent_ask(6), broll('7651886', [96], '집을 갖고 계시다면'), board('who2', [97]), board('cards_a', [98]), board('calc', [99, 100, 101, 102, 103]),
-           broll('35286690', [104, 105], '사려고 보신다면'), board('target', [106]), broll('5611884', [107], '이번 자료 밖')]
+           broll('39618230', [104, 105], '사려고 보신다면'), board('target', [106]), broll('5611884', [107], '이번 자료 밖')]
 # 7 함정과 직접 확인 (108~120)
 scenes += [silent_ask(7), broll('30975009', [108], '걸리기 쉬운 함정', blur=SIGN), board('traps_1', [109]), board('traps_2', [110]), board('traps_3', [111]), board('traps_4', [112]), board('traps_5', [113]),
-           broll('14134326', [114, 115], '한가운데를 보세요'), broll('5611884', [116], '직접 보는 법'), board('rt4', [117, 118]),
+           broll('39618230', [114, 115], '한가운데를 보세요'), broll('5611884', [116], '직접 보는 법'), board('rt4', [117, 118]),
            broll('7651886', [119], '해제 거래는 빼고'), board('rt4', [120])]
 # 8 끝 (121~126) — 끝 문장 뒤 숨 쉴 실사 3초(말 없음) → 다음 편 안내 + 최종 화면 20초
-scenes += [silent_ask(8), board('summary', [121, 122]), broll('14134326', [123, 124], '지난 숫자로는 답 못 함'), board('summary', [125]),
+scenes += [silent_ask(8), board('summary', [121, 122]), broll('39618230', [123, 124], '지난 숫자로는 답 못 함'), board('summary', [125]),
            broll(END_CLIP, [], None, quiet=96),
-           S('pic', [126], pic=END_PIC, license=f"Pexels {END_CLIP} 무료({CR[END_CLIP]['author'].strip()})" if END_CLIP in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
+           S('pic', [126], pic=END_PIC, license=f"Pexels {END_CLIP} 무료({CR[END_CLIP]['author'].strip()})" if END_CLIP in CR else '', baked=True, zoom=[1.0, 1.10], cx=30, cy=50)]   # 12/1 심사관 r40: 오른쪽 고층 동 덜고 하늘 넓게
 scenes[-1]['frames'] += END_PAD
 scenes[-1]['lines'].append(silent(END_PAD))
 

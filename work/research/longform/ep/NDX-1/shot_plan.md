@@ -47,3 +47,5 @@
 
 - 비교 그림·품질 판정 칸은 판이 나온 뒤(shotcmp, 새 심사관) 더한다 — CC-1·NDG-1과 같은 순서.
 - '지금' 숫자(11/25 −16.6%·50일째·원화 −28.3%)가 들어가는 판은 now_line·dots '지금' 점·krw_line·summary 4곳 — 12/3 올리기 전 확인에서 값이 바뀌면 그 판만 다시 그린다(교훈 11/20: 시장 숫자 판은 갈아 끼울 수 있게).
+
+- 12/1 22:2x PD: 실사 8개 확정 — window 9902439 · calendar 8134590 · paper 6975456 · rain 13292544 · coin 34282980 · notebook 6326847 · hill 36657225 · sunset 15671645 (bg/ndx1/stock, credits.json). 위 표의 stock/ndx1_*.mp4 자리는 이 번호로 채움. 판 이름 정본은 ndx1props.py board() 호출(22장).

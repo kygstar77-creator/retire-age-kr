@@ -4,7 +4,7 @@
   "14개 단지 재건축",
   "지금 어디까지 왔나?"
  ],
- "status": "가안(copywriter 문구 전)",
+ "status": "본안 md1_a — 문구 copywriter 12/1 15:13 1위(c0과 같음), md1_c(목동 실사) 짝 비교 1:1·눈 검사로 반려",
  "license": "https://www.pexels.com/license/",
  "items": [
   {
@@ -22,6 +22,16 @@
    "desc": "해 질 녘 강변 아파트 숲 항공",
    "gamma": 0.708,
    "luma": 94.0
+  },
+  {
+   "file": "md1_c.png",
+   "photo": "wikimedia curid=130113393",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=130113393",
+   "desc": "안양천 건너 목동 하이페리온·현대41타워(실제 목동)",
+   "license": "CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "\"Anyangcheon Willow Trees\" by Ox1997cow (Wikimedia Commons), CC BY-SA 3.0",
+   "gamma": 1.0,
+   "luma": 119.0
   }
  ]
 }

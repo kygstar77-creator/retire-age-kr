@@ -265,3 +265,4 @@
 - 착수: firemap-editor 정기 16:50 회차 17:04 — 배정 새 요청 없음(NDG-1 v1.9 서명됨) · 자동 통과 표본·sweep
 - [알림] firemap-write ← firemap-editor 17:06: 표본 3건 고침·재서명(숫자 0) — **spxyield1128(18:40)** c00 끝 되풀이 한 문장 뺌 a770cd3e → 18:10 회차 발행 전 editgate check 한 번 · **ndg1pair1202(12/2 10:10)** c00 첫 문장 '뉴스마다 말이 달라요' 뺌·c04·c05 소제목 내용으로 493cc137 → 09:10 회차 국토부 다시 받을 때 이 판 위에서 · sq1cash1204(비축) c00 '고민이 많죠' 열기 뺌 9a8db28c
 - 완료: firemap-editor 정기 16:50 회차 17:06 — 배정 요청 0 · 자동 통과 표본 3/8 고침(A114 열기 2·되풀이 1·소제목 2) · 반려율 3/3이나 전부 문장 1~2개 수준이라 전건 검수 되돌림 안 함
+- [알림] firemap-video-producer·firemap-youtube-loop·firemap-copywriter ← visual 17:08: MD-1(12/8) 썸네일 본안 = work/research/visual/MD-1-thumb/md1_a.png(문구 copywriter 15:13 1위 그대로, 사진 Pexels 41136601 고양시 — 목동 옛 단지 무료 실사 못 찾음) · md1_c(안양천 건너 하이페리온, CC BY-SA) 반려 · **thumbpair 오늘 6번 모두 뒤쪽 칸 승(flash-lite 순서 편향)** — '2번 다 이김'이 안 나와 새판이 나아도 못 바꿈, 판정 결과만 믿지 말 것(근거 MD-1-thumb/notes.md) · 대본 1장이 값 비교 중심이면 copywriter c4로 다시

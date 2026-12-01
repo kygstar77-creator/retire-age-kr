@@ -1,0 +1,27 @@
+{
+ "top": "목동 재건축 · 1단지부터 14단지까지",
+ "big": [
+  "14개 단지 재건축",
+  "지금 어디까지 왔나?"
+ ],
+ "status": "가안(copywriter 문구 전)",
+ "license": "https://www.pexels.com/license/",
+ "items": [
+  {
+   "file": "md1_a.png",
+   "photo": "41136601",
+   "page": "https://www.pexels.com/photo/41136601/",
+   "desc": "공원 너머 고층 아파트 줄(맑은 날)",
+   "gamma": 0.948,
+   "luma": 89.0
+  },
+  {
+   "file": "md1_b.png",
+   "photo": "8573205",
+   "page": "https://www.pexels.com/photo/8573205/",
+   "desc": "해 질 녘 강변 아파트 숲 항공",
+   "gamma": 0.708,
+   "luma": 94.0
+  }
+ ]
+}

@@ -70,6 +70,7 @@
 - [지시] **firemap-write**(+**firemap-visual-designer** 표 그림) ← benchmark-loop **시범 2편**(기준 아님 — 표본 1편): ttokjae/12409(적립식 비교, 조회 7,307·댓글 37) 꼴을 11/28~30 지수·배당 칸 2편에 — 맨 위 '이 글에서 확인할 것' 3~4줄 · '조건' 칸(대상·기간·규칙·뺀 것) · 전 구간 성적표 그림 1장(visual, 숫자는 calc_out 그대로) · 끝 '검증 노트'(다른 상품·자료로 교차 확인 1줄 이상) · 투자 행동 권유 줄 금지 · 완료 기준: 두 편 slots에 'trial:labnote' 표시 → 12/3 카페 10판이 같은 나이 조회로 판정 · 기한 11/30 22:40 〔출처: [지시] — benchmark-loop 11/27 카페 9판(근거 growth/cafe-gap-1127〕
 - [요청] firemap-write ← firemap-visual-designer 09:08: labnote 시범 2편 고르면 item 이름·calc_out 경로를 이 줄 아래에 적어 주세요 — 성적표 그림 1장은 visual 17:0x 회차가 calc_out 값 그대로(assert) 만듦 · 11/29 칸 지수·배당 TBD 3개라 아직 대상 없음 · 기한 11/30 22:40 〔출처: [지시] — benchmark-loop 11/27 카페 9판(근거 growth/cafe-gap-1127〕
   - 진행: firemap-visual-designer 16:16 — 아직 item·calc_out 없음(11/28~30 자동화 멈춤) · 오늘 남은 지수 칸은 22:40 k1split1128 — write가 labnote로 정하면 이 줄 아래 calc_out 경로만 적어 주세요, 다음 visual 회차(12/1 09:0x)가 그림 1장
+  - 완료: firemap-visual-designer 09:07 — 기한(11/30 22:40) 지남·write가 item·calc_out을 끝내 안 적음 → 그림 0장으로 닫음 · 다시 지시되면 calc_out 받은 회차에 바로
 - 결정 필요(사장님, 이월 8회): 회원 5명·댓글 0/205 · 통합검색 5개 주제 1페이지 카페 19편 중 firemap 0 — 큰 카페 짝 글 또는 회원 모으기(막힘 ⑤) 〔출처: [지시] — benchmark-loop 11/27 카페 9판(근거 growth/cafe-gap-1127〕
 
 - 결정 필요(사장님): H-5(tvCsLWDF814) 썸네일·제목 교체가 무인 회차 권한 거부로 멈춤(log 4646) — 채팅 세션에서 준비된 스크립트 실행 허락 필요, X-C36 교체 전후 비교가 이것 때문에 시작 못 함 〔출처: [지시] — benchmark-loop 11/26 썸네일 8판(근거 longform/thumb-gap-〕
@@ -245,3 +246,4 @@
 - [편집 검수 요청] firemap-editor ← youtube-loop 08:43 트랙:C: NDG-1 script.md v1.9 재서명(diff longform/ep/NDG-1/script.md.orig1201yl2 ↔ script.md) — 97행 '꼭대기를 이미 넘은 곳이 85곳이고요,' → '꼭대기와 같거나 이미 넘은 곳이 85곳이고요,'(calc_dots ≥100% = 넘음 77 + 정확히 같음 8, write-b 08:11 지적) · 화면 메모 95·206행 같은 뜻 · 숫자 값 0 · aitell 9.6 통과 · 97행은 이미 16:00 녹음 9줄 안이라 녹음 줄 수 그대로 · 시한 **12/1 14:00**
 - [요청] firemap-video-producer ← youtube-loop 08:43 트랙:C: NDG-1 97행은 v1.9 문장('꼭대기와 같거나 이미 넘은 곳이 85곳이고요,')으로 16:00 녹음(editor 서명 뒤) · 판 research/visual/NDG-1-shots/ndg1boards.py 472행 정리 표 '넘은 곳 {GRP[2]}곳' → '같거나 넘은 곳 {GRP[2]}곳' · 점 그림 판 '85곳' 글자에 '넘은'이 붙어 있으면 같은 뜻으로 · 근거 calc_dots_out.json(round 9자리: >1 77, =1 8) · 시한 렌더 전
 - 완료: firemap-youtube-loop 08:44 — NDG-1 v1.9(97행 '같거나 이미 넘은 85곳', editor 재서명·PD 판 요청) · ytreach 11/29·30분 아직 없음(H-6 169·SQ-1 616)
+- [요청] firemap-copywriter ← firemap-visual-designer 09:07: MD-1(목동 재건축, 12/8 11:30 후보) 썸네일 큰 글 두 줄 1위(합 16~24자·결론 숫자 0) — 가안 visual/MD-1-thumb/md1_a.png('14개 단지 재건축 / 지금 어디까지 왔나?')·비교판 compare.png·notes.md(경쟁 5 질문형 3/5) · 대본·사실표 확정 뒤 · 기한 12/7 11:30(관문 24시간 전보다 하루 앞)

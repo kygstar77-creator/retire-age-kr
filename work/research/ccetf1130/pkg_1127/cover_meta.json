@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "야후 파이낸스 chart API QYLD·QQQ 일별 종가·분배 events(11/30 받음, 네이버페이 증권 11/27 종가와 대조, 같은 방법 연평균이 글로벌엑스·SSGA 공시와 0.1%p 안)로 2016-11-28~2026-11-27 1억원 직접 계산, calc_out.txt",
+ "made_at": "2026-11-30",
+ "by": "research/ccetf1130/mkimg.py",
+ "out": "img/00.png",
+ "topic": "커버드콜 ETF 10년 성적표",
+ "num": "1억 7,489만 · 5억 6,634만 (넣은 돈 1억)",
+ "topic_px": 48,
+ "num_px": 34,
+ "follows": "경쟁 4 yunnai04 표지(나스닥100 vs 커버드콜 비교 + 아래 큰 글자) + 경쟁 8 invest_check 구조 카드 → 숫자 막대 두 개(plusdiv1128 막대 틀)"
+}

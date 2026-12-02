@@ -9,7 +9,7 @@ def load(t):
     for v in j.get('events',{}).get('dividends',{}).values():
         d=dt.datetime.utcfromtimestamp(v['date']+j['meta']['gmtoffset']).date(); dv[d]=v['amount']
     return days,dv
-END=dt.date(2026,11,27)
+END=dt.date(2026,12,1)
 def run(t,start,amt=1e8):
     days,dv=load(t)
     days=[x for x in days if start<=x[0]<=END]
@@ -24,14 +24,14 @@ def ttm(t):
     s=sum(a for d,a in dv.items() if END-dt.timedelta(days=365)<d<=END)
     n=sum(1 for d in dv if END-dt.timedelta(days=365)<d<=END)
     return s,n,pe,s/pe*100
-for lab,st in [('10년',dt.date(2016,11,28)),('5년',dt.date(2021,11,29)),('3년',dt.date(2023,11,27))]:
+for lab,st in [('10년',dt.date(2016,12,1)),('5년',dt.date(2021,12,1)),('3년',dt.date(2023,12,1))]:
     print('==',lab,st)
     for t in ['QYLD','QQQ','XYLD','SPY','JEPI']:
         try: r=run(t,st)
         except Exception as e: print(t,'없음',e); continue
         if r['d0']>st+dt.timedelta(days=7): print(t,'상장 전'); continue
         print(f"{t:5} {r['d0']} {r['p0']:.2f}→{r['de']} {r['pe']:.2f} 가격 {r['price']:+.1f}% | 현금받기: 받은 분배 {r['cash']/1e4:,.0f}만 + 남은 주식 {r['left']/1e4:,.0f}만 = {r['sumcash']/1e4:,.0f}만 | 재투자 {r['reinv']/1e4:,.0f}만")
-print('== 최근 1년 분배(세전, 배당락 기준 11/28/25~11/27/26)')
+print('== 최근 1년 분배(세전, 배당락 기준 12/2/25~12/1/26)')
 for t in ['QYLD','XYLD','JEPI','QQQ','SPY']:
     s,n,pe,y=ttm(t); print(f"{t} 합 {s:.4f}달러 {n}번 ÷ {pe:.2f} = {y:.2f}%")
 # 2022 하락장
@@ -44,15 +44,15 @@ print('== QYLD 연도별 1주 분배 합')
 days,dv=load('QYLD')
 for y in range(2017,2027):
     print(y, round(sum(a for d,a in dv.items() if d.year==y),4), sum(1 for d in dv if d.year==y))
-d0=[p for d,p in days if d>=dt.date(2016,11,28)][0]
-print('QYLD 2016-11-28 종가',d0)
+d0=[p for d,p in days if d>=dt.date(2016,12,1)][0]
+print('QYLD 2016-12-01 종가',d0)
 print('== 대조: Global X 10년 평균(2016-10-31→2026-10-30, 시장가) 같은 방법으로')
 for t in ['QYLD','XYLD']:
     END=dt.date(2026,10,30)
     r=run(t,dt.date(2016,10,31)); print(t, r['d0'],r['de'], f"재투자 {r['reinv']/1e8:.4f}배 → 연 {((r['reinv']/1e8)**(1/10)-1)*100:.2f}%")
     for lab,st in [('5년',dt.date(2021,10,29)),('3년',dt.date(2023,10,31)),('1년',dt.date(2025,10,31))]:
         r=run(t,st); y={'5년':5,'3년':3,'1년':1}[lab]; print('  ',lab, f"연 {((r['reinv']/1e8)**(1/y)-1)*100:.2f}%")
-END=dt.date(2026,11,27)
+END=dt.date(2026,12,1)
 print('== 야후 2026 분배(대조용)')
 for t in ['QYLD','XYLD']:
     days,dv=load(t); print(t,[(str(d),round(a,4)) for d,a in sorted(dv.items()) if d.year==2026])
@@ -61,4 +61,4 @@ for t in ['SPY','QQQ']:
     END=dt.date(2026,10,30)
     for y,st in [(10,dt.date(2016,10,31)),(5,dt.date(2021,10,29)),(3,dt.date(2023,10,31)),(1,dt.date(2025,10,31))]:
         r=run(t,st); print(t,y,f"{((r['reinv']/1e8)**(1/y)-1)*100:.2f}%")
-END=dt.date(2026,11,27)
+END=dt.date(2026,12,1)

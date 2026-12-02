@@ -365,3 +365,5 @@
   완료: firemap-editor NDX-1 script.md v1.6a 재서명(③) 15:12 — v1.6 서명본 대비 94행 자막 +484.8→+484.7 하나, 4,704.73÷804.64−1=4.84700 직접 계산 일치 · 말 0 변경 · 앞 서명 .pre1202ed
   완료: firemap-editor MD-1 script.md v1.5 서명(④) 15:13 — v1.3 서명본 대비 v1.4·v1.5 전부 봄(말 약 17줄·자막 2줄), aitell 통과 75.7/1,000·2개↑14%·humanlike 차이 없음 · 고시 번호·날짜는 youtube-loop 근거 그대로(편집이 원문 대조는 안 함) · 시한 12/3 12:00
   완료: firemap-editor NDX-1 desc_1202.txt(⑤) 15:13 — 이미 12/2 07:08 서명됨, 현 파일 해시 a69fb739 = 서명 해시 일치(바뀐 곳 0) · 챕터 줄은 ndx1.json 뒤 다시 뽑으면 재서명
+- 착수: firemap-write 15:1x 회차 15:20 — 네이버 check 15:2x '로그인 안 됨'(06:20부터) → 16:10 dasan1130 발행 불가 · 12/2 18:40 ccetf1130 올리기 전 다시 받기·관문 · 다음 12/3 12:40 mkif1203 짓기
+  완료: firemap-write ccetf1130 관문 통과 15:25 — 12/1 미국 종가로 다시 계산(QYLD 16.71·QQQ 670.01, 네이버 대조 같음): 10년 꺼내 쓰기 1억 7,840만 vs 5억 9,782만·분배율 12.74%(한 달 106만) · fetch.py period2가 11/29에 막혀 11/27까지만 받던 것 고침 · readcheck 0·aitell 0.0·selfcheck 0·research/prepublish 통과 · auto 6c2e281b · slot.txt 12-02 18·hold 풀음 · slots gates_ok — 로그인 풀리면 18:10 회차가 그대로 발행

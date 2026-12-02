@@ -1,5 +1,5 @@
 # ccetf1130 그림(plusdiv1128 틀) — 00 표지(1억 10년 꺼내 쓴 합 QYLD vs QQQ), 01 10년 흐름(주식+받은 분배 누적), 02 QYLD 1주 연간 분배금.
-# 숫자는 calc.py와 같은 규칙(2016-11-28 종가 매수, 배당락일 기준, 달러·세전) — assert로 calc_out.txt와 맞춤.
+# 숫자는 calc.py와 같은 규칙(2016-12-01 종가 매수, 배당락일 기준, 달러·세전) — assert로 calc_out.txt와 맞춤.
 import os, json, glob, datetime as D
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import matplotlib; matplotlib.use('Agg')
@@ -12,9 +12,9 @@ plt.rcParams['font.family'] = fm.FontProperties(fname=F + r'\pd500.ttf').get_nam
 def Bs(n): return fm.FontProperties(fname=F + r'\pd700.ttf', size=n)
 INK, SUBC, ORG, NAVY, GRY = '#111827', '#6B7280', '#EA580C', '#1E3A5F', '#94A3B8'
 BG = '#3B2412'
-ES = '2026.11.27'
+ES = '2026.12.01'
 SRC = f'야후 파이낸스 일별 종가·분배({ES}까지) · 글로벌엑스 상품 정보 · 파이어맵 계산 · 달러 기준·세전'
-START, END = D.date(2016, 11, 28), D.date(2026, 11, 27)
+START, END = D.date(2016, 12, 1), D.date(2026, 12, 1)
 
 
 def load(t):
@@ -34,7 +34,7 @@ def series(t):
 
 
 Q = series('QYLD'); N = series('QQQ')
-assert abs(Q[-1][1] - 1.7489) < 0.0006 and abs(N[-1][1] - 5.6634) < 0.0006 and abs(Q[-1][3] - 1.0135) < 0.0006, (Q[-1], N[-1])
+assert abs(Q[-1][1] - 1.7840) < 0.0006 and abs(N[-1][1] - 5.9782) < 0.0006 and abs(Q[-1][3] - 1.0286) < 0.0006, (Q[-1], N[-1])
 
 
 def won(v):
@@ -56,12 +56,12 @@ for i, (n, v, _) in enumerate(R):
 ax.axhline(1.0, color='#FDE68A', lw=2, ls='--')
 ax.text(1.52, 1.08, '넣은 돈 1억', ha='right', va='bottom', fontproperties=Bs(20), color='#FDE68A')
 ax.set_ylim(-0.9, 6.9); ax.set_xlim(-0.55, 1.55); ax.axis('off')
-fig.text(0.07, 0.085, 'QYLD: 분배금 1억 135만원 받고 주식은 7,354만원어치', fontproperties=Bs(24), color='white')
-fig.text(0.07, 0.035, f'{ES} 미국 종가 · 2016.11.28에 샀다고 침 · 달러 기준, 세금 떼기 전', fontsize=17, color='#FDE68A')
+fig.text(0.07, 0.085, 'QYLD: 분배금 1억 286만원 받고 주식은 7,554만원어치', fontproperties=Bs(24), color='white')
+fig.text(0.07, 0.035, f'{ES} 미국 종가 · 2016.12.01에 샀다고 침 · 달러 기준, 세금 떼기 전', fontsize=17, color='#FDE68A')
 fig.savefig('pkg/img/00.png', dpi=100, facecolor=fig.get_facecolor()); plt.close(fig)
-json.dump({'type': 'chart', 'source': '야후 파이낸스 chart API QYLD·QQQ 일별 종가·분배 events(11/30 받음, 네이버페이 증권 11/27 종가와 대조, 같은 방법 연평균이 글로벌엑스·SSGA 공시와 0.1%p 안)로 2016-11-28~2026-11-27 1억원 직접 계산, calc_out.txt',
+json.dump({'type': 'chart', 'source': '야후 파이낸스 chart API QYLD·QQQ 일별 종가·분배 events(12/2 다시 받음, 네이버페이 증권 12/1 종가와 대조, 같은 방법 연평균이 글로벌엑스·SSGA 공시와 0.1%p 안)로 2016-12-01~2026-12-01 1억원 직접 계산, calc_out.txt',
            'made_at': str(D.date.today()), 'by': 'research/ccetf1130/mkimg.py', 'out': 'img/00.png', 'topic': '커버드콜 ETF 10년 성적표',
-           'num': '1억 7,489만 · 5억 6,634만 (넣은 돈 1억)', 'topic_px': 48, 'num_px': 34,
+           'num': '1억 7,840만 · 5억 9,782만 (넣은 돈 1억)', 'topic_px': 48, 'num_px': 34,
            'follows': '경쟁 4 yunnai04 표지(나스닥100 vs 커버드콜 비교 + 아래 큰 글자) + 경쟁 8 invest_check 구조 카드 → 숫자 막대 두 개(plusdiv1128 막대 틀)'},
           open('pkg/cover_meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -86,7 +86,7 @@ ax.xaxis.set_major_locator(mdates.YearLocator(2)); ax.xaxis.set_major_formatter(
 ax.tick_params(labelsize=12); ax.grid(axis='y', color='#E5E7EB'); ax.set_ylim(0, 7)
 for s_ in ('top', 'right'): ax.spines[s_].set_visible(False)
 ax.legend(loc='upper left', frameon=False, prop=Bs(13))
-frame(fig, '1억원, 10년 동안 날마다 얼마였나', '2016년 11월 28일에 1억원어치 삼 · 분배금은 꺼내 쓴 것으로 셈 · 점선 1억 = 넣은 돈')
+frame(fig, '1억원, 10년 동안 날마다 얼마였나', '2016년 12월 1일에 1억원어치 삼 · 분배금은 꺼내 쓴 것으로 셈 · 점선 1억 = 넣은 돈')
 fig.subplots_adjust(top=0.84, bottom=0.1, left=0.08, right=0.97); fig.savefig('pkg/img/01.png', dpi=100); plt.close(fig)
 
 # 02 QYLD 1주 연간 분배금

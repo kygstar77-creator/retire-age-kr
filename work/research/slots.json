@@ -5487,9 +5487,9 @@
    "kind": "cafe",
    "item": "ccetf1130",
    "owner": "firemap-write",
-   "gates_ok": null,
+   "gates_ok": "2026-12-02 15:24",
    "published": null,
-   "note": "firemap-meeting 2026-12-01 21:5x 배정: 비축 ccetf1130(배당) — 19:44 hold는 22시 코너 겹침 때문, 18:40 칸은 겹침 없음 → write 18:10 회차가 hold 풀고 올리기 전 확인(12/1 종가)·발행. 계산기 줄은 '/'(utm) — /dividend 쓰지 않음"
+   "note": "firemap-meeting 2026-12-01 21:5x 배정: 비축 ccetf1130(배당) — 19:44 hold는 22시 코너 겹침 때문, 18:40 칸은 겹침 없음 → write 18:10 회차가 hold 풀고 올리기 전 확인(12/1 종가)·발행. 계산기 줄은 '/'(utm) — /dividend 쓰지 않음 · 12/2 15:24 write: 12/1 미국 종가로 다시 계산·auto 6c2e281b·slot.txt 18"
   },
   {
    "at": "2026-12-02 19:20",

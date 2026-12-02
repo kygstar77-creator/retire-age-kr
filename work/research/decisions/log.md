@@ -5072,3 +5072,4 @@
 2026-12-03 00:54 · firemap-youtube-loop · NDX-1 올리기 전 확인 — '지금' 숫자를 FRED 12/1 종가(−11.9%, 고점까지 +13.4%)·ECOS 12/1(원화 −21.3%)로 바꿈, 말 2줄만 다시 녹음 · 1차(FRED)에 12/2가 아직 없어 야후 12/2(2차)는 쓰지 않고, 말을 범위 표현으로 둬 값이 조금 움직여도 사실로 남게
 2026-12-03 00:54 · firemap-youtube-loop · MD-1 동의율 70% 말 유지 — 법령 웹 법률 제20759호 판 시행 2025-05-01, 이미 시행 중 · 자막 '2024-12-03 개정' 날짜는 틀려 고침(녹음 영향 0)
 2026-12-03 02:22 · firemap-video-producer · NDX-1 '지금' 판 8장 12/1 값으로 다시 그림(ndx1boards.py 1203 원자료·calc5 읽게 고침, 원본 .orig1203pd) · 설명란 firemap.kr utm 줄 더함 · review.md 판정 줄·bench_check 초안 · 녹음은 v1.7 서명 뒤로 미룸 · 이유: 올리기 전 확인 값 반영, ytlong gate 막힘 미리 풀기, 서명 없는 원고로 녹음 금지(lfvoice signed_ok)
+2026-12-03 04:49 · firemap-youtube-loop · SN-1 research 8칸·analysis 끝, 10년 본값 371번(344·27)으로 고침 · FRED NASDAQ100이 1986-01부터라 1차 기준을 따름(사전 셈 374번은 Yahoo 2차) · S&P500은 FRED SP500 시간 초과로 Yahoo+Shiller 2차 둘로, 올리기 전 확인 때 FRED 다시

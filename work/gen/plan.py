@@ -24,7 +24,7 @@ def claude_exe():
 
 
 def llm(prompt, tag):
-    t0 = time.time(); exe = None if CLAUDE_DEAD else claude_exe()
+    t0 = time.time(); exe = None if (CLAUDE_DEAD or os.environ.get('GEN_LLM') == 'gemini') else claude_exe()   # GEN_LLM=gemini: claude 로그인 만료 동안 Gemini만(12/2 지휘자)
     if exe:
         try:
             # 빈 임시 폴더에서 돌린다 — 저장소 CLAUDE.md·메모리를 읽혀 토큰을 쓰지 않게
@@ -154,8 +154,8 @@ SUB_STORY = [
 ]
 
 
-def adapt(name, line_subs, fmt):
-    """TEA 원문 읽기 → 줄 바꾸기(line_subs) → 낱말 바꾸기(SUB_WORDS) → TEA처럼 .format 채움 → ③ 언어 + ④ 규칙 덧붙임."""
+def adapt(name, line_subs, fmt, words=()):
+    """TEA 원문 읽기 → 줄 바꾸기(line_subs) → 낱말 바꾸기(words, SUB_WORDS) → TEA처럼 .format 채움 → ③ 언어 + ④ 규칙 덧붙임."""
     lines = open(os.path.join(RAW, name), encoding='utf-8').read().split('\n')
     for key, new, why in line_subs:
         exact = key.startswith('=')
@@ -164,7 +164,7 @@ def adapt(name, line_subs, fmt):
         if new is None: del lines[hit[0]]
         else: lines[hit[0]] = new
     t = '\n'.join(lines)
-    for old, new, why in SUB_WORDS: t = t.replace(old, new)
+    for old, new, why in list(words) + SUB_WORDS: t = t.replace(old, new)
     left = [l for l in t.split('\n') if re.search(r'manim', l, re.I)]
     if left: raise RuntimeError(f'{name}: 바꾼 뒤에도 Manim이 남음 — {left[0][:80]}')
     return t.format(**fmt) + LANG + '\n\n' + rules_text()
@@ -205,7 +205,8 @@ def pick(vid=None):
 
 
 def out_dir(it):
-    d = os.path.join(OUT, datetime.datetime.now(KST).strftime('%Y-%m-%d') + '_' + it['videoId'])
+    old = sorted(glob.glob(os.path.join(OUT, '*_' + it['videoId'])))   # 같은 주제 폴더가 있으면 이어 쓴다(받은 응답 재사용 — 자정을 넘겨도 다시 부르지 않게)
+    d = old[-1] if old else os.path.join(OUT, datetime.datetime.now(KST).strftime('%Y-%m-%d') + '_' + it['videoId'])
     os.makedirs(os.path.join(d, 'raw'), exist_ok=True); return d
 
 
@@ -242,18 +243,34 @@ def make_plan(it, d):
     return plan
 
 
+MAX_RETRIES = 5   # TEA generate_video.py:682 '--max_retries' 기본 5 (tea/src_core/generate_video.py)
+
+
 def storyboard_one(plan, s, d, kinds):
-    """TEA _generate_scene_implementation_single 첫 단계(vision_storyboard)."""
-    txt = cached(d, f'scene{s["n"]}_vision_storyboard.txt', lambda: llm(adapt('prompt_scene_vision_storyboard.txt', SUB_STORY,
-                    {'scene_number': s['n'], 'topic': plan['topic'], 'description': plan['description'], 'scene_outline': s['outline'],
-                     'relevant_plugins': kinds}), f'storyboard{s["n"]}'))
-    m = re.search(r'(<SCENE_VISION_STORYBOARD_PLAN>.*?</SCENE_VISION_STORYBOARD_PLAN>)', txt, re.DOTALL)
-    block = m.group(1) if m else txt
-    # 모델이 ```json 울타리를 빼고 내기도 한다(12/2 시험 5장면 중 4) — 울타리는 있어도 없어도 읽는다
-    j = re.search(r'\[SCENE_LIST_JSON\]\s*(?:```(?:json)?)?\s*(\[.*\])\s*(?:```)?\s*(?:</SCENE_VISION_STORYBOARD_PLAN>|\Z)', block, re.DOTALL)
-    try: lst = json.loads(j.group(1)) if j else []
-    except Exception: lst = []
-    return {'n': s['n'], 'title': s['title'], 'scene_list': lst, 'plan_text': block}
+    """TEA _generate_scene_implementation_single 첫 단계(vision_storyboard).
+    장면 목록 JSON이 안 읽히면 TEA 렌더 재시도(generate_video.py:382-418 — 오류 메시지를 다시 넣어 고치게, 최대 MAX_RETRIES)처럼
+    같은 호출에 오류 메시지와 앞 출력을 붙여 다시 부른다. 손으로 JSON을 고치는 파서는 두지 않는다."""
+    base = adapt('prompt_scene_vision_storyboard.txt', SUB_STORY,
+                 {'scene_number': s['n'], 'topic': plan['topic'], 'description': plan['description'], 'scene_outline': s['outline'],
+                  'relevant_plugins': kinds})
+    prompt, err = base, None
+    for ver in range(MAX_RETRIES + 1):
+        name = f'scene{s["n"]}_vision_storyboard.txt' if ver == 0 else f'scene{s["n"]}_vision_storyboard_v{ver}_fix_log.txt'   # TEA도 _v{n}_fix_log.txt로 남긴다
+        txt = cached(d, name, lambda: llm(prompt, f'storyboard{s["n"]}' + (f'_v{ver}' if ver else '')))
+        m = re.search(r'(<SCENE_VISION_STORYBOARD_PLAN>.*?</SCENE_VISION_STORYBOARD_PLAN>)', txt, re.DOTALL)
+        block = m.group(1) if m else txt
+        # 모델이 ```json 울타리를 빼고 내기도 한다(12/2 시험 5장면 중 4) — 울타리는 있어도 없어도 읽는다
+        j = re.search(r'\[SCENE_LIST_JSON\]\s*(?:```(?:json)?)?\s*(\[.*\])\s*(?:```)?\s*(?:</SCENE_VISION_STORYBOARD_PLAN>|\Z)', block, re.DOTALL)
+        try:
+            if not j: raise ValueError('[SCENE_LIST_JSON] section with a JSON array not found')
+            lst = json.loads(j.group(1)); err = None; break
+        except Exception as e:
+            err = f'{type(e).__name__}: {e}'; lst = []
+            # TEA fix_code_errors처럼 오류 메시지를 넣는다(프롬프트 말은 TEA prompt_fix_error.txt의 'Error Message:' 칸 그대로)
+            prompt = (base + '\n\nYour previous output could not be parsed.\n\nError Message:\n' + err +
+                      '\n\nPrevious output:\n' + block +
+                      '\n\nFix the error and output the full plan again in the required format. The [SCENE_LIST_JSON] must be valid JSON.')
+    return {'n': s['n'], 'title': s['title'], 'scene_list': lst, 'plan_text': block, 'retries': ver, 'error': err}
 
 
 def make_storyboards(plan, d):

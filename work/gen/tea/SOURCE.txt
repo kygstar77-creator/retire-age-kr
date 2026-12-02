@@ -9,3 +9,6 @@ TheoremExplainAgent (TEA) — TIGER-AI-Lab, MIT License (원문 LICENSE 이 폴�
   prompts_raw/prompt_visual_self_reflection.txt     ← task_generator/prompts_raw/prompt_visual_self_reflection.txt (렌더 뒤 검수 단계용 — 아직 연결 안 함)
   src_core/video_planner.py                         ← src/core/video_planner.py (단계 흐름 참고용, import·실행하지 않음)
 우리 판: work/gen/plan.py · work/gen/script.py 가 위 원문을 읽어, 줄 단위로 바꾼 곳(TEA 원문 → 바꾼 이유)을 코드 주석으로 남기고 채운다.
+추가(2026-12-02 2차, 같은 커밋 e9ece5d):
+  prompts_raw/prompt_fix_error.txt  ← task_generator/prompts_raw/prompt_fix_error.txt (대본 관문 재작성 — gen/fix.py SUB_FIX)
+  src_core/generate_video.py        ← generate_video.py (재시도 흐름 382-418행, --max_retries 기본 5 682행 — gen/fix.py·plan.storyboard_one)

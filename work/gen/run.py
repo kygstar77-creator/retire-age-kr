@@ -74,14 +74,29 @@ def s_plan(ctx):
 
 
 def s_script(ctx):
-    """TEA animation_narration을 옮긴 gen/script.py. 입력: gen/out/<편>/plan.json·storyboard.json.
-    출력: 같은 폴더 script.md — lfvoice.sections()가 읽는 꼴('## 장 제목' 아래 '- 문장', 첫 '\n---' 앞까지가 말).
-    (voice 단계로 넘기는 tts.json·ep 폴더 복사는 아직 — voice는 ep/<편>/script.md를 본다)"""
-    sys.path.insert(0, HERE); import plan, script
-    d = ctx.get('out') or (sorted(os.path.join(plan.OUT, x) for x in os.listdir(plan.OUT)) or [None])[-1] if os.path.isdir(plan.OUT) else None
+    """TEA animation_narration을 옮긴 gen/script.py → gen/fix.py 대본 관문 재작성 루프(TEA generate_video.py:382-418, 최대 5회).
+    입력: gen/out/<편>/plan.json·storyboard.json + facts.txt(gen/fix.facts_for — 조사 단계 자리, 없으면 빈 사실표).
+    출력: 같은 폴더 script.md(lfvoice.sections 꼴) · gate.json. 5번 고쳐도 실패면 이 편은 멈춘다."""
+    sys.path.insert(0, HERE); import plan, script, fix
+    d = ctx.get('out') or ((sorted(os.path.join(plan.OUT, x) for x in os.listdir(plan.OUT)) or [None])[-1] if os.path.isdir(plan.OUT) else None)
     if not d or not os.path.exists(os.path.join(d, 'storyboard.json')): raise Stop('gen/out에 storyboard.json이 있는 폴더가 없음 — plan 단계가 안 끝났다')
+    ctx['out'] = d
+    it = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8')).get('queue_item')
+    facts = fix.facts_for(it, d)
     secs = script.make_script(d)
-    return f"script.md {len(secs)}장 {sum(len(x['lines']) for x in secs)}문장 · LLM 호출 {len(plan.CALLS)}회 → {os.path.relpath(d, REPO)}"
+    try: v = fix.fix_loop(d, facts)
+    except RuntimeError as e: raise Stop(str(e))
+    return f"script.md {len(secs)}장 · 관문 통과(고친 횟수 {v}) · LLM 호출 {len(plan.CALLS)}회 → {os.path.relpath(d, REPO)}"
+
+
+def s_export(ctx):
+    """gen/fix.export: 관문 통과 대본을 ep/<편>/script.md·tts.json(lfvoice.NEW_EP)·facts.txt로. 녹음·렌더·업로드는 안 한다."""
+    sys.path.insert(0, HERE); import fix
+    import plan
+    d = ctx.get('out') or ((sorted(os.path.join(plan.OUT, x) for x in os.listdir(plan.OUT)) or [None])[-1] if os.path.isdir(plan.OUT) else None)
+    if not d: raise Stop('gen/out 폴더 없음')
+    try: return fix.export(d, ep_dir(ctx['ep'])) + f" → {os.path.relpath(ep_dir(ctx['ep']), REPO)}"
+    except RuntimeError as e: raise Stop(str(e))
 
 
 def s_voice(ctx):
@@ -131,6 +146,7 @@ STEPS = [('learn', s_learn, '공개 48시간 지난 편의 지속 곡선 → 빠
          ('topics', s_topics, '경쟁 아웃라이어 검색 → 주제 큐'),
          ('plan', s_plan, '기획 TEA 장면 계획·스토리보드(gen/plan.py)'),
          ('script', s_script, '대본 TEA 해설(gen/script.py)'),
+         ('export', s_export, '관문 통과 대본을 ep/<편>/로(gen/fix.py export)'),
          ('voice', s_voice, '목소리 lfvoice'),
          ('screen', s_screen, '화면 props(자리만)'),
          ('render', s_render, '렌더 lfrender'),
@@ -148,6 +164,7 @@ def main(a):
     ep = opt('--ep') or 'G-' + datetime.datetime.now(KST).strftime('%m%d')
     if opt('--only'): todo = [opt('--only')]
     else: todo = names[names.index(opt('--from')):] if opt('--from') else names
+    if opt('--to'): todo = todo[:todo.index(opt('--to')) + 1]   # 예: --from plan --to export(녹음 전까지)
     ctx, done = {'ep': ep, 'vid': opt('--vid')}, []
     for n in todo:
         f = dict((x, y) for x, y, _ in STEPS)[n]

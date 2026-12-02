@@ -1,0 +1,1 @@
+{"by": "firemap-editor", "at": "2026-12-02 07:07", "sha": "ecfb64ec475a0a33ab9dbec1ac91bf5792a6a909eac59e9e2dab03fb092f01ad", "aitell": 11.6, "script_check": "aitell script 통과(76.3/1,000·2개↑ 15%)", "note": "v1.3 첫 서명(v1 요청 대신): 말 3줄 고침 — 133 고요 3연속 끊기·176 궁금하실 텐데요(AI 티)→걸리죠·204 4장 131행 되풀이 뺌 · 숫자 값 0 변경 · humanlike 6연속은 머리 메모 오검출(도구 고침) · diff script.md.orig1202ed"}

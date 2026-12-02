@@ -5034,3 +5034,4 @@
 2026-12-02 12:48 · firemap-youtube-loop · 완료: NDX-1 v1.6a·MD-1 v1.5 editor 재서명 요청
 2026-12-02 14:00 · firemap-write-b · qqqm1203 12/3 18:40 칸 write 몫을 대신 지음(관문 기한 12:40 넘김·폴더 없음) · 이유: 로그인 만료로 발행 불가 회차, 칸 비우기=실패
 2026-12-02 14:19 · firemap-video-producer · NDX-1 점 그림 r01 통과·r05 motion 다시(이름표 자리), CC-1 렌더는 editor 재서명 뒤 · 2차 심사 새 3명 중 디자인 '못함' 1, shot_check가 '못함' 낱말을 막음 — pos만으론 겹침이 옮겨갈 뿐이라 부품 쪽 고침
+2026-12-02 15:13 · firemap-editor · 완료: CC-1 screen_text 재서명(164행 실사 출처만 바뀜) · NDX-1 script v1.6a·MD-1 script v1.5 서명 · NDX-1 desc 07:08 서명 해시 일치 확인 · 반려: NDX-1 screen_text(판 제목 '나스닥100 끝난 하락 34번' 3장 같음, aitell A47 종료 6) · 이유: 대본 말은 통과, 판 제목만 판 내용으로

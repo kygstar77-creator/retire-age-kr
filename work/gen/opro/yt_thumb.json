@@ -1,0 +1,227 @@
+{
+ "task": "yt_thumb",
+ "about": {
+  "what": "롱폼 썸네일 문구 지시문(gen/yt/meta.py 썸네일 글 후보 프롬프트 끝에 덧붙임)",
+  "score": "노출 클릭률(ytreach csv 공개 뒤 받은 날 전부, 노출 수 가중) — gen/yt/feedback.value",
+  "buckets": 100,
+  "instruction_pos": "Q_end"
+ },
+ "step": 1,
+ "current": "d41d8cd98f00b204e9800998ecf8427e",
+ "arms": {
+  "d41d8cd98f00b204e9800998ecf8427e": {
+   "id": "d41d8cd98f00b204e9800998ecf8427e",
+   "text": "",
+   "step": -1,
+   "origin": "OPRO initial_instructions 선택지 \"\" (빈 지시문)",
+   "scores": [
+    {
+     "unit": "W-1",
+     "value": 0.0,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "G-1",
+     "value": 0.08333333333333333,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-1",
+     "value": 0.04891815616180621,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "P-1",
+     "value": 0.0,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "C-2",
+     "value": 0.04736371760500447,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-2",
+     "value": 0.045370938074800735,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "T-1",
+     "value": 0.01904761904761905,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "X-1",
+     "value": 0.044444444444444446,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-3",
+     "value": 0.042573778422835024,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "D-ETF-1",
+     "value": 0.08227848101265822,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "J-1",
+     "value": 0.03724928366762178,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "K-1",
+     "value": 0.017768301350390904,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-4",
+     "value": 0.08349900596421471,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "N-3",
+     "value": 0.06729857819905213,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-5",
+     "value": 0.031496062992125984,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "KOSPI-1",
+     "value": 0.012269938650306749,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-6",
+     "value": 0.044967880085653104,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "SQ-1",
+     "value": 0.053112755768393555,
+     "source": "legacy",
+     "measured": "exemplars"
+    }
+   ]
+  },
+  "90ac6454afe94e69e69b6e45e1472a56": {
+   "id": "90ac6454afe94e69e69b6e45e1472a56",
+   "text": "제목의 핵심 숫자와 가장 궁금한 결과를 골라, 한국어 썸네일 문구를 2~3줄로 써라. 한눈에 읽히게 짧고 구체적으로 쓰고, 호기심을 만드는 대비나 질문을 활용하되 제목에 없는 사실이나 과장된 수치는 넣지 마라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": [],
+   "live_at": "2026-12-03T04:26+09:00",
+   "live_by": "OPRO 순서(판정기 없음)"
+  },
+  "2ce94d60c60c81927eba753da2d4e5c9": {
+   "id": "2ce94d60c60c81927eba753da2d4e5c9",
+   "text": "제목에서 가장 궁금증을 자아내는 숫자·비교·결과를 골라 자연스러운 한국어로 짧고 크게 읽히게 써라. 제목을 그대로 반복하거나 근거 없는 주장을 보태지 말고, 핵심을 살리는 1~3줄의 썸네일 문구만 출력하라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": [],
+   "live_at": "2026-12-03T04:26+09:00",
+   "live_by": "OPRO 순서(판정기 없음)"
+  },
+  "2d2999772f199b47424b161e790824c0": {
+   "id": "2d2999772f199b47424b161e790824c0",
+   "text": "제목의 핵심 사실을 바탕으로, 한국 시청자가 한눈에 읽을 수 있는 썸네일 문구를 작성하라. 구체적인 숫자와 의외의 대비로 궁금증을 만들되, 제목에 없는 사실이나 과장된 결론은 넣지 말고 짧은 1~3줄로 제시하라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "1db8c6406a50c7a03e14b4f46de37e2a": {
+   "id": "1db8c6406a50c7a03e14b4f46de37e2a",
+   "text": "영상 제목의 핵심 사실과 시청자가 궁금해할 결과를 뽑아, 한국어 썸네일 문구를 작성하라. 짧고 한눈에 읽히게 숫자·비교·반전 중 가장 강한 요소를 앞세우고, 제목을 그대로 반복하거나 근거 없는 과장은 피하라. 위쪽 짧은 문구와 큰 문구를 구분해 제시하라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "6c61ff5630699cb48539ed8065b028d8": {
+   "id": "6c61ff5630699cb48539ed8065b028d8",
+   "text": "제목의 핵심을 살려 한국어 유튜브 썸네일 문구를 작성하라. 모바일에서 바로 읽히도록 짧고 구체적인 표현과 숫자·비교·결과를 우선하고, 궁금증은 만들되 영상의 답을 전부 공개하지 말라. 제목에 없는 사실이나 과장된 주장은 쓰지 말고, ‘위쪽 한 줄 / 크게 보일 문구’ 형식으로 제안하라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "59a36a16d72d96dfbd2bce1142248895": {
+   "id": "59a36a16d72d96dfbd2bce1142248895",
+   "text": "영상 제목에서 가장 구체적인 숫자와 시청자의 궁금증을 골라, 사실을 과장하거나 새로 지어내지 말고 한국어 썸네일 문구로 압축하라. 핵심 문구는 짧고 한눈에 읽히게 쓰고, 필요하면 위쪽 보조 문구와 큰 글씨 문구를 구분하라. 제목을 그대로 반복하기보다 “내 경우엔 얼마?”, “몇 번째?”처럼 결과를 확인하고 싶게 만들어라. 설명이나 여러 안 없이 문구만 출력하라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "3bc993d2ea7c24db43ca3b5febf65c15": {
+   "id": "3bc993d2ea7c24db43ca3b5febf65c15",
+   "text": "영상 제목에서 가장 궁금증을 부르는 구체적 숫자·비교·결과를 하나 골라 한국어 썸네일 문구로 써라. 핵심을 먼저 보여 주고, 필요하면 짧은 보조 문구로 맥락이나 반전을 더하라. 한눈에 읽히게 간결하게 쓰되 제목을 그대로 되풀이하거나 근거 없는 과장·결론은 넣지 마라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "4984c3d3dd7e941a617853eaed8e708a": {
+   "id": "4984c3d3dd7e941a617853eaed8e708a",
+   "text": "한국어 썸네일 문구를 작성하라. 제목에서 가장 눈에 띄는 숫자·비교·결과를 골라 제목을 그대로 되풀이하지 말고, 짧은 윗줄과 핵심을 강조하는 큰 문구 1~2줄로 호기심을 만들어라. 제목에 없는 사실이나 수치는 덧붙이지 말고, 문구만 출력하라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  }
+ },
+ "candidates": [
+  "90ac6454afe94e69e69b6e45e1472a56",
+  "2ce94d60c60c81927eba753da2d4e5c9"
+ ],
+ "assign": [
+  {
+   "unit": "NDX-1",
+   "arm": "2ce94d60c60c81927eba753da2d4e5c9",
+   "at": "2026-12-03T04:26+09:00",
+   "ext": null,
+   "thompson": {
+    "d41d8cd9": 0.0556,
+    "90ac6454": 0.0238,
+    "2ce94d60": 0.0888
+   }
+  }
+ ],
+ "meta_prompts": [
+  {
+   "step": 0,
+   "at": "2026-12-03T04:26+09:00",
+   "few_shot": [
+    "G-1",
+    "H-4",
+    "N-3"
+   ],
+   "file": "runs/2026-12-03_yt_thumb_step0.md"
+  }
+ ],
+ "updated": "2026-12-03T04:26+09:00",
+ "reserve": [
+  "2d2999772f199b47424b161e790824c0",
+  "1db8c6406a50c7a03e14b4f46de37e2a",
+  "6c61ff5630699cb48539ed8065b028d8",
+  "59a36a16d72d96dfbd2bce1142248895",
+  "3bc993d2ea7c24db43ca3b5febf65c15",
+  "4984c3d3dd7e941a617853eaed8e708a"
+ ]
+}

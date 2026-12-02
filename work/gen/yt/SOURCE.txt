@@ -1,0 +1,51 @@
+work/gen/yt — 유튜브 영상 본편 밖 요소(메타데이터·썸네일·자막 파일·재생목록·되먹임) 자동화. 2026-12-03.
+원칙: 공개 문서·논문·오픈소스 원문을 WebFetch로 읽고 방법만 옮겼다. 내려받기·설치·실행 안 함. 새 숫자 기준을 짓지 않았다(쓴 숫자는 아래 문서 한도와 registry.md 적용값뿐).
+
+[방법 — 논문]
+OPRO  "Large Language Models as Optimizers" (Yang 외, ICLR 2024) arXiv:2309.03409 · github.com/google-deepmind/opro Apache-2.0
+      → 이미 work/gen/optimize.py에 옮겨져 있음(gen/opro/SOURCE.txt·LICENSE). 여기서는 optimize.TASKS에 yt_title·yt_thumb 두 갈래만 더함(바꾼 곳 g6).
+LOLA  "LOLA: LLM-Assisted Online Learning Algorithm for Content Experiments" arXiv:2406.02611 — Upworthy 제목 A/B 17,681건, LLM 제안 + 밴딧 배정.
+      → 후보는 LLM이 내고 고르기는 실측 클릭률 밴딧(optimize.instruction_for Thompson). 코드 없음, 구조만.
+Thompson sampling  Russo 외 "A Tutorial on Thompson Sampling" arXiv:1707.02038 8.1.2절(정보 있는 사전분포)
+      → optimize.observations yt 갈래: 사전 = 지난 28편 노출 가중 평균·편 사이 분산, 관측 분산 = 이항 y(1-y)/노출.
+
+[코드 — 오픈소스]
+cdown/srt  https://github.com/cdown/srt (srt.py)  MIT  "Copyright (c) 2014-present Christopher Down"
+      옮긴 것: timedelta_to_srt_timestamp('%02d:%02d:%02d,%03d'), Subtitle.to_srt 틀 "{idx}{eol}{start} --> {end}{prop}{eol}{content}{eol}{eol}"
+      옮긴 곳: meta.py srt_ts, captions
+      MIT 조건: 위 저작권 표시와 아래 허가 문구를 함께 둔다.
+      Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files
+      (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+      publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+      subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or
+      substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+      BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+      AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+      ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+imagehash  https://github.com/JohannesBuchner/imagehash  BSD-2-Clause
+      옮긴 것: average_hash 방법(회색 8×8로 줄여 평균보다 밝으면 1), 해밍 거리. 옮긴 곳: feedback.py ahash·hamming(걸린 썸네일이 어느 후보인지)
+      코드를 베끼지 않고 방법(4줄)만 다시 썼다.
+autoshow  https://github.com/autoshow/autoshow — 대본·자막 → LLM으로 제목·설명·챕터 만드는 흐름. 흐름만 참고(우리는 대본·렌더 입력이 이미 있어 받아쓰기 단계 없음).
+TubeCatalog  https://github.com/lucab85/tubecatalog MIT — 채널 영상 메타데이터 목록·감사. 참고만(우리 feedback.legacy가 같은 일을 업로드 기록으로 한다).
+
+[필드 한도·규칙 — 공식 문서]
+videos 자원        https://developers.google.com/youtube/v3/docs/videos  (title 100자·<> 금지, description 5,000바이트, tags 합 500자·띄어쓴 태그 +2,
+                    status.containsSyntheticMedia·publishAt·selfDeclaredMadeForKids·license·embeddable·publicStatsViewable, recordingDetails.recordingDate, localizations)
+videos.insert/update https://developers.google.com/youtube/v3/docs/videos/insert · /update
+thumbnails.set     https://developers.google.com/youtube/v3/docs/thumbnails/set  (jpeg/png, 50MB)
+captions.insert    https://developers.google.com/youtube/v3/docs/captions/insert  (videoId·language·name 필수, force-ssl)
+playlistItems.insert https://developers.google.com/youtube/v3/docs/playlistItems/insert
+Analytics 차원      https://developers.google.com/youtube/analytics/dimensions  (insightTrafficSourceDetail + YT_SEARCH = 검색어)
+Reporting API      https://developers.google.com/youtube/reporting/v1/reports/channel_reports  (channel_reach_basic_a1: video_thumbnail_impressions·_ctr)
+Studio 업로드 항목  https://support.google.com/youtube/answer/57407
+챕터               https://support.google.com/youtube/answer/9884579  (0:00 시작·3개 이상·10초 이상)
+제목·썸네일 A/B     https://support.google.com/youtube/answer/16391400  (최대 3개, Studio 컴퓨터만, 시청 시간으로 판정)
+합성 콘텐츠 표시    https://support.google.com/youtube/answer/14328491
+최종 화면          https://support.google.com/youtube/answer/6388789  (Studio만)
+카드               https://support.google.com/youtube/answer/6140493  (Studio만)
+썸네일             https://support.google.com/youtube/answer/72431   (16:9, 폭 640 이상)
+해시태그           https://support.google.com/youtube/answer/6390658  (제목 위 3개, 띄어쓰기 금지)
+태그               https://support.google.com/youtube/answer/146402   (역할 작음, 잘못 쓰기 쉬운 말)
+
+[기능 목록 대조 — 유료 도구, 결제·사용 안 함, 공개 기능 소개만 읽음]
+TubeBuddy  https://www.tubebuddy.com/tools  · vidIQ  https://vidiq.com/features/

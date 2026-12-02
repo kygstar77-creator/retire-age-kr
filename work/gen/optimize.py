@@ -40,6 +40,7 @@
 #   d. instruction_to_filename md5: 원문 instruction.encode("ascii") → 한국어라 "utf-8".
 #   e. 점수 범위: 0~1 비율(롱폼)은 OPRO처럼 num_score_buckets=100으로 0~100 정수 + gpt 머리말("The score ranges from 0 to 100.").
 #      범위 없는 조회 수(쇼츠·카페)는 버킷 없이(np.inf 갈래, round(score,3)) + 범위 말이 없는 text-bison 머리말 문장을 쓴다(둘 다 원문 문장).
+#   g6. (12/3) yt_title·yt_thumb(gen/yt): 점수 = 노출 클릭률, 분산 꼴은 롱폼 갈래와 같음(편 사이 분산 + p(1−p)/노출). ORDER 밖이라 active() True.
 #   f. 최적화 LLM: (12/3) Codex 헤드리스(ChatGPT 구독, gen/codexllm.py, 온도 조절 없음) 먼저 → Gemini(temperature 1.0 = OPRO 값) → claude.exe 헤드리스(plan.llm).
 import datetime, hashlib, json, os, random, re, sys, time
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -79,7 +80,19 @@ TASKS = {
         what='쇼츠 화면 배치(gen/shorts/make.py LAYOUTS — OpusClip Fit/Fill·SamurAIGPT _reframe_vertical에서 베낀 후보)',
         score='YouTube Analytics averageViewPercentage(ytanalytics.q, dims=video) ÷ 100, 공개 7일 지나고 조회 50회 이상만',
         buckets=INF, instruction_pos=None),
+    # 12/3 추가(gen/yt — 영상 본편 밖 포장). 갈래 = 지시문(OPRO 제안), 편마다 현재 + 실측 줄 2개 = 후보 3개(= Studio A/B 테스트 최대 3개, answer/16391400).
+    #   점수 = 노출 클릭률(Reporting API channel_reach_basic_a1 — ytreach.py csv, Analytics API impressions는 12/3 실측 400), 노출 수 가중.
+    #   지금 걸린 제목·썸네일이 어느 갈래인지는 gen/yt/feedback.py reattribute가 videos.list로 맞춘 뒤 collect.
+    'yt_title': dict(
+        what='롱폼 제목 지시문(gen/yt/meta.py 제목 후보 프롬프트 끝에 덧붙임)',
+        score='노출 클릭률(ytreach csv 공개 뒤 받은 날 전부, 노출 수 가중) — gen/yt/feedback.value',
+        buckets=100, instruction_pos='Q_end'),
+    'yt_thumb': dict(
+        what='롱폼 썸네일 문구 지시문(gen/yt/meta.py 썸네일 글 후보 프롬프트 끝에 덧붙임)',
+        score='노출 클릭률(ytreach csv 공개 뒤 받은 날 전부, 노출 수 가중) — gen/yt/feedback.value',
+        buckets=100, instruction_pos='Q_end'),
 }
+YT_CTR = ('yt_title', 'yt_thumb')
 
 
 # ───────── 상태 파일 ─────────
@@ -120,6 +133,7 @@ def arm_score(arm, source=None):
 # ───────── 부르는 쪽 함수(세 갈래 공통) ─────────
 def active(task):
     """g5: 앞 갈래(ORDER)에서 decide()가 바꿈·버림을 한 번이라도 냈으면 True. 그 전에는 현재 지시문만 쓴다(후보는 줄에서 기다림)."""
+    if task not in ORDER: return True   # 12/3: 조사 0절 4번 순서는 세 갈래(카페·쇼츠·롱폼 대본)에만 정해져 있다 — yt_* 포장 갈래는 순서 밖
     i = ORDER.index(task)
     return i == 0 or bool(os.path.exists(path(ORDER[i - 1])) and load(ORDER[i - 1]).get('decisions'))
 
@@ -203,9 +217,13 @@ def collect(task):
     if task == 'shorts_pick': rows = _shorts_rows()
     if task == 'shorts_layout':
         ret = _retention(); S['ref'] = [v for v, n in ret.values() if n >= MIN_VIEWS]
+    if task in YT_CTR:
+        sys.path.insert(0, HERE); from yt import feedback as ytfb; ctr = ytfb.ctr_all()
     for x in S['assign']:
         extra = {}
-        if task == 'longform_script':
+        if task in YT_CTR:
+            v, extra = ytfb.value(task, x, ctr)
+        elif task == 'longform_script':
             L = _learn(x['unit']); v = L and L.get('left_at_30s'); extra = {'views': L and L.get('views')}
         elif task == 'shorts_pick':
             r = next((r for r in rows if (x.get('ext') and r.get('id') == x['ext']) or os.path.splitext(os.path.basename(r.get('spec') or ''))[0] == x['unit']), None)
@@ -296,6 +314,18 @@ def observations(task, S):
             for s in arm['scores']:
                 if s.get('source') == 'gen' and (s.get('views') or 0) >= MIN_VIEWS: obs[a].append((s['value'], sv(s['value'], s['views'])))
         return m0, sb, obs, f'롱폼 30초 남은 비율, 편 사이 표준편차 {sb ** 0.5:.3f}, 사전 평균 {m0:.3f}(지난 {len(leg)}편 조회 가중)'
+    if task in YT_CTR:   # 12/3: 롱폼 갈래와 같은 꼴 — 비율(클릭률) · 관측 분산 = 편 사이 분산 + p(1−p)/노출 수(노출 가중)
+        sys.path.insert(0, HERE); from yt import feedback as ytfb
+        leg = ytfb.legacy_scores()
+        sb = _var([y for y, _ in leg])
+        if sb is None: return None
+        sv = lambda y, n: sb + y * (1 - y) / n
+        w = [(y, sv(y, n)) for y, n in leg]
+        m0 = sum(y / s for y, s in w) / sum(1 / s for _, s in w)
+        for a, arm in S['arms'].items():
+            for s in arm['scores']:
+                if s.get('source') == 'gen' and s.get('impressions'): obs[a].append((s['value'], sv(s['value'], s['impressions'])))
+        return m0, sb, obs, f'롱폼 노출 클릭률, 편 사이 표준편차 {sb ** 0.5:.3f}, 사전 평균 {m0:.3f}(지난 {len(leg)}편 노출 가중)'
     if task == 'shorts_pick':
         rows = [r for r in _shorts_rows() if isinstance(r.get('d7_views'), (int, float))]
         lg = lambda v: math.log(max(v, 1))
@@ -483,7 +513,14 @@ def exemplars_cafe():
     return out
 
 
-EXEMPLARS = {'longform_script': lambda: exemplars_longform(), 'shorts_pick': lambda: exemplars_shorts(), 'cafe_post': lambda: exemplars_cafe()}
+def exemplars_yt(task):
+    """12/3: 학습셋 = 올린 롱폼(uploads.jsonl) 중 노출이 잡힌 편. 문제 = 그 편 제목·썸네일 글 쓰기, 결과 = 우리가 건 글 + 노출 클릭률(gen/yt/feedback.exemplars)."""
+    sys.path.insert(0, HERE); from yt import feedback as ytfb
+    return ytfb.exemplars(task)
+
+
+EXEMPLARS = {'longform_script': lambda: exemplars_longform(), 'shorts_pick': lambda: exemplars_shorts(), 'cafe_post': lambda: exemplars_cafe(),
+             'yt_title': lambda: exemplars_yt('yt_title'), 'yt_thumb': lambda: exemplars_yt('yt_thumb')}
 
 
 def baseline_longform(S, ex):

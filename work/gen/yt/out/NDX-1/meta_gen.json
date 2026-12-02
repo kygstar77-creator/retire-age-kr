@@ -1,0 +1,617 @@
+{
+ "ep": "NDX-1",
+ "at": "2026-12-03T04:42+09:00",
+ "axis": "지수",
+ "dry_run": true,
+ "api_body": {
+  "snippet": {
+   "title": "나스닥100이 고점에서 20% 가까이 빠졌다면, 예전엔 고점 회복까지 얼마나 걸렸을까?",
+   "description": "나스닥100은 2026년 11월 20일 종가 기준 고점 대비 19.8% 하락했고, 1986~2026년 10% 초과 하락 35번 가운데 끝난 34번 중 31번이 365일 안에 고점을 회복했습니다.\nFRED 나스닥100 종가로 고점 대비 10% 초과 하락의 회복 일수를 세고, 원화 환산은 한국은행 ECOS 환율과 FRED H.10 환율로 대조했습니다.\n특정 상품을 사거나 팔라는 뜻이 아닙니다. 지난 값만 센 비교 자료이고, 앞날을 말해 주지 않습니다.\n\n카페 전체 표: https://cafe.naver.com/firemap\n파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=ndx-1\n\n0:00 여는 말\n0:30 지금 어디쯤\n1:00 지난 35번 전부\n2:19 닷컴은 왜 15년\n3:08 이번 하락은 표 어디에\n4:39 매달 넣었다면\n5:39 그래서, 내 경우라면\n6:25 놓치기 쉬운 것\n6:57 정리\n\n출처(확인일 2026-11-27)\n· FRED NASDAQ100 https://fred.stlouisfed.org/series/NASDAQ100\n· FRED DEXKOUS https://fred.stlouisfed.org/series/DEXKOUS\n· 한국은행 ECOS 731Y001 https://ecos.bok.or.kr/\n영상 일부: Gültekin Kaya / Pexels (https://www.pexels.com/video/raindrops-on-a-window-glass-13292544/)\n영상 일부: Ammad Rasool / Pexels (https://www.pexels.com/video/a-woman-opening-the-curtains-and-looking-out-the-window-15671645/)\n영상 일부: Just For Music And Film / Pexels (https://www.pexels.com/video/euro-coins-falling-into-glass-jar-for-savings-34282980/)\n영상 일부: K / Pexels (https://www.pexels.com/video/serene-winter-walk-through-forest-path-36657225/)\n영상 일부: kaboompics / Pexels (https://www.pexels.com/video/person-writing-on-a-notebook-using-a-pen-6326847/)\n영상 일부: T Leish / Pexels (https://www.pexels.com/video/a-person-answering-sudoku-6975456/)\n영상 일부: kaboompics / Pexels (https://www.pexels.com/video/pointing-at-a-calendar-8134590/)\n영상 일부: Ron Lach / Pexels (https://www.pexels.com/video/close-up-shot-of-a-person-texting-9902439/)\n\n내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요. 숫자는 모두 위 원문에서 가져와 파이어맵이 계산했습니다.\n\n#나스닥10020하락고점회복기간 #나스닥10020퍼센트하락회복며칠 #NASDAQ100하락후전고점회복기간",
+   "tags": [
+    "나스닥100 20% 하락 고점 회복 기간",
+    "나스닥 100 20퍼센트 하락 회복 며칠",
+    "NASDAQ 100 하락 후 전고점 회복 기간",
+    "나스닥100 조정장 과거 회복 기간 35번",
+    "나스닥 지수 10% 하락 후 회복까지 걸린 시간",
+    "나스닥100 20% 넘게 빠진 뒤 회복한 사례",
+    "나스닥 100 하락장 고점 회복 통계",
+    "나스닥닷컴버블 전고점 회복 15년",
+    "닷컴버블 나스닥 회복 기간 몇 년",
+    "나스닥100 고점 대비 하락률 원화 달러 차이",
+    "나스닥 100 매달 적립식 투자 하락장 수익률",
+    "나스닥100 역대 하락 고점 회복 일수",
+    "나스닥 백 20프로 하락 고점 회복"
+   ],
+   "categoryId": "27",
+   "defaultLanguage": "ko",
+   "defaultAudioLanguage": "ko"
+  },
+  "status": {
+   "privacyStatus": "private",
+   "publishAt": "2026-12-04T02:30:00Z",
+   "selfDeclaredMadeForKids": false,
+   "containsSyntheticMedia": true,
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "license": "youtube"
+  },
+  "recordingDetails": {
+   "recordingDate": "2026-12-01T00:00:00Z"
+  },
+  "localizations": {
+   "en": {
+    "title": "If the Nasdaq 100 Had Fallen Nearly 20% From Its Peak, How Long Did It Take to Recover Before?",
+    "description": "As of the November 20, 2026 close, the Nasdaq 100 was down 19.8% from its peak. Of the 35 declines of more than 10% between 1986 and 2026, 31 of the 34 that had ended recovered their previous highs within 365 days.\nI counted the number of days it took to recover from declines of more than 10% from a peak, using FRED Nasdaq 100 closing prices. I cross-checked the KRW conversions against exchange rates from the Bank of Korea ECOS and FRED H.10.\nThis is not a recommendation to buy or sell any specific product. It compares only past data and does not predict the future.\n\nFull table on Cafe: https://cafe.naver.com/firemap\nFiremap: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=ndx-1\n\n0:00 Introduction\n0:30 Where things stand now\n1:00 All 35 past declines\n2:19 Why the dot-com crash took 15 years\n3:08 Where does this decline fit in the table?\n4:39 If you had invested every month\n5:39 So, what about my situation?\n6:25 What’s easy to overlook\n6:57 Summary\n\nSources (checked 2026-11-27)\n· FRED NASDAQ100 https://fred.stlouisfed.org/series/NASDAQ100\n· FRED DEXKOUS https://fred.stlouisfed.org/series/DEXKOUS\n· Bank of Korea ECOS 731Y001 https://ecos.bok.or.kr/\nVideo footage: Gültekin Kaya / Pexels (https://www.pexels.com/video/raindrops-on-a-window-glass-13292544/)\nVideo footage: Ammad Rasool / Pexels (https://www.pexels.com/video/a-woman-opening-the-curtains-and-looking-out-the-window-15671645/)\nVideo footage: Just For Music And Film / Pexels (https://www.pexels.com/video/euro-coins-falling-into-glass-jar-for-savings-34282980/)\nVideo footage: K / Pexels (https://www.pexels.com/video/serene-winter-walk-through-forest-path-36657225/)\nVideo footage: kaboompics / Pexels (https://www.pexels.com/video/person-writing-on-a-notebook-using-a-pen-6326847/)\nVideo footage: T Leish / Pexels (https://www.pexels.com/video/a-person-answering-sudoku-6975456/)\nVideo footage: kaboompics / Pexels (https://www.pexels.com/video/pointing-at-a-calendar-8134590/)\nVideo footage: Ron Lach / Pexels (https://www.pexels.com/video/close-up-shot-of-a-person-texting-9902439/)\n\nThe narration uses an AI voice (Google Cloud Text-to-Speech Chirp 3 HD). All figures come from the sources above and were calculated by Firemap.\n\n#NASDAQ10020PercentDropRecoveryTime #NASDAQ10020PercentDeclineRecoveryDays #NASDAQ100TimeToRecoverPreviousHigh"
+   }
+  }
+ },
+ "api_part": "snippet,status,recordingDetails,localizations",
+ "title_variants": [
+  {
+   "arm": "d41d8cd98f00b204e9800998ecf8427e",
+   "text": "나스닥100이 고점에서 20% 가까이 빠졌다면, 예전엔 고점 회복까지 얼마나 걸렸을까?"
+  },
+  {
+   "arm": "1b00887e166ed439b8d3141ea05be9bf",
+   "text": "나스닥100 20% 가까이 하락, 과거엔 고점 회복까지 얼마나 걸렸을까?"
+  }
+ ],
+ "title_rejected": [
+  {
+   "arm": "a357ddcea97e7ef62e0cc840520a34ce",
+   "text": "나스닥100, 고점에서 20% 가까이 빠진 지금… 과거 하락과 뭐가 다를까?",
+   "rejected": [
+    "사실 대조: 대본 1장에 “12월 1일 종가로는 고점보다 12% 정도 아래”라고 되어 있어, ‘지금’ 20% 가까이 빠졌다는 표현과 어긋납니다."
+   ]
+  }
+ ],
+ "thumb_variants": [
+  {
+   "arm": "2ce94d60c60c81927eba753da2d4e5c9",
+   "top": "나스닥100 과거 급락 기록",
+   "big": [
+    "급락 뒤 고점 찾기까지",
+    "예전엔 며칠 걸렸을까"
+   ],
+   "hot": "급락",
+   "png": "thumb_1_2ce94d.png",
+   "render": {
+    "png": "thumb_1_2ce94d.png",
+    "photo": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\NDX-1-thumb\\photo\\ndx_hands_lens.jpg",
+    "gamma": 1.0,
+    "top_px": 104,
+    "sizes": [
+     192,
+     198
+    ],
+    "widths": [
+     0.914,
+     0.916
+    ],
+    "big_area": 0.404,
+    "boxes": [
+     [
+      71,
+      43,
+      1158,
+      155
+     ],
+     [
+      65,
+      644,
+      1820,
+      856
+     ],
+     [
+      65,
+      857,
+      1823,
+      1075
+     ]
+    ],
+    "luma": 73.0,
+    "problems": []
+   }
+  },
+  {
+   "arm": "d41d8cd98f00b204e9800998ecf8427e",
+   "top": "지난 하락을 돌아보면",
+   "big": [
+    "이번엔 어디쯤일까",
+    "과거와 뭐가 다를까"
+   ],
+   "hot": null,
+   "png": "thumb_2_d41d8c.png",
+   "render": {
+    "png": "thumb_2_d41d8c.png",
+    "photo": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\NDX-1-thumb\\photo\\ndx_hands_wait.jpg",
+    "gamma": 1.0,
+    "top_px": 104,
+    "sizes": [
+     224,
+     218
+    ],
+    "widths": [
+     0.901,
+     0.905
+    ],
+    "big_area": 0.45,
+    "boxes": [
+     [
+      71,
+      43,
+      947,
+      155
+     ],
+     [
+      65,
+      594,
+      1794,
+      836
+     ],
+     [
+      65,
+      838,
+      1803,
+      1074
+     ]
+    ],
+    "luma": 117.0,
+    "problems": []
+   }
+  },
+  {
+   "arm": "90ac6454afe94e69e69b6e45e1472a56",
+   "top": "나스닥100 과거 급락 회복 기록",
+   "big": [
+    "지난 낙폭은 어땠나",
+    "이번엔 어디쯤일까"
+   ],
+   "hot": null,
+   "png": "thumb_3_90ac64.png",
+   "render": {
+    "png": "thumb_3_90ac64.png",
+    "photo": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\NDX-1-thumb\\photo\\ndx_hands_lens.jpg",
+    "gamma": 1.0,
+    "top_px": 104,
+    "sizes": [
+     218,
+     224
+    ],
+    "widths": [
+     0.905,
+     0.901
+    ],
+    "big_area": 0.452,
+    "boxes": [
+     [
+      71,
+      43,
+      1362,
+      155
+     ],
+     [
+      65,
+      592,
+      1803,
+      829
+     ],
+     [
+      65,
+      833,
+      1794,
+      1075
+     ]
+    ],
+    "luma": 77.0,
+    "problems": []
+   }
+  }
+ ],
+ "thumb_rejected": [
+  {
+   "arm": "2ce94d60c60c81927eba753da2d4e5c9",
+   "top": "나스닥100 하락 회복 기록",
+   "big": [
+    "고점서 20%↓",
+    "회복은 언제쯤?"
+   ],
+   "rejected": [
+    "C-35 큰 글 1줄 폭 73%(85~95% 밖)",
+    "C-35 큰 글 2줄 폭 73%(85~95% 밖)"
+   ],
+   "widths": [
+    0.731,
+    0.731
+   ]
+  },
+  {
+   "arm": "2ce94d60c60c81927eba753da2d4e5c9",
+   "top": "나스닥100 과거 급락",
+   "big": [
+    "예전 고점은",
+    "며칠 만에 찾았을까?"
+   ],
+   "rejected": [
+    "겹침: 글자 상자 1·2 세로로 8px",
+    "C-35 큰 글 1줄 폭 69%(85~95% 밖)",
+    "C-35 큰 글 2줄 폭 77%(85~95% 밖)"
+   ],
+   "widths": [
+    0.691,
+    0.768
+   ]
+  },
+  {
+   "arm": "2ce94d60c60c81927eba753da2d4e5c9",
+   "top": "이번 하락, 과거 기록과 비교",
+   "big": [
+    "이번 하락은",
+    "표에서 어디쯤?"
+   ],
+   "rejected": [
+    "겹침: 글자 상자 1·2 세로로 2px",
+    "C-35 큰 글 1줄 폭 62%(85~95% 밖)",
+    "C-35 큰 글 2줄 폭 68%(85~95% 밖)"
+   ],
+   "widths": [
+    0.615,
+    0.681
+   ]
+  },
+  {
+   "arm": "d41d8cd98f00b204e9800998ecf8427e",
+   "top": "나스닥 급락의 기록",
+   "big": [
+    "고점 되찾기까지",
+    "얼마나 걸렸을까"
+   ],
+   "rejected": [
+    "C-35 큰 글 1줄 폭 78%(85~95% 밖)",
+    "C-35 큰 글 2줄 폭 78%(85~95% 밖)"
+   ],
+   "widths": [
+    0.782,
+    0.782
+   ]
+  },
+  {
+   "arm": "90ac6454afe94e69e69b6e45e1472a56",
+   "top": "나스닥100 지난 급락",
+   "big": [
+    "고점 다시 찾기",
+    "며칠이나 걸렸나"
+   ],
+   "rejected": [
+    "겹침: 글자 상자 1·2 세로로 1px",
+    "C-35 큰 글 1줄 폭 74%(85~95% 밖)",
+    "C-35 큰 글 2줄 폭 74%(85~95% 밖)"
+   ],
+   "widths": [
+    0.74,
+    0.741
+   ]
+  },
+  {
+   "arm": "90ac6454afe94e69e69b6e45e1472a56",
+   "top": "지난 하락 사례 살펴보기",
+   "big": [
+    "깊게 빠진 뒤",
+    "회복은 언제쯤"
+   ],
+   "rejected": [
+    "C-35 큰 글 1줄 폭 62%(85~95% 밖)",
+    "C-35 큰 글 2줄 폭 65%(85~95% 밖)"
+   ],
+   "widths": [
+    0.617,
+    0.654
+   ]
+  },
+  {
+   "arm": "90ac6454afe94e69e69b6e45e1472a56",
+   "top": "고점 하락 이후",
+   "big": [
+    "서른다섯 번의",
+    "회복 속도 달랐나"
+   ],
+   "rejected": [
+    "겹침: 글자 상자 1·2 세로로 3px",
+    "C-35 큰 글 1줄 폭 74%(85~95% 밖)",
+    "C-35 큰 글 2줄 폭 73%(85~95% 밖)"
+   ],
+   "widths": [
+    0.735,
+    0.734
+   ]
+  }
+ ],
+ "thumb_photo_sources": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\NDX-1-thumb\\photo\\sources.json",
+ "thumbnail": {
+  "png": "thumb_1_2ce94d.png",
+  "call": "thumbnails.set(videoId, media_body=png)"
+ },
+ "test_compare": {
+  "how": "YouTube Studio > 콘텐츠 > 영상 > 제목·썸네일 A/B 테스트(answer/16391400, 공개 API 없음 — 업로드 뒤 사람)",
+  "titles": [
+   "나스닥100이 고점에서 20% 가까이 빠졌다면, 예전엔 고점 회복까지 얼마나 걸렸을까?",
+   "나스닥100 20% 가까이 하락, 과거엔 고점 회복까지 얼마나 걸렸을까?"
+  ],
+  "thumbs": [
+   "thumb_1_2ce94d.png",
+   "thumb_2_d41d8c.png",
+   "thumb_3_90ac64.png"
+  ],
+  "judge": "YouTube가 시청 시간으로 고름 → feedback.sync가 걸린 쪽 갈래에 클릭률 기록"
+ },
+ "chapters": [
+  [
+   0,
+   "여는 말"
+  ],
+  [
+   30,
+   "지금 어디쯤"
+  ],
+  [
+   60,
+   "지난 35번 전부"
+  ],
+  [
+   139,
+   "닷컴은 왜 15년"
+  ],
+  [
+   188,
+   "이번 하락은 표 어디에"
+  ],
+  [
+   279,
+   "매달 넣었다면"
+  ],
+  [
+   339,
+   "그래서, 내 경우라면"
+  ],
+  [
+   385,
+   "놓치기 쉬운 것"
+  ],
+  [
+   417,
+   "정리"
+  ]
+ ],
+ "chapters_src": "video/ndx1.json strip(렌더 입력)",
+ "tags": [
+  "나스닥100 20% 하락 고점 회복 기간",
+  "나스닥 100 20퍼센트 하락 회복 며칠",
+  "NASDAQ 100 하락 후 전고점 회복 기간",
+  "나스닥100 조정장 과거 회복 기간 35번",
+  "나스닥 지수 10% 하락 후 회복까지 걸린 시간",
+  "나스닥100 20% 넘게 빠진 뒤 회복한 사례",
+  "나스닥 100 하락장 고점 회복 통계",
+  "나스닥닷컴버블 전고점 회복 15년",
+  "닷컴버블 나스닥 회복 기간 몇 년",
+  "나스닥100 고점 대비 하락률 원화 달러 차이",
+  "나스닥 100 매달 적립식 투자 하락장 수익률",
+  "나스닥100 역대 하락 고점 회복 일수",
+  "나스닥 백 20프로 하락 고점 회복"
+ ],
+ "tag_sources": {
+  "llm": [
+   "나스닥100 20% 하락 고점 회복 기간",
+   "나스닥 100 20퍼센트 하락 회복 며칠",
+   "NASDAQ 100 하락 후 전고점 회복 기간",
+   "나스닥100 조정장 과거 회복 기간 35번",
+   "나스닥 지수 10% 하락 후 회복까지 걸린 시간",
+   "나스닥100 20% 넘게 빠진 뒤 회복한 사례",
+   "나스닥 100 하락장 고점 회복 통계",
+   "나스닥닷컴버블 전고점 회복 15년",
+   "닷컴버블 나스닥 회복 기간 몇 년",
+   "나스닥100 고점 대비 하락률 원화 달러 차이",
+   "나스닥 100 매달 적립식 투자 하락장 수익률",
+   "나스닥100 역대 하락 고점 회복 일수",
+   "Nasdaq100 20% drawdown recovery time",
+   "나스닥 백 20프로 하락 고점 회복",
+   "나스닥100이 고점에서 20% 가까이 빠졌다면 회복까지 얼마나 걸릴까"
+  ],
+  "search_terms_same_axis": [],
+  "naver_monthly": {
+   "NASDAQ100하락후전고점회복기간": 10,
+   "나스닥10020%하락고점회복기간": 10,
+   "나스닥10020퍼센트하락회복며칠": 10,
+   "나스닥100조정장과거회복기간35번": 10,
+   "나스닥지수10%하락후회복까지걸린시간": 10,
+   "나스닥10020%넘게빠진뒤회복한사례": 10,
+   "나스닥100고점대비하락률원화달러차이": 10,
+   "나스닥100하락장고점회복통계": 10,
+   "나스닥닷컴버블전고점회복15년": 10,
+   "닷컴버블나스닥회복기간몇년": 10,
+   "나스닥100매달적립식투자하락장수익률": 10,
+   "나스닥100역대하락고점회복일수": 10,
+   "나스닥백20프로하락고점회복": 10
+  }
+ },
+ "hashtags": [
+  "#나스닥10020하락고점회복기간",
+  "#나스닥10020퍼센트하락회복며칠",
+  "#NASDAQ100하락후전고점회복기간"
+ ],
+ "captions": {
+  "file": "captions.ko.srt",
+  "lines": 127,
+  "seconds": 480.3,
+  "timing": "props",
+  "snippet": {
+   "language": "ko",
+   "name": "한국어",
+   "isDraft": false
+  }
+ },
+ "playlist": {
+  "id": "PLMpE1OMAC7pM",
+  "note": "지수투자 기록으로 보기",
+  "call": "playlistItems.insert(snippet.playlistId, resourceId{kind: youtube#video, videoId})"
+ },
+ "endscreen": {
+  "how": "Studio 최종 화면 — 업로드 뒤(API 없음, answer/6388789)",
+  "video": "bBoh8J1Ru_4",
+  "views": 17,
+  "ep": "KOSPI-1",
+  "rule": "link-plan-1125.md 같은 축 최다 조회"
+ },
+ "cards": {
+  "how": "Studio 카드(API 없음, answer/6140493)",
+  "plan": null,
+  "why": "저장소에 카드 규칙 없음 — 지어내지 않음"
+ },
+ "first_comment": {
+  "text": "영상에서 말한 ‘석 달 남짓’의 계산 원값은 98.5일입니다.\n10~20% 하락 26번의 회복 기간 중앙값입니다.\n출처: FRED 나스닥100 종가·구간별 계산(기준일: 2026-11-25)",
+  "post": "py -3.12 work/ytcomment.py post <videoId> <파일> (공개 뒤, 고정은 API 없음)"
+ },
+ "publish": {
+  "publishAt": "2026-12-04T11:30:00+09:00",
+  "from": "research/slots.json(사장님 정한 칸)"
+ },
+ "checks": {
+  "title": [],
+  "chapters_ok(answer/9884579)": true,
+  "disclaim": true,
+  "cafe_in_first5": true,
+  "utm": true,
+  "source_line": true,
+  "ai_voice": true,
+  "desc_len": 1677,
+  "desc_bytes": 2277,
+  "desc_ok": true,
+  "desc_first2_bad_numbers": [],
+  "tags_chars": 327,
+  "aitell_llm_prose": "AI 티 0.0(기준 6.0)",
+  "en_localization": "ok",
+  "first_comment_bad_numbers": [],
+  "containsSyntheticMedia": true
+ },
+ "llm_calls": [
+  [
+   "title_d41d8c",
+   "codex"
+  ],
+  [
+   "title_1b0088",
+   "codex"
+  ],
+  [
+   "title_a357dd",
+   "codex"
+  ],
+  [
+   "fact_check",
+   "codex"
+  ],
+  [
+   "thumb_2ce94d_0",
+   "codex"
+  ],
+  [
+   "thumb_2ce94d_1",
+   "codex"
+  ],
+  [
+   "thumb_d41d8c_0",
+   "codex"
+  ],
+  [
+   "thumb_90ac64_0",
+   "codex"
+  ],
+  [
+   "thumb_90ac64_1",
+   "codex"
+  ],
+  [
+   "fact_check",
+   "codex"
+  ],
+  [
+   "desc_first2",
+   "codex"
+  ],
+  [
+   "tags",
+   "codex"
+  ],
+  [
+   "localize_en",
+   "codex"
+  ],
+  [
+   "first_comment",
+   "codex"
+  ]
+ ],
+ "meta_for_ytlong": {
+  "title": "나스닥100이 고점에서 20% 가까이 빠졌다면, 예전엔 고점 회복까지 얼마나 걸렸을까?",
+  "desc": "나스닥100은 2026년 11월 20일 종가 기준 고점 대비 19.8% 하락했고, 1986~2026년 10% 초과 하락 35번 가운데 끝난 34번 중 31번이 365일 안에 고점을 회복했습니다.\nFRED 나스닥100 종가로 고점 대비 10% 초과 하락의 회복 일수를 세고, 원화 환산은 한국은행 ECOS 환율과 FRED H.10 환율로 대조했습니다.\n특정 상품을 사거나 팔라는 뜻이 아닙니다. 지난 값만 센 비교 자료이고, 앞날을 말해 주지 않습니다.\n\n카페 전체 표: https://cafe.naver.com/firemap\n파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=ndx-1\n\n0:00 여는 말\n0:30 지금 어디쯤\n1:00 지난 35번 전부\n2:19 닷컴은 왜 15년\n3:08 이번 하락은 표 어디에\n4:39 매달 넣었다면\n5:39 그래서, 내 경우라면\n6:25 놓치기 쉬운 것\n6:57 정리\n\n출처(확인일 2026-11-27)\n· FRED NASDAQ100 https://fred.stlouisfed.org/series/NASDAQ100\n· FRED DEXKOUS https://fred.stlouisfed.org/series/DEXKOUS\n· 한국은행 ECOS 731Y001 https://ecos.bok.or.kr/\n영상 일부: Gültekin Kaya / Pexels (https://www.pexels.com/video/raindrops-on-a-window-glass-13292544/)\n영상 일부: Ammad Rasool / Pexels (https://www.pexels.com/video/a-woman-opening-the-curtains-and-looking-out-the-window-15671645/)\n영상 일부: Just For Music And Film / Pexels (https://www.pexels.com/video/euro-coins-falling-into-glass-jar-for-savings-34282980/)\n영상 일부: K / Pexels (https://www.pexels.com/video/serene-winter-walk-through-forest-path-36657225/)\n영상 일부: kaboompics / Pexels (https://www.pexels.com/video/person-writing-on-a-notebook-using-a-pen-6326847/)\n영상 일부: T Leish / Pexels (https://www.pexels.com/video/a-person-answering-sudoku-6975456/)\n영상 일부: kaboompics / Pexels (https://www.pexels.com/video/pointing-at-a-calendar-8134590/)\n영상 일부: Ron Lach / Pexels (https://www.pexels.com/video/close-up-shot-of-a-person-texting-9902439/)\n\n내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요. 숫자는 모두 위 원문에서 가져와 파이어맵이 계산했습니다.\n\n#나스닥10020하락고점회복기간 #나스닥10020퍼센트하락회복며칠 #NASDAQ100하락후전고점회복기간",
+  "tags": [
+   "나스닥100 20% 하락 고점 회복 기간",
+   "나스닥 100 20퍼센트 하락 회복 며칠",
+   "NASDAQ 100 하락 후 전고점 회복 기간",
+   "나스닥100 조정장 과거 회복 기간 35번",
+   "나스닥 지수 10% 하락 후 회복까지 걸린 시간",
+   "나스닥100 20% 넘게 빠진 뒤 회복한 사례",
+   "나스닥 100 하락장 고점 회복 통계",
+   "나스닥닷컴버블 전고점 회복 15년",
+   "닷컴버블 나스닥 회복 기간 몇 년",
+   "나스닥100 고점 대비 하락률 원화 달러 차이",
+   "나스닥 100 매달 적립식 투자 하락장 수익률",
+   "나스닥100 역대 하락 고점 회복 일수",
+   "나스닥 백 20프로 하락 고점 회복"
+  ],
+  "thumb": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/gen/yt/out/NDX-1/thumb_1_2ce94d.png",
+  "thumb_text_top": "나스닥100 과거 급락 기록",
+  "thumb_text": "급락 뒤 고점 찾기까지 / 예전엔 며칠 걸렸을까",
+  "chapters": [
+   [
+    0,
+    "여는 말"
+   ],
+   [
+    30,
+    "지금 어디쯤"
+   ],
+   [
+    60,
+    "지난 35번 전부"
+   ],
+   [
+    139,
+    "닷컴은 왜 15년"
+   ],
+   [
+    188,
+    "이번 하락은 표 어디에"
+   ],
+   [
+    279,
+    "매달 넣었다면"
+   ],
+   [
+    339,
+    "그래서, 내 경우라면"
+   ],
+   [
+    385,
+    "놓치기 쉬운 것"
+   ],
+   [
+    417,
+    "정리"
+   ]
+  ],
+  "synthetic": true,
+  "publishAt": "2026-12-04T11:30:00+09:00",
+  "privacy": "private",
+  "paid": false
+ }
+}

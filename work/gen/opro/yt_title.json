@@ -1,0 +1,287 @@
+{
+ "task": "yt_title",
+ "about": {
+  "what": "롱폼 제목 지시문(gen/yt/meta.py 제목 후보 프롬프트 끝에 덧붙임)",
+  "score": "노출 클릭률(ytreach csv 공개 뒤 받은 날 전부, 노출 수 가중) — gen/yt/feedback.value",
+  "buckets": 100,
+  "instruction_pos": "Q_end"
+ },
+ "step": 1,
+ "current": "d41d8cd98f00b204e9800998ecf8427e",
+ "arms": {
+  "d41d8cd98f00b204e9800998ecf8427e": {
+   "id": "d41d8cd98f00b204e9800998ecf8427e",
+   "text": "",
+   "step": -1,
+   "origin": "OPRO initial_instructions 선택지 \"\" (빈 지시문)",
+   "scores": [
+    {
+     "unit": "A-1",
+     "value": 0.08032675289312458,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "E-1",
+     "value": 0.021505376344086023,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "D-1",
+     "value": 0.04225352112676056,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "E-2",
+     "value": 0.05434782608695652,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "N-1",
+     "value": 0.05004623208506704,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "M-1",
+     "value": 0.06097560975609756,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "C-1",
+     "value": 0.0,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "W-1",
+     "value": 0.0,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "G-1",
+     "value": 0.08333333333333333,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "R-1",
+     "value": 0.036120401337792644,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-1",
+     "value": 0.04891815616180621,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "P-1",
+     "value": 0.0,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "w1016",
+     "value": 0.034482758620689655,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "N-2",
+     "value": 0.01838235294117647,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "C-2",
+     "value": 0.04736371760500447,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-2",
+     "value": 0.045370938074800735,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "T-1",
+     "value": 0.01904761904761905,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "X-1",
+     "value": 0.044444444444444446,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-3",
+     "value": 0.042573778422835024,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "D-ETF-1",
+     "value": 0.08227848101265822,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "J-1",
+     "value": 0.03724928366762178,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "K-1",
+     "value": 0.017768301350390904,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-4",
+     "value": 0.08349900596421471,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "N-3",
+     "value": 0.06729857819905213,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-5",
+     "value": 0.031496062992125984,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "KOSPI-1",
+     "value": 0.012269938650306749,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "H-6",
+     "value": 0.044967880085653104,
+     "source": "legacy",
+     "measured": "exemplars"
+    },
+    {
+     "unit": "SQ-1",
+     "value": 0.053112755768393555,
+     "source": "legacy",
+     "measured": "exemplars"
+    }
+   ]
+  },
+  "1b00887e166ed439b8d3141ea05be9bf": {
+   "id": "1b00887e166ed439b8d3141ea05be9bf",
+   "text": "한국어 제목은 시청자가 궁금해할 핵심 질문이나 의외의 비교를 앞세우고, 답을 보여 주는 구체적 수치나 결과를 담아 주세요. 영상의 계산 기준과 범위를 지키고, 투자·부동산 판단을 부추기거나 근거보다 강하게 단정하지 마세요.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": [],
+   "live_at": "2026-12-03T04:22+09:00",
+   "live_by": "OPRO 순서(판정기 없음)"
+  },
+  "a357ddcea97e7ef62e0cc840520a34ce": {
+   "id": "a357ddcea97e7ef62e0cc840520a34ce",
+   "text": "Write a concise Korean YouTube title that turns the most surprising, decision-relevant finding into a clear question or contrast. Use one concrete figure or comparison to spark curiosity, but avoid unsupported claims, investment advice, and cramming in every detail.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": [],
+   "live_at": "2026-12-03T04:22+09:00",
+   "live_by": "OPRO 순서(판정기 없음)"
+  },
+  "84e4ecf9d4feee1ee390b1a9d6c440d0": {
+   "id": "84e4ecf9d4feee1ee390b1a9d6c440d0",
+   "text": "Write a concise Korean YouTube title that pairs the most surprising verified result with the question or contrast viewers will want explained. Use a concrete number when it sharpens the hook, and avoid claims the video doesn’t support.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "f53426ab2c824c2115851205ab9bf60e": {
+   "id": "f53426ab2c824c2115851205ab9bf60e",
+   "text": "제목은 핵심 비교에서 생기는 궁금증을 짧은 질문으로 만들고, 구체적인 대상이나 기간을 덧붙여 답을 확인하고 싶게 하세요. 수치와 결론은 영상 내용에 충실하게 쓰고, 매수 신호나 확정적 예측처럼 과장하지 마세요.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "96f9665429e2f9d194ba1bc5954d1827": {
+   "id": "96f9665429e2f9d194ba1bc5954d1827",
+   "text": "Write one Korean YouTube title that leads with the viewer’s most compelling question or surprising finding, then promises a concrete answer from the video. Use a specific hook, but avoid cramming in figures or implying conclusions the evidence does not support.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "cf59d77f0ee157e68314be6fd344ebb3": {
+   "id": "cf59d77f0ee157e68314be6fd344ebb3",
+   "text": "핵심 숫자와 의외의 비교를 앞세워 궁금증을 만드는 한국어 제목을 쓰세요. 세부 조건은 덜어내되 영상의 실제 결과를 과장하거나 투자·매수 신호처럼 표현하지 마세요.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "a003218f8293ab8a31ae0989a3b3d5db": {
+   "id": "a003218f8293ab8a31ae0989a3b3d5db",
+   "text": "한국어 제목은 영상의 핵심 질문이나 예상 밖의 대비를 앞세우고, 답을 궁금하게 만드는 구체적 수치 하나를 덧붙이세요. 세부 내용을 나열하거나 근거보다 과장하지 마세요.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "549da31d14923fd241969b5c45714132": {
+   "id": "549da31d14923fd241969b5c45714132",
+   "text": "한국어 제목 하나만 작성하라. 영상의 핵심에서 가장 의외의 결과나 선명한 대조를 골라 앞세우고, 시청자가 이유나 의미를 궁금해하도록 구체적인 숫자와 자연스러운 질문·반전 표현을 활용하라. 사실을 과장하거나 투자·매수 신호로 오해하게 만들지 말고, 세부 내용을 나열하지 마라.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  }
+ },
+ "candidates": [
+  "1b00887e166ed439b8d3141ea05be9bf",
+  "a357ddcea97e7ef62e0cc840520a34ce"
+ ],
+ "assign": [
+  {
+   "unit": "NDX-1",
+   "arm": "d41d8cd98f00b204e9800998ecf8427e",
+   "at": "2026-12-03T04:22+09:00",
+   "ext": null,
+   "thompson": {
+    "d41d8cd9": 0.0803,
+    "1b00887e": 0.0349,
+    "a357ddce": 0.0291
+   }
+  }
+ ],
+ "meta_prompts": [
+  {
+   "step": 0,
+   "at": "2026-12-03T04:22+09:00",
+   "few_shot": [
+    "w1016",
+    "H-5",
+    "SQ-1"
+   ],
+   "file": "runs/2026-12-03_yt_title_step0.md"
+  }
+ ],
+ "updated": "2026-12-03T04:22+09:00",
+ "reserve": [
+  "84e4ecf9d4feee1ee390b1a9d6c440d0",
+  "f53426ab2c824c2115851205ab9bf60e",
+  "96f9665429e2f9d194ba1bc5954d1827",
+  "cf59d77f0ee157e68314be6fd344ebb3",
+  "a003218f8293ab8a31ae0989a3b3d5db",
+  "549da31d14923fd241969b5c45714132"
+ ]
+}

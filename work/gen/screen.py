@@ -156,6 +156,9 @@ Scene Implementation Plan (storyboard):
 Narration lines of this scene (index: text). These are spoken in this order:
 {lines}
 
+Fact Table (facts.txt — the only numbers allowed on screen):
+{facts}
+
 Our scene kinds — the code that draws each kind and a real example of its `data` (this is the only API you may use):
 {docs}
 
@@ -165,7 +168,7 @@ Requirements:
 3. Every narration index must appear exactly once, in increasing order across the array, so the screens follow the narration timing.   [TEA: animations synced to the narration plan]
 4. Colors only from this palette (field `c` and color slots): {colors}.   [TEA: only predefined colors]
 5. No external assets: no image, video or audio paths in `data`.   [TEA: no external assets]
-6. Numbers on screen must come from the narration or the storyboard; do not add new figures.
+6. Every number on screen (digits in any text, chart series values, bar values) must appear in the Fact Table below (원문 or 원값 column). If a number is not in the table, leave it out. Do not write `source`; it is filled from the Fact Table's 출처 column.
 7. Write on-screen text in Korean.
 
 Output only:
@@ -227,6 +230,78 @@ def to_props(cid, c, items, lines):
     return {'fps': 30, 'scenes': sc, **top, 'gen_preview': True}
 
 
+# ───────── 사실표 대조(지휘자 12/3: 출처·숫자는 LLM 말고 facts.txt에서만) ─────────
+# 숫자 뽑기는 work/gen/cafe/storm.py:14·94(NUM·_nums = work/scriptnum.py 기준)와 같은 식 — STORM 전체를 불러오지 않으려고 두 줄만 옮겼다.
+NUM = re.compile(r'(?<![\w.])-?\d[\d,]*(?:\.\d+)?')
+def _nums(t): return {(m.group(0).replace(',', '').lstrip('-').lstrip('0') or '0') for m in NUM.finditer(t)}
+NOT_SHOWN = {'source', 'icon', 'c', 'c1', 'c2', 'dir'}   # 글자로 안 보이는 칸(색·아이콘·방향)과 우리가 채우는 source
+
+
+def load_facts(d, fill=True):
+    """facts.txt 표 행 [(원문, 원값, 출처, 숫자들)]. 행이 없으면 cafe.storm.fill_facts(None, d)로 채운다(plan.json queue_item, 커밋 1c16aba)."""
+    f = os.path.join(d, 'facts.txt')
+    def rows():
+        if not os.path.exists(f): return []
+        out = []
+        for l in open(f, encoding='utf-8'):
+            if not l.startswith('| ') or l.startswith('| 원문'): continue
+            c = [x.strip() for x in l.strip().strip('|').split('|')]
+            if len(c) >= 4: out.append((c[0], c[1], c[3], _nums(c[0] + ' ' + c[1])))
+        return out
+    r = rows()
+    if not r and fill:
+        sp = importlib.util.spec_from_file_location('gen_cafe_storm', os.path.join(HERE, 'cafe', 'storm.py'))
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        m.fill_facts(None, d); r = rows()
+    return r
+
+
+def facts_text(facts):
+    return '\n'.join(f'| {a} | {b} | {c} |' for a, b, c, _ in facts) or '(empty)'
+
+
+def shown_nums(data):
+    """화면에 보이는 숫자: data 안 모든 글자 속 숫자(NOT_SHOWN 칸 빼고) + 선 그래프 값(series[i][2]) + 막대 값(bars[i][1]). 그 밖의 맨숫자(줄 번호·dur·min·max)는 배치 값이라 뺀다."""
+    out = set()
+    def walk(x, k):
+        if isinstance(x, str):
+            if k not in NOT_SHOWN: out.update(_nums(x))
+        elif isinstance(x, dict):
+            for kk, v in x.items(): walk(v, kk)
+        elif isinstance(x, list):
+            for v in x: walk(v, k)
+    walk(data, None)
+    def num(v): return _nums(str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)) if isinstance(v, (int, float)) and not isinstance(v, bool) else set()
+    for se in data.get('series') or []:
+        if isinstance(se, list) and len(se) >= 3 and isinstance(se[2], list):
+            for v in se[2]: out.update(num(v))
+    for b in data.get('bars') or []:
+        if isinstance(b, list) and len(b) >= 2: out.update(num(b[1]))
+    return out
+
+
+def short_src(cell):
+    """출처 칸 그대로에서 'S1 ' 번호와 https://·www.만 뗀다(낱말은 안 짓는다)."""
+    return re.sub(r'https?://(www\.)?', '', re.sub(r'^S\d+\s+', '', cell)).strip()
+
+
+def ground(items, facts):
+    """장면 숫자마다 그 숫자가 든 사실표 행을 찾고, source는 그 행들의 출처 칸으로만 채운다. 못 찾은 숫자가 있으면 오류 글(TEA 루프가 되먹인다)."""
+    bad = []
+    for i, it in enumerate(items):
+        ns = shown_nums(it['data']); srcs = []; it['data']['source'] = ''   # LLM이 쓴 출처는 어떤 경우에도 버린다
+        miss = sorted(n for n in ns if not any(n in r[3] for r in facts))
+        if miss: bad.append(f'Item {i} ({it["kind"]}): {", ".join(miss)}'); continue
+        for n in sorted(ns):
+            for a, b, c, rn in facts:
+                if n in rn and short_src(c) not in srcs: srcs.append(short_src(c))
+        it['data']['source'] = ' · '.join(srcs)
+    if bad:
+        return ('Numbers not found in the Fact Table: ' + '; '.join(bad) + '. Every number on screen (text digits, series values, bar values) must appear in the Fact Table '
+                '(원문 or 원값 column). Replace each with a number from the table or remove it. Do not write "source"; it is filled from the table.\n\nFact Table:\n| 원문 | 원값 | 출처 |\n' + facts_text(facts))
+    return None
+
+
 def check_items(items, c, n_lines):
     """TEA에서 Manim이 코드를 읽다 내는 오류 자리 — 렌더 전에 바로 알 수 있는 것만: JSON 꼴, 모르는 kind, 줄 번호 빠짐·겹침·순서."""
     if not isinstance(items, list) or not items: return 'Output must be a non-empty JSON array of screens.'
@@ -267,7 +342,8 @@ def _selfcheck():
 
 
 # ───────── 장면 하나: TEA process_scene ─────────
-def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', comp=None):
+def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', comp=None, facts=None):
+    facts = facts if facts is not None else load_facts(d)
     n = sb['n']; base = os.path.join(d, 'screen', f'scene{n}')
     code_dir, media = os.path.join(base, 'code'), os.path.join(base, 'media')
     os.makedirs(code_dir, exist_ok=True); os.makedirs(media, exist_ok=True)
@@ -282,7 +358,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
     impl = sb['plan_text']
     gen = GEN_PROMPT.format(scene_number=n, topic=plan['topic'], description=plan['description'], scene_outline=so.get('outline', ''),
                             scene_implementation=impl, lines='\n'.join(f'{i}: {l["text"]}' for i, l in enumerate(lines)),
-                            docs=docs, kinds=', '.join(kinds), colors=', '.join(colors(c)))
+                            docs=docs, kinds=', '.join(kinds), colors=', '.join(colors(c)), facts='| 원문 | 원값 | 출처 |\n' + facts_text(facts))
     v = 0; f0 = os.path.join(code_dir, f'scene{n}_v0.json')
     if os.path.exists(f0): code = open(f0, encoding='utf-8').read()
     else:
@@ -301,6 +377,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
                 if isinstance(it, dict) and isinstance(it.get('lines'), list):
                     it['lines'] = [x['index'] if isinstance(x, dict) and isinstance(x.get('index'), int) else x for x in it['lines']]
         err = err or check_items(items, {'kinds': kinds}, len(lines))
+        err = err or ground(items, facts)   # 지휘자 12/3: 숫자는 사실표 행에 있어야 하고 source는 그 행 출처 칸으로만 — 없으면 이 오류가 TEA 루프로 되먹여지고 MAX_RETRIES 뒤 멈춘다
         mp4 = os.path.join(media, f'scene{n}_v{v}.mp4')
         if not err:
             props = to_props(cid, c, items, lines); pf = os.path.join(code_dir, f'scene{n}_v{v}.props.json')
@@ -352,6 +429,8 @@ def make_screen(d, scenes=None, ep=None, vfix=FEEDBACK_ROUNDS, critic='code2vide
     plan = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8'))
     sb = json.load(open(os.path.join(d, 'storyboard.json'), encoding='utf-8'))['scenes']
     secs, info = narration(d, ep)
+    facts = load_facts(d)
+    if not facts: raise RuntimeError(f'사실표 행 없음 — {os.path.join(d, "facts.txt")}(cafe.storm.fill_facts 뒤에도). 숫자·출처를 댈 데가 없어 화면을 만들지 않는다')
     allk = [x['kind'] for s in sb for x in s['scene_list']] or ['big']
     comp = pick_comp(allk)   # 2026-12-03 실측: 장면마다 고르면 1장면 X1·2장면 NDX1로 갈려 assemble이 멈춘다 — 편 전체 kind로 한 번
     out = []
@@ -359,7 +438,7 @@ def make_screen(d, scenes=None, ep=None, vfix=FEEDBACK_ROUNDS, critic='code2vide
         if scenes and s['n'] not in scenes: continue
         sec = next((x for x in secs if x['title'].strip() == s['title'].strip()), secs[s['n'] - 1] if s['n'] - 1 < len(secs) else None)
         if not sec or not sec['lines']: out.append({'n': s['n'], 'stopped': 'script.md에 이 장면의 말 줄이 없음'}); continue
-        out.append(process_scene(d, s, plan, sec, vfix, critic, comp))
+        out.append(process_scene(d, s, plan, sec, vfix, critic, comp, facts))
     json.dump({'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'lines_info': info, 'scenes': out, 'llm_calls': CALLS},
               open(os.path.join(d, 'screen', 'screen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return out

@@ -87,8 +87,13 @@ def checks(md, facts):
     #    12/3 지휘자: 투자 권유 판정이 시험 두 번 중 한 번 45행을 놓침 → LLM 판정은 두 번 돌리고 하나라도 걸리면 실패(같은 문항이 둘 다 걸리면 지적 줄을 합친다).
     from craft import scriptcheck
     got = {}
+    def judged():   # 12/3 실측: LLM 답 JSON이 깨져 JSONDecodeError로 단계가 죽음 → 같은 판정을 3번까지 다시 받고, 그래도 깨지면 단계 멈춤(RuntimeError)
+        for t in range(3):
+            try: return scriptcheck.check(md, facts, llm=True)
+            except ValueError as e: last = e; print(f'  scriptcheck 판정 답 깨짐({t + 1}/3): {str(e)[:80]}', flush=True)
+        raise RuntimeError(f'scriptcheck LLM 판정 답이 3번 다 깨짐: {last}')
     for k in range(2):
-        for name, msg in scriptcheck.check(md, facts, llm=True):
+        for name, msg in judged():
             key = re.sub(r'\s*\[[^\]]*판정\]$', '', name)   # '[codex 판정]' 꼬리만 다름
             if key not in got: got[key] = (name, msg)
             elif msg != got[key][1] and msg not in got[key][1]: got[key] = (got[key][0], got[key][1] + f'\n  (판정 {k + 1}회째)\n' + msg)

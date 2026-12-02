@@ -221,6 +221,7 @@ def main():
     cafe_title = open(os.path.join(cafe_pkg, 'title.txt'), encoding='utf-8').read().strip() if os.path.exists(os.path.join(cafe_pkg, 'title.txt')) else ''
     title = next((t.strip('"\' ') for t in tc if len(t) <= 100 and t.strip('"\' ') != cafe_title and not EL.DECOR.search(t)), a.topic)
     summ, _ = P.ask_lines('\n'.join(['글:', body, '', '글 끝 "한눈에 정리" 4~6줄. 줄마다 한 가지, 글에 있는 사실만, 평어체("-다"). ' + K.ADD_NUM]), 'blog-summary', official, 6)
+    summ = [l for l in summ if not (EL.NO_INFO.search(l) or EL.HEARSAY.search(l))]   # 12/3 v2: '한눈에 정리'는 Self-Refine이 건너뛰어 '모은 정보에 없습니다' 줄이 끝까지 남았다 — 같은 검사로 뺀다
     name = item.get('dart', ('', a.topic))[1]
     imgs = images(pkg, official, name)
     s = getattr(official, 'series', {}) or {}

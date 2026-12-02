@@ -66,6 +66,7 @@ def main():
     other = [pt for pt, ph in editgate.CALC if ph != 'dividend']
     title = next((t.strip('"\' ') for t in title_c if len(t) <= 30 and not any(re.search(pt, t) for pt in other)), a.topic)
     summ, sdrop = P.ask_lines('\n'.join(['글:', body, '', '글 끝 "한눈에 정리" 4~6줄. 줄마다 한 가지, 글에 있는 사실만. ' + K.ADD_NUM]), 'summary', official, 6)
+    summ = [l for l in summ if not (EL.NO_INFO.search(l) or EL.HEARSAY.search(l))]   # 12/3 v2: '한눈에 정리'는 Self-Refine이 건너뛰어 '모은 정보에 없습니다' 줄이 끝까지 남았다 — 같은 검사로 뺀다
     imgs = P.images(pkg, official, item.get('dart', ('', a.topic))[1])
     s = getattr(official, 'series', {}) or {}
     if item.get('dart') and s:

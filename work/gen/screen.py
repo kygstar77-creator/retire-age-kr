@@ -388,6 +388,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
         except Exception as e: code = txt
         open(f0, 'w', encoding='utf-8').write(code)
     rec = {'n': n, 'comp': cid, 'missing_kinds': missing, 'versions': []}
+    v_start = v   # 12/3: MAX_RETRIES는 실행 한 번 안의 고치기 횟수(TEA generate_video.py:682는 실행마다 0부터) — 이어 한 판이 v5여도 이번 실행에서 다시 5번
     vrounds = len([x for x in os.listdir(code_dir) if x.endswith('_vfix_log.txt')])   # 12/3 이어 하기: 이미 한 렌더 후 비평 횟수
     while True:   # TEA generate_video.py:383 'while True: # Retry loop controlled by break statements'
         err = None
@@ -410,7 +411,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
         rec['versions'].append({'v': v, 'error': err, 'mp4': mp4 if not err else None})
         if err:
             open(os.path.join(code_dir, f'scene{n}_v{v}_error.log'), 'a', encoding='utf-8').write(err + '\n')   # TEA video_renderer ≈118-119
-            if v >= MAX_RETRIES: rec['stopped'] = f'최대 {MAX_RETRIES}회 고쳐도 오류: {err[:200]}'; break   # TEA generate_video.py:402-404
+            if v - v_start >= MAX_RETRIES: rec['stopped'] = f'최대 {MAX_RETRIES}회 고쳐도 오류: {err[:200]}'; break   # TEA generate_video.py:402-404
             v += 1
             txt = llm(fix_prompt(impl, code, err, docs), f'screen{n}_v{v}_fix')   # TEA fix_code_errors
             open(os.path.join(code_dir, f'scene{n}_v{v}_fix_log.txt'), 'w', encoding='utf-8').write(txt)

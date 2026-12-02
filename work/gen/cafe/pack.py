@@ -16,6 +16,9 @@ PY = sys.executable
 KST = datetime.timezone(datetime.timedelta(hours=9))
 TODAY = datetime.datetime.now(KST).strftime('%Y-%m-%d')
 DISCLAIM = '※ 지난 기록을 정리한 정보 글이고, 특정 종목을 사거나 팔라는 뜻이 아닙니다.'   # work/disclaim.py '권유 아님' 꼴(samdiv1103 c05 끝 줄과 같은 말)
+# 12/3: 생성형 AI 사용 고지 — 네이버 검색 공식 블로그 223367781299 "생성형 AI를 활용했다면 해당 사실을 문서에 명시할 것을 권고"(selfcheck.py 197행).
+#   말은 지난 블로그 고지 줄('자료 수집과 초안 작성에 생성형 AI를 썼다')의 합쇼체. '이 글은'은 selfcheck SELF_TALK라 뺐다.
+AI_NOTE = '※ 자료 수집과 초안 작성에 생성형 AI를 함께 썼습니다.'
 
 
 def official_nums(official):
@@ -66,28 +69,73 @@ def images(pkg, official, name):
     os.makedirs(os.path.join(pkg, 'img'), exist_ok=True)
     s = getattr(official, 'series', {}) or {}
     done = []
+    texts = {}   # 12/3: 그림에 쓴 글을 img_text.json에 남긴다 — elements.img_text가 '그림 정보를 글로도'(네이버 검색 블로그 224296857688)를 본다
+    def _rec(fn, f, *a, **k):
+        flat = lambda v: [v] if isinstance(v, str) else [t for x in v for t in flat(x)] if isinstance(v, (list, tuple)) else []
+        texts[os.path.basename(f)] = flat(list(a)) + flat([v for kk, v in k.items() if kk in ('sub', 'note')])   # 출처(src) 칸은 뺀다
+        json.dump(texts, open(os.path.join(pkg, 'img_text.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        return fn(f, *a, **k)
+    class _B:   # blogimg.bignum·table을 부를 때 글을 적어 두고 그대로 넘긴다
+        bignum = staticmethod(lambda f, *a, **k: _rec(blogimg.bignum, f, *a, **k))
+        table = staticmethod(lambda f, *a, **k: _rec(blogimg.table, f, *a, **k))
     if s and isinstance(next(iter(s.values())), tuple) and len(next(iter(s.values()))) >= 7:   # DART 배당 해마다
         ys = sorted(y for y in s if s[y][0] not in (None, '-'))
         y = ys[-1]; part = s[y][3] != '사업보고서'
         # 12/3 첫 시험: 경쟁 글 그림 비교에서 표·선 둘 다 '못함'(bench.md) → 첫 본문 그림은 결론 숫자 하나(blogimg.bignum, 9/29 학습)로
-        blogimg.bignum(os.path.join(pkg, 'img', '01.png'), f'{name} {y}년 1주 배당금' + (f'({s[y][6][5:7].lstrip("0")}월 말 기준일까지)' if part else ''),
+        _B.bignum(os.path.join(pkg, 'img', '01.png'), f'{name} {y}년 1주 배당금' + (f'({s[y][6][5:7].lstrip("0")}월 말 기준일까지)' if part else ''),
                        f'{s[y][0]}원', sub=f'{ys[0]}년 {s[ys[0]][0]}원', src='금융감독원 DART 정기보고서')
         rows = [[f'{y}년' + ('' if s[y][3] == '사업보고서' else f'({s[y][6][5:7].lstrip("0")}월까지)'), f'{s[y][0]}원', (f'{s[y][1]}%' if s[y][1] not in (None, '-') else '-')] for y in ys]
         tax = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
         m = tax and re.search(r'1주 ([\d,]+)원 × 100주 = 세전 ([\d,]+)원 .*세금 합계 ([\d,]+)원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
         if m:   # 12/3 재실행: 연도별 표가 경쟁 그림보다 '못함'(단순 텍스트 표) → 둘째 그림도 결론 숫자 하나(100주 세후)
-            blogimg.bignum(os.path.join(pkg, 'img', '02.png'), f'마지막 배당 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
+            _B.bignum(os.path.join(pkg, 'img', '02.png'), f'마지막 배당 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
                            sub=f'세전 {m[2]}원 − 세금 15.4% {m[3]}원', src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13')
             done = ['01.png', '02.png']; return done
-        blogimg.table(os.path.join(pkg, 'img', '02.png'), f'{name} 보통주 1주당 현금배당금', ['연도', '1주 배당금', '연결 배당성향'], rows,
+        _B.table(os.path.join(pkg, 'img', '02.png'), f'{name} 보통주 1주당 현금배당금', ['연도', '1주 배당금', '연결 배당성향'], rows,
                       note='마지막 해는 보고서 기준일까지 누적', src='금융감독원 DART 정기보고서 「배당에 관한 사항」')
         done = ['01.png', '02.png']
     elif s.get('last'):
-        d = next(x for x in official.docs if x['kind'] == '계산')
-        rows = [[l.split(' ', 2)[0], l] for l in d['snippets'][0].split('\n')[1:]]
-        blogimg.table(os.path.join(pkg, 'img', '01.png'), name, ['항목', '값'], [[a, b[len(a):].strip()] for a, b in rows], src=d['title'])
-        done = ['01.png']
+        # 12/3 daily 시험(tf1203-1): 표 1장뿐이라 사진 2/3장(naverpost), 그 표는 경쟁 그림보다 '못함'(bench.md: "핵심 수치와 상승률이 크게") →
+        # 01 결론 숫자(마지막 값·1년 변화), 02 원문 값 선 그래프. 값은 전부 공식 원문 문서(rm.index_series)에서.
+        done = series_images(pkg, official, _rec, ['01.png', '02.png'])
     return done
+
+
+def series_info(official):
+    """rm.index_series가 만든 계산 문서·원문 문서 → (통계 이름, 출처, 계산 줄들, [(시점, 값)])."""
+    d = next(x for x in official.docs if x['kind'] == '계산' and '최고·최근' in x['title'])
+    nm = d['title'].split(' 최고·최근')[0]
+    raw = next((x for x in official.docs if x['title'].startswith(nm + ' 원문 값')), None)
+    src = re.search(r'원문 값\((.*)\)$', raw['title']).group(1) if raw else d['title']
+    pts = []
+    for l in ('\n'.join(raw['snippets']).split('\n') if raw else []):   # OfficialRM.add가 줄들을 한 조각으로 잇는다
+        m = re.match(re.escape(nm) + r' (\d{4}-?\d{2}(?:-?\d{2})?) ([\d,.]+)$', l)
+        if m: pts.append((m[1], float(m[2].replace(',', ''))))
+    return nm, src, d['snippets'][0].split('\n')[1:] if '\n' in d['snippets'][0] else d['snippets'][1:], pts
+
+
+def series_images(pkg, official, rec, names):
+    """지수·가격지수 주제 그림: names[0] 결론 숫자(blogimg.bignum), names[1] 원문 값 선 그래프(blogimg.line), names[2:] 계산 줄 표(blogimg.table)."""
+    import blogimg
+    nm, src, lines, pts = series_info(official)
+    s = official.series; ld, lv = s['last']
+    yoy = next((l for l in lines if l.startswith('1년 전')), '')
+    top = next((l for l in lines if l.startswith('기간 최고')), '')
+    out = []
+    lab = f'{nm} {ld}'
+    rec(blogimg.bignum, os.path.join(pkg, 'img', names[0]), lab, f'{lv:,.2f}', sub=yoy or top, src=src); out.append(names[0])
+    if len(names) > 1 and len(pts) >= 2:   # 눈금 202509 → 25.09(15개가 겹쳤다, 12/3 그림 확인)
+        def _line(f, title, xs=None, ys=None, **k): return blogimg.line(f, title, xs, ys, **k)   # 눈금 날짜는 kwargs로 — 그림 글 기록(img_text)엔 제목만
+        rec(_line, os.path.join(pkg, 'img', names[1]), f'{nm} 최근 {len(pts)}개 값', xs=[(p[0][2:4] + '.' + p[0][4:6]) if re.fullmatch(r'\d{6}', p[0]) else p[0] for p in pts], ys=[p[1] for p in pts],
+            marks=[(len(pts) - 1, lv, f'{lv:,.2f}', 'red')], src=src); out.append(names[1])
+    if len(names) > 2:
+        rows = []
+        for l in lines:
+            m = re.match(r'(마지막 값|기간 최고|최고 뒤 가장 낮은 값|1년 전) (\S+) ([\d,.]+)(?: · (.*)| → (.*))?$', l)
+            if m: rows.append([m[1], m[2], m[3], m[4] or m[5] or ''])
+        if rows:
+            rec(blogimg.table, os.path.join(pkg, 'img', names[2]), f'{nm} 원문 값으로 계산', ['항목', '시점', '값', '견줌'], rows, src=src); out.append(names[2])
+    return out
 
 
 def cover(pkg, topic, num, sub, src):
@@ -241,7 +289,7 @@ def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src
     summary = [s.lstrip('-•* ').strip() for s in summary if '한눈에 정리' not in s and s.strip('-•* ')]
     basis = basis.replace('DART ', '금융감독원 전자공시(DART) ', 1)   # readcheck '설명없음': 처음 나오는 DART를 풀어 쓴다
     parts = [lead] + cafe_secs + ['\n'.join(['## 한눈에 정리', '', *[f'- {s}' for s in summary], '', *([calc, ''] if calc else []),
-                                              f'※ 기준일: {basis}. {DISCLAIM[2:]}', f'출처: {src_line}'])]
+                                              f'※ 기준일: {basis}. {DISCLAIM[2:]}', f'출처: {src_line}', AI_NOTE])]
     for f in os.listdir(pkg):
         if re.match(r'c\d\d\.txt$', f): os.remove(os.path.join(pkg, f))
     order = ['카페 발행 순서', '제목: title.txt', f'게시판: {board}', 'img/00.png']
@@ -262,18 +310,31 @@ def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src
 #   stop = 그 관문 통과, 이전 회차 기록은 붙이지 않음. 되풀이 상한: 원문 §3.1 '최대 4회' 그대로.
 #   고친 뒤 숫자는 다시 코드로 공식 원문과 대조 — 고치다 생긴 새 숫자 줄은 뺀다(SAFE 검증을 되살리는 장치, 원문에 없음).
 REFINE = ('아래 카페 글 조각에서 검사기가 지적한 곳만 고치세요. 지적되지 않은 문장과 숫자는 그대로 두세요. 새 숫자·새 사실을 더하지 마세요. '
-          '같은 사실을 두 번 쓰지 마세요. 말투는 "-요"체 하나로 맞추고, 같은 어미가 세 문장 이어지지 않게 하세요. "## " 소제목 줄은 그대로 두고, 고친 조각 전체만 내놓으세요(설명 금지).')
+          '같은 사실을 두 번 쓰지 마세요. 말투는 우리 카페 지난 글처럼 "-요"와 "-습니다"를 절 안에서 고르게 섞고(한 절을 한 말투로만 쓰지 않기), 같은 어미가 세 문장 이어지지 않게 하세요. '
+          '"## " 소제목 줄은 그대로 두고, 고친 조각 전체만 내놓으세요(설명 금지).')
+# 12/3: 말투 줄을 '"-요"체 하나로' → 위처럼 바꿈. 근거: 최근 발행 카페 15편 88절 실측 — 절마다 합쇼체 0.00~0.60·해요체 0.33~1.00로 섞여 있고
+#   samdivstorm1205는 c00이 '-요'만, c01·c03이 합쇼체만이라 절마다 말투가 바뀌었다(elements.register). '-요' 하나로 맞추라는 이 줄 탓인지는 확인 안 함
+#   (어느 조각을 고쳤는지 run_log에 안 남음) — 발행 글 실측 쪽에 맞춘다.
+REFINE_BLOG = ('아래 네이버 블로그 글 조각에서 검사기가 지적한 곳만 고치세요. 지적되지 않은 문장과 숫자는 그대로 두세요. 새 숫자·새 사실을 더하지 마세요. '
+               '같은 사실을 두 번 쓰지 마세요. 말투는 평어체("-다")로만 쓰고 한 줄에 한 문장, 문장 사이는 빈 줄 하나. 같은 어미가 세 문장 이어지지 않게 하세요. '
+               '"■ " 소제목 줄은 그대로 두고, 고친 조각 전체만 내놓으세요(설명 금지).')   # 블로그 꼴: research/jamwon1001/pkg b*.txt · 평어체는 사장님 결정(기억)
 
 
-def refine(pkg, feedback, official):
+def refine(pkg, feedback, official, medium='cafe'):
     ok, n = official_nums(official), 0
+    head = '■' if medium == 'blog' else '## '
     for f in sorted(os.listdir(pkg)):
-        if not re.match(r'c\d\d\.txt$', f): continue
+        if not re.match(r'[bc]\d\d\.txt$', f): continue
         p = os.path.join(pkg, f); t = open(p, encoding='utf-8').read().strip()
-        if t.startswith('## 한눈에 정리'): continue
-        new = re.sub(r'^```\w*\n?|\n?```$', '', llm('\n'.join([REFINE, '', '검사기 지적:', feedback, '', '조각:', t]), 'Self-Refine').strip()).strip()
-        keep = [l for l in new.split('\n') if not l.strip() or l.startswith('## ') or V._nums(l) <= ok]
-        if not t.startswith('## ') and keep and keep[0].startswith('## '): keep = keep[1:]   # 첫머리(c00)에 소제목을 새로 달지 않는다
+        if re.match(r'(## |■ ?)한눈에 정리', t): continue
+        new = re.sub(r'^```\w*\n?|\n?```$', '', llm('\n'.join([REFINE_BLOG if medium == 'blog' else REFINE, '', '검사기 지적:', feedback, '', '조각:', t]), 'Self-Refine').strip()).strip()
+        keep = [l for l in new.split('\n') if not l.strip() or l.startswith(head) or V._nums(l) <= ok]
+        if not t.startswith(head) and keep and keep[0].startswith(head): keep = keep[1:]   # 첫머리에 소제목을 새로 달지 않는다
+        if t.startswith(head):   # 12/3 v2 블로그: 고친 판 맨 앞에 꾸밈 없는 제목 줄("삼성전자 2026년 배당 흐름")이 붙었다 — 소제목 앞의 문장 아닌 줄은 버리고 원래 소제목을 둔다
+            while keep and not keep[0].startswith(head) and not re.search(r'[.!?다요]$', keep[0].strip()): keep = keep[1:]
+            if not keep or not keep[0].startswith(head): keep = [t.split('\n', 1)[0]] + keep
         out = re.sub(r'\n{3,}', '\n\n', '\n'.join(keep)).strip()
+        lost = (V._nums(t) & ok) - V._nums(out)   # 12/3 v2 블로그: 고치기에서 2분기 374원이 빠져 '누계 5,347원'의 더한 값이 안 맞게 됐다 — 공식 원문 숫자를 잃은 조각은 그대로 둔다
+        if lost: print(f'   {f}: 고친 판이 원문 숫자 {sorted(lost)[:5]}를 잃어 되돌림'); continue
         if len(out) > 40 and out != t: open(p, 'w', encoding='utf-8').write(out + '\n'); n += 1
     return n

@@ -1,0 +1,24 @@
+WritingBench — X-PLUG(Alibaba), Apache-2.0
+논문: Wu et al., "WritingBench: A Comprehensive Benchmark for Generative Writing", arXiv 2503.05244. 부록 C.5(질의별 기준 5개 만들기)·C.6(기준별 1~10점 채점).
+저장소: https://github.com/X-PLUG/WritingBench (main, 커밋 ae2d517). 읽은 날 2026-12-03 WebFetch — 내려받아 돌리지 않았다.
+읽은 파일: prompt.py(evaluate_system·evaluate_prompt), evaluate_benchmark.py, critic.py, calculate_scores.py, 논문 부록 C.5.
+옮긴 곳: work/gen/cafe/checklist.py
+  GEN_SYSTEM·GEN_USER = C.5 기준 만들기(JSON 키 name·criteria_description·1-2…9-10 그대로) 한국어 판.
+  EVAL·RULES = prompt.py evaluate_prompt 한국어 판(채점 규칙 5단계, "소개·개요만 내놓고 질의를 끝내지 않으면 실패", "지어낸 내용인지 가려라" 줄 포함).
+  점수 = 기준 5개 점수 평균(calculate_scores.py와 같은 단순 평균).
+다른 곳(이유):
+  질의(query)는 사람이 쓴 것이 아니라 build_query가 만든다 — 주제 + 매체 + elements.py 요구 줄 + 공식 원문 사실표(사실은 공식 원문에서만, 사장님 12/2).
+  채점기는 WritingBench critic 모델(Qwen 미세조정) 대신 llm.py 순서(codexllm → gemini) — 외부 모델·유료 금지.
+  기준은 질의가 같으면 다시 만들지 않는다(pkg/checklist.json 캐시) — 고칠 때마다 기준이 바뀌면 나아짐을 못 잰다.
+  채점·답하기 질의의 사실표는 글에 나온 숫자와 겹치는 원문부터(12/3 시험: 3000자에서 잘린 문서를 '사실표에 없음'으로 판정).
+
+CheckEval — arXiv 2611.04091(checklist.py 머리 주석과 같은 출처) 방법만. 긍정문 점검 질문(부정문은 불일치가 컸다는 논문 결과)을 따랐다.
+  기준을 예/아니오 점검 질문으로 쪼개 하나씩 답한다 → checklist.py SPLIT·ANSWER(프롬프트는 우리가 쓴 것, 논문 프롬프트 원문 아님).
+  '아니오'는 그대로 Self-Refine(pack.refine) 지적으로 들어간다.
+
+naver-blog-automation — github.com/0x8905/naver-blog-automation, MIT. nblog/gate.py 정규식 두 줄을 그대로(elements.py ai_leak·pii 근처 AI_LEAK·FOREIGN).
+
+--- prompt.py evaluate_prompt 채점 규칙 원문(일부) ---
+"1-2": "Low score description: Critical deficiencies and major issues that prevent adequate functionality."
+"9-10": "High score description: Exceptional performance with all aspects optimally addressed, demonstrating superior effectiveness and quality without any flaws."
+-Sometimes the model may only provide an introduction or an overview without truly completing the query, which should be considered a failed response. Carefully discern this.

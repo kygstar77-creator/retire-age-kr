@@ -1,0 +1,441 @@
+# 네이버 블로그·카페 글 요소표 + 코드 검사. 요소는 출처가 있는 것만 넣었다(네이버 공식 도움말·검색 공식 블로그·서치어드바이저, 공개 저장소, 논문, 사장님 지시).
+#   py -3.12 work/gen/cafe/elements.py <pkg>         → 코드 검사 결과(걸린 것만)
+#   py -3.12 work/gen/cafe/elements.py --coverage    → work/gen/COVERAGE.md '블로그·카페' 절 본문
+# 숫자 문턱은 짓지 않는다: 공식 숫자(제목 100자·태그 30개)만 그대로 쓰고, 나머지 '얼마나'는 우리 발행 글 실측 분포(ref_*)와 견준다.
+#   실측 창 = 매체별 최근 발행 15편(PUB_N) — 이 15는 내 판단(12/3 어미 실측을 한 창과 같게 둠), 출처 없음.
+import glob, hashlib, json, os, re, sys, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(os.path.dirname(HERE))
+RESEARCH = os.path.join(WORK, 'research')
+sys.path.insert(0, WORK)
+PUB_N = 15
+
+NS = 'https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo='
+HB = 'https://help.naver.com/service/5593/contents/'
+HC = 'https://help.naver.com/service/5622/contents/'
+HS = 'https://help.naver.com/service/5626/contents/'
+SA = 'https://searchadvisor.naver.com/guide/'
+NB = 'github.com/0x8905/naver-blog-automation nblog/gate.py(MIT)'
+
+# ───────── 요소표 ─────────
+# m: b=블로그 c=카페 bc=둘 다 · auto: 자동 / 자동(기존) / 수동 / 해당 없음 / 사장님 결정
+# req: WritingBench 질의(checklist.build_query)에 그대로 넣는 요구 한 줄 — 출처 문구를 우리말로 옮긴 것만
+E = [
+    dict(k='title_len', el='제목 길이 100자 이하', m='b', src=[HB + '15514'], code='elements.py:title_len', auto='자동',
+         copied='도움말 숫자 100자 그대로', sig='—'),
+    dict(k='title_body', el='제목이 본문을 대표(제목의 숫자·낱말이 본문에 있다)', m='bc', src=[NS + '220736004033', SA + 'content-basic'],
+         code='elements.py:title_in_body · readcheck.title_kw_in_body', auto='자동', copied='제목 숫자는 본문에 그대로 있어야 한다(코드), 낱말은 readcheck 기존 검사',
+         sig='제목 지시문은 optimize cafe_post·blog_post 갈래로 바뀐다', req='제목은 본문 내용을 대표해야 하고 본문에 없는 내용을 약속하지 않는다'),
+    dict(k='title_repeat', el='제목에 같은 키워드 2회 이상 반복 금지', m='bc', src=[SA + 'markup-content', NS + '224335446939'],
+         code='elements.py:title_repeat', auto='자동', copied='"2회 이상" 그대로', sig='—'),
+    dict(k='title_special', el='제목 장식 특수문자', m='bc', src=[NS + '220736004033'], code='elements.py:title_special', auto='자동',
+         copied='"과도한 특수문자" — 개수 기준은 공식에 없어 장식 기호(★♥【】 등)가 하나라도 있으면 지적', sig='—'),
+    dict(k='clickbait', el='낚시 제목(제목과 내용 불일치)', m='bc', src=[NS + '224335446939', NS + '222147478268'],
+         code='checklist.py(WritingBench 기준·예/아니오 항목)', auto='자동', copied='질의 요구 줄로 넣어 LLM 채점', sig='checklist 점수 기록',
+         req='제목과 내용이 어긋나는 낚시성 제목을 쓰지 않는다'),
+    dict(k='title_gen', el='제목 후보 생성·고르기', m='bc', src=['work/gen/cafe/run.py 기존'], code='run.py:main ⑥ · blog.py:title', auto='자동',
+         copied='후보 5개 → 숫자 공식 원문 대조(pack.ask_lines)', sig='optimize 지시문(cafe_post·blog_post)이 제목 요청 뒤에 붙는다'),
+    dict(k='title_dup', el='같은 제목 반복', m='bc', src=[SA + 'content-basic', NB], code='elements.py:title_dup', auto='자동',
+         copied='nblog gate "같은 제목이 이미 큐에 있음" — 우리 지난 묶음 제목과 같으면 지적', sig='—'),
+    dict(k='kw_stuff', el='키워드 과다 삽입', m='bc', src=[HS + '22928', HS + '22945'], code='elements.py:kw_stuff', auto='자동',
+         copied='공식 % 기준 없음 → 주제어가 1,000자당 나온 횟수를 우리 발행 글 최댓값과 견줌', sig='발행 글이 쌓이면 기준 분포도 바뀐다'),
+    dict(k='kw_context', el='맥락 없는 키워드 나열', m='bc', src=[NS + '224296857688'], code='checklist.py', auto='자동', copied='질의 요구 줄',
+         sig='checklist 점수 기록', req='키워드를 맥락 없이 늘어놓지 않고 문장 안에서 쓴다'),
+    dict(k='hidden', el='숨김 텍스트', m='bc', src=[NS + '224335446939', HS + '22928'], code='elements.py:hidden', auto='자동',
+         copied='보이지 않는 글자(폭 없는 공백 등)를 찾는다', sig='—'),
+    dict(k='reader', el='독자·목적(TPO)', m='bc', src=[NS + '224305800678'], code='storm_ko.ADD_READER · checklist.build_query', auto='자동',
+         copied='독자(50대 전후)·목적을 질의에 적는다', sig='—', req='누가 왜 읽는지(50대 전후 독자, 배당·지수·부동산 정보)를 생각해 그 독자가 바로 쓸 정보를 준다'),
+    dict(k='subhead', el='소제목·문단 나누기·짧은 문장', m='bc', src=[NS + '224296857688', SA + 'content-basic', NB],
+         code='elements.py:subheads · readcheck', auto='자동', copied='nblog "H2 소제목 없음" → 카페 "## ", 블로그 "■"', sig='—',
+         req='소제목으로 나누고 문단과 문장을 짧게 쓴다'),
+    dict(k='howto', el='절차·비교·사례', m='bc', src=[NS + '224305800678'], code='checklist.py', auto='자동', copied='질의 요구 줄', sig='checklist 점수 기록',
+         req='필요하면 절차·비교·실제 사례(공식 원문 값)로 보여 준다'),
+    dict(k='no_info', el='"모은 정보에는 ~이 없다" 같은 빈 약속·자료 얘기', m='bc', src=['사장님 12/3 지시(사람이 읽고 걸리는 것: 깨진 약속·AI 티)', 'samdivstorm1205v2 손 읽기 12/3: "모은 정보에는 … 없으므로" 2곳'],
+         code='elements.py:no_info', auto='자동', copied='글쓴이가 모은 자료를 말하는 문장(모은 정보·자료에는 … 없) 정규식', sig='Self-Refine 지적'),
+    dict(k='hearsay', el='이름 없는 2차 출처("일부 자료는", "알려져")', m='bc', src=['사장님 12/2 "사실·숫자는 공식 원문에서만"', 'samdivstorm1205v2 손 읽기 12/3: "일부 자료는 … 특별 배당으로 소개"'],
+         code='elements.py:hearsay', auto='자동', copied='이름 없는 출처 말(일부 자료·일부 보도·알려져·전해) 정규식', sig='Self-Refine 지적'),
+    dict(k='sum_parts', el='합계·누계를 말하면 더한 값도 다 쓰기', m='bc', src=['사장님 12/3 지시(깨진 약속)', 'samdivstorm1205v2 손 읽기 12/3: 1~3분기 누계 5,347원인데 2분기 374원이 본문에 없음'],
+         code='checklist.py(요구 줄 → 점검 항목)', auto='자동', copied='질의 요구 줄', sig='checklist 지적 → Self-Refine',
+         req='합계·누계를 말하면 그 합을 이루는 값(분기별·연도별 금액)을 빠짐없이 함께 쓴다. 연도 흐름을 말하면 중간 해를 건너뛰지 않는다'),
+    dict(k='meta_lead', el='첫 문단이 글 소개(메타 설명)로 끝나지 않기', m='bc',
+         src=['arXiv 2503.05244 부록 C.6("An introduction or overview that does not truly complete the query is a failed response")', 'work/selfcheck.py SELF_TALK'],
+         code='elements.py:meta_lead · checklist.py', auto='자동', copied='C.6 채점 규칙 + SELF_TALK 말 목록', sig='checklist 지적 → Self-Refine',
+         req='첫 문단은 글을 소개하지 말고 독자가 찾는 답(핵심 값)부터 말한다'),
+    dict(k='register', el='어미(문체) 일관', m='bc', src=['사장님 12/3 지시("어미가 섞인 것")', '기억 owner: 카페 합쇼·해요 / 블로그 평어체', 'work/selfcheck.py TARGET'],
+         code='elements.py:register', auto='자동', copied='절마다 합쇼·해요·평어 비율이 우리 발행 글 절 비율 범위(실측)를 벗어나면 지적',
+         sig='발행 글이 쌓이면 범위가 바뀐다', req={'c': '말투는 우리 카페 지난 글처럼 "-요"와 "-습니다"를 한 절 안에서 고르게 섞고, 절마다 섞는 비율이 크게 바뀌지 않게 한다(한 가지 어미로만 통일하라는 뜻이 아니다)',
+              'b': '말투는 평어체("-다")로만 쓴다'}),   # 12/3 v2 시험: '말투 일관'을 채점기가 '한 어미로 통일'로 읽어 카페 섞어 쓰기(발행 글 실측)를 실패로 판정
+    dict(k='table_text', el='표 내용은 검색에 안 잡힘 → 글로도', m='bc', src=[HB + '15520', HB + '15537', HC + '15278'],
+         code='elements.py:table_text', auto='자동', copied='표 안 숫자가 표 밖 글에도 있는지', sig='—'),
+    dict(k='img_text', el='그림 정보를 글로도 쓰기', m='bc', src=[NS + '224296857688', NS + '224305800678'], code='elements.py:img_text · pack.images(img_text.json)',
+         auto='자동', copied='표지·그림 숫자가 본문에 있는지', sig='—', req='그림에 담은 핵심 숫자는 본문 글로도 쓴다'),
+    dict(k='img_reuse', el='관련 없는·재사용 그림', m='bc', src=[NS + '224296857688', NS + '220754140850'], code='elements.py:img_reuse', auto='자동',
+         copied='지난 묶음 그림과 바이트 해시가 같으면 지적', sig='—'),
+    dict(k='cover', el='대표사진', m='bc', src=[HB + '15524', HC + '15338'], code='pack.cover · gates 대표사진 정사각형', auto='자동(기존)', copied='—', sig='—'),
+    dict(k='caption', el='캡션이 제목 반복 금지', m='bc', src=[NS + '220736004033'], code='—', auto='해당 없음', copied='우리 묶음은 캡션을 달지 않는다(order.txt 꼴)', sig='—'),
+    dict(k='alt', el='그림 대체텍스트(alt)', m='bc', src=[SA + 'content-basic'], code='—', auto='수동',
+         copied='서치어드바이저(웹 문서) 안내뿐, 스마트에디터 ONE·카페 도움말에 alt 입력 칸 안내 없음(조사 확인 범위)', sig='—'),
+    dict(k='source', el='출처·원문 표기', m='bc', src=[NS + '224296857688', HB + '15532', HC + '15251'], code='pack.write_pkg · blog.write_pkg · elements.py:source_line',
+         auto='자동', copied='출처는 이름으로(본문 맨 주소는 링크 카드 깨짐 — readcheck)', sig='—', req='출처(공식 기관·문서 이름)를 밝힌다'),
+    dict(k='official', el='공식 출처 인용·숫자 원문 대조', m='bc', src=[NS + '224296857688', '사장님 12/2 "숫자는 원문 출처 없으면 쓰지 않는다"'],
+         code='storm.official_for · verify.verify(SAFE·RARR) · pack.keep_checked', auto='자동(기존)', copied='—', sig='—'),
+    dict(k='causal', el='출처 없는 인과 주장', m='bc', src=['사장님 12/3 지시', 'SAFE(arXiv 2403.18802) rate'], code='checklist.py:causal', auto='자동',
+         copied='인과 표지가 든 문장을 공식 원문만 지식으로 SAFE 판정', sig='checklist 지적 → Self-Refine', req='원인·이유를 말할 때는 공식 원문에 그 이유가 적혀 있을 때만 쓴다'),
+    dict(k='tags_n', el='블로그 태그 30개 이하', m='b', src=[HB + '15541'], code='blog.py:tags · elements.py:tags', auto='자동', copied='30 그대로(naverpost도 [:30])', sig='—'),
+    dict(k='tags_sum', el='태그가 글을 요약', m='b', src=[HB + '15425'], code='blog.py:tags · elements.py:tags', auto='자동',
+         copied='태그 후보 중 본문에 있는 말만, 월 검색수(kwvol) 순', sig='kwvol 검색수가 바뀌면 고르는 태그도 바뀐다'),
+    dict(k='cafe_tags', el='카페 태그', m='c', src=[HC + '12240'], code='elements.py:cafe_no_tags', auto='자동', copied='입력 불가(2026-12-02 공지) → 태그 줄을 안 쓴다', sig='—'),
+    dict(k='scope', el='주제 일관성', m='bc', src=[NS + '224296857688', SA + 'content-basic'], code='aitell.scope_check · checklist.build_query', auto='자동(기존)',
+         copied='배당·지수·부동산만(사장님 11/19)', sig='—'),
+    dict(k='category', el='블로그 카테고리', m='b', src=[HB + '15233', NS + '220760111725'], code='blog.py:category', auto='자동',
+         copied='지난 블로그 묶음 중 제목이 가까운 글의 카테고리 다수결', sig='—'),
+    dict(k='board', el='카페 게시판', m='c', src=[HC + '15705', HC + '15683'], code='run.py --board', auto='자동(기존 인자)', copied='—', sig='—'),
+    dict(k='head', el='카페 말머리·글 양식', m='c', src=[HC + '15706'], code='—', auto='해당 없음', copied='우리 카페 게시판은 말머리·양식을 쓰지 않는다(order.txt 꼴)', sig='—'),
+    dict(k='public', el='공개·검색 허용', m='bc', src=[HB + '15420', HC + '15212'], code='naverpost 전체공개 선택', auto='자동(기존)', copied='—', sig='—'),
+    dict(k='schedule', el='예약 발행·발행 시각', m='bc', src=[HB + '15428'], code='research/slots.json · naverpost', auto='사장님 결정', copied='빈도·시각은 사장님만(기억)', sig='—'),
+    dict(k='interval', el='고정 간격·하루 상한(숫자 비공개)', m='bc', src=[NS + '220760111725', HB + '20795', HC + '855'], code='naverpost DAY_CAP', auto='자동(기존)',
+         copied='블로그 1·카페 6(사장님)', sig='—'),
+    dict(k='template', el='템플릿 대량 생산·자기 중복', m='bc', src=[NS + '224335446939', NS + '221570404745'], code='elements.py:self_dup', auto='자동',
+         copied='지난 같은 매체 묶음과 12자 조각 겹침 — 기준은 발행 글끼리 겹침 최댓값(실측)', sig='—'),
+    dict(k='length', el='충분한 길이', m='bc', src=[NS + '223367781299', NB], code='checklist.py · pack.bench(경쟁 글 글자 수)', auto='자동',
+         copied='공식 숫자 없음 → 질의 요구 줄 + 경쟁 글 글자 수 비교(기존 bench)', sig='checklist 점수 기록', req='독자 질문에 충분히 답할 만큼 쓴다(공식 숫자 기준은 없다)'),
+    dict(k='links', el='외부 링크 과다·같은 링크 반복·죽은 링크', m='bc', src=[NS + '224296857688', NS + '220748087250', NS + '221849996116'],
+         code='elements.py:links', auto='자동', copied='같은 주소 2번 이상 지적, 주소마다 응답 확인', sig='—'),
+    dict(k='img_link', el='그림 링크 고지', m='bc', src=[HS + '22928'], code='—', auto='해당 없음', copied='그림에 링크를 걸지 않는다', sig='—'),
+    dict(k='affiliate', el='협찬·제휴 고지', m='bc', src=[NS + '224296857688', NS + '222115575681', HS + '22928', NB], code='elements.py:affiliate', auto='자동',
+         copied='nblog "제휴 고지문구 없음" — 쿠팡 등 제휴 주소가 있으면 고지 줄 필수', sig='—'),
+    dict(k='review', el='내돈내산 컴포넌트', m='b', src=[HB + '22399'], code='—', auto='해당 없음', copied='상품 후기 글이 아니다', sig='—'),
+    dict(k='ai_notice', el='생성형 AI 사용 고지', m='bc', src=[NS + '223367781299', 'work/selfcheck.py 197행'], code='elements.py:ai_notice · pack.write_pkg · blog.write_pkg',
+         auto='자동', copied='"생성형 AI를 활용했다면 해당 사실을 문서에 명시할 것을 권고" — 블로그 지난 고지 줄 꼴', sig='—'),
+    dict(k='ai_leak', el='AI 자기소개·허용 외 문자', m='bc', src=[NB], code='elements.py:ai_leak', auto='자동', copied='AI_LEAK·FOREIGN 정규식 그대로', sig='—'),
+    dict(k='machine', el='기계적으로 만든 티', m='bc', src=[NS + '221570404745'], code='aitell.gate_pkg · checklist.py', auto='자동(기존)', copied='—', sig='aitell 점수'),
+    dict(k='cross_dup', el='블로그↔카페 같은 글 금지', m='bc', src=[NS + '221387860477', HB + '9564', HS + '11951', '기억 blog-noindex 9/29 12자 조각 실측 0.00'],
+         code='elements.py:cross_dup', auto='자동', copied='12자 조각 겹침(출처·고지 줄 뺌), 발행 글 실측 0.00이 기준', sig='—'),
+    dict(k='update', el='지난 글 갱신', m='bc', src=[NS + '224296857688', HS + '22929'], code='카페: work/cafeedit.py(naverpost edit·editimg, 기존) · 블로그: 없음', auto='수동',
+         copied='카페는 적용 코드(cafeedit.py — editor 통과 표시 edit-ok 뒤 --apply)가 있지만 갱신할 글 고르기·새 원고 만들기는 이 생성기에 안 이어졌고, '
+                '적용은 로그인 편집기라 이번 지시(로그인·발행 금지)로 시험 못 함. 블로그 글 고치기 코드는 없음', sig='—'),
+    dict(k='wrong', el='틀린 정보·전화번호·개인정보', m='bc', src=[NS + '224335446939', HS + '22928'], code='verify.verify · elements.py:pii', auto='자동',
+         copied='전화번호·주민번호 꼴 정규식', sig='—'),
+    dict(k='disclaim', el='투자 권유 아님', m='bc', src=['사장님 지시', 'work/disclaim.py'], code='pack.DISCLAIM · editgate.disclaim_check', auto='자동(기존)', copied='—', sig='—',
+         req='특정 종목을 사거나 팔라고 권하지 않는다'),
+    dict(k='closing', el='마무리(한눈에 정리·기준일·출처)', m='bc', src=['work/research/samdiv1103·jamwon1001 지난 묶음 꼴'], code='pack.write_pkg · blog.write_pkg', auto='자동',
+         copied='공식 마무리 꼴은 없음 → 지난 묶음 꼴', sig='—'),
+    dict(k='wb', el='질의별 기준 5개 채점(글 잘 쓰기)', m='bc', src=['arXiv 2503.05244', 'github.com/X-PLUG/WritingBench(Apache-2.0)'], code='checklist.py', auto='자동',
+         copied='부록 C.5 기준 만들기·C.6 채점 프롬프트 한국어판, 기준마다 따로 채점 후 평균', sig='checklist.json 점수 → optimize record extra'),
+    dict(k='checkeval', el='예/아니오 점검 항목', m='bc', src=['CheckEval arXiv 2611.04091'], code='checklist.py:items', auto='자동',
+         copied='기준을 긍정문 예/아니오 항목으로 쪼갠다(부정문은 불일치 5.6배)', sig='못 지킨 항목 → Self-Refine'),
+    dict(k='omni', el='개요 넓히기', m='bc', src=['arXiv 2501.09751', 'github.com/zjunlp/OmniThink(MIT)'], code='omnithink.py · run.py ②-2 · blog.py ②', auto='자동',
+         copied='MindMap(GenConcept·ExtendConcept, depth 2) → PolishPageOutline', sig='—'),
+    dict(k='refine', el='지적받은 곳 고치기', m='bc', src=['Self-Refine arXiv 2303.17651'], code='pack.refine · run.py ⑧ · blog.py', auto='자동', copied='—', sig='관문·checklist 지적'),
+    dict(k='feedback', el='성과 되먹임(카페 조회·댓글, 블로그 공감·댓글·색인)', m='bc', src=[HC + '21851', HC + '5064', HS + '22924'], code='feedback.py → optimize.record·decide · daily.py(매일 cycle, 발행 뒤 optimize.link)',
+         auto='자동', copied='카페 ArticleListV2dot1(readCount·commentCount), 블로그 공개 post-list(sympathyCnt·commentCnt)', sig='Thompson 배정·OPRO 새 지시문'),
+    dict(k='daily', el='하루치 지휘(주제 → 카페판·블로그판 → 관문 → 발행)', m='bc', src=['work/gen/daily.py 단계 표(12/3)', 'work/gen/topicfind/out/cafe_topics.json·blog_topics.json'],
+         code='daily.py:main', auto='자동', copied='topicfind argv를 run.py에 그대로, 발행은 naverpost.py 관문 그대로(강제 인자 없음)', sig='시간 예산 = 지난 기록의 한 편 최대 소요'),
+    dict(k='blog_views', el='블로그 글별 조회수·검색 유입', m='b', src=['기억 "조회수·유입경로는 공개 안 됨"'], code='—', auto='수동',
+         copied='글별 조회·유입은 로그인한 통계 화면에만 있다(공개 API 없음), 로그인 금지', sig='—'),
+]
+REQ = {x['k']: x['req'] for x in E if x.get('req')}
+
+
+# ───────── 묶음 읽기 ─────────
+def load(pkg):
+    order = open(os.path.join(pkg, 'order.txt'), encoding='utf-8').read().splitlines()
+    medium = 'blog' if order and '블로그' in order[0] else 'cafe'
+    meta = {}
+    for l in order:
+        m = re.match(r'^(카테고리|태그|게시판)\s*[:：]\s*(.+)$', l.strip())
+        if m: meta[m.group(1)] = m.group(2).strip()
+    parts = [(l.strip(), open(os.path.join(pkg, l.strip()), encoding='utf-8').read()) for l in order if re.match(r'^[bc]\d\d\.txt$', l.strip())]
+    imgs = [os.path.join(pkg, l.strip()) for l in order if l.strip().startswith('img/')]
+    tf = os.path.join(pkg, 'title.txt')
+    title = open(tf, encoding='utf-8').read().strip() if os.path.exists(tf) else ''
+    img_text = []
+    for f in ('cover_meta.json', 'img_text.json'):
+        p = os.path.join(pkg, f)
+        if os.path.exists(p):
+            j = json.load(open(p, encoding='utf-8'))
+            img_text += ([str(j.get(k, '')) for k in ('topic', 'num', 'sub') if j.get(k)] if f == 'cover_meta.json'   # cafecover.py가 그림에 쓰는 글 칸만
+                         else [t for x in j.values() for t in x if isinstance(t, str)])
+    return {'pkg': pkg, 'medium': medium, 'title': title, 'parts': parts, 'body': '\n\n'.join(t for _, t in parts), 'meta': meta,
+            'tags': [t.strip() for t in meta.get('태그', '').split(',') if t.strip()], 'imgs': imgs, 'img_text': img_text}
+
+
+def published(medium, n=PUB_N):
+    """우리가 실제로 발행한 묶음(published.txt에 그 매체 주소) 최근 n개."""
+    key = 'cafe.naver' if medium == 'cafe' else 'blog.naver'
+    out = []
+    for d in glob.glob(os.path.join(RESEARCH, '*', 'pkg')):
+        p = os.path.join(d, 'published.txt')
+        try:
+            if os.path.exists(p) and key in open(p, encoding='utf-8').read(): out.append((os.path.getmtime(p), d))
+        except Exception: pass
+    return [d for _, d in sorted(out)[-n:]]
+
+
+NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
+def nums(s): return {m.group(0).replace(',', '') for m in NUM.finditer(s) if len(m.group(0).replace(',', '')) >= 2}
+def is_meta_line(l): return l.strip().startswith(('※', '출처', '자료:', '- 출처', '- 자료', '- 확인용', '- 계산', '- 이 글은', 'http'))
+def text_lines(body): return [l for l in body.split('\n') if l.strip() and not is_meta_line(l)]
+
+
+# ───────── 검사(돌려주는 값: 지적 문자열 목록, 비면 통과) ─────────
+def title_len(P): return [f'제목 {len(P["title"])}자 > 100자'] if P['medium'] == 'blog' and len(P['title']) > 100 else []
+
+
+def title_in_body(P):
+    miss = sorted(nums(P['title']) - nums(P['body']))
+    return [f'제목 숫자 {", ".join(miss)}가 본문에 없음'] if miss else []
+
+
+def _words(s): return re.findall(r'[가-힣A-Za-z0-9]{2,}', s)
+def title_repeat(P):
+    import readcheck   # title_nouns는 앞 3개만 돌려줘서 형태소는 kiwi로 직접(같은 품사 거르기)
+    try: ns = [t.form for t in readcheck.kiwi().tokenize(P['title']) if t.tag in ('NNG', 'NNP', 'SL') and len(t.form) >= 2]
+    except Exception: ns = _words(P['title'])
+    rep = sorted({w for w in ns if sum(1 for x in ns if x == w) >= 2})
+    return [f'제목에 "{w}" 2회 이상' for w in rep]
+
+
+DECOR = re.compile(r'[★☆♥♡◆◇■□●○▶▷◀◁【】『』♣♠※✔✅🔥]')
+def title_special(P):
+    s = DECOR.findall(P['title'])
+    return [f'제목 장식 기호 {"".join(s)}'] if s else []
+
+
+def title_dup(P):
+    same = []
+    for d in glob.glob(os.path.join(RESEARCH, '*', 'pkg', 'title.txt')) + glob.glob(os.path.join(HERE, 'out', '*', 'pkg*', 'title.txt')):
+        if os.path.dirname(os.path.abspath(d)) == os.path.abspath(P['pkg']): continue
+        try:
+            if open(d, encoding='utf-8').read().strip() == P['title']: same.append(os.path.relpath(d, WORK))
+        except Exception: pass
+    return [f'같은 제목: {same[0]}'] if same else []
+
+
+def _per_k(body, kw):
+    t = re.sub(r'\s+', '', body); k = re.sub(r'\s+', '', kw)
+    return t.count(k) * 1000 / max(len(t), 1) if k else 0
+
+
+def kw_stuff(P, topic=None):
+    kw = (topic or P['title']).split()[0] if (topic or P['title']).split() else ''
+    if len(kw) < 2: return []
+    v = _per_k(P['body'], kw)
+    ref = []
+    for d in published(P['medium']):
+        try:
+            Q = load(d); w = Q['title'].split()[0] if Q['title'].split() else ''
+            if len(w) >= 2: ref.append(_per_k(Q['body'], w))
+        except Exception: pass
+    return [f'주제어 "{kw}" 1,000자당 {v:.1f}회 > 발행 글 최댓값 {max(ref):.1f}회({len(ref)}편)'] if ref and v > max(ref) else []
+
+
+ZW = re.compile('[​‌‍⁠﻿­]')
+def hidden(P):
+    n = len(ZW.findall(P['body'] + P['title']))
+    return [f'보이지 않는 글자 {n}개'] if n else []
+
+
+def subheads(P):
+    pat = r'^\s*■' if P['medium'] == 'blog' else r'^##\s'
+    return [] if re.search(pat, P['body'], re.M) else ['소제목 없음(' + ('■' if P['medium'] == 'blog' else '## ') + ')']
+
+
+SELF_RE = re.compile(r'(이|본|오늘|이번)\s*글(은|의|에서는|에서|에선)|정리(했|해 ?봤|해 ?보았|해 ?드릴|하겠)|알아보(겠|려고|도록|ㄹ게)|살펴보(겠|려고|도록)')
+def meta_lead(P):
+    import selfcheck
+    first = next((t for _, t in P['parts']), '')
+    para = next((p for p in re.split(r'\n\s*\n', first) if p.strip() and not p.strip().startswith('#')), '')
+    hits = [w for w in selfcheck.SELF_TALK if w in para] + [m.group(0) for m in SELF_RE.finditer(para)]
+    return [f'첫 문단이 글 소개(메타): "{h}" — {para.strip()[:80]}' for h in dict.fromkeys(hits)]
+
+
+NO_INFO = re.compile(r'(모은|찾은|받은|제공된|주어진)\s*(정보|자료|사실표|문서)\w{0,3}\s[^.!?\n]*?(없|않)')
+def no_info(P):
+    return [f'자료 얘기 문장(독자에게 빈 약속) — 지운다: {s.strip()[:90]}' for s in re.split(r'(?<=[.!?])\s+|\n', P['body']) if NO_INFO.search(s)]
+
+
+HEARSAY = re.compile(r'일부\s*(자료|보도|기사|매체|전문가|분석)|일부에서는|알려져\s*있|전해졌|라는\s*(말|얘기|평가)이\s*있')
+def hearsay(P):
+    return [f'이름 없는 출처 — 공식 원문 값만 남기고 지운다: {s.strip()[:90]}' for s in re.split(r'(?<=[.!?])\s+|\n', P['body']) if HEARSAY.search(s)]
+
+
+H_END = re.compile(r'(습니다|습니까|입니다|됩니다|합니다|십시오|ㅂ니다|답니다|랍니다)[.!?]?$')
+Y_END = re.compile(r'(요|죠)[.!?]?$')
+P_END = re.compile(r'(다|라|까)[.!?]?$')
+def _register(text):
+    ss = [s.strip() for s in re.split(r'(?<=[.!?])\s+|\n', text) if s.strip() and not s.strip().startswith(('#', '■', '-', '|', '※', '출처', '자료', 'http'))]
+    h = sum(1 for s in ss if H_END.search(s)); y = sum(1 for s in ss if Y_END.search(s)); p = sum(1 for s in ss if P_END.search(s) and not H_END.search(s))
+    n = h + y + p
+    return (h / n, y / n, p / n, n) if n else None
+
+
+_REF = {}
+def register_ref(medium):
+    """우리 발행 글 절마다 (합쇼, 해요, 평어) 비율 — 분류된 문장 3개 이상인 절만(12/3 실측과 같은 거르기)."""
+    if medium not in _REF:
+        rows = []
+        for d in published(medium):
+            try:
+                for _, t in load(d)['parts']:
+                    r = _register(t)
+                    if r and r[3] >= 3: rows.append(r[:3])
+            except Exception: pass
+        _REF[medium] = rows
+    return _REF[medium]
+
+
+def register(P):
+    ref = register_ref(P['medium'])
+    if not ref: return ['어미 기준 없음(발행 글 못 읽음)']
+    lo = [min(r[i] for r in ref) for i in range(3)]; hi = [max(r[i] for r in ref) for i in range(3)]
+    out, name = [], ('합쇼체', '해요체', '평어체')
+    for f, t in P['parts']:
+        r = _register(t)
+        if not r or r[3] < 3: continue
+        for i in range(3):
+            if not lo[i] - 1e-9 <= r[i] <= hi[i] + 1e-9:
+                out.append(f'{f}: {name[i]} {r[i]:.2f} — 발행 글 절 범위 {lo[i]:.2f}~{hi[i]:.2f}({len(ref)}절) 밖(말투가 절마다 바뀜)')
+    return out
+
+
+def table_text(P):
+    rows = [l for l in P['body'].split('\n') if l.strip().startswith('|')]
+    if not rows: return []
+    outside = '\n'.join(l for l in P['body'].split('\n') if not l.strip().startswith('|'))
+    miss = sorted(nums('\n'.join(rows)) - nums(outside))
+    return [f'표에만 있는 숫자 {len(miss)}개(검색 미반영): {", ".join(miss[:6])}'] if miss else []
+
+
+def img_text(P):
+    miss = [t for t in P['img_text'] if nums(t) and not nums(t) <= nums(P['body'])]
+    return [f'그림 글 "{t[:40]}"의 숫자 {", ".join(sorted(nums(t) - nums(P["body"])))}가 본문에 없음' for t in miss]
+
+
+def _md5(p): return hashlib.md5(open(p, 'rb').read()).hexdigest()
+def img_reuse(P):
+    mine = {_md5(p): p for p in P['imgs'] if os.path.exists(p)}
+    seen = {}
+    for d in glob.glob(os.path.join(RESEARCH, '*', 'pkg', 'img', '*.png'))[-3000:]:
+        try: seen.setdefault(_md5(d), d)
+        except Exception: pass
+    return [f'{os.path.basename(p)} = 지난 그림 {os.path.relpath(seen[h], WORK)}' for h, p in mine.items() if h in seen]
+
+
+def source_line(P):
+    return [] if re.search(r'^(※\s*)?(출처|자료)\s*[:：]|^-\s*(출처|자료)\s*[:：]', P['body'], re.M) else ['출처 줄 없음']
+
+
+def tags(P):
+    if P['medium'] != 'blog': return []
+    out = [f'태그 {len(P["tags"])}개 > 30개'] if len(P['tags']) > 30 else []
+    if not P['tags']: out.append('태그 없음')
+    b = re.sub(r'\s+', '', P['body'])
+    out += [f'태그 "{t}"가 본문에 없음' for t in P['tags'] if re.sub(r'\s+', '', t) not in b]
+    return out
+
+
+def cafe_no_tags(P): return ['카페 묶음에 태그 줄(입력 불가)'] if P['medium'] == 'cafe' and P['tags'] else []
+
+
+def self_dup(P, ref_pairs=6):
+    """지난 같은 매체 묶음과 12자 조각 겹침. 기준 = 발행 글끼리 겹침 최댓값(최근 ref_pairs편 서로 비교, 실측)."""
+    pubs = published(P['medium'])
+    mine = shingles(P['body'])
+    if not mine or len(pubs) < 2: return []
+    sh = {d: shingles(load(d)['body']) for d in pubs}
+    base = [ovl(sh[a], sh[b]) for i, a in enumerate(pubs[-ref_pairs:]) for b in pubs[-ref_pairs:][i + 1:]]
+    worst = max(((ovl(mine, s), d) for d, s in sh.items() if os.path.abspath(d) != os.path.abspath(P['pkg'])), default=(0, ''))
+    return [f'지난 글 {os.path.relpath(worst[1], WORK)}와 12자 조각 겹침 {worst[0]:.3f} > 발행 글끼리 최댓값 {max(base):.3f}'] if base and worst[0] > max(base) else []
+
+
+def shingles(body, k=12):
+    t = re.sub(r'\s+', '', '\n'.join(text_lines(body)))
+    return {t[i:i + k] for i in range(max(0, len(t) - k + 1))}
+def ovl(a, b): return len(a & b) / len(a) if a else 0.0
+
+
+def cross_dup(blog_pkg, cafe_pkg):
+    """블로그·카페 묶음 12자 조각 겹침(출처·고지 줄 뺌). 9/29 실측(발행 원고 블로그 118 vs 카페 136) 최대 0.00 → 0.005 이상이면 지적."""
+    B, C = load(blog_pkg), load(cafe_pkg)
+    a, b = shingles(B['body']), shingles(C['body'])
+    v = ovl(a, b)
+    if round(v, 2) == 0: return [], v
+    same = [l.strip() for l in text_lines(B['body']) if shingles(l) & b]
+    return [f'블로그↔카페 12자 조각 겹침 {v:.3f}(발행 실측 0.00)'] + [f'겹친 문장: {s[:80]}' for s in same[:8]], v
+
+
+URL = re.compile(r'https?://[^\s)\]>"]+')
+def links(P, live=True):
+    us = URL.findall(P['body']); out = []
+    for u in sorted(set(us)):
+        if us.count(u) >= 2: out.append(f'같은 주소 {us.count(u)}번: {u[:80]}')
+        if live:
+            try: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15)
+            except Exception as e:
+                c = getattr(e, 'code', None)
+                if c not in (403, 405, 429): out.append(f'열리지 않는 주소({c or type(e).__name__}): {u[:80]}')
+    return out
+
+
+AFF = re.compile(r'coupang\.com|link\.coupang|coupa\.ng|smartstore\.naver|aliexpress|amzn\.to')
+def affiliate(P):
+    if not AFF.search(P['body']): return []
+    return [] if re.search(r'수수료|제휴|파트너스', P['body']) else ['제휴 주소가 있는데 고지 줄 없음']
+
+
+AI_NOTICE = re.compile(r'생성형\s*AI|AI\s*\(|인공지능')
+def ai_notice(P): return [] if AI_NOTICE.search(P['body']) else ['생성형 AI 사용 고지 줄 없음']
+
+
+AI_LEAK = re.compile(r"(as an ai|language model|저는\s*ai|인공지능으로서|as a large language)", re.I)   # nblog/gate.py 그대로
+FOREIGN = re.compile(r"[Ѐ-ӿ֐-׿؀-ۿऀ-ॿ฀-๿]")                                                      # nblog/gate.py 그대로
+def ai_leak(P):
+    return (['AI 자기소개 문장'] if AI_LEAK.search(P['body']) else []) + (['허용 외 스크립트 문자'] if FOREIGN.search(P['body']) else [])
+
+
+PII = [(re.compile(r'\b0\d{1,2}-\d{3,4}-\d{4}\b'), '전화번호'), (re.compile(r'\b\d{6}-[1-4]\d{6}\b'), '주민등록번호 꼴')]
+def pii(P): return [f'{n} 꼴: {m.group(0)}' for r, n in PII for m in r.finditer(P['body'])]
+
+
+CHECKS = [('title_len', title_len), ('title_body', title_in_body), ('title_repeat', title_repeat), ('title_special', title_special),
+          ('title_dup', title_dup), ('kw_stuff', kw_stuff), ('hidden', hidden), ('subhead', subheads), ('meta_lead', meta_lead), ('no_info', no_info), ('hearsay', hearsay),
+          ('register', register), ('table_text', table_text), ('img_text', img_text), ('img_reuse', img_reuse), ('source', source_line),
+          ('tags', tags), ('cafe_tags', cafe_no_tags), ('template', self_dup), ('links', links), ('affiliate', affiliate),
+          ('ai_notice', ai_notice), ('ai_leak', ai_leak), ('wrong', pii)]
+
+
+def check(pkg, skip=()):
+    P = load(pkg); out = []
+    for k, fn in CHECKS:
+        if k in skip: continue
+        try: out += [(k, b) for b in fn(P)]
+        except Exception as e: out.append((k, f'검사 실패 {type(e).__name__}: {str(e)[:80]}'))
+    return out
+
+
+def requirements(medium):
+    """WritingBench 질의에 넣을 요구 줄(출처 있는 것만)."""
+    return [(x['req'][medium[0]] if isinstance(x['req'], dict) else x['req']) for x in E if x.get('req') and medium[0] in x['m']]
+
+
+def coverage_md():
+    rows = ['| # | 요소 | 매체 | 출처 URL | 우리 코드(파일:함수) | 자동화 여부 | 무엇을 베꼈나 | 스스로 나아지는 신호 |', '|---|---|---|---|---|---|---|---|']
+    for i, x in enumerate(E, 1):
+        m = {'b': '블로그', 'c': '카페', 'bc': '둘 다'}[x['m']]
+        rows.append(f"| {i} | {x['el']} | {m} | {' · '.join(x['src'])} | {x['code']} | {x['auto']} | {x['copied']} | {x['sig']} |")
+    return '\n'.join(rows)
+
+
+def count():
+    na = [x for x in E if x['auto'] in ('해당 없음', '사장님 결정')]
+    auto = [x for x in E if x['auto'].startswith('자동')]
+    man = [x for x in E if x['auto'] == '수동']
+    return len(E), len(na), len(auto), man
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    if sys.argv[1:] == ['--coverage']: print(coverage_md()); sys.exit()
+    res = check(sys.argv[1])
+    for k, b in res: print(f'걸림 {k} — {b}')
+    print(f'코드 검사 {len(CHECKS)}종 · 걸림 {len(res)}')

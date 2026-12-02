@@ -261,7 +261,7 @@ AGENTWRITE = ('당신은 뛰어난 글쓰기 도우미입니다. 원래 글쓰�
               '쓴 문단만 내놓고 이미 쓴 글을 되풀이하지 마세요. 아직 쓰는 중인 글이므로 열린 결말이나 다른 수사적 장치는 빼세요.')
 
 
-def write_sections(topic, outl, tab):
+def write_sections(topic, outl, tab, extra=''):   # extra: 덧붙일 지시 줄(cafe/run.py — optimize 지시문). 없으면 원래와 같다
     """article_generation.py StormArticleGenerationModule: 첫째 단계 절마다 검색 → WriteSection. 인용 번호는 절 안 번호 → 표 번호로 바꾼다(update_citation_index)."""
     secs, cur = [], None
     for ln in outl.split('\n'):
@@ -276,7 +276,7 @@ def write_sections(topic, outl, tab):
         info = limit_words(info, S.WORDS['section_info'])
         k = KO['WriteSection']
         sec_outline = '\n'.join(['# ' + title] + ['## ' + s for s in subs])
-        inst = '\n'.join([k['doc'], ADD_READER, ADD_NUM, '', k['info'] + info, k['topic'] + topic, k['section'] + sec_outline, k['output']])
+        inst = '\n'.join([k['doc'], ADD_READER, ADD_NUM] + ([extra] if extra else []) + ['', k['info'] + info, k['topic'] + topic, k['section'] + sec_outline, k['output']])
         txt = llm(AGENTWRITE.replace('$INST$', inst).replace('$PLAN$', outl).replace('$TEXT$', '\n\n'.join(out) or '(아직 없음)')
                   .replace('$STEP$', f"'{title}' 절"), 'WriteSection+AgentWrite')
         txt = clean_section(txt)
@@ -289,11 +289,11 @@ def write_sections(topic, outl, tab):
 
 
 # ───────── 다듬기 ─────────
-def polish(topic, sections, dedupe=False):
+def polish(topic, sections, dedupe=False, extra=''):   # extra: 덧붙일 지시 줄(cafe/run.py). 없으면 원래와 같다
     """article_polish.py StormArticlePolishingModule: 첫머리(WriteLeadSection) + (remove_duplicate=True일 때만) PolishPage. engine.py 기본은 False."""
     draft = '\n\n'.join(sections)
     k = KO['WriteLeadSection']
-    lead = llm('\n'.join([k['doc'], ADD_READER, ADD_NUM, '', k['topic'] + topic, k['draft_page'] + draft, k['lead_section']]), 'WriteLeadSection')
+    lead = llm('\n'.join([k['doc'], ADD_READER, ADD_NUM] + ([extra] if extra else []) + ['', k['topic'] + topic, k['draft_page'] + draft, k['lead_section']]), 'WriteLeadSection')
     if '첫머리:' in lead: lead = lead.split('첫머리:')[-1]          # 93~94행: 'The lead section:' 뒤만
     if 'The lead section:' in lead: lead = lead.split('The lead section:')[-1]
     lead = '\n'.join(l for l in lead.strip().split('\n') if not l.startswith('#'))

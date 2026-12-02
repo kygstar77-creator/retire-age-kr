@@ -1,0 +1,17 @@
+OmniThink — zjunlp, MIT
+논문: Xi et al., "OmniThink: Expanding Knowledge Boundaries in Machine Writing through Thinking", arXiv 2501.09751.
+저장소: https://github.com/zjunlp/OmniThink (main, 커밋 3895b78). 읽은 날 2026-12-03 WebFetch — 내려받아 돌리지 않았다.
+읽은 파일: src/tools/mindmap.py(MindMap·MindPoint·GenConcept·ExtendConcept·ConceptGenerator), src/actions/outline_generation.py(WriteOutline·PolishPageOutline), examples/gpt4o.py(depth=2).
+옮긴 곳: work/gen/cafe/omnithink.py — 카페판(run.py ②-2)·블로그판(blog.py ②)이 STORM 개요 다음에 부른다.
+  GenConcept 지시문 → GEN_CONCEPT, 정보 3,000낱말 제한, 답에서 '\d+\.\s*(.*)'로 개념 뽑기.
+  ExtendConcept 지시문·'-[분류]' '--{검색어}' 꼴 → EXTEND, 분류마다 검색 → 개념 → 자식 마디. depth 2(마지막 층은 넓히지 않는다).
+  export_categories_and_concepts → export(), PolishPageOutline(draft, concepts) → polish_outline().
+다른 곳(이유):
+  검색기 = rm.RM(공식 원문 먼저, 네이버 공개 검색) — 원문은 Bing/Google 검색 + SentenceTransformer. 유료 검색·외부 모델 금지.
+  개념은 개요(구조)에만 쓴다. 숫자·사실은 공식 원문 사실표에서만.
+  '위키백과 문서' → '네이버 카페/블로그 정보글'. MindPoint 병렬(ThreadPool) → 차례로(LLM 한도).
+
+--- GenConcept 원문 ---
+Please analyze, summarize, and evaluate the following webpage information.
+Think like a person, distill the core point of each piece of information, and synthesize them into a comprehensive opinion.
+Present your comprehensive opinion in the format of 1. 2. ...

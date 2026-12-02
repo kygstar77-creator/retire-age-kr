@@ -10,6 +10,11 @@ sys.path.insert(0, HERE); sys.path.insert(0, WORK)
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 import llm as L
 import storm, storm_ko as K, verify as V, pack as P, gates as G
+import omnithink as OT, checklist as CL, elements as EL, feedback as FB
+
+
+# 12/3 v2 손 읽기: 제목 "…, 세후 얼마?"인데 첫 문단에 세후 값이 없었다(깨진 약속) — 제목이 약속하는 답은 첫 문단에 있는 것만(elements meta_lead와 같은 뜻)
+TITLE_PROMISE = '제목이 묻거나 약속하는 답(숫자·결론)은 아래 첫 문단에 이미 있는 것만 쓴다. 첫 문단:\n'
 
 
 def cached(d, name, make):
@@ -30,14 +35,18 @@ def main():
     if a.dart: item['dart'] = (a.dart, a.name or a.topic.split()[0], a.first)
     if a.us: item['us'] = a.us
     print('① 조사(STORM §3.1·3.2)'); official, convs, related = storm.research(item, d)
+    if not official.docs: raise SystemExit('공식 원문 사실표가 비었다 — 멈춤(사실·숫자는 공식 원문에서만)')
+    arm, inst = FB.O.instruction_for('cafe_post', a.item)   # optimize(OPRO+Thompson)가 고른 지시문 — 실측은 feedback.py가 되먹인다
+    print('   지시문(optimize cafe_post)', arm[:8], repr(inst[:80]))
     print('   관점', len(convs), '· 대화', sum(len(t) for _, t in convs), '턴 · 공식 문서', len(official.docs))
     facts = storm.fill_facts(item, d); print('   사실표', facts)
     print('② 개요(§3.3)'); draft_o, outl = cached(d, 'outline.json', lambda: list(K.outline(a.topic, convs)))
+    print('②-2 개요 넓히기(OmniThink)'); outl = cached(d, 'cafe_outline.json', lambda: OT.run(a.topic, official, outl, d, 'cafe')[0])
     tab = K.info_table(convs)
     for doc in official.docs:   # 공식 문서는 대화에 안 나왔어도 정보표에 넣는다(retrieve가 '계산' 문서를 늘 앞에 둔다)
         if not any(x['url'] == doc['url'] and x['title'] == doc['title'] for x in tab): tab.append(doc)
-    print('③ 절 쓰기(§3.4 + AgentWrite 순차)'); secs = cached(d, 'sections.json', lambda: K.write_sections(a.topic, outl, tab))
-    print('④ 다듬기(첫머리)'); lead, _ = cached(d, 'polish.json', lambda: list(K.polish(a.topic, secs)))
+    print('③ 절 쓰기(§3.4 + AgentWrite 순차)'); secs = cached(d, 'sections.json', lambda: K.write_sections(a.topic, outl, tab, inst))
+    print('④ 다듬기(첫머리)'); lead, _ = cached(d, 'polish.json', lambda: list(K.polish(a.topic, secs, extra='\n'.join(x for x in (EL.REQ['meta_lead'], inst) if x))))
     print('⑤ 검증(SAFE·RARR)')
     cafe_secs = P.sections_to_cafe(secs)[:4]
     full = K.remove_citations(lead) + '\n\n' + '\n\n'.join(cafe_secs)
@@ -51,7 +60,7 @@ def main():
     print('⑥ 묶음')
     body = vv['text']
     title_c, _ = P.ask_lines('\n'.join([f'주제: {a.topic}', '글:', body[:3000], '',
-                                        '네이버 카페 정보글 제목 후보 5개를 한 줄에 하나씩. 30자 이내, 물음표는 0~1개, 숫자는 글에 있는 값만. 과장·단정(무조건·반드시·확정) 금지.']), 'title', official)
+                                        '네이버 카페 정보글 제목 후보 5개를 한 줄에 하나씩. 30자 이내, 물음표는 0~1개, 숫자는 글에 있는 값만. 과장·단정(무조건·반드시·확정) 금지.', TITLE_PROMISE + lead_v[:600]] + ([inst] if inst else [])), 'title', official)
     # 12/3 첫 시험: '실수령'이 든 제목을 editgate.calc_check가 연봉 계산기 주제로 읽었다 → 배당 계산기 말고 다른 계산기 꼴은 거른다
     import editgate
     other = [pt for pt, ph in editgate.CALC if ph != 'dividend']
@@ -79,25 +88,29 @@ def main():
     P.understand(d, title, open(os.path.join(pkg, 'c00.txt'), encoding='utf-8').read() + '\n'.join(
         open(os.path.join(pkg, f), encoding='utf-8').read() for f in sorted(os.listdir(pkg)) if f[:1] == 'c' and f.endswith('.txt') and f != 'c00.txt'))
     print('⑦ 관문(기존 코드 그대로)')
-    res = G.run(pkg)
+    def gates_all(scored=False):   # 기존 관문(gates.py) + WritingBench·CheckEval 점검(checklist.py — 요소표 코드 검사 포함). 1~10점 채점은 처음·끝만
+        r = G.run(pkg); cl = CL.run(pkg, a.topic, official, scored=scored); return r + [('checklist', cl['fail'])]
+    res = gates_all(True)
     for name, bad in res: print(('   통과 ' if not bad else '   걸림 ') + name + ('' if not bad else ' — ' + ' / '.join(str(b)[:160] for b in bad)))
     import aitell, shutil
     def bad_n(r):   # 비교 기준: 걸린 관문 수, 같으면 AI 티 점수 + readcheck 지적 줄 수(aitell 걸림은 말 한 줄이라 줄 수만으론 나아짐이 안 보임)
-        return (sum(1 for n, b in r if b and n.startswith(('aitell', 'readcheck'))),
-                aitell.score(aitell.pkg_text(pkg)[0])[0] + sum(len(b) for n, b in r if n.startswith('readcheck')))
+        return (sum(1 for n, b in r if b and n.startswith(('aitell', 'readcheck', 'checklist'))),
+                aitell.score(aitell.pkg_text(pkg)[0])[0] + sum(len(b) for n, b in r if n.startswith(('readcheck', 'checklist'))))
     best = (bad_n(res), res); snap = os.path.join(d, 'raw', 'pkg_best'); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
-    for rnd in range(4):   # Self-Refine(§3.1 최대 4회)(pack.refine) — 글로 고칠 수 있는 관문(aitell·readcheck)만. 사진·조사 칸 걸림은 그대로 보고
-        fb = [str(b) for name, bad in res if name.startswith(('aitell', 'readcheck')) for b in bad]
+    rnd_n = [0]
+    for rnd in range(4):   # Self-Refine(§3.1 최대 4회)(pack.refine) — 글로 고칠 수 있는 관문(aitell·readcheck·checklist)만. 사진·조사 칸 걸림은 그대로 보고
+        fb = [str(b) for name, bad in res if name.startswith(('aitell', 'readcheck', 'checklist')) for b in bad]
         if not fb: break
-        hits = aitell.score(aitell.pkg_text(pkg)[0])[1]
+        hits = aitell.score(aitell.pkg_text(pkg)[0])[1]; rnd_n[0] += 1
         print(f'⑧ 고치기 {rnd + 1}회(Self-Refine) 지적 {len(fb) + len(hits)} · 고친 조각', P.refine(pkg, '\n'.join(fb + [str(h) for h in hits]), official))
-        res = G.run(pkg)
+        res = gates_all()
         for name, bad in res: print(('   통과 ' if not bad else '   걸림 ') + name + ('' if not bad else ' — ' + ' / '.join(str(b)[:160] for b in bad)))
         if bad_n(res) < best[0]: best = (bad_n(res), res); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
     if bad_n(res) > best[0]:   # 고치다 나빠지면(12/3: AI 티 13.8 → 20.5) 가장 나았던 판으로 되돌린다 — 원문에 없는 장치
-        print('   가장 나았던 판으로 되돌림'); shutil.rmtree(pkg); shutil.copytree(snap, pkg); res = G.run(pkg)
+        print('   가장 나았던 판으로 되돌림'); shutil.rmtree(pkg); shutil.copytree(snap, pkg); res = gates_all()
+    if rnd_n[0]: CL.run(pkg, a.topic, official, scored=True)   # 고친 뒤 최종 글 점수(되먹임 extra checklist_mean)
     print(f'관문 {len(res)}개 중 걸림 {sum(1 for _, b in res if b)} · LLM 호출 {len(L.CALLS)} · claude 막힘: {L._DEAD[:1] or "없음"} · {round(time.time() - t0)}초')
-    json.dump({'gates': res, 'calls': L.CALLS}, open(os.path.join(d, 'raw', 'run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'gates': res, 'calls': L.CALLS, 'arm': arm}, open(os.path.join(d, 'raw', 'run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__': main()

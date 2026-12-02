@@ -1,0 +1,202 @@
+# 글 잘 쓰기 채점 — WritingBench 질의별 기준(arXiv 2503.05244, github.com/X-PLUG/WritingBench Apache-2.0 커밋 ae2d517, work/gen/writingbench/SOURCE.txt)
+#   + CheckEval 예/아니오 항목(arXiv 2611.04091) + 인과 문장 SAFE 판정(공식 원문만 지식) + elements.py 코드 검사.
+#   py -3.12 work/gen/cafe/checklist.py <pkg> --topic "삼성전자 배당금" --item <글> [--dart 00126380 --name 삼성전자 --from 2018]
+# 순서(원문 그대로인 곳과 다른 곳):
+#   ① 질의 만들기: 원문 질의 = 사용자가 낸 글쓰기 요청 + 요구. 우리 질의 = 주제 + 매체 + 독자 + 공식 사실표 + elements.REQ(출처 있는 요구 줄).
+#   ② 기준 5개: 부록 C.5 프롬프트 한국어판(JSON 칸 이름은 원문 그대로). 같은 질의면 다시 만들지 않는다(고치기 회차마다 같은 자로 잰다 — 원문에 없는 장치).
+#   ③ 채점: prompt.py evaluate_prompt(C.6) 한국어판, 기준마다 따로 부르고 평균(calculate_scores.py read_scores_file과 같은 평균).
+#   ④ 예/아니오 항목: 기준을 긍정문 점검 질문으로 쪼갬(CheckEval, 부정문은 불일치 5.6배) → 한 번에 답. 통과 = 전부 '예'.
+#   ⑤ 인과 문장: 인과 표지가 든 문장을 SAFE 판정 프롬프트(verify.FINAL_KO)로, 지식은 공식 원문 문서만(네이버 검색은 쓰지 않음).
+#   ⑥ 코드 검사: elements.check.
+# 점수(1~10)로는 막지 않는다(새 숫자 문턱을 짓지 않음). 막는 것은 ④·⑤·⑥ 지적뿐. 점수는 checklist.json에 남겨 되먹임(feedback.py)이 쓴다.
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE); sys.path.insert(0, WORK)
+from llm import llm
+import elements as EL
+import verify as V
+
+# ── 부록 C.5 (기준 만들기) 한국어판 ──
+GEN_SYSTEM = '당신은 주어진 질의에 대한 응답을 평가해 온 경험이 풍부한 전문 평가자입니다.'
+GEN_USER = ('다음 질의에 대한 응답을 평가할 엄격한 평가 기준 다섯 개를 만드세요. 각 기준에는 name, criteria_description, 1-2, 3-4, 5-6, 7-8, 9-10 필드가 있어야 합니다. '
+            '기준은 세밀한 평가를 강조하고 품질의 미묘한 차이를 가를 수 있게 설계하세요. 관련성, 일관성, 깊이, 구체성, 질의 맥락 준수 같은 문제를 가려낼 수 있어야 합니다. '
+            '다른 글은 넣지 마세요. 지정된 JSON 형식으로 기준만 내놓으세요.\n'
+            '형식: [{"name": "...", "criteria_description": "...", "1-2": "...", "3-4": "...", "5-6": "...", "7-8": "...", "9-10": "..."}, ...]\n'
+            '** 질의 **\n{query}')
+# ── 부록 C.6 = prompt.py evaluate_prompt 한국어판 ──
+RULES = ('"1-2": "낮은 점수: 제 기능을 못 하게 하는 치명적 결함과 큰 문제.",\n'
+         '"3-4": "평균 아래: 전체 효과를 떨어뜨리는 눈에 띄는 부족함이 있어 고쳐야 함.",\n'
+         '"5-6": "평균: 충분하지만 모범적이지 않음. 꼭 필요한 요구는 채우는 기본 수준. 대부분의 모델이 받을 수 있는 점수.",\n'
+         '"7-8": "평균 위: 능숙하게 해낸 강한 수행이지만 탁월하려면 작은 손질이 필요함.",\n'
+         '"9-10": "높은 점수: 모든 면이 가장 알맞게 다뤄진 뛰어난 수행, 흠 없이 효과와 품질이 우수함."')
+EVAL = ('질의와 기준에 따라 채점 규칙대로 응답을 평가하세요.\n\n** 채점 규칙 **\n\n' + RULES + '\n\n'
+        '-점수마다 응답의 구체적인 강점이나 부족함을 들어 이유를 대세요. 응답의 문구를 그대로 인용해 근거로 삼고, 이유가 구체적이고 기준 요구와 맞으며 이상적인 답과의 핵심 차이를 드러내게 하세요.\n\n'
+        '-매우 엄격하게 평가하고 형식이나 길이에 속지 마세요. 겉모습을 넘어 응답을 철저히 평가하세요.\n\n'
+        '-응답 내용이 그럴듯해 보이지만 실제로는 지어낸 것(환각)인지 가려내세요.\n\n'
+        '-모델이 질의를 실제로 끝내지 않고 소개나 개요만 내놓을 때가 있는데, 이는 실패한 응답으로 봐야 합니다. 잘 가려내세요.\n\n'
+        '-점수 범위: 1부터 10 사이 정수\n\n'
+        '** 출력 형식 **\n(JSON 파싱을 방해하는 기호는 빼고, reason 안에 " 를 쓰지 마세요)\n아래 JSON 형식으로만 내놓고 다른 것은 쓰지 마세요:\n'
+        '```json\n{{\n    "score": 1부터 10 사이 정수,\n    "reason": "응답의 글을 들어 점수를 정한 구체적이고 자세한 근거."\n}}\n```\n\n'
+        '** 기준 **\n```{criteria}```\n\n** 질의 **\n```{query}```\n\n** 응답 **\n```{response}```\n\n'
+        '아래에 다시 적은 기준에 따라 평가하세요:\n\n```{criteria}```\n\n'
+        '** 출력 형식 **\n(JSON 파싱을 방해하는 기호는 빼고, reason 안에 " 를 쓰지 마세요)\n아래 JSON 형식으로만 내놓고 다른 것은 쓰지 마세요:\n'
+        '```json\n{{\n    "score": 1부터 10 사이 정수,\n    "reason": "응답의 글을 들어 점수를 정한 구체적이고 자세한 근거."\n}}\n```')
+# ── CheckEval(2611.04091 방법) — 이 프롬프트 글은 내가 쓴 한국어(원문 프롬프트 아님) ──
+SPLIT = ('아래 평가 기준 다섯 개를 각각, 응답만 보고 "예" 또는 "아니오"로 답할 수 있는 점검 질문으로 쪼개세요. '
+         '질문은 모두 긍정문으로 쓰고("~하는가?", "~이 있는가?"), "~하지 않는가?" 같은 부정문은 쓰지 마세요. '
+         '"예"가 좋은 글 쪽이 되게 하세요. 기준 설명에 있는 요구만 쓰고 새 요구를 더하지 마세요.\n'
+         '형식(JSON만): [{{"criterion": "기준 name", "q": "점검 질문"}}, ...]\n\n** 질의 **\n{query}\n\n** 기준 **\n{criteria}')
+ANSWER = ('아래 응답을 읽고 점검 질문마다 "예" 또는 "아니오"로 답하세요. 엄격하게 보고, "아니오"면 문제가 되는 응답 문구를 그대로 quote에 옮기세요. '
+          '"예"면 quote는 빈 칸으로 두세요.\n형식(JSON만): [{{"id": 번호, "answer": "예" 또는 "아니오", "quote": "..."}}, ...]\n\n'
+          '** 질의 **\n{query}\n\n** 점검 질문 **\n{items}\n\n** 응답 **\n{response}')
+
+CAUSAL = re.compile(r'때문|이유(는|로|가|를)|덕분|덕에|영향(으로|을 받|이 컸|이 크)|탓|(으)?로 인(해|한)|그 결과|결과(로|적으로)|따라서|그래서|원인|(되|하)면서\s|이어져|비롯(해|된)')
+MEDIUM_KO = {'cafe': '네이버 카페', 'blog': '네이버 블로그'}
+
+
+def _json(t, kind='['):
+    t = re.sub(r'^```\w*|```$', '', t.strip(), flags=re.M).strip()
+    i, j = t.find(kind), t.rfind(']' if kind == '[' else '}')
+    if i < 0 or j < i: return None
+    try: return json.loads(t[i:j + 1])
+    except Exception:
+        try: return json.loads(re.sub(r',\s*([\]}])', r'\1', t[i:j + 1]))
+        except Exception: return None
+
+
+NUMRE = re.compile(r'\d[\d,.]*')
+
+
+def facts_of(official, n=None, text=None):
+    """질의에 넣을 공식 사실: '계산' 문서(원문 값 표)를 앞에, 그다음 원문 문서 — n자까지.
+    text(채점할 글)를 주면 원문 문서를 글에 나온 숫자와 겹치는 수 순으로.
+    자르지 않는다(n=None) — 12/3 시험: 처음에 둔 3,000자 자르기(근거 없는 숫자)에서 잘린 DART 문서의 값(2021년 1,444원)·배당결정 날짜를 '사실표에 없음'으로 판정했다."""
+    used = {m.group(0).replace(',', '') for m in NUMRE.finditer(text or '')}
+    hit = lambda d: len(used & {m.group(0).replace(',', '') for m in NUMRE.finditer(' '.join(d['snippets']))})
+    docs = sorted(official.docs, key=lambda d: (d.get('kind') != '계산', -hit(d) if text else 0))
+    out = '\n\n'.join(f"[{d['title']}]\n" + '\n'.join(d['snippets']) for d in docs)
+    return out[:n] if n else out
+
+
+def build_query(topic, medium, facts=''):
+    req = EL.requirements(medium)
+    return '\n'.join([f"{MEDIUM_KO[medium]}에 올릴 '{topic}' 정보 글을 써 주세요.",
+                      '쓸 수 있는 숫자·사실은 아래 공식 원문 사실표에 있는 것뿐입니다. 사실표에 없는 숫자·원인·전망은 쓰지 마세요.',
+                      '지켜야 할 것:'] + [f'- {r}' for r in req] +
+                     (['', '공식 원문 사실표:', facts] if facts else []))
+
+
+def criteria_for(query, cache):
+    if cache.get('query') == query and cache.get('criteria'): return cache['criteria']
+    for _ in range(3):
+        c = _json(llm(GEN_SYSTEM + '\n\n' + GEN_USER.replace('{query}', query), 'WritingBench-criteria'))
+        if isinstance(c, list) and len(c) >= 5 and all(isinstance(x, dict) and x.get('name') for x in c): return c[:5]
+    raise RuntimeError('WritingBench 기준 만들기 실패(JSON)')
+
+
+def score(query, crit, response):
+    out = []
+    for c in crit:
+        cj = json.dumps(c, ensure_ascii=False)
+        for _ in range(3):
+            j = _json(llm(EVAL.format(criteria=cj, query=query, response=response), 'WritingBench-score'), '{')
+            if isinstance(j, dict) and isinstance(j.get('score'), (int, float)): out.append({'name': c['name'], 'score': int(j['score']), 'reason': j.get('reason', '')}); break
+        else: out.append({'name': c['name'], 'score': None, 'reason': '채점 실패(JSON)'})
+    return out
+
+
+def items_for(query, crit, cache):
+    if cache.get('query') == query and cache.get('items'): return cache['items']
+    for _ in range(3):
+        j = _json(llm(SPLIT.format(query=query, criteria=json.dumps(crit, ensure_ascii=False, indent=1)), 'CheckEval-split'))
+        if isinstance(j, list) and j and all(isinstance(x, dict) and x.get('q') for x in j): return j
+    raise RuntimeError('점검 질문 쪼개기 실패(JSON)')
+
+
+def answer(query, items, response):
+    lst = '\n'.join(f'{i + 1}. {x["q"]}' for i, x in enumerate(items))
+    for _ in range(3):
+        j = _json(llm(ANSWER.format(query=query, items=lst, response=response), 'CheckEval-answer'))
+        if isinstance(j, list) and j: return {int(x.get('id', 0)): x for x in j if isinstance(x, dict)}
+    return {}
+
+
+def causal(body, official):
+    """인과 표지 문장 → 공식 원문 문서만 지식으로 SAFE 판정(verify.FINAL_KO, [Supported]/[Not Supported] 낱말 그대로)."""
+    out = []
+    for s in V.sentences(body):
+        if not CAUSAL.search(s): continue
+        docs = official.forward(s, 3) or official.docs[:3]
+        docs = docs + [d for d in official.docs if d.get('kind') == '계산' and d not in docs]   # 12/3 시험: '따라서 세후 …원'(계산 문서 값)을 근거 없음으로 판정 — 계산 문서를 늘 지식에 넣는다
+        know = '\n'.join(f"[{d['title']}] " + ' '.join(d['snippets'])[:900] for d in docs)
+        lab = None
+        for _ in range(3):
+            lab = V._bracket(llm('\n'.join(V.FINAL_KO + ['', '지식(KNOWLEDGE):', know, '', '진술(STATEMENT):', s]), 'causal-SAFE'))
+            if lab in (V.EN.SUPPORTED, V.EN.NOT_SUPPORTED): break
+        out.append({'문장': s, '판정': lab, '지식': [d['title'] for d in docs]})
+    return out
+
+
+FACT_Q = re.compile(r'사실표|원문|근거|값|숫자|금액|일치|정확')
+def grounded(x, official):
+    """'값이 사실표에 있나'류 점검에서 LLM이 '아니오'라고 한 인용문의 숫자가 전부 공식 원문 문서에 있으면 True.
+    12/3 samdivstorm1205v2: 사실표에 '배당기준일 2026-03-31(3월 31일)'·'보통주 374원'이 있는데 "기준일 3월 31일", "2분기 374원"을 '아니오'로 판정(LLM 오판).
+    숫자 없는 인용("다음 해 배당을 보장하지 않습니다")은 코드로 못 가리니 그대로 둔다."""
+    if not FACT_Q.search(x.get('q', '')): return False
+    nums = {m.group(0).replace(',', '').rstrip('.') for m in NUMRE.finditer(x.get('quote', '') or '')}
+    if not nums: return False
+    have = set()
+    for d in official.docs:
+        for m in NUMRE.finditer(' '.join(d['snippets'])):
+            v = m.group(0).replace(',', '').rstrip('.'); have.add(v); have.update(v.split('-')); have.add(v.lstrip('0') or '0')
+    return all(n in have or (n.lstrip('0') or '0') in have for n in nums)
+
+
+def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json', scored=True):
+    """scored=False: WritingBench 1~10점 채점(기준 5개 = LLM 5번)은 건너뛰고 지난 점수를 둔다 — 통과·실패는 점검 항목·인과·코드로만 정해지고,
+    점수는 되먹임(optimize extra)용이라 고치기 회차마다 다시 낼 까닭이 없다(12/3 daily 시험: 한 편 3,870초 중 채점 505초)."""
+    P = EL.load(pkg); medium = medium or P['medium']
+    if not official or not official.docs: raise SystemExit('공식 원문 사실표가 비었다 — 멈춤(사실은 공식 원문에서만)')
+    f = os.path.join(pkg, out_name)
+    cache = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    query = build_query(topic, medium, facts if facts is not None else facts_of(official))   # 기준·점검 질문은 이 질의로 고정(고칠 때마다 바뀌지 않게)
+    response = P['title'] + '\n\n' + P['body']
+    query_r = query if facts is not None else build_query(topic, medium, facts_of(official, text=response))   # 채점·답하기는 글에 나온 숫자의 원문부터
+    crit = criteria_for(query, cache)
+    sc = score(query_r, crit, response) if scored or not cache.get('scores') else cache['scores']
+    items = items_for(query, crit, cache)
+    ans = answer(query_r, items, response)
+    for i, x in enumerate(items):
+        a = ans.get(i + 1, {}); x['answer'] = a.get('answer', '답 없음'); x['quote'] = a.get('quote', '')
+        if x['answer'] != '예' and grounded(x, official):   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙) — LLM 판정보다 앞선다
+            x['llm_answer'], x['answer'] = x['answer'], '예'
+    cz = causal(P['body'], official)
+    code = EL.check(pkg)
+    valid = [s['score'] for s in sc if s['score'] is not None]
+    fail = ([f"[점검] {x['q']} → {x['answer']}" + (f" — \"{x['quote'][:120]}\"" if x['quote'] else '') for x in items if x['answer'] != '예'] +
+            [f"[출처 없는 인과] {c['문장']} — 공식 원문({', '.join(c['지식'])[:80]})에 이 이유가 없음. 이유 말은 빼고 사실만 남기세요" for c in cz if c['판정'] != V.EN.SUPPORTED] +
+            [f'[코드 {k}] {b}' for k, b in code])
+    res = {'query': query, 'criteria': crit, 'scores': sc, 'mean': round(sum(valid) / len(valid), 2) if valid else None,
+           'items': items, 'causal': cz, 'code': code, 'fail': fail, 'pass': not fail}
+    json.dump(res, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return res
+
+
+def report(res):
+    lines = [f"WritingBench 평균 {res['mean']} · " + ' · '.join(f"{s['name']} {s['score']}" for s in res['scores']),
+             f"점검 {len(res['items'])}개 중 '아니오' {sum(1 for x in res['items'] if x['answer'] != '예')} · 인과 문장 {len(res['causal'])}개 중 근거 없음 "
+             f"{sum(1 for c in res['causal'] if c['판정'] != V.EN.SUPPORTED)} · 코드 지적 {len(res['code'])}"]
+    return '\n'.join(lines + ['  ' + x[:220] for x in res['fail']])
+
+
+if __name__ == '__main__':
+    import argparse
+    sys.stdout.reconfigure(encoding='utf-8')
+    ap = argparse.ArgumentParser(); ap.add_argument('pkg'); ap.add_argument('--topic', required=True); ap.add_argument('--item', required=True)
+    ap.add_argument('--dart'); ap.add_argument('--name'); ap.add_argument('--from', dest='first', type=int, default=2018); ap.add_argument('--us')
+    a = ap.parse_args()
+    import storm
+    item = {'topic': a.topic, 'query': a.topic}
+    if a.dart: item['dart'] = (a.dart, a.name or a.topic.split()[0], a.first)
+    if a.us: item['us'] = a.us
+    print(report(run(a.pkg, a.topic, storm.official_for(item))))

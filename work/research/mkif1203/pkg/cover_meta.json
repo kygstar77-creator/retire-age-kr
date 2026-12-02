@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "맥쿼리인프라 공식 분배 내역 https://www.mkif.com/en/investor-centre/distributions.html (12/2 받음, raw/668b9e.html) — 1주 연간 분배금 2016~2025, 2026 상반기 350원",
+ "made_at": "2026-12-02",
+ "by": "research/mkif1203/mkimg.py",
+ "out": "img/00.png",
+ "topic": "맥쿼리인프라 배당금 10년",
+ "num": "400원 → 760원, 올해 상반기는 350원",
+ "topic_px": 46,
+ "num_px": 26,
+ "follows": "경쟁 1 ac9832·6 hisbid 표지(분배금 숫자 카드·최근 분배 막대) → 10년 막대 + 아래 큰 글자(ccetf1130 막대 틀)"
+}

@@ -111,8 +111,29 @@ def registry_rows(words):
     for l in read(os.path.join(WORK, 'research', 'criteria', 'registry.md')).splitlines():
         if not re.match(r'^\|\s*C-\d+', l): continue
         c = [x.strip() for x in l.strip().strip('|').split('|')]
-        if len(c) > 2 and any(w in c[1] for w in words): out.append(f'- {c[0]} {c[1]}: {c[2][:160]} ⇒ 적용: {c[-1][:200]}')
+        if len(c) > 2 and any(w in c[1] for w in words):
+            # 큰 표(9칸)는 맨 끝이 적용값, C-36~39 작은 표(4칸: 아이디·요소·규칙·근거)는 셋째 칸이 규칙 — 12/3 고침(전엔 근거 칸을 적용값으로 넣었다)
+            out.append(f'- {c[0]} {c[1]}: {c[2][:160]} ⇒ 적용: {c[-1][:200]}' if len(c) > 4 else f'- {c[0]} {c[1]}: {c[2][:300]}')
     return '\n'.join(out)
+
+
+# C-38(registry.md 268행): 제목 첫 마디 = 시청자 조건('연봉 5천이면'·'월 100만원 받으려면') 또는 떠도는 말('폭락설'), '검색어+실거래 전부 세어 보니' 열기 금지.
+#   첫 마디 = 제목 맨 앞에서 첫 쉼표·물음표·말줄임·대시까지. 조건 꼴 = 그 덩어리가 조건 어미(-면·-라면·-다면·-려면)로 끝남(예시 두 개의 꼴),
+#   떠도는 말 꼴 = '-설'·'-라던데'·'-다던데'·'-카더라' 또는 따옴표로 남의 말을 듦(예시 '폭락설'의 꼴). 세어 보니 꼴 = 금지 예시의 동사(세어 보니·세 봤다·셌다·전부·다 세).
+C38_COND = re.compile(r'[가-힣]면(?=[\s,?]|$)')   # 첫 덩어리 안에 조건 어미로 끝나는 낱말('원이면'·'받으려면'·'샀다면') — registry 예시 '연봉 5천만 원이면 … 몇 %일까?'는 쉼표 없이 이어진다
+C38_RUMOR = re.compile(r'(?:[가-힣]설|라던데|다던데|카더라|["“‘\'])')
+C38_COUNT = re.compile(r'(세어\s*보니|세\s*봤|셌|다\s*세|전부\s*세|모두\s*세)')
+
+
+def first_chunk(t):
+    return re.split(r'[,，?？…]|\s[—–-]\s', t, 1)[0].strip()
+
+
+def c38_problem(t):
+    h = first_chunk(t)
+    if C38_COUNT.search(h): return f"C-38 첫 마디 '{h}' = 세어 보니 꼴(금지)"
+    if not (C38_COND.search(h) or C38_RUMOR.search(h)): return f"C-38 첫 마디 '{h}'가 시청자 조건(-면·-라면·-려면 낱말)도 떠도는 말(-설·따옴표)도 아님"
+    return None
 
 
 def video_brief(c, n_lines=2):
@@ -135,6 +156,8 @@ def title_problems(t, c):
     if not ok: p.append('aitell ' + msg)
     bn = bad_numbers(t, c['nums'])
     if bn: p.append('원문에 없는 숫자 ' + ','.join(bn))
+    c38 = c38_problem(t or '')
+    if c38: p.append(c38)
     return p
 
 
@@ -197,14 +220,20 @@ def gen_titles(c):
 
 [지켜야 할 것]
 - 숫자는 위 대본에 나온 값만. 결론(답) 숫자를 걸지 말고 남은 질문을 건다(C-36).
+- 첫 마디(첫 쉼표나 물음표 앞)는 시청자 조건('연봉 5천이면'·'월 100만원 받으려면'처럼 -면·-려면으로 끝남) 또는 떠도는 말('폭락설'처럼)로 연다.
+  '검색어 + 전부 세어 보니'로 열지 않는다(C-38).
 - 사라·팔라·추천·전망·기회·바닥 같은 투자 권유·단정 말 금지. 100자 이하.
 - 후보끼리 서로 다른 각도로.
 {ins}'''.rstrip()
-        got = jparse(ask(prompt, f'title_{a[:6]}'))
         keep = []
-        for t in got:
-            t = str(t).strip(); pr = title_problems(t, c)
-            (keep if not pr else out).append(t if not pr else {'arm': a, 'text': t, 'rejected': pr})
+        for rnd in range(ROUNDS):   # 떨어진 이유를 돌려주고 다시(관문 값은 그대로)
+            fb = []
+            for t in jparse(ask(prompt, f'title_{a[:6]}_{rnd}')):
+                t = str(t).strip(); pr = title_problems(t, c)
+                if pr: out.append({'arm': a, 'text': t, 'rejected': pr}); fb.append((t, pr))
+                elif t not in keep: keep.append(t)
+            if len(keep) >= k: break
+            prompt += '\n\n[앞 답이 떨어진 이유 — 고쳐 다시]\n' + '\n'.join(f'- {t}: {"; ".join(p)}' for t, p in fb[-6:])
         for t in keep[:k]: out.append({'arm': a, 'text': t})
     ok = [v for v in out if 'rejected' not in v]
     if not ok: raise SystemExit('제목 후보가 전부 관문에 떨어짐: ' + json.dumps(out, ensure_ascii=False)[:800])
@@ -212,7 +241,7 @@ def gen_titles(c):
 
 
 # ───────── 썸네일 ─────────
-def gen_thumbs(c, title, outdir):
+def gen_thumbs(c, title, outdir, extra='', start=0):
     from yt import thumb   # work/thumb.py(쇼츠 쪽)와 이름이 같아 꾸러미 이름으로
     pics, pic_src = thumb.photos(c['ep'])
     if not pics: raise SystemExit(f'{c["ep"]}: 썸네일 배경 사진 없음(research/visual/{c["ep"]}-thumb/photo · bg_used.json 둘 다 없음)')
@@ -233,7 +262,7 @@ JSON 배열만: [{{"top": "위 흰 줄(작은 글, 주제·범위)", "big": ["�
 - 큰 글은 두 줄, 줄마다 공백 빼고 {lo}~{hi}자 안팎(C-02 높이 45%와 C-35 폭 85~95%를 함께 지키는 길이), 두 줄 길이를 비슷하게. 위 흰 줄은 한 줄.
 - 제목과 같은 말을 통째로 되풀이하지 않는다(C-26). 결론(답) 숫자 금지(C-36), 숫자는 대본에 나온 값만.
 - 투자 권유·단정 말 금지.
-{ins}'''.rstrip()
+{ins}'''.rstrip() + extra
         n_ok = 0
         for rnd in range(ROUNDS):   # 그려서 잰 폭을 돌려주고 다시 쓰게 한다(관문을 낮추지 않음)
             got = jparse(ask(prompt, f'thumb_{a[:6]}_{rnd}')); fb = []
@@ -245,7 +274,7 @@ JSON 배열만: [{{"top": "위 흰 줄(작은 글, 주제·범위)", "big": ["�
                 if hot and (not big or hot not in big[0]): hot = None
                 if pr: rej.append({'arm': a, 'top': top, 'big': big, 'rejected': pr}); fb.append((big, pr)); continue
                 pic = pics[len(out) % len(pics)]
-                name = f'thumb_{len(out) + 1}_{a[:6]}.png'; path = os.path.join(outdir, name)
+                name = f'thumb_{start + len(out) + 1}_{a[:6]}.png'; path = os.path.join(outdir, name)
                 r = thumb.render(path, pic, top, big, hot)
                 if r['problems']:
                     for q in (path, path.replace('.png', '_412.png'), path.replace('.png', '_168.png'), path + '.lines.json'):
@@ -254,7 +283,6 @@ JSON 배열만: [{{"top": "위 흰 줄(작은 글, 주제·범위)", "big": ["�
                 out.append(dict(arm=a, top=top, big=big, hot=hot, png=name, render=r)); n_ok += 1
             if n_ok >= k: break
             prompt += '\n\n[앞 답을 그려서 잰 결과 — 떨어진 이유를 고쳐 다시]\n' + '\n'.join(f'- {" / ".join(b)}: {"; ".join(p)}' for b, p in fb[-6:])
-    if not out: raise SystemExit('썸네일 후보가 전부 관문에 떨어짐: ' + json.dumps(rej, ensure_ascii=False)[:800])
     return out[:TC_MAX], rej, pic_src
 
 
@@ -381,14 +409,80 @@ def naver_volume(words):
     return out
 
 
-def hashtags(tags):
-    """answer/6390658: 설명 해시태그 중 최대 3개가 제목 위에 보인다, 띄어쓰기 금지 → 태그 앞 3개를 붙여 씀."""
+def pick_hashtags(c, title, st):
+    """해시태그 — 12/3 고침(전: 긴 태그 문장을 붙여 '#나스닥10020하락고점회복기간' 꼴 = 결함).
+    공식(answer/6390658): 제목·설명에 넣을 수 있음, 제목 위에는 최대 3개, 띄어쓰기 금지, 영상과 직접 관련 없는 것 금지, 많을수록 관련성 떨어짐, 60개 넘으면 전부 무시.
+    경쟁 실측(pair.hashtag_stats — 같은 검색 상위 영상의 실제 해시태그): 쓰는 영상이 절반 넘으면 쓴다, 개수 = 쓰는 영상 중앙값, 자리 = 대부분 설명(제목에 넣는 쪽이 절반 넘으면 제목),
+      꼴 = 경쟁이 실제 쓴 해시태그 중 우리 대본·자료에 그 말이 나오는 것(관련성)을 많이 쓴 순서로. 자기 채널 이름 태그는 경쟁 절반 이상이 그럴 때만 끝에."""
+    if not st.get('using') or st['using'] * 2 < st['n']:
+        return [], dict(st, rule='경쟁 상위 중 해시태그 쓰는 영상이 절반 미만 → 안 씀')
+    n = int(round(st['count_median']))
+    # 관련성(도움말 '영상과 직접 관련된 것만') = 영상이 실제로 말하는 것: 제목 + 대본(대조표 앞). research.md는 경쟁 조사 메모가 섞여 있어 뺀다(12/3: QLD·TQQQ가 거기서 걸렸다)
+    said = re.sub(r'https?://\S+', ' ', title + '\n' + c['script_all'].split('\n# 대조', 1)[0])
+    flat = re.sub(r'\s+', '', said).lower()
     out = []
-    for t in tags:
-        h = '#' + re.sub(r'[^\w가-힣]', '', t)   # 띄어쓰기·기호(%, · 등)는 해시태그를 끊는다
-        if len(h) > 1 and h not in out: out.append(h)
-        if len(out) == 3: break
-    return out
+    for h, k in st['freq']:
+        core = h[1:]
+        if len(core) < 2 or not re.fullmatch(r'[\w&]+', core): continue
+        hit = (re.search(rf'(?<![A-Za-z0-9]){re.escape(core)}(?![A-Za-z0-9])', said, re.I) if re.fullmatch(r'[A-Za-z0-9&]+', core)
+               else core.lower() in flat)
+        if hit and h not in out: out.append(h)
+        if len(out) >= n: break
+    own = None
+    if st.get('own_channel_tag', 0) * 2 >= st['using']:
+        from yt import pair
+        own = '#' + re.sub(r'\W', '', pair.channel_title())
+        out = out[:max(0, n - 1)] + [own]
+    note = {k: v for k, v in st.items() if k != 'freq'}
+    note.update(rule=f'경쟁 {st["n"]}편 중 {st["using"]}편이 씀 · 개수 중앙 {st["count_median"]} → {n}개 · 경쟁이 쓴 것 중 대본·자료에 나오는 말만 · 채널 이름 태그 {own or "안 붙임"}',
+                freq_top=[f for f, _ in st['freq'][:15]], where='제목' if st.get('in_title', 0) * 2 > st['n'] else '설명 끝')
+    return out, note
+
+
+def search_query(c, title):
+    """C-39 경쟁 썸네일과 해시태그 실측에 쓸 같은 주제 검색어들: LLM이 시청자가 칠 짧은 검색어 5개 → 네이버 월 검색수 순(유튜브 검색량 API 없음 — 약한 대체). 전부 검색해 합친다."""
+    prompt = f'''이 유튜브 영상과 같은 주제의 다른 영상을 찾을 때 유튜브 검색창에 칠 짧은 검색어(2~4낱말) 5개. JSON 문자열 배열만.
+제목: {title}
+{video_brief(c, 1)}'''
+    qs = [str(x).strip() for x in jparse(ask(prompt, 'search_query')) if str(x).strip()]
+    vol = naver_volume(qs)
+    qs.sort(key=lambda q: -(vol.get(q.replace(' ', '')) or 0))   # 경쟁은 모든 검색어 결과를 합쳐 조회 순으로 고른다(pair.competitors)
+    return qs, {'candidates': qs, 'naver_monthly': {k: v for k, v in vol.items() if v is not None}}
+
+
+def thumbs_c39(c, title, outdir, comps):
+    """썸네일 후보 만들기(gen_thumbs) → 사실 대조 → C-39 짝 비교. 이긴 후보만 남긴다. 이긴 것이 없으면 진 이유(우리 후보 한 줄 평)를 넣어 다시(ROUNDS번).
+    이긴 후보들 중 무엇을 걸지는 지금처럼 Thompson(optimize.instruction_for가 고른 갈래가 맨 앞)."""
+    from yt import pair
+    ctx = f'제목: {title} / ' + ' → '.join(n for n, _ in c['secs'])
+    win, rej, log, extra, start, pic_src = [], [], [], '', 0, None
+    def drop(v):
+        for q in ('', '_412', '_168'):
+            q = os.path.join(outdir, v['png'].replace('.png', q + '.png'))
+            if os.path.exists(q): os.remove(q)
+        q = os.path.join(outdir, v['png'] + '.lines.json')
+        if os.path.exists(q): os.remove(q)
+    for rnd in range(ROUNDS):
+        thv, r0, pic_src = gen_thumbs(c, title, outdir, extra, start); rej += r0
+        start += len(thv) + len(r0)
+        bad = fact_check(c, [v['top'] + ' / ' + ' / '.join(v['big']) for v in thv], '유튜브 썸네일 글(위 줄 / 큰 글 두 줄)')
+        notes = []
+        for i, v in enumerate(thv):
+            if i in bad:
+                rej.append({'arm': v['arm'], 'top': v['top'], 'big': v['big'], 'rejected': ['사실 대조: ' + bad[i]]}); drop(v); continue
+            r = pair.c39(c['ep'], os.path.join(outdir, v['png']), comps, ctx)
+            log.append(dict(r, png=v['png'], big=v['big'], round=rnd))
+            if r['win']: v['c39'] = {k: r[k] for k in ('w1', 'w2', 'engine', 'rival')}; win.append(v)
+            else:
+                rej.append({'arm': v['arm'], 'top': v['top'], 'big': v['big'], 'rejected': ['C-39 ' + r['why']]}); drop(v)
+                notes += [f'- {" / ".join(v["big"])}: 경쟁 1위에 짐({r["why"]}) · 심사 평 {" | ".join(r.get("our_note") or [])}']
+        if win: break
+        extra = '\n\n[같은 주제 경쟁 상위 썸네일 옆 짝 비교(C-39)에서 진 후보와 심사 평 — 경쟁 옆에서 먼저 눌리게 고쳐 다시]\n' + '\n'.join(notes[-6:])
+    # Thompson이 고른 갈래(arm_pool 맨 앞)의 후보가 남아 있으면 맨 앞에
+    import optimize
+    primary = optimize.instruction_for('yt_thumb', c['ep'])[0]
+    win.sort(key=lambda v: v['arm'] != primary)
+    return win[:TC_MAX], rej, pic_src, log
 
 
 def gen_first_comment(c):
@@ -411,12 +505,15 @@ Keep every URL, timestamp line (like 0:00) and number exactly. Do not add anythi
 TITLE: {title}
 DESCRIPTION:
 {desc}'''
-    j = jparse(ask(prompt, 'localize_en'), '{')
-    p = []
-    if len(j.get('title', '')) > 100: p.append('en 제목 100자 넘음')
-    if len(j.get('description', '')) > 5000: p.append('en 설명 5,000자 넘음')
-    if re.findall(r'^\d+:\d\d', desc, re.M) != re.findall(r'^\d+:\d\d', j.get('description', ''), re.M): p.append('en 챕터 시각이 원문과 다름')
-    if set(re.findall(r'https?://\S+', desc)) - set(re.findall(r'https?://\S+', j.get('description', ''))): p.append('en 설명에서 링크가 빠짐')
+    for rnd in range(ROUNDS):   # 한도(videos 문서: 제목 100자·설명 5,000바이트)를 넘거나 시각·링크가 빠지면 이유를 붙여 다시
+        j = jparse(ask(prompt, f'localize_en_{rnd}'), '{')
+        p = []
+        if len(j.get('title', '')) > 100: p.append(f'title is {len(j.get("title", ""))} characters — must be 100 or fewer, shorten it')
+        if len(j.get('description', '').encode('utf-8')) > 5000: p.append('description over 5000 bytes')
+        if re.findall(r'^\d+:\d\d', desc, re.M) != re.findall(r'^\d+:\d\d', j.get('description', ''), re.M): p.append('chapter timestamps differ from the original')
+        if set(re.findall(r'https?://\S+', desc)) - set(re.findall(r'https?://\S+', j.get('description', ''))): p.append('some links are missing')
+        if not p: break
+        prompt += '\n\nYour previous answer had problems: ' + '; '.join(p) + '. Fix them.'
     return {'title': j.get('title', ''), 'description': j.get('description', '')}, p
 
 
@@ -466,25 +563,23 @@ def build(ep):
     tv = [v for i, v in enumerate(tv) if i not in bad]
     if not tv: raise SystemExit('제목 후보가 사실 대조에서 전부 떨어짐: ' + json.dumps(t_rej[-3:], ensure_ascii=False))
     title = tv[0]['text']; print('제목 후보', [v['text'] for v in tv])
-    thv, th_rej, pic_src = gen_thumbs(c, title, outdir)
-    bad = fact_check(c, [v['top'] + ' / ' + ' / '.join(v['big']) for v in thv], '유튜브 썸네일 글(위 줄 / 큰 글 두 줄)')
-    th_rej += [{'arm': v['arm'], 'top': v['top'], 'big': v['big'], 'rejected': ['사실 대조: ' + bad[i]]} for i, v in enumerate(thv) if i in bad]
-    for i, v in enumerate(thv):
-        if i in bad:
-            for q in ('', '_412', '_168'): q = os.path.join(outdir, v['png'].replace('.png', q + '.png')); os.path.exists(q) and os.remove(q)
-            q = os.path.join(outdir, v['png'] + '.lines.json'); os.path.exists(q) and os.remove(q)
-    thv = [v for i, v in enumerate(thv) if i not in bad]
-    if not thv: raise SystemExit('썸네일 후보가 사실 대조에서 전부 떨어짐')
-    print('썸네일 후보', [(v['big'], v['png']) for v in thv])
+    from yt import pair
+    query, q_note = search_query(c, title)
+    comps, comp_all = pair.competitors(ep, query)
+    print('경쟁 검색어', query, '· 상위', [(x['id'], x['views']) for x in comps])
+    thv, th_rej, pic_src, c39_log = thumbs_c39(c, title, outdir, comps)
+    print('C-39 이긴 썸네일', [(v['big'], v['png']) for v in thv])
     ch, ch_ok, ch_src = chapter_list(c)
     first2, f2bad = gen_first2(c, title)
     srcs, day = sources(c)
     tags, tag_note = tag_candidates(c, title)
+    hstats = pair.hashtag_stats(comp_all)
+    htags, h_note = pick_hashtags(c, title, hstats)
     cafe = c['meta'].get('cafe_url') or CAFE_HOME
     lines = first2 + [DIS, '', f'카페 전체 표: {cafe}',
                       f'파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign={ep.lower()}', '']
     lines += [f'{fmt(s)} {n}' for s, n in ch] + ['', f'출처(확인일 {day})' if day else '출처'] + srcs + credits(c)
-    lines += ['', AI_LINE, '', ' '.join(hashtags(tags))]
+    lines += ['', AI_LINE] + (['', ' '.join(htags)] if htags else [])
     desc = '\n'.join(lines)
     en, en_p = gen_en(title, desc)
     comment, cbad = gen_first_comment(c)
@@ -508,21 +603,26 @@ def build(ep):
               'source_line': '출처' in desc, 'ai_voice': 'AI 음성' in desc, 'desc_len': len(desc), 'desc_bytes': len(desc.encode('utf-8')), 'desc_ok': len(desc.encode('utf-8')) <= 5000,   # videos 문서: 5,000바이트
               'desc_first2_bad_numbers': f2bad, 'tags_chars': len(','.join(tags)) + 2 * sum(' ' in t for t in tags),
               'aitell_llm_prose': __import__('aitell').gate_text(title + '\n\n' + '\n'.join(first2), False)[1],   # LLM이 쓴 글만(출처·스톡 줄은 정해진 꼴이라 뺌, ytlong.gate도 설명에 aitell을 돌리지 않음)
-              'en_localization': en_p or 'ok', 'first_comment_bad_numbers': cbad, 'containsSyntheticMedia': True}
+              'en_localization': en_p or 'ok', 'first_comment_bad_numbers': cbad, 'containsSyntheticMedia': True,
+              'C-38_first_chunk': c38_problem(title) or f"ok '{first_chunk(title)}'",
+              'C-39_winners': len(thv), 'C-39_ok': bool(thv)}
+    t0 = thv[0] if thv else None   # C-39에서 이긴 후보가 없으면 썸네일 없음 → ytlong.gate의 썸네일 검사에서 막힌다(이겨야 공개)
     gen = dict(ep=ep, at=datetime.datetime.now(KST).isoformat(timespec='minutes'), axis=c['axis'], dry_run=True,
                api_body=body, api_part='snippet,status,recordingDetails,localizations' + (',paidProductPlacementDetails' if paid else ''),
                title_variants=tv, title_rejected=t_rej, thumb_variants=[{k: x for k, x in t.items()} for t in thv], thumb_rejected=th_rej,
-               thumb_photo_sources=pic_src, thumbnail={'png': thv[0]['png'], 'call': 'thumbnails.set(videoId, media_body=png)'},
+               thumb_photo_sources=pic_src, thumbnail={'png': t0 and t0['png'], 'call': 'thumbnails.set(videoId, media_body=png)'},
+               c39={'rule': 'registry.md C-39 — 같은 주제 경쟁 상위 5 옆, 우리 후보 vs 경쟁 1위 자리 바꿔 2번 다 이김(thumbpair 판·물음)',
+                    'query': query, 'query_note': q_note, 'competitors': [{'id': x['id'], 'views': x['views']} for x in comps], 'log': c39_log},
                test_compare={'how': 'YouTube Studio > 콘텐츠 > 영상 > 제목·썸네일 A/B 테스트(answer/16391400, 공개 API 없음 — 업로드 뒤 사람)',
                              'titles': [x['text'] for x in tv], 'thumbs': [x['png'] for x in thv], 'judge': 'YouTube가 시청 시간으로 고름 → feedback.sync가 걸린 쪽 갈래에 클릭률 기록'},
-               chapters=ch, chapters_src=ch_src, tags=tags, tag_sources=tag_note, hashtags=hashtags(tags), captions=cap,
+               chapters=ch, chapters_src=ch_src, tags=tags, tag_sources=tag_note, hashtags=htags, hashtag_basis=h_note, captions=cap,
                playlist={'id': pl_id, 'note': pl_note, 'call': 'playlistItems.insert(snippet.playlistId, resourceId{kind: youtube#video, videoId})'},
                endscreen=es, cards={'how': 'Studio 카드(API 없음, answer/6140493)', 'plan': None, 'why': '저장소에 카드 규칙 없음 — 지어내지 않음'},
                first_comment={'text': comment, 'post': 'py -3.12 work/ytcomment.py post <videoId> <파일> (공개 뒤, 고정은 API 없음)'},
                publish={'publishAt': pa, 'from': 'research/slots.json(사장님 정한 칸)' if slot.get('at') else 'ep meta.json'},
                checks=checks, llm_calls=CALLS,
-               meta_for_ytlong={'title': title, 'desc': desc, 'tags': tags, 'thumb': os.path.join(outdir, thv[0]['png']).replace('\\', '/'),
-                                'thumb_text_top': thv[0]['top'], 'thumb_text': ' / '.join(thv[0]['big']), 'chapters': ch,
+               meta_for_ytlong={'title': title, 'desc': desc, 'tags': tags, 'thumb': t0 and os.path.join(outdir, t0['png']).replace('\\', '/'),
+                                'thumb_text_top': t0 and t0['top'], 'thumb_text': t0 and ' / '.join(t0['big']), 'chapters': ch,
                                 'synthetic': True, 'publishAt': pa, 'privacy': 'private', 'paid': paid})
     json.dump(gen, open(os.path.join(outdir, 'meta_gen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if comment: open(os.path.join(outdir, 'first_comment.txt'), 'w', encoding='utf-8').write(comment + '\n')

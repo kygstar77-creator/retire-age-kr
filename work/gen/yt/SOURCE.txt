@@ -47,5 +47,13 @@ Studio 업로드 항목  https://support.google.com/youtube/answer/57407
 해시태그           https://support.google.com/youtube/answer/6390658  (제목 위 3개, 띄어쓰기 금지)
 태그               https://support.google.com/youtube/answer/146402   (역할 작음, 잘못 쓰기 쉬운 말)
 
+[12/3 보탬 — 우리 저장소 규칙·도구]
+C-38  research/criteria/registry.md 268행 제목 첫 마디 → meta.py c38_problem(조건 어미 낱말·떠도는 말 꼴·'세어 보니' 금지) + 제목 프롬프트
+C-39  registry.md 269행 포장 짝 비교 → pair.py c39: work/thumbpair.py board·THUMB_Q·verdict 그대로 불러 씀(고치지 않음),
+      짝 = 우리 후보 vs 경쟁 1위(research/copy/kospi1/c36/decision.md 꼴), 자리 바꿔 2번 다 이겨야(C-20·C-21), 심사 codexllm.ask(그림) → Gemini.
+      경쟁 썸네일·제목·설명·심사 원문은 work/gen/yt/cache/(.gitignore '*')에만.
+해시태그  answer/6390658 + 경쟁 실측(pair.hashtag_stats). 12/3 첫 실측(지수·배당·부동산 검색 8개, 롱폼 141편): 해시태그 쓰는 영상 112편,
+      쓰는 영상의 개수 중앙 5(가장 흔한 3개), 글자 수 중앙 4·98%가 8자 이하, 제목에 넣은 영상 9편 — 한 낱말 꼴(#나스닥100·#미국주식·#배당주)이다.
+
 [기능 목록 대조 — 유료 도구, 결제·사용 안 함, 공개 기능 소개만 읽음]
 TubeBuddy  https://www.tubebuddy.com/tools  · vidIQ  https://vidiq.com/features/

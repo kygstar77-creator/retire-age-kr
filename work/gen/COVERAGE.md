@@ -94,7 +94,7 @@
 ## 블로그·카페
 
 이 절은 `gen/cafe`(12/3)가 맡는다. 요소 목록은 네이버 공식 글(검색 블로그·도움말·서치어드바이저), 사장님 지시, 논문·공개 저장소(WritingBench·CheckEval·OmniThink·STORM·SAFE·Self-Refine·naver-blog-automation)에서 모았다. 표는 `py -3.12 work/gen/cafe/elements.py --coverage`가 만든다.
-방법과 라이선스는 `gen/writingbench/SOURCE.txt`·`gen/omnithink/SOURCE.txt`·`gen/storm/SOURCE.txt`·`gen/safe/SOURCE.txt`에 있다. 하루치 입구는 `gen/cafe/daily.py`다(기본 dry, `--live`일 때만 naverpost 관문을 그대로 거쳐 발행).
+방법과 라이선스는 `gen/writingbench/SOURCE.txt`·`gen/omnithink/SOURCE.txt`·`gen/storm/SOURCE.txt`·`gen/safe/SOURCE.txt`에 있다. 하루치 입구는 `gen/cafe/daily.py`다. 기본은 dry다. `--live`는 만들어 대기 자리에 두기만 한다. 칸 시각 발행과 빈칸 메우기는 `--slot --live`가 naverpost 관문을 그대로 거쳐서 한다.
 
 | # | 요소 | 매체 | 출처 URL | 우리 코드(파일:함수) | 자동화 여부 | 무엇을 베꼈나 | 스스로 나아지는 신호 |
 |---|---|---|---|---|---|---|---|
@@ -153,8 +153,8 @@
 | 53 | 예/아니오 점검 항목 | 둘 다 | CheckEval arXiv 2611.04091 | checklist.py:items | 자동 | 기준을 긍정문 예/아니오 항목으로 쪼갠다(부정문은 불일치 5.6배) | 못 지킨 항목 → Self-Refine |
 | 54 | 개요 넓히기 | 둘 다 | arXiv 2501.09751 · github.com/zjunlp/OmniThink(MIT) | omnithink.py · run.py ②-2 · blog.py ② | 자동 | MindMap(GenConcept·ExtendConcept, depth 2) → PolishPageOutline | — |
 | 55 | 지적받은 곳 고치기 | 둘 다 | Self-Refine arXiv 2303.17651 | pack.refine · run.py ⑧ · blog.py | 자동 | — | 관문·checklist 지적 |
-| 56 | 성과 되먹임(카페 조회·댓글, 블로그 공감·댓글·색인) | 둘 다 | https://help.naver.com/service/5622/contents/21851 · https://help.naver.com/service/5622/contents/5064 · https://help.naver.com/service/5626/contents/22924 | feedback.py → optimize.record·decide · daily.py(매일 cycle, 발행 뒤 optimize.link) | 자동 | 카페 ArticleListV2dot1(readCount·commentCount), 블로그 공개 post-list(sympathyCnt·commentCnt) | Thompson 배정·OPRO 새 지시문 |
-| 57 | 하루치 지휘(주제 → 카페판·블로그판 → 관문 → 발행) | 둘 다 | work/gen/daily.py 단계 표(12/3) · work/gen/topicfind/out/cafe_topics.json·blog_topics.json | daily.py:main | 자동 | topicfind argv를 run.py에 그대로, 발행은 naverpost.py 관문 그대로(강제 인자 없음) | 시간 예산 = 지난 기록의 한 편 최대 소요 |
+| 56 | 성과 되먹임(카페 조회·댓글, 블로그 공감·댓글·색인) | 둘 다 | https://help.naver.com/service/5622/contents/21851 · https://help.naver.com/service/5622/contents/5064 · https://help.naver.com/service/5626/contents/22924 | feedback.py → optimize.record·decide · daily.py(매일 cycle, --slot 발행 뒤 optimize.link) | 자동 | 카페 ArticleListV2dot1(readCount·commentCount), 블로그 공개 post-list(sympathyCnt·commentCnt) | Thompson 배정·OPRO 새 지시문 |
+| 57 | 하루치 지휘(주제 → 카페판·블로그판 → 관문 → 발행) | 둘 다 | work/gen/daily.py 단계 표(12/3) · work/gen/topicfind/out/cafe_topics.json·blog_topics.json | daily.py:main(만들기·대기) · daily.py:slot_main(--slot 칸 발행·빈칸 메우기) | 자동 | topicfind argv를 run.py에 그대로, 칸 시각은 옛 firemap-write(-b) 지시문에서 옮긴 SLOTS, 발행은 naverpost.py 관문 그대로(강제 인자 없음), 메우기는 work/watchdog.py 순서 | 시간 예산 = 지난 기록의 한 편 최대 소요 |
 | 58 | 블로그 글별 조회수·검색 유입 | 블로그 | 기억 "조회수·유입경로는 공개 안 됨" | — | 수동 | 글별 조회·유입은 로그인한 통계 화면에만 있다(공개 API 없음), 로그인 금지 | — |
 
 ### 세는 법

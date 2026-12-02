@@ -126,10 +126,10 @@ E = [
     dict(k='omni', el='개요 넓히기', m='bc', src=['arXiv 2501.09751', 'github.com/zjunlp/OmniThink(MIT)'], code='omnithink.py · run.py ②-2 · blog.py ②', auto='자동',
          copied='MindMap(GenConcept·ExtendConcept, depth 2) → PolishPageOutline', sig='—'),
     dict(k='refine', el='지적받은 곳 고치기', m='bc', src=['Self-Refine arXiv 2303.17651'], code='pack.refine · run.py ⑧ · blog.py', auto='자동', copied='—', sig='관문·checklist 지적'),
-    dict(k='feedback', el='성과 되먹임(카페 조회·댓글, 블로그 공감·댓글·색인)', m='bc', src=[HC + '21851', HC + '5064', HS + '22924'], code='feedback.py → optimize.record·decide · daily.py(매일 cycle, 발행 뒤 optimize.link)',
+    dict(k='feedback', el='성과 되먹임(카페 조회·댓글, 블로그 공감·댓글·색인)', m='bc', src=[HC + '21851', HC + '5064', HS + '22924'], code='feedback.py → optimize.record·decide · daily.py(매일 cycle, --slot 발행 뒤 optimize.link)',
          auto='자동', copied='카페 ArticleListV2dot1(readCount·commentCount), 블로그 공개 post-list(sympathyCnt·commentCnt)', sig='Thompson 배정·OPRO 새 지시문'),
     dict(k='daily', el='하루치 지휘(주제 → 카페판·블로그판 → 관문 → 발행)', m='bc', src=['work/gen/daily.py 단계 표(12/3)', 'work/gen/topicfind/out/cafe_topics.json·blog_topics.json'],
-         code='daily.py:main', auto='자동', copied='topicfind argv를 run.py에 그대로, 발행은 naverpost.py 관문 그대로(강제 인자 없음)', sig='시간 예산 = 지난 기록의 한 편 최대 소요'),
+         code='daily.py:main(만들기·대기) · daily.py:slot_main(--slot 칸 발행·빈칸 메우기)', auto='자동', copied='topicfind argv를 run.py에 그대로, 칸 시각은 옛 firemap-write(-b) 지시문에서 옮긴 SLOTS, 발행은 naverpost.py 관문 그대로(강제 인자 없음), 메우기는 work/watchdog.py 순서', sig='시간 예산 = 지난 기록의 한 편 최대 소요'),
     dict(k='blog_views', el='블로그 글별 조회수·검색 유입', m='b', src=['기억 "조회수·유입경로는 공개 안 됨"'], code='—', auto='수동',
          copied='글별 조회·유입은 로그인한 통계 화면에만 있다(공개 API 없음), 로그인 금지', sig='—'),
 ]

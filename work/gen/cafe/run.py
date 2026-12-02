@@ -76,7 +76,10 @@ def main():
     P.write_pkg(pkg, title, lead_v, secs_v, summ, imgs, a.board, a.slot, (a.calc.format(item=a.item) if any(re.search(pt, title) for pt, ph in editgate.CALC if ph == 'dividend') else ''), src_line, basis)
     # 표지: 주제어 = 주제 앞 두 낱말, 숫자 줄 = 마지막 해 1주 배당금(공식 원문 값)
     w = a.topic.split()
-    num = (f"{max(s)}년 1주 {s[max(s)][0]}원" if item.get('dart') and s else '')
+    num = (f"{max(s)}년 1주 {s[max(s)][0]}원" + ('' if str(s[max(s)][6]).endswith('12-31') else ' 누적') if item.get('dart') and s else '')
+    # 12/3 v2: 제목 '3분기 배당금 4,601원'인데 표지는 '2026년 1주 5,347원'(9/30까지 누적) — 제목에 공식 원문 숫자가 있으면 표지 숫자 줄도 제목에서 주제어만 뺀 그 말로 맞춘다
+    tnum = ' '.join(x for x in title.split() if x not in w).strip()
+    if V._nums(tnum) and V._nums(tnum) <= P.official_nums(official): num = tnum
     rc, msg = P.cover(pkg, '/'.join([w[0], ' '.join(w[1:]) or w[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
     print('   표지', rc, msg.strip().splitlines()[-1] if msg.strip() else '')
     if rc == 0: print('   표지 확인', P.cover_review(pkg))

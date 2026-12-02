@@ -334,7 +334,8 @@ def refine(pkg, feedback, official, medium='cafe'):
             while keep and not keep[0].startswith(head) and not re.search(r'[.!?다요]$', keep[0].strip()): keep = keep[1:]
             if not keep or not keep[0].startswith(head): keep = [t.split('\n', 1)[0]] + keep
         out = re.sub(r'\n{3,}', '\n\n', '\n'.join(keep)).strip()
-        lost = (V._nums(t) & ok) - V._nums(out)   # 12/3 v2 블로그: 고치기에서 2분기 374원이 빠져 '누계 5,347원'의 더한 값이 안 맞게 됐다 — 공식 원문 숫자를 잃은 조각은 그대로 둔다
+        rest = set().union(set(), *[V._nums(open(os.path.join(pkg, g), encoding='utf-8').read()) for g in os.listdir(pkg) if g != f and re.match(r'[bc]\d\d\.txt$', g)])
+        lost = (V._nums(t) & ok) - V._nums(out) - rest   # 12/3 v2 블로그: 고치기에서 2분기 374원이 빠져 '누계 5,347원'의 더한 값이 안 맞게 됐다 — 글 어디에도 안 남는 공식 원문 숫자를 잃은 조각만 그대로 둔다(12/3 v2 재실행: '4분기'의 4 때문에 자료 얘기 문장 지우기가 전부 되돌려졌다)
         if lost: print(f'   {f}: 고친 판이 원문 숫자 {sorted(lost)[:5]}를 잃어 되돌림'); continue
         if len(out) > 40 and out != t: open(p, 'w', encoding='utf-8').write(out + '\n'); n += 1
     return n

@@ -1,15 +1,20 @@
 # 카페·블로그 하루치 — gen/daily.py '만들기·카페 블로그' 단계가 부르는 입구.
-#   py -3.12 work/gen/cafe/daily.py              # 시험(dry): 주제 → 카페판(run.py)·블로그판(blog.py) 생성 → 관문까지. 발행 안 함, research/에 안 옮김
-#   py -3.12 work/gen/cafe/daily.py --live       # 관문 다 통과한 묶음만 research/<item>/로 옮겨 naverpost.py(관문 그대로, 강제 인자 없음)로 발행
+#   py -3.12 work/gen/cafe/daily.py              # 시험(dry): 주제 → 카페판(run.py)·블로그판(blog.py) 생성 → 관문까지. research/에 안 옮김
+#   py -3.12 work/gen/cafe/daily.py --live       # 만들기만: 관문 다 통과한 묶음을 research/<item>/(블로그는 <item>_blog)에 대기시키고 칸 장부 TBD 칸에 적는다. 발행은 하지 않는다
+#   py -3.12 work/gen/cafe/daily.py --slot       # 칸 발행(dry): 지금 칸에 낼 묶음을 고르고 무엇을 할지 찍기만 한다
+#   py -3.12 work/gen/cafe/daily.py --slot --live  # 칸 발행: 지금 칸이 비었으면 그 칸 묶음 → 시각 지난 대기 묶음(빈칸 메우기) → 없으면 그 자리에서 만들어 naverpost.py(관문 그대로)로 낸다
 #   [--max N] 카페 주제 N개까지(시험용) · [--budget 초] 전체 시간(기본 5400 = gen/daily.py 이 단계 제한)
+# 12/3 감사(work/gen/CUTOVER.md D10·D11·D23): 묶음 slot.txt가 다음 날 칸 시각이라 바로 부르면 naverpost가 'early'로 거부했고,
+#   칸 시각에 다시 내는 코드가 없었다. 발행 대기(jitter 최대 52분 + 잠금 15분 + 간격 25분 = 92분)가 1800초 timeout에 끊겼다.
+#   → 만들기(하루 한 번)와 발행(--slot, 칸 시각마다)을 나눴다. --slot은 칸 시각마다(또는 매시) 기계 밖 예약이 불러야 한다.
 # 주제: work/gen/topicfind/out/cafe_topics.json items[](argv를 run.py에 그대로, item 이름 그대로) — 오늘 날짜 파일일 때.
 #        블로그: blog_topics.json items[] rank 순서 첫 칸(블로그 하루 1편 = naverpost DAY_CAP['blog']).
 #        오늘 파일이 없으면: 칸 장부(work/research/slots.json)의 다가오는 TBD 카페 칸 시각에, 마지막 cafe_topics.json 주제 중 아직 안 만든 것.
 # 사실표 멈춤: run.py·blog.py가 공식 원문 문서가 비면 SystemExit — 그 주제는 '사실표 비어 멈춤'으로 적고 다음 주제.
 # 되먹임: 시작할 때 feedback.cycle(카페·블로그 실측 → optimize record·decide·step). dry에서는 상태 파일을 안 건드린다.
-#        live 발행 뒤 published.txt의 글 번호로 optimize.link('cafe_post'|'blog_post', item, 글번호).
+#        --slot --live 발행 뒤 published.txt의 글 번호로 optimize.link('cafe_post'|'blog_post', item, 글번호).
 # 시간: 남은 시간이 지금까지 잰 한 편 최대 소요보다 짧으면 새 주제를 시작하지 않는다(기록 out/daily/<날짜>.json — 처음엔 잰 값이 없어 시작한다).
-# 종료 코드: 0 = 한 편 이상 관문 통과(live면 발행 시도까지) / 1 = 주제 없음·전부 실패.
+# 종료 코드: 0 = 한 편 이상 관문 통과(live면 대기 자리까지) / 1 = 주제 없음·전부 실패. --slot: 0 = 할 일 없음·고름·발행됨 / 1 = naverpost 실패.
 import datetime, glob, json, os, re, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); GEN = os.path.dirname(HERE); WORK = os.path.dirname(GEN); REPO = os.path.dirname(WORK)
 sys.path.insert(0, HERE)
@@ -81,23 +86,151 @@ def run_one(cmd, timeout):
         return 'timeout', [], round(time.time() - t)
 
 
-def publish(item, medium):
-    """live만: out/<item>(raw 빼고) → research/<item>/ 로 옮기고 naverpost.py 그대로. 강제 인자(--same-ok·--cover-ok·--noimg-ok·--skip-read) 없음."""
+# 칸 시각 — 옛 지시문 두 개에서 옮김(12/3). 바꾸면 여기 한 곳만.
+#   ~/.claude/scheduled-tasks/firemap-write/SKILL.md   description: "발행 칸(10:10·12:40·16:10·18:40)"
+#   ~/.claude/scheduled-tasks/firemap-write-b/SKILL.md description: "발행 칸(07:40·22:40)"
+#   (두 지시문 본문 '카페 하루 6편 07:40·10:10·12:40·16:10·18:40·22:40' · research/slots.json cadence.cafe와 같다)
+SLOTS = ('07:40', '10:10', '12:40', '16:10', '18:40', '22:40')
+PUB_TIMEOUT = 100 * 60   # naverpost.py jitter 주석: 바깥 timeout 60분 이상 — 대기 최대 92분(jitter 52 + 잠금 15 + 간격 25, CUTOVER D23)
+
+
+def stage(item, medium):
+    """out/<item>(raw 빼고) → research/<item>/(블로그 <item>_blog/) — naverpost pending이 보는 대기 자리. 발행은 하지 않는다."""
     src = os.path.join(OUT, item); dst = os.path.join(WORK, 'research', item if medium == 'cafe' else item + '_blog')
     os.makedirs(dst, exist_ok=True)
-    pk_src = os.path.join(src, 'pkg' if medium == 'cafe' else 'pkg_blog')
-    shutil.copytree(pk_src, os.path.join(dst, 'pkg'), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(src, 'pkg' if medium == 'cafe' else 'pkg_blog'), os.path.join(dst, 'pkg'), dirs_exist_ok=True)
     for f in ('understand.md', 'facts.txt', 'research.md'):
         if os.path.exists(os.path.join(src, f)): shutil.copy2(os.path.join(src, f), os.path.join(dst, f))
-    rc, tail, sec = run_one([os.path.join(WORK, 'naverpost.py'), medium, os.path.join(dst, 'pkg')], 1800)
-    pub = os.path.join(dst, 'pkg', 'published.txt'); aid = None
+    return dst
+
+
+def ledger_fill(item, at, title=''):
+    """칸 장부(research/slots.json)의 그 시각 TBD 카페 칸에 item·gates_ok를 적는다 — naverpost ledger_mismatch·ledger_published가 item 이름으로 칸을 찾는다.
+    TBD가 아닌 칸(이미 배정됨)은 덮지 않는다."""
+    path = os.path.join(WORK, 'research', 'slots.json')
+    try:
+        sl = json.load(open(path, encoding='utf-8'))
+        x = next((x for x in sl.get('slots', []) if x.get('kind') == 'cafe' and x.get('at', '')[:13] == at[:13] and str(x.get('item', '')).startswith('TBD')), None)
+        if not x: return '장부: TBD 칸 없음(그대로)'
+        x.update(item=item, gates_ok=now().strftime('%Y-%m-%d %H:%M'), owner='gen/cafe/daily.py',
+                 note=f"gen/cafe/daily.py {now().strftime('%Y-%m-%d %H:%M')} 채움: {item} '{title[:30]}' — 이전: {x.get('note', '')[:60]}")
+        tmp = path + '.tmp'; json.dump(sl, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, path)
+        return f"장부: {x['at']} 칸에 적음"
+    except Exception as e:
+        return '장부: 못 적음 ' + repr(e)[:120]
+
+
+def kill_tree(pid):
+    """naverpost 손자(크로미움)까지 끊는다 — work/watchdog.py와 같은 방법(Popen.kill은 파이썬 하나만 죽인다)."""
+    try: subprocess.run(['taskkill', '/PID', str(pid), '/T', '/F'], capture_output=True, timeout=60)
+    except Exception:
+        try: os.kill(pid, 9)
+        except Exception: pass
+
+
+def publish(pkg, medium):
+    """naverpost.py <medium> <pkg> 그대로(강제 인자·NAVER_FORCE 없음). 출력은 파일로 받는다 — 파이프는 크로미움 손자가 물고 있어
+    timeout 뒤에도 안 닫혀 무한 대기했다(work/watchdog.py 2026-09-25 실측). 발행되면 우리 기계가 만든 묶음만 optimize.link."""
+    item = os.path.basename(os.path.dirname(os.path.abspath(pkg)))
+    logp = os.path.join(LOGD, f"post_{medium}_{item}.log"); os.makedirs(LOGD, exist_ok=True)
+    t = time.time(); rc = None
+    with open(logp, 'w', encoding='utf-8') as fh:
+        pr = subprocess.Popen(PY + [os.path.join(WORK, 'naverpost.py'), medium, pkg], cwd=REPO, stdout=fh, stderr=subprocess.STDOUT,
+                              env={**os.environ, 'PYTHONUNBUFFERED': '1', 'PYTHONIOENCODING': 'utf-8'})
+        try: rc = pr.wait(timeout=PUB_TIMEOUT)
+        except subprocess.TimeoutExpired: kill_tree(pr.pid); rc = 'timeout'
+    out = open(logp, encoding='utf-8', errors='replace').read().strip()
+    pub = os.path.join(pkg, 'published.txt'); aid = None
     if os.path.exists(pub):
         m = re.search(r'cafe\.naver\.com/firemap/(\d+)' if medium == 'cafe' else r'blog\.naver\.com/\w+/(\d+)', open(pub, encoding='utf-8').read())
-        if m:
+        base = item[:-5] if item.endswith('_blog') else item
+        if m and os.path.exists(os.path.join(OUT, base, 'raw', 'run_log.json' if medium == 'cafe' else 'blog_run_log.json')):
             aid = m.group(1)
             import feedback as FB
-            FB.O.link('cafe_post' if medium == 'cafe' else 'blog_post', item, aid)   # 성과 되먹임 잇기 — item 이름 그대로
-    return {'naverpost': rc, 'tail': tail, 'article': aid, 'research': dst}
+            FB.O.link('cafe_post' if medium == 'cafe' else 'blog_post', base, aid)   # 성과 되먹임 잇기 — item 이름 그대로
+    return {'naverpost': rc, 'tail': out.splitlines()[-4:], 'article': aid, 'sec': round(time.time() - t), 'log': logp}
+
+
+def due_slot(t):
+    """지금(t) 기준 가장 최근에 시작한 칸 시각(오늘 또는 어제 마지막 칸)."""
+    ts = [datetime.datetime.combine((t - datetime.timedelta(days=k)).date(), datetime.time(int(s[:2]), int(s[3:])), KST) for k in (1, 0) for s in SLOTS]
+    return max(x for x in ts if x <= t)
+
+
+def slot_main():
+    """칸 발행. 옛 firemap-write(-b)의 '칸 시각에 대기 묶음 발행'과 work/watchdog.py의 '빈칸 메우기'를 한 길로:
+    ① 지금 칸이 이미 채워졌으면(우리 카페 마지막 글이 그 칸 시(時) 이후) 아무것도 안 한다
+    ② 대기 묶음(naverpost list_pending·pending_block 그대로) 중 막힘 없는 것: 이 칸 slot.txt → 장부상 이 칸 item → 시각 지난 묶음(naverpost 순서, 메우기)
+    ③ 없으면 오늘 주제로 그 자리에서 만들어(run.py --slot 이 칸) 관문 통과하면 낸다
+    ④ 블로그: STOP_blog·블로그 시각·하루 1편을 naverpost 함수로 보고, 이 기계가 만든 대기 묶음(<item>_blog)만 낸다
+    dry는 고르기까지만 찍는다."""
+    sys.path.insert(0, WORK)
+    import naverpost as N
+    t = now(); due = due_slot(t); rec = {'at': t.isoformat(timespec='minutes'), 'live': LIVE, 'slots': SLOTS, 'due': due.strftime('%Y-%m-%d %H:%M'), 'did': []}
+    print(f"칸 시각 {' · '.join(SLOTS)} · 지금 {t.strftime('%m-%d %H:%M')} · 이번 칸 {rec['due']}")
+    say = lambda s: (rec['did'].append(s), print(' ', s))
+    auth = N.auth_fail_seen()
+    if auth: say('네이버 글쓰기 인증 막힘 기록(6시간 안) — live여도 발행하지 않는다: ' + auth[:100])
+    # 카페
+    sf = N.stop_flag('cafe'); m = N.last_published_minutes('cafe'); n_today = N.published_today('cafe')
+    last = (t - datetime.timedelta(minutes=m)) if m is not None else None
+    filled = last is not None and last >= due.replace(minute=0)   # slot.txt가 시(時) 단위라 같은 기준
+    rec.update(cafe_last=last and last.strftime('%m-%d %H:%M'), cafe_today=n_today, filled=filled)
+    print(f"  카페: 마지막 우리 글 {rec['cafe_last']} · 오늘 {n_today}편(상한 {N.DAY_CAP['cafe']})")
+    if sf: say('카페 정지 스위치: ' + ' '.join(sf.split())[:80])
+    elif filled: say(f"이번 칸({rec['due'][11:]}) 이미 채워짐 — 카페 할 일 없음")
+    elif n_today is not None and n_today >= N.DAY_CAP['cafe']: say('카페 하루 상한 도달 — 내일')
+    else:
+        ledger = {x.get('item') for x in ((load(os.path.join(WORK, 'research', 'slots.json'), {}) or {}).get('slots') or []) if x.get('kind') == 'cafe' and x.get('at', '')[:16] == rec['due']}
+        rows = [x for x in N.list_pending() if x['kind'] == 'cafe' and not x.get('expired')]
+        cand = []
+        for x in rows:
+            b = N.pending_block('cafe', x['pkg'], x['title']); item = os.path.basename(os.path.dirname(x['pkg']))
+            st = N.slot_of(x['pkg'])
+            pri = 0 if st and st.strftime('%Y-%m-%d %H') == rec['due'][:13] else 1 if item in ledger else 2
+            print(f"    대기 {item} · 칸 {st and st.strftime('%m-%d %H')}시({x.get('slot')}) · " + (f"막힘: {' '.join(b.split())[:70]}" if b else '낼 수 있음'))
+            if not b: cand.append((pri, len(cand), x, item))
+        cand.sort(key=lambda c: (c[0], c[1]))
+        rec['candidates'] = [c[3] for c in cand]
+        if cand:
+            pri, _, x, item = cand[0]
+            why = ['이 칸 묶음(slot.txt)', '장부상 이 칸 item', '시각 지난 대기 묶음(빈칸 메우기)'][pri]
+            say(f"낼 묶음: {item} '{x['title']}' — {why}")
+            if LIVE and not auth: rec['cafe'] = publish(x['pkg'], 'cafe'); say(f"naverpost → {rec['cafe']['naverpost']} · 글 {rec['cafe']['article']} · {rec['cafe']['sec']}초")
+        else:
+            cafe, _, why = topics()
+            made = [c for c in cafe if not os.path.exists(os.path.join(WORK, 'research', c['item']))]   # 이미 대기·발행된 주제는 빼고
+            if not made: say(f'낼 묶음 없음 · 만들 주제도 없음({why}) — 빈칸')
+            else:
+                x = made[0]; a = list(x['argv']); i = a.index('--slot') if '--slot' in a else None
+                if i is not None: a[i + 1] = rec['due'][:13]
+                else: a += ['--slot', rec['due'][:13]]
+                cmd = [os.path.join(HERE, 'run.py')] + a; tk = us_ticker(x['term'])
+                if tk and '--us' not in cmd: cmd += ['--us', tk]
+                say(f"낼 묶음 없음 → 그 자리에서 만든다: {x['term']} ({x['item']}) · {why}")
+                if LIVE and not auth:
+                    rc, tail, sec = run_one(cmd, arg('--budget', 5400)); ok, bad = gates_of(x['item'], 'cafe') if rc == 0 else (False, [f'종료 코드 {rc}'])
+                    say(f"만들기 {sec}초 → " + ('관문 통과' if ok else f'걸림 {bad}'))
+                    if ok:
+                        pkg = os.path.join(stage(x['item'], 'cafe'), 'pkg'); rec['cafe'] = publish(pkg, 'cafe')
+                        say(f"naverpost → {rec['cafe']['naverpost']} · 글 {rec['cafe']['article']} · {rec['cafe']['sec']}초")
+    # 블로그
+    bs = N.stop_flag('blog') or N.blog_time_block()
+    if bs: say('블로그: ' + ' '.join(bs.split())[:80])
+    else:
+        nb = N.published_today('blog')
+        if nb is not None and nb >= N.DAY_CAP['blog']: say(f'블로그: 오늘 {nb}편 — 상한')
+        else:
+            rows = [x for x in N.list_pending() if x['kind'] == 'blog' and os.path.basename(os.path.dirname(x['pkg'])).endswith('_blog')]
+            rows = [x for x in rows if not N.pending_block('blog', x['pkg'], x['title'])]
+            if not rows: say('블로그: 이 기계가 만든 대기 묶음 없음')
+            else:
+                say(f"블로그 낼 묶음: {os.path.basename(os.path.dirname(rows[0]['pkg']))} '{rows[0]['title']}'")
+                if LIVE and not auth: rec['blog'] = publish(rows[0]['pkg'], 'blog'); say(f"naverpost → {rec['blog']['naverpost']} · 글 {rec['blog']['article']}")
+    os.makedirs(LOGD, exist_ok=True); logf = os.path.join(LOGD, 'slot_' + t.strftime('%Y-%m-%d') + '.json')
+    log = load(logf, []) or []; log.append(rec); json.dump(log, open(logf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+    if not LIVE: print('  (dry — 발행·만들기 안 함)')
+    sys.exit(1 if any((rec.get(k) or {}).get('naverpost') not in (None, 0) for k in ('cafe', 'blog')) else 0)
 
 
 def main():
@@ -150,9 +283,10 @@ def main():
             ok, bad = gates_of(item, medium); rec.update({'pass': ok, 'blocked': bad})
             if ok:
                 ok_n += 1
-                if LIVE:
-                    if medium == 'blog' and os.path.exists(os.path.join(WORK, 'research', 'STOP_blog')): rec['publish'] = 'STOP_blog 있음 — 블로그 발행 안 함'
-                    else: rec['publish'] = publish(item, medium)
+                if LIVE:   # 만들기만 — 대기 자리에 두고 칸 장부에 적는다. 발행은 --slot(칸 시각)
+                    rec['staged'] = stage(item, medium)
+                    if medium == 'cafe' and x.get('slot_hint'):
+                        rec['ledger'] = ledger_fill(item, x['slot_hint'], open(os.path.join(OUT, item, 'pkg', 'title.txt'), encoding='utf-8').read().strip())
         else:
             rec['stop'] = next((l for l in tail if '사실표' in l), None) or f'종료 코드 {rc}'
         run['done'].append(rec); save()
@@ -162,4 +296,4 @@ def main():
     sys.exit(0 if ok_n else 1)
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__': slot_main() if '--slot' in sys.argv else main()

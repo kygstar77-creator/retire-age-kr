@@ -1,13 +1,13 @@
 # 롱폼 생성기 — 코드 파이프라인 한 대(2026-12-02 사장님 "AI 직원들이 알아서 운영하는 건 실패. 100% 기계화, 토큰 낭비 말고").
 #   py -3.12 work/gen/run.py                         # learn → topics → plan … 막히는 단계에서 멈추고 한 줄 요약
 #   py -3.12 work/gen/run.py --ep G-1203 --from voice  # 그 편을 voice 단계부터
-#   py -3.12 work/gen/run.py --only learn|topics|viewer [--ep 편]
+#   py -3.12 work/gen/run.py --only learn|topics|plan|script|viewer [--ep 편] [--vid 큐 videoId]
 #   py -3.12 work/gen/run.py --steps                 # 단계와 입력·출력 꼴만 보여 준다
 # 원칙: 단계마다 코드가 입력 파일이 있는지 보고, 기존 부품(work/*.py)을 그대로 불러 쓴다(고치지 않는다).
 #   LLM은 정해진 단계에서 좁은 질문으로만 부른다 — 1단계에서는 아직 LLM을 부르는 단계가 없다.
 # 1단계(12/2)에서 동작하는 것: learn(gen/retention.py) · topics(gen/topics.py) · viewer(work/viewer.py 있으면).
-#   plan·script·screen은 자리만: 기획·대본·검수 구조는 공개된 검증 생성기(논문+코드)를 옮기기로 했고(12/2 사장님),
-#   어떤 걸 옮길지 정해지기 전에는 여기서 프롬프트·관문을 짓지 않는다.
+#   plan·script(12/2 2단계): 공개 생성기 TheoremExplainAgent(MIT, gen/tea/)의 프롬프트·단계 순서를 그대로 옮긴 gen/plan.py·gen/script.py.
+#   LLM은 claude.exe 헤드리스 먼저, 실패하면 Gemini. screen은 아직 자리만.
 #   voice·render·upload는 기존 부품 호출 명령까지 적어 두되, 앞 단계 출력이 없으면 부르지 않는다.
 import datetime, json, os, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -65,16 +65,23 @@ def s_topics(ctx):
 
 
 def s_plan(ctx):
-    """입력: ctx['topic'](queue.json 한 항목: clicked_title·videoId·scope·x) + rules_block() + (있으면) research/longform/breakdown/<videoId>_break.md
-    출력: ep/<편>/plan.json — 꼴은 옮겨 올 생성기가 정한다. 이 단계가 끝나야 script가 열린다."""
-    raise Stop('기획 단계는 자리만 있음 — 옮겨 올 검증된 기획 생성기(논문+코드)를 고르는 중이라 여기서 기획을 만들지 않는다')
+    """TEA(TheoremExplainAgent, MIT) 기획을 옮긴 gen/plan.py: 장면 계획 → 장면별 스토리보드(동시에).
+    입력: ctx['topic'](없으면 queue.json 맨 앞 new) · rules.json 확인 규칙. 출력: gen/out/<날짜>_<videoId>/plan.json·storyboard.json·raw/."""
+    sys.path.insert(0, HERE); import plan
+    it = ctx.get('topic') or plan.pick(ctx.get('vid'))
+    d = plan.out_dir(it); p = plan.make_plan(it, d); plan.make_storyboards(p, d); ctx['out'] = d
+    return f"장면 {len(p['scenes'])}개: {' / '.join(s['title'] for s in p['scenes'])} → {os.path.relpath(d, REPO)}"
 
 
 def s_script(ctx):
-    """입력: ep/<편>/plan.json. 출력: ep/<편>/script.md — lfvoice.sections()가 읽는 꼴('## 장 제목' 아래 '- 문장' 줄, 첫 '\\n---' 앞까지가 말).
-    + ep/<편>/tts.json(lfvoice.NEW_EP 그대로: Chirp 3 HD Charon 1.1)."""
-    need(ctx['ep'], 'plan.json')
-    raise Stop('대본 단계는 자리만 있음(2단계)')
+    """TEA animation_narration을 옮긴 gen/script.py. 입력: gen/out/<편>/plan.json·storyboard.json.
+    출력: 같은 폴더 script.md — lfvoice.sections()가 읽는 꼴('## 장 제목' 아래 '- 문장', 첫 '\n---' 앞까지가 말).
+    (voice 단계로 넘기는 tts.json·ep 폴더 복사는 아직 — voice는 ep/<편>/script.md를 본다)"""
+    sys.path.insert(0, HERE); import plan, script
+    d = ctx.get('out') or (sorted(os.path.join(plan.OUT, x) for x in os.listdir(plan.OUT)) or [None])[-1] if os.path.isdir(plan.OUT) else None
+    if not d or not os.path.exists(os.path.join(d, 'storyboard.json')): raise Stop('gen/out에 storyboard.json이 있는 폴더가 없음 — plan 단계가 안 끝났다')
+    secs = script.make_script(d)
+    return f"script.md {len(secs)}장 {sum(len(x['lines']) for x in secs)}문장 · LLM 호출 {len(plan.CALLS)}회 → {os.path.relpath(d, REPO)}"
 
 
 def s_voice(ctx):
@@ -122,8 +129,8 @@ def s_upload(ctx):
 
 STEPS = [('learn', s_learn, '공개 48시간 지난 편의 지속 곡선 → 빠진 문장 → 규칙 후보'),
          ('topics', s_topics, '경쟁 아웃라이어 검색 → 주제 큐'),
-         ('plan', s_plan, '기획(자리만)'),
-         ('script', s_script, '대본(자리만)'),
+         ('plan', s_plan, '기획 TEA 장면 계획·스토리보드(gen/plan.py)'),
+         ('script', s_script, '대본 TEA 해설(gen/script.py)'),
          ('voice', s_voice, '목소리 lfvoice'),
          ('screen', s_screen, '화면 props(자리만)'),
          ('render', s_render, '렌더 lfrender'),
@@ -141,7 +148,7 @@ def main(a):
     ep = opt('--ep') or 'G-' + datetime.datetime.now(KST).strftime('%m%d')
     if opt('--only'): todo = [opt('--only')]
     else: todo = names[names.index(opt('--from')):] if opt('--from') else names
-    ctx, done = {'ep': ep}, []
+    ctx, done = {'ep': ep, 'vid': opt('--vid')}, []
     for n in todo:
         f = dict((x, y) for x, y, _ in STEPS)[n]
         try: msg = f(ctx)

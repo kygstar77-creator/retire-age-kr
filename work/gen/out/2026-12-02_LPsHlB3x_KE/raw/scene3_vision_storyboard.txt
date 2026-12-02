@@ -1,0 +1,56 @@
+<SCENE_VISION_STORYBOARD_PLAN>
+[SCENE_VISION]
+1.  **Scene Overview**:
+    - Scene story, key takeaway, video role. 이광수가 언급한 "지지선이 다 깨졌다"는 발언의 기술적, 심리적 메커니즘을 해부합니다. 지지선 붕괴가 왜 단순한 주가 하락이 아니라 연쇄적인 패닉 셀링과 신용 반대매매로 이어지는지 시각화하여 전달합니다.
+    - **Visual learning objectives for viewers:** `rows` 및 순환 구조 성격의 레이아웃을 활용해 '지지선 붕괴 -> 공포 확산 -> 투매 발생 -> 추가 하락'으로 이어지는 도미노 현상을 직관적으로 보여줍니다.
+    - How our scene kinds & motion support learning? `rows` 스크린 종류를 활용해 각 단계별 메커니즘을 순차적으로 시각화하고, 안전 영역 마진(68px)과 객체 간 최소 간격(41px)을 엄격히 준수하여 복잡한 경제 개념을 정돈된 형태로 전달합니다.
+    - Key concepts to emphasize visually using visual hierarchy and spatial arrangement in our screen, while respecting safe area margins and minimum spacing (41px). 핵심 단어(지지선 붕괴, 패닉 셀링, 반대매매)에 시각적 하이라이트를 적용하고, 순서대로 시선이 유도되도록 상하/좌우 오프셋을 철저히 계산합니다.
+
+[STORYBOARD]
+1.  **Visual Flow & Pacing (scene list sequence)**:
+    - Describe the sequence of scene kinds and their motion (appear, count up, highlight, transition). Be specific about timing (seconds).
+    - Key visual moments: `rows` 스크린을 사용하여 4단계 메커니즘이 순차적으로 등장하며, 각각의 단계가 최소 41px 이상의 여백을 두고 배치되도록 구성합니다.
+    - Visual transitions between ideas (cut, fade, slide). 부드러운 전환을 위해 각 서브씬 사이에 0.5초의 전환 버퍼(pause_s)를 둡니다.
+    - Scene pacing (pauses, action) and timing's role. 각 단계별 메커니즘을 뇌에 각인시키기 위해 1.5초~2초의 정지 시간(pause)을 부여합니다.
+    - **Sub-scene Breakdown**: Divide the scene into logical sub-scenes, each focusing on a specific step in the explanation or visualization.
+        - For each sub-scene, start with a **Visual Element**: `rows` 또는 `big`을 활용.
+        - Detail the **Animation Sequence**:
+            - Scene kinds and their `data` keys.
+            - Motion types (appear, fade in, highlight) with duration.
+            - Relative positioning conforming to 68px margins and 41px minimum spacing.
+            - Color and style specifications emphasizing danger/warning cues.
+
+[SCENE_LIST_JSON]
+[
+  {
+    "sub": 1,
+    "kind": "big",
+    "data": {
+      "title": "지지선 붕괴의 메커니즘",
+      "v": "심리적 마지노선",
+      "s": "단순한 가격 그 이상, 시장 참여자의 공감대가 깨지는 순간",
+      "icon": "warning"
+    },
+    "visual": "화면 중앙에 경고 아이콘과 함께 '심리적 마지노선' 핵심 개념이 68px 안전 마진 내에 크게 부각됨",
+    "motion": "페이드 인 및 위에서 아래로 슬라이드 등장 (지속 시간 0.8초)",
+    "pause_s": 0.5
+  },
+  {
+    "sub": 2,
+    "kind": "rows",
+    "data": {
+      "title": "연쇄 하락의 4단계 순환 구조",
+      "rows": [
+        "1단계: 주요 지지선 이탈 (매수 대기세 소멸)",
+        "2단계: 공포 심리 확산 (보유 주식 손절매 물량 출회)",
+        "3단계: 신용 반대매매 발동 (강제 청산 연쇄 반응)",
+        "4단계: 투매와 추가 하락 (악순환의 고착화)"
+      ],
+      "icon": "trending-down"
+    },
+    "visual": "4개의 단계가 수직 리스트 형태로 배치되며, 각 행 사이의 간격은 최소 41px 이상을 확보함",
+    "motion": "순차적으로 위에서부터 하나씩 페이드 인 (각 단계별 0.4초 간격)",
+    "pause_s": 0.8
+  }
+]
+</SCENE_VISION_STORYBOARD_PLAN>

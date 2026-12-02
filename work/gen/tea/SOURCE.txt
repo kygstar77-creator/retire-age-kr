@@ -1,0 +1,11 @@
+TheoremExplainAgent (TEA) — TIGER-AI-Lab, MIT License (원문 LICENSE 이 폴더에 그대로)
+저장소: https://github.com/TIGER-AI-Lab/TheoremExplainAgent
+커밋: e9ece5db7756b6ded8a812eceeb936cfd02aae21 (main, 2025-07-27T02:56:48Z) — 2026-12-02 raw.githubusercontent.com에서 텍스트로 읽어 옮김(실행 안 함)
+옮긴 파일(바이트 그대로, 고치지 않음):
+  prompts_raw/prompt_scene_plan.txt                 ← task_generator/prompts_raw/prompt_scene_plan.txt
+  prompts_raw/prompt_scene_vision_storyboard.txt    ← task_generator/prompts_raw/prompt_scene_vision_storyboard.txt
+  prompts_raw/prompt_scene_animation_narration.txt  ← task_generator/prompts_raw/prompt_scene_animation_narration.txt
+  prompts_raw/prompt_teaching_framework.txt         ← task_generator/prompts_raw/prompt_teaching_framework.txt (TEA video_planner는 이 파일을 부르지 않음 — 참고용)
+  prompts_raw/prompt_visual_self_reflection.txt     ← task_generator/prompts_raw/prompt_visual_self_reflection.txt (렌더 뒤 검수 단계용 — 아직 연결 안 함)
+  src_core/video_planner.py                         ← src/core/video_planner.py (단계 흐름 참고용, import·실행하지 않음)
+우리 판: work/gen/plan.py · work/gen/script.py 가 위 원문을 읽어, 줄 단위로 바꾼 곳(TEA 원문 → 바꾼 이유)을 코드 주석으로 남기고 채운다.

@@ -1,0 +1,60 @@
+<SCENE_VISION_STORYBOARD_PLAN>
+[SCENE_VISION]
+1.  **Scene Overview**:
+    - Scene story, key takeaway, video role. This final scene provides viewers with a definitive, actionable framework on whether to hold or sell their stocks amid the 4,800 KOSPI target context. It synthesizes risk management into structured criteria.
+    - **Visual learning objectives for viewers:** Use a `rows` scene to display the investor check-list (cash flow, debt ratio, business sustainability) and a `pair` scene to contrast stocks to hold ("버텨야 할 주식") versus stocks to replace ("교체해야 할 주식").
+    - How our scene kinds & motion support learning? `rows` and `pair` effectively chunk complex financial decisions into clean, readable cards while strictly adhering to the 68px safe area margins and minimum 41px spacing.
+    - Key concepts to emphasize visually using visual hierarchy: differentiating resilient fundamental assets from vulnerable ones through clean card structures and clear typography.
+
+[STORYBOARD]
+1.  **Visual Flow & Pacing (scene list sequence)**:
+    - Sequence: `rows` (Checklist) -> `pair` (Hold vs Replace contrast).
+    - Timing & Pacing: 0.5s transition buffers between sub-scenes, allowing viewers to digest the checklist items before moving to the comparative action plan.
+    - **Sub-scene Breakdown**:
+        - **Sub-scene 1 (Checklist)**:
+            - **Visual Element**: `rows` scene kind.
+            - **Data**: `title: "하락장 살아남기: 투자자 대응 체크리스트"`, `rows: ["1. 기업의 현금 흐름 안정성", "2. 부채 비율 및 이자보상배율", "3. 본업의 업황 지속성 (구조적 성장)"]`, `icon: "check"`.
+            - **Animation Sequence**: Fade in over 0.5s. Rows appear sequentially with a 0.2s delay. Positioned within 68px safe area margins, maintaining 41px spacing between rows.
+        - **Sub-scene 2 (Hold vs Replace)**:
+            - **Visual Element**: `pair` scene kind.
+            - **Data**: `title: "내 주식, 버텨야 할까 교체해야 할까?"`, `v1: "버텨야 할 주식"`, `s1: "현금 창출력 우수 / 구조적 성장 산업 / 저부채"`, `c1: "green"`, `v2: "교체해야 할 주식"`, `s2: "한계기업 (적자 지속) / 고부채 / 모멘텀 의존"`, `c2: "red"`, `icon: "scale"`.
+            - **Animation Sequence**: Slide in from bottom over 0.6s. Two distinct cards aligned horizontally with a minimum 41px spacing, adhering to 68px safe area margins.
+
+[SCENE_LIST_JSON]
+[
+  {
+    "sub": 1,
+    "kind": "rows",
+    "data": {
+      "title": "하락장 살아남기: 투자자 대응 체크리스트",
+      "rows": [
+        "1. 기업의 현금 흐름 안정성",
+        "2. 부채 비율 및 이자보상배율",
+        "3. 본업의 업황 지속성 (구조적 성장)"
+      ],
+      "icon": "check"
+    },
+    "visual": "투자자 대응 체크리스트 3가지 핵심 요인 표시",
+    "motion": "Fade in, 순차적 불렛 포인트 등장 (0.5s)",
+    "pause_s": 0.5
+  },
+  {
+    "sub": 2,
+    "kind": "pair",
+    "data": {
+      "title": "내 주식, 버텨야 할까 교체해야 할까?",
+      "v1": "버텨야 할 주식",
+      "s1": "현금 창출력 우수 / 구조적 성장 산업 / 저부채",
+      "c1": "green",
+      v2: "교체해야 할 주식",
+      "s2": "한계기업 (적자 지속) / 고부채 / 모멘텀 의존",
+      "c2": "red",
+      "icon": "scale"
+    },
+    "visual": "버텨야 할 주식과 교체해야 할 주식의 특징 비교 대조 박스",
+    "motion": "하단에서 슬라이드 인, 좌우 카드 형태 배치 (0.6s)",
+    "pause_s": 0.8
+  }
+]
+```
+</SCENE_VISION_STORYBOARD_PLAN>

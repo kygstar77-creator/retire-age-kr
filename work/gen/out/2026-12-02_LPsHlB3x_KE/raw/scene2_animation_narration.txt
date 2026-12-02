@@ -1,0 +1,37 @@
+<SCENE_ANIMATION_NARRATION_PLAN>
+
+[ANIMATION_STRATEGY]
+1. **Pedagogical Animation Plan:** Provide a detailed plan for all animations in the scene, explicitly focusing on how each animation contributes to **teaching the core concepts** of this scene.
+    - **Parent group transitions (if applicable):**
+        - Sub-scene 1 (`rows` group): Appears smoothly with a fade-in motion type from the left/top area over 0.5 seconds.
+        - Sub-scene 2 (`bars` group): Transitions in after a brief pause, sliding gently from the right/bottom area over 0.5 seconds.
+        - **Explain the pedagogical rationale:** This dual-track visual separation (qualitative macro drivers first, quantitative valuation math second) prevents cognitive overload. It guides the viewer from *why* the market environment is shifting to *how* the specific 4,800 numerical target is mathematically derived. Both groups strictly respect the 68px safe area margins and maintain the required $\ge 41\text{px}$ minimum spacing.
+    - **Element animations within groups and for individual elements:**
+        - **Sub-scene 1 (`rows` elements):** The container title appears first, followed by each of the 3 macro indicator rows sequentially highlighting with an interval of 0.4 seconds.
+        - **Sub-scene 2 (`bars` elements):** Three comparative PBR bars (2008 crisis, 2020 pandemic, and current valuation leading to the 4,800 threshold) animate upwards from zero over 0.8 seconds.
+        - **Explain the pedagogical purpose:** Sequential row highlighting focuses the viewer's attention on one macroeconomic pressure point at a time (interest rates, exchange rates, export slowdown). The bar chart visually demonstrates PBR contraction, teaching viewers that current asset values parallel past historic market bottoms rather than representing random guessing.
+    - **Coordinate element animations with group transitions:**
+        - Sub-scene 1 rows complete their sequence by 2.0 seconds. A 0.5-second transition pause follows, allowing the learner to digest the qualitative macro drivers. Then, Sub-scene 2 bars animate upward from 3.5s to 4.3s, perfectly synchronized with the narration explaining valuation multiples.
+
+2. **Scene Flow - Pedagogical Pacing and Clarity:** Detail the overall flow of the scene, emphasizing pedagogical effectiveness.
+    - **Overall animation sequence, spatial progression for learning:**
+        - **Phase 1 (0.0s - 3.5s):** Display macro indicators (`rows` scene) on the upper/left area to establish qualitative reasoning.
+        - **Transition Pause (3.5s - 4.0s):** 0.5-second buffer for cognitive processing.
+        - **Phase 2 (4.0s - 8.0s):** Display historical PBR valuation comparison (`bars` scene) on the lower/right area to show the quantitative backing for the 4,800 projection.
+    - **Transition buffers for pedagogical pauses:**
+        - A 0.8-second pause at the end of Sub-scene 1 and a 1.0-second pause at the end of Sub-scene 2 give learners time to connect macro shocks to valuation metrics without feeling rushed.
+    - **Coordinate animation timing with narration for engagement and comprehension:**
+        - Narration points directly to each data point as it animates, ensuring auditory and visual channels reinforce each other precisely.
+
+[NARRATION]
+- **Pedagogical Narration Script:**
+    - 앞서 살펴본 충격적인 지지선붕괴 경고가 단순한 공포 조장이 아닌, 철저한 거시 경제 데이터에 기반한다는 점을 지금부터 차근차근 짚어보겠습니다. (화면: '하락 전망의 핵심 거시 지표' 리스트 페이드 인)
+    - 먼저 첫 번째 근거는 미국 금리의 고점 장기화와 글로벌 유동성 축소 압력입니다. (화면: 첫 번째 행 '미국 금리 고점 장기화' 하이라이트)
+    - 여기에 환율 변동성 확대와 외국인 자금 이탈, 그리고 주력 산업의 수출 둔화까지 겹치면서 기업 이익 전망치가 줄줄이 하향 조정되고 있죠. (화면: 두 번째, 세 번째 행 순차적 하이라이트)
+    - 그렇다면 왜 하필 4,800선일까요? (화면: 전환 페이드 및 바 차트 등장)
+    - 과거 2008년 금융위기와 2020년 팬데믹 당시의 PBR 바닥권과 현재의 밸류에이션을 비교해보면 그 답이 명확해집니다. (화면: 과거 위기 PBR과 현재 4,800선 밸류에이션 바 애니메이션 상승)
+    - 이처럼 자산 가치에 기반한 수학적 하락 목표치가 바로 4,800선이라는 계산이 나오는 것입니다. (화면: 바 차트 최종 수치 강조)
+- **Narration Sync - Pedagogical Alignment:**
+    - The narration is tightly synchronized with the visual transitions: when mentioning macro indicators, the `rows` element highlights; when discussing historical crises and PBR multiples, the `bars` chart animates. This ensures the viewer's eye is directed precisely to the data being explained.
+
+</SCENE_ANIMATION_NARRATION_PLAN>

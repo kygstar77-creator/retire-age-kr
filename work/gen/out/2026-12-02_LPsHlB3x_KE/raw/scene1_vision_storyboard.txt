@@ -1,0 +1,61 @@
+<SCENE_VISION_STORYBOARD_PLAN>
+[SCENE_VISION]
+1.  **Scene Overview**:
+    - **Scene story, key takeaway, video role**: 도입부(첫 30초) 시청 이탈률을 방어하기 위해, 시청자가 가장 궁금해하는 핵심 화두인 '코스피 4,800 전망'과 '지지선 붕괴'의 충격적인 현실을 시각적으로 강렬하게 제시합니다.
+    - **Visual learning objectives for viewers**: 지수 하락과 주요 지지선이 무너지는 과정을 직관적으로 이해하도록 `line` 및 `big` 씬 종류를 활용하여 시장의 공포와 하락 목표치(4,800)를 명확히 각인시킵니다.
+    - **Spatial arrangement & Constraints**: 상하좌우 안전 여백 68px를 엄격히 준수하며, 모든 요소(텍스트, 그래프, 지지선 등) 간 최소 41px 이상의 간격을 유지하여 시각적 혼란을 방지합니다.
+    - **Key concepts to emphasize**: 이광수 위원의 '코스피 4,800' 수치와 무너지는 지지선 그래프의 시각적 대비.
+
+[STORYBOARD]
+1.  **Visual Flow & Pacing (scene list sequence)**:
+    - **Sub-scene 1 (0.0s ~ 1.5s)**: `big` 씬을 통해 상단에 충격적인 화두('코스피 4,800 전망')를 배치하여 시선을 사로잡음.
+    - **Sub-scene 2 (1.5s ~ 4.5s)**: `line` 씬을 전환하여 지수 하락 추세와 붕괴되는 지지선을 시각화.
+    - **Pacing & Spacing**: 각 서브 씬 사이에 0.5초의 일시정지(pause)를 두어 시청자가 정보를 소화할 수 있도록 타이밍을 조절하며, 모든 요소는 68px 마진과 41px 간격 규정을 준수합니다.
+
+    - **Sub-scene Breakdown**:
+        - **Sub-scene 1**:
+            - **Visual Element**: `big` (중앙 상단 핵심 타이틀 및 수치 강조)
+            - **Animation Sequence**: 0.5초 동안 타이틀 "코스피 4,800 전망" 페이드 인 및 등장. 여백 68px 준수.
+        - **Sub-scene 2**:
+            - **Visual Element**: `line` (하향 곡선 및 지지선 붕괴 그래프)
+            - **Animation Sequence**: 1.0초 동안 그래프 라인 드로잉, 가로 점선(지지선)들이 차례로 붉은색으로 변하며 붕괴되는 애니메이션. 마진 68px, 요소 간 41px 이상 간격 확보.
+
+[SCENE_LIST_JSON]
+[
+  {
+    "sub": 1,
+    "kind": "big",
+    "data": {
+      "title": "코스피 4,800 전망의 충격",
+      "v": "4,800",
+      "s": "지지선 다 깨졌다",
+      "source": "시장 긴급 진단"
+    },
+    "visual": "화면 중앙 상단에 '코스피 4,800 전망' 타이틀과 파격적인 하락 목표치 수치(4,800)가 강조되어 나타남.",
+    "motion": "0.5초 동안 페이드 인 및 확대 등장, 상하좌우 68px 안전 여백 준수.",
+    "pause_s": 0.5
+  },
+  {
+    "sub": 2,
+    "kind": "line",
+    "data": {
+      "series": [
+        [0, 5200],
+        [1, 5100],
+        [2, 4950],
+        [3, 4800]
+      ],
+      "min": 4500,
+      "max": 5300,
+      "draw": 1.5,
+      "dur": 2.0,
+      "xlabels": ["Q1", "Q2", "Q3", "현재"],
+      "tags": ["지지선 붕괴", "4,800선 도달"]
+    },
+    "visual": "하향 곡선을 그리는 코스피 지수 그래프와 함께 주요 지지선들이 차례로 붉은색으로 변하며 무너지는 연출.",
+    "motion": "1.5초 동안 라인이 그려지고, 지지선 구간에 붉은색 'X' 표시가 나타나는 애니메이션. 요소 간 41px 이상 간격 유지.",
+    "pause_s": 0.5
+  }
+]
+</SCENE_VISION_STORYBOARD_PLAN>
+```

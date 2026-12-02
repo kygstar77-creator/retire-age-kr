@@ -1,0 +1,42 @@
+<SCENE_ANIMATION_NARRATION_PLAN>
+
+[ANIMATION_STRATEGY]
+1. **Pedagogical Animation Plan:** Provide a detailed plan for all animations in the scene, explicitly focusing on how each animation contributes to **teaching the core concepts** of this scene.
+    - **Parent group transitions (if applicable):**
+        - Sub-scene 1 uses the `big` screen kind to establish the core psychological concept. The group appears with a fade-in and top-to-bottom slide (duration 0.8s) within the 68px safe area margin.
+        - Sub-scene 2 transitions using the `rows` screen kind to present the 4-step chain reaction. Each row is vertically spaced with a minimum of 41px to ensure clean visual separation.
+        - **Explain the pedagogical rationale:** The transition from a single conceptual warning ('big') to a sequential chain reaction ('rows') allows viewers to first grasp the 'what' (psychological tipping point) and then understand the 'how' (step-by-step contagion). This hierarchical structure prevents cognitive overload and supports step-by-step learning.
+    - **Element animations within groups and for individual elements:**
+        - In Sub-scene 1, the warning icon and key term "심리적 마지노선" highlight simultaneously with a 0.8s fade-in.
+        - In Sub-scene 2, the four steps ("주요 지지선 이탈", "공포 심리 확산", "신용 반대매매 발동", "투매와 추가 하락") appear sequentially from top to bottom, with each step fading in at 0.4s intervals.
+        - **Explain the pedagogical purpose:** Sequential revealing of the 4-step domino effect mimics causal reasoning, helping viewers naturally connect each market event to the next. The strict adherence to 41px minimum spacing ensures that dense financial terminology remains readable and distinct.
+        - **Coordinate element animations with group transitions:**
+            - Sub-scene 1 plays for 0.5s pause before transitioning. Sub-scene 2 follows immediately, with rows appearing one by one synchronized with the narration of each stage. This ensures the eye tracks the text exactly as the speaker explains it.
+
+2. **Scene Flow - Pedagogical Pacing and Clarity:** Detail the overall flow of the scene, emphasizing pedagogical effectiveness.
+    - **Overall animation sequence, spatial progression for learning:**
+        - Stage 1 (0.0s - 1.3s): Introduce the core psychological threshold using the `big` screen layout.
+        - Pause buffer (1.3s - 1.8s): Allow viewers to absorb why a support line represents more than just a number.
+        - Stage 2 (1.8s - 4.5s): Unfold the 4-step domino mechanism vertically using the `rows` screen layout, respecting the 68px margins.
+    - **Transition buffers for pedagogical pauses:**
+        - A 0.5s pause is inserted between Sub-scene 1 and Sub-scene 2 to allow the viewer's brain to switch from "definition" mode to "process/mechanism" mode.
+    - **Coordinate animation timing with narration for engagement and comprehension:**
+        - Narration cues are mapped directly to the appearance of each row. When the speaker mentions "반대매매", the 3rd row highlights to anchor the audio input to the visual stimulus.
+
+[NARRATION]
+- **Pedagogical Narration Script:**
+    - 이광수 씨가 지적한 "지지선이 다 깨졌다"는 말은, 단순히 주가가 하락했다는 뜻을 넘어섭니다. (화면: 지지선 붕괴의 메커니즘 - 심리적 마지노선)
+    - 이는 시장 참여자 모두가 암묵적으로 동의했던 '심리적 마지노선'이 완전히 무너졌음을 의미합니다. (화면: 단순한 가격 그 이상, 시장 참여자의 공감대가 깨지는 순간)
+    - 그렇다면 이 지지선 붕괴는 왜 우리 계좌를 순식간에 위험에 빠뜨릴까요? (화면: 연쇄 하락의 4단계 순환 구조 등장 준비)
+    - 지금부터 그 연쇄적인 메커니즘을 4단계로 나누어 살펴보겠습니다. (화면: 1단계 주요 지지선 이탈 - 매수 대기세 소멸)
+    - 먼저 1단계는 매수 대기세가 완전히 소멸하며 주요 지지선이 이탈되는 국면입니다. (화면: 2단계 공포 심리 확산 - 보유 주식 손절매 물량 출회)
+    - 이어지는 2단계에서는 시장에 극심한 공포가 확산되면서 손절매 물량이 무더기로 쏟아집니다. (화면: 3단계 신용 반대매매 발동 - 강제 청산 연쇄 반응)
+    - 3단계는 가장 치명적인 단계로, 담보 부족으로 인한 신용 반대매매가 연쇄적으로 발동됩니다. (화면: 4단계 투매와 추가 하락 - 악순환의 고착화)
+    - 결국 마지막 4단계에서는 통제 불능의 투매가 발생하며 추가 하락의 악순환이 고착화되는 것입니다. (화면: 4단계 투매와 추가 하락 완료)
+
+- **Narration Sync - Pedagogical Alignment:**
+    - The narration is paced to match the visual presentation of each sub-scene and row. 
+    - When discussing the abstract concept of psychological lines in the opening sentences, the screen displays the `big` layout to keep focus narrow and deep.
+    - As the narration transitions to the 4-step explanation ("지금부터 그 연쇄적인 메커니즘을..."), the `rows` screen layout takes over, and each spoken line for steps 1 through 4 is precisely timed with the sequential appearance of the corresponding list item. This dual-coding (audio + synchronized visual text) significantly enhances retention of complex financial mechanics.
+
+</SCENE_ANIMATION_NARRATION_PLAN>

@@ -1,0 +1,66 @@
+```xml
+<SCENE_VISION_STORYBOARD_PLAN>
+[SCENE_VISION]
+1.  **Scene Overview**:
+    - **Scene story, key takeaway, video role**: This scene transitions from the initial shocking statement ("지지선 다 깨졌다") to the logical, data-driven backbone of why 4,800 points is projected. It prevents the video from feeling like mere fear-mongering and instead builds intellectual trust by dissecting macro indicators and valuation metrics.
+    - **Visual learning objectives for viewers**: Viewers should understand that the 4,800-point threshold is not an arbitrary guess, but a mathematical conclusion derived from interest rates, exchange rates, and PBR (Price-to-Book Ratio) comparisons with past historical crashes (e.g., 2008, 2020).
+    - **How our scene kinds & motion support learning**: We utilize a `rows` scene to clearly list the core macroeconomic drivers (금리, 환율, 수출) on the left/top area, and a `bars` scene to visually contrast historical valuation multiples against the current market on the right/bottom area. This dual-track visual approach separates *drivers* from *valuation math*, ensuring clarity.
+    - **Key concepts to emphasize visually**:
+        - Macroeconomic drivers list (금리, 환율, 수출 환경 악화) with high contrast.
+        - Historical valuation comparison via bar charts showing PBR contraction.
+        - Strict adherence to the 68px safe area margins and the 41px minimum spacing between the rows element and the bars element to avoid clutter.
+
+[STORYBOARD]
+1.  **Visual Flow & Pacing (scene list sequence)**:
+    - **Sub-scene 1 (0.0s - 3.5s)**: Present the macro indicators (금리, 환율, 수출) using a `rows` scene kind to establish the qualitative reasons for the downturn.
+    - **Transition (0.5s pause)**: Fade/slide transition to the quantitative valuation comparison.
+    - **Sub-scene 2 (3.5s - 8.0s)**: Present the valuation contrast using a `bars` scene kind to show past crash PBR levels versus current levels, leading to the 4,800 calculation.
+    - **Visual moments & Spacing**: Elements are safely spaced within the 68px margin boundaries. The distance between the `rows` component and the `bars` component is strictly maintained at $\ge 41\text{px}$.
+
+    - **Sub-scene Breakdown**:
+        - **Sub-scene 1**:
+            - **Visual Element**: `rows`
+            - **Data Keys**: `title` ("하락 전망의 핵심 거시 지표"), `rows` (list of key indicators: 금리 상승 압박, 고환율 장기화, 수출 둔화 우려), `icon` ("trending-down"), `source` ("이광수 경제 연구소 분석")
+            - **Animation Sequence**: Appears smoothly with fade-in over 0.5s. Highlights each row sequentially with a 0.4s interval. Positioned within the 68px safe area.
+        - **Sub-scene 2**:
+            - **Visual Element**: `bars`
+            - **Data Keys**: `max` (100), `bars` (comparative valuation bars representing past crisis PBR vs current PBR, culminating in the asset value target).
+            - **Animation Sequence**: Bars animate upwards from zero over 0.8s. PBR contraction visualized clearly. Positioned with a minimum 41px spacing relative to Sub-scene 1's bounds.
+
+[SCENE_LIST_JSON]
+[
+  {
+    "sub": 1,
+    "kind": "rows",
+    "data": {
+      "title": "하락 전망의 핵심 거시 지표",
+      "rows": [
+        "미국 금리 고점 장기화에 따른 글로벌 유동성 축소",
+        "환율 변동성 확대 및 외국인 자금 이탈 압력",
+        "반도체·주력 산업 수출 둔화에 따른 기업 이익 하향 조정"
+      ],
+      "icon": "trending-down",
+      "source": "이광수 위원 분석 리포트"
+    },
+    "visual": "좌측 및 상단 영역에 거시 경제 하락 요인 3가지가 명확한 텍스트 리스트와 아이콘으로 순차 등장",
+    "motion": "0.5초 동안 페이드 인 등장 후, 각 행이 0.4초 간격으로 하이라이트 애니메이션",
+    "pause_s": 0.8
+  },
+  {
+    "sub": 2,
+    "kind": "bars",
+    "data": {
+      "max": 100,
+      "bars": [
+        {"label": "2008 금융위기 PBR 바닥", "v": 45, "s": "0.6x"},
+        {"label": "2020 팬데믹 당시", "v": 60, "s": "0.8x"},
+        {"label": "현재 밸류에이션 (4,800선)", "v": 52, "s": "0.7x"}
+      ]
+    },
+    "visual": "우측 및 하단 영역에 과거 위기 시점과 현재의 PBR 밸류에이션 수치를 비교하는 바 차트 배치",
+    "motion": "바 그래프가 0부터 설정된 값까지 0.8초 동안 부드럽게 상승하며 자산 가치 기준 하락 목표를 시각화",
+    "pause_s": 1.0
+  }
+]
+</SCENE_VISION_STORYBOARD_PLAN>
+```

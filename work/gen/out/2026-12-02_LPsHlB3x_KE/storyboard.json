@@ -1,0 +1,226 @@
+{
+ "source": "TEA prompt_scene_vision_storyboard (work/gen/tea)",
+ "scenes": [
+  {
+   "n": 1,
+   "title": "코스피 4,800 전망의 충격과 지지선 붕괴",
+   "scene_list": [
+    {
+     "sub": 1,
+     "kind": "big",
+     "data": {
+      "title": "코스피 4,800 전망의 충격",
+      "v": "4,800",
+      "s": "지지선 다 깨졌다",
+      "source": "시장 긴급 진단"
+     },
+     "visual": "화면 중앙 상단에 '코스피 4,800 전망' 타이틀과 파격적인 하락 목표치 수치(4,800)가 강조되어 나타남.",
+     "motion": "0.5초 동안 페이드 인 및 확대 등장, 상하좌우 68px 안전 여백 준수.",
+     "pause_s": 0.5
+    },
+    {
+     "sub": 2,
+     "kind": "line",
+     "data": {
+      "series": [
+       [
+        0,
+        5200
+       ],
+       [
+        1,
+        5100
+       ],
+       [
+        2,
+        4950
+       ],
+       [
+        3,
+        4800
+       ]
+      ],
+      "min": 4500,
+      "max": 5300,
+      "draw": 1.5,
+      "dur": 2.0,
+      "xlabels": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "현재"
+      ],
+      "tags": [
+       "지지선 붕괴",
+       "4,800선 도달"
+      ]
+     },
+     "visual": "하향 곡선을 그리는 코스피 지수 그래프와 함께 주요 지지선들이 차례로 붉은색으로 변하며 무너지는 연출.",
+     "motion": "1.5초 동안 라인이 그려지고, 지지선 구간에 붉은색 'X' 표시가 나타나는 애니메이션. 요소 간 41px 이상 간격 유지.",
+     "pause_s": 0.5
+    }
+   ],
+   "plan_text": "<SCENE_VISION_STORYBOARD_PLAN>\n[SCENE_VISION]\n1.  **Scene Overview**:\n    - **Scene story, key takeaway, video role**: 도입부(첫 30초) 시청 이탈률을 방어하기 위해, 시청자가 가장 궁금해하는 핵심 화두인 '코스피 4,800 전망'과 '지지선 붕괴'의 충격적인 현실을 시각적으로 강렬하게 제시합니다.\n    - **Visual learning objectives for viewers**: 지수 하락과 주요 지지선이 무너지는 과정을 직관적으로 이해하도록 `line` 및 `big` 씬 종류를 활용하여 시장의 공포와 하락 목표치(4,800)를 명확히 각인시킵니다.\n    - **Spatial arrangement & Constraints**: 상하좌우 안전 여백 68px를 엄격히 준수하며, 모든 요소(텍스트, 그래프, 지지선 등) 간 최소 41px 이상의 간격을 유지하여 시각적 혼란을 방지합니다.\n    - **Key concepts to emphasize**: 이광수 위원의 '코스피 4,800' 수치와 무너지는 지지선 그래프의 시각적 대비.\n\n[STORYBOARD]\n1.  **Visual Flow & Pacing (scene list sequence)**:\n    - **Sub-scene 1 (0.0s ~ 1.5s)**: `big` 씬을 통해 상단에 충격적인 화두('코스피 4,800 전망')를 배치하여 시선을 사로잡음.\n    - **Sub-scene 2 (1.5s ~ 4.5s)**: `line` 씬을 전환하여 지수 하락 추세와 붕괴되는 지지선을 시각화.\n    - **Pacing & Spacing**: 각 서브 씬 사이에 0.5초의 일시정지(pause)를 두어 시청자가 정보를 소화할 수 있도록 타이밍을 조절하며, 모든 요소는 68px 마진과 41px 간격 규정을 준수합니다.\n\n    - **Sub-scene Breakdown**:\n        - **Sub-scene 1**:\n            - **Visual Element**: `big` (중앙 상단 핵심 타이틀 및 수치 강조)\n            - **Animation Sequence**: 0.5초 동안 타이틀 \"코스피 4,800 전망\" 페이드 인 및 등장. 여백 68px 준수.\n        - **Sub-scene 2**:\n            - **Visual Element**: `line` (하향 곡선 및 지지선 붕괴 그래프)\n            - **Animation Sequence**: 1.0초 동안 그래프 라인 드로잉, 가로 점선(지지선)들이 차례로 붉은색으로 변하며 붕괴되는 애니메이션. 마진 68px, 요소 간 41px 이상 간격 확보.\n\n[SCENE_LIST_JSON]\n[\n  {\n    \"sub\": 1,\n    \"kind\": \"big\",\n    \"data\": {\n      \"title\": \"코스피 4,800 전망의 충격\",\n      \"v\": \"4,800\",\n      \"s\": \"지지선 다 깨졌다\",\n      \"source\": \"시장 긴급 진단\"\n    },\n    \"visual\": \"화면 중앙 상단에 '코스피 4,800 전망' 타이틀과 파격적인 하락 목표치 수치(4,800)가 강조되어 나타남.\",\n    \"motion\": \"0.5초 동안 페이드 인 및 확대 등장, 상하좌우 68px 안전 여백 준수.\",\n    \"pause_s\": 0.5\n  },\n  {\n    \"sub\": 2,\n    \"kind\": \"line\",\n    \"data\": {\n      \"series\": [\n        [0, 5200],\n        [1, 5100],\n        [2, 4950],\n        [3, 4800]\n      ],\n      \"min\": 4500,\n      \"max\": 5300,\n      \"draw\": 1.5,\n      \"dur\": 2.0,\n      \"xlabels\": [\"Q1\", \"Q2\", \"Q3\", \"현재\"],\n      \"tags\": [\"지지선 붕괴\", \"4,800선 도달\"]\n    },\n    \"visual\": \"하향 곡선을 그리는 코스피 지수 그래프와 함께 주요 지지선들이 차례로 붉은색으로 변하며 무너지는 연출.\",\n    \"motion\": \"1.5초 동안 라인이 그려지고, 지지선 구간에 붉은색 'X' 표시가 나타나는 애니메이션. 요소 간 41px 이상 간격 유지.\",\n    \"pause_s\": 0.5\n  }\n]\n</SCENE_VISION_STORYBOARD_PLAN>"
+  },
+  {
+   "n": 2,
+   "title": "왜 4,800인가? 하락 전망의 근거 분석",
+   "scene_list": [
+    {
+     "sub": 1,
+     "kind": "rows",
+     "data": {
+      "title": "하락 전망의 핵심 거시 지표",
+      "rows": [
+       "미국 금리 고점 장기화에 따른 글로벌 유동성 축소",
+       "환율 변동성 확대 및 외국인 자금 이탈 압력",
+       "반도체·주력 산업 수출 둔화에 따른 기업 이익 하향 조정"
+      ],
+      "icon": "trending-down",
+      "source": "이광수 위원 분석 리포트"
+     },
+     "visual": "좌측 및 상단 영역에 거시 경제 하락 요인 3가지가 명확한 텍스트 리스트와 아이콘으로 순차 등장",
+     "motion": "0.5초 동안 페이드 인 등장 후, 각 행이 0.4초 간격으로 하이라이트 애니메이션",
+     "pause_s": 0.8
+    },
+    {
+     "sub": 2,
+     "kind": "bars",
+     "data": {
+      "max": 100,
+      "bars": [
+       {
+        "label": "2008 금융위기 PBR 바닥",
+        "v": 45,
+        "s": "0.6x"
+       },
+       {
+        "label": "2020 팬데믹 당시",
+        "v": 60,
+        "s": "0.8x"
+       },
+       {
+        "label": "현재 밸류에이션 (4,800선)",
+        "v": 52,
+        "s": "0.7x"
+       }
+      ]
+     },
+     "visual": "우측 및 하단 영역에 과거 위기 시점과 현재의 PBR 밸류에이션 수치를 비교하는 바 차트 배치",
+     "motion": "바 그래프가 0부터 설정된 값까지 0.8초 동안 부드럽게 상승하며 자산 가치 기준 하락 목표를 시각화",
+     "pause_s": 1.0
+    }
+   ],
+   "plan_text": "<SCENE_VISION_STORYBOARD_PLAN>\n[SCENE_VISION]\n1.  **Scene Overview**:\n    - **Scene story, key takeaway, video role**: This scene transitions from the initial shocking statement (\"지지선 다 깨졌다\") to the logical, data-driven backbone of why 4,800 points is projected. It prevents the video from feeling like mere fear-mongering and instead builds intellectual trust by dissecting macro indicators and valuation metrics.\n    - **Visual learning objectives for viewers**: Viewers should understand that the 4,800-point threshold is not an arbitrary guess, but a mathematical conclusion derived from interest rates, exchange rates, and PBR (Price-to-Book Ratio) comparisons with past historical crashes (e.g., 2008, 2020).\n    - **How our scene kinds & motion support learning**: We utilize a `rows` scene to clearly list the core macroeconomic drivers (금리, 환율, 수출) on the left/top area, and a `bars` scene to visually contrast historical valuation multiples against the current market on the right/bottom area. This dual-track visual approach separates *drivers* from *valuation math*, ensuring clarity.\n    - **Key concepts to emphasize visually**:\n        - Macroeconomic drivers list (금리, 환율, 수출 환경 악화) with high contrast.\n        - Historical valuation comparison via bar charts showing PBR contraction.\n        - Strict adherence to the 68px safe area margins and the 41px minimum spacing between the rows element and the bars element to avoid clutter.\n\n[STORYBOARD]\n1.  **Visual Flow & Pacing (scene list sequence)**:\n    - **Sub-scene 1 (0.0s - 3.5s)**: Present the macro indicators (금리, 환율, 수출) using a `rows` scene kind to establish the qualitative reasons for the downturn.\n    - **Transition (0.5s pause)**: Fade/slide transition to the quantitative valuation comparison.\n    - **Sub-scene 2 (3.5s - 8.0s)**: Present the valuation contrast using a `bars` scene kind to show past crash PBR levels versus current levels, leading to the 4,800 calculation.\n    - **Visual moments & Spacing**: Elements are safely spaced within the 68px margin boundaries. The distance between the `rows` component and the `bars` component is strictly maintained at $\\ge 41\\text{px}$.\n\n    - **Sub-scene Breakdown**:\n        - **Sub-scene 1**:\n            - **Visual Element**: `rows`\n            - **Data Keys**: `title` (\"하락 전망의 핵심 거시 지표\"), `rows` (list of key indicators: 금리 상승 압박, 고환율 장기화, 수출 둔화 우려), `icon` (\"trending-down\"), `source` (\"이광수 경제 연구소 분석\")\n            - **Animation Sequence**: Appears smoothly with fade-in over 0.5s. Highlights each row sequentially with a 0.4s interval. Positioned within the 68px safe area.\n        - **Sub-scene 2**:\n            - **Visual Element**: `bars`\n            - **Data Keys**: `max` (100), `bars` (comparative valuation bars representing past crisis PBR vs current PBR, culminating in the asset value target).\n            - **Animation Sequence**: Bars animate upwards from zero over 0.8s. PBR contraction visualized clearly. Positioned with a minimum 41px spacing relative to Sub-scene 1's bounds.\n\n[SCENE_LIST_JSON]\n[\n  {\n    \"sub\": 1,\n    \"kind\": \"rows\",\n    \"data\": {\n      \"title\": \"하락 전망의 핵심 거시 지표\",\n      \"rows\": [\n        \"미국 금리 고점 장기화에 따른 글로벌 유동성 축소\",\n        \"환율 변동성 확대 및 외국인 자금 이탈 압력\",\n        \"반도체·주력 산업 수출 둔화에 따른 기업 이익 하향 조정\"\n      ],\n      \"icon\": \"trending-down\",\n      \"source\": \"이광수 위원 분석 리포트\"\n    },\n    \"visual\": \"좌측 및 상단 영역에 거시 경제 하락 요인 3가지가 명확한 텍스트 리스트와 아이콘으로 순차 등장\",\n    \"motion\": \"0.5초 동안 페이드 인 등장 후, 각 행이 0.4초 간격으로 하이라이트 애니메이션\",\n    \"pause_s\": 0.8\n  },\n  {\n    \"sub\": 2,\n    \"kind\": \"bars\",\n    \"data\": {\n      \"max\": 100,\n      \"bars\": [\n        {\"label\": \"2008 금융위기 PBR 바닥\", \"v\": 45, \"s\": \"0.6x\"},\n        {\"label\": \"2020 팬데믹 당시\", \"v\": 60, \"s\": \"0.8x\"},\n        {\"label\": \"현재 밸류에이션 (4,800선)\", \"v\": 52, \"s\": \"0.7x\"}\n      ]\n    },\n    \"visual\": \"우측 및 하단 영역에 과거 위기 시점과 현재의 PBR 밸류에이션 수치를 비교하는 바 차트 배치\",\n    \"motion\": \"바 그래프가 0부터 설정된 값까지 0.8초 동안 부드럽게 상승하며 자산 가치 기준 하락 목표를 시각화\",\n    \"pause_s\": 1.0\n  }\n]\n</SCENE_VISION_STORYBOARD_PLAN>"
+  },
+  {
+   "n": 3,
+   "title": "지지선 붕괴의 기술적·심리적 메커니즘",
+   "scene_list": [
+    {
+     "sub": 1,
+     "kind": "big",
+     "data": {
+      "title": "지지선 붕괴의 메커니즘",
+      "v": "심리적 마지노선",
+      "s": "단순한 가격 그 이상, 시장 참여자의 공감대가 깨지는 순간",
+      "icon": "warning"
+     },
+     "visual": "화면 중앙에 경고 아이콘과 함께 '심리적 마지노선' 핵심 개념이 68px 안전 마진 내에 크게 부각됨",
+     "motion": "페이드 인 및 위에서 아래로 슬라이드 등장 (지속 시간 0.8초)",
+     "pause_s": 0.5
+    },
+    {
+     "sub": 2,
+     "kind": "rows",
+     "data": {
+      "title": "연쇄 하락의 4단계 순환 구조",
+      "rows": [
+       "1단계: 주요 지지선 이탈 (매수 대기세 소멸)",
+       "2단계: 공포 심리 확산 (보유 주식 손절매 물량 출회)",
+       "3단계: 신용 반대매매 발동 (강제 청산 연쇄 반응)",
+       "4단계: 투매와 추가 하락 (악순환의 고착화)"
+      ],
+      "icon": "trending-down"
+     },
+     "visual": "4개의 단계가 수직 리스트 형태로 배치되며, 각 행 사이의 간격은 최소 41px 이상을 확보함",
+     "motion": "순차적으로 위에서부터 하나씩 페이드 인 (각 단계별 0.4초 간격)",
+     "pause_s": 0.8
+    }
+   ],
+   "plan_text": "<SCENE_VISION_STORYBOARD_PLAN>\n[SCENE_VISION]\n1.  **Scene Overview**:\n    - Scene story, key takeaway, video role. 이광수가 언급한 \"지지선이 다 깨졌다\"는 발언의 기술적, 심리적 메커니즘을 해부합니다. 지지선 붕괴가 왜 단순한 주가 하락이 아니라 연쇄적인 패닉 셀링과 신용 반대매매로 이어지는지 시각화하여 전달합니다.\n    - **Visual learning objectives for viewers:** `rows` 및 순환 구조 성격의 레이아웃을 활용해 '지지선 붕괴 -> 공포 확산 -> 투매 발생 -> 추가 하락'으로 이어지는 도미노 현상을 직관적으로 보여줍니다.\n    - How our scene kinds & motion support learning? `rows` 스크린 종류를 활용해 각 단계별 메커니즘을 순차적으로 시각화하고, 안전 영역 마진(68px)과 객체 간 최소 간격(41px)을 엄격히 준수하여 복잡한 경제 개념을 정돈된 형태로 전달합니다.\n    - Key concepts to emphasize visually using visual hierarchy and spatial arrangement in our screen, while respecting safe area margins and minimum spacing (41px). 핵심 단어(지지선 붕괴, 패닉 셀링, 반대매매)에 시각적 하이라이트를 적용하고, 순서대로 시선이 유도되도록 상하/좌우 오프셋을 철저히 계산합니다.\n\n[STORYBOARD]\n1.  **Visual Flow & Pacing (scene list sequence)**:\n    - Describe the sequence of scene kinds and their motion (appear, count up, highlight, transition). Be specific about timing (seconds).\n    - Key visual moments: `rows` 스크린을 사용하여 4단계 메커니즘이 순차적으로 등장하며, 각각의 단계가 최소 41px 이상의 여백을 두고 배치되도록 구성합니다.\n    - Visual transitions between ideas (cut, fade, slide). 부드러운 전환을 위해 각 서브씬 사이에 0.5초의 전환 버퍼(pause_s)를 둡니다.\n    - Scene pacing (pauses, action) and timing's role. 각 단계별 메커니즘을 뇌에 각인시키기 위해 1.5초~2초의 정지 시간(pause)을 부여합니다.\n    - **Sub-scene Breakdown**: Divide the scene into logical sub-scenes, each focusing on a specific step in the explanation or visualization.\n        - For each sub-scene, start with a **Visual Element**: `rows` 또는 `big`을 활용.\n        - Detail the **Animation Sequence**:\n            - Scene kinds and their `data` keys.\n            - Motion types (appear, fade in, highlight) with duration.\n            - Relative positioning conforming to 68px margins and 41px minimum spacing.\n            - Color and style specifications emphasizing danger/warning cues.\n\n[SCENE_LIST_JSON]\n[\n  {\n    \"sub\": 1,\n    \"kind\": \"big\",\n    \"data\": {\n      \"title\": \"지지선 붕괴의 메커니즘\",\n      \"v\": \"심리적 마지노선\",\n      \"s\": \"단순한 가격 그 이상, 시장 참여자의 공감대가 깨지는 순간\",\n      \"icon\": \"warning\"\n    },\n    \"visual\": \"화면 중앙에 경고 아이콘과 함께 '심리적 마지노선' 핵심 개념이 68px 안전 마진 내에 크게 부각됨\",\n    \"motion\": \"페이드 인 및 위에서 아래로 슬라이드 등장 (지속 시간 0.8초)\",\n    \"pause_s\": 0.5\n  },\n  {\n    \"sub\": 2,\n    \"kind\": \"rows\",\n    \"data\": {\n      \"title\": \"연쇄 하락의 4단계 순환 구조\",\n      \"rows\": [\n        \"1단계: 주요 지지선 이탈 (매수 대기세 소멸)\",\n        \"2단계: 공포 심리 확산 (보유 주식 손절매 물량 출회)\",\n        \"3단계: 신용 반대매매 발동 (강제 청산 연쇄 반응)\",\n        \"4단계: 투매와 추가 하락 (악순환의 고착화)\"\n      ],\n      \"icon\": \"trending-down\"\n    },\n    \"visual\": \"4개의 단계가 수직 리스트 형태로 배치되며, 각 행 사이의 간격은 최소 41px 이상을 확보함\",\n    \"motion\": \"순차적으로 위에서부터 하나씩 페이드 인 (각 단계별 0.4초 간격)\",\n    \"pause_s\": 0.8\n  }\n]\n</SCENE_VISION_STORYBOARD_PLAN>"
+  },
+  {
+   "n": 4,
+   "title": "역사적 저점과 현재의 괴리 확인",
+   "scene_list": [
+    {
+     "sub": 1,
+     "kind": "rows",
+     "data": {
+      "title": "과거 대폭락장 평균 하락폭",
+      "rows": [
+       "글로벌 금융위기: 평균 -55% (기간: 약 8개월)",
+       "코로나 팬데믹: 평균 -35% (기간: 약 3개월)",
+       "현재 조정 국면: 데이터 비교 검토 중"
+      ],
+      "icon": "chart",
+      "source": "한국거래소 역사적 데이터"
+     },
+     "visual": "화면 좌측에 과거 주요 하락장의 평균 하락 폭과 기간을 나타내는 행 데이터 목록이 68px 마진 내에 정렬됨.",
+     "motion": "위에서 아래로 페이드인 되며 순차적으로 나타남 (지속시간 1.0초)",
+     "pause_s": 0.5
+    },
+    {
+     "sub": 2,
+     "kind": "bars",
+     "data": {
+      "max": 100,
+      "bars": [
+       {
+        "label": "과거 최대 하락폭",
+        "value": 55,
+        "color": "#e74c3c"
+       },
+       {
+        "label": "현재 하락폭",
+        "value": 22,
+        "color": "#f1c40f"
+       },
+       {
+        "label": "4,800선까지의 거리",
+        "value": 15,
+        "color": "#3498db"
+       }
+      ]
+     },
+     "visual": "화면 우측에 좌측 데이터와 41px 이상의 간격을 두고 현재 하락폭 및 4,800선까지의 거리를 나타내는 수직 막대 그래프가 배치됨.",
+     "motion": "막대 그래프가 아래에서 위로 차오르는 애니메이션 적용 (지속시간 1.2초)",
+     "pause_s": 0.5
+    },
+    {
+     "sub": 3,
+     "kind": "big",
+     "data": {
+      "title": "역사적 저점 PBR 기준선",
+      "v": "0.6배",
+      "s": "현재 지수와 과거 밸류에이션 하한선의 괴리 확인",
+      "icon": "shield",
+      "c": "#2ecc71",
+      "source": "통계청 및 금융투자협회"
+     },
+     "visual": "화면 하단부에 역사적 저점 PBR 수치가 68px 안전 마진과 위쪽 요소들과 41px 이상의 간격을 두고 강조 표시됨.",
+     "motion": "하단에서 스르륵 슬라이드 업 하며 등장 (지속시간 0.8초)",
+     "pause_s": 1.0
+    }
+   ],
+   "plan_text": "<SCENE_VISION_STORYBOARD_PLAN>\n[SCENE_VISION]\n1.  **Scene Overview**:\n    - **Scene story, key takeaway, video role:** 본 장면은 과거의 대폭락장과 현재 코스피 상황을 비교하여, 시청자들이 불안해하는 '4,800선 붕괴 우려'가 과연 역사적 데이터 관점에서 현실적인지 혹은 과도한 공포인지 객관적으로 판단할 수 있는 기준을 제공합니다.\n    - **Visual learning objectives for viewers:** 화면을 좌우로 분할하여 과거 하락장 평균 하락폭과 현재의 하락폭, 그리고 4,800선까지의 거리를 직관적으로 비교합니다. 이를 위해 `pair` 또는 `rows` 및 `bars` 컴포넌트의 개념을 활용하여 데이터의 괴리를 명확히 시각화합니다.\n    - **Spatial arrangement & margins:** 모든 화면 구성 요소는 68px의 안전 마진(Safe area margins)을 준수하며, 요소 간 최소 41px 이상의 간격을 유지하여 시각적 혼란을 방지합니다.\n    - **Key concepts to emphasize:** 역사적 저점 PBR과 현재 지수의 괴리율을 데이터 수치와 그래픽 게이지로 대비시켜 직관적인 이해를 돕습니다.\n\n[STORYBOARD]\n1.  **Visual Flow & Pacing (scene list sequence)**:\n    - **Sub-scene 1 (0.0s - 3.5s):** 과거 주요 하락장의 평균 하락 폭과 기간 데이터를 `rows` kind를 통해 좌측에 제시합니다. (68px 안전 마진, 41px 이상 간격 유지)\n    - **Sub-scene 2 (3.5s - 7.0s):** 우측에 현재 하락 폭과 4,800선까지의 거리를 나타내는 수직 게이지 바(`bars` 또는 `pair` 변형)를 등장시켜 현재 위치를 객관적으로 파악하게 합니다.\n    - **Sub-scene 3 (7.0s - 10.0s):** 하단부에 역사적 저점 PBR 수치를 강조하는 `big` 또는 `card` 형태의 요소를 슬라이드인 시켜 최종 판단 기준을 완성합니다.\n\n[SCENE_LIST_JSON]\n```json\n[\n  {\n    \"sub\": 1,\n    \"kind\": \"rows\",\n    \"data\": {\n      \"title\": \"과거 대폭락장 평균 하락폭\",\n      \"rows\": [\n        \"글로벌 금융위기: 평균 -55% (기간: 약 8개월)\",\n        \"코로나 팬데믹: 평균 -35% (기간: 약 3개월)\",\n        \"현재 조정 국면: 데이터 비교 검토 중\"\n      ],\n      \"icon\": \"chart\",\n      \"source\": \"한국거래소 역사적 데이터\"\n    },\n    \"visual\": \"화면 좌측에 과거 주요 하락장의 평균 하락 폭과 기간을 나타내는 행 데이터 목록이 68px 마진 내에 정렬됨.\",\n    \"motion\": \"위에서 아래로 페이드인 되며 순차적으로 나타남 (지속시간 1.0초)\",\n    \"pause_s\": 0.5\n  },\n  {\n    \"sub\": 2,\n    \"kind\": \"bars\",\n    \"data\": {\n      \"max\": 100,\n      \"bars\": [\n        {\n          \"label\": \"과거 최대 하락폭\",\n          \"value\": 55,\n          \"color\": \"#e74c3c\"\n        },\n        {\n          \"label\": \"현재 하락폭\",\n          \"value\": 22,\n          \"color\": \"#f1c40f\"\n        },\n        {\n          \"label\": \"4,800선까지의 거리\",\n          \"value\": 15,\n          \"color\": \"#3498db\"\n        }\n      ]\n    },\n    \"visual\": \"화면 우측에 좌측 데이터와 41px 이상의 간격을 두고 현재 하락폭 및 4,800선까지의 거리를 나타내는 수직 막대 그래프가 배치됨.\",\n    \"motion\": \"막대 그래프가 아래에서 위로 차오르는 애니메이션 적용 (지속시간 1.2초)\",\n    \"pause_s\": 0.5\n  },\n  {\n    \"sub\": 3,\n    \"kind\": \"big\",\n    \"data\": {\n      \"title\": \"역사적 저점 PBR 기준선\",\n      \"v\": \"0.6배\",\n      \"s\": \"현재 지수와 과거 밸류에이션 하한선의 괴리 확인\",\n      \"icon\": \"shield\",\n      \"c\": \"#2ecc71\",\n      \"source\": \"통계청 및 금융투자협회\"\n    },\n    \"visual\": \"화면 하단부에 역사적 저점 PBR 수치가 68px 안전 마진과 위쪽 요소들과 41px 이상의 간격을 두고 강조 표시됨.\",\n    \"motion\": \"하단에서 스르륵 슬라이드 업 하며 등장 (지속시간 0.8초)\",\n    \"pause_s\": 1.0\n  }\n]\n```\n</SCENE_VISION_STORYBOARD_PLAN>"
+  },
+  {
+   "n": 5,
+   "title": "결론: 지금 내 주식, 버텨도 될까?",
+   "scene_list": [],
+   "plan_text": "<SCENE_VISION_STORYBOARD_PLAN>\n[SCENE_VISION]\n1.  **Scene Overview**:\n    - Scene story, key takeaway, video role. This final scene provides viewers with a definitive, actionable framework on whether to hold or sell their stocks amid the 4,800 KOSPI target context. It synthesizes risk management into structured criteria.\n    - **Visual learning objectives for viewers:** Use a `rows` scene to display the investor check-list (cash flow, debt ratio, business sustainability) and a `pair` scene to contrast stocks to hold (\"버텨야 할 주식\") versus stocks to replace (\"교체해야 할 주식\").\n    - How our scene kinds & motion support learning? `rows` and `pair` effectively chunk complex financial decisions into clean, readable cards while strictly adhering to the 68px safe area margins and minimum 41px spacing.\n    - Key concepts to emphasize visually using visual hierarchy: differentiating resilient fundamental assets from vulnerable ones through clean card structures and clear typography.\n\n[STORYBOARD]\n1.  **Visual Flow & Pacing (scene list sequence)**:\n    - Sequence: `rows` (Checklist) -> `pair` (Hold vs Replace contrast).\n    - Timing & Pacing: 0.5s transition buffers between sub-scenes, allowing viewers to digest the checklist items before moving to the comparative action plan.\n    - **Sub-scene Breakdown**:\n        - **Sub-scene 1 (Checklist)**:\n            - **Visual Element**: `rows` scene kind.\n            - **Data**: `title: \"하락장 살아남기: 투자자 대응 체크리스트\"`, `rows: [\"1. 기업의 현금 흐름 안정성\", \"2. 부채 비율 및 이자보상배율\", \"3. 본업의 업황 지속성 (구조적 성장)\"]`, `icon: \"check\"`.\n            - **Animation Sequence**: Fade in over 0.5s. Rows appear sequentially with a 0.2s delay. Positioned within 68px safe area margins, maintaining 41px spacing between rows.\n        - **Sub-scene 2 (Hold vs Replace)**:\n            - **Visual Element**: `pair` scene kind.\n            - **Data**: `title: \"내 주식, 버텨야 할까 교체해야 할까?\"`, `v1: \"버텨야 할 주식\"`, `s1: \"현금 창출력 우수 / 구조적 성장 산업 / 저부채\"`, `c1: \"green\"`, `v2: \"교체해야 할 주식\"`, `s2: \"한계기업 (적자 지속) / 고부채 / 모멘텀 의존\"`, `c2: \"red\"`, `icon: \"scale\"`.\n            - **Animation Sequence**: Slide in from bottom over 0.6s. Two distinct cards aligned horizontally with a minimum 41px spacing, adhering to 68px safe area margins.\n\n[SCENE_LIST_JSON]\n[\n  {\n    \"sub\": 1,\n    \"kind\": \"rows\",\n    \"data\": {\n      \"title\": \"하락장 살아남기: 투자자 대응 체크리스트\",\n      \"rows\": [\n        \"1. 기업의 현금 흐름 안정성\",\n        \"2. 부채 비율 및 이자보상배율\",\n        \"3. 본업의 업황 지속성 (구조적 성장)\"\n      ],\n      \"icon\": \"check\"\n    },\n    \"visual\": \"투자자 대응 체크리스트 3가지 핵심 요인 표시\",\n    \"motion\": \"Fade in, 순차적 불렛 포인트 등장 (0.5s)\",\n    \"pause_s\": 0.5\n  },\n  {\n    \"sub\": 2,\n    \"kind\": \"pair\",\n    \"data\": {\n      \"title\": \"내 주식, 버텨야 할까 교체해야 할까?\",\n      \"v1\": \"버텨야 할 주식\",\n      \"s1\": \"현금 창출력 우수 / 구조적 성장 산업 / 저부채\",\n      \"c1\": \"green\",\n      v2: \"교체해야 할 주식\",\n      \"s2\": \"한계기업 (적자 지속) / 고부채 / 모멘텀 의존\",\n      \"c2\": \"red\",\n      \"icon\": \"scale\"\n    },\n    \"visual\": \"버텨야 할 주식과 교체해야 할 주식의 특징 비교 대조 박스\",\n    \"motion\": \"하단에서 슬라이드 인, 좌우 카드 형태 배치 (0.6s)\",\n    \"pause_s\": 0.8\n  }\n]\n```\n</SCENE_VISION_STORYBOARD_PLAN>"
+  }
+ ]
+}

@@ -55,6 +55,13 @@ def s_learn(ctx):
     return tail.splitlines()[-1] if tail else '잴 편 없음'
 
 
+def s_optimize(ctx):
+    """OPRO 제안 + 사후확률 판정(gen/optimize.py): learn이 잰 편 점수를 배정된 지시문에 붙이고 → P(후보>현재) ≥0.9 바꿈·≤0.1 버림 → 실측 줄이 비면 reserve·새 지시문 8개."""
+    sys.path.insert(0, HERE); import optimize
+    got, msg, new = optimize.cycle('longform_script')
+    return f"점수 {len(got)}편 모음 · {msg or '비교할 후보 없음'}" + (f" · 새 후보 {len(new[0])}개" if new else '')
+
+
 def s_topics(ctx):
     code, tail = sh([os.path.join(HERE, 'topics.py')], ok=(0, 1, 3))
     sys.path.insert(0, HERE); import topics
@@ -83,6 +90,13 @@ def s_script(ctx):
     ctx['out'] = d
     it = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8')).get('queue_item')
     facts = fix.facts_for(it, d)
+    # OPRO(gen/optimize.py): 이 편에 쓸 대본 지시문 — 원문 instruction_pos="Q_end"처럼 해설 프롬프트 끝(규칙 뒤)에 붙인다.
+    import optimize
+    arm, ins = optimize.instruction_for('longform_script', ctx['ep'])
+    json.dump({'task': 'longform_script', 'unit': ctx['ep'], 'arm': arm, 'instruction': ins}, open(os.path.join(d, 'opt.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if ins:
+        base = plan.rules_text
+        plan.rules_text = lambda: base() + '\n\n' + ins
     secs = script.make_script(d)
     try: v = fix.fix_loop(d, facts)
     except RuntimeError as e: raise Stop(str(e))
@@ -143,6 +157,7 @@ def s_upload(ctx):
 
 
 STEPS = [('learn', s_learn, '공개 48시간 지난 편의 지속 곡선 → 빠진 문장 → 규칙 후보'),
+         ('optimize', s_optimize, 'OPRO 대본 지시문: 점수 모으기 → 고르기 → 새 후보(gen/optimize.py)'),
          ('topics', s_topics, '경쟁 아웃라이어 검색 → 주제 큐'),
          ('plan', s_plan, '기획 TEA 장면 계획·스토리보드(gen/plan.py)'),
          ('script', s_script, '대본 TEA 해설(gen/script.py)'),

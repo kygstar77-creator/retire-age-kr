@@ -1,0 +1,134 @@
+{
+ "task": "longform_script",
+ "about": {
+  "what": "롱폼 해설 대본 지시문(gen/script.py TEA narration 프롬프트 끝에 덧붙임)",
+  "score": "learn/<편>.json left_at_30s(공개 48시간 뒤 30초 시점 남은 시청자 비율, gen/retention.py)",
+  "buckets": 100,
+  "instruction_pos": "Q_end"
+ },
+ "step": 1,
+ "current": "d41d8cd98f00b204e9800998ecf8427e",
+ "arms": {
+  "d41d8cd98f00b204e9800998ecf8427e": {
+   "id": "d41d8cd98f00b204e9800998ecf8427e",
+   "text": "",
+   "step": -1,
+   "origin": "OPRO initial_instructions 선택지 \"\" (빈 지시문)",
+   "scores": [
+    {
+     "unit": "H-4",
+     "value": 0.572,
+     "source": "legacy",
+     "measured": "gen/learn"
+    },
+    {
+     "unit": "H-6",
+     "value": 0.596,
+     "source": "legacy",
+     "measured": "gen/learn"
+    },
+    {
+     "unit": "KOSPI-1",
+     "value": 0.798,
+     "source": "legacy",
+     "measured": "gen/learn"
+    },
+    {
+     "unit": "N-3",
+     "value": 0.687,
+     "source": "legacy",
+     "measured": "gen/learn"
+    },
+    {
+     "unit": "SQ-1",
+     "value": 0.629,
+     "source": "legacy",
+     "measured": "gen/learn"
+    }
+   ]
+  },
+  "60d34c5251eda3f5e9f9f4ea13e7aca4": {
+   "id": "60d34c5251eda3f5e9f9f4ea13e7aca4",
+   "text": "Write a high-retention Korean YouTube opening narration script (first 30 seconds) based on the provided video title, using a conversational tone, immediate hooks with concrete numbers, and no generic greeting intro to minimize early drop-offs.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": [],
+   "queued_at": "2026-12-02T23:51+09:00"
+  },
+  "832cc2a94bb3e0eb686b9021a8b0083a": {
+   "id": "832cc2a94bb3e0eb686b9021a8b0083a",
+   "text": "Write a high-retention, hook-optimized Korean YouTube narration script (first 30 seconds) for the video titled \"{title}\". Use conversational, data-driven phrasing that immediately addresses the viewer's curiosity and avoids generic channel introductions at the very start.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "741b5a1da7cc459dd140b27092852389": {
+   "id": "741b5a1da7cc459dd140b27092852389",
+   "text": "Write a high-retention Korean YouTube narration script focused on the first 30 seconds for the video titled \"{title}\", using a conversational tone, posing immediate questions to the viewer, and revealing data-driven insights progressively to minimize drop-offs.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "4b2696e4fb3f53bb873a880b582d7ac1": {
+   "id": "4b2696e4fb3f53bb873a880b582d7ac1",
+   "text": "Write a high-retention Korean YouTube narration script for the opening 30 seconds of a video titled \"[Title]\", starting directly with an engaging hook question or surprising data point without a generic channel introduction, and using concise, conversational sentences.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "301a95cd830970144c1e03e539986ebd": {
+   "id": "301a95cd830970144c1e03e539986ebd",
+   "text": "Write a hook-optimized Korean YouTube narration script (first 30s focused on retention and lowering drop-offs) for a video titled \"{title}\".",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "7beb254476f7eddb26bbd5184d947d6d": {
+   "id": "7beb254476f7eddb26bbd5184d947d6d",
+   "text": "Write a high-retention Korean YouTube narration script for the first 30 seconds of the video titled \"[TITLE]\", starting directly with an engaging hook without a channel greeting to minimize early drop-offs.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "2a726c2c139f19b59d3766748423aaae": {
+   "id": "2a726c2c139f19b59d3766748423aaae",
+   "text": "Write a high-retention Korean YouTube opening narration script (first 30 seconds) for the video titled \"{title}\", starting directly with a compelling hook question or core data point without a standard channel greeting.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  },
+  "c566f20e4a48c50da517661c467a4aa6": {
+   "id": "c566f20e4a48c50da517661c467a4aa6",
+   "text": "Write a high-retention Korean YouTube narration script focused on the first 30 seconds for the video titled \"{title}\", using a conversational tone and a hook-driven structure that immediately addresses the viewer's core question.",
+   "step": 0,
+   "origin": "OPRO step 0",
+   "scores": []
+  }
+ },
+ "candidates": [
+  "60d34c5251eda3f5e9f9f4ea13e7aca4",
+  "832cc2a94bb3e0eb686b9021a8b0083a"
+ ],
+ "assign": [],
+ "meta_prompts": [
+  {
+   "step": 0,
+   "at": "2026-12-02T23:51+09:00",
+   "few_shot": [
+    "H-4",
+    "N-3",
+    "SQ-1"
+   ],
+   "file": "runs/2026-12-02_longform_script_step0.md"
+  }
+ ],
+ "updated": "2026-12-03T00:05+09:00",
+ "reserve": [
+  "741b5a1da7cc459dd140b27092852389",
+  "4b2696e4fb3f53bb873a880b582d7ac1",
+  "301a95cd830970144c1e03e539986ebd",
+  "7beb254476f7eddb26bbd5184d947d6d",
+  "2a726c2c139f19b59d3766748423aaae",
+  "c566f20e4a48c50da517661c467a4aa6"
+ ]
+}

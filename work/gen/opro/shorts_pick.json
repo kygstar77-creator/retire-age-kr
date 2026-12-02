@@ -1,0 +1,31 @@
+{
+ "task": "shorts_pick",
+ "about": {
+  "what": "쇼츠 구간 고르기 지시문(gen/shorts/highlights.py HIGHLIGHT_SYSTEM_PROMPT 끝에 덧붙임)",
+  "score": "research/cardshorts/log.jsonl d7_views(공개 7일 조회, shortsdaily.py d7)",
+  "buckets": Infinity,
+  "instruction_pos": "Q_end"
+ },
+ "step": 0,
+ "current": "d41d8cd98f00b204e9800998ecf8427e",
+ "arms": {
+  "d41d8cd98f00b204e9800998ecf8427e": {
+   "id": "d41d8cd98f00b204e9800998ecf8427e",
+   "text": "",
+   "step": -1,
+   "origin": "OPRO initial_instructions 선택지 \"\" (빈 지시문)",
+   "scores": []
+  }
+ },
+ "candidates": [],
+ "assign": [
+  {
+   "unit": "gen_h6",
+   "arm": "d41d8cd98f00b204e9800998ecf8427e",
+   "at": "2026-12-02T23:59+09:00",
+   "ext": null
+  }
+ ],
+ "meta_prompts": [],
+ "updated": "2026-12-02T23:59+09:00"
+}

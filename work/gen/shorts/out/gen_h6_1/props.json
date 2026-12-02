@@ -1,0 +1,131 @@
+{
+ "fps": 30,
+ "name": "gen_h6_1",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "은마아파트 34평, 전용 84㎡",
+  "실거래가 1년 사이 얼마나 내렸을까요?"
+ ],
+ "hot": "",
+ "answer": null,
+ "base": "국토교통부 아파트 매매 실거래 상세(공공데이터포털 RTMSDataSvcAptTradeDev, 강남구 2025.10~2026.11, 2026-11-19·11-22 받음, 해제 거래 뺌)",
+ "scenes": [
+  {
+   "kind": "broll",
+   "label": "",
+   "source": null,
+   "data": {},
+   "lines": [
+    {
+     "n": 1,
+     "text": "은마아파트 34평, 전용 84㎡ 실거래가 1년 사이 얼마나 내렸을까요?",
+     "audio": "audio/h-6/c4ee2d0eae3082c3.wav",
+     "frames": 146
+    }
+   ],
+   "frames": 146
+  },
+  {
+   "kind": "pic",
+   "label": "",
+   "source": null,
+   "data": {},
+   "lines": [
+    {
+     "n": 2,
+     "text": "거래를 값 순서로 줄 세워 한가운데 값으로 보면, 1년 전 43억 가까이였는데 요즘은 34억을 조금 넘어요.",
+     "audio": "audio/h-6/f9d50b1b92b0a826.wav",
+     "frames": 219
+    },
+    {
+     "n": 3,
+     "text": "8억 3천만원이 빠진 겁니다.",
+     "audio": "audio/h-6/dc748eddf9993a3a.wav",
+     "frames": 51
+    }
+   ],
+   "frames": 270
+  },
+  {
+   "kind": "broll",
+   "label": "",
+   "source": null,
+   "data": {},
+   "lines": [
+    {
+     "n": 4,
+     "text": "신고된 실제 거래만 셌습니다. 호가나 매물 이야기는 넣지 않았어요.",
+     "audio": "audio/h-6/dc4df1ec6a737881.wav",
+     "frames": 132
+    }
+   ],
+   "frames": 132
+  },
+  {
+   "kind": "broll",
+   "label": "",
+   "source": null,
+   "data": {},
+   "lines": [
+    {
+     "n": 5,
+     "text": "그런데 이 하락의 거의 절반은, 재건축 인가가 나기 전에 이미 와 있었습니다.",
+     "audio": "audio/h-6/bde311e82c9bc34e.wav",
+     "frames": 143
+    }
+   ],
+   "frames": 143
+  },
+  {
+   "kind": "pic",
+   "label": "",
+   "source": null,
+   "data": {},
+   "lines": [
+    {
+     "n": 6,
+     "text": "조합원 앞에는 큰 숙제도 셋 있습니다. 새 집을 받으려 더 내는 분담금, 나라가 거둬 가는 재초환, 그리고 이주예요.",
+     "audio": "audio/h-6/aeddd638e83134a3.wav",
+     "frames": 195
+    }
+   ],
+   "frames": 195
+  },
+  {
+   "kind": "mo",
+   "label": "",
+   "source": null,
+   "data": {},
+   "lines": [
+    {
+     "n": 7,
+     "text": "값의 5분의 1쯤이 빠진 거죠.",
+     "audio": "audio/h-6/047234af60b9ab9a.wav",
+     "frames": 51
+    }
+   ],
+   "frames": 87
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/gen/cut/15082793_0.0_r973.mp4",
+   "from": 0,
+   "frames": 973,
+   "start": 0
+  }
+ ],
+ "credits": "Lucas Park (Pexels License)",
+ "gen": {
+  "from_ep": "H-6",
+  "highlight": {
+   "title": "은마아파트 8억 폭락의 진실",
+   "start_time": 0.0,
+   "end_time": 18.3,
+   "score": 95,
+   "hook_sentence": "은마아파트 34평, 전용 84㎡ 실거래가 1년 사이 얼마나 내렸을까요?",
+   "virality_reason": "Presents a massive price drop of over 8억 on a famous landmark apartment right at the start, immediately hooking viewers interested in real estate."
+  }
+ }
+}

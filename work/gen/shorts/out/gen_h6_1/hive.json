@@ -1,0 +1,525 @@
+{
+ "boundary": {
+  "starts": [
+   0
+  ],
+  "ends": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "judged": [
+   {
+    "scene_id": 0,
+    "thought": "Starts with an engaging question about real estate prices, highly effective for a YouTube Short hook.",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 3,
+    "thought": "Provides a clean, definitive closing statement for the highlighted facts.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 4,
+    "thought": "Introduces a cliffhanger or intriguing fact, but abrupt as an ending without context.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 5,
+    "thought": "Unrelated mid-explanation detail, poor ending or starting point.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 6,
+    "thought": "Off-topic rental market detail.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 7,
+    "thought": "Lists upcoming points, creates mild curiosity but not ideal for a standalone short ending.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 8,
+    "thought": "Call-to-action style statement, okay for a teaser but lacks narrative resolution.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 9,
+    "thought": "Empty line, cannot be used.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 10,
+    "thought": "Too much background information to start a fast-paced short effectively.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 11,
+    "thought": "Continuation of background context.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 12,
+    "thought": "Continuation of apartment specifics.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 13,
+    "thought": "Technical detail, poor starting/ending.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 14,
+    "thought": "Generic introduction to reconstruction steps.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 15,
+    "thought": "Specific status update, not a strong standalone hook.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 16,
+    "thought": "Explanatory filler.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 17,
+    "thought": "Fact about height.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 18,
+    "thought": "Uncertain schedule details, weak ending.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 19,
+    "thought": "Listing future steps.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 20,
+    "thought": "Addressing comments, irrelevant to a short clip.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 21,
+    "thought": "Target year fact.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 22,
+    "thought": "Uncertain target, weak ending.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 23,
+    "thought": "Transition phrase, not good for starting or ending alone.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 24,
+    "thought": "Data introduction, dry start.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 25,
+    "thought": "Methodology detail.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 26,
+    "thought": "Comparison detail.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 27,
+    "thought": "Topic shift.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 28,
+    "thought": "Single transaction high price.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 29,
+    "thought": "Comparison price.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 30,
+    "thought": "Price difference summary.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 31,
+    "thought": "Nuance explanation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 32,
+    "thought": "Methodological transition.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 33,
+    "thought": "Definition of median value.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 34,
+    "thought": "Benefit of the metric.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 35,
+    "thought": "Past price point.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 36,
+    "thought": "Current price point.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 37,
+    "thought": "Summary of drop fraction, decent informative ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 38,
+    "thought": "Caveat, adds complexity.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 39,
+    "thought": "Additional comparison, complete resolution for alternative sizing.",
+    "starting": false,
+    "ending": true
+   }
+  ],
+  "ok_starts": [
+   0
+  ],
+  "ok_ends": [
+   3,
+   37,
+   39
+  ],
+  "pairs": [
+   [
+    0,
+    37
+   ],
+   [
+    0,
+    39
+   ]
+  ]
+ },
+ "prune": {
+  "judged": [
+   {
+    "scene_id": 0,
+    "thought": "Keep the first line as per rules.",
+    "delete": false
+   },
+   {
+    "scene_id": 1,
+    "thought": "Highlight lines must never be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 2,
+    "thought": "Highlight lines must never be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 3,
+    "thought": "Highlight lines must never be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 4,
+    "thought": "Provides insightful context regarding the timing of the price drop relative to the reconstruction approval.",
+    "delete": false
+   },
+   {
+    "scene_id": 5,
+    "thought": "Specific transaction volume details are unnecessary for a concise short-form video.",
+    "delete": true
+   },
+   {
+    "scene_id": 6,
+    "thought": "Rental market data is tangential to the main story about sales price drops.",
+    "delete": true
+   },
+   {
+    "scene_id": 7,
+    "thought": "Adds value by outlining the future challenges for the property owners.",
+    "delete": false
+   },
+   {
+    "scene_id": 8,
+    "thought": "This is a teaser for a longer video and does not fit the Short format.",
+    "delete": true
+   },
+   {
+    "scene_id": 9,
+    "thought": "Empty line with no content.",
+    "delete": true
+   },
+   {
+    "scene_id": 10,
+    "thought": "General background information about the building's history is too slow for a Short.",
+    "delete": true
+   },
+   {
+    "scene_id": 11,
+    "thought": "Basic facts about the complex size are not essential for the price drop narrative.",
+    "delete": true
+   },
+   {
+    "scene_id": 12,
+    "thought": "Detailed explanation of apartment sizes is unnecessary filler.",
+    "delete": true
+   },
+   {
+    "scene_id": 13,
+    "thought": "Redundant measurement details.",
+    "delete": true
+   },
+   {
+    "scene_id": 14,
+    "thought": "General explanation of the reconstruction process is too educational/slow.",
+    "delete": true
+   },
+   {
+    "scene_id": 15,
+    "thought": "Specific administrative history is not needed for the core story.",
+    "delete": true
+   },
+   {
+    "scene_id": 16,
+    "thought": "Definition of administrative steps is filler.",
+    "delete": true
+   },
+   {
+    "scene_id": 17,
+    "thought": "Specific building plans are secondary to the current price analysis.",
+    "delete": true
+   },
+   {
+    "scene_id": 18,
+    "thought": "Unconfirmed news reports about application deadlines are not critical.",
+    "delete": true
+   },
+   {
+    "scene_id": 19,
+    "thought": "Listing future administrative steps slows down the pacing.",
+    "delete": true
+   },
+   {
+    "scene_id": 20,
+    "thought": "Addressing comments from other videos is filler.",
+    "delete": true
+   },
+   {
+    "scene_id": 21,
+    "thought": "Specific target dates for construction are not essential for the price drop story.",
+    "delete": true
+   },
+   {
+    "scene_id": 22,
+    "thought": "Vague information about moving schedules is unnecessary.",
+    "delete": true
+   },
+   {
+    "scene_id": 23,
+    "thought": "Transition phrase that can be skipped.",
+    "delete": true
+   },
+   {
+    "scene_id": 24,
+    "thought": "Methodology details about the number of transactions are already summarized in highlights.",
+    "delete": true
+   },
+   {
+    "scene_id": 25,
+    "thought": "Technical details about excluding canceled contracts are unnecessary for a Short.",
+    "delete": true
+   },
+   {
+    "scene_id": 26,
+    "thought": "Comparison between different unit sizes is secondary to the main 34-pyeong story.",
+    "delete": true
+   },
+   {
+    "scene_id": 27,
+    "thought": "Transition phrase.",
+    "delete": true
+   },
+   {
+    "scene_id": 28,
+    "thought": "Specific high-price data point is already summarized in the median value highlight.",
+    "delete": true
+   },
+   {
+    "scene_id": 29,
+    "thought": "Specific comparison of individual transactions is redundant.",
+    "delete": true
+   },
+   {
+    "scene_id": 30,
+    "thought": "Redundant with the 8.3 billion KRW drop mentioned in Highlight 2.",
+    "delete": true
+   },
+   {
+    "scene_id": 31,
+    "thought": "Explanation of why individual transaction comparisons are difficult is filler.",
+    "delete": true
+   },
+   {
+    "scene_id": 32,
+    "thought": "Methodology explanation about grouping data is too technical.",
+    "delete": true
+   },
+   {
+    "scene_id": 33,
+    "thought": "Definition of 'median value' is unnecessary for the audience.",
+    "delete": true
+   },
+   {
+    "scene_id": 34,
+    "thought": "Further explanation of statistical methodology is filler.",
+    "delete": true
+   },
+   {
+    "scene_id": 35,
+    "thought": "Redundant with the data already provided in Highlight 1.",
+    "delete": true
+   },
+   {
+    "scene_id": 36,
+    "thought": "Redundant with the data already provided in Highlight 1.",
+    "delete": true
+   },
+   {
+    "scene_id": 37,
+    "thought": "Keep the last line as per rules.",
+    "delete": false
+   }
+  ],
+  "deleted": [
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ]
+ },
+ "pair": [
+  0,
+  37
+ ]
+}

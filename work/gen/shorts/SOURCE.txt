@@ -1,0 +1,25 @@
+원본: SamurAIGPT/AI-Youtube-Shorts-Generator  https://github.com/SamurAIGPT/AI-Youtube-Shorts-Generator
+커밋 50cff1a3c91a7fa8d28e8f443945e41ae2fdff0e · 라이선스 MIT (이 폴더 LICENSE = 원본 LICENSE 그대로)
+읽은 파일(GitHub API로 원문 읽기, 내려받기·설치·실행 안 함):
+  shorts_generator/highlights.py      — 프롬프트 3개·call_highlight_api·_parse_json_loose·_sanitize_highlights·dedupe_highlights·detect_content_type·build_transcript_text
+  shorts_generator/pipeline.py        — top = sorted(score)[:num_clips]
+  shorts_generator/local/transcriber.py — _format_srt_timestamp·_write_srt_cache(SRT 꼴)
+  shorts_generator/local/llm.py       — Gemini 설정(temperature 0.2, response_mime_type application/json, max_output_tokens 8192)
+  shorts_generator/local/clipper.py   — ffmpeg 자르기 + OpenCV 얼굴 따라 세로 자르기(우리는 옮기지 않음, 아래)
+원본 README: 원본 highlights.py 머리말 "Logic ported from ViralVadoo's transcript_analysis/highlight_generator.py".
+
+옮긴 곳
+  highlights.py — 원 프롬프트·함수 그대로(줄 번호는 각 정의 옆 주석)
+  hive.py       — HIVE 시작·끝 고르기·빼기(아래 5)
+  make.py       — 롱폼 완성본(work/video/<편>.json props)을 원본 transcript 꼴로 바꿔 넣고, 고른 구간을 우리 C1S(c1clip) props로 낸다
+바꾼 곳(이유)
+  1 받아쓰기: 원본 faster-whisper → 롱폼 props의 줄 글자·프레임(이미 녹음한 그 대본이라 받아쓰기가 필요 없다).
+  2 LLM: 원본 MuAPI gpt-5-mini/OpenAI/Gemini → Gemini(원본 local/llm.py 설정값 그대로), 실패하면 claude.exe 헤드리스.
+  3 자르기·세로 만들기: 원본 local/clipper.py는 얼굴 따라 9:16으로 자른다. 우리 롱폼은 판·차트라 얼굴이 없어 그대로 못 쓴다 →
+    고른 줄의 녹음(wav)·그 장면의 Pexels 실사를 우리 C1S 세로 틀로 다시 짠다(기존 c1clip 방식, ytupload 관문 기준이 그 틀에 맞춰져 있다).
+  4 자막: 원본에는 영상에 자막을 굽는 단계가 없다(SRT 받아쓰기 캐시만) → 같은 SRT 꼴 파일을 내고, 화면 자막은 C1S OutlineCaption 그대로.
+  5 시작·끝·빼기(12/3 바꿈): SamurAIGPT 구간 점수 뒤에 HIVE(arXiv 2507.02790) 시작·끝 고르기(부록 A.4)·짝(Algorithm 1)·빼기(부록 A.5)를 넣었다 — hive.py.
+    근거: HIVE Table 2 절제 — 시작·끝 고르기를 빼면 Hook Rate 0.71→0.28, 빼기를 빼면 Engagement 0.89→0.69. SamurAIGPT는 측정 숫자가 없다
+    (work/research/quality/survey-video-1202.md 6번·38번). HIVE는 코드 공개가 없고 논문은 arXiv 비독점 라이선스라 기준 항목만 옮기고 문장은 새로 썼다.
+    첫 3초 고리 = HIVE가 고른 시작 줄. 질문 글자(0초 큰 글자)는 SamurAIGPT hook_sentence를 두 줄로 나눈 것.
+  6 OPRO(work/gen/optimize.py, task shorts_pick): 지시문이 있으면 HIGHLIGHT_SYSTEM_PROMPT 끝(Q_end)에 붙인다. 빈 지시문이면 원본 그대로.

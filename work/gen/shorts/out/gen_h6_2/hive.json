@@ -1,0 +1,629 @@
+{
+ "boundary": {
+  "starts": [
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129
+  ],
+  "ends": [
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143
+  ],
+  "judged": [
+   {
+    "scene_id": 90,
+    "thought": "Continues explanation of estimated amounts, not ideal as a standalone hook.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 91,
+    "thought": "Too dependent on previous context.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 92,
+    "thought": "Could act as a conceptual statement, but weak for a short intro.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 93,
+    "thought": "Fragmented topic introduction.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 94,
+    "thought": "Refusal to answer, poor opening.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 95,
+    "thought": "Introduces a new topic ('Last homework: relocation'), slightly better but still context-dependent.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 96,
+    "thought": "Unfinished topic.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 97,
+    "thought": "A rhetorical question, but lacks context.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 98,
+    "thought": "Data reference without hook power.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 99,
+    "thought": "Mid-explanation stat.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 100,
+    "thought": "Mid-explanation stat.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 101,
+    "thought": "Continuation of stats.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 102,
+    "thought": "Too specific and bureaucratic.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 103,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 104,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 105,
+    "thought": "Statement without context.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 106,
+    "thought": "Fact statement.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 107,
+    "thought": "Good structural intro ('What should I check? Let's divide by situation'), effective starting point.",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 108,
+    "thought": "Specific advice for union members.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 109,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 110,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 111,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 112,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 113,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 114,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 115,
+    "thought": "A question, but too niche.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 116,
+    "thought": "Answer to previous question.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 117,
+    "thought": "Addressing a comment, weak standalone.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 118,
+    "thought": "Specific policy exception.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 119,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 120,
+    "thought": "Legal definition of application period.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 121,
+    "thought": "News report reference.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 122,
+    "thought": "Explanation of cash settlement.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 123,
+    "thought": "Continuation.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 124,
+    "thought": "Advice for sellers.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 125,
+    "thought": "Transition for buyers.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 126,
+    "thought": "Important caution for buyers.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 127,
+    "thought": "Advice to check with authorities.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 128,
+    "thought": "Advice for tenants.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 129,
+    "thought": "Strong hook ('There is a trap easily fallen into when looking at Eunma numbers'). Excellent starting line.",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 130,
+    "thought": "Part of the highlight, expands on traps.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 131,
+    "thought": "Part of the highlight.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 132,
+    "thought": "Part of the highlight.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 133,
+    "thought": "Part of the highlight.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 134,
+    "thought": "Part of the highlight.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 135,
+    "thought": "Part of the highlight.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 136,
+    "thought": "Part of the highlight.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 137,
+    "thought": "Concluding sentence of the highlight block. Provides a nice wrap-up to the core tutorial.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 138,
+    "thought": "Summarizing philosophical takeaway, good neutral ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 139,
+    "thought": "Call to action pointing to description link, acceptable ending for a practical explainer.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 140,
+    "thought": "Actionable closing thought.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 141,
+    "thought": "Empty line or pause, not suitable as a meaningful ending.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 142,
+    "thought": "Outro/channel sign-off ('Saturday 11:30 AM is ETF story'), standard YouTube outro ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 143,
+    "thought": "Final sign-off phrase.",
+    "starting": false,
+    "ending": true
+   }
+  ],
+  "ok_starts": [
+   107,
+   129
+  ],
+  "ok_ends": [
+   137,
+   138,
+   139,
+   140,
+   142,
+   143
+  ],
+  "pairs": [
+   [
+    107,
+    137
+   ],
+   [
+    107,
+    138
+   ],
+   [
+    107,
+    139
+   ],
+   [
+    107,
+    140
+   ],
+   [
+    107,
+    142
+   ],
+   [
+    107,
+    143
+   ],
+   [
+    129,
+    137
+   ],
+   [
+    129,
+    138
+   ],
+   [
+    129,
+    139
+   ],
+   [
+    129,
+    140
+   ],
+   [
+    129,
+    142
+   ],
+   [
+    129,
+    143
+   ]
+  ]
+ },
+ "prune": {
+  "judged": [
+   {
+    "scene_id": 107,
+    "thought": "Keep the first line per rules.",
+    "delete": false
+   },
+   {
+    "scene_id": 108,
+    "thought": "Not essential for the core takeaway of the short.",
+    "delete": true
+   },
+   {
+    "scene_id": 109,
+    "thought": "Detailed tax reduction rules can be removed.",
+    "delete": true
+   },
+   {
+    "scene_id": 110,
+    "thought": "Detailed percentages are not needed for a tight short.",
+    "delete": true
+   },
+   {
+    "scene_id": 111,
+    "thought": "Specific numbers slow down the pace.",
+    "delete": true
+   },
+   {
+    "scene_id": 112,
+    "thought": "Minor explanation of numbers.",
+    "delete": true
+   },
+   {
+    "scene_id": 113,
+    "thought": "Extra details on tax reduction.",
+    "delete": true
+   },
+   {
+    "scene_id": 114,
+    "thought": "Conditional rules are too granular.",
+    "delete": true
+   },
+   {
+    "scene_id": 115,
+    "thought": "Secondary question, unnecessary.",
+    "delete": true
+   },
+   {
+    "scene_id": 116,
+    "thought": "Answer to secondary question.",
+    "delete": true
+   },
+   {
+    "scene_id": 117,
+    "thought": "Viewer comment reference, can be cut.",
+    "delete": true
+   },
+   {
+    "scene_id": 118,
+    "thought": "Exception rule detail.",
+    "delete": true
+   },
+   {
+    "scene_id": 119,
+    "thought": "Tangential info.",
+    "delete": true
+   },
+   {
+    "scene_id": 120,
+    "thought": "Subscription period details.",
+    "delete": true
+   },
+   {
+    "scene_id": 121,
+    "thought": "News report details.",
+    "delete": true
+   },
+   {
+    "scene_id": 122,
+    "thought": "Cash settlement details.",
+    "delete": true
+   },
+   {
+    "scene_id": 123,
+    "thought": "Compensation process details.",
+    "delete": true
+   },
+   {
+    "scene_id": 124,
+    "thought": "Advice for sellers is not the main focus.",
+    "delete": true
+   },
+   {
+    "scene_id": 125,
+    "thought": "Transition for buyers.",
+    "delete": true
+   },
+   {
+    "scene_id": 126,
+    "thought": "Complex buyer qualification rule.",
+    "delete": true
+   },
+   {
+    "scene_id": 127,
+    "thought": "Action advice for buyers.",
+    "delete": true
+   },
+   {
+    "scene_id": 128,
+    "thought": "Lease advice, unnecessary.",
+    "delete": true
+   },
+   {
+    "scene_id": 129,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 130,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 131,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 132,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 133,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 134,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 135,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 136,
+    "thought": "Highlight line, must keep.",
+    "delete": false
+   },
+   {
+    "scene_id": 137,
+    "thought": "Keep the last line per rules.",
+    "delete": false
+   }
+  ],
+  "deleted": [
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128
+  ]
+ },
+ "pair": [
+  107,
+  137
+ ]
+}

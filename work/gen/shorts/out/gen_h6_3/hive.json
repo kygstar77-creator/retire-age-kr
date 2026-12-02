@@ -1,0 +1,632 @@
+{
+ "boundary": {
+  "starts": [
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78
+  ],
+  "ends": [
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125
+  ],
+  "judged": [
+   {
+    "scene_id": 69,
+    "thought": "Good topic transition for a standalone short explaining homework/costs.",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 70,
+    "thought": "Too abrupt to start mid-list.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 71,
+    "thought": "Decent definition of additional contribution, but a bit dry for a hook.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 72,
+    "thought": "Not a strong standalone opening.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 73,
+    "thought": "Too contextual.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 74,
+    "thought": "Not a valid start or end.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 75,
+    "thought": "Incomplete context for a short.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 76,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 77,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 78,
+    "thought": "Highlight start; excellent hook introducing '재초환' (reconstruction charge) directly.",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 79,
+    "thought": "Inside highlight block.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 80,
+    "thought": "Inside highlight block.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 81,
+    "thought": "Inside highlight block.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 82,
+    "thought": "Inside highlight block.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 83,
+    "thought": "Provides the shocking final figure (460 million KRW), making it a strong impactful ending for the highlight.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 84,
+    "thought": "Can act as a cliffhanger/question ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 85,
+    "thought": "Too explanatory to end on.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 86,
+    "thought": "A bit conversational, okay neutral ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 87,
+    "thought": "Creates mild suspense ('conditions attached').",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 88,
+    "thought": "Too specific.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 89,
+    "thought": "Too specific.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 90,
+    "thought": "Not ideal.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 91,
+    "thought": "Neutral wrap-up sentence.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 92,
+    "thought": "Good concluding thought for the topic.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 93,
+    "thought": "Starts a new section about moving costs.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 94,
+    "thought": "Inconclusive ending.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 95,
+    "thought": "Clear transition introducing the final homework (moving).",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 96,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 97,
+    "thought": "Good transition into tenant statistics.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 98,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 99,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 100,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 101,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 102,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 103,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 104,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 105,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 106,
+    "thought": "Neutral summary sentence, acceptable ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 107,
+    "thought": "Great actionable intro hook ('What should I check?').",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 108,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 109,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 110,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 111,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 112,
+    "thought": "Good explanatory wrap-up.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 113,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 114,
+    "thought": "Important caveat, okay ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 115,
+    "thought": "Good cliffhanger question.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 116,
+    "thought": "Direct answer, okay ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 117,
+    "thought": "Good empathy hook based on viewer comments.",
+    "starting": true,
+    "ending": false
+   },
+   {
+    "scene_id": 118,
+    "thought": "Resolves the elderly payment question nicely.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 119,
+    "thought": "Important distinction, good technical ending.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 120,
+    "thought": "Introduces application period.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 121,
+    "thought": "Not suitable.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 122,
+    "thought": "Explains cash settlement.",
+    "starting": false,
+    "ending": false
+   },
+   {
+    "scene_id": 123,
+    "thought": "Legal process wrap-up.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 124,
+    "thought": "Actionable advice for sellers.",
+    "starting": false,
+    "ending": true
+   },
+   {
+    "scene_id": 125,
+    "thought": "Classic cliffhanger for buyers ('must check one more thing').",
+    "starting": false,
+    "ending": true
+   }
+  ],
+  "ok_starts": [
+   69,
+   78
+  ],
+  "ok_ends": [
+   83,
+   84,
+   86,
+   87,
+   91,
+   92,
+   106,
+   112,
+   114,
+   115,
+   116,
+   118,
+   119,
+   123,
+   124,
+   125
+  ],
+  "pairs": [
+   [
+    69,
+    83
+   ],
+   [
+    69,
+    84
+   ],
+   [
+    69,
+    86
+   ],
+   [
+    69,
+    87
+   ],
+   [
+    69,
+    91
+   ],
+   [
+    69,
+    92
+   ],
+   [
+    69,
+    106
+   ],
+   [
+    69,
+    112
+   ],
+   [
+    69,
+    114
+   ],
+   [
+    69,
+    115
+   ],
+   [
+    69,
+    116
+   ],
+   [
+    69,
+    118
+   ],
+   [
+    78,
+    83
+   ],
+   [
+    78,
+    84
+   ],
+   [
+    78,
+    86
+   ],
+   [
+    78,
+    87
+   ],
+   [
+    78,
+    91
+   ],
+   [
+    78,
+    92
+   ],
+   [
+    78,
+    106
+   ],
+   [
+    78,
+    112
+   ],
+   [
+    78,
+    114
+   ],
+   [
+    78,
+    115
+   ],
+   [
+    78,
+    116
+   ],
+   [
+    78,
+    118
+   ],
+   [
+    78,
+    119
+   ],
+   [
+    78,
+    123
+   ],
+   [
+    78,
+    124
+   ],
+   [
+    78,
+    125
+   ]
+  ]
+ },
+ "prune": {
+  "judged": [
+   {
+    "scene_id": 69,
+    "thought": "First line must be kept.",
+    "delete": false
+   },
+   {
+    "scene_id": 70,
+    "thought": "Keep to introduce the topic of additional costs.",
+    "delete": false
+   },
+   {
+    "scene_id": 71,
+    "thought": "Keep to explain what the contribution fee is.",
+    "delete": false
+   },
+   {
+    "scene_id": 72,
+    "thought": "Delete as it provides overly detailed and meandering numbers for a short-form video.",
+    "delete": true
+   },
+   {
+    "scene_id": 73,
+    "thought": "Delete as it continues the detailed specific numbers unnecessary for the main narrative.",
+    "delete": true
+   },
+   {
+    "scene_id": 74,
+    "thought": "Delete as it's part of the excluded detailed reporting numbers.",
+    "delete": true
+   },
+   {
+    "scene_id": 75,
+    "thought": "Delete as it's a disclaimer about unverified documents that slows down the short.",
+    "delete": true
+   },
+   {
+    "scene_id": 76,
+    "thought": "Delete as it is minor detail regarding why costs rose before transitioning to the highlight section.",
+    "delete": true
+   },
+   {
+    "scene_id": 77,
+    "thought": "Delete to streamline the transition to the main highlight points.",
+    "delete": true
+   },
+   {
+    "scene_id": 78,
+    "thought": "Highlight line, cannot be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 79,
+    "thought": "Highlight line, cannot be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 80,
+    "thought": "Highlight line, cannot be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 81,
+    "thought": "Highlight line, cannot be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 82,
+    "thought": "Highlight line, cannot be deleted.",
+    "delete": false
+   },
+   {
+    "scene_id": 83,
+    "thought": "Last line must be kept.",
+    "delete": false
+   }
+  ],
+  "deleted": [
+   72,
+   73,
+   74,
+   75,
+   76,
+   77
+  ]
+ },
+ "pair": [
+  69,
+  83
+ ]
+}

@@ -1,0 +1,5 @@
+*.mp4
+bundle/
+*.log
+*.bgcheck.json
+*.safezone.json

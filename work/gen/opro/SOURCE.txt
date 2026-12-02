@@ -1,0 +1,26 @@
+원본: OPRO — "Large Language Models as Optimizers", Chengrun Yang, Xuezhi Wang, Yifeng Lu, Hanxiao Liu, Quoc V. Le, Denny Zhou, Xinyun Chen (ICLR 2024), arXiv:2309.03409
+코드: https://github.com/google-deepmind/opro  커밋 a76bdce2cbf6d4a0d1e570a6fcfe17be9c2abdd7  라이선스 Apache-2.0 (이 폴더 LICENSE = 원본 LICENSE 그대로)
+읽은 파일(GitHub API로 원문 읽기, 내려받기·설치·실행 안 함):
+  opro/optimization/opt_utils.py     — _bucketize_float, gen_ins_and_score_pairs_substr, gen_meta_prompt, run_evolution(뽑기·거르기·md5 중복 제거)
+  opro/optimization/optimize_instructions.py — 기본 설정값(8개/단계, 최대 20개, 버킷 100, few-shot 3, random, temperature 1.0, initial_instructions)
+  opro/evaluation/eval_utils.py      — polish_sentence, instruction_to_filename
+옮긴 곳: work/gen/optimize.py (각 함수 docstring·주석에 원 함수 이름). 바꾼 곳 a~f는 optimize.py 머리 주석에 이유와 함께.
+Apache-2.0 4(b): 바꾼 파일임을 밝힘 — optimize.py는 원 코드를 한국어 실측 점수용으로 고친 파생물이다.
+
+비교한 다른 최적화기(2026-12-02 확인, 라이선스는 각 저장소 LICENSE 원문)
+  TextGrad  github.com/zou-group/textgrad     MIT "Copyright (c) 2024 Zou Group"
+            — 출력마다 LLM이 쓴 "텍스트 기울기"(비평)로 프롬프트를 고친다. 손실을 LLM이 그 자리에서 매겨야 한다.
+  DSPy      github.com/stanfordnlp/dspy       MIT "Copyright (c) 2023 Stanford Future Data Systems"
+            — MIPROv2·COPRO 등은 학습셋에 metric 함수를 수십~수백 번 돌린다(지시문 후보 × 예제 미니배치).
+  Reflexion github.com/noahshinn/reflexion    MIT "Copyright (c) 2023 Noah Shinn"
+            — 같은 과제를 여러 번 다시 시도하며 실패 반성문을 기억에 쌓는다. 한 과제 안의 재시도 루프.
+고른 이유: 우리 점수는 공개 뒤 며칠 지나야 나오는 실측 숫자 하나(30초 남은 비율·7일 조회·사흘 조회)이고, 한 편을 다시 찍어 재시도할 수 없다.
+  OPRO만 "(지시문, 점수 숫자) 쌍 목록"만으로 다음 지시문을 낸다 — 비평 텍스트(TextGrad)·즉석 metric 반복(DSPy)·같은 과제 재시도(Reflexion)가 필요 없다.
+
+12/3 바꿈(coordinator 지시, 근거 work/research/quality/survey-improve-1202.md 0절):
+  롱폼 30초 남은 비율 표준편차 0.090 → 2편 평균 비교는 0.05 나은 후보가 질 확률 29%. 실측만 쓰는 OPRO는 잡음에 묻힌다.
+  OPRO는 제안기로만 남기고, 고르기는 LOLA(arXiv 2406.02611, 표 7: 노출 50에서 UCB보다 +6.95%) 구조:
+    판정기 사전 채점(register_judge 자리) → 상위 2개만 실측 → Thompson sampling 배정(Russo 외 arXiv 1707.02038, 8.1.2절 정보 있는 사전분포)
+    → P(후보>현재) ≥0.9 바꿈·≤0.1 버림. 점수는 롱폼 조회 가중(50회 미만은 사전분포에만), 쇼츠 log 7일 조회 ÷ 같은 롱폼 묶음 중앙값.
+  적용 순서 카페 → 쇼츠 → 롱폼(optimize.ORDER, active()).
+  LOLA·Thompson 튜토리얼은 코드가 아니라 논문 방법이라 라이선스 사본 없음(식만 옮김).

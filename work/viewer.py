@@ -32,12 +32,18 @@
 #           원본은 장면 계획 자료로 계산하지만 우리는 완성 영상을 보고 매기게 한다(차이 있음).
 #         - skills/meta/reviewer.md: 지적 규칙 Accurate(어디인지 못 짚으면 추측이니 쓰지 말 것)·Complete(한 문제를 찾으면 같은 종류를 끝까지 더 찾음)
 #           ·Constructive(치명 지적엔 구체적 고칠 방법, 못 내면 'investigation'), 결정 규칙 '치명 0개 = 통과, 1개 이상 = 고침',
-#           슬라이드쇼 위험 평균 ≥4 = 치명 → 판정 줄(VIEWER: 고칠 것 N개 = 치명 지적 수)
+#           슬라이드쇼 위험 평균 ≥4 = 치명 → 결정 규칙만 씀. 12/3부터 슬라이드쇼 위험은 참고만(아래 [TEA] — 사람과 맞는다는 측정 없음)
 #         - delivery promise(약속 위반이면 렌더 막음) · schemas/artifacts/final_review.schema.json의 audio_spotcheck·subtitle_check
 #           → 프롬프트 5번 '제목·썸네일 약속을 지켰나'(YT Intro와 같은 뜻), 6번 소리 점검
 #  [UV]   'Understanding Virality: A Rubric based VLM Framework for Short-Form Edutainment Evaluation' https://arxiv.org/abs/2512.21402
 #         - 참여와 관련된 상위 요인(SHAP): 소리 에너지 변화 · 화면 변화·움직임 세기 · 말과 화면 글자의 대비 · 장면 전환 빈도, 참여 낮은 무리는 느린 속도·멈춘 화면
 #           → 프롬프트 6번(소리 에너지·말과 글자 대비)·7번(장면 전환·멈춘 화면). 쇼츠(90초 미만) 연구라 롱폼에는 참고만.
+#  [TEA]  TheoremExplainAgent https://arxiv.org/abs/2502.19400 · https://github.com/TIGER-AI-Lab/TheoremExplainAgent (MIT)
+#         - Table 4 자동 채점과 사람 판단의 Spearman: 시각 관련성(Visual Relevance) 0.72 · 배치 0.42 · 정확성 0.14 · 흐름 0.16 · 시각 일관성 0.17
+#           → 사람과 맞는 것만 판정에 넣는다(12/3, work/research/quality/survey-video-1202.md 평가 줄): 화면 결함[C2V 비평가 — 빼면 −6.5/−21.3]
+#             · 시각 관련성(말하는 것과 화면이 맞나) · 배치(글자·도표가 읽히나). 내용 정확·흐름·시각 일관성·끌림·슬라이드쇼 위험·약속·소리·속도·
+#             시청 지속 예측·이해 시험은 '참고만'(사람과 맞는다는 근거 없음 또는 0.14~0.17). 판정 줄 N = 판정 종류의 치명 지적 수.
+#         - 소리+화면 예측이 화면만보다 사람 지표와 더 맞음(0.71 vs 0.62, [UV] Table 4) → mp4를 소리째 넣는다(화면만 따로 보지 않음).
 #  [우리] 30~50대 첫 클릭 시청자 설정(채널 대상층), 구간 30초(YT Intro 단위에 맞춤), '나갈 사람 %' 어림(ytanalytics audienceWatchRatio와 맞대려는
 #         측정 단위일 뿐 판정 기준 아님), 출력 형식·JSON.
 #
@@ -221,8 +227,9 @@ ASK_OURS = """{who}
 1) 화면 배치(Element Layout): 글자·도표가 또렷이 읽히나, 크기·위치, 여백과 시선 순서, 글자 크기·색·위치의 일관성
 2) 끌림(Attractiveness): 색 조화, 디자인 완성도, 움직임 방식, 비유·그림의 창의성, 주의를 붙잡고 유지하나
 3) 흐름(Logic Flow): 도입·전개·결론이 분명한가, 순서, 장 사이 전환, 이해에 맞는 속도, 말과 화면의 연결, 쉬운 데서 어려운 데로 쌓아 가나
-4) 정확·깊이(Accuracy and Depth): 사실이 맞나(화면 숫자와 말한 숫자가 같은가 포함), 주제에 맞는 깊이, 핵심 개념을 다 다루나, 설명·용어 정의가 분명한가, 예시가 도움 되나
+4) 정확·깊이(Accuracy and Depth): 사실이 맞나, 주제에 맞는 깊이, 핵심 개념을 다 다루나, 설명·용어 정의가 분명한가, 예시가 도움 되나
 5) 시각 일관성(Visual Consistency): 스타일·색·글꼴·움직임 타이밍이 처음부터 끝까지 한결같나
+6) 시각 관련성(Visual Relevance)[TEA]: 화면이 지금 말하는 내용을 보여 주나 — 말한 숫자와 화면 숫자가 같은가, 말하는 대상과 화면에 나온 대상이 같은가, 말이 넘어갔는데 화면이 앞 내용에 머무는 곳
 
 ## 3. 화면 결함[C2V stage4 비평가] — 시청 경험을 가장 해치는 것 최대 3개, [분:초]와 위치(화면 위/아래/왼쪽/오른쪽)
 - 가림: 그림이 글자나 중요한 내용을 가림
@@ -248,17 +255,18 @@ ASK_OURS = """{who}
 ## 7. 속도[UV·C2V Logic Flow]
 장면이 바뀌는 빈도, 화면이 멈춰 있는(움직임 없는) 구간[분:초~분:초], 숫자가 몰려 귀·눈으로 못 따라가는 곳.
 
-## 8. 지적 목록[OM reviewer] — 위 1~7에서 나온 것을 모아 등급을 붙이세요
-- [분:초] 치명 | 무엇 → 어떻게 고칠지
+## 8. 지적 목록[OM reviewer] — 위 1~7에서 나온 것을 모아 등급과 종류를 붙이세요
+종류: 화면결함(3번 가림·겹침·잘림·안 사라짐) · 시각관련성(2번 6) 말과 화면 어긋남) · 배치(글자·도표가 안 읽힘) · 소리 · 내용 · 흐름 · 기타
+- [분:초] 치명 | 종류 | 무엇 → 어떻게 고칠지
 - [분:초] 제안 | 무엇 → 어떻게
 - [분:초] 조사 | 무엇
 {quiz}
 맨 끝에 위 내용과 같은 것을 ```json 블록으로 붙이세요(시각은 "분:초"):
 {{"intro_match": true, "windows": [{{"t": "0:00", "type": "급락", "out": 30}}],
- "aes": {{"layout": 0, "attractiveness": 0, "logic_flow": 0, "accuracy_depth": 0, "visual_consistency": 0}},
+ "aes": {{"layout": 0, "attractiveness": 0, "logic_flow": 0, "accuracy_depth": 0, "visual_consistency": 0, "visual_relevance": 0}},
  "slideshow": {{"repetition": 0, "decorative_visuals": 0, "weak_motion": 0, "weak_shot_intent": 0, "typography_overreliance": 0, "unsupported_cinematic_claims": 0}},
  "promise_kept": true, "promise_t": "0:20",
- "findings": [{{"t": "0:42", "severity": "치명", "what": "무엇", "fix": "어떻게"}}],
+ "findings": [{{"t": "0:42", "severity": "치명", "kind": "시각관련성", "what": "무엇", "fix": "어떻게"}}],
  "quiz": ["A", "C"]}}
 "windows"는 모든 30초 구간, "findings"는 8번 전부, "quiz"는 이해 시험 답(문제가 없으면 빈 목록)."""
 
@@ -293,7 +301,9 @@ ASK_RIVAL = """{who}
 맨 끝에 ```json 블록: {{"criteria": {{"clarity": "A", "delivery": "B", "visual_aids": "같음", "structure_pacing": "A", "engagement": "B"}}, "overall": "A",
  "worse": [{{"what": "...", "rival_t": "분:초", "ours_t": "분:초", "how": "..."}}]}}"""
 
-AES_KEYS = [('layout', '화면 배치'), ('attractiveness', '끌림'), ('logic_flow', '흐름'), ('accuracy_depth', '정확·깊이'), ('visual_consistency', '시각 일관성')]
+AES_KEYS = [('layout', '화면 배치'), ('attractiveness', '끌림'), ('logic_flow', '흐름'), ('accuracy_depth', '정확·깊이'), ('visual_consistency', '시각 일관성'), ('visual_relevance', '시각 관련성')]
+JUDGE_AES = ('layout', 'visual_relevance')        # [TEA] Table 4: 사람과 맞는 자동 점수(0.42·0.72). 나머지는 참고만
+JUDGE_KINDS = ('화면결함', '시각관련성', '배치')   # [C2V] 비평가 + [TEA] 시각 관련성·배치 — 이 종류의 치명만 판정에 셈
 SS_KEYS = [('repetition', '반복'), ('decorative_visuals', '장식용 그림'), ('weak_motion', '목적 없는 움직임'), ('weak_shot_intent', '장면 의도 없음'),
            ('typography_overreliance', '글자 의존'), ('unsupported_cinematic_claims', '근거 없는 영상미')]
 CRIT_KEYS = [('clarity', '내용 명료성'), ('delivery', '말하기'), ('visual_aids', '시각 자료'), ('structure_pacing', '구성·속도'), ('engagement', '붙잡기')]
@@ -481,11 +491,12 @@ def main(a):
     log({'kind': 'view', 'ep': code, 'model': m1, 'usage': u1, 'sec': s1})
     j1 = jblock(t1)
     finds = j1.get('findings') or []
-    crit = [x for x in finds if '치명' in str(x.get('severity', ''))]
+    crit_all = [x for x in finds if '치명' in str(x.get('severity', ''))]
+    kind = lambda x: str(x.get('kind', '')).replace(' ', '')
+    crit = [x for x in crit_all if kind(x) in JUDGE_KINDS]      # 판정에 세는 것([TEA]·[C2V])
+    ref = [x for x in crit_all if kind(x) not in JUDGE_KINDS]   # 치명이라 했지만 사람과 맞는다는 근거 없는 종류 → 참고만
     ss = {k: float(v) for k, v in (j1.get('slideshow') or {}).items() if isinstance(v, (int, float))}
-    ss_avg = sum(ss.values()) / len(ss) if ss else None
-    if ss_avg is not None and ss_avg >= 4:   # [OM] reviewer: 슬라이드쇼 위험 fail = 치명
-        crit.append({'t': '전체', 'severity': '치명', 'what': f'슬라이드쇼 위험 평균 {ss_avg:.1f}(fail ≥4)', 'fix': '4점 넘은 항목부터 장면 구성을 바꿈'})
+    ss_avg = sum(ss.values()) / len(ss) if ss else None   # [OM] 슬라이드쇼 위험 — 12/3부터 참고만(판정에 안 셈)
     qa = j1.get('quiz') or []
     q_ok = sum(1 for q, ans in zip(quiz, qa) if str(ans).strip()[:1].upper() == q['answer'].strip()[:1].upper())
 
@@ -514,16 +525,19 @@ def main(a):
          f"- 본 파일: `{os.path.relpath(path, os.path.dirname(HERE)).replace(os.sep, '/')}` ({mmss(dur)}, {os.path.getsize(path) / 1e6:.0f}MB, 수정 {datetime.datetime.fromtimestamp(os.path.getmtime(path)):%m-%d %H:%M})",
          f"- 공개 예정: {meta.get('publishAt', '?')} · 돌린 때: {datetime.datetime.now():%Y-%m-%d %H:%M} · 걸린 시간 {wall // 60}분 {wall % 60}초",
          f"- ① 우리 영상: {m1} · 화면 {res or '기본'} · {s1}초 · {tok(u1)}{'' if fin1 == 'STOP' else ' · 끝난 이유 ' + str(fin1)}",
-         "- 판정 규칙[OM reviewer]: 치명 지적 0개 = 공개 가능, 1개 이상 = 고칠 것 N개(슬라이드쇼 위험 평균 ≥4도 치명). 기계 판정이므로 PD가 그 시각을 열어 확인한 뒤 고친다.",
+         "- 판정 규칙[OM reviewer 결정 규칙 + TEA Table 4]: 화면결함·시각관련성·배치 종류의 치명 지적 0개 = 공개 가능, 1개 이상 = 고칠 것 N개. 나머지(내용·흐름·소리·슬라이드쇼 위험·시청 지속 예측·이해 시험)는 사람 판단과 맞는다는 근거가 없어 참고만. 기계 판정이므로 PD가 그 시각을 열어 확인한 뒤 고친다.",
          '- 출처: 유튜브 고객센터 9314415[YT] · Code2Video stage4·stage5_eva[C2V] · Paper2Video PresentArena·PresentQuiz[P2V] · OpenMontage slideshow_risk·reviewer[OM] · arXiv 2512.21402[UV] — URL은 work/viewer.py 맨 위', '',
          '## 한눈에',
          f"- 첫 30초가 제목·썸네일 기대와 맞나[YT Intro]: {j1.get('intro_match', '?')} · 약속한 답이 나왔나[OM]: {j1.get('promise_kept', '?')} ({j1.get('promise_t', '?')})",
-         '- 다섯 차원[C2V, 각 20점]: ' + ' · '.join(f"{n} {aes.get(k, '?')}" for k, n in AES_KEYS) + (f" = {sum(v for v in aes.values() if isinstance(v, (int, float))):.0f}/100" if aes else ''),
-         '- 슬라이드쇼 위험[OM, 0~5 낮을수록 좋음]: ' + ' · '.join(f"{n} {ss.get(k, '?')}" for k, n in SS_KEYS) + (f" → 평균 {ss_avg:.2f} {ss_verdict(ss_avg)}" if ss_avg is not None else ''),
-         f"- 이해 시험[P2V PresentQuiz]: {q_ok}/{len(quiz)} 맞힘" if quiz else '- 이해 시험: 안 함',
-         f"- 지적: 치명 {len(crit)} · 제안 {sum(1 for x in finds if '제안' in str(x.get('severity', '')))} · 조사 {sum(1 for x in finds if '조사' in str(x.get('severity', '')))}", '']
+         '- 판정에 쓰는 점수[TEA 사람 상관 0.72·0.42, 각 20점]: ' + ' · '.join(f"{n} {aes.get(k, '?')}" for k, n in AES_KEYS if k in JUDGE_AES),
+         '- 참고만 점수[C2V, 각 20점 — TEA 사람 상관 0.14~0.17 또는 측정 없음]: ' + ' · '.join(f"{n} {aes.get(k, '?')}" for k, n in AES_KEYS if k not in JUDGE_AES),
+         '- (참고) 슬라이드쇼 위험[OM, 0~5 낮을수록 좋음]: ' + ' · '.join(f"{n} {ss.get(k, '?')}" for k, n in SS_KEYS) + (f" → 평균 {ss_avg:.2f} {ss_verdict(ss_avg)}" if ss_avg is not None else ''),
+         f"- (참고) 이해 시험[P2V PresentQuiz]: {q_ok}/{len(quiz)} 맞힘" if quiz else '- 이해 시험: 안 함',
+         f"- 지적: 치명(판정) {len(crit)} · 치명(참고) {len(ref)} · 제안 {sum(1 for x in finds if '제안' in str(x.get('severity', '')))} · 조사 {sum(1 for x in finds if '조사' in str(x.get('severity', '')))}", '']
     if crit:
-        L += ['## 공개 전에 꼭 고칠 것(치명)', *[f"{i}. [{x.get('t', '?')}] {x.get('what', '')} → {x.get('fix', '')}" for i, x in enumerate(crit, 1)], '']
+        L += ['## 공개 전에 꼭 고칠 것(치명 — 화면결함·시각관련성·배치)', *[f"{i}. [{x.get('t', '?')}] {x.get('kind', '')} | {x.get('what', '')} → {x.get('fix', '')}" for i, x in enumerate(crit, 1)], '']
+    if ref:
+        L += ['## 참고만(기계가 치명이라 했지만 사람과 맞는다는 근거 없는 종류)', *[f"- [{x.get('t', '?')}] {x.get('kind', '?')} | {x.get('what', '')} → {x.get('fix', '')}" for x in ref], '']
     if quiz:
         L += ['## 이해 시험 채점', *[f"{i}) {q['question']} — 정답 {q['answer']} · 기계 답 {qa[i - 1] if i - 1 < len(qa) else '없음'}" for i, q in enumerate(quiz, 1)], '']
     L += ['## 기계 시청자 보고(원문)', '', strip_json(t1), '']

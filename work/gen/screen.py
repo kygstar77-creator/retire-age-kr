@@ -342,7 +342,10 @@ def render_preview(props_file, mp4, cid, label, wait_min=60, tries=3):
         if r.returncode == BUSY:
             print(f'  렌더 줄 바쁨(75) — {t + 1}/{tries}, 다시 줄 선다', flush=True); continue
         if r.returncode == 0 and os.path.exists(mp4): return True, ''
-        tail = '\n'.join(((r.stderr or '') + '\n' + (r.stdout or '')).strip().splitlines()[-25:])
+        # 12/3: 꼬리 25줄만 주면 오류 문장(…Error: …)이 잘리고 코드 틀만 남아 LLM이 못 고쳤다(장면 4가 4번 같은 오류) — TEA처럼 오류 문장을 함께 준다
+        allx = [re.sub(r'\x1b\[[0-9;]*m', '', l) for l in ((r.stderr or '') + '\n' + (r.stdout or '')).strip().splitlines()]
+        msg = [l for l in allx if re.search(r'\b\w*Error\b|error:|must be|is not|undefined|NaN', l) and not l.lstrip().startswith('at ')][:6]
+        tail = '\n'.join([x for x in msg if x not in allx[-25:]] + allx[-25:])
         return False, f'Render failed (exit {r.returncode}):\n{tail}'
     return False, f'BUSY: renderlock {tries}회 모두 75 — 다음 회차에'
 

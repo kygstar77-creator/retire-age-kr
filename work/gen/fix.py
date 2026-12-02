@@ -83,6 +83,10 @@ def checks(md, facts):
     src = [r[0] for r in fact_rows(facts) if len(r[0]) >= 4]
     at = [(i, l) for i, l in speech_lines(md) if ATTR.search(l) and not any(s in l for s in src)]
     if at: out.append(('사실표 밖 인물 발언 (지휘자 12/2 지시 2)', '사실표에 없는 사람의 말·주장 문장 — 지운다(출처가 경쟁 영상 제목뿐인 주장은 사실이 아니다):\n' + '\n'.join(f'  {i}줄: {l}' for i, l in at)))
+    # ⑤-2 구어 아닌 말 — ytlong gate가 녹음 원고(say)에 거는 aitell.spoken_check(data/not_spoken.json)를 대본 단계에서 먼저(12/3 지휘자: 어느 관문에도 없었다)
+    sp, _ = aitell.spoken_check(aitell.script_lines(md, 'say'))
+    if sp: out.append(('구어 아닌 말 (aitell.spoken_check · data/not_spoken.json · ytlong gate)', f'구어 아닌 말 {len(sp)}곳 — 바꿀 말로 고쳐 쓴다:\n'
+                       + '\n'.join(f'  {i}줄: {w} → {t}  ({l[:60]})' for w, i, l, t in sp)))
     # ⑥ 대본 채점 gen/craft/scriptcheck.py(커밋 c3dca1b) — 결정적 관문 + LLM 이진 문항 3개(2분 안 답·제목 약속·투자 권유).
     #    12/3 지휘자: 투자 권유 판정이 시험 두 번 중 한 번 45행을 놓침 → LLM 판정은 두 번 돌리고 하나라도 걸리면 실패(같은 문항이 둘 다 걸리면 지적 줄을 합친다).
     from craft import scriptcheck

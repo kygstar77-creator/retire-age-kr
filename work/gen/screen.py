@@ -242,7 +242,12 @@ def to_props(cid, c, items, lines):
 # ───────── 사실표 대조(지휘자 12/3: 출처·숫자는 LLM 말고 facts.txt에서만) ─────────
 # 숫자 뽑기는 work/gen/cafe/storm.py:14·94(NUM·_nums = work/scriptnum.py 기준)와 같은 식 — STORM 전체를 불러오지 않으려고 두 줄만 옮겼다.
 NUM = re.compile(r'(?<![\w.])-?\d[\d,]*(?:\.\d+)?')
-def _nums(t): return {(m.group(0).replace(',', '').lstrip('-').lstrip('0') or '0') for m in NUM.finditer(t)}
+def _num_key(s):
+    """'5,100.50'과 JSON 수 5100.5를 같은 값으로 — 소수점 뒤 끝 0과 빈 소수점만 뗀다(12/3 장면1이 이 표기 차이로 6번 다 떨어짐)."""
+    s = s.replace(',', '').lstrip('-').lstrip('0')
+    if '.' in s: s = s.rstrip('0').rstrip('.')
+    return s or '0'
+def _nums(t): return {_num_key(m.group(0)) for m in NUM.finditer(t)}
 NOT_SHOWN = {'source', 'icon', 'c', 'c1', 'c2', 'dir'}   # 글자로 안 보이는 칸(색·아이콘·방향)과 우리가 채우는 source
 
 

@@ -31,10 +31,10 @@ SRC_N = 'FRED NASDAQ100(NASDAQ OMX Group) 일별 종가 · 가격지수(배당 �
 D = dt.date.fromisoformat
 
 # ── 원자료(선 모양) ───────────────────────────────────────────────────
-R = [(D(a), float(b)) for a, b in csv.reader(open(os.path.join(EP, 'fred_NASDAQ100_1127.csv'))) if a[:1].isdigit() and b not in ('', '.')]
+R = [(D(a), float(b)) for a, b in csv.reader(open(os.path.join(EP, 'fred_NASDAQ100_1203.csv'))) if a[:1].isdigit() and b not in ('', '.')]
 RD = dict(R)
 EC = {dt.date(int(x['TIME'][:4]), int(x['TIME'][4:6]), int(x['TIME'][6:])): float(x['DATA_VALUE'])
-      for x in json.load(open(os.path.join(EP, 'raw', 'ecos_731Y001_usd_1127.json'), encoding='utf-8'))}
+      for x in json.load(open(os.path.join(EP, 'raw', 'ecos_731Y001_usd_1203.json'), encoding='utf-8'))}
 EKS = sorted(EC)
 def e_on(d): return EC[EKS[bisect.bisect_right(EKS, d) - 1]]     # calc3와 같음: 서울 날 없으면 그 전 가장 가까운 날
 def rng(a, b): return [(d, v) for d, v in R if D(a) <= d <= D(b)]
@@ -70,14 +70,20 @@ assert L5['매달 19일 같은 돈'].startswith('가장 깊은 평가 손실 202
 assert all(s in SC for s in ('1,541.5원', '1,330.8원(−13.7%)', '아홉 달 가까이', '2000-01-19 되찾음', '2000-01-21 새 고점', '바닥 −10.5%'))
 
 # ── 지금 값(12/3 올리기 전 확인에서 바뀔 수 있음) — 한곳에서 읽는다 ─────────
-NOW_EXPECT = dict(peak=('2026-10-06', '31,224.69'), low=('2026-11-20', '25,028.98', '-19.8'), last=('2026-11-25', '26,046.90', '-16.6'),
-                  need='19.9', krw_pk='2026-06-30', krw_low='-28.6', krw_last='-25.0', fx=('1541.5', '1330.8'))
+NOW_EXPECT = dict(peak=('2026-10-06', '31,224.69'), low=('2026-11-20', '25,028.98', '-19.8'), last=('2026-12-01', '27,523.77', '-11.9'),
+                  need='13.4', krw_pk='2026-06-30', krw_low='-28.6', krw_last='-21.3', fx=('1541.5', '1330.8'))
+C5 = rd('calc5_out_1203.txt')   # 12/3 youtube-loop 올리기 전 확인 — '마지막'·원화 마지막만 이 파일 값으로 바꿈
 def now():
     m = re.search(r'\[지금\] 고점 (\S+) ([\d,.]+) · 바닥 지금까지 (\S+) ([\d,.]+) \((-[\d.]+)%\) · 마지막 (\S+) ([\d,.]+) \((-[\d.]+)%\) · 고점에서 (\d+)일째 · 고점까지 \+([\d.]+)% 필요', C2).groups()
     k = re.search(r'\[원화 지금 ECOS\] 원화 최고 (\S+) [\d,]+\(환율 \(datetime.date\(\d+, \d+, \d+\), ([\d.]+)\)\) · 그 뒤 가장 낮음 (\S+) [\d,]+ \((-[\d.]+)%\) · 마지막 (\S+) \((-[\d.]+)%\)', C3).groups()
     fx_low = re.search(re.escape(k[2]) + r" FRED [\d.]+ · ECOS \(datetime.date\(\d+, \d+, \d+\), ([\d.]+)\)", C3).group(1)
     N = dict(peak=(m[0], m[1]), low=(m[2], m[3], m[4]), last=(m[5], m[6], m[7]), need=m[9], krw_pk=k[0], krw_low=k[3], krw_last=k[5], fx=(k[1], fx_low),
              krw_low_d=k[2], krw_last_d=k[4], days_low=(D(m[2]) - D(m[0])).days)
+    l5 = re.search(r"마지막 종가 \(datetime.date\((\d+), (\d+), (\d+)\), ([\d.]+)\) (-[\d.]+)% \d+ 일째 · 고점까지 \+([\d.]+)%", C5).groups()
+    k5 = re.findall(r'^원화 (\S+) (-[\d.]+)% 환율', C5, re.M)
+    ld5 = dt.date(int(l5[0]), int(l5[1]), int(l5[2])).isoformat()
+    assert re.search(r'원화 고점 ' + N['krw_pk'], C5) and ('2026-11-20', N['krw_low']) in k5 and '1127판과 값 다른 날 0' in C5
+    N.update(last=(ld5, f'{float(l5[3]):,.2f}', l5[4]), need=l5[5], krw_last=dict(k5)[ld5], krw_last_d=ld5)
     assert {x: N[x] for x in NOW_EXPECT} == NOW_EXPECT, ('calc 지금 값이 바뀜 — NOW_EXPECT 고치고 --now', N)
     # 그린 선에서 다시 셈 = calc
     assert RD[D(N['peak'][0])] == float(N['peak'][1].replace(',', '')) and RD[D(N['last'][0])] == float(N['last'][1].replace(',', ''))

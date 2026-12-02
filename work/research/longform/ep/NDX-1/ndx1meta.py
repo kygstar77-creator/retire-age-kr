@@ -38,6 +38,7 @@ DIS = '특정 상품을 사거나 팔라는 뜻이 아닙니다. 지난 지수 �
 tpl = '\n'.join(FIRST2) + '\n' + DIS + '''
 
 카페에 올린 하락 35번 전체 표(시작·바닥·깊이·되찾은 날·날수, 원화 포함): {CAFE}
+파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=ndx-1
 
 {CHAPTERS}
 

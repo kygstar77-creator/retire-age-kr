@@ -1,0 +1,12 @@
+MoneyPrinterTurbo — harry0703, MIT License (원문 LICENSE 이 폴더에 — raw.githubusercontent.com/harry0703/MoneyPrinterTurbo/main/LICENSE를 WebFetch로 읽어 옮김)
+저장소: https://github.com/harry0703/MoneyPrinterTurbo
+커밋: 7248b48f4ce89b1601f5aedc07b629792e0d5087 (main, 2026-12-01 "fix(project): align local scenes with video frame boundaries") — 2026-12-02 WebFetch로 읽음(내려받기·설치·실행 안 함)
+고른 이유: 후보 둘(MoneyPrinterTurbo MIT · ShortGPT MIT, 둘 다 존재 확인) 중 단계마다 함수 하나 + stop_at(중간에서 멈춤) + 작업 상태(state·progress·failed_stage·error)가
+  한 파일(app/services/task.py)·한 모듈(app/services/state.py)에 있어 '한 명령 · 상태 저장 · 실패 단계 기록'을 그대로 옮기기 쉬움.
+옮긴 것(코드 파일은 옮기지 않음 — 구조만, WebFetch 요약이 원문 재현을 거부해 함수 이름 기준):
+  app/services/task.py  _run_pipeline: generate_script → generate_terms → generate_audio → generate_subtitle → get_video_materials → generate_final_videos
+                        stop_at 값 'script'|'terms'|'audio'|'subtitle'|'materials'|'video'(기본 'video'), _mark_task_failed(state FAILED, failed_stage, error)
+  app/services/state.py MemoryState/RedisState.update_task(task_id, state, progress<=100, **kwargs)
+  app/services/llm.py   _max_retries = 5, generate_script/generate_terms에서 for i in range(_max_retries)
+줄 번호: WebFetch 요약이 손으로 센 값이라 확인 안 함 — 우리 코드 주석은 함수 이름으로만 가리킨다.
+우리 판: work/gen/pipeline.py (단계 = topic→plan→script→screen→ep→voice→props→gates→render→viewer→upload_gate, 상태 out/<편>/pipeline_state.json)

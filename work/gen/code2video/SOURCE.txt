@@ -1,0 +1,13 @@
+Code2Video — showlab (Anno Yanzhe Chen 외), MIT License · 논문 arXiv 2510.01174
+저장소: https://github.com/showlab/Code2Video (main 브랜치) — 2026-12-02 WebFetch로 읽음(내려받기·설치·실행 안 함)
+커밋: 확인 안 함(commits 페이지 429) — main 기준으로 읽음
+LICENSE: 저작권 줄 "Copyright (c) 2025 Anno Yanzhe Chen"은 원문 확인. 본문은 WebFetch가 전문 재현을 거부해 표준 MIT 문구로 적음(요약상 MIT 그대로).
+옮긴 것(코드 파일은 옮기지 않음 — WebFetch 요약 기준 함수 이름, 줄 번호는 근사):
+  src/agent.py      get_mllm_feedback(≈382) 장면 영상 + GRID.png를 Gemini에 보임 · optimize_with_feedback(≈437) has_issues일 때 그 장면만 고침
+                    render_section(≈507) feedback_rounds 기본 2 · max_feedback_gen_code_tries = 3 · GRID_IMG_PATH(≈98)
+  prompts/stage4.py get_prompt4_layout_feedback(≈5) 7개 칸(분석 요구·내용·6×6 앵커 A1–F6·배치 점검·필수 제약·JSON 출력·해법 요구 최대 3개)
+                    get_feedback_list_prefix(≈68) 'MLLM FEEDBACK IMPROVEMENTS' · get_feedback_improve_code(≈83) 전체 코드 다시
+  GRID.png          원 그림은 받지 않음 — 같은 꼴(6×6, 행 A–F·열 1–6)을 work/gen/selfcheck.py grid_png()가 1920×1080으로 그림
+우리 판: work/gen/selfcheck.py code2video()·code2video_fix() (기본 비평), screen.py process_scene에서 렌더 성공 뒤 부름. TEA 시각 검수는 --critic tea 비교용.
+못 옮긴 것: 부품 위치를 격자 칸으로 고르는 배치(place_at_grid/place_in_area) — 우리 kind는 위치가 tsx에 박혀 있어 props로 칸을 줄 수 없다. 칸은 비평이 문제 자리를 가리키는 데만 쓴다.
+비평 횟수 소진 뒤: Code2Video render_section은 feedback_rounds를 다 쓰면 마지막 판으로 진행한다(WebFetch 요약 기준, 줄 확인 안 함) — 우리도 마지막 렌더 판을 받고 남은 지적은 status.json·succ_rendered.txt의 unresolved로 남겨 편집자가 본다.

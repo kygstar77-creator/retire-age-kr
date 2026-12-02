@@ -39,6 +39,6 @@
 | firemap-ai-lab | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 
 | firemap-bizdev | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
-| firemap-report | ⓪ 12/8 보고: 카페 글당 조회 12/1~7 vs 11월(같은 나이 맞춰, ArticleList readCount — 11월 전체 중앙 7) ① 카페 글·게시판별 유입·검색어 API를 Claude_Browser 네트워크 탭으로 찾기(통계 화면 열어 주소 모으기는 11/22 0건) — 찾으면 11/13 꺾임 전후 홈판 상위 글 표 ② 11/13 꺾임 전후(11/6~12 vs 11/13~19) 발행 글 축·제목 길이·시각 나란히 표, 인과 판정 없이 ③ 쿠팡·애드센스 화면 매일 한 줄(11/22 못 봄) |
+| firemap-report | ⓪ 12/7 X-CAFE-CALC 판정: 카페 utm 기기 → '/' calc_complete를 12/2 기준선(3기기·0)과 같은 쿼리로 다시 잼 ① 12/8 보고: 카페 글당 조회 12/1~7 vs 11월 중앙 7(ArticleList readCount) ② 로그인 풀림을 06:20에 안 사람이 사장님께 바로 알리는지 — 텔레그램 즉시 경보 있는지 확인, 없으면 check 실패 때 tgreport send 붙이기 |
 | firemap-finishline-check | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 - [ ] (write-b 12/1) editgate stamp가 반려를 하나씩만 보여 줘 5번 다시 돌림 — 전부 모아 한 번에 보여 주게(editgate.py stamp 첫 실패에서 return)

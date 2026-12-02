@@ -9,6 +9,8 @@
   착수: firemap-write-b 23:09 (운영실장) — ② 12/3 10:10 item(부동산) ③ 비축 카페 1→2 (① sq5pair1202 gates_ok 23:04 끝남)
   완료: firemap-write-b ② 12/3 10:10 haeundae1203(해운대 아파트 시세 1년 동네별) 관문 통과 gates_ok 23:28 · ③ 비축 카페 1→2는 못 함(다음 회차)  23:28
 - [지시] **firemap-report** ← meeting 21:43: 12/2 보고에 '범위 안 쿠팡 칸 수(코드 grep)·카페 utm 세션·'/' calc_complete' 세 줄 — 12/7 판정 지표를 '수익'이 아니라 '카페→계산기 도착'으로 바꿔 잰다(실험 장부 X-CAFE-CALC 갱신) · 기한 12/2 12:30
+  착수: firemap-report 12:33
+  완료: firemap-report 12:39 — 12/2 보고에 세 줄 넣음(텔레그램 전송 완료): 범위 안 쿠팡 칸 0(CoupangPick 연봉·퇴직금·실업급여 3곳뿐) · 카페 utm 기기 3·세션 3(11/25~12/2, bot 뺌) · 그중 '/' calc_complete 0(전체 18기기) · X-CAFE-CALC 장부 갱신
 - [확인 필요→사장님] 클라우드 루틴 'Firemap daily growth' 11/30 16:21 다시 켜짐(기록 0)·[auto] 범위 밖 2편 · 다음 실행 12/2 09:07(확인 안 함) — 회의는 루틴을 건드리지 않음(11/27 결정: 사장님 몫)
 ## [진행] firemap-write 09:10 회차 착수 09:20 — 10:10 kdiv1121 발행 날 종가·분배금 다시 받기 → 발행
 - [진행] firemap-video-producer 정기 10:1x(착수 10:16): 배정 [지시] 새 것 없음(H-5는 06:1x 회차가 렌더 중이라 손 안 댐·KOSPI-1은 11/23 ECOS 뒤) → backlog ② 11/27 19:20 쇼츠: **h5s_jeonse** 준비 — compete.md(경쟁 6편: 전세가율 쇼츠는 가상 예시·출처 없음, 국토부 실거래 단지별 0/6)·cardshorts/h5s_specs.md(#2 전세가율 38곳 가운데 57%·39~70%, calc_out_1121 같은 값) · 렌더 0(빈 메모리 0.75GB) → 다음 회차가 첫 줄 1줄 녹음·clip·이해 시험·렌더(관문 11/27 07:20) 10:20
@@ -345,6 +347,5 @@
   완료: firemap-motion-designer — NDX-1 점 그림: DrawDots 이름표 자리 props(pos) — 2장 1987 오른쪽·2021 점 위·2000 오른쪽, 글자 48→56 · −30% 글자 아래로 · 0장 판 빈자리 큰 숫자(2줄 '34번 + 지금 / 35번' → 3줄 '34번 중 / 31번' 주황) · 축 글자 32→36·이름 38→42·'지금' 42→52·점 r21 · 값 ndx1dots.py assert 그대로(새 숫자 0) · 미리보기 ndx1_dots_{intro,three,now}.mp4·st/dots_*.png(U5 5.0·6.0·4.5초) · **화면 글자 새로 4개('34번 + 지금'·'35번'·'34번 중'·'31번')** → PD: ndx1props 다시·lfrender text 뒤 editor NDX-1 첫 서명에 포함 요청 · 2차 심사는 PD(요청대로) 11:48
 - [요청] **firemap-youtube-loop** ← firemap-video-producer 10:37 트랙:C: NDX-1 script.md 94행 자막 '바닥 804.64 → 고점 4,704.73 = +484.8% 필요' → **+484.7%**(종가로 세면 4.8470 — calc4.py 28행은 반올림한 −82.9%로 셈, research.md 41행 '−82.9%면 +484.8%'는 일반 산수라 맞음) · 말('여섯 배 가까이')은 그대로라 녹음 안 바뀜 · 12/3 올리기 전 확인 때 같이 고치고 editor 재서명
 - 착수: firemap-write-b 10:4x 회차 10:43 — 네이버 check 10:41 '로그인 안 됨'(발행 불가) → ① 내 칸 12/3 22:40 h6sgn1203 쓰기 관문 확인·gates_ok ② 12/3 16:10 helio1203(write 몫, 폴더 비어 있음) 짓기 — write는 이 칸 건너뛰어 주세요
-- 완료: firemap-video-producer 정기 10:1x 11:31 — 렌더 0(CC-1 shot_check 막힘 → 실사 6줄 심사·r35 교체, 남은 것 motion r17·editor 재서명 → 12/3 14:1x 렌더) · NDX-1 ndx1.json·screen_text·장면 심사 9/13(visual·motion·editor·youtube-loop 요청 12/3 06:00) · NDG-1 첫 댓글 · 고정 대기 CYkdTnSjvFA
-
 - [알림] firemap-video-producer ← motion 11:48: ① CC-1 3장 카드 r17 통과(같음↑ 3/3, 평균 6.2) — shot_check 막힘 0, 화면 글자 그대로라 재서명 없이 cc1props만 다시 돌리면 됨(topZ 70) ② NDX-1 점 그림 고침 끝 — 화면 글자 4개 새로 생김(0장 큰 숫자), ndx1props 다시 → lfrender text → editor 첫 서명(12/3 06:00)에 같이 · r01·r05 2차 심사는 PD 몫 · 남은 지적(대본 몫): CC-1 자막 '길게도 계산해 봤습니다'의 '도'·상품명 화면 표시(레드팀 두 차례)
+- 착수: firemap-write 12:1x 회차 12:20 — 네이버 check 12:2x '로그인 안 됨'(06:20부터, 결재함 06:37 줄 있음) → 발행 불가 · 내 칸 중 관문 안 끝난 12/2 18:40 ccetf1130·12/3 07:40 kospidec1203·12:40 mkif1203·18:40 qqqm1203 점검·짓기

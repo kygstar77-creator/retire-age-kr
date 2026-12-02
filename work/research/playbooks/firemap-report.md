@@ -44,3 +44,4 @@
 - 11/26: 맥박이 멈춰도 세션은 살아 있을 수 있다 — 끊기 전 list_sessions의 lastActivityAt부터 본다(PD 140분 '멈춤'이 12:38에 활동 중).
 - 11/30: 스크립트가 AttributeError로 죽으면 입력 파일 꼴부터 본다(runs_today 목록 사건). 회차가 정시보다 늦으면 보고 첫 줄에 이유(PC 꺼짐)를 적는다.
 - 12/1: 수익 목표 산수는 수수료율(쿠팡 기본 3%, coupang-policy.md 1-4)로 필요한 결제액까지만 확정, 클릭·구매 수는 객단가·전환율 실측이 생길 때까지 '확인 안 함'. 글당 조회 비교는 글 나이를 맞춰야 한다(11/24~30 중앙 4.5는 어린 글이라 낮음).
+- 2026-12-02: firemap_events 시각 칸은 created_at이 아니라 ts. 카페→계산기 기준선 쿼리: utm_source='cafe' session_start 기기 ∩ calc_complete 기기, bot은 props->>'bot' not in ('1','true'). 로그인 풀린 날은 cafeinflow도 '통계 응답 없음'이 된다.

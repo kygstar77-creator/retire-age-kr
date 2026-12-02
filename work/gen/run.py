@@ -1,24 +1,45 @@
 # 롱폼 생성기 — 코드 파이프라인 한 대(2026-12-02 사장님 "AI 직원들이 알아서 운영하는 건 실패. 100% 기계화, 토큰 낭비 말고").
-#   py -3.12 work/gen/run.py                         # learn → topics → plan … 막히는 단계에서 멈추고 한 줄 요약
+#   py -3.12 work/gen/run.py                         # 멈춘 편이 있으면 그 단계부터 이어 하고, 없으면 learn → optimize → topics → … → upload
+#   py -3.12 work/gen/run.py --vid <큐 videoId> --to render   # 그 주제로 렌더까지(업로드 안 함)
 #   py -3.12 work/gen/run.py --ep G-1203 --from voice  # 그 편을 voice 단계부터
-#   py -3.12 work/gen/run.py --only learn|topics|plan|script|viewer [--ep 편] [--vid 큐 videoId]
+#   py -3.12 work/gen/run.py --only learn|optimize|topics|plan|script|export|screen|voice|render|viewer|upload [--ep 편] [--vid 큐 videoId]
 #   py -3.12 work/gen/run.py --steps                 # 단계와 입력·출력 꼴만 보여 준다
-# 원칙: 단계마다 코드가 입력 파일이 있는지 보고, 기존 부품(work/*.py)을 그대로 불러 쓴다(고치지 않는다).
-#   LLM은 정해진 단계에서 좁은 질문으로만 부른다 — 1단계에서는 아직 LLM을 부르는 단계가 없다.
-# 1단계(12/2)에서 동작하는 것: learn(gen/retention.py) · topics(gen/topics.py) · viewer(work/viewer.py 있으면).
-#   plan·script(12/2 2단계): 공개 생성기 TheoremExplainAgent(MIT, gen/tea/)의 프롬프트·단계 순서를 그대로 옮긴 gen/plan.py·gen/script.py.
-#   LLM은 claude.exe 헤드리스 먼저, 실패하면 Gemini. screen은 아직 자리만.
-#   voice·render·upload는 기존 부품 호출 명령까지 적어 두되, 앞 단계 출력이 없으면 부르지 않는다.
-import datetime, json, os, subprocess, sys
+#   py -3.12 work/gen/run.py --state                 # 이어 하기 상태(state/run.json)와 Gemini 하루 한도 기록
+# 원칙: 단계마다 코드가 입력 파일이 있는지 보고, 기존 부품(work/*.py)을 그대로 불러 쓴다(lfvoice·lfrender·ytlong·ytupload는 고치지 않는다).
+#   LLM은 정해진 단계(optimize·plan·script·screen·viewer)에서만. claude.exe 헤드리스 먼저, 실패하면 Gemini(plan.llm).
+# 12/3 지휘자 지시로 바뀐 것:
+#   ① screen·render를 실제 부품에 연결 — screen = gen/screen.py make_screen(TEA 오류 루프 + Code2Video 비평) → assemble → work/video/<편>.json +
+#      src/<편>.tsx(골라 쓴 기존 컴포지션을 이름만 바꿔 옮김) + src/GenComps.tsx 등록 + lfrender.write_screen_text(편집자가 볼 화면 글자).
+#      render = voice.json 줄 길이·소리로 props를 다시 맞춘 뒤 lfrender.py render(관문·렌더 줄·렌더본 화면 관문 그대로).
+#      upload = ytlong.py gate → ytlong.py up(ytupload.service) → optimize.link. 관문은 끄거나 돌아가지 않는다(편집 서명 2개는 편집자 몫).
+#      순서: screen을 voice 앞으로(pipeline.py와 같은 순서 — 화면은 목소리 전 실측 초/글자 길이로 만들고, render에서 voice.json 길이로 다시 맞춘다).
+#   ② 되먹임 루프: learn이 retention.py로 새로 48시간 지난 편 + optimize가 배정한 생성 편을 하루 한 번 다시 재고, optimize가 collect→record로
+#      실측(30초 남은 비율·조회)을 배정된 지시문에 붙인 뒤 사후확률로 고른다(gen/optimize.py, 문턱·사전분포는 거기 출처 그대로). 다음 편 script가
+#      optimize.instruction_for로 지시문을 받는다. 이 파일은 숫자 기준을 새로 두지 않는다.
+#   ③ 한도·이어 하기: Gemini 하루 한도(429 PerDay)는 gen/gemini.py가 기록하고, 다 막히면 gemini.Exhausted — 그 단계에서 멈추고 state/run.json에
+#      다음 단계를 적어 다음 실행이 거기서 이어 간다. 받은 LLM 응답은 단계마다 파일로 남아 있어 다시 부르지 않는다(plan.cached·screen 판 파일).
+#      learn·optimize는 하루 한 번(같은 날 다시 돌면 건너뜀), 카페 STORM 조사가 같은 주제로 이미 있으면 사실표를 그대로 가져온다(STORM 호출 40번 안팎 아낌).
+import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(HERE); REPO = os.path.dirname(WORK)
+sys.path.insert(0, WORK); sys.path.insert(0, HERE)   # gen 먼저 — work/selfcheck.py(다른 파일)와 이름이 같다
 EPS = os.path.join(WORK, 'research', 'longform', 'ep')
+VID = os.path.join(WORK, 'video'); SRC = os.path.join(VID, 'src')
+UPL = os.path.join(WORK, 'research', 'longform', 'loop', 'uploads.jsonl')
+RUNSTATE = os.path.join(HERE, 'state', 'run.json')
+COMPS = os.path.join(HERE, 'state', 'comps.json')
 PY = [sys.executable]
 KST = datetime.timezone(datetime.timedelta(hours=9))
+DAILY = ('learn', 'optimize')
+import gemini
 
 
 class Stop(Exception):
     """사람 말로 된 멈춤 이유."""
+
+
+def today(): return datetime.datetime.now(KST).strftime('%Y-%m-%d')
+def now(): return datetime.datetime.now(KST).isoformat(timespec='minutes')
 
 
 def sh(args, ok=(0,)):
@@ -49,22 +70,55 @@ def need(ep, *names):
     if miss: raise Stop(f'{ep} 폴더에 {", ".join(miss)}이(가) 없음 — 앞 단계가 안 끝났다')
 
 
+def jload(p, default=None):
+    try: return json.load(open(p, encoding='utf-8'))
+    except Exception: return default
+
+
+def jsave(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + '.tmp'; json.dump(d, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, p)
+
+
+def out_of(ctx):
+    d = ctx.get('out')
+    if not d and ctx.get('vid'):   # --only·--from으로 들어와 이어 하기 기록이 없을 때: 그 주제 폴더(plan.out_dir와 같은 이름 꼴) 중 가장 늦은 것
+        old = sorted(glob.glob(os.path.join(HERE, 'out', '*_' + ctx['vid'])))
+        d = ctx['out'] = old[-1] if old else None
+    if not d or not os.path.exists(os.path.join(d, 'plan.json')): raise Stop('이 편의 gen/out 폴더(plan.json)가 없음 — plan 단계가 안 끝났다')
+    return d
+
+
 # ───────── 단계 ─────────
 def s_learn(ctx):
+    """retention.py: 공개 48시간 지난 새 편 + optimize가 지시문을 배정한 생성 편(올라간 것)을 다시 잰다 — 조회가 쌓이면 표본이 커지므로 하루 한 번."""
     code, tail = sh([os.path.join(HERE, 'retention.py')], ok=(0, 1))
-    return tail.splitlines()[-1] if tail else '잴 편 없음'
+    msg = tail.splitlines()[-1] if tail else '잴 편 없음'
+    import optimize
+    up = {json.loads(l).get('ep') for l in open(UPL, encoding='utf-8') if l.strip().startswith('{')} if os.path.exists(UPL) else set()
+    mine = [x['unit'] for x in optimize.load('longform_script')['assign'] if x['unit'] in up]
+    if mine:
+        code, tail2 = sh([os.path.join(HERE, 'retention.py')] + mine, ok=(0, 1))
+        msg += f' · 생성 편 다시 잼 {len(mine)}편: ' + (tail2.splitlines()[-1] if tail2 else '')
+    return msg
 
 
 def s_optimize(ctx):
-    """OPRO 제안 + 사후확률 판정(gen/optimize.py): learn이 잰 편 점수를 배정된 지시문에 붙이고 → P(후보>현재) ≥0.9 바꿈·≤0.1 버림 → 실측 줄이 비면 reserve·새 지시문 8개."""
-    sys.path.insert(0, HERE); import optimize
-    got, msg, new = optimize.cycle('longform_script')
-    return f"점수 {len(got)}편 모음 · {msg or '비교할 후보 없음'}" + (f" · 새 후보 {len(new[0])}개" if new else '')
+    """OPRO 제안 + 사후확률 판정(gen/optimize.py cycle): learn이 잰 편 점수를 record로 배정된 지시문에 붙이고 → P(후보>현재)로 바꿈·버림 →
+    실측 줄이 비면 reserve에서 채우고 reserve도 비면 OPRO 새 지시문."""
+    import optimize
+    try: got, msg, new = optimize.cycle('longform_script')
+    except gemini.Exhausted as e: raise Stop(f'OPRO 새 지시문: {e}')
+    S = optimize.load('longform_script')
+    cur = S['arms'][S['current']]['text'][:40] if S.get('current') else ''
+    return (f"실측 되먹임 {len(got)}편 · {msg or '비교할 후보 없음'}" + (f" · 새 후보 {len(new[0])}개" if new else '') +
+            f" · 현재 지시문 {cur!r} · 실측 줄 {len(S['candidates'])} · reserve {len(S.get('reserve') or [])}")
 
 
 def s_topics(ctx):
+    if ctx.get('vid') or ctx.get('out'): return '주제가 정해져 있음(--vid 또는 이어 하기) — 건너뜀'
     code, tail = sh([os.path.join(HERE, 'topics.py')], ok=(0, 1, 3))
-    sys.path.insert(0, HERE); import topics
+    import topics
     q = topics.load_queue(); new = [it for it in q['items'] if it.get('status') == 'new']
     if not new: raise Stop('주제 큐에 새 항목이 없음 — ' + (tail.splitlines()[-1] if tail else ''))
     ctx['topic'] = new[0]
@@ -72,26 +126,43 @@ def s_topics(ctx):
 
 
 def s_plan(ctx):
-    """TEA(TheoremExplainAgent, MIT) 기획을 옮긴 gen/plan.py: 장면 계획 → 장면별 스토리보드(동시에).
-    입력: ctx['topic'](없으면 queue.json 맨 앞 new) · rules.json 확인 규칙. 출력: gen/out/<날짜>_<videoId>/plan.json·storyboard.json·raw/."""
-    sys.path.insert(0, HERE); import plan
+    """TEA(TheoremExplainAgent, MIT) 기획을 옮긴 gen/plan.py: 장면 계획 → 장면별 스토리보드. 받은 응답은 raw/에 있어 다시 부르지 않는다.
+    입력: ctx['topic'](없으면 queue.json에서 --vid 또는 맨 앞 new). 출력: gen/out/<날짜>_<videoId>/plan.json·storyboard.json·raw/."""
+    import plan
     it = ctx.get('topic') or plan.pick(ctx.get('vid'))
-    d = plan.out_dir(it); p = plan.make_plan(it, d); plan.make_storyboards(p, d); ctx['out'] = d
-    return f"장면 {len(p['scenes'])}개: {' / '.join(s['title'] for s in p['scenes'])} → {os.path.relpath(d, REPO)}"
+    d = plan.out_dir(it); ctx['out'] = d; ctx['vid'] = it['videoId']
+    p = plan.make_plan(it, d); plan.make_storyboards(p, d)
+    return f"장면 {len(p['scenes'])}개: {' / '.join(s['title'] for s in p['scenes'])} · LLM {len(plan.CALLS)}회 → {os.path.relpath(d, REPO)}"
+
+
+def reuse_facts(d, vid):
+    """같은 주제(videoId)로 카페 STORM 조사가 이미 돈 폴더(gen/cafe/out/ff_<videoId>)가 있으면 사실표를 그대로 가져온다 —
+    storm.fill_facts는 행이 있는 facts.txt를 다시 만들지 않으므로(storm.py:133) 결과는 같고 STORM 호출(한 편 40번 안팎, cafe/llm.py 머리)만 아낀다."""
+    import fix
+    f = os.path.join(d, 'facts.txt')
+    if os.path.exists(f) and fix.fact_rows(f): return ''
+    src = os.path.join(HERE, 'cafe', 'out', f'ff_{vid}')
+    if os.path.exists(os.path.join(src, 'facts.txt')) and fix.fact_rows(os.path.join(src, 'facts.txt')):
+        shutil.copyfile(os.path.join(src, 'facts.txt'), f); return f' · 사실표는 카페 STORM 결과({os.path.relpath(src, REPO)}) 그대로'
+    rj = os.path.join(src, 'raw', 'storm_research.json')
+    if os.path.exists(rj) and not os.path.exists(os.path.join(d, 'raw', 'storm_research.json')):
+        os.makedirs(os.path.join(d, 'raw'), exist_ok=True); shutil.copyfile(rj, os.path.join(d, 'raw', 'storm_research.json'))
+        return ' · STORM 조사 응답은 카페 쪽 것을 다시 씀'
+    return ''
 
 
 def s_script(ctx):
     """TEA animation_narration을 옮긴 gen/script.py → gen/fix.py 대본 관문 재작성 루프(TEA generate_video.py:382-418, 최대 5회).
-    입력: gen/out/<편>/plan.json·storyboard.json + facts.txt(gen/fix.facts_for — 조사 단계 자리, 없으면 빈 사실표).
-    출력: 같은 폴더 script.md(lfvoice.sections 꼴) · gate.json. 5번 고쳐도 실패면 이 편은 멈춘다."""
-    sys.path.insert(0, HERE); import plan, script, fix
-    d = ctx.get('out') or ((sorted(os.path.join(plan.OUT, x) for x in os.listdir(plan.OUT)) or [None])[-1] if os.path.isdir(plan.OUT) else None)
-    if not d or not os.path.exists(os.path.join(d, 'storyboard.json')): raise Stop('gen/out에 storyboard.json이 있는 폴더가 없음 — plan 단계가 안 끝났다')
-    ctx['out'] = d
+    입력: gen/out/<편>/plan.json·storyboard.json + facts.txt(cafe/storm.fill_facts — 비면 멈춤). optimize.instruction_for가 고른 지시문을 해설 프롬프트 끝에.
+    출력: 같은 폴더 script.md(lfvoice.sections 꼴) · gate.json · opt.json(이 편에 배정된 지시문)."""
+    import plan, script, fix, optimize
+    d = out_of(ctx)
     it = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8')).get('queue_item')
-    facts = fix.facts_for(it, d)
+    note = reuse_facts(d, it.get('videoId'))
+    try: facts = fix.facts_for(it, d)
+    except gemini.Exhausted: raise
+    except RuntimeError as e: raise Stop(str(e))
     # OPRO(gen/optimize.py): 이 편에 쓸 대본 지시문 — 원문 instruction_pos="Q_end"처럼 해설 프롬프트 끝(규칙 뒤)에 붙인다.
-    import optimize
     arm, ins = optimize.instruction_for('longform_script', ctx['ep'])
     json.dump({'task': 'longform_script', 'unit': ctx['ep'], 'arm': arm, 'instruction': ins}, open(os.path.join(d, 'opt.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if ins:
@@ -99,50 +170,156 @@ def s_script(ctx):
         plan.rules_text = lambda: base() + '\n\n' + ins
     secs = script.make_script(d)
     try: v = fix.fix_loop(d, facts)
+    except gemini.Exhausted: raise
     except RuntimeError as e: raise Stop(str(e))
-    return f"script.md {len(secs)}장 · 관문 통과(고친 횟수 {v}) · LLM 호출 {len(plan.CALLS)}회 → {os.path.relpath(d, REPO)}"
+    return f"script.md {len(secs)}장 · 관문 통과(고친 횟수 {v}) · 지시문 {arm[:8]} · LLM 호출 {len(plan.CALLS)}회{note} → {os.path.relpath(d, REPO)}"
 
 
 def s_export(ctx):
     """gen/fix.export: 관문 통과 대본을 ep/<편>/script.md·tts.json(lfvoice.NEW_EP)·facts.txt로. 녹음·렌더·업로드는 안 한다."""
-    sys.path.insert(0, HERE); import fix
-    import plan
-    d = ctx.get('out') or ((sorted(os.path.join(plan.OUT, x) for x in os.listdir(plan.OUT)) or [None])[-1] if os.path.isdir(plan.OUT) else None)
-    if not d: raise Stop('gen/out 폴더 없음')
+    import fix
+    d = out_of(ctx)
     try: return fix.export(d, ep_dir(ctx['ep'])) + f" → {os.path.relpath(ep_dir(ctx['ep']), REPO)}"
     except RuntimeError as e: raise Stop(str(e))
 
 
+# ───────── 화면: 컴포지션 등록(Root.tsx는 GenComps 한 줄만 — 생성 편은 src/GenComps.tsx에 모은다) ─────────
+GEN_MARK = '// work/gen/run.py가 만듦'
+
+
+def _ident(base):
+    """기존 컴포지션 이름 꼴(Root.tsx import 줄과 같다): X1 → (X1, X1Props, x1Frames)."""
+    return base, base + 'Props', base.lower() + 'Frames'
+
+
+def write_gencomps():
+    reg = jload(COMPS, {}) or {}
+    ok = {cid: b for cid, b in sorted(reg.items()) if os.path.exists(os.path.join(SRC, cid + '.tsx')) and os.path.exists(os.path.join(VID, cid.lower() + '.json'))}
+    L = [f'{GEN_MARK} — 손으로 고치지 않는다. 생성 편 컴포지션(편마다 src/<편>.tsx + ../<편>.json, state/comps.json 목록). Root.tsx가 <GenComps />로 부른다.',
+         "import React from 'react';", "import {Composition} from 'remotion';"]
+    for cid in ok:
+        c, P, F = _ident(cid)
+        L += [f"import {{{c}, {P}, {F}}} from './{cid}';", f"import {cid.lower()}_p from '../{cid.lower()}.json';"]
+    L += ['', 'export const GenComps: React.FC = () => (', '  <>']
+    for cid in ok:
+        c, P, F = _ident(cid); v = cid.lower() + '_p'
+        L += [f'    <Composition id="{cid}" component={{{c} as unknown as React.FC<Record<string, unknown>>}} durationInFrames={{{F}({v} as unknown as {P})}} fps={{30}}',
+              f'      width={{1920}} height={{1080}} defaultProps={{{v} as unknown as Record<string, unknown>}}',
+              f'      calculateMetadata={{({{props: pp}}) => ({{durationInFrames: {F}(pp as unknown as {P})}})}} />']
+    L += ['  </>', ');', '']
+    txt = '\n'.join(L)
+    f = os.path.join(SRC, 'GenComps.tsx')
+    if not os.path.exists(f) or open(f, encoding='utf-8').read() != txt: open(f, 'w', encoding='utf-8', newline='\n').write(txt)
+    root = open(os.path.join(SRC, 'Root.tsx'), encoding='utf-8').read()
+    if '<GenComps />' not in root: raise Stop('Root.tsx에 <GenComps /> 줄이 없음 — 생성 편 컴포지션을 등록할 자리가 없다')
+    return list(ok)
+
+
+def register_comp(ep, base):
+    """골라 쓴 기존 컴포지션(base, 예 X1)의 tsx를 이름 세 개만 바꿔 src/<편>.tsx로(lfrender.comp_id·tsx_files가 이 이름을 찾는다). 남이 만든 같은 이름 파일은 덮지 않는다."""
+    import lfrender
+    cid = lfrender.comp_id(ep_dir(ep))
+    dst = os.path.join(SRC, cid + '.tsx')
+    if os.path.exists(dst) and GEN_MARK not in open(dst, encoding='utf-8').read().split('\n', 1)[0]:
+        raise Stop(f'{os.path.relpath(dst, REPO)}가 이미 있고 생성기가 만든 게 아님 — 덮지 않는다(--ep를 바꿔라)')
+    t = open(os.path.join(SRC, base + '.tsx'), encoding='utf-8').read()
+    for a, b in zip(_ident(base), _ident(cid)): t = re.sub(rf'\b{a}\b', b, t)
+    t = f'{GEN_MARK} — src/{base}.tsx를 이름({", ".join(_ident(base))} → {", ".join(_ident(cid))})만 바꿔 옮김. 손으로 고치지 않는다.\n' + t
+    if not os.path.exists(dst) or open(dst, encoding='utf-8').read() != t: open(dst, 'w', encoding='utf-8', newline='\n').write(t)
+    reg = jload(COMPS, {}) or {}; reg[cid] = base; jsave(COMPS, reg)
+    write_gencomps()
+    return cid
+
+
+def write_props(ep, P):
+    import lfrender
+    pp = lfrender.props_path(ep_dir(ep))
+    if os.path.exists(pp) and 'gen_from' not in (jload(pp, {}) or {}):
+        raise Stop(f'{os.path.relpath(pp, REPO)}가 이미 있고 생성기가 만든 게 아님 — 덮지 않는다')
+    json.dump(P, open(pp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return pp
+
+
+def _src_sig(d):
+    h = hashlib.sha1()
+    for n in ('script.md', 'facts.txt', 'storyboard.json'):
+        f = os.path.join(d, n)
+        h.update(open(f, 'rb').read() if os.path.exists(f) else b'')
+    return h.hexdigest()
+
+
+def s_screen(ctx):
+    """gen/screen.py make_screen(장면마다 TEA 생성→미리보기 렌더→오류 되먹임 5회, 통과하면 Code2Video 렌더 후 비평) → assemble → props·tsx·GenComps 등록 →
+    lfrender.write_screen_text(ep/<편>/screen_text.txt — 편집자가 보고 lfrender.py stamp). 대본·사실표·스토리보드가 바뀌면 옛 screen/은 screen_stale_<시각>/으로 옮기고 새로 만든다."""
+    import screen, lfrender
+    d = out_of(ctx); ep = ctx['ep']; E = ep_dir(ep)
+    need(ep, 'script.md')
+    sig = _src_sig(d); sd = os.path.join(d, 'screen'); sj = os.path.join(sd, 'src.json')
+    if os.path.isdir(sd) and (jload(sj, {}) or {}).get('sig') != sig:
+        old = sd + '_stale_' + datetime.datetime.now(KST).strftime('%Y%m%d%H%M'); os.replace(sd, old)
+        print(f'  대본·사실표가 바뀜 — 옛 화면은 {os.path.relpath(old, REPO)}로 옮김', flush=True)
+    os.makedirs(sd, exist_ok=True); jsave(sj, {'sig': sig, 'at': now()})
+    try: res = screen.make_screen(d, None, ep=E if os.path.exists(os.path.join(E, 'voice.json')) else None)
+    except gemini.Exhausted: raise
+    except RuntimeError as e: raise Stop(str(e))
+    bad = [r for r in res if not os.path.exists(os.path.join(sd, f"scene{r['n']}", 'succ_rendered.txt'))]
+    summ = ' · '.join(f"장면{r['n']} {r.get('comp', '')} v{r.get('final_v', '?')}{(' 멈춤: ' + r['stopped'][:80]) if r.get('stopped') else ''}"
+                      f"{(' 남은 지적 ' + str(len(r['unresolved']))) if r.get('unresolved') else ''}" for r in res)
+    if bad: raise Stop(f'화면 통과 못 한 장면 {[r["n"] for r in bad]} — {summ}')
+    base, P, ns = screen.assemble(d)
+    P['gen_from'] = {'comp': base, 'scenes': ns, 'out': os.path.relpath(d, REPO).replace(os.sep, '/'), 'sig': sig}
+    pp = write_props(ep, P); cid = register_comp(ep, base)
+    lfrender.write_screen_text(E)
+    return (f"{summ} · LLM {len(screen.CALLS)}회 → {os.path.relpath(pp, REPO)}(틀 {base}→{cid}, {sum(s['frames'] for s in P['scenes']) / 30:.0f}초, 목소리 전 길이) · "
+            f"편집자 확인 자리: {os.path.relpath(os.path.join(E, 'screen_text.txt'), REPO)}")
+
+
 def s_voice(ctx):
-    """기존 부품: py -3.12 work/lfvoice.py make <ep폴더> → voice.json, 그다음 lfvoice.py check(말 속도·음높이)·readback(받아쓰기 숫자 대조)."""
+    """기존 부품: lfvoice.py make <ep폴더>(편집 서명 script.md.edit.json 없으면 녹음 안 함 — 관문 그대로) → lfvoice.py check(말 속도·음높이)."""
     need(ctx['ep'], 'script.md', 'tts.json')
-    d = ep_dir(ctx['ep'])
+    d = ep_dir(ctx['ep']); vj = os.path.join(d, 'voice.json')
+    if os.path.exists(vj) and os.path.getmtime(vj) >= os.path.getmtime(os.path.join(d, 'script.md')): return 'voice.json 있음(대본보다 새것) — 다시 안 만듦'
     sh([os.path.join(WORK, 'lfvoice.py'), 'make', d]); sh([os.path.join(WORK, 'lfvoice.py'), 'check', d])
     return 'voice.json 만듦·check 통과'
 
 
-def s_screen(ctx):
-    """입력: ep/<편>/voice.json(+plan.json). 출력: work/video/<편 소문자, - 뺌>.json props {fps, scenes:[{kind, lines:[{text,audio,frames,cap}], frames, data}]}
-    + 컴포지션 work/video/src/<편>.tsx(Root 등록). 꼴은 h6.json과 같다."""
-    need(ctx['ep'], 'voice.json')
-    raise Stop('화면 단계는 자리만 있음(2단계)')
+def retime(P, vj):
+    """화면 props 줄(목소리 전 추정 길이·무음)을 voice.json 줄의 소리·길이로. 줄 순서·글자가 같아야 한다(screen.narration과 같은 대조)."""
+    V = [l for s in json.load(open(vj, encoding='utf-8'))['sections'] for l in s['lines']]
+    i = 0
+    for s in P['scenes']:
+        for l in s['lines']:
+            if i >= len(V) or V[i].get('text') != l['text'] or not V[i].get('audio'):
+                raise Stop(f"voice.json {i}번째 줄과 화면 줄이 다름 — 화면 {l['text'][:30]!r} / 목소리 {(V[i].get('text') if i < len(V) else '(없음)')!r:.40} — screen 다시")
+            l['audio'], l['frames'] = V[i]['audio'], V[i]['frames']; l.pop('est', None); i += 1
+        s['frames'] = sum(l['frames'] for l in s['lines'])
+    if i != len(V): raise Stop(f'voice.json 줄 {len(V)}개 중 화면에 {i}개만 있음 — screen 다시')
+    P.pop('gen_preview', None)
+    return P
 
 
 def s_render(ctx):
-    """기존 부품: work/renderlock.py(한 번에 하나) 안에서 py -3.12 work/lfrender.py render <ep폴더> → work/video/out/<편>.mp4, 이어서 lfrender.py screen."""
-    comp = ctx['ep'].replace('-', '').lower()
-    if not os.path.exists(os.path.join(WORK, 'video', comp + '.json')): raise Stop(f'props work/video/{comp}.json 없음 — 화면 단계가 안 끝났다')
-    d = ep_dir(ctx['ep'])
-    sh([os.path.join(WORK, 'lfrender.py'), 'render', d]); sh([os.path.join(WORK, 'lfrender.py'), 'screen', d])
-    return '렌더·화면 관문 통과'
+    """voice.json 길이로 props를 다시 맞추고(retime) → lfrender.py render <ep폴더>(관문: 화면 글자 편집 서명·누적 막대·로고·목소리·겹침 → renderlock 안 렌더 →
+    렌더본 화면 관문) → work/video/out/<편>.mp4."""
+    import lfrender
+    ep = ctx['ep']; E = ep_dir(ep)
+    need(ep, 'voice.json')
+    pp = lfrender.props_path(E)
+    P = jload(pp)
+    if not P or 'gen_from' not in P: raise Stop(f'props {os.path.relpath(pp, REPO)} 없음(또는 생성기 것이 아님) — screen 단계가 안 끝났다')
+    write_props(ep, retime(P, os.path.join(E, 'voice.json')))
+    register_comp(ep, P['gen_from']['comp'])
+    code, tail = sh([os.path.join(WORK, 'lfrender.py'), 'render', E], ok=(0, 1, 75))
+    if code == 75: raise Stop('렌더 줄이 바쁨(renderlock 75) — 다음 실행에서 이어 감')
+    if code: raise Stop('lfrender 관문/렌더 거부 — ' + tail.replace('\n', ' | ')[-500:])
+    return f"렌더·화면 관문 통과 → work/video/out/{lfrender.comp_id(E).lower()}.mp4"
 
 
 def s_viewer(ctx):
     v = os.path.join(WORK, 'viewer.py')
     if not os.path.exists(v): return 'viewer.py 없음 — 건너뜀(자리만)'
-    if not ctx.get('ep'): raise Stop('viewer는 편 이름(--ep)이 있어야 돈다')
     code, tail = sh([v, ctx['ep']], ok=(0, 1, 3, 75))
-    if code == 3: raise Stop('기계 시청: 제미나이 한도가 다 막힘 — 다음 회차로')
+    if code == 3: raise Stop('기계 시청: 제미나이 한도가 다 막힘 — 다음 실행에서 이어 감')
     if code == 75: raise Stop('기계 시청: 렌더 중인 영상이라 기다림')
     first = next((l for l in tail.splitlines() if 'VIEWER' in l), tail.splitlines()[-1] if tail else '')
     if '고칠 것' in first: raise Stop('기계 시청 결과 ' + first)
@@ -150,50 +327,100 @@ def s_viewer(ctx):
 
 
 def s_upload(ctx):
-    """기존 부품: py -3.12 work/ytlong.py gate <ep폴더> → 통과면 ytlong.py up <ep폴더>(meta.json 필요). 1단계에서는 gate까지만 부른다."""
+    """기존 부품 그대로: ytlong.py gate <ep폴더> → 통과면 ytlong.py up <ep폴더>(같은 관문을 다시 보고 ytupload.service로 올림, uploads.jsonl 기록)
+    → optimize.link(편 이름 ↔ videoId) — learn이 이 편을 48시간 뒤부터 재서 optimize로 되먹인다. meta.json(제목·설명·썸네일·5문항)은 이 파일이 만들지 않는다."""
     need(ctx['ep'], 'meta.json')
-    sh([os.path.join(WORK, 'ytlong.py'), 'gate', ep_dir(ctx['ep'])])
-    raise Stop('업로드 자동 연결은 2단계 — gate만 봤다')
+    E = ep_dir(ctx['ep'])
+    code, tail = sh([os.path.join(WORK, 'ytlong.py'), 'gate', E], ok=(0, 1, 2, 3))
+    if code: raise Stop('업로드 관문(ytlong gate) 거부 — ' + tail.replace('\n', ' | ')[-400:])
+    sh([os.path.join(WORK, 'ytlong.py'), 'up', E])
+    rec = [json.loads(l) for l in open(UPL, encoding='utf-8') if l.strip().startswith('{')]
+    vid = next((r['videoId'] for r in reversed(rec) if r.get('ep') == ctx['ep'] and r.get('videoId')), None)
+    if vid:
+        import optimize; optimize.link('longform_script', ctx['ep'], vid)
+    return f'업로드 끝 {vid or "(uploads.jsonl에 videoId 없음)"}'
 
 
-STEPS = [('learn', s_learn, '공개 48시간 지난 편의 지속 곡선 → 빠진 문장 → 규칙 후보'),
-         ('optimize', s_optimize, 'OPRO 대본 지시문: 점수 모으기 → 고르기 → 새 후보(gen/optimize.py)'),
+STEPS = [('learn', s_learn, '공개 48시간 지난 편 + 생성 편 지속 곡선 → 문장·규칙 후보(하루 한 번)'),
+         ('optimize', s_optimize, 'OPRO 대본 지시문: 실측 record → 사후확률 판정 → 새 후보(gen/optimize.py, 하루 한 번)'),
          ('topics', s_topics, '경쟁 아웃라이어 검색 → 주제 큐'),
          ('plan', s_plan, '기획 TEA 장면 계획·스토리보드(gen/plan.py)'),
-         ('script', s_script, '대본 TEA 해설(gen/script.py)'),
+         ('script', s_script, '대본 TEA 해설 + 관문 재작성 루프(gen/script.py·fix.py)'),
          ('export', s_export, '관문 통과 대본을 ep/<편>/로(gen/fix.py export)'),
-         ('voice', s_voice, '목소리 lfvoice'),
-         ('screen', s_screen, '화면 props(자리만)'),
-         ('render', s_render, '렌더 lfrender'),
+         ('screen', s_screen, '화면 props·컴포지션(gen/screen.py) + 화면 글자(편집 확인용)'),
+         ('voice', s_voice, '목소리 lfvoice(편집 서명 관문)'),
+         ('render', s_render, '목소리 길이로 다시 맞춤 → 렌더 lfrender(관문·렌더본 화면 관문)'),
          ('viewer', s_viewer, '완성본 기계 시청 viewer.py'),
-         ('upload', s_upload, '업로드 관문 ytlong gate')]
+         ('upload', s_upload, '업로드 ytlong gate → up(ytupload) → optimize.link')]
+NAMES = [n for n, _, _ in STEPS]
+
+
+def show_state():
+    st = jload(RUNSTATE, {}) or {}
+    print(json.dumps(st, ensure_ascii=False, indent=1))
+    import second_opinion as so, viewer
+    print('Gemini 하루 한도 기록(gen/state/gemini_quota.json):')
+    for l in gemini.status(list(dict.fromkeys(so.MODELS + viewer.MODELS))): print('  ' + l)
 
 
 def main(a):
     def opt(k):
         return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
     if '--steps' in a:
-        for n, f, d in STEPS: print(f'{n:7} {d}' + (('\n        ' + ' '.join(f.__doc__.split())) if f.__doc__ else ''))
+        for n, f, d in STEPS: print(f'{n:8} {d}' + (('\n         ' + ' '.join(f.__doc__.split())) if f.__doc__ else ''))
         return 0
-    names = [n for n, _, _ in STEPS]
-    ep = opt('--ep') or 'G-' + datetime.datetime.now(KST).strftime('%m%d')
+    if '--state' in a: show_state(); return 0
+    st = jload(RUNSTATE, {}) or {}; st.setdefault('daily', {})
+    cur = st.get('cur') or {}
+    resume = bool(cur.get('next') and not opt('--from') and not opt('--only')
+                  and (not opt('--ep') or opt('--ep') == cur.get('ep')) and (not opt('--vid') or opt('--vid') == cur.get('vid')))
+    if resume:
+        ep, vid, start = cur['ep'], cur.get('vid'), cur['next']
+        out = os.path.join(REPO, cur['out']) if cur.get('out') else None
+        print(f"이어 하기: {ep} — 지난번 {cur.get('stopped_at') or start} 단계에서 멈춤({(cur.get('reason') or '')[:120]}) → {start}부터")
+    else:
+        ep = opt('--ep') or 'G-' + datetime.datetime.now(KST).strftime('%m%d'); vid = opt('--vid'); start = opt('--from'); out = None
+        if start and cur.get('ep') == ep and cur.get('out'): out = os.path.join(REPO, cur['out']); vid = vid or cur.get('vid')
     if opt('--only'): todo = [opt('--only')]
-    else: todo = names[names.index(opt('--from')):] if opt('--from') else names
-    if opt('--to'): todo = todo[:todo.index(opt('--to')) + 1]   # 예: --from plan --to export(녹음 전까지)
-    ctx, done = {'ep': ep, 'vid': opt('--vid')}, []
+    else:
+        todo = NAMES[NAMES.index(start):] if start else list(NAMES)
+        todo = [n for n in DAILY if n not in todo] + todo            # 되먹임은 이어 하기·중간 시작이어도 하루 한 번은 돈다
+    if opt('--to'):
+        if opt('--to') not in todo: print(f'--to {opt("--to")}: 이 편은 이미 그 단계를 지났다(다음 단계 {start})'); todo = [n for n in todo if n in DAILY]
+        else: todo = todo[:todo.index(opt('--to')) + 1]
+    ctx, done = {'ep': ep, 'vid': vid, 'out': out}, []
+
+    def save_cur(nxt, stopped=None, reason=None):
+        st['cur'] = {'ep': ep, 'vid': ctx.get('vid'), 'out': os.path.relpath(ctx['out'], REPO) if ctx.get('out') else None,
+                     'next': nxt, 'stopped_at': stopped, 'reason': reason, 'at': now()}
+        jsave(RUNSTATE, st)
+
     for n in todo:
+        if n in DAILY and not opt('--only') and st['daily'].get(n) == today():
+            print(f'[{n}] 오늘({today()}) 이미 함 — 건너뜀'); continue
         f = dict((x, y) for x, y, _ in STEPS)[n]
         try: msg = f(ctx)
-        except Stop as e:
-            print(f'[{n}] 멈춤: {e}')
-            print(f'요약: {ep} — {" → ".join(done) or "시작 전"} 까지 됨, {n} 단계에서 멈춤({e})')
+        except (Stop, gemini.Exhausted) as e:
+            quota = isinstance(e, gemini.Exhausted)
+            why = ('Gemini 하루 한도 — ' if quota else '') + str(e)
+            if n in DAILY and not opt('--only'):   # 되먹임이 막혀도 편 만들기는 계속(하루 표시는 안 남겨 다음 실행이 다시 함)
+                print(f'[{n}] 멈춤(편 만들기는 계속): {why[:300]}'); continue
+            print(f'[{n}] 멈춤: {why}')
+            if n not in DAILY: save_cur(n, n, why)
+            print(f'요약: {ep} — {" → ".join(done) or "시작 전"} 까지 됨, {n} 단계에서 멈춤 · 다음 실행은 {n}부터 이어 감')
             return 2
         except Exception as e:
             print(f'[{n}] 오류: {type(e).__name__}: {str(e)[:300]}')
+            if n not in DAILY: save_cur(n, n, f'{type(e).__name__}: {str(e)[:300]}')
             print(f'요약: {ep} — {n} 단계에서 예상 못 한 오류로 멈춤')
             return 1
-        print(f'[{n}] {msg}'); done.append(n)
-    print(f'요약: {ep} — {" → ".join(done)} 모두 끝')
+        print(f'[{n}] {msg}', flush=True); done.append(n)
+        if n in DAILY: st['daily'][n] = today(); jsave(RUNSTATE, st)
+        elif n == 'upload':
+            st.setdefault('history', []).append({'ep': ep, 'vid': ctx.get('vid'), 'at': now()}); st['cur'] = {}; jsave(RUNSTATE, st)
+        else:
+            i = NAMES.index(n); save_cur(NAMES[i + 1] if i + 1 < len(NAMES) else None)
+    print(f'요약: {ep} — {" → ".join(done) or "(할 단계 없음)"} 끝' + (f" · 다음 실행은 {st['cur']['next']}부터" if (st.get('cur') or {}).get('next') else ''))
     return 0
 
 

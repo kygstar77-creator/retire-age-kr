@@ -40,7 +40,7 @@
 #   d. instruction_to_filename md5: 원문 instruction.encode("ascii") → 한국어라 "utf-8".
 #   e. 점수 범위: 0~1 비율(롱폼)은 OPRO처럼 num_score_buckets=100으로 0~100 정수 + gpt 머리말("The score ranges from 0 to 100.").
 #      범위 없는 조회 수(쇼츠·카페)는 버킷 없이(np.inf 갈래, round(score,3)) + 범위 말이 없는 text-bison 머리말 문장을 쓴다(둘 다 원문 문장).
-#   f. 최적화 LLM: gpt-3.5/4 대신 Gemini(temperature 1.0 = OPRO 값), 실패하면 claude.exe 헤드리스(plan.llm, 온도 조절 없음).
+#   f. 최적화 LLM: (12/3) Codex 헤드리스(ChatGPT 구독, gen/codexllm.py, 온도 조절 없음) 먼저 → Gemini(temperature 1.0 = OPRO 값) → claude.exe 헤드리스(plan.llm).
 import datetime, hashlib, json, os, random, re, sys, time
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(HERE)
@@ -75,6 +75,10 @@ TASKS = {
         what='카페 글 지시문(gen/cafe/ STORM 이식 쪽이 붙일 자리 — 이 파일은 함수만 제공)',
         score='카페 글 readCount, 올린 지 사흘 지난 글만(cafestudy.py FRESH_MS "사흘 안 올라온 글은 조회수가 아직 안 쌓였다")',
         buckets=INF, instruction_pos='Q_end'),
+    'shorts_layout': dict(   # 12/3 추가: 지시문이 아니라 고정 갈래(화면 배치 후보) — OPRO 단계 없음, Thompson만(layout_for)
+        what='쇼츠 화면 배치(gen/shorts/make.py LAYOUTS — OpusClip Fit/Fill·SamurAIGPT _reframe_vertical에서 베낀 후보)',
+        score='YouTube Analytics averageViewPercentage(ytanalytics.q, dims=video) ÷ 100, 공개 7일 지나고 조회 50회 이상만',
+        buckets=INF, instruction_pos=None),
 }
 
 
@@ -152,15 +156,18 @@ def link(task, unit, ext_id):
     save(task, S)
 
 
-def record(task, unit, value, source='gen'):
-    """unit에 배정된 지시문에 점수를 붙인다(같은 unit을 다시 재면 갈아 끼운다)."""
-    S = load(task)
+def record(task, unit, value, source='gen', S=None, **extra):
+    """unit에 배정된 지시문에 점수를 붙인다(같은 unit을 다시 재면 갈아 끼운다). extra = 표본 크기 등(롱폼 views — observations()가 조회 가중에 쓴다).
+    S를 넘기면 저장은 부르는 쪽이 한다(collect가 여러 편을 한 번에)."""
+    own = S is None
+    S = S or load(task)
     x = next((x for x in S['assign'] if x['unit'] == unit), None)
     if not x: return False
     arm = S['arms'][x['arm']]
     arm['scores'] = [s for s in arm['scores'] if s['unit'] != unit] + [
-        {'unit': unit, 'value': value, 'source': source, 'measured': datetime.datetime.now(KST).isoformat(timespec='minutes')}]
-    save(task, S); return True
+        dict({'unit': unit, 'value': value, 'source': source, 'measured': datetime.datetime.now(KST).isoformat(timespec='minutes')}, **extra)]
+    if own: save(task, S)
+    return True
 
 
 # ───────── 점수 모으기(실측만) ─────────
@@ -194,6 +201,8 @@ def collect(task):
     if task == 'cafe_post':
         ref = _cafe_list(); S['cafe_ref'] = list(ref.values())
     if task == 'shorts_pick': rows = _shorts_rows()
+    if task == 'shorts_layout':
+        ret = _retention(); S['ref'] = [v for v, n in ret.values() if n >= MIN_VIEWS]
     for x in S['assign']:
         extra = {}
         if task == 'longform_script':
@@ -201,14 +210,63 @@ def collect(task):
         elif task == 'shorts_pick':
             r = next((r for r in rows if (x.get('ext') and r.get('id') == x['ext']) or os.path.splitext(os.path.basename(r.get('spec') or ''))[0] == x['unit']), None)
             v = r and r.get('d7_views'); extra = {'group': r and r.get('from_long'), 'id': r and r.get('id')}
+        elif task == 'shorts_layout':
+            v, n = ret.get(x.get('ext') or '', (None, 0)); extra = {'views': n}
+            if n < MIN_VIEWS: v = None
         else: v = ref.get(str(x.get('ext')))
         if not isinstance(v, (int, float)): continue
-        arm = S['arms'][x['arm']]
-        arm['scores'] = [s for s in arm['scores'] if s['unit'] != x['unit']] + [
-            dict({'unit': x['unit'], 'value': v, 'source': 'gen', 'measured': datetime.datetime.now(KST).isoformat(timespec='minutes')}, **extra)]
+        record(task, x['unit'], v, 'gen', S, **extra)   # 실측 되먹임은 record 한 길로(12/3)
         got.append((x['unit'], v))
     save(task, S)
     return got
+
+
+def _retention():
+    """우리 쇼츠(research/cardshorts/log.jsonl id) 중 공개 7일 지난 것의 {videoId: (averageViewPercentage/100, views)} — ytanalytics.q(dims=video)."""
+    sys.path.insert(0, WORK); import ytanalytics
+    now = datetime.datetime.now(KST); ids = set()
+    for r in _shorts_rows():
+        t = r.get('publishAt') or r.get('at') or ''
+        try: d = datetime.datetime.fromisoformat(t.replace('Z', '+00:00'))
+        except ValueError: continue
+        if d.tzinfo is None: d = d.replace(tzinfo=KST)
+        if r.get('id') and (now - d).days >= 7: ids.add(r['id'])
+    out = {}
+    for row in ytanalytics.q('views,averageViewPercentage', dims='video', sort='-views', maxResults=200).get('rows', []):
+        if row[0] in ids: out[row[0]] = (row[2] / 100, row[1])
+    return out
+
+
+# ───────── shorts_layout: 고정 갈래 Thompson(12/3) ─────────
+LAYOUT_FAIL_MAX = 3   # 관문에서 연달아 3편 떨어지고 한 번도 통과 못 한 배치는 뽑기에서 뺀다(렌더 낭비 막기) — 통과가 한 번이라도 있으면 계속 뽑는다
+
+
+def layout_for(unit, layouts, exclude=()):
+    """이번 편(unit)에 쓸 화면 배치 이름. layouts = {이름: 설명}. 갈래마다 사후분포에서 한 번씩 뽑아 가장 큰 쪽(Thompson, instruction_for와 같은 법).
+    exclude = 이번 편에서 관문에 떨어진 배치 — 남은 것 중 다시 뽑고 배정을 갈아 끼운다."""
+    task = 'shorts_layout'; S = load(task)
+    for k, v in layouts.items():
+        if k not in S['arms']: S['arms'][k] = {'id': k, 'text': v, 'step': 0, 'origin': 'make.py LAYOUTS', 'scores': []}
+    x = next((x for x in S['assign'] if x['unit'] == unit), None)
+    if x and x['arm'] not in exclude: return x['arm']
+    gf = S.setdefault('gate', {})
+    pool = [k for k in layouts if k not in exclude and not (gf.get(k, {}).get('fail', 0) >= LAYOUT_FAIL_MAX and not gf.get(k, {}).get('pass'))]
+    if not pool: return None
+    rnd = random.Random(int(hashlib.md5(f'{task}|{unit}|{len(exclude)}'.encode('utf-8')).hexdigest()[:8], 16))
+    post = posteriors(task, S)
+    draw = {a: rnd.gauss(*post.get(a, (0.0, 1.0))) for a in pool}
+    arm = max(pool, key=lambda a: draw[a])
+    S['assign'] = [y for y in S['assign'] if y['unit'] != unit] + [{'unit': unit, 'arm': arm, 'at': datetime.datetime.now(KST).isoformat(timespec='minutes'),
+                                                                    'ext': None, 'excluded': list(exclude), 'thompson': {a: round(v, 4) for a, v in draw.items()}}]
+    save(task, S); return arm
+
+
+def layout_gate(unit, arm, ok, why=''):
+    """관문 결과를 배치 갈래에 적는다(통과 수·떨어진 수·마지막 이유). 떨어짐은 시청 점수가 아니다 — 사후분포에 넣지 않는다."""
+    S = load('shorts_layout'); g = S.setdefault('gate', {}).setdefault(arm, {'pass': 0, 'fail': 0})
+    if ok: g['pass'] += 1
+    else: g['fail'] += 1; g['last'] = {'unit': unit, 'why': why[:300]}
+    save('shorts_layout', S)
 
 
 # ───────── g2·g3·g4 사후분포(정규-정규 켤레) ─────────
@@ -253,6 +311,13 @@ def observations(task, S):
                 y = rel(s['value'], s.get('group')) if s.get('source') == 'gen' else None
                 if y is not None: obs[a].append((y, sb))
         return mean(ys), sb, obs, f'쇼츠 log(7일 조회)÷같은 롱폼 묶음 중앙값, {len(ys)}편 분산 {sb:.4f}'
+    if task == 'shorts_layout':
+        ref = S.get('ref') or []; sb = _var(ref)
+        if sb is None: return None
+        for a, arm in S['arms'].items():
+            for s in arm['scores']:
+                if s.get('source') == 'gen': obs[a].append((s['value'], sb))
+        return mean(ref), sb, obs, f'쇼츠 평균 시청 비율÷100, 우리 쇼츠 {len(ref)}편(7일·50회↑) 사전 평균 {mean(ref):.3f} 분산 {sb:.4f}'
     ref = [v for v in S.get('cafe_ref') or [] if v]
     if len(ref) < 2: return None
     xs = sorted(math.log(v) for v in ref); md = xs[len(xs) // 2]
@@ -362,21 +427,17 @@ CALLS = []
 
 
 def optimizer_llm(prompt, tag):
-    import urllib.request, urllib.error
     sys.path.insert(0, WORK); import second_opinion as so   # 키는 so.KEY(파일) — 출력하지 않는다
-    body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
-                       'generationConfig': {'temperature': OPTIMIZER_TEMPERATURE}}).encode()
+    sys.path.insert(0, HERE); import gemini, plan, codexllm   # 12/3: 하루 한도 모델은 건너뜀, 다 막히면 gemini.Exhausted로 멈춘다(run.py가 다음 실행에서 이어 감)
     t0 = time.time()
-    for m in so.MODELS:
-        try:
-            r = json.load(urllib.request.urlopen(urllib.request.Request(
-                f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={so.KEY}',
-                data=body, headers={'Content-Type': 'application/json'}), timeout=300))
-            t = ''.join(p.get('text', '') for p in r['candidates'][0]['content']['parts'])
-            if t.strip(): CALLS.append((tag, m, round(time.time() - t0))); return t
-        except urllib.error.HTTPError as e: print(f'  [{tag}] {m} {e.code}'); time.sleep(3)
-        except Exception as e: print(f'  [{tag}] {m} {type(e).__name__}')
-    sys.path.insert(0, HERE); import plan
+    a = codexllm.ask(prompt)   # 12/3 지휘자: Codex(ChatGPT 유료 구독) 먼저. 온도 조절은 없다(claude 갈래와 같음 — 바꾼 곳 f)
+    if a: CALLS.append((tag, 'codex', round(time.time() - t0))); return a
+    try:
+        m, r = gemini.call([{'text': prompt}], so.MODELS, {'temperature': OPTIMIZER_TEMPERATURE}, tag=tag, timeout=300)
+        t, _ = gemini.text_of(r)
+        if t.strip(): CALLS.append((tag, m, round(time.time() - t0))); return t
+    except gemini.Exhausted: raise
+    except RuntimeError as e: print(f'  [{tag}] {str(e)[:120]}')
     t = plan.llm(prompt, tag); CALLS.append((tag, 'claude', round(time.time() - t0))); return t
 
 
@@ -531,6 +592,8 @@ if __name__ == '__main__':
             if os.path.exists(path(t)): status(t)
             else: print(f'[{t}] 아직 기록 없음')
     elif cmd == 'collect': print(collect(a[1]))
+    elif cmd == 'record_layout':   # 올린 뒤: link + collect(공개 7일 뒤 실제 평균 시청 비율로 사후 갱신). py -3.12 work/gen/optimize.py record_layout <unit> <videoId>
+        link('shorts_layout', a[1], a[2]); print(collect('shorts_layout')); status('shorts_layout')
     elif cmd == 'step':
         new, skipped, pairs, f = step(a[1])
         print(f'새 지시문 {len(new)}개 · 건너뜀 {len(skipped)} · 메타 프롬프트 지시문 {len(pairs)}개 → work/gen/opro/{f}')

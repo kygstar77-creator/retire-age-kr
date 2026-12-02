@@ -35,15 +35,24 @@ CALLS = []
 # flash 한도(429)가 다 막히면 lite로 한 번 더 — second_opinion.py:11 'lite는 flash 한도(429) 때 예비'(admin 10-01)와 같은 순서
 LITE = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
 
-def ask(parts, **kw):
-    import viewer   # 키는 viewer.KEY(파일에서 읽음) — 출력하지 않는다. viewer.py는 고치지 않고 이 실행 안에서만 모델 목록을 바꿔 부른다
-    try: return viewer.ask(parts, **kw)
-    except viewer.AllBlocked as e:
-        print(f'  flash 모두 막힘 → lite 예비({", ".join(LITE)}) · {str(e)[:80]}', flush=True)
-        keep = viewer.MODELS
-        try:
-            viewer.MODELS = LITE; return viewer.ask(parts, **kw)
-        finally: viewer.MODELS = keep
+def ask(parts, res=None, max_out=32000):
+    """viewer.ask와 같은 요청(생성 설정·영상 사이 65초·모델 차례 = viewer.MODELS 다음 LITE)을 gen/gemini.call로 — 12/3: 하루 한도(429 PerDay)로
+    막힌 모델은 다시 두드리지 않고, 다 막히면 gemini.Exhausted로 이 단계를 멈춘다(run.py가 다음 실행에서 이어 감). viewer.py는 고치지 않는다."""
+    import viewer, gemini, codexllm
+    t0 = time.time()
+    if not any('file_data' in p or 'inline_data' in p for p in parts):   # 12/3 지휘자: 글만 있는 부르기는 Codex(ChatGPT 유료 구독) 먼저 — 영상은 Codex가 못 봐 Gemini로
+        a = codexllm.ask(chr(10).join(p['text'] for p in parts if 'text' in p))
+        if a: return 'codex', a, {}, round(time.time() - t0), 'STOP'
+    if any('file_data' in p for p in parts):   # viewer.ask 그대로: 영상 부르기 사이 65초(분당 토큰 429)
+        gap = time.time() - viewer.LAST_VIDEO[0]
+        if gap < 65: time.sleep(65 - gap)
+        viewer.LAST_VIDEO[0] = time.time()
+    gc = {'maxOutputTokens': max_out, 'temperature': 0.4}
+    if res: gc['mediaResolution'] = res
+    m, r = gemini.call(parts, list(dict.fromkeys(viewer.MODELS + LITE)), gc, tag='screen', timeout=1200)
+    txt, fin = gemini.text_of(r)
+    if not txt.strip(): raise RuntimeError(f'{m} 빈 답 {fin}')
+    return m, txt, r.get('usageMetadata', {}), round(time.time() - t0), fin
 
 def llm(parts, tag):
     if isinstance(parts, str): parts = [{'text': parts}]
@@ -360,14 +369,18 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
                             scene_implementation=impl, lines='\n'.join(f'{i}: {l["text"]}' for i, l in enumerate(lines)),
                             docs=docs, kinds=', '.join(kinds), colors=', '.join(colors(c)), facts='| 원문 | 원값 | 출처 |\n' + facts_text(facts))
     v = 0; f0 = os.path.join(code_dir, f'scene{n}_v0.json')
-    if os.path.exists(f0): code = open(f0, encoding='utf-8').read()
+    # 12/3 이어 하기: 한도로 멈춘 실행이 남긴 가장 늦은 판부터 다시 본다(v0부터 다시 보면 같은 오류에 고치기 호출을 또 쓴다). TEA generate_video.py:568 이어 하기의 판 단위판
+    have = [int(m.group(1)) for m in (re.fullmatch(rf'scene{n}_v(\d+)\.json', x) for x in os.listdir(code_dir)) if m]
+    if have and max(have) > 0:
+        v = max(have); code = open(os.path.join(code_dir, f'scene{n}_v{v}.json'), encoding='utf-8').read()
+    elif os.path.exists(f0): code = open(f0, encoding='utf-8').read()
     else:
         txt = llm(gen, f'screen{n}_v0'); open(os.path.join(code_dir, f'scene{n}_v0_init_log.txt'), 'w', encoding='utf-8').write(txt)
         try: code = json.dumps(extract_json(txt), ensure_ascii=False, indent=1)
         except Exception as e: code = txt
         open(f0, 'w', encoding='utf-8').write(code)
     rec = {'n': n, 'comp': cid, 'missing_kinds': missing, 'versions': []}
-    vrounds = 0
+    vrounds = len([x for x in os.listdir(code_dir) if x.endswith('_vfix_log.txt')])   # 12/3 이어 하기: 이미 한 렌더 후 비평 횟수
     while True:   # TEA generate_video.py:383 'while True: # Retry loop controlled by break statements'
         err = None
         try: items = json.loads(code)

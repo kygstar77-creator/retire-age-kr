@@ -1,5 +1,6 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {GenComps} from './GenComps';   // work/gen/run.py 생성 편 컴포지션(src/GenComps.tsx — 생성기가 만든다)
 import {Weekly, WeeklyProps} from './Weekly';
 import props from '../props.json';
 import {Tour, TourProps, totalFrames, FPS} from './Tour';
@@ -239,6 +240,7 @@ export const Root: React.FC = () => {
       width={1080} height={1920} defaultProps={m1s as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: m1sFrames(pp as unknown as M1SProps)})} />
     <Composition id="MotionKit" component={MotionKit} durationInFrames={360} fps={30} width={1920} height={1080} />
+    <GenComps />
     </>
   );
 };

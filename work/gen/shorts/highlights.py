@@ -67,7 +67,13 @@ def gemini_llm(prompt: str) -> str:
     import urllib.request, urllib.error
     here = os.path.dirname(os.path.abspath(__file__)); work = os.path.dirname(os.path.dirname(here))
     sys.path.insert(0, work); import second_opinion as so
-    body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
+    sys.path.insert(0, os.path.dirname(here)); import codexllm   # 12/3: Codex(ChatGPT 유료 구독) 먼저 — Gemini 하루 한도 회피
+    t = codexllm.ask(prompt + '\n\nRespond with the JSON only (no code fences, no prose).')
+    if t:
+        t = t.strip()
+        if t.startswith('```'): t = t.split('\n', 1)[1].rsplit('```', 1)[0]
+        CALLS.append('codex'); return t
+    body =json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'temperature': 0.2, 'responseMimeType': 'application/json', 'maxOutputTokens': 8192}}).encode()
     for m in so.MODELS:
         try:

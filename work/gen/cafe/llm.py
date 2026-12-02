@@ -29,29 +29,30 @@ def _claude(prompt):
 
 def _gemini(parts, tag):
     sys.path.insert(0, WORK); import second_opinion as so
-    body = json.dumps({'contents': [{'parts': parts}]}).encode()
+    if os.path.dirname(HERE) not in sys.path: sys.path.append(os.path.dirname(HERE))   # 뒤에 붙인다 — gen/run.py가 cafe/run.py를 가리지 않게
+    import gemini   # 12/3: 하루 한도(429 PerDay) 모델은 건너뜀, 다 막히면 gemini.Exhausted(쉬며 다시 돌지 않는다)
     for rnd in range(4):
         if rnd: time.sleep(20 * rnd)
         order = _GOOD[-1:] + [m for m in so.MODELS if m not in _GOOD[-1:]]
-        for m in order:
-            try:
-                r = json.load(urllib.request.urlopen(urllib.request.Request(
-                    f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={so.KEY}',
-                    data=body, headers={'Content-Type': 'application/json'}), timeout=300))
-                t = ''.join(p.get('text', '') for p in r['candidates'][0]['content']['parts'])
-                if t.strip():
-                    with _LOCK:
-                        if not _GOOD or _GOOD[-1] != m: _GOOD.append(m)
-                    return t, m
-            except urllib.error.HTTPError as e:
-                if e.code not in (429, 503, 500): print(f'  [{tag}] {m} {e.code}')
-            except Exception as e:
-                print(f'  [{tag}] {m} {str(e)[:80]}')
+        try: m, r = gemini.call(parts, order, tag=tag, timeout=300)
+        except gemini.Exhausted: raise
+        except RuntimeError as e: print(f'  [{tag}] {str(e)[:120]}'); continue
+        t, _ = gemini.text_of(r)
+        if t.strip():
+            with _LOCK:
+                if not _GOOD or _GOOD[-1] != m: _GOOD.append(m)
+            return t, m
     raise RuntimeError(f'{tag}: claude·Gemini 모두 실패')
 
 
 def llm(prompt, tag, images=()):
     t0 = time.time()
+    gen = os.path.dirname(HERE)
+    if gen not in sys.path: sys.path.append(gen)   # 뒤에 붙인다(위 _gemini와 같은 이유)
+    import codexllm   # 12/3: Codex(ChatGPT 유료 구독) 먼저, 그림도 -i로 같이 보낸다
+    out = codexllm.ask(prompt, images)
+    if out:
+        CALLS.append((tag, 'codex', round(time.time() - t0))); return out
     if not images:
         out = _claude(prompt)
         if out:

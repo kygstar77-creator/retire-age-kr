@@ -24,7 +24,11 @@ def claude_exe():
 
 
 def llm(prompt, tag):
-    t0 = time.time(); exe = None if (CLAUDE_DEAD or os.environ.get('GEN_LLM') == 'gemini') else claude_exe()   # GEN_LLM=gemini: claude 로그인 만료 동안 Gemini만(12/2 지휘자)
+    t0 = time.time()
+    sys.path.insert(0, HERE); import codexllm   # 12/3: Codex(ChatGPT 유료 구독) 먼저 — 무료 Gemini 하루 한도에 안 묶이게
+    a = codexllm.ask(prompt)
+    if a: CALLS.append((tag, 'codex', round(time.time() - t0))); return a
+    exe =None if (CLAUDE_DEAD or os.environ.get('GEN_LLM') == 'gemini') else claude_exe()   # GEN_LLM=gemini: claude 로그인 만료 동안 Gemini만(12/2 지휘자)
     if exe:
         try:
             # 빈 임시 폴더에서 돌린다 — 저장소 CLAUDE.md·메모리를 읽혀 토큰을 쓰지 않게
@@ -38,20 +42,15 @@ def llm(prompt, tag):
             print(f'  [{tag}] claude 실패(코드 {r.returncode}): {msg[:160]} — Gemini로')
         except Exception as e:
             print(f'  [{tag}] claude 실패: {type(e).__name__} {str(e)[:120]} — Gemini로')
-    import urllib.request, urllib.error
     sys.path.insert(0, WORK); import second_opinion as so   # 키는 so.KEY(파일에서 읽음) — 출력하지 않는다
-    body = json.dumps({'contents': [{'parts': [{'text': prompt}]}]}).encode()
-    for rnd in range(3):   # 동시 호출이면 429·503이 몰린다(12/2 시험) — 모델 한 바퀴 실패 시 쉬고 두 번 더
+    sys.path.insert(0, HERE); import gemini   # 12/3: 하루 한도(429 PerDay)로 막힌 모델은 건너뛰고, 다 막히면 gemini.Exhausted — run.py가 이 단계에서 멈추고 다음 실행에서 이어 간다
+    for rnd in range(3):   # 동시 호출이면 429(분당)·503이 몰린다(12/2 시험) — 모델 한 바퀴 실패 시 쉬고 두 번 더. 하루 한도면 쉬지 않고 바로 Exhausted
       if rnd: time.sleep(30 * rnd)
-      for m in so.MODELS:
-        try:
-            r = json.load(urllib.request.urlopen(urllib.request.Request(
-                f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={so.KEY}',
-                data=body, headers={'Content-Type': 'application/json'}), timeout=600))
-            t = ''.join(p.get('text', '') for p in r['candidates'][0]['content']['parts'])
-            if t.strip(): CALLS.append((tag, m, round(time.time() - t0))); return t
-        except urllib.error.HTTPError as e: print(f'  [{tag}] {m} {e.code}'); time.sleep(5)
-        except Exception as e: print(f'  [{tag}] {m} {str(e)[:100]}')
+      try: m, r = gemini.call([{'text': prompt}], so.MODELS, tag=tag)
+      except gemini.Exhausted: raise
+      except RuntimeError as e: print(f'  [{tag}] {e}'); continue
+      t, _ = gemini.text_of(r)
+      if t.strip(): CALLS.append((tag, m, round(time.time() - t0))); return t
     raise RuntimeError(f'{tag}: claude·Gemini 모두 실패')
 
 

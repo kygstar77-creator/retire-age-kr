@@ -19,14 +19,19 @@ FACTS_HEAD = '# 대조\n대본 말 값 · 정확한 값은 대본 [자막] 줄�
 
 def facts_for(it, d):
     """사실표 경로. 채우는 조사 단계는 다른 직원이 work/gen/cafe/에 STORM을 옮기는 중 — 그 모듈의 fill_facts(item, out_dir) -> facts.txt 경로를 부를 자리.
-    모듈이 없으면 빈 사실표(머리만)를 둔다 → 숫자·인물 발언 문장은 전부 재작성 루프가 지운다(지휘자 12/2 지시 2: 사실표가 비면 숫자 없이)."""
+    사실표가 비면(모듈 없음 포함) 대본을 만들지 않고 멈춘다 — gate.json ok=false '사실표 없음 — 조사 단계 필요'.
+    (12/2 지휘자 정정: 처음엔 '비면 숫자 없이 쓰라'였으나, 그렇게 나온 G-1202가 관문은 넘고 사람 눈에서 떨어졌다 — 근거 없는 단정·권유·예고.)"""
     f = os.path.join(d, 'facts.txt')
     try:
         from cafe import storm   # 자리만 — 아직 없음(12/2)
-        return storm.fill_facts(it, d)
+        f = storm.fill_facts(it, d)
     except ImportError:
         if not os.path.exists(f): open(f, 'w', encoding='utf-8').write(FACTS_HEAD)
-        return f
+    if not fact_rows(f):
+        why = '사실표 없음 — 조사 단계 필요'
+        json.dump({'ok': False, 'error': why}, open(os.path.join(d, 'gate.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        raise RuntimeError(why)
+    return f
 
 
 def fact_rows(facts):
@@ -71,6 +76,9 @@ def checks(md, facts):
         if bad37 or not first.rstrip().endswith('?'):
             out.append(('C-37 롱폼 첫 문장 (criteria/registry.md 267행)', f'{i}줄 첫 문장: {first}\n  C-37: 인사 금지("안녕하세요, 파이어맵입니다") — 첫 문장은 질문 또는 시청자 조건.'
                         + (f' 인사 말: {", ".join(bad37)}' if bad37 else ' 지금 첫 문장은 질문이 아니다.')))
+    # 권유 검사는 넣지 않았다(12/2 지휘자 지시 2 검토): editgate.disclaim_check(editgate.py 234행)는 권유 문장을 잡지 않고, 상품 말(editgate.PRODUCT)이 있으면
+    #   '권유 아님' 줄(disclaim.line)을 요구할 뿐이다. 롱폼은 그 줄을 설명란에 둔다(disclaim.py 머리 10/14 — 영상 끝 면책 A23을 뺀 대신) — 대본에 부르면
+    #   면책 한 줄만 붙고 '비중을 늘릴 기회' 같은 문장은 그대로 남는다. aitell.assert_check(보장 9개 말)도 G-1202에서 0건. 권유 문장 검사는 기존 코드에 없다.
     # ④ 인물 발언 — 사실표 '원문' 칸 글이 그 문장에 없으면 사실표에 없는 발언(지휘자 12/2 지시 2)
     src = [r[0] for r in fact_rows(facts) if len(r[0]) >= 4]
     at = [(i, l) for i, l in speech_lines(md) if ATTR.search(l) and not any(s in l for s in src)]

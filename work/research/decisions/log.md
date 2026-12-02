@@ -5064,3 +5064,6 @@
 2026-12-02 22:25 · firemap-video-producer · CC-1 8:2 다시 받고 렌더 2차·디에서(--chirp)·음량 맞춤, 올릴 파일을 out/cc1_ds.mp4로 · 이유: readback 합의 오독('센'→'쓴')·쉿소리 -11.6dB·음량 -19.7 LUFS로 관문 막힘
 2026-12-02 22:25 · firemap-video-producer · CC-1 publishAt 2026-12-06 11:30, bench_check 통과, 예약은 12/5 올리기 전 확인 뒤 · 이유: 확인은 공개 1일 안이어야 함(ytlong gate)
 2026-12-02 22:25 · firemap-video-producer · CC-1 쇼츠 spec 3개(cc1s_yield·monthly·since_list), 세금 단독 클립 없음 · 이유: 주제 범위 11/19(배당·지수·부동산만)
+2026-12-02 22:29 · firemap-video-producer · CC-1 손 안 댐(18:1x 회차 생존, deess 중) · 한 편 한 회차 규칙
+2026-12-02 22:29 · firemap-video-producer · NDG-1 쇼츠 3편 spec·reserve 등록(관문 전)·ndg1s_wolgye compete 7편 · 쇼츠 비축 실사용 0/2, 12/7 19:20부터 빈 칸
+2026-12-02 22:29 · firemap-video-producer · vidIQ 크레딧 0 → 경쟁 검색은 유튜브 Data API(csearch.py) · 유료 충전 없이 무료 대안

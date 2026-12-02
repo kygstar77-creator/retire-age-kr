@@ -1,0 +1,18 @@
+AgentWrite (LongWriter) — THUDM, Apache-2.0 (같은 폴더 LICENSE = 저장소 LICENSE.txt 원문)
+논문: Bai et al., "LongWriter: Unleashing 10,000+ Word Generation from Long Context LLMs", ICLR 2025 (arXiv 2408.07055). 순차 작성 품질 91.6, 병렬 88.9(표 2, survey-text-1202.md #5)
+저장소: https://github.com/THUDM/LongWriter (main). 읽은 날 2026-12-03 WebFetch. 커밋 해시 확인 안 함.
+옮긴 것: agentwrite/prompts/write.txt 전문(영어 원문은 아래, 한국어 판은 work/gen/cafe/storm_ko.py KO['AgentWrite']).
+  계획(plan.txt) 자리는 STORM 개요(§3.3)가 맡고, 절마다 '이미 쓴 글 전체'를 넣어 차례로 쓴다(병렬 → 순차).
+--- write.txt 원문 ---
+You are an excellent writing assistant. I will give you an original writing instruction and my planned writing steps. I will also provide you with the text I have already written. Please help me continue writing the next paragraph based on the writing instruction, writing steps, and the already written text.
+
+Writing instruction:
+$INST$
+
+Writing steps:
+$PLAN$
+
+Already written text:
+$TEXT$
+
+Please integrate the original writing instruction, writing steps, and the already written text, and now continue writing $STEP$. If needed, you can add a small subtitle at the beginning. Remember to only output the paragraph you write, without repeating the already written text. As this is an ongoing work, omit open-ended conclusions or other rhetorical hooks.

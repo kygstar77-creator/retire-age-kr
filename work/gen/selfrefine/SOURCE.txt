@@ -1,0 +1,16 @@
+Self-Refine: Iterative Refinement with Self-Feedback
+논문: Madaan et al., NeurIPS 2023, arXiv 2303.17651 (https://arxiv.org/abs/2303.17651) — PDF 원문 2026-12-03 읽음
+코드: https://github.com/madaan/self-refine — LICENSE(Apache-2.0)는 raw.githubusercontent.com/madaan/self-refine/main/LICENSE에서 2026-12-03 그대로 받음, 커밋 해시 확인 안 함
+
+옮긴 것(방법만 — 원 프롬프트는 과제별 영어 few-shot 예시 묶음이라 한국어 카페 글에 맞지 않아 옮기지 않음):
+- §2 Algorithm 1: 생성 → FEEDBACK → stop 판정 → REFINE 되풀이
+- §3.1 "up to a maximum of 4 iterations" → 그대로 4회, 관문 통과하면 멈춤
+- §4 표 2: Self-Refine 피드백 / 일반 피드백 / 피드백 없음 = 코드 최적화 27.5/26.0/24.8, 감정 뒤집기 43.2/31.2/0, 약어 56.4/54.0/48.0
+  → 피드백은 구체적이어야 한다: 기존 관문(work/aitell.py·readcheck)이 낸 걸린 말·문장을 그대로 피드백으로 씀
+
+원문과 다른 점(내 판단, 출처 없음):
+- 피드백을 모델이 아니라 기존 관문 코드가 낸다. stop = 그 관문 통과
+- 이전 회차 출력·피드백을 프롬프트에 붙이지 않는다(호출 길이)
+- 회차가 끝나면 걸린 관문 수·AI 티 점수가 가장 낮았던 판으로 되돌린다
+- 고친 뒤 숫자가 공식 원문에 없는 줄은 코드로 뺀다(SAFE 검증 유지)
+- REFINE 지시문(work/gen/cafe/pack.py REFINE)은 내가 쓴 한국어 — 원문 번역 아님

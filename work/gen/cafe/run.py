@@ -1,0 +1,103 @@
+# 카페 정보글 생성기 — 주제 한 줄 → 묶음. STORM(§3.1~3.4·다듬기) + SAFE·RARR 검증 + AgentWrite 순차 작성.
+#   py -3.12 work/gen/cafe/run.py --topic "삼성전자 배당금" --item samdiv_storm1205 --slot "2026-12-05 07" --dart 00126380 --name 삼성전자 --from 2018
+#   [--us SCHD] [--query 검색어] [--board 배당주] [--out work/gen/cafe/out]
+# 단계 순서: engine.py run() 390·401·419·439행(조사 → 개요 → 글 → 다듬기) 뒤에 검증(verify.py) → 묶음(pack.py) → 관문(gates.py).
+# 단계마다 out/<item>/raw/*.json에 남기고, 다시 돌리면 남은 단계만 한다(plan.py cached와 같은 방식).
+# 묶음은 work/research가 아니라 out/<item>/pkg — 발행 회차·같은 날 검사(aitell._day_pkgs: slots.json의 research/<글>)가 줍지 않게(시험 묶음).
+import argparse, json, os, re, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE); sys.path.insert(0, WORK)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import llm as L
+import storm, storm_ko as K, verify as V, pack as P, gates as G
+
+
+def cached(d, name, make):
+    f = os.path.join(d, 'raw', name)
+    if os.path.exists(f): return json.load(open(f, encoding='utf-8'))
+    v = make(); json.dump(v, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return v
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--topic', required=True); ap.add_argument('--item', required=True); ap.add_argument('--slot', required=True)
+    ap.add_argument('--query'); ap.add_argument('--board', default='배당주'); ap.add_argument('--out', default=os.path.join(HERE, 'out'))
+    ap.add_argument('--dart'); ap.add_argument('--name'); ap.add_argument('--from', dest='first', type=int, default=2018); ap.add_argument('--us')
+    ap.add_argument('--calc', default='https://firemap.kr/dividend?utm_source=cafe&utm_medium=post&utm_campaign={item}')
+    a = ap.parse_args()
+    t0 = time.time(); d = os.path.join(a.out, a.item); pkg = os.path.join(d, 'pkg'); os.makedirs(os.path.join(d, 'raw'), exist_ok=True)
+    item = {'topic': a.topic, 'query': a.query or a.topic}
+    if a.dart: item['dart'] = (a.dart, a.name or a.topic.split()[0], a.first)
+    if a.us: item['us'] = a.us
+    print('① 조사(STORM §3.1·3.2)'); official, convs, related = storm.research(item, d)
+    print('   관점', len(convs), '· 대화', sum(len(t) for _, t in convs), '턴 · 공식 문서', len(official.docs))
+    facts = storm.fill_facts(item, d); print('   사실표', facts)
+    print('② 개요(§3.3)'); draft_o, outl = cached(d, 'outline.json', lambda: list(K.outline(a.topic, convs)))
+    tab = K.info_table(convs)
+    for doc in official.docs:   # 공식 문서는 대화에 안 나왔어도 정보표에 넣는다(retrieve가 '계산' 문서를 늘 앞에 둔다)
+        if not any(x['url'] == doc['url'] and x['title'] == doc['title'] for x in tab): tab.append(doc)
+    print('③ 절 쓰기(§3.4 + AgentWrite 순차)'); secs = cached(d, 'sections.json', lambda: K.write_sections(a.topic, outl, tab))
+    print('④ 다듬기(첫머리)'); lead, _ = cached(d, 'polish.json', lambda: list(K.polish(a.topic, secs)))
+    print('⑤ 검증(SAFE·RARR)')
+    cafe_secs = P.sections_to_cafe(secs)[:4]
+    full = K.remove_citations(lead) + '\n\n' + '\n\n'.join(cafe_secs)
+    vf = os.path.join(d, 'verify.json')
+    def do_verify():
+        txt, rows = V.verify(full, official, vf); return {'text': txt, 'rows': rows}
+    vv = cached(d, 'verified.json', do_verify)
+    parts = [p.strip() for p in vv['text'].split('\n## ')]
+    lead_v, secs_v = parts[0], ['## ' + p for p in parts[1:] if len(p.split('\n', 1)) > 1 and len(p.split('\n', 1)[1].strip()) > 40]
+    print('   사실', len(vv['rows']), '· 뺌·고침', sum(1 for r in vv['rows'] if r['조치'] not in ('유지',)))
+    print('⑥ 묶음')
+    body = vv['text']
+    title_c, _ = P.ask_lines('\n'.join([f'주제: {a.topic}', '글:', body[:3000], '',
+                                        '네이버 카페 정보글 제목 후보 5개를 한 줄에 하나씩. 30자 이내, 물음표는 0~1개, 숫자는 글에 있는 값만. 과장·단정(무조건·반드시·확정) 금지.']), 'title', official)
+    # 12/3 첫 시험: '실수령'이 든 제목을 editgate.calc_check가 연봉 계산기 주제로 읽었다 → 배당 계산기 말고 다른 계산기 꼴은 거른다
+    import editgate
+    other = [pt for pt, ph in editgate.CALC if ph != 'dividend']
+    title = next((t.strip('"\' ') for t in title_c if len(t) <= 30 and not any(re.search(pt, t) for pt in other)), a.topic)
+    summ, sdrop = P.ask_lines('\n'.join(['글:', body, '', '글 끝 "한눈에 정리" 4~6줄. 줄마다 한 가지, 글에 있는 사실만. ' + K.ADD_NUM]), 'summary', official, 6)
+    imgs = P.images(pkg, official, item.get('dart', ('', a.topic))[1])
+    s = getattr(official, 'series', {}) or {}
+    if item.get('dart') and s:
+        y = max(s); basis = f"DART {s[y][3]}(결산 기준일 {s[y][6]}) {P.TODAY} 조회"
+        src_line = f"{item['dart'][1]} 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)"
+    else:
+        basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({d0['title'].split('(')[-1].rstrip(')') for d0 in official.docs}))
+    P.write_pkg(pkg, title, lead_v, secs_v, summ, imgs, a.board, a.slot, (a.calc.format(item=a.item) if any(re.search(pt, title) for pt, ph in editgate.CALC if ph == 'dividend') else ''), src_line, basis)
+    # 표지: 주제어 = 주제 앞 두 낱말, 숫자 줄 = 마지막 해 1주 배당금(공식 원문 값)
+    w = a.topic.split()
+    num = (f"{max(s)}년 1주 {s[max(s)][0]}원" if item.get('dart') and s else '')
+    rc, msg = P.cover(pkg, '/'.join([w[0], ' '.join(w[1:]) or w[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
+    print('   표지', rc, msg.strip().splitlines()[-1] if msg.strip() else '')
+    if rc == 0: print('   표지 확인', P.cover_review(pkg))
+    comps = P.competitors(a.topic, item['query'], related)
+    P.bench(d, pkg, comps, title, ['00.png'] + imgs)
+    prem = next((l for l in official.docs[-1]['snippets'][0].split('\n')[1:3]), '공식 원문 값으로만 썼다')
+    P.compare(d, comps, body, f'공식 원문 값만 씀(facts.txt · {prem[:60]})')
+    P.research_md(d, item, official, convs, facts, P.kwvol(a.topic), vv['rows'])
+    P.understand(d, title, open(os.path.join(pkg, 'c00.txt'), encoding='utf-8').read() + '\n'.join(
+        open(os.path.join(pkg, f), encoding='utf-8').read() for f in sorted(os.listdir(pkg)) if f[:1] == 'c' and f.endswith('.txt') and f != 'c00.txt'))
+    print('⑦ 관문(기존 코드 그대로)')
+    res = G.run(pkg)
+    for name, bad in res: print(('   통과 ' if not bad else '   걸림 ') + name + ('' if not bad else ' — ' + ' / '.join(str(b)[:160] for b in bad)))
+    import aitell, shutil
+    def bad_n(r):   # 비교 기준: 걸린 관문 수, 같으면 AI 티 점수 + readcheck 지적 줄 수(aitell 걸림은 말 한 줄이라 줄 수만으론 나아짐이 안 보임)
+        return (sum(1 for n, b in r if b and n.startswith(('aitell', 'readcheck'))),
+                aitell.score(aitell.pkg_text(pkg)[0])[0] + sum(len(b) for n, b in r if n.startswith('readcheck')))
+    best = (bad_n(res), res); snap = os.path.join(d, 'raw', 'pkg_best'); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
+    for rnd in range(4):   # Self-Refine(§3.1 최대 4회)(pack.refine) — 글로 고칠 수 있는 관문(aitell·readcheck)만. 사진·조사 칸 걸림은 그대로 보고
+        fb = [str(b) for name, bad in res if name.startswith(('aitell', 'readcheck')) for b in bad]
+        if not fb: break
+        hits = aitell.score(aitell.pkg_text(pkg)[0])[1]
+        print(f'⑧ 고치기 {rnd + 1}회(Self-Refine) 지적 {len(fb) + len(hits)} · 고친 조각', P.refine(pkg, '\n'.join(fb + [str(h) for h in hits]), official))
+        res = G.run(pkg)
+        for name, bad in res: print(('   통과 ' if not bad else '   걸림 ') + name + ('' if not bad else ' — ' + ' / '.join(str(b)[:160] for b in bad)))
+        if bad_n(res) < best[0]: best = (bad_n(res), res); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
+    if bad_n(res) > best[0]:   # 고치다 나빠지면(12/3: AI 티 13.8 → 20.5) 가장 나았던 판으로 되돌린다 — 원문에 없는 장치
+        print('   가장 나았던 판으로 되돌림'); shutil.rmtree(pkg); shutil.copytree(snap, pkg); res = G.run(pkg)
+    print(f'관문 {len(res)}개 중 걸림 {sum(1 for _, b in res if b)} · LLM 호출 {len(L.CALLS)} · claude 막힘: {L._DEAD[:1] or "없음"} · {round(time.time() - t0)}초')
+    json.dump({'gates': res, 'calls': L.CALLS}, open(os.path.join(d, 'raw', 'run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+if __name__ == '__main__': main()

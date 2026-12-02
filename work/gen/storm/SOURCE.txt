@@ -1,0 +1,36 @@
+STORM — Stanford OVAL, MIT License (원문 LICENSE 이 폴더에 그대로)
+논문: Yijia Shao, Yucheng Jiang, Theodore A. Kanell, Peter Xu, Omar Khattab, Monica S. Lam,
+      "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", NAACL 2024 (arXiv 2402.14207)
+      §3.1 Perspective-Guided Question Asking · §3.2 Simulating Conversations · §3.3 Creating the Article Outline · §3.4 Writing the Full-Length Article
+      §4.4 STORM Implementation(논문 실험은 N=M=5) · 부록 B 의사 코드(Algorithm 1 1행: 기본 관점 p0 'basic fact writer')
+저장소: https://github.com/stanford-oval/storm (main 브랜치)
+읽은 날: 2026-12-02 — raw.githubusercontent.com 원문을 WebFetch로 읽어 옮김(내려받기·설치·실행 안 함).
+커밋 해시: 확인 안 함(api.github.com이 WebFetch에 403). 줄 번호는 WebFetch가 센 값이라 ±1~2 어긋날 수 있음(확인 안 함 — 원 파일과 대조 못 함).
+
+옮긴 것(영어 원문은 signatures.py에 출처 줄과 함께, 한국어 판은 work/gen/cafe/storm_ko.py):
+  knowledge_storm/storm_wiki/modules/persona_generator.py   FindRelatedTopic · GenPersona · 기본 관점 문자열 · 파싱 정규식 r"\d+\.\s*(.*)" · max_num_persona
+  knowledge_storm/storm_wiki/modules/knowledge_curation.py  AskQuestion(129행) · AskQuestionWithPersona(139행) · QuestionToQuery(152행) · AnswerQuestion(164행)
+                                                            ConvSimulator 멈춤 말(67행) · WikiWriter 대화 기록(103~114행, 최근 4턴만 답, 2,500낱말)
+                                                            TopicExpert(199~235행, 결과마다 첫 조각 1개, info 1,000낱말, 사과 문장 2개)
+  knowledge_storm/storm_wiki/modules/outline_generation.py  WritePageOutline · WritePageOutlineFromConv · 대화 꼴('Wikipedia Writer:'/'Expert:', 5,000낱말)
+  knowledge_storm/storm_wiki/modules/article_generation.py  WriteSection(162행) · 절마다 검색(retrieve_top_k) · '[{idx+1}]\n' 꼴(147~150행) · 1,500낱말(152행)
+                                                            introduction·conclusion·summary 절은 건너뜀(96~103행)
+  knowledge_storm/storm_wiki/modules/article_polish.py      WriteLeadSection(57행) · PolishPage(69행) · 'The lead section:' 뒤만 남김(93~94행)
+  knowledge_storm/storm_wiki/engine.py                      STORMWikiRunnerArguments 기본값(127~161행): max_conv_turn 3 · max_perspective 3 ·
+                                                            max_search_queries_per_turn 3 · search_top_k 3 · retrieve_top_k 3 · max_thread_num 10
+                                                            run() 단계 순서(390·401·419·439행): 자료 조사 → 개요 → 글 → 다듬기
+  knowledge_storm/rm.py                                     검색기 결과 꼴 {'url','title','description','snippets'}(YouRM.forward docstring)
+  knowledge_storm/utils.py                                  ArticleTextProcessing.remove_citations 정규식 r"\[\d+(?:,\s*\d+)*\]" · limit_word_count_preserve_newline(줄 보존 낱말 자르기)
+
+비교만 하고 고르지 않은 것(2026-12-02 WebFetch 확인):
+  Co-STORM(같은 저장소 knowledge_storm/collaborative_storm, MIT, EMNLP 2024 'Into the Unknown Unknowns') — 사람이 대화 중간에 끼어드는
+    '원탁' 구조라 사람 손 없는 생성기와 목적이 다름.
+  OmniThink(zjunlp/OmniThink, MIT, EMNLP 2025, arXiv 2501.09751) — STORM을 바탕으로 '확장·반성'을 되풀이해 긴 글의 지식 밀도를 올리는 쪽.
+    카페 정보글(상위 중앙 982자, aitell.py LEN_WARN 근거 registry D-17)은 짧아서 반복 확장이 이득이 없고 LLM 호출만 늘어남(무료 Gemini 한도 429가 이미 잦음).
+  → STORM(storm_wiki)을 고름: 단계가 가장 적고, 단계마다 원 프롬프트가 한 클래스씩 떨어져 있어 줄 단위로 옮기고 출처를 달기 쉬움.
+
+12/3 덧붙임(지휘자 — survey-text-1202.md 상위 권고):
+  검증: SAFE(Apache-2.0)·FActScore 쪼개기(MIT) 원문 프롬프트 한국어 판 + RARR(코드 라이선스 없음 → 논문 §3.2 방법만) — work/gen/safe/, work/gen/cafe/verify.py
+  작성: AgentWrite(LongWriter, Apache-2.0) write.txt — 절을 차례로, 이미 쓴 글 전체를 넣어 — work/gen/agentwrite/, storm_ko.write_sections
+  다듬기: Self-Refine(Apache-2.0, 방법만) — 관문 지적을 구체 피드백으로 최대 4회(§3.1) — work/gen/selfrefine/, cafe/pack.refine
+  안 넣은 것: OmniThink 확장·반성 · WritingBench 기준 5개 — 12/3 지시 '어려우면 검증 최우선'에 따라 이번엔 뺌(무료 Gemini 429로 한 편 호출 수가 이미 많음).

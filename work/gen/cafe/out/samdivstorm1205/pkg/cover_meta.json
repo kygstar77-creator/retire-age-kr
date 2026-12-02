@@ -1,0 +1,28 @@
+{
+ "made_at": "2026-12-03 00:51",
+ "by": "work/cafecover.py",
+ "out": "img\\00.png",
+ "topic": "삼성전자/배당금",
+ "num": "2026년 1주 5,347원",
+ "sub": "금융감독원 DART 원문 그대로",
+ "label": "",
+ "src": "DART",
+ "icon": "receipt",
+ "icon_license": "Lucide (lucide-react, ISC License)",
+ "palette": "yellow",
+ "topic_px": 129,
+ "num_px": 79,
+ "sub_px": 46,
+ "board": [
+  "h6spair1201",
+  "spxyield1128",
+  "gmnew1125",
+  "krndx1129",
+  "hidiv1128",
+  "h6pair1128",
+  "k1split1128",
+  "sq1pair1128",
+  "forenon1128",
+  "elsjeonse1129"
+ ]
+}

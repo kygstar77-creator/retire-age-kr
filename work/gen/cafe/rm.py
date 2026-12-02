@@ -1,0 +1,276 @@
+# 검색기 — STORM knowledge_storm/rm.py 꼴 그대로: forward(queries, exclude_urls) → [{'url','title','description','snippets'}].
+# STORM 원래 검색기(You.com·Bing·Google 등)는 유료 키라 못 쓴다 → 두 갈래로 바꿈(사장님 지시 12/2: kwvol·네이버 공개 검색·공식 통계 원문만).
+#   NaverRM    : 네이버 모바일 통합검색 1페이지(공개 페이지, 모바일 UA — 블로그 탭은 금방 막힘, memory naver-scrape-limits)
+#   OfficialRM : 공식 원문을 코드로 받아 문서로 만든 것(DART 정기보고서 '배당에 관한 사항' · 야후/나스닥 분배금 — apis.py 기존 부품)
+#                계산이 필요한 숫자(해마다 바뀐 폭 등)는 LLM이 하지 않게 코드가 원문 값으로 계산해 '계산' 문서로 넣는다(출처 주소는 원문 그대로).
+# 검색 결과 원문은 cache/(gitignore) 에만 둔다 — 공개 저장소에 남의 글 본문을 올리지 않는다.
+import datetime, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(os.path.dirname(HERE))
+CACHE = os.path.join(HERE, 'cache')
+MUA = {'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1'}
+OUR_CAFE = 'cafe.naver.com/firemap'
+PCUA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+
+
+def _get(u, t=20):
+    os.makedirs(CACHE, exist_ok=True)
+    p = os.path.join(CACHE, hashlib.sha1(u.encode()).hexdigest()[:16] + '.html')
+    if os.path.exists(p) and time.time() - os.path.getmtime(p) < 6 * 3600: return open(p, encoding='utf-8').read()
+    try:
+        s = urllib.request.urlopen(urllib.request.Request(u, headers=MUA), timeout=t).read().decode('utf-8', 'ignore')
+    except Exception:
+        return ''
+    if len(s) > 1000: open(p, 'w', encoding='utf-8').write(s)
+    time.sleep(1.2)
+    return s
+
+
+def _txt(x):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]*>?', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x)))).strip()
+
+
+def _canon(u):
+    u = html.unescape(u).split('?art=')[0].split('&tc=')[0]
+    return re.sub(r'^https?://m\.', 'https://', u)
+
+
+def naver_search(q, n=10):
+    """통합검색 1페이지 → [{'url','title','description','snippets'}]. 블로그·카페·지식iN·뉴스 글만(사이트 첫 화면 주소는 뺌)."""
+    s = _get('https://m.search.naver.com/search.naver?where=m&query=' + urllib.parse.quote(q))
+    if not s: return []
+    out, seen = [], set()
+    # ① AI 브리핑·카드의 JSON 조각 {"title":..,"content":..,"url":..}
+    for t, c, u in re.findall(r'"title":"((?:[^"\\]|\\.){4,300})","content":"((?:[^"\\]|\\.){10,800})".{0,1500}?"url":"(https?://[^"]+)"', s):
+        try: t, c = json.loads('"' + t + '"'), json.loads('"' + c + '"')
+        except Exception: continue
+        cu = _canon(u)
+        if cu in seen or OUR_CAFE in cu: continue
+        seen.add(cu); out.append({'url': cu, 'title': _txt(t), 'description': _txt(c), 'snippets': [_txt(t) + ' — ' + _txt(c)]})
+    # ② 결과 목록의 글 주소 + 바로 뒤 본문 미리보기(스크립트·스타일은 빼고 본다)
+    s = re.sub(r'<(script|style)\b.*?</\1>', ' ', s, flags=re.S)
+    for m in re.finditer(r'<a[^>]+href="(https://(?:m\.)?(?:blog|cafe|kin|n\.news)\.naver\.com/[^"]+)"[^>]*>(.*?)</a>', s, re.S):
+        cu = _canon(m.group(1)); t = _txt(m.group(2))
+        if cu in seen or OUR_CAFE in cu or len(t) < 8: continue
+        if not re.search(r'/\d{5,}|/qna/|/article/|/docs/', cu): continue   # 블로그·카페 첫 화면 주소는 글이 아님
+        after = _txt(s[m.end():m.end() + 2500])[:260]
+        seen.add(cu); out.append({'url': cu, 'title': t, 'description': after, 'snippets': [t + ' — ' + after]})
+    return out[:n]
+
+
+def bigrams(s):
+    s = re.sub(r'\s+', '', s.lower())
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def overlap(q, d):
+    a, b = bigrams(q), bigrams(d)
+    return len(a & b) / (len(a) or 1)
+
+
+class OfficialRM:
+    def __init__(self): self.docs = []
+
+    def add(self, url, title, lines, kind='원문'):
+        self.docs.append({'url': url, 'title': title, 'description': kind, 'snippets': ['\n'.join(lines)], 'official': True, 'kind': kind})
+
+    def forward(self, q, k):
+        sc = sorted(((overlap(q, d['title'] + ' ' + d['snippets'][0]), i) for i, d in enumerate(self.docs)), reverse=True)
+        return [self.docs[i] for s, i in sc[:k] if s > 0]
+
+    # ── DART 정기보고서 '배당에 관한 사항'(opendart alotMatter) ──
+    def dart_dividend(self, corp_code, name, first_year, last_year=None):
+        sys.path.insert(0, WORK); import apis
+        k = apis.key('dart')
+        if not k: raise RuntimeError('dart 키 파일 없음')
+        last_year = last_year or time.localtime().tm_year
+        series = {}   # 연도 → (보통주 주당 현금배당금, 배당성향, 시가배당률, 보고서, 접수번호)
+        reps = [(y, '11011') for y in range(first_year, last_year)] + [(last_year, r) for r in ('11014', '11012', '11013')]
+        RN = {'11011': '사업보고서', '11014': '3분기보고서', '11012': '반기보고서', '11013': '1분기보고서'}
+        got_last = False
+        for y, r in reps:
+            if y == last_year and got_last: break
+            u = f'https://opendart.fss.or.kr/api/alotMatter.json?crtfc_key={k}&corp_code={corp_code}&bsns_year={y}&reprt_code={r}'
+            try: d = json.load(urllib.request.urlopen(u, timeout=20))
+            except Exception: continue
+            if d.get('status') != '000' or not d.get('list'): continue
+            rows = d['list']; rc = rows[0].get('rcept_no', ''); stlm = rows[0].get('stlm_dt', '')
+            link = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + rc
+            lines = [f'{name} {y}년 {RN[r]}(결산 기준일 {stlm}, DART 접수번호 {rc}) 배당에 관한 사항 — 당기({y}) · 전기({y - 1}) · 전전기({y - 2})']
+            for x in rows:
+                if x.get('thstrm', '-') == '-' and x.get('frmtrm', '-') == '-': continue
+                knd = f" {x['stock_knd']}" if x.get('stock_knd') not in (None, '', '-') else ''
+                lines.append(f"{x['se']}{knd}: 당기 {x.get('thstrm')} · 전기 {x.get('frmtrm')} · 전전기 {x.get('lwfr')}")
+            self.add(link, f'{name} {y}년 {RN[r]} 배당에 관한 사항(DART)', lines)
+            def val(se, knd='보통주'):
+                for x in rows:
+                    if x['se'].startswith(se) and (x.get('stock_knd') in (knd, '-', None, '')): return x.get('thstrm')
+            series[y] = (val('주당 현금배당금'), val('(연결)현금배당성향'), val('현금배당수익률'), RN[r], rc, link, stlm)
+            if y == last_year: got_last = True
+        self.series = series
+        # 계산 문서 — 원문 값으로만(바뀐 폭·배수). 사람 손 계산 대신 코드(LLM에게 계산을 맡기지 않는다).
+        ys = sorted(y for y in series if series[y][0] not in (None, '-'))
+        num = lambda v: int(str(v).replace(',', ''))
+        lines = [f'{name} 보통주 1주당 현금배당금 해마다(DART 정기보고서 당기 값, 파이어맵 계산은 아래 차이·배수만):']
+        for y in ys:
+            dps, po, yl, rn, rc, _, stlm = series[y]
+            lines.append(f'{y}년({rn}, 결산 기준일 {stlm}까지): 1주 {dps}원 · 연결 배당성향 {po}% · 시가배당률 {yl}%' if rn == '사업보고서'
+                         else f'{y}년 {stlm}까지 누적({rn}): 1주 {dps}원 · 연결 배당성향 {po}%')
+        for a, b in zip(ys, ys[1:]):
+            va, vb = num(series[a][0]), num(series[b][0])
+            note = f'({b}년은 {series[b][6]}까지 누적)' if series[b][3] != '사업보고서' else ''
+            lines.append(f'{a}년 → {b}년: {va:,}원 → {vb:,}원, {vb - va:+,}원 ({(vb / va - 1) * 100:+.1f}%){note}')
+        if len(ys) >= 2:
+            a, b = ys[0], ys[-1]; va, vb = num(series[a][0]), num(series[b][0])
+            lines.append(f'{a}년 {va:,}원 대비 {b}년 {vb:,}원은 {vb / va:.1f}배' + (f'({b}년은 {series[b][6]}까지 누적)' if series[b][3] != '사업보고서' else ''))
+            for n in (100, 1000):
+                for y in ys[-3:]:
+                    lines.append(f'{y}년 1주 {num(series[y][0]):,}원 × {n:,}주 = 세전 {num(series[y][0]) * n:,}원')
+        self.add(series[ys[-1]][5], f'{name} 1주당 배당금 해마다 표(DART 값으로 파이어맵 계산)', lines, kind='계산')
+        return series
+
+    # ── DART 거래소공시 '현금ㆍ현물배당결정'(분기마다 1주당 배당금·배당기준일·지급 예정일) — opendart list.json으로 찾고 dart.fss.or.kr 뷰어 표를 읽는다 ──
+    #    (document.xml은 거래소공시(접수번호 8…)에 없어 뷰어 HTML을 읽음, 12/3 확인. 뷰어는 EUC-KR.)
+    def dart_decisions(self, corp_code, name, year):
+        sys.path.insert(0, WORK); import apis
+        k = apis.key('dart')
+        u = f'https://opendart.fss.or.kr/api/list.json?crtfc_key={k}&corp_code={corp_code}&bgn_de={year}0101&end_de={year}1231&pblntf_ty=I&page_count=100'
+        try: L = [x for x in json.load(urllib.request.urlopen(u, timeout=20)).get('list', []) if '배당결정' in x['report_nm']]
+        except Exception: return []
+        out = []
+        for x in sorted(L, key=lambda x: x['rcept_no']):
+            rc = x['rcept_no']; link = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + rc
+            try: page = urllib.request.urlopen(urllib.request.Request(link, headers=PCUA), timeout=20).read().decode('utf-8', 'ignore')   # 모바일 UA면 다른 쪽이 와서 문서 번호가 없다
+            except Exception: continue
+            m = re.search(r'viewDoc\("(\d+)",\s*"(\d+)"', page)
+            if not m: continue
+            try:
+                v = urllib.request.urlopen(urllib.request.Request(f'https://dart.fss.or.kr/report/viewer.do?rcpNo={rc}&dcmNo={m.group(2)}&eleId=0&offset=0&length=0&dtd=HTML',
+                                                                  headers=PCUA), timeout=20).read().decode('cp949', 'ignore')
+            except Exception: continue
+            cells = []
+            for r in re.findall(r'<tr[^>]*>(.*?)</tr>', v, re.S):
+                c = [_txt(c) for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', r, re.S)]
+                cells.append([c for c in c if c])
+            def get(label, kind=None):
+                for i, c in enumerate(cells):
+                    if c and label in c[0]:
+                        if kind is None: return c[-1]
+                        for cc in cells[i:i + 3]:
+                            if kind in ' '.join(cc[:-1]): return cc[-1]
+                return None
+            dps, dpsp = get('1주당 배당금', '보통주'), get('1주당 배당금', '종류주')
+            base, pay, board = get('배당기준일'), get('지급 예정'), get('이사회결의일')
+            if not dps: continue
+            q = {'03': '1분기', '06': '2분기', '09': '3분기', '12': '4분기(결산)'}.get((base or '----------')[5:7], '')
+            md = lambda d: f'{d}({int(d[5:7])}월 {int(d[8:10])}일)' if d and re.match(r'\d{4}-\d\d-\d\d', d) else (d or '-')
+            lines = [f'{name} 현금ㆍ현물배당결정(DART {x["rcept_dt"][:4]}-{x["rcept_dt"][4:6]}-{x["rcept_dt"][6:]} 공시, 접수번호 {rc}) {q}',
+                     f'1주당 배당금 보통주 {dps}원 · 종류주(우선주) {dpsp or "-"}원',
+                     f'배당기준일 {md(base)} · 배당금 지급 예정일 {md(pay)} · 이사회결의일 {md(board)}'
+                     + (f' · 조회일 {datetime.date.today()} 기준 지급 예정일이 이미 지났음(실제 입금은 각자 계좌 확인)' if pay and pay[:10] < str(datetime.date.today()) else ''),
+                     f'{q} 1주 {dps}원 × 100주 = 세전 {int(dps.replace(",", "")) * 100:,}원(파이어맵 계산)']
+            self.add(link, f'{name} {(base or str(year))[:4]}년 {q} 현금ㆍ현물배당결정(DART)', lines)
+            out.append((q, dps, base, pay))
+        return out
+
+    # ── 법령 조문(국가법령정보센터 웹 — work/lawweb.py 기존 부품 그대로 부름). 낱말이 든 줄만 문서로 ──
+    def law_article(self, law, jo, words):
+        import subprocess
+        os.makedirs(CACHE, exist_ok=True)
+        f = os.path.join(CACHE, f'law_{law}_{jo}.txt')
+        if not (os.path.exists(f) and time.time() - os.path.getmtime(f) < 24 * 3600):
+            subprocess.run([sys.executable, os.path.join(WORK, 'lawweb.py'), law, jo, f], capture_output=True, timeout=240)
+        if not os.path.exists(f): return None
+        t = open(f, encoding='utf-8').read()
+        ef = (re.search(r'\[시행 [^\]]+\]', t) or [''])[0]
+        body = [l.strip() for l in t.splitlines() if l.strip() and not l.startswith('#')]
+        keep = [l for l in body if any(w in l for w in words)][:6]
+        url = 'https://www.law.go.kr/' + urllib.parse.quote(f'법령/{law}/{jo}')
+        self.add(url, f'{law} {jo} {ef}(국가법령정보센터)', [f'{law} {jo} {ef}'] + [l[:300] for l in keep])
+        return keep
+
+    # ── 미국 ETF·종목 분배금(apis.dividends: 나스닥 → 야후 chart events=div) ──
+    def us_dividend(self, symbol, years=10):
+        sys.path.insert(0, WORK); import apis
+        rows = apis.dividends(symbol, years)
+        if not rows: raise RuntimeError(f'{symbol} 분배금 못 받음')
+        url = f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={years}y&interval=1d&events=div'
+        self.add(url, f'{symbol} 분배금 이력(배당락일·1주 달러)', [f'{symbol} 배당락일 {d} 1주 {a} 달러' for d, a in rows])
+        by = {}
+        for d, a in rows: by.setdefault(int(d[:4]), []).append(a)
+        lines = [f'{symbol} 해마다 1주 분배금 합계(배당락일 기준, 파이어맵 계산):'] + [f'{y}년 {len(v)}번 합계 {sum(v):.4f}달러' for y, v in sorted(by.items())]
+        self.add(url, f'{symbol} 해마다 분배금 합계(파이어맵 계산)', lines, kind='계산')
+        self.series = {y: (round(sum(v), 4),) for y, v in by.items()}
+        return by
+
+
+    # ── 지수·가격지수 시계열(FRED·ECOS — apis.py 기존 부품). 계산은 코드가 원문 값으로만: 최근 값·기간 최고·최고 대비·최고 뒤 최저·1년 전 대비 ──
+    def index_series(self, name, rows, url, src):
+        """rows = [(날짜 'YYYY-MM-DD' 또는 'YYYYMM', 값 float)] 오름차순. 원문 값 문서 1개 + 계산 문서 1개."""
+        rows = [(d, v) for d, v in rows if v is not None]
+        if len(rows) < 2: raise RuntimeError(f'{name} 값 없음')
+        fmt = lambda v: f'{v:,.2f}'
+        last_d, last_v = rows[-1]; first_d, first_v = rows[0]
+        hi_d, hi_v = max(rows, key=lambda r: r[1])
+        after = [r for r in rows if r[0] >= hi_d]; lo_d, lo_v = min(after, key=lambda r: r[1])
+        key = lambda d: int(d.replace('-', '')[:6]) if len(d.replace('-', '')) == 6 else int(d.replace('-', ''))
+        monthly = len(last_d.replace('-', '')) == 6
+        back = (key(last_d) - 100) if monthly else (key(last_d) - 10000)
+        ago = [r for r in rows if key(r[0]) <= back]
+        self.add(url, f'{name} 원문 값({src})', [f'{name} {d} {fmt(v)}' for d, v in rows[-15:]] +
+                 [f'{name} 기간 첫 값 {first_d} {fmt(first_v)}', f'{name} 기간 최고 {hi_d} {fmt(hi_v)}'])
+        lines = [f'{name} {first_d}~{last_d} {len(rows):,}개 값({src}) — 파이어맵 계산:',
+                 f'마지막 값 {last_d} {fmt(last_v)}',
+                 f'기간 최고 {hi_d} {fmt(hi_v)} · 마지막 값은 최고 대비 {(last_v / hi_v - 1) * 100:+.1f}%',
+                 f'최고 뒤 가장 낮은 값 {lo_d} {fmt(lo_v)} · 최고 대비 {(lo_v / hi_v - 1) * 100:+.1f}%']
+        if ago:
+            a_d, a_v = ago[-1]
+            lines.append(f'1년 전 {a_d} {fmt(a_v)} → 마지막 값 {(last_v / a_v - 1) * 100:+.1f}%')
+        self.add(url, f'{name} 최고·최근·1년 변화(파이어맵 계산)', lines, kind='계산')
+        self.series = {'last': (last_d, last_v), 'high': (hi_d, hi_v), 'low_after_high': (lo_d, lo_v)}
+        return rows
+
+    def fred_series(self, sid, name):
+        sys.path.insert(0, WORK); import apis
+        rows = sorted((d, float(v)) for d, v in apis.fred(sid, 20000))
+        return self.index_series(name, rows, f'https://fred.stlouisfed.org/series/{sid}', f'FRED {sid}')
+
+    def ecos_series(self, stat, cycle, item, name, start):
+        sys.path.insert(0, WORK); import apis
+        end = time.strftime('%Y%m%d' if cycle == 'D' else '%Y%m')
+        raw = apis.ecos(stat, cycle, start, end, item, n=100000)
+        f = (lambda t: f'{t[:4]}-{t[4:6]}-{t[6:]}') if cycle == 'D' else (lambda t: t)
+        rows = sorted((f(t), float(v)) for t, v, _ in raw if v not in (None, ''))
+        return self.index_series(name, rows, 'https://ecos.bok.or.kr/', f'한국은행 ECOS {stat} 항목 {item}')
+
+
+class RM:
+    """STORM TopicExpert가 부르는 검색기: 질문 하나의 검색어들 → 결과 목록(공식 문서 먼저, 그다음 네이버)."""
+    def __init__(self, official, k=3):
+        self.official, self.k, self.log = official, k, []
+
+    def forward(self, queries, exclude_urls=()):
+        out, seen = [], set(exclude_urls)
+        for q in queries:
+            for r in self.official.forward(q, self.k) + naver_search(q, self.k):
+                if r['url'] + r['title'] in seen: continue
+                seen.add(r['url'] + r['title']); out.append(r)
+            self.log.append(q)
+        return out
+
+
+def blog_post(u):
+    """경쟁 글 한 편(공개 모바일 페이지) → 제목·문단·사진 수·대표 그림 주소. 관점 찾기(§3.1)와 bench.md에 쓴다. 원문은 cache에만."""
+    m = re.search(r'blog\.naver\.com/([A-Za-z0-9_-]+)/(\d+)', u)
+    if not m: return None
+    p = _get(f'https://m.blog.naver.com/{m.group(1)}/{m.group(2)}', 25)
+    if not p: return None
+    i = p.find('se-main-container'); body = p[i:] if i > 0 else p
+    j = body.find('post_footer'); body = body[:j] if j > 0 else body
+    paras = [_txt(x) for x in re.findall(r'<p class="se-text-paragraph[^>]*>(.*?)</p>', body, re.S)]
+    paras = [x for x in paras if x and x != '​']
+    ti = re.search(r'<meta property="og:title" content="([^"]*)"', p)
+    og = re.search(r'<meta property="og:image" content="([^"]*)"', p)
+    dt = re.search(r'"(?:addDate|publishDate)"\s*:\s*"?(\d{4}[.-]\s?\d{1,2}[.-]\s?\d{1,2})', p) or re.search(r'(\d{4}\.\s?\d{1,2}\.\s?\d{1,2}\.)', p)
+    return {'url': f'https://blog.naver.com/{m.group(1)}/{m.group(2)}', 'title': html.unescape(ti.group(1)) if ti else '',
+            'paras': paras, 'chars': sum(len(x) for x in paras), 'imgs': len(set(re.findall(r'data-lazy-src="([^"?]+)', body))),
+            'og_image': html.unescape(og.group(1)) if og else '', 'date': dt.group(1) if dt else ''}

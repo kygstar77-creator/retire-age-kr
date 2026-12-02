@@ -1,0 +1,15 @@
+SAFE (Search-Augmented Factuality Evaluator) — Google DeepMind, Apache-2.0 (eval/*) · 사실 쪼개기 프롬프트는 FActScore(MIT, Copyright (c) 2023 Sewon Min, third_party/factscore/*)
+논문: Wei et al., "Long-form factuality in large language models", arXiv 2403.18802 (NeurIPS 2024). 사람과 일치 72.0%, 갈린 100건 중 SAFE 76%·사람 19%(survey-text-1202.md #29)
+저장소: https://github.com/google-deepmind/long-form-factuality (main). 읽은 날 2026-12-03, raw 파일을 WebFetch로 읽음(내려받기·설치·실행 안 함). LICENSE는 저장소 원문 그대로.
+커밋 해시: 확인 안 함. 줄 번호는 WebFetch가 센 근삿값(확인 안 함).
+옮긴 것(영어 원문은 prompts_en.py, 한국어 판과 바꾼 점은 work/gen/cafe/verify.py 머리말):
+  third_party/factscore/atomic_facts.py   'Please breakdown the following sentence into independent facts:'(get_init_atomic_facts_from_sentence ~165-200행) · '- ' 줄 파싱(text_to_sentences ~233-250행)
+  eval/safe/classify_relevance.py         _REVISE_FORMAT(~107-131행, 모호한 지칭을 실체로 바꾸되 사실 주장은 바꾸지도 더하지도 않음, 코드 블록으로 답)
+  eval/safe/rate_atomic_fact.py           _NEXT_SEARCH_FORMAT(~34행) · _FINAL_ANSWER_FORMAT(~52행) · 'Supported'/'Not Supported'(29-30행) · 첫 [..]에서 문장부호 빼고 대조
+  eval/safe/config.py                     num_searches 3(47행) · max_steps 5(55행) · max_retries 10(56행)
+  eval/safe/search_augmented_factuality_eval.py  순서: 사실 쪼개기 → 홀로 읽히게 고침(+관련성) → 사실마다 검색·판정 → 개수 세기
+
+RARR — Gao et al., "RARR: Researching and Revising What Language Models Say, Using Language Models", ACL 2023 (arXiv 2210.08726)
+  코드(github.com/anthonywchen/RARR)는 라이선스 표기가 없다(12/3 WebFetch 확인) → 코드·프롬프트는 옮기지 않고 논문 §3.2 방법만 따른다(프롬프트는 내가 쓴 것, 출처 없음 표시).
+  §3.2: y = x로 시작 → (질문 q, 증거 e)마다 일치 모델이 'y와 e가 q에 같은 답을 내는가' 판정(둘의 답을 먼저 적게 함) → 어긋날 때만 편집 모델이 고칠 구간을 먼저 짚고 y를 최소로 고침.
+  §3.2 각주 3: 편집 거리 50자 초과 또는 원문 길이 0.5배 초과 편집은 버린다. 보존 점수 83.1 vs EFEC 10.4(표 1).

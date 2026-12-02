@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "한국은행 경제통계(ECOS) 802Y001 코스피 일별 종가(원자료 한국거래소), 1998~2025년 12월 수익률(11월 마지막 거래일 → 12월 마지막 거래일), 12/2 받음(calc2_out_1202.txt)",
+ "made_at": "2026-12-02",
+ "by": "research/kospidec1203/mkimg.py",
+ "out": "img/00.png",
+ "topic": "코스피 12월",
+ "num": "28번 중 17번",
+ "topic_px": 60,
+ "num_px": 46,
+ "follows": "경쟁 1 gr9gpvz69/224499676340 차트 캡처 · 7 juni_money/224499216348 지수 카드 · 3 brfmxrt/224500184878 차트"
+}

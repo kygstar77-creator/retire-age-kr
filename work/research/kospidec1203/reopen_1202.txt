@@ -1,0 +1,3 @@
+2026-12-02 firemap-write
+https://ecos.bok.or.kr/ 200
+https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11 200

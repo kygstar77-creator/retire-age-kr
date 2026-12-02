@@ -17,7 +17,7 @@ export type DrawDotsProps = {
   dropAt: number;                                   // 점이 떨어지는 줄(-1 = 처음부터 있음)
   nowAt: number;                                    // 주황 지금 점
   hline?: {v: number; text: string; at: number} | null;          // 가로 기준선(1년) — 위 점은 옅게
-  marks?: {i: number; text: string; at: number; pos?: 'left' | 'right' | 'up'}[];  // 손 동그라미 + 이름표(pos 없으면 자동 — 12/2 심사: 이름표끼리 붙으면 자리를 props로 띄운다)
+  marks?: {i: number; text: string; at: number; pos?: 'left' | 'right' | 'up' | 'down'; dx?: number; dy?: number}[];  // dx·dy: 이름표만 옮김(12/2 2차 심사 '이름표 몰림·^와 붙음')  // 손 동그라미 + 이름표(pos 없으면 자동 — 12/2 심사: 이름표끼리 붙으면 자리를 props로 띄운다)
   upAt?: number;                                    // 축 밖(위) 점이 치솟는 줄
   dimAt?: number;                                   // 동그라미 안 친 점이 옅어지는 줄
   vline?: {v: number; text: string; at: number; side: 'right' | 'line'; textPos?: 'top' | 'bottom'} | null;   // 세로 선(−30% 오른쪽 칠 / 지금 세로선)
@@ -111,8 +111,9 @@ export const DrawDots: React.FC<DrawDotsProps> = (p) => {
       {/* 이름표 — 동그라미 옆(pos: left 점 왼쪽 오른끝 맞춤 · right 점 오른쪽 · up 점 위 가운데) */}
       {(p.marks ?? []).map((m) => { const q = p.pts[m.i]; const over = q.days > p.ymax; const cy = over ? YT - 30 : Y(q.days); const pos = m.pos ?? (!over && X(q.dd) > 1150 ? 'left' : 'right'); const o = g(f, at(m.at) + 8, 12);
         const parts = m.text.split(' · '); const t1 = over ? parts.slice(0, 2).join(' · ') : m.text, t2 = over ? parts.slice(2).join(' · ') : '';
-        const box: React.CSSProperties = pos === 'left' ? {left: X(q.dd) - 600, width: 550, textAlign: 'right', top: cy - 36} : pos === 'up' ? {left: X(q.dd) - 300 + 60, width: 600, textAlign: 'center', top: cy - 120} : {left: X(q.dd) + 50, width: 550, textAlign: 'left', top: cy - 36};
-        return <div key={m.i} style={lab({...box, top: (box.top as number) + (1 - o) * 10, fontWeight: 800, fontSize: 56, color: T.ink, opacity: o})}>{t1}{t2 ? <div style={{fontSize: 46, color: T.ink2}}>{t2}</div> : null}</div>; })}
+        const box0: React.CSSProperties = pos === 'left' ? {left: X(q.dd) - 600, width: 550, textAlign: 'right', top: cy - 36} : pos === 'up' ? {left: X(q.dd) - 300 + 60, width: 600, textAlign: 'center', top: cy - 120} : pos === 'down' ? {left: X(q.dd) - 300, width: 600, textAlign: 'center', top: cy + 44} : {left: X(q.dd) + 50, width: 550, textAlign: 'left', top: cy - 36};
+        const box = {...box0, left: (box0.left as number) + (m.dx ?? 0), top: (box0.top as number) + (m.dy ?? 0)};
+        return <div key={m.i} style={lab({...box, top: box.top + (1 - o) * 10, fontWeight: 800, fontSize: 56, color: T.ink, opacity: o})}>{t1}{t2 ? <div style={{fontSize: 46, color: T.ink2}}>{t2}</div> : null}</div>; })}
       {/* 큰 숫자 — 판 빈자리(가로 −20~−30%, 세로 400~800일 칸엔 점이 없다), 줄마다 하나 */}
       {(p.big ?? []).map((b, k, all) => { const a0 = at(b.at), a1 = k + 1 < all.length ? at(all[k + 1].at) : 1e9; const o = g(f, a0 + 6, 10) * (1 - g(f, a1, 8)); if (o <= 0) return null; const s = 0.86 + 0.14 * g(f, a0 + 6, 10, Easing.out(Easing.back(2.2)));
         return <div key={k} style={lab({left: 620, top: 290, width: 560, textAlign: 'center', opacity: o, transform: `scale(${s})`, transformOrigin: '50% 80%'})}>

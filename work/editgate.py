@@ -259,6 +259,10 @@ def stamp(pkg, by, note=''):
     if os.path.exists(p):
         try: d = json.load(open(p, encoding='utf-8'))
         except Exception: d = {}
+    # 12/2 사장님 승인(재서명 사슬 멈춤): 원고가 그대로면 다시 찍지 않는다 — 감사 loop-audit-1202 편집자 커밋 8개 중 4개가 내용 없는 재서명.
+    if d.get('sha') == sha(pkg) and d.get('sha_of') == V2 and not d.get('files'):
+        print(f'이미 통과(같은 원고, {d.get("by", "?")} {d.get("at", "?")}) — 다시 서명 안 함')
+        return d['sha']
     d.update({'by': by, 'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'sha': sha(pkg), 'sha_of': V2})
     if note: d['note'] = note
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False)

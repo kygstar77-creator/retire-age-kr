@@ -122,6 +122,11 @@ def edit_check(ep):
     return True, f'화면 글자 편집 통과 해시 일치({d.get("by", "?")} {d.get("at", "?")})'
 
 def stamp(ep, by, note=''):
+    # 12/2 사장님 승인(재서명 사슬 멈춤): 화면 글자가 그대로면 다시 찍지 않는다.
+    ok, why = edit_check(ep)
+    if ok:
+        print(f'이미 통과 — 다시 서명 안 함 · {why}')
+        return text_sha(ep)
     d = {'by': by, 'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'sha': text_sha(ep), 'sha_of': 'screen_text.txt bytes'}
     if note: d['note'] = note
     with open(mark_path(ep), 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False)

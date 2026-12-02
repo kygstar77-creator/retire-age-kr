@@ -23,3 +23,11 @@
     (work/research/quality/survey-video-1202.md 6번·38번). HIVE는 코드 공개가 없고 논문은 arXiv 비독점 라이선스라 기준 항목만 옮기고 문장은 새로 썼다.
     첫 3초 고리 = HIVE가 고른 시작 줄. 질문 글자(0초 큰 글자)는 SamurAIGPT hook_sentence를 두 줄로 나눈 것.
   6 OPRO(work/gen/optimize.py, task shorts_pick): 지시문이 있으면 HIGHLIGHT_SYSTEM_PROMPT 끝(Q_end)에 붙인다. 빈 지시문이면 원본 그대로.
+  7 화면 배치 후보(12/3, make.py LAYOUTS) — 하나를 고르지 않고 optimize.layout_for(Thompson, task shorts_layout)가 편마다 고른다.
+    fill: 원본 local/clipper.py _reframe_vertical을 옮김 — 자르기 크기(목표 비율이 좁으면 crop_h=src_h, crop_w=int(crop_h×9/16), 짝수 내림),
+          Haar frontalface_default(scaleFactor 1.1·minNeighbors 5·minSize 40×40)·가장 큰 얼굴, 얼굴 없으면 가운데, 창은 화면 안으로.
+          바꾼 곳: 원본은 프레임마다 EMA 0.15로 따라가지만 여기선 1초 간격 얼굴 가운데의 중앙값 하나(롱폼에 얼굴이 거의 없다).
+    fit43_image/blur/color: OpusClip 도움말(help.opus.pro "apply the layouts"·"editor background controls") — Fit = 원본을 4:3으로 잘라 위아래 불투명 여백,
+          배경 None/Blur/Color/Image. 코드 공개 없음 → 문서 설명만 옮김. Vizard는 Fit/Fill 문서를 못 찾음, Klap은 확인 안 함.
+    pad16_image: 12/3까지 쓰던 배치. 롱폼 자체 자막 띠(TallyFrame.tsx TallyCaption에서 읽은 y 929~)는 모든 배치에서 잘라 낸다.
+    점수: 올린 뒤 7일, ytanalytics averageViewPercentage÷100(조회 50회↑) → optimize.collect('shorts_layout')가 사후분포 갱신.

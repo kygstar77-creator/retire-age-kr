@@ -256,7 +256,13 @@ def _retention():
 
 
 # ───────── shorts_layout: 고정 갈래 Thompson(12/3) ─────────
-LAYOUT_FAIL_MAX = 3   # 관문에서 연달아 3편 떨어지고 한 번도 통과 못 한 배치는 뽑기에서 뺀다(렌더 낭비 막기) — 통과가 한 번이라도 있으면 계속 뽑는다
+LAYOUT_FAIL_MAX, LAYOUT_RETRY_DAYS = 3, 7   # 관문에서 최근 3편 연달아 떨어진 배치는 뽑기에서 뺀다(렌더 낭비 막기) — 마지막 떨어짐 7일 뒤 다시 넣는다(관문이 바뀌었을 수 있다)
+
+
+def _gate_out(g):
+    h = g.get('hist') or []
+    if len(h) < LAYOUT_FAIL_MAX or any(ok for _, ok in h[-LAYOUT_FAIL_MAX:]): return False
+    return (datetime.datetime.now(KST) - datetime.datetime.fromisoformat(h[-1][0])).days < LAYOUT_RETRY_DAYS
 
 
 def layout_for(unit, layouts, exclude=()):
@@ -268,7 +274,7 @@ def layout_for(unit, layouts, exclude=()):
     x = next((x for x in S['assign'] if x['unit'] == unit), None)
     if x and x['arm'] not in exclude: return x['arm']
     gf = S.setdefault('gate', {})
-    pool = [k for k in layouts if k not in exclude and not (gf.get(k, {}).get('fail', 0) >= LAYOUT_FAIL_MAX and not gf.get(k, {}).get('pass'))]
+    pool = [k for k in layouts if k not in exclude and not _gate_out(gf.get(k, {}))]
     if not pool: return None
     rnd = random.Random(int(hashlib.md5(f'{task}|{unit}|{len(exclude)}'.encode('utf-8')).hexdigest()[:8], 16))
     post = posteriors(task, S)
@@ -282,6 +288,7 @@ def layout_for(unit, layouts, exclude=()):
 def layout_gate(unit, arm, ok, why=''):
     """관문 결과를 배치 갈래에 적는다(통과 수·떨어진 수·마지막 이유). 떨어짐은 시청 점수가 아니다 — 사후분포에 넣지 않는다."""
     S = load('shorts_layout'); g = S.setdefault('gate', {}).setdefault(arm, {'pass': 0, 'fail': 0})
+    g.setdefault('hist', []).append([datetime.datetime.now(KST).isoformat(timespec='minutes'), bool(ok)])
     if ok: g['pass'] += 1
     else: g['fail'] += 1; g['last'] = {'unit': unit, 'why': why[:300]}
     save('shorts_layout', S)

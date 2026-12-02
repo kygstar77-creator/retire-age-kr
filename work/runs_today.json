@@ -24,6 +24,19 @@
     "url": null
    },
    "note": "write-b 07:40 칸: naverpost check 07:43·07:46 '로그인 안 됨'(write 06:20·06:23에 이어 4번째) → 발행 못 함, 사장님이 PC에서 py -3.12 work/naverpost.py login 필요. 대신 칸 글 vtvoo1130 '올리기 전 확인' 12/2로 다시: 야후·네이버 12/1 미국 종가(VT 152.25·SPY 739.05·VOO 679.33 일치)로 calc 다시 → 1억 VT 4억 5,061만·SPY 8억 316만·5년 구간 3,383번 VT 0 · 뱅가드 10년 연평균이 11/30 기준(VT 11.92·VOO 14.64)으로 바뀌어 같은 기간 우리 계산 11.91·14.62로 대조 문장 바꿈 · 그림 00·01·02 다시 · 출처 15곳 200 · 검증 경로: crosscheck(Gemini) 사실 2건 유지(63% 소제목에 있음·2002~07 6개 해 맞음)·말투 1건 반영(바뀐 문장) · selfcheck 사실 0 · readcheck 0 · aitell 1.0 · spoken 통과 · research strict·bench·prepublish [] · editgate auto be035579 · pending block 없음(slot now) → 로그인 풀리면 바로 나감(12/3까지 유효). 개선: 뱅가드 10년 수익률 대조 문장은 월말마다 기준일이 바뀐다는 점 research.md에 적음."
+  },
+  {
+   "hour": 9,
+   "ts": "09:24",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": "노도강 아파트 2021년 최고가 넘은 곳은 어디일까",
+    "url": null
+   },
+   "note": "발행 못 함 — 네이버 로그인 만료(check 09:20·09:25 '로그인 안 됨', 06:20부터) — 사장님이 py -3.12 work/naverpost.py login 실행 필요(approvals.md 06:37 올림). 10:10 칸 ndg1pair1202 올리기 전 확인만: 국토부 실거래 9개 월 다시 받음(11월 372→463건), calc 다시 469곳·90.2%·89곳 — 본문은 NDG-1 영상과 같은 12/1 기준 유지, c04에 12/2 결과 한 문단 더함 · readcheck 0·selfcheck 사실 0·editgate auto 2b3ce494 재서명 · 교차검증: 새 문장 2개는 calc_out_1202 숫자만이라 selfcheck로 대조 · 개선: 없음"
   }
  ]
 }

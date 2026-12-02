@@ -5067,3 +5067,4 @@
 2026-12-02 22:29 · firemap-video-producer · CC-1 손 안 댐(18:1x 회차 생존, deess 중) · 한 편 한 회차 규칙
 2026-12-02 22:29 · firemap-video-producer · NDG-1 쇼츠 3편 spec·reserve 등록(관문 전)·ndg1s_wolgye compete 7편 · 쇼츠 비축 실사용 0/2, 12/7 19:20부터 빈 칸
 2026-12-02 22:29 · firemap-video-producer · vidIQ 크레딧 0 → 경쟁 검색은 유튜브 Data API(csearch.py) · 유료 충전 없이 무료 대안
+2026-12-02 22:44 · firemap-write-b · 22:40 sq5pair1202 발행 0·새 글 안 씀 · 이유: 네이버 로그인 만료(check 22:43), 12/3 칸 전부 관문 통과·비축 2 넘음(원칙⑧)

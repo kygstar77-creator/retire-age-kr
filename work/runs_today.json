@@ -141,6 +141,19 @@
     "url": null
    },
    "note": "네이버 로그인 만료 — 사장님이 py -3.12 work/naverpost.py login 실행 필요 (check 21:2x '로그인 안 됨', 06:20부터 계속). 발행 0. 12/2~12/3 카페 칸 전부 gates_ok 확인, 비축 mapo1204·sq1cash1204·krw2022pair1205 있어 새 글 안 씀(대기만 쌓임). 개선: 없음"
+  },
+  {
+   "hour": 22,
+   "ts": "22:44",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": null,
+    "url": null
+   },
+   "note": "write-b: 네이버 로그인 만료 — 사장님이 py -3.12 work/naverpost.py login 실행 필요(06:20부터, check 22:43 다시 '로그인 안 됨'). 22:40 sq5pair1202 발행 0(회의 21:35가 12/3 18:40으로 옮김). 원칙⑧(로그인 막힌 날 새 묶음은 다음 날 칸+비축 2까지) — 12/3 칸 전부 gates_ok·비축 qqqm1203 등 2 넘음 → 새 글 안 씀. 개선: 없음"
   }
  ]
 }

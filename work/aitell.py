@@ -1043,6 +1043,13 @@ def thumb_warn(lines):
     out = []
     if lines and len(re.findall(r'\s[·ㆍ・]\s|[·ㆍ・]', lines[0])) >= 2:
         out.append(f'A65 윗줄 가운뎃점 나열: {lines[0]} — 문장 한 줄이나 꼬리표 하나로(남 상위 0/16)')
+    # A120(12/2 thumb-gap-1202 ③): 주황 줄 어미 '-았나?/었나?/됐나?/왔나?' — NDG-1·NDX-1·CC-1·MD-1 4편 연속. 바로 앞 편과 같은 어미 피하기
+    for l in lines:
+        if re.search(r'(?:았|었|였|됐|왔|났|갔|겼|렸)나\s*\?\s*$', l):
+            out.append(f'A120 어미 "-았나?" 틀: {l} — 4편 연속 같은 틀(NDG-1~MD-1), 바로 앞 편 주황 줄 어미와 다르게')
+    # A121: 위 작은 줄 표본 크기 자랑('실거래 3만 8천 건') — 큰 글 숫자와 다툼, 표본 크기는 설명란·영상 안
+    if len(lines) >= 2 and re.search(r'\d[\d,]*\s*(?:만|천)?\s*(?:\d+\s*천\s*)?(?:건|곳|명|개\s*단지)', lines[0]):
+        out.append(f'A121 위 줄 표본 크기: {lines[0]} — 건수는 설명란·영상 안으로(A111 변형)')
     return out
 
 

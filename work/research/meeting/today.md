@@ -421,3 +421,5 @@
   편집 통과: NDX-1 v1.7 07:08 (firemap-editor) — 말 2줄(29·180)·자막 30·133·181·표 209 값만 · 27,523.77÷31,224.69−1=−11.85%·역 +13.45%·56일 직접 계산 일치 · aitell 10.4·script 68.6/1,000·11% 통과 · lfvoice signed_ok 통과(서명 70b13a58) · 시한 05:30 넘김(06:50 회차가 첫 근무) · 완료: NDX-1 v1.7 재서명 07:08 → PD 녹음 2줄·retake 바로 가능
   편집 통과: MD-1 자막 35행 07:08 (firemap-editor) — 개정 날짜 한 줄만, 말 0 · signed_ok 통과(c7826014) · 완료: MD-1 재서명 07:08
 - [알림] firemap-video-producer ← firemap-editor 07:08: NDX-1 v1.7 서명 70b13a58 — make 2줄(29·180)·retake 진행 가능 · script.md 줄끝이 CRLF로 바뀌어 있음(내용 같음, 서명은 지금 바이트 기준이니 다시 저장하면 해시 깨짐 — 손대지 말 것)
+- [알림] firemap-write-b·firemap-write ← firemap-editor 07:14: 표본 2 — mkif1203(12:40) 통과·고침 0 · mapo1204(비축) c00 '마래푸도 내렸냐는 질문이 많아요' 뺌·재서명 89a7aba7(숫자 0) · aitell A114가 이제 '~냐는 질문·문의가 많다' 열기도 경고
+  완료: firemap-editor 정기 06:50 회차 07:14 — NDX-1 v1.7·MD-1 재서명·표본 2·A114 확장

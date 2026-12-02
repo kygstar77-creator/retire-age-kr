@@ -16,8 +16,8 @@ MP = os.path.join(EP, 'meta.json')
 m = json.load(open(MP, encoding='utf-8')) if os.path.exists(MP) else {}
 TITLES = ['KODEX 미국배당커버드콜액티브, 1년 전 1억 넣었다면 지금 얼마 남았을까',
           'KODEX 미국배당커버드콜액티브와 TIGER 미국배당다우존스, 1억씩 넣고 1년 뒤 남은 돈을 비교했다']
-THUMB = os.path.join(EP, 'thumb_cc1_b1.png')
-THUMB_TOP, THUMB_TEXT = '', '같은 1억, 배당 ETF 둘 / 1년 뒤 누가 더 남았나?'
+THUMB = os.path.join(EP, 'thumb_cc1_g2.png')  # 12/2 visual g2 (이전 b1)
+THUMB_TOP, THUMB_TEXT = 'KODEX vs TIGER · 미국배당 ETF', '같은 1억, 배당 ETF 둘 / 1년 뒤 누가 더 남았나?'
 
 heads = ['여는 말']
 starts, a = [0], 0
@@ -60,7 +60,7 @@ m.update({
     'ep': 'CC-1', 'series': '배당ETF — 커버드콜',
     'title': TITLES[0], 'title_by': "copywriter copy/cc1/titles.md 'C-36 다시 고름'(11/24 08:10) 1위 #1 · 결론 숫자 없음 C-36 · 대본 첫 문장과 같은 질문", 'title_candidates': TITLES,
     'thumb_text_top': THUMB_TOP, 'thumb_text': THUMB_TEXT, 'thumb': THUMB,
-    'thumb_status': '11/26 09:22 visual cc1_b1(e2 문구 그대로·밝기만) 짝 비교 2:0 · e2 1초 시험 통과(copywriter 11/24 18:58) · C-39 경쟁 1위 yGuybuoroRI 대비 2/2(visual 11/24 17:20) · 11/26 07:59 copywriter 지금 판 유지',
+    'thumb_status': "visual 12/2 g2('배당 ETF 둘' 주황+위 줄 'KODEX vs TIGER · 미국배당 ETF' 20자, A112) — AI 짝 비교 1:1(자리 편향) · 심사관 40·50·60 C-39 짝 판 6/6 새판 · 이전 b1 · 근거 visual/top1202/result.md",
     'desc_first2': FIRST2, 'desc_first2_src': "cc1_calc_out_1122 3·5·7·9행 · research.md 대조 '1년 끝날별 앞선 쪽'(2025-12-05) · 11/28 00:47 올리기 전 확인 바뀐 것 없음",
     'tags': ['KODEX 미국배당커버드콜액티브', 'TIGER 미국배당다우존스', '커버드콜 ETF', '배당 ETF', '미국 배당 ETF'],
     'desc_tpl': tpl, 'desc': desc, 'chapter_titles': heads, 'chapters': chapters,

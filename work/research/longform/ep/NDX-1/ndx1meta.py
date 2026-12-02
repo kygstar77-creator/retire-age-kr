@@ -16,7 +16,7 @@ MP = os.path.join(EP, 'meta.json')
 m = json.load(open(MP, encoding='utf-8')) if os.path.exists(MP) else {}
 TITLES = ['나스닥100 고점에 샀다면 언제 본전? 1986년부터 하락 35번 다 세 봤다',
           '나스닥100 고점에서 산 사람, 1986년부터 하락 35번은 얼마나 기다렸나']
-THUMB = os.path.join(ROOT, 'work', 'research', 'visual', 'NDX-1-thumb', 'ndx1_b2.png')
+THUMB = os.path.join(ROOT, 'work', 'research', 'visual', 'NDX-1-thumb', 'ndx1_d3.png')  # 12/2 visual d3 (이전 b2)
 THUMB_TOP, THUMB_TEXT = '나스닥100 · 1986년부터 40년', '고점에 물렸던 하락 35번 / 언제 본전 됐나?'
 HEADS = ['여는 말', '지금 어디쯤', '지난 35번 전부', '닷컴은 왜 15년', '이번 하락은 표 어디에', '매달 넣었다면', '그래서, 내 경우라면', '놓치기 쉬운 것', '정리']   # script.md ## [0~8] 이름(8 '끝'은 정리 판부터라 '정리')
 
@@ -59,7 +59,7 @@ m.update({
     'ep': 'NDX-1', 'series': '지수투자 — 나스닥100',
     'title': TITLES[0], 'title_by': "copywriter copy/ndx1/titles.md 1위 e(짝 비교 10/10 · 날짜판 4개도 e 2/2, 11/28) · 결론 숫자 없음 C-36", 'title_candidates': TITLES,
     'thumb_text_top': THUMB_TOP, 'thumb_text': THUMB_TEXT, 'thumb': THUMB,
-    'thumb_status': "copywriter 11/30 16:15 b2 대 b3 2/2 · C-39 경쟁 옆 먼저 누름 8/9(visual/NDX-1-thumb/c39/result.md) · 이해 1차 뜻 3/3, 주황 '언제 본전 됐나?'로 고침(11/27 18:52)",
+    'thumb_status': "visual 12/2 d3('35번' 주황+우리 나스닥100 1986~ 선 화면) — AI 짝 비교 1:1(자리 편향) · 심사관 40·50·60 C-39 짝 판 순서 바꿔 2번 6/6 새판 · 이전 b2(copywriter 11/30 b2 대 b3 2/2, C-39 8/9) · 근거 visual/top1202/result.md",
     'desc_first2': FIRST2, 'desc_first2_src': "copywriter titles.md '박힌 날짜 시험' 제안 문장 + research.md 대조(S1·S4, calc_out_1125) · 12/3 올리기 전 확인에서 '지금' 값 바뀌면 고침",
     'tags': ['나스닥100', 'QQQ', '나스닥100 하락', '나스닥100 고점', '미국 지수 ETF'],
     'desc_tpl': tpl, 'desc': desc, 'chapter_titles': HEADS, 'chapters': chapters, 'chapters_note': note,

@@ -9,8 +9,8 @@
   ],
   "thumb_text_top": "나스닥100 · 1986년부터 40년",
   "thumb_text": "고점에 물렸던 하락 35번 / 언제 본전 됐나?",
-  "thumb": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\NDX-1-thumb\\ndx1_b2.png",
-  "thumb_status": "copywriter 11/30 16:15 b2 대 b3 2/2 · C-39 경쟁 옆 먼저 누름 8/9(visual/NDX-1-thumb/c39/result.md) · 이해 1차 뜻 3/3, 주황 '언제 본전 됐나?'로 고침(11/27 18:52)",
+  "thumb": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\NDX-1-thumb\\ndx1_d3.png",
+  "thumb_status": "visual 12/2 d3('35번' 주황+우리 나스닥100 1986~ 선 화면) — AI 짝 비교 1:1(자리 편향) · 심사관 40·50·60 C-39 짝 판 순서 바꿔 2번 6/6 새판 · 이전 b2(copywriter 11/30 b2 대 b3 2/2, C-39 8/9) · 근거 visual/top1202/result.md",
   "desc_first2": [
     "2026년 11월 20일 종가로 나스닥100은 10월 6일 고점보다 19.8% 아래였습니다. 1986년부터 고점에서 10% 넘게 빠진 35번(끝난 34번 + 지금 1번)이 고점을 되찾기까지 걸린 날을 다 셌어요.",
     "끝난 34번 중 31번은 1년 안에 고점을 되찾았고, 20%보다 깊었던 8번 중에선 5번이었어요. 원화로 세면 고점이 6월 30일이라 더 깊게 빠졌어요. 고점에 한 번에 넣었을 때와 매달 나눠 넣었을 때 본전 날도 FRED·한국은행 원자료로 셌습니다."
@@ -63,5 +63,6 @@
   "made_at": "2026-12-02",
   "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/ndx1.mp4",
   "click_ok": [],
-  "todo": "12/2 06:2x PD 첫 판 — 남은 것: visual 판 22장·motion 점 그림(12/2 18:00) → ndx1props.py → ndx1meta.py 다시(챕터) → lfrender text·editor stamp → 렌더 → screen·bgcheck·눈 검사·scorecard → 12/3 올리기 전 확인(FIRST2·지금 값) → cafe_url → gate·예약 12/4 11:30(관문 12/3 11:30)"
+  "todo": "12/2 06:2x PD 첫 판 — 남은 것: visual 판 22장·motion 점 그림(12/2 18:00) → ndx1props.py → ndx1meta.py 다시(챕터) → lfrender text·editor stamp → 렌더 → screen·bgcheck·눈 검사·scorecard → 12/3 올리기 전 확인(FIRST2·지금 값) → cafe_url → gate·예약 12/4 11:30(관문 12/3 11:30)",
+  "thumb_prev": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\NDX-1-thumb\\ndx1_b2.png"
 }

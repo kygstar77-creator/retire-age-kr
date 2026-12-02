@@ -7,10 +7,10 @@
     "KODEX 미국배당커버드콜액티브, 1년 전 1억 넣었다면 지금 얼마 남았을까",
     "KODEX 미국배당커버드콜액티브와 TIGER 미국배당다우존스, 1억씩 넣고 1년 뒤 남은 돈을 비교했다"
   ],
-  "thumb_text_top": "",
+  "thumb_text_top": "KODEX vs TIGER · 미국배당 ETF",
   "thumb_text": "같은 1억, 배당 ETF 둘 / 1년 뒤 누가 더 남았나?",
-  "thumb": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\longform\\ep\\CC-1\\thumb_cc1_b1.png",
-  "thumb_status": "11/26 09:22 visual cc1_b1(e2 문구 그대로·밝기만) 짝 비교 2:0 · e2 1초 시험 통과(copywriter 11/24 18:58) · C-39 경쟁 1위 yGuybuoroRI 대비 2/2(visual 11/24 17:20) · 11/26 07:59 copywriter 지금 판 유지",
+  "thumb": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\longform\\ep\\CC-1\\thumb_cc1_g2.png",
+  "thumb_status": "visual 12/2 g2('배당 ETF 둘' 주황+위 줄 'KODEX vs TIGER · 미국배당 ETF' 20자, A112) — AI 짝 비교 1:1(자리 편향) · 심사관 40·50·60 C-39 짝 판 6/6 새판 · 이전 b1 · 근거 visual/top1202/result.md",
   "desc_first2": [
     "2025년 11월 20일 같은 날 KODEX 미국배당커버드콜액티브와 TIGER 미국배당다우존스에 1억씩 넣고 분배금을 받아 썼다면(분배금 15.4% 뗌), 2026년 11월 20일 종가 기준 남은 돈은 9,654만원과 1억 1,793만원이었어요. 받은 분배금은 커버드콜이 793만원, 일반형이 294만원이었고요.",
     "TIGER가 상장한 2023년 6월 20일부터 세면 1억 4,524만원과 1억 5,783만원이었고, 1년을 2025년 12월 5일에서 끝나게 자르면 커버드콜이 앞섰어요. 끝날을 어디로 잡느냐에 따라 답이 달라지는 것까지 삼성·미래에셋자산운용 원문과 세법으로 셌습니다."
@@ -100,5 +100,6 @@
   "made_at": "2026-11-28",
   "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/cc1_dsl1128.mp4",
   "click_ok": [],
-  "todo": "11/28 02:4x PD: meta 첫 판 — 남은 것 visual 장 카드 7장 다시 만들기(shot_check 못함 7·파일 8, 11/28 12:00) → editor screen_text 재서명 → cc1props → 3토막 통렌더 → screen·bgcheck·눈 검사·scorecard·bench → cafe_url → gate·예약 11/30 11:30(관문 11/29 11:30) · 재생목록(배당) 공개 뒤"
+  "todo": "11/28 02:4x PD: meta 첫 판 — 남은 것 visual 장 카드 7장 다시 만들기(shot_check 못함 7·파일 8, 11/28 12:00) → editor screen_text 재서명 → cc1props → 3토막 통렌더 → screen·bgcheck·눈 검사·scorecard·bench → cafe_url → gate·예약 11/30 11:30(관문 11/29 11:30) · 재생목록(배당) 공개 뒤",
+  "thumb_prev": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\longform\\ep\\CC-1\\thumb_cc1_b1.png"
 }

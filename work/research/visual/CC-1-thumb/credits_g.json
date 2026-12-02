@@ -1,0 +1,26 @@
+{
+ "big": [
+  "같은 1억, 배당 ETF 둘",
+  "1년 뒤 누가 더 남았나?"
+ ],
+ "hot": "배당 ETF 둘",
+ "photo": "p_6328948 (Pexels, photo/ 기록)",
+ "items": [
+  {
+   "file": "cc1_g1.png",
+   "top": "KODEX 미국배당커버드콜 vs TIGER 미국배당다우존스",
+   "top_len": 28,
+   "gamma": 0.879,
+   "luma": 82.0,
+   "sat": 34.0
+  },
+  {
+   "file": "cc1_g2.png",
+   "top": "KODEX vs TIGER · 미국배당 ETF",
+   "top_len": 20,
+   "gamma": 0.879,
+   "luma": 81.0,
+   "sat": 33.9
+  }
+ ]
+}

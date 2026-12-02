@@ -1,0 +1,31 @@
+{
+ "top": "나스닥100 · 1986년부터 40년",
+ "big": [
+  "고점에 물렸던 하락 35번",
+  "언제 본전 됐나?"
+ ],
+ "hot": "35번",
+ "photo": "https://www.pexels.com/photo/6801647/",
+ "license": "https://www.pexels.com/license/",
+ "chart": "FRED NASDAQ100 1986-01-02~2026-11-20 일별 종가, 로그 축, 10% 넘은 하락 35구간 붉은 바탕, 글자 0",
+ "items": [
+  {
+   "file": "ndx1_d1.png",
+   "gamma": 1.0,
+   "luma": 119.0,
+   "sat": 29.6
+  },
+  {
+   "file": "ndx1_d2.png",
+   "gamma": 1.0,
+   "luma": 117.0,
+   "sat": 27.1
+  },
+  {
+   "file": "ndx1_d3.png",
+   "gamma": 1.0,
+   "luma": 117.0,
+   "sat": 28.3
+  }
+ ]
+}

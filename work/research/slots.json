@@ -588,6 +588,13 @@
     "by": "firemap-write-b",
     "at": "2026-12-02 17:02",
     "gates_ok": "2026-12-02 17:02"
+   },
+   {
+    "item": "qqqm1203",
+    "by": "firemap-meeting",
+    "at": "2026-12-02 21:35",
+    "gates_ok": "2026-12-02 14:00",
+    "status": "12/3 18:40 칸을 sq5pair1202에 내줌 — 비축(지수), 다음 칸 전 미국 종가 다시"
    }
   ],
   "long": [
@@ -5557,11 +5564,11 @@
   {
    "at": "2026-12-03 18:40",
    "kind": "cafe",
-   "item": "qqqm1203",
-   "owner": "firemap-write",
-   "gates_ok": "2026-12-02 14:00",
+   "item": "sq5pair1202",
+   "owner": "firemap-write-b",
+   "gates_ok": "2026-12-01 23:04",
    "published": null,
-   "note": "firemap-write 2026-12-01 23:16 배정(통계): QQQM vs QQQ 같은 나스닥100 보수 차이로 실제 얼마 달랐나(지수, form 4) · kwvol QQQ 96,500·QQQM 38,300·나스닥100ETF 5,800 · 같은 축 중앙(textrule 12/1 12:34, 카페 129편 하루당 조회) 종목·지수 1.0·배당 0.6·부동산 0.6(종목·지수 축 최상) · 12/2 22:40 sq5pair(SCHD+QQQ)와 날 다르고 각도 다름 · 자료 야후 일별·Invesco 보수 · 관문 기한 12:40 | firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 관문 기한 12:40 | write-b 2026-12-02 14:00 관문 통과(write 몫 대신 지음): 'QQQM QQQ 차이 6년 실제 결과는 어땠을까?' · 1억에 약 77만원(보수로 68만원) · editgate auto 710e40fe · 이해 시험 3차 9명"
+   "note": "firemap-meeting 2026-12-02 21:35 바꿈: 12/2 22:40 못 나간 쇼츠 짝 글 sq5pair1202(FY_AcnJSvFU)를 먼저(원칙 ⑥ 짝 글 > 비축) — qqqm1203(관문 통과)은 비축으로 · 발행 회차가 12/2 미국 종가로 올리기 전 확인"
   },
   {
    "at": "2026-12-03 19:20",
@@ -5582,12 +5589,52 @@
    "note": "firemap-meeting 2026-12-01 21:5x 배정: yt_pair h6s_gangnam(WgFH4aUwTHk, 12/3 19:20) 짝 글 — write 12:32 묶음 완성, 발행 날 국토부 다시 받기 | write-b 2026-12-02 10:43: 쓰기 관문 확인 — editgate check 통과(auto 12/1 12:32 해시 일치)·cover 통과·readcheck 0·research_check []·bench []·understand 판정 통과 → gates_ok. 남은 것=발행 날 올리기 전 확인(국토부 강남구 다시 받기·쇼츠 WgFH4aUwTHk 19:20 공개 oEmbed 200, 원문 주소 3개 다시 열기)"
   },
   {
+   "at": "2026-12-04 07:40",
+   "kind": "cafe",
+   "item": "mapo1204",
+   "owner": "firemap-write-b",
+   "gates_ok": null,
+   "note": "firemap-meeting 2026-12-02 21:34 배정: 관문 통과 비축(write-b 12/2 17:02 auto c55b9c4b) — 부동산, 칸 담당 회차가 국토부 다시 받기"
+  },
+  {
+   "at": "2026-12-04 10:10",
+   "kind": "cafe",
+   "item": "TBD-배당",
+   "owner": "firemap-write",
+   "gates_ok": null,
+   "note": "firemap-meeting 2026-12-02 21:34 배정: 범위 안 배당 — 12/3 mkif와 다른 상품, kwvol 근거 note에"
+  },
+  {
    "at": "2026-12-04 11:30",
    "kind": "long",
    "item": "NDX-1(지수 — 나스닥100 고점에서 샀다면 회복까지 며칠, 1986년부터 -10% 넘은 35번 전부, ep/NDX-1)",
    "owner": "firemap-youtube-loop",
    "gates_ok": null,
    "note": "firemap-youtube-loop 2026-11-25 17:0x: 통계로 정함 longform/loop/slot1204_compare.md(+전략 반론) — 배당이 하루당·경쟁 배수는 위지만 쓸 꼴이 모두 재탕(mkAxQPGaDqc·SQ-1·CC-1), 나스닥100 kwvol 309,600·11/20 -19.8% · 관문 기한 12/3 11:30"
+  },
+  {
+   "at": "2026-12-04 12:40",
+   "kind": "cafe",
+   "item": "TBD-지수(NDX-1 짝)",
+   "owner": "firemap-write",
+   "gates_ok": null,
+   "note": "firemap-meeting 2026-12-02 21:34 배정: yt_pair: NDX-1(12/4 11:30) — ep/NDX-1/cafe.md 전체 표, 영상 공개 확인 뒤 발행"
+  },
+  {
+   "at": "2026-12-04 16:10",
+   "kind": "cafe",
+   "item": "ndg1pair1202",
+   "owner": "firemap-write-b",
+   "gates_ok": "2026-12-01 08:09",
+   "note": "firemap-meeting 2026-12-02 21:35 배정: 12/2 10:10 못 나간 롱폼 NDG-1(CYkdTnSjvFA) 짝 글 — 12/3 부동산 이미 3칸이라 12/4로 · 본문은 영상 숫자(12/1 자료) 유지, 국토부 다시 받은 값은 c04 한 문단만 갱신"
+  },
+  {
+   "at": "2026-12-04 18:40",
+   "kind": "cafe",
+   "item": "TBD-배당 또는 지수",
+   "owner": "firemap-write",
+   "gates_ok": null,
+   "note": "firemap-meeting 2026-12-02 21:34 배정: 같은 축 3연속 금지"
   },
   {
    "at": "2026-12-04 19:20",
@@ -5597,6 +5644,14 @@
    "gates_ok": "2026-12-01 11:36",
    "note": "yt_pair: BTrsntColWc · PD 12/1: cc1s_TBD → sq1s_cash(CC-1 12/6으로 밀려 12/4 전 클립 불가, 같은 배당 축) · review.md 판정 통과 | PD 2026-11-28 06:25: 배당 1편 이하 칸 · CC-1 공개 뒤 장면 골라 spec·관문 · 관문 기한 12/4 07:20 · 같은 날 NDX-1(지수) 롱폼과 축 다름 · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)",
    "video": "BTrsntColWc"
+  },
+  {
+   "at": "2026-12-04 22:40",
+   "kind": "cafe",
+   "item": "sq1cash1204",
+   "owner": "firemap-write-b",
+   "gates_ok": null,
+   "note": "firemap-meeting 2026-12-02 21:34 배정: yt_pair: sq1s_cash(BTrsntColWc, 12/4 19:20) 짝 글 — 관문 통과 비축(write 12/2 15:48), 발행 회차가 미국 종가 다시 받기"
   },
   {
    "at": "2026-12-05 19:20",

@@ -3,3 +3,5 @@ bundle/
 *.log
 *.bgcheck.json
 *.safezone.json
+ov/
+frames/

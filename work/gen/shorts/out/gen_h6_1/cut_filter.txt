@@ -1,0 +1,16 @@
+[0:v]trim=start=0.000:end=18.267,setpts=PTS-STARTPTS[v0];[0:a]atrim=start=0.000:end=18.267,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=18.237:d=0.03[a0];
+[0:v]trim=start=139.333:end=142.400,setpts=PTS-STARTPTS[v1];[0:a]atrim=start=139.333:end=142.400,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=3.037:d=0.03[a1];
+[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv0][ca0];
+[cv0]tpad=stop_mode=clone:stop_duration=1.200[cv];[ca0]apad=pad_dur=1.200[ca];
+[cv]fps=30,scale=984:-2[fg];
+[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.10[bg];
+[bg][fg]overlay=48:380:shortest=0[s0];[s0][2:v]overlay=0:0[s1];
+[s1][3:v]overlay=0:0:enable='between(t,0.000,3.550)'[s2];
+[s2][4:v]overlay=0:0:enable='between(t,3.551,4.866)'[s3];
+[s3][5:v]overlay=0:0:enable='between(t,4.867,8.646)'[s4];
+[s4][6:v]overlay=0:0:enable='between(t,8.647,11.644)'[s5];
+[s5][7:v]overlay=0:0:enable='between(t,11.645,12.166)'[s6];
+[s6][8:v]overlay=0:0:enable='between(t,12.167,13.866)'[s7];
+[s7][9:v]overlay=0:0:enable='between(t,13.867,16.631)'[s8];
+[s8][10:v]overlay=0:0:enable='between(t,16.632,18.266)'[s9];
+[s9][11:v]overlay=0:0:enable='between(t,18.267,21.332)'[s10]

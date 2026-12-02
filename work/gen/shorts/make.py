@@ -61,15 +61,27 @@ def hl_index(T, h):
 
 def clip_lines(T, h, all_hl, log):
     """12/3 coordinator 지시로 HIVE 방식(hive.py): 시작·끝 고르기(부록 A.4) → 짝(Algorithm 1) → 군더더기 빼기(부록 A.5).
-    첫 3초 고리 = HIVE가 고른 시작 줄. 시험 렌더는 Algorithm 1 열거 순서의 첫 짝(나머지 짝은 log에 남김)."""
+    첫 3초 고리 = HIVE가 고른 시작 줄. Algorithm 1 열거 순서로 짝마다 빼기 → 빼고 난 순서에 끝 판정(hive.end_check)을 다시 걸어 처음 통과한 짝을 쓴다.
+    log에 boundary가 이미 있으면(이전 실행) 다시 부르지 않는다. 짝마다 결과는 log['tries']."""
     import hive
     idx = hl_index(T, h)
     if not idx: return [], None
-    b = hive.boundary(T['segments'], idx, all_hl, H.gemini_llm); log['boundary'] = b
-    if not b['pairs']: return [], None
-    s, e = b['pairs'][0]
-    keep, pr = hive.prune(T['segments'], s, e, idx, H.gemini_llm); log['prune'] = pr; log['pair'] = [s, e]
-    return [T['segments'][i] for i in keep], {'line': T['segments'][s]['text'], 'start': s, 'end': e, 'pairs': len(b['pairs']), 'deleted': len(pr['deleted'])}
+    b = log.get('boundary') or hive.boundary(T['segments'], idx, all_hl, H.gemini_llm); log['boundary'] = b
+    tries = log.setdefault('tries', {})
+    for s, e in b['pairs']:
+        k = f'{s}-{e}'; tr = tries.get(k) or {}
+        if 'prune' not in tr:
+            pr0 = log.get('prune') if log.get('pair') == [s, e] else None   # 12/3 이전 실행의 빼기 결과
+            if pr0: tr['prune'] = pr0
+            else: _, tr['prune'] = hive.prune(T['segments'], s, e, idx, H.gemini_llm)
+        keep = [i for i in range(s, e + 1) if i not in tr['prune']['deleted']]
+        if 'end_ok' not in tr: tr['end_ok'], tr['end'] = hive.end_check(T['segments'], keep, idx, H.gemini_llm)
+        tries[k] = tr
+        if tr['end_ok']:
+            log['prune'] = tr['prune']; log['pair'] = [s, e]
+            return [T['segments'][i] for i in keep], {'line': T['segments'][s]['text'], 'start': s, 'end': e, 'pairs': len(b['pairs']), 'deleted': len(tr['prune']['deleted'])}
+    log['pair'] = None
+    return [], None
 
 
 def stock_dur(path):
@@ -165,7 +177,8 @@ def review_md(p, hook):
                       f'0~3초 큰 글자: {q} · 답 숫자 {"예" if re.search(r"[0-9]", q) else "아니오"}', ''])
 
 
-def pick(ep, name=None):
+def pick(ep, name=None, only=None, mode='cut'):
+    """mode='cut'(12/3 기본): 롱폼 완성본에서 그 구간을 잘라 9:16에 얹는다(HIVE §3 — 원본 영상의 장면을 잘라 이어 붙임). mode='c1s': 옛 C1S 다시 렌더."""
     import optimize
     T = transcript_of(ep)
     unit = name or f'gen_{T["comp"]}'
@@ -179,20 +192,20 @@ def pick(ep, name=None):
     out, logs = [], {}
     all_hl = sorted({i for h in R['highlights'] for i in hl_index(T, h)})
     for i, h in enumerate(top):
+        if only and i + 1 not in only: continue
         nm = f'{unit}_{i + 1}'; d = os.path.join(OUT, nm); os.makedirs(d, exist_ok=True)
         lg = logs.setdefault(nm, {})
         hc = os.path.join(d, 'hive.json')
         if os.path.exists(hc): lg.update(json.load(open(hc, encoding='utf-8')))
-        if lg.get('pair'):
-            import hive
+        if lg.get('pair') and ((lg.get('tries') or {}).get(f"{lg['pair'][0]}-{lg['pair'][1]}") or {}).get('end_ok'):   # 끝 판정까지 통과한 캐시만
             keep = [i for i in range(lg['pair'][0], lg['pair'][1] + 1) if i not in lg['prune']['deleted']]
             lines = [T['segments'][i] for i in keep]; s0, e0 = lg['pair']
             hook = {'line': T['segments'][s0]['text'], 'start': s0, 'end': e0, 'pairs': len(lg['boundary']['pairs']), 'deleted': len(lg['prune']['deleted'])}
         else:
             lines, hook = clip_lines(T, h, all_hl, lg)
             json.dump(lg, open(hc, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        if not lines: print(f'  {nm}: 시작·끝 짝 없음(20~180초) — 건너뜀'); continue
-        p = build_props(nm, ep, T, h, lines)
+        if not lines: print(f'  {nm}: 끝 판정을 통과한 시작·끝 짝 없음(20~180초) — 건너뜀'); continue
+        p = cut_props(nm, ep, T, h, lines) if mode == 'cut' else build_props(nm, ep, T, h, lines)
         json.dump(p, open(os.path.join(d, 'props.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         t0, segs = 0, []
         for l in (l for s in p['scenes'] for l in s['lines']): segs.append({'start': t0 / 30, 'end': (t0 + l['frames']) / 30, 'text': l['text']}); t0 += l['frames']
@@ -204,6 +217,135 @@ def pick(ep, name=None):
                'highlights': R['highlights'], 'top': [o[0] for o in out], 'hive': logs, 'prompt': R['prompt']},
               open(os.path.join(OUT, unit + '.highlights.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return out
+
+
+# ── 롱폼 완성본 잘라 쓰기(12/3 기본 경로) ──────────────────────────────────────────────
+# HIVE §3: 원본 영상을 장면으로 나눠 고른 장면을 잘라 이어 붙인다(새로 그리지 않는다) — 여기서 장면 = 롱폼 대본 한 줄, 시각은 롱폼 props 줄 프레임(공개본과 같은 순서·프레임).
+# 9:16 배치는 ytupload 관문 기준에서 나온 값만 쓴다(새 기준 없음):
+#   롱폼 화면 984×554를 x 48~1032·y 380~934에 — safezone: 왼쪽 48·y 940 위 오른쪽 끝 x 1032(=1080-48)·위 288(가운데는 230) / bgcheck ①: 왼쪽 0~40·아래 1320~ 은 실사 배경
+#   제목(고리 질문) y 240~ 가운데 x 180~900 안 — safezone TOP_C 230·TOP_CX / 자막 72px 글자 가운데 540, 띠 y 1100~1240 — bgcheck CAP_BAND·CAP_CX·CAP_MIN_H 56
+#   배경 실사 = 그 편 롱폼 broll(bg_hits로 글자 검사) — bgcheck ① '배경 실사 90%'
+FG_X, FG_Y, FG_W = 48, 380, 984
+CAP_PX, CAP_W, CAP_ROWS_Y = 72, 760, {1: [1170], 2: [1128, 1212]}
+TITLE_PX, TITLE_W, TITLE_Y = 46, 700, 240
+FONT = os.path.join(VID, 'public', 'fonts', 'pd700.ttf')
+
+
+def source_video(ep):
+    m = json.load(open(os.path.join(EPS, ep, 'meta.json'), encoding='utf-8'))
+    v = m.get('video'); assert v and os.path.exists(v), f'{ep} meta.json video 없음: {v}'
+    return v
+
+
+def cut_props(name, ep, T, h, lines):
+    """잘라 쓰기 props — 줄마다 롱폼 시각(src) · 배경 실사 한 컷(build_props와 같은 실사 고르기·글자 검사)."""
+    import imageio_ffmpeg
+    FF = imageio_ffmpeg.get_ffmpeg_exe()
+    L = [{'n': i + 1, 'text': s['text'], 'frames': s['frames'], 'src': [round(s['start'], 3), round(s['end'], 3)], 'kind': s['kind']} for i, s in enumerate(lines)]
+    fr = sum(l['frames'] for l in L) + TAIL
+    b0 = next((s['broll'] for s in lines if s['broll']), None)
+    if not b0: raise RuntimeError(f'{name}: 이 편에 남은 실사 없음')
+    rejected, cut = [], None
+    for b in broll_order(T, b0):
+        src = os.path.join(VID, 'public', b['src']); d = stock_dur(src)
+        cid = os.path.splitext(os.path.basename(src))[0]
+        k = f'bg/gen/cut/{cid}_0.0_r{fr}.mp4'; cp = os.path.join(VID, 'public', k)
+        if not os.path.exists(cp):
+            os.makedirs(os.path.dirname(cp), exist_ok=True)
+            loop = ['-stream_loop', '-1'] if d < fr / 30 + 0.5 else []
+            subprocess.run([FF, '-y', '-v', 'error', *loop, '-i', src, '-t', f'{fr / 30 + 0.5:.2f}', '-an', '-r', '30',
+                            '-c:v', 'libx264', '-g', '10', '-bf', '0', '-crf', '18', '-pix_fmt', 'yuv420p', cp], check=True)
+        hz = bg_hits(cp)
+        if hz: rejected.append({'src': b['src'], 'hits': hz[:3]}); continue
+        cut = {'src': k, 'stock': b['src'], 'license': b.get('license', '')}; break
+    if not cut: raise RuntimeError(f'{name}: 안전 영역에 안 걸리는 실사가 이 편에 없다 — {[r["src"] for r in rejected]}')
+    m = re.search(r'[(](.*)[)]', cut['license'])
+    return {'mode': 'cut', 'fps': 30, 'name': name, 'question': two_lines(h['hook_sentence'] or lines[0]['text']), 'base': base_line(ep),
+            'video': source_video(ep), 'scenes': [{'lines': L, 'frames': fr}], 'bg': cut,
+            'credits': (m.group(1).strip() if m else cut['stock']) + ' (Pexels License)', 'gen': {'from_ep': ep, 'highlight': h, 'bg_rejected': rejected}}
+
+
+def _font(px):
+    from PIL import ImageFont
+    return ImageFont.truetype(FONT, px)
+
+
+def _rows(text, px, width):
+    """띄어쓰기 단위로 폭 width 안에 줄바꿈."""
+    f = _font(px); rows, cur = [], ''
+    for w in text.split():
+        t = (cur + ' ' + w).strip()
+        if cur and f.getlength(t) > width: rows.append(cur); cur = w
+        else: cur = t
+    if cur: rows.append(cur)
+    return rows
+
+
+def _png(path, rows, px, ys, color=(255, 255, 255)):
+    """1080×1920 투명 판에 가운데 정렬 글자(검은 테두리) — 각 행 가운데 y = ys[i]."""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = _font(px)
+    for r, y in zip(rows, ys):
+        d.text((540, y), r, font=f, fill=color + (255,), anchor='mm', stroke_width=max(3, px // 12), stroke_fill=(0, 0, 0, 255))
+    im.save(path)
+
+
+def captions(p):
+    """줄마다 2행 이하 덩어리로 나누고, 그 줄 길이를 글자 수 비율로 나눠 [(시작초, 끝초, 행들)]."""
+    out, t = [], 0.0
+    for l in p['scenes'][0]['lines']:
+        rows = _rows(l['text'], CAP_PX, CAP_W); dur = l['frames'] / 30
+        chunks = [rows[i:i + 2] for i in range(0, len(rows), 2)]
+        n = sum(len(''.join(c)) for c in chunks) or 1; a = t
+        for c in chunks:
+            b = a + dur * len(''.join(c)) / n; out.append((a, b, c)); a = b
+        t += dur
+    return out
+
+
+def render_cut(nm):
+    """롱폼 완성본에서 줄 구간을 잘라 이어 붙이고(trim·concat) 9:16에 얹어 인코딩 → loudnorm.fix(B-42). work/renderlock.py로 감쌈."""
+    import imageio_ffmpeg
+    sys.path.insert(0, VID); import loudnorm
+    from renderlock import render_lock
+    FF = imageio_ffmpeg.get_ffmpeg_exe()
+    d = os.path.join(OUT, nm); p = json.load(open(os.path.join(d, 'props.json'), encoding='utf-8'))
+    assert p.get('mode') == 'cut', 'cut 모드 props 아님'
+    ov = os.path.join(d, 'ov'); os.makedirs(ov, exist_ok=True)
+    trows = _rows(' '.join(p['question']), TITLE_PX, TITLE_W)
+    _png(os.path.join(ov, 'title.png'), trows, TITLE_PX, [TITLE_Y + 28 + i * 58 for i in range(len(trows))])
+    caps = captions(p)
+    for i, (a, b, rows) in enumerate(caps): _png(os.path.join(ov, f'c{i:02d}.png'), rows, CAP_PX, CAP_ROWS_Y[len(rows)])
+    # 줄 구간 → 이어진 줄은 한 덩어리
+    rng = []
+    for l in p['scenes'][0]['lines']:
+        if rng and abs(rng[-1][1] - l['src'][0]) < 0.02: rng[-1][1] = l['src'][1]
+        else: rng.append(list(l['src']))
+    tail = TAIL / 30   # 끝 여백(기존 TAIL 36프레임) — 롱폼 다음 줄이 새어 나오지 않게 마지막 화면 멈춤·무음
+    total = sum(b - a for a, b in rng) + tail
+    fc = []
+    for i, (a, b) in enumerate(rng):
+        fc.append(f'[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.03:.3f}:d=0.03[a{i}]')
+    fc.append(''.join(f'[v{i}][a{i}]' for i in range(len(rng))) + f'concat=n={len(rng)}:v=1:a=1[cv0][ca0]')
+    fc.append(f'[cv0]tpad=stop_mode=clone:stop_duration={tail:.3f}[cv];[ca0]apad=pad_dur={tail:.3f}[ca]')
+    fc.append(f'[cv]fps=30,scale={FG_W}:-2[fg]')
+    fc.append('[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.10[bg]')
+    fc.append(f'[bg][fg]overlay={FG_X}:{FG_Y}:shortest=0[s0];[s0][2:v]overlay=0:0[s1]')
+    last = 's1'
+    for i, (a, b, _) in enumerate(caps):
+        fc.append(f"[{last}][{3 + i}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[s{i + 2}]"); last = f's{i + 2}'
+    ins = ['-i', p['video'], '-i', os.path.join(VID, 'public', p['bg']['src']), '-loop', '1', '-i', os.path.join(ov, 'title.png')]
+    for i in range(len(caps)): ins += ['-loop', '1', '-i', os.path.join(ov, f'c{i:02d}.png')]
+    raw = os.path.join(d, 'raw.mp4'); mp4 = os.path.join(d, nm + '.mp4')
+    script = os.path.join(d, 'cut_filter.txt'); open(script, 'w', encoding='utf-8').write(';\n'.join(fc))
+    cmd = [FF, '-y', '-v', 'error', *ins, '-filter_complex_script', script, '-map', f'[{last}]', '-map', '[ca]', '-t', f'{total:.3f}',
+           '-r', '30', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', raw]
+    with render_lock(f'gen/shorts cut {nm}', wait_min=120):
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode or not os.path.exists(raw): print('CUT_FAIL', r.stderr[-800:]); return 1
+    import shutil; shutil.copy(raw, mp4)
+    print('음량 맞춤', loudnorm.fix(mp4))
+    print(mp4); print('CUT_DONE'); return 0
 
 
 RENDER_SH = r'''set -u
@@ -261,6 +403,7 @@ def gates(nm):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'pick':
-        for o in pick(a[1], a[2] if len(a) > 2 else None): print('  ', o)
+        for o in pick(a[1], only=[int(x) for x in a[2].split(',')] if len(a) > 2 else None): print('  ', o)
     elif a[0] == 'render': sys.exit(render(a[1]))
+    elif a[0] == 'cut': sys.exit(render_cut(a[1]))
     elif a[0] == 'gates': sys.exit(0 if gates(a[1]) else 1)

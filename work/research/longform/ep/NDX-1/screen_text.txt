@@ -18,6 +18,10 @@
 [scenes.1.data.p.yunit] 일
 [scenes.1.data.p.yname] 되찾기까지 며칠
 [scenes.1.data.p.hline.text] 1년
+[scenes.1.data.p.big.0.pre] 34번 + 지금
+[scenes.1.data.p.big.0.text] 35번
+[scenes.1.data.p.big.1.pre] 34번 중
+[scenes.1.data.p.big.1.text] 31번
 [scenes.1.data.title] 나스닥100 끝난 하락 34번
 [scenes.1.data.source] FRED NASDAQ100 종가 1986-01-02~2026-11-25 · 고점 대비 −10% 넘게 빠졌다 되찾은 구간
 [scenes.2.lines.0.text] 20%보다 깊게 빠졌던 여덟 번만 보면, 1년 안에 되찾은 건 다섯 번이었고요.
@@ -103,10 +107,14 @@
 [scenes.17.data.p.yunit] 일
 [scenes.17.data.p.yname] 되찾기까지 며칠
 [scenes.17.data.p.marks.0.text] 1987 · 602일
+[scenes.17.data.p.marks.0.pos] right
 [scenes.17.data.p.marks.1.text] 2021 · 756일
+[scenes.17.data.p.marks.1.pos] up
 [scenes.17.data.p.marks.2.text] 2000 · 5,699일 · −82.9%
+[scenes.17.data.p.marks.2.pos] right
 [scenes.17.data.p.vline.text] −30%
 [scenes.17.data.p.vline.side] right
+[scenes.17.data.p.vline.textPos] bottom
 [scenes.17.data.title] 나스닥100 끝난 하락 34번
 [scenes.17.data.source] FRED NASDAQ100 종가 1986-01-02~2026-11-25 · 고점 대비 −10% 넘게 빠졌다 되찾은 구간
 [scenes.18.lines.0.text] 다만 30%보다 깊었어도, 1990년에는 일곱 달이 안 돼 되찾았어요.

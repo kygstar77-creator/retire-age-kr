@@ -1,3 +1,5 @@
+[PD] CC-1 cc1props 다시(515.3초)·렌더는 editor 화면 글자 재서명 대기 · NDX-1 점 그림 2차 심사 r01 통과·r05 못함 1(motion 다시 12/2 23:00)·ndx1props·screen_text 다시 · 롱폼 업로드 0 14:19
+[PD] CC-1·NDX-1 제작 시작 14:17 (CC-1 props·관문, NDX-1 점 그림 2차 심사)
 [PD] NDG-1 공개 확인·첫 댓글 UgwT9NNTC6wOoLXIILB4AaABAg(12/2 다시 받은 11월 신고 372→463건·85→89곳, 카페 첫 화면 — 짝 글 ndg1pair1202는 네이버 로그인 만료로 못 나감) · 고정 대기: CYkdTnSjvFA · CC-1 렌더 shot_check에 막힘 → 실사 6줄 심사(r35 교체 4818259)·남은 것 motion r17·editor 출처 재서명 · NDX-1 ndx1.json·screen_text 뽑음, 장면 심사 9/13 통과(visual dotcom·twin_valley, motion 점 그림 요청) · 롱폼 업로드 0 11:31
 2026-12-02 12:48 · NDX-1 v1.6a(94행 +484.7%) · MD-1 v1.5(정비몽땅 추진경과로 신탁 8단지 사업시행자 지정 1차 확인, 6단지 인가 신청·공람 12/3까지 2차 2곳 — '한 곳도 없다' 유지) · 판단: 말은 안 바꿔 녹음 영향 0 · 다음: NDX-1 올리기 전 확인 12/3 00~06시(fred '지금'·원화), A-49b 12/4, MD-1 12/7 토허·투기과열·6단지 원문
 [PD] CC-1 렌더 제작 시작 10:17 (editor 화면 글자 서명 157041dc 뒤)

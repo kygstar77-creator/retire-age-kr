@@ -115,6 +115,19 @@
     "url": null
    },
    "note": "네이버 로그인 만료 — 사장님이 py -3.12 work/naverpost.py login 실행 필요(06:20부터 계속, check 18:2x 다시 '로그인 안 됨'). 18:40 칸 ccetf1130은 관문 통과 상태로 대기, 로그인 풀리면 그대로 발행. 대기 점검: 12/3 칸 8개 전부 gates_ok, 12/4 mapo1204·sq1cash1204, 12/5 krw2022pair1205 비축 — 새로 쓰면 묵는 재고만 늘어 이번 회차는 새 글 안 씀. 밀린 late 묶음 dasan1130·vtvoo1130·ndg1pair1202(plusdiv1128은 같은 대상 중복 보류). 답할 회원 댓글 0개. 개선: 없음"
+  },
+  {
+   "hour": 19,
+   "ts": "19:45",
+   "blog": {
+    "title": null,
+    "url": null
+   },
+   "cafe": {
+    "title": null,
+    "url": null
+   },
+   "note": "firemap-write-b: 네이버 로그인 만료 — 사장님이 py -3.12 work/naverpost.py login 실행 필요(06:20부터 계속, check 19:4x 다시 '로그인 안 됨'). 내 칸 22:40 sq5pair1202 남은 일 끝: 쇼츠 FY_AcnJSvFU·롱폼 qXwnz1RbLRk oEmbed 200, editgate 해시 일치 → 로그인 되면 발행·verify만. 오늘 밀린 카페 6칸 전부 관문 통과 대기, 12/3~12/5 비축 충분해 새 글 안 씀(묵는 재고만 늘어남). 개선: 없음"
   }
  ]
 }

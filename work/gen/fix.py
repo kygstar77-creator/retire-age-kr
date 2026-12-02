@@ -5,7 +5,7 @@
 #   py -3.12 work/gen/fix.py <out 폴더>            # 검사 → 재작성 루프
 #   py -3.12 work/gen/fix.py check <out 폴더>      # 검사만(LLM 안 부름)
 # 새 검사 규칙은 짓지 않는다 — 검사는 아래 CHECKS 출처의 기존 코드를 그대로 부른다. 예외 하나: 인물 발언 탐지(ATTR)는 기존 코드가 없어 최소 낱말로 만들었다(출처 표시).
-import json, os, re, shutil, subprocess, sys
+import hashlib, json, os, re, shutil, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(HERE); sys.path.insert(0, HERE); sys.path.insert(0, WORK)
 import plan as P
@@ -39,6 +39,7 @@ def fact_rows(facts):
 
 # ───────── 검사(TEA의 '렌더' 자리) ─────────
 # 지휘자 12/2 지시 2: 인물 발언은 사실표에 있는 것만. 기존 코드에 이 검사가 없어 최소 낱말로 탐지 — 시험 대본 2번 문장('이광수 위원이 … 제시하며')에서 출발.
+# 임시·출처 없음 — 아래 ATTR 낱말은 내가 지은 것이다. 글 조사(survey-text-1202.md)의 사실검증 1위 방식으로 교체 예정.
 ATTR = re.compile(r'(위원|교수|대표|애널리스트|전문가|센터장)[이가은는도]?\s|말했|밝혔|제시했|제시하며|주장했|전망했|경고했|내다봤|에\s?따르면')
 
 
@@ -60,6 +61,16 @@ def checks(md, facts):
     # ③ 사실표 숫자 대조 — work/scriptnum.py(대본 숫자가 전부 facts.txt에 있는지, RULES 2장 9/30)
     r = subprocess.run([PY, os.path.join(WORK, 'scriptnum.py'), md, facts], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode != 0: out.append(('사실표 숫자 대조 (work/scriptnum.py)', r.stdout.strip() + '\n  사실표에 없는 숫자는 문장에서 지운다(숫자 없이 다시 쓴다).'))
+    # ⑤ C-37 롱폼 첫 문장(work/research/criteria/registry.md 267행): '인사 금지("안녕하세요, 파이어맵입니다" 우리 3/3) — 첫 문장은 질문 또는 시청자 조건'.
+    #    정의에 나온 말만 쓴다: 인사 = 정의 속 예문의 두 말, 질문 = 물음표로 끝남. '시청자 조건'은 정의에 판별 낱말이 없어 코드로 못 가린다 —
+    #    물음표가 없으면 실패로 보내되 메시지에 정의 원문을 그대로 넣는다(조건 문장이면 고치는 쪽이 질문으로 바꾼다). '답은 2분 안쪽'은 시간이 있어야 해 대본 단계에선 안 잰다.
+    sl = speech_lines(md)
+    if sl:
+        i, first = sl[0]
+        bad37 = [w for w in ('안녕하세요', '파이어맵입니다') if w in first]
+        if bad37 or not first.rstrip().endswith('?'):
+            out.append(('C-37 롱폼 첫 문장 (criteria/registry.md 267행)', f'{i}줄 첫 문장: {first}\n  C-37: 인사 금지("안녕하세요, 파이어맵입니다") — 첫 문장은 질문 또는 시청자 조건.'
+                        + (f' 인사 말: {", ".join(bad37)}' if bad37 else ' 지금 첫 문장은 질문이 아니다.')))
     # ④ 인물 발언 — 사실표 '원문' 칸 글이 그 문장에 없으면 사실표에 없는 발언(지휘자 12/2 지시 2)
     src = [r[0] for r in fact_rows(facts) if len(r[0]) >= 4]
     at = [(i, l) for i, l in speech_lines(md) if ATTR.search(l) and not any(s in l for s in src)]
@@ -137,8 +148,10 @@ def fix_loop(d, facts):
         ver += 1
         shutil.copy(md, os.path.join(d, 'raw', f'script_v{ver - 1}.md'))
         body = open(md, encoding='utf-8').read().split('\n---', 1)[0]
-        txt = P.cached(d, f'script_v{ver}_fix_log.txt', lambda: P.llm(P.adapt('prompt_fix_error.txt', SUB_FIX,
-              {'implementation_plan': plan_txt, 'script': body, 'error_message': err, 'facts': open(facts, encoding='utf-8').read()}, WORDS_FIX), f'fix_v{ver}'))
+        prompt = P.adapt('prompt_fix_error.txt', SUB_FIX,
+                         {'implementation_plan': plan_txt, 'script': body, 'error_message': err, 'facts': open(facts, encoding='utf-8').read()}, WORDS_FIX)
+        h = hashlib.sha1(prompt.encode('utf-8')).hexdigest()[:8]   # 같은 프롬프트일 때만 받은 응답을 다시 쓴다(검사가 바뀌면 새로 부른다)
+        txt = P.cached(d, f'script_v{ver}_{h}_fix_log.txt', lambda: P.llm(prompt, f'fix_v{ver}'))
         secs = parse_fixed(txt)
         if secs: write_md(md, head, secs)   # 꼴이 틀리면 대본은 그대로 — 다음 검사가 같은 오류를 다시 낸다
     json.dump({'ok': True, 'version': ver, 'facts': os.path.basename(facts)}, open(os.path.join(d, 'gate.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

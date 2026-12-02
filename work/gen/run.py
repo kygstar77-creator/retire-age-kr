@@ -181,8 +181,39 @@ def s_export(ctx):
     """gen/fix.export: 관문 통과 대본을 ep/<편>/script.md·tts.json(lfvoice.NEW_EP)·facts.txt로. 녹음·렌더·업로드는 안 한다."""
     import fix
     d = out_of(ctx)
-    try: return fix.export(d, ep_dir(ctx['ep'])) + f" → {os.path.relpath(ep_dir(ctx['ep']), REPO)}"
+    try: msg = fix.export(d, ep_dir(ctx['ep'])) + f" → {os.path.relpath(ep_dir(ctx['ep']), REPO)}"
     except RuntimeError as e: raise Stop(str(e))
+    return msg + ' · ' + sign_script(d, ep_dir(ctx['ep']))
+
+
+def sign_script(d, E):
+    """편집 서명(script.md.edit.json — lfvoice.signed_ok가 sha만 본다)을 실제로 돌린 검사 이름으로 찍는다(12/3 지휘자: 사람·옛 직원 이름 금지).
+    ① gen/fix 대본 관문 gate.json ok(대본보다 새것 — fix.checks: aitell script·말 숫자·사실표·구어·gen/craft/scriptcheck 결정적+LLM 2번)
+    ② 내보낸 ep/<편>/script.md에 ytlong gate와 같은 aitell 검사를 다시: script_check·script_habits·script_numbers·spoken_check.
+    하나라도 걸리면 서명하지 않는다 → voice 단계(lfvoice make)가 막는다."""
+    import aitell
+    g = jload(os.path.join(d, 'gate.json'), {}) or {}; md_out = os.path.join(d, 'script.md'); md = os.path.join(E, 'script.md')
+    bad = []
+    if not g.get('ok'): bad.append('gate.json ok 아님')
+    elif os.path.getmtime(os.path.join(d, 'gate.json')) < os.path.getmtime(md_out): bad.append('gate.json이 대본보다 오래됨')
+    ok_s, per, multi, n, bad_s = aitell.script_check(aitell.script_text(E))
+    hab = aitell.script_habits(aitell.script_lines(E), aitell.script_lines(E, 'say'), aitell.screen_titles(E))
+    sn = aitell.script_numbers(aitell.script_lines(E, 'say')); sp, _ = aitell.spoken_check(aitell.script_lines(E, 'say'))
+    if not ok_s: bad += bad_s[:3]
+    if hab: bad.append(f'말 습관 {len(hab)}건')
+    if sn: bad.append(f'말 숫자 많은 줄 {len(sn)}')
+    if sp: bad.append(f'구어 아닌 말 {len(sp)}')
+    if bad: raise Stop('대본 서명 안 함 — ' + ' · '.join(bad))
+    sha = hashlib.sha256(open(md, 'rb').read()).hexdigest()
+    old = jload(os.path.join(E, 'script.md.edit.json'), {}) or {}
+    if old.get('sha') == sha: return f"대본 서명 그대로({old.get('by')} {old.get('at')})"
+    if old and not str(old.get('by', '')).startswith('gen/'): raise Stop(f"script.md.edit.json이 사람·다른 도구 서명({old.get('by')}) — 덮지 않음")
+    rec = {'by': 'gen/fix.checks+gen/craft/scriptcheck+aitell', 'at': datetime.datetime.now(KST).strftime('%Y-%m-%d %H:%M'), 'sha': sha,
+           'aitell': round(aitell.score(aitell.script_text(E))[0], 1),
+           'script_check': f'aitell script 숫자 {per:.1f}/1,000·2개↑ {multi:.0f}% 통과·말 습관 0·말 숫자 많은 줄 0·구어 아님 0',
+           'note': f"gen/run.py export: gen/fix 대본 관문 gate.json v{g.get('version')} ok(scriptcheck LLM 판정 2번 포함) 뒤 내보낸 파일을 다시 검사해 통과 — 사람 편집자 아님"}
+    jsave(os.path.join(E, 'script.md.edit.json'), rec)
+    return f"대본 서명 {rec['by']} {sha[:8]}"
 
 
 # ───────── 화면: 컴포지션 등록(Root.tsx는 GenComps 한 줄만 — 생성 편은 src/GenComps.tsx에 모은다) ─────────
@@ -272,17 +303,44 @@ def s_screen(ctx):
     P['gen_from'] = {'comp': base, 'scenes': ns, 'out': os.path.relpath(d, REPO).replace(os.sep, '/'), 'sig': sig}
     pp = write_props(ep, P); cid = register_comp(ep, base)
     lfrender.write_screen_text(E)
-    return (f"{summ} · LLM {len(screen.CALLS)}회 → {os.path.relpath(pp, REPO)}(틀 {base}→{cid}, {sum(s['frames'] for s in P['scenes']) / 30:.0f}초, 목소리 전 길이) · "
+    sig_note = sign_screen(E, d, res)
+    return (sig_note + ' · ' + f"{summ} · LLM {len(screen.CALLS)}회 → {os.path.relpath(pp, REPO)}(틀 {base}→{cid}, {sum(s['frames'] for s in P['scenes']) / 30:.0f}초, 목소리 전 길이) · "
             f"편집자 확인 자리: {os.path.relpath(os.path.join(E, 'screen_text.txt'), REPO)}")
+
+
+def sign_screen(E, d, res):
+    """화면 글자 서명(screen_text.edit.json — lfrender.edit_check는 sha만 본다)을 실제 검사 뒤 gen/screen 이름으로.
+    ① 모든 장면 succ_rendered(미리보기 렌더 통과)·멈춤 없음 ② screen_text.txt 숫자가 모두 대본·사실표에 있음(gen/screen._nums — 화면 단계 대조와 같은 셈)
+    ③ aitell.screen_memos(A48 화면 작업 메모) 0. 걸리면 서명하지 않는다 → render 단계(lfrender 관문)가 막는다."""
+    import screen, aitell, lfrender
+    bad = [f"장면{r['n']} 멈춤" for r in res if r.get('stopped')]
+    st = open(os.path.join(E, 'screen_text.txt'), encoding='utf-8').read()
+    body = '\n'.join(l.split('] ', 1)[1] for l in st.splitlines() if l.startswith('[') and '] ' in l)
+    ok_n = screen._nums(open(os.path.join(E, 'script.md'), encoding='utf-8').read() + open(os.path.join(E, 'facts.txt'), encoding='utf-8').read())
+    extra = sorted(screen._nums(body) - ok_n)
+    if extra: bad.append('대본·사실표에 없는 화면 숫자 ' + ', '.join(extra[:6]))
+    memo = aitell.screen_memos(E)
+    if memo: bad.append(f'화면 작업 메모 {len(memo)}')
+    if bad: raise Stop('화면 글자 서명 안 함 — ' + ' · '.join(bad))
+    n = sum(1 for r in res)
+    lfrender.stamp(E, 'gen/screen', f'gen/run.py screen: 장면 {n}개 미리보기 렌더·비평 통과, 화면 숫자 전부 대본·사실표 안, 작업 메모 0 — 사람 편집자 아님')
+    return '화면 글자 서명 gen/screen'
 
 
 def s_voice(ctx):
     """기존 부품: lfvoice.py make <ep폴더>(편집 서명 script.md.edit.json 없으면 녹음 안 함 — 관문 그대로) → lfvoice.py check(말 속도·음높이)."""
     need(ctx['ep'], 'script.md', 'tts.json')
     d = ep_dir(ctx['ep']); vj = os.path.join(d, 'voice.json')
-    if os.path.exists(vj) and os.path.getmtime(vj) >= os.path.getmtime(os.path.join(d, 'script.md')): return 'voice.json 있음(대본보다 새것) — 다시 안 만듦'
-    sh([os.path.join(WORK, 'lfvoice.py'), 'make', d]); sh([os.path.join(WORK, 'lfvoice.py'), 'check', d])
-    return 'voice.json 만듦·check 통과'
+    made = 'voice.json 있음(대본보다 새것) — 다시 안 만듦'
+    if not (os.path.exists(vj) and os.path.getmtime(vj) >= os.path.getmtime(os.path.join(d, 'script.md'))):
+        sh([os.path.join(WORK, 'lfvoice.py'), 'make', d]); sh([os.path.join(WORK, 'lfvoice.py'), 'check', d]); made = 'voice.json 만듦·check 통과'
+    # 받아쓰기 대조(ytlong gate C-readback) — lfvoice.py readback --resume(같은 글·소리로 이미 통과한 줄은 건너뜀)
+    import ytlong
+    if ytlong.readback_check(d):
+        sh([os.path.join(WORK, 'lfvoice.py'), 'readback', d, '--resume'], ok=(0, 1))
+    rb = ytlong.readback_check(d)
+    if rb: raise Stop('받아쓰기 대조 안 됨 — ' + ' · '.join(rb)[:400])
+    return made + ' · readback 통과(ytlong.readback_check)'
 
 
 def retime(P, vj):
@@ -331,7 +389,7 @@ def s_viewer(ctx):
 def s_meta(ctx):
     """유튜브 포장(gen/yt/meta.py, 커밋 f8a3322): meta.build(편) → 제목·설명·태그·챕터·썸네일 후보·자막 → meta_for_ytlong을 ep/<편>/meta.json으로.
     video = 렌더본(work/video/out/<x>_ds.mp4가 있으면 그것, 없으면 <x>.mp4 — lfrender 출력 이름), missing = voice.json의 missing.
-    §5.2 판단 5문항(answers)은 짓지 않는다 — 이미 meta.json에 있으면 그대로 두고, 없으면 ytlong gate가 막는다. 사람이 만든 meta.json은 덮지 않는다."""
+    §5.2 판단 5문항(answers)은 pack 단계(gen/lfpack.answers)가 적는다. 사람이 만든 meta.json은 덮지 않는다."""
     ep = ctx['ep']; need(ep, 'voice.json'); E = ep_dir(ep)
     sys.path.insert(0, os.path.join(HERE, 'yt'))
     import lfrender, meta as ytmeta
@@ -340,6 +398,14 @@ def s_meta(ctx):
     if not mp4: raise Stop(f'렌더본 work/video/out/{low}.mp4 없음 — render 단계가 안 끝났다')
     mp = os.path.join(E, 'meta.json'); old = jload(mp, {}) or {}
     if old and old.get('made_by') != 'gen/run.py': raise Stop(f'{ep}/meta.json이 사람·다른 도구가 만든 것(made_by={old.get("made_by")}) — 덮지 않음')
+    # 예약 칸(옛 규칙)과 research.md를 build 앞에 — meta.context가 칸 item에서 주제 축을, research.md 첫 줄에서 주제를 읽는다
+    import lfpack
+    d = out_of(ctx); it = (jload(os.path.join(d, 'plan.json'), {}) or {}).get('queue_item') or {}
+    try:
+        at, how = lfpack.slot(ep, it.get('scope') or '', (jload(os.path.join(d, 'plan.json'), {}) or {}).get('topic') or ep)
+        rbad, rinfo = lfpack.research(ep, d, it)
+    except RuntimeError as e: raise Stop(str(e))
+    print(f'  칸 {at}({how}) · research.md {rinfo} · research_gate 문제 {len(rbad)}', flush=True)
     try: g = ytmeta.build(ep)
     except SystemExit as e: raise Stop(f'meta.build 멈춤: {e}')
     m = dict(old); m.update(g['meta_for_ytlong'])
@@ -348,6 +414,34 @@ def s_meta(ctx):
     jsave(mp, m)
     return (f"meta.json ← meta.build: 제목 '{m['title'][:40]}' · 태그 {len(m.get('tags') or [])} · 챕터 {len(m.get('chapters') or [])} · "
             f"5문항 {'있음' if m.get('answers') else '없음(ytlong gate가 막음)'}")
+
+
+def s_pack(ctx):
+    """ytlong gate가 읽는 묶음을 gen/lfpack이 실제 조사·검사로 만든다: toc_compare.md(경쟁 목차·기대하는 장·끝맺음·우리 목차·비교 3줄) →
+    review.md(LLM 심사 3명) → understand_test.md(40·50·60세 1·2차) → meta.json answers(§5.2, 통과 쪽 답일 때만) → bench_check.md → shot_plan.md.
+    결과가 나빠도 파일은 적고(미달·안 맞춤) 다음 항목을 계속 만든다 — 막는 것은 upload 단계의 ytlong gate."""
+    import lfpack
+    ep = ctx['ep']; E = ep_dir(ep); need(ep, 'meta.json'); d = out_of(ctx)
+    m = jload(os.path.join(E, 'meta.json'), {}); it = (jload(os.path.join(d, 'plan.json'), {}) or {}).get('queue_item') or {}
+    rep, comps = [], []
+    def run(name, f, *a):
+        try:
+            r = f(*a); bad, info = r[0], r[1]
+            rep.append(f"{name} {'통과' if not bad else '문제 ' + str(len(bad))} {info}" + (' — ' + ' / '.join(bad[:2]) if bad else ''))
+            return r
+        except Exception as e:
+            rep.append(f'{name} 못 만듦 {type(e).__name__}: {str(e)[:160]}'); return None
+    r = run('toc', lfpack.toc, ep, it, m)
+    if r: comps = r[2]
+    run('review', lfpack.review, ep, m)
+    run('understand', lfpack.understand, ep, m)
+    run('answers', lfpack.answers, ep, m)
+    m = jload(os.path.join(E, 'meta.json'), {})
+    run('bench', lfpack.bench, ep, m, it, d)
+    if comps: run('shot', lfpack.shot, ep, m, comps, d)
+    else: rep.append('shot 못 만듦 — 경쟁 장 목록(toc) 없음')
+    for l in rep: print('  ' + l[:400], flush=True)
+    return ' | '.join(x[:120] for x in rep) + f' · LLM {len(lfpack.CALLS)}회'
 
 
 def s_upload(ctx):
@@ -382,7 +476,8 @@ STEPS = [('learn', s_learn, '공개 48시간 지난 편 + 생성 편 지속 곡�
          ('voice', s_voice, '목소리 lfvoice(편집 서명 관문)'),
          ('render', s_render, '목소리 길이로 다시 맞춤 → 렌더 lfrender(관문·렌더본 화면 관문)'),
          ('viewer', s_viewer, '완성본 기계 시청 viewer.py'),
-         ('meta', s_meta, '유튜브 포장 gen/yt/meta.py build → ep/<편>/meta.json(5문항은 짓지 않음)'),
+         ('meta', s_meta, '예약 칸(옛 규칙 gen/lfpack.slot) + research.md → 유튜브 포장 gen/yt/meta.py build → ep/<편>/meta.json'),
+         ('pack', s_pack, 'gate 묶음 gen/lfpack: toc·review·understand·answers(§5.2)·bench·shot'),
          ('upload', s_upload, '업로드 ytlong gate → up(ytupload) → optimize.link → meta.apply_after_upload(live만 really)')]
 NAMES = [n for n, _, _ in STEPS]
 

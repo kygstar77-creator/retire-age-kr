@@ -51,8 +51,10 @@ def sections(ep):
     """script.md '## [n. 이름]' → [(이름, [말 문장])]. '(화면'·'[자막' 줄은 뺀다(ytlong.body_sentences와 같은 거르기)."""
     t = open(os.path.join(EPS, ep, 'script.md'), encoding='utf-8').read().split('\n# 대조', 1)[0]
     out, cur = [], None
+    # gen/run.py export는 '## 이름'(번호·대괄호 없음, lfvoice는 '## '면 장으로 읽는다) — '## [n.' 꼴이 하나도 없을 때만 그 꼴을 장으로 본다
+    hd = r'^##\s*\[\s*\d+\.\s*(.+?)\]' if re.search(r'^##\s*\[\s*\d+\.', t, re.M) else r'^##\s+(?!\[)(.+?)\s*$'
     for l in t.splitlines():
-        m = re.match(r'^##\s*\[\s*\d+\.\s*(.+?)\]', l)
+        m = re.match(hd, l)
         if m: cur = (m.group(1).strip(), []); out.append(cur); continue
         if cur and l.lstrip().startswith('- '): cur[1].append(re.sub(r'\s*\(화면.*$', '', l.strip()[2:]).strip())
     return out

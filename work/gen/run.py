@@ -3,6 +3,7 @@
 #   py -3.12 work/gen/run.py --vid <큐 videoId> --to render   # 그 주제로 렌더까지(업로드 안 함)
 #   py -3.12 work/gen/run.py --ep G-1203 --from voice  # 그 편을 voice 단계부터
 #   py -3.12 work/gen/run.py --only learn|optimize|topics|plan|script|export|screen|voice|render|viewer|upload [--ep 편] [--vid 큐 videoId]
+#   py -3.12 work/gen/run.py --to viewer --dry       # daily.py dry: 큐 다음 편(또는 멈춘 편)을 viewer까지 — --dry면 upload 단계도 관문만
 #   py -3.12 work/gen/run.py --steps                 # 단계와 입력·출력 꼴만 보여 준다
 #   py -3.12 work/gen/run.py --state                 # 이어 하기 상태(state/run.json)와 Gemini 하루 한도 기록
 # 원칙: 단계마다 코드가 입력 파일이 있는지 보고, 기존 부품(work/*.py)을 그대로 불러 쓴다(lfvoice·lfrender·ytlong·ytupload는 고치지 않는다).
@@ -11,7 +12,7 @@
 #   ① screen·render를 실제 부품에 연결 — screen = gen/screen.py make_screen(TEA 오류 루프 + Code2Video 비평) → assemble → work/video/<편>.json +
 #      src/<편>.tsx(골라 쓴 기존 컴포지션을 이름만 바꿔 옮김) + src/GenComps.tsx 등록 + lfrender.write_screen_text(편집자가 볼 화면 글자).
 #      render = voice.json 줄 길이·소리로 props를 다시 맞춘 뒤 lfrender.py render(관문·렌더 줄·렌더본 화면 관문 그대로).
-#      upload = ytlong.py gate → ytlong.py up(ytupload.service) → optimize.link. 관문은 끄거나 돌아가지 않는다(편집 서명 2개는 편집자 몫).
+#      upload = ytlong.py gate → ytlong.py up(ytupload.service) → optimize.link → meta.apply_after_upload(live만). upload 앞 meta 단계 = gen/yt/meta.py build → meta.json. 관문은 끄거나 돌아가지 않는다(편집 서명 2개는 편집자 몫).
 #      순서: screen을 voice 앞으로(pipeline.py와 같은 순서 — 화면은 목소리 전 실측 초/글자 길이로 만들고, render에서 voice.json 길이로 다시 맞춘다).
 #   ② 되먹임 루프: learn이 retention.py로 새로 48시간 지난 편 + optimize가 배정한 생성 편을 하루 한 번 다시 재고, optimize가 collect→record로
 #      실측(30초 남은 비율·조회)을 배정된 지시문에 붙인 뒤 사후확률로 고른다(gen/optimize.py, 문턱·사전분포는 거기 출처 그대로). 다음 편 script가
@@ -119,10 +120,11 @@ def s_topics(ctx):
     if ctx.get('vid') or ctx.get('out'): return '주제가 정해져 있음(--vid 또는 이어 하기) — 건너뜀'
     code, tail = sh([os.path.join(HERE, 'topics.py')], ok=(0, 1, 3))
     import topics
-    q = topics.load_queue(); new = [it for it in q['items'] if it.get('status') == 'new']
-    if not new: raise Stop('주제 큐에 새 항목이 없음 — ' + (tail.splitlines()[-1] if tail else ''))
-    ctx['topic'] = new[0]
-    return f"큐 새 항목 {len(new)}개, 맨 앞 [{new[0]['scope']}] {new[0]['clicked_title'][:40]} ({new[0]['x']}배)"
+    n_new = sum(it.get('status') == 'new' for it in topics.load_queue()['items'])
+    it = topics.take()   # 12/3: 맨 앞 new를 'taken'으로 표시(topics.take) — 인자 없이 다시 불러도 같은 주제를 또 고르지 않는다
+    if not it: raise Stop('주제 큐에 새 항목이 없음 — ' + (tail.splitlines()[-1] if tail else ''))
+    ctx['topic'] = it
+    return f"큐 새 항목 {n_new}개, 맨 앞 [{it['scope']}] {it['clicked_title'][:40]} ({it['x']}배) → taken"
 
 
 def s_plan(ctx):
@@ -326,19 +328,48 @@ def s_viewer(ctx):
     return first or '기계 시청 끝'
 
 
+def s_meta(ctx):
+    """유튜브 포장(gen/yt/meta.py, 커밋 f8a3322): meta.build(편) → 제목·설명·태그·챕터·썸네일 후보·자막 → meta_for_ytlong을 ep/<편>/meta.json으로.
+    video = 렌더본(work/video/out/<x>_ds.mp4가 있으면 그것, 없으면 <x>.mp4 — lfrender 출력 이름), missing = voice.json의 missing.
+    §5.2 판단 5문항(answers)은 짓지 않는다 — 이미 meta.json에 있으면 그대로 두고, 없으면 ytlong gate가 막는다. 사람이 만든 meta.json은 덮지 않는다."""
+    ep = ctx['ep']; need(ep, 'voice.json'); E = ep_dir(ep)
+    sys.path.insert(0, os.path.join(HERE, 'yt'))
+    import lfrender, meta as ytmeta
+    low = lfrender.comp_id(ep).lower()
+    mp4 = next((p for p in (os.path.join(VID, 'out', low + '_ds.mp4'), os.path.join(VID, 'out', low + '.mp4')) if os.path.exists(p)), None)
+    if not mp4: raise Stop(f'렌더본 work/video/out/{low}.mp4 없음 — render 단계가 안 끝났다')
+    mp = os.path.join(E, 'meta.json'); old = jload(mp, {}) or {}
+    if old and old.get('made_by') != 'gen/run.py': raise Stop(f'{ep}/meta.json이 사람·다른 도구가 만든 것(made_by={old.get("made_by")}) — 덮지 않음')
+    try: g = ytmeta.build(ep)
+    except SystemExit as e: raise Stop(f'meta.build 멈춤: {e}')
+    m = dict(old); m.update(g['meta_for_ytlong'])
+    m.update(ep=ep, video=mp4.replace(os.sep, '/'), missing=jload(os.path.join(E, 'voice.json'), {}).get('missing', 1),
+             made_by='gen/run.py', made_at=now(), meta_gen=os.path.relpath(os.path.join(HERE, 'yt', 'out', ep, 'meta_gen.json'), REPO).replace(os.sep, '/'))
+    jsave(mp, m)
+    return (f"meta.json ← meta.build: 제목 '{m['title'][:40]}' · 태그 {len(m.get('tags') or [])} · 챕터 {len(m.get('chapters') or [])} · "
+            f"5문항 {'있음' if m.get('answers') else '없음(ytlong gate가 막음)'}")
+
+
 def s_upload(ctx):
     """기존 부품 그대로: ytlong.py gate <ep폴더> → 통과면 ytlong.py up <ep폴더>(같은 관문을 다시 보고 ytupload.service로 올림, uploads.jsonl 기록)
-    → optimize.link(편 이름 ↔ videoId) — learn이 이 편을 48시간 뒤부터 재서 optimize로 되먹인다. meta.json(제목·설명·썸네일·5문항)은 이 파일이 만들지 않는다."""
+    → optimize.link(편 이름 ↔ videoId) → meta.apply_after_upload(편, videoId, really=True)(재생목록·자막·현지화 — gen/yt/meta.py).
+    --dry: 관문만 보고 올리지 않으며, apply_after_upload는 호출 목록만 찍는다(really=False)."""
     need(ctx['ep'], 'meta.json')
     E = ep_dir(ctx['ep'])
     code, tail = sh([os.path.join(WORK, 'ytlong.py'), 'gate', E], ok=(0, 1, 2, 3))
     if code: raise Stop('업로드 관문(ytlong gate) 거부 — ' + tail.replace('\n', ' | ')[-400:])
+    sys.path.insert(0, os.path.join(HERE, 'yt')); import meta as ytmeta
+    if ctx.get('dry'):
+        ytmeta.apply_after_upload(ctx['ep'], '(dry-run)', really=False)
+        raise Stop('--dry: 관문 통과까지만 — 올리지 않음')
     sh([os.path.join(WORK, 'ytlong.py'), 'up', E])
     rec = [json.loads(l) for l in open(UPL, encoding='utf-8') if l.strip().startswith('{')]
     vid = next((r['videoId'] for r in reversed(rec) if r.get('ep') == ctx['ep'] and r.get('videoId')), None)
-    if vid:
-        import optimize; optimize.link('longform_script', ctx['ep'], vid)
-    return f'업로드 끝 {vid or "(uploads.jsonl에 videoId 없음)"}'
+    if not vid: raise Stop('ytlong up 뒤 uploads.jsonl에 이 편 videoId가 없음 — 올라갔는지 확인 필요')
+    import optimize; optimize.link('longform_script', ctx['ep'], vid)
+    try: ytmeta.apply_after_upload(ctx['ep'], vid, really=True)
+    except Exception as e: print(f'  apply_after_upload 실패(업로드는 됨): {type(e).__name__}: {str(e)[:200]}', flush=True)
+    return f'업로드 끝 {vid} · 올린 뒤 호출(meta.apply_after_upload) 함'
 
 
 STEPS = [('learn', s_learn, '공개 48시간 지난 편 + 생성 편 지속 곡선 → 문장·규칙 후보(하루 한 번)'),
@@ -351,7 +382,8 @@ STEPS = [('learn', s_learn, '공개 48시간 지난 편 + 생성 편 지속 곡�
          ('voice', s_voice, '목소리 lfvoice(편집 서명 관문)'),
          ('render', s_render, '목소리 길이로 다시 맞춤 → 렌더 lfrender(관문·렌더본 화면 관문)'),
          ('viewer', s_viewer, '완성본 기계 시청 viewer.py'),
-         ('upload', s_upload, '업로드 ytlong gate → up(ytupload) → optimize.link')]
+         ('meta', s_meta, '유튜브 포장 gen/yt/meta.py build → ep/<편>/meta.json(5문항은 짓지 않음)'),
+         ('upload', s_upload, '업로드 ytlong gate → up(ytupload) → optimize.link → meta.apply_after_upload(live만 really)')]
 NAMES = [n for n, _, _ in STEPS]
 
 
@@ -379,7 +411,10 @@ def main(a):
         out = os.path.join(REPO, cur['out']) if cur.get('out') else None
         print(f"이어 하기: {ep} — 지난번 {cur.get('stopped_at') or start} 단계에서 멈춤({(cur.get('reason') or '')[:120]}) → {start}부터")
     else:
-        ep = opt('--ep') or 'G-' + datetime.datetime.now(KST).strftime('%m%d'); vid = opt('--vid'); start = opt('--from'); out = None
+        ep = opt('--ep'); vid = opt('--vid'); start = opt('--from'); out = None
+        if not ep:   # 새 편 이름 G-<월일>, 같은 날 이미 있으면 G-<월일>2, 3 … (lfrender 출력 이름 [a-z]숫자.mp4 꼴을 지키려고 글자 대신 숫자)
+            base = 'G-' + datetime.datetime.now(KST).strftime('%m%d'); ep = base; k = 2
+            while os.path.exists(ep_dir(ep)) and not (cur.get('ep') == ep and cur.get('vid') == vid): ep = f'{base}{k}'; k += 1
         if start and cur.get('ep') == ep and cur.get('out'): out = os.path.join(REPO, cur['out']); vid = vid or cur.get('vid')
     if opt('--only'): todo = [opt('--only')]
     else:
@@ -388,7 +423,7 @@ def main(a):
     if opt('--to'):
         if opt('--to') not in todo: print(f'--to {opt("--to")}: 이 편은 이미 그 단계를 지났다(다음 단계 {start})'); todo = [n for n in todo if n in DAILY]
         else: todo = todo[:todo.index(opt('--to')) + 1]
-    ctx, done = {'ep': ep, 'vid': vid, 'out': out}, []
+    ctx, done = {'ep': ep, 'vid': vid, 'out': out, 'dry': '--dry' in a}, []
 
     def save_cur(nxt, stopped=None, reason=None):
         st['cur'] = {'ep': ep, 'vid': ctx.get('vid'), 'out': os.path.relpath(ctx['out'], REPO) if ctx.get('out') else None,

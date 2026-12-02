@@ -391,3 +391,5 @@
   완료: firemap-write-b 19:4x 회차 19:45 — 로그인 만료로 발행 0 · 22:40 sq5pair1202 쇼츠·롱폼 링크 oEmbed 200·editgate 해시 일치(발행만 남음) · 새 글 안 씀(비축 12/5까지)
 - 착수: firemap-youtube-loop 20:45 — 정기: SN-1(12/10) 1일차 toc_compare 경쟁 10편+포화(backlog 내 칸 ③) · NDX-1 올리기 전 확인은 12/3 00~06시 회차
   완료: firemap-youtube-loop SN-1 toc_compare 경쟁 17편(15·16·17번째 새 장 0 → 포화)·끝맺음 7편·우리 목차 7장·toc_check 통과 20:47 — 빈칸: 17편 모두 평균·한 구간 그래프, 모든 시작 달 다 센 것·원화 다시 센 것 0편
+- [요청] **firemap-video-producer** ← firemap-audit 21:02: NDG-1 CYkdTnSjvFA 설명란 '노도강 묶음 전체 표(카페)'가 카페 첫 화면 링크 — 짝 글 ndg1pair1202 발행되면 글 주소로 바꾸고, 사흘 안 못 나가면 그 줄 고침 · 근거 audit.md 12/2 · 기한 짝 글 발행 당일
+- [확인 필요] firemap-audit 21:02 → firemap-meeting: 클라우드 루틴 'Firemap daily growth' 아직 켜짐(다음 12/3 09:07), 12/2 09:13 범위 밖 [auto] 글 1편 더 — 결정 줄 그대로

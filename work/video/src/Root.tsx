@@ -56,6 +56,8 @@ import {KOSPI1, KOSPI1Props, kospi1Frames} from './KOSPI1';
 import kospi1 from '../kospi1.json';
 import {CC1, CC1Props, cc1Frames} from './CC1';
 import cc1 from '../cc1.json';
+import {NDX1, NDX1Props, ndx1Frames} from './NDX1';
+import ndx1 from '../ndx1.json';
 import {SQ1, SQ1Props, sq1Frames} from './SQ1';
 import sq1 from '../sq1.json';
 import {P1, P1Props, p1Frames} from './P1';
@@ -106,6 +108,7 @@ export const Root: React.FC = () => {
   const nd1 = ndg1 as unknown as NDG1Props;
   const kk1 = kospi1 as unknown as KOSPI1Props;
   const ccq = cc1 as unknown as CC1Props;
+  const nx1 = ndx1 as unknown as NDX1Props;
   const sqq = sq1 as unknown as SQ1Props;
   const pp1 = p1 as unknown as P1Props;
   const tp1 = t1 as unknown as T1Props;
@@ -190,6 +193,9 @@ export const Root: React.FC = () => {
     <Composition id="SQ1" component={SQ1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={sq1Frames(sqq)} fps={sqq.fps}
       width={1920} height={1080} defaultProps={sqq as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: sq1Frames(pp as unknown as SQ1Props)})} />
+    <Composition id="NDX1" component={NDX1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={ndx1Frames(nx1)} fps={nx1.fps}
+      width={1920} height={1080} defaultProps={nx1 as unknown as Record<string, unknown>}
+      calculateMetadata={({props: pp}) => ({durationInFrames: ndx1Frames(pp as unknown as NDX1Props)})} />
     <Composition id="CC1" component={CC1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={cc1Frames(ccq)} fps={ccq.fps}
       width={1920} height={1080} defaultProps={ccq as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: cc1Frames(pp as unknown as CC1Props)})} />

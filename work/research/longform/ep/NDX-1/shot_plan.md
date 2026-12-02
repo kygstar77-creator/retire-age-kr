@@ -29,21 +29,21 @@
 | 16 | https://www.youtube.com/watch?v=-EKY0sC4Kd4&t=217 | 7AM 5분 미국증시 | 약세장 13번을 막대 한 줄로, 가장 깊은 2000년만 빨강·나머지 파랑 | 하락 막대 줄 | 2026-12-01 |
 
 # 장면 계획
-| 장 | 대본 줄(요지) | 구상 | 따라 한 경쟁 장면 # | 도구 | 파일 |
-|---|---|---|---|---|---|
-| 0 | 고점 대비 20% 가까이·35번·열 번 중 아홉 | 점 그림 34개가 찍히고 주황 '지금' 점 깜빡 | 16(하락을 한 화면에 모아 세움) | Remotion 점 그림(motion, H-6 DealDots 재사용) | 만들 것: bg/ndx1/board/dots_intro.png 또는 motion ndx1_dots |
-| 1 | 최고 10/6·가장 낮은 11/20·지금 | 창가 손 휴대폰(흐림) → 6~11월 선 그래프 깃발·동그라미 | 1·3·15 | Pexels 실사(TallyBroll) + 종이 판 선 그래프(visual) | 만들 것: stock/ndx1_window.mp4 · bg/ndx1/board/now_line.png |
-| 1 | 고점 대비 % 세는 법 | 식 조각 칸마다 숫자 들어감 · 골짜기 하나에 고점·바닥·되찾은 날 | 4 | 판(visual) + HandCircle | 만들 것: bg/ndx1/board/formula.png · valley.png |
-| 2 | 40년 35번 · 깊이별 26·4·4 · 날수 | 40년 선에 골짜기 칠하기 → 막대 세 칸 차오름 → 날수 열림(마지막 칸 주황) | 10·12·16 | 판(visual) + 막대(GapBars 재사용) | 만들 것: board/40y.png · bars_depth.png · bars_days.png |
-| 2 | 달력 넘기는 손 · 점 그림 세 점 이름표 | 실사 → 점 그림 1987·2021·2000 | 11·12 | Pexels 실사 + 점 그림(motion) | 만들 것: stock/ndx1_calendar.mp4 · ndx1_dots 세 점 판 |
-| 3 | 닷컴 15년 · −82.9% → +485% · 2008 겹침 | 빛바랜 신문 실사 → 골짜기 크게 → '?' 열기 + 손 동그라미 | 3·11 | Pexels 실사(바랜 색) + 판 | 만들 것: stock/ndx1_paper.mp4 · board/dotcom.png |
-| 4 | 이번 하락은 표 어디에 · 열 줄 표 · 여덟 줄 표 | 점 그림에 주황 세로선 '지금' → 표 줄이 하나씩 내려오고 강조 상자가 칸 이동 | 6·12·13 | 점 그림(motion) + 표(visual, 한 판 3~4줄씩 나눔) | 만들 것: board/table10_*.png · table8_*.png |
-| 4 | 원화로 세면 · 환율 6/30 vs 11/20 | 빗방울 창 실사 → 두 선 겹침 · 환율 막대 둘 | 7 | Pexels 실사 + 판 | 만들 것: stock/ndx1_rain.mp4 · board/krw_line.png · fx_bars.png |
-| 5 | 매달 넣었다면 · 본전 날 | 저금통 실사 → 통장 두 장 → 손실 선 둘 | 5·7 | Pexels 실사 + 판 | 만들 것: stock/ndx1_coin.mp4 · board/two_books.png · dca_lines.png |
-| 6 | 내 경우 · 식 · −20→+25% | 공책 손 실사 → 식 조각 '?' 열기 → 갈래 둘 | 2·4 | Pexels 실사 + 판 | 만들 것: stock/ndx1_notebook.mp4 · board/my_formula.png · need_up.png · two_paths.png |
-| 7 | 놓치기 쉬운 것 · 붙은 골짜기 · 가격지수 · 1987 하루 | 산길 뒷모습 실사 → 골짜기 둘 → 막대 둘 → 하루 막대 | 15·16 | Pexels 실사 + 판 | 만들 것: stock/ndx1_hill.mp4 · board/twin_valley.png · price_vs_etf.png · day1987.png |
-| 8 | 정리 표 · 창가 햇빛 3초 · 끝 줄 | 정리 표(한 판 4줄씩) → 숨 쉴 실사 → 최종 화면 | 9·14 | 판 + Pexels 실사 | 만들 것: board/summary_*.png · stock/ndx1_sunset.mp4 |
-| 1~7 | 장 카드 | motion ndx1_asks.json(asks 1~7) → ChapterAsk | 8 | Remotion ChapterAsk(CC-1 재사용) | motion_preview/ndx1_asks.json(있음) |
+| 장 | 대본 줄(요지) | 구상 | 따라 한 경쟁 장면 # | 도구 | 파일 | 비교 그림 | 품질 판정 |
+|---|---|---|---|---|---|---|---|
+| 0 | 고점 대비 20% 가까이·35번·열 번 중 아홉 | 점 그림 34개가 찍히고 주황 '지금' 점 깜빡 | 16(하락을 한 화면에 모아 세움) | Remotion 점 그림(motion, H-6 DealDots 재사용) | motion_preview/ndx1_dots_intro.mp4 | shotcmp/r01.jpg | 다시 심사 대기 — 12/2 PD 1차는 여러 컷 모은 그림(board_dots_intro)으로 봐서 3/3 못함(작은 글씨·자막 잘림) → 한 컷(_dots_intro.png)으로 다시 · motion 확인 요청 |
+| 1 | 최고 10/6·가장 낮은 11/20·지금 | 창가 손 휴대폰(흐림) → 6~11월 선 그래프 깃발·동그라미 | 1·3·15 | Pexels 실사(TallyBroll) + 종이 판 선 그래프(visual) | bg/ndx1/stock/9902439.mp4 · bg/ndx1/board/now_line.png | shotcmp/r02.jpg | 나음·나음·나음 — 새 심사관 3명 12/2 PD(시청자·디자인·레드팀: 최고·바닥·지금 큰 글씨, −19.8%만 주황, 날짜·출처 다 있음) |
+| 1 | 고점 대비 % 세는 법 | 식 조각 칸마다 숫자 들어감 · 골짜기 하나에 고점·바닥·되찾은 날 | 4 | 판(visual) + HandCircle | bg/ndx1/board/formula.png · bg/ndx1/board/valley.png | shotcmp/r03.jpg | 나음·나음·나음 — 새 심사관 3명 12/2 PD(식 하나에 숫자·날짜, 바로 검산됨) |
+| 2 | 40년 35번 · 깊이별 26·4·4 · 날수 | 40년 선에 골짜기 칠하기 → 막대 세 칸 차오름 → 날수 열림(마지막 칸 주황) | 10·12·16 | 판(visual) + 막대(GapBars 재사용) | bg/ndx1/board/40y.png · bg/ndx1/board/bars_depth.png · bg/ndx1/board/bars_days.png | shotcmp/r04.jpg | 나음·나음·나음 — 새 심사관 3명 12/2 PD(26·4·4 크게, 26+4+4=34 맞고 지금 하락 뺀 것 적힘) |
+| 2 | 달력 넘기는 손 · 점 그림 세 점 이름표 | 실사 → 점 그림 1987·2021·2000 | 11·12 | Pexels 실사 + 점 그림(motion) | bg/ndx1/stock/8134590.mp4 · motion_preview/ndx1_dots_three.mp4 | shotcmp/r05.jpg | 고치는 중 — 12/2 PD 1차 3/3 못함(2021·756일 이름표가 −82.9%와 붙음·이름표 작음) → motion 요청 |
+| 3 | 닷컴 15년 · −82.9% → +485% · 2008 겹침 | 빛바랜 신문 실사 → 골짜기 크게 → '?' 열기 + 손 동그라미 | 3·11 | Pexels 실사(바랜 색) + 판 | bg/ndx1/stock/6975456.mp4 · bg/ndx1/board/dotcom.png | shotcmp/r06.jpg | 고치는 중 — 12/2 PD 1차 3/3 못함(+484.8% 밑줄·글자 위로 가격선 지나감, 종가로 세면 +484.7%) → visual 요청 |
+| 4 | 이번 하락은 표 어디에 · 열 줄 표 · 여덟 줄 표 | 점 그림에 주황 세로선 '지금' → 표 줄이 하나씩 내려오고 강조 상자가 칸 이동 | 6·12·13 | 점 그림(motion) + 표(visual, 한 판 3~4줄씩 나눔) | motion_preview/ndx1_dots_now.mp4 · bg/ndx1/board/table10_1.png · bg/ndx1/board/table8_1.png · bg/ndx1/board/table8_2.png | shotcmp/r07.jpg | 나음·같음·나음 — 새 심사관 3명 12/2 PD(표 선명·날짜 맞음 · 디자인: 주황이 −22.9%·125일 두 칸에 나뉨) |
+| 4 | 원화로 세면 · 환율 6/30 vs 11/20 | 빗방울 창 실사 → 두 선 겹침 · 환율 막대 둘 | 7 | Pexels 실사 + 판 | bg/ndx1/stock/13292544.mp4 · bg/ndx1/board/krw_line.png · bg/ndx1/board/fx_bars.png | shotcmp/r08.jpg | 나음·나음·나음 — 새 심사관 3명 12/2 PD(달러·원화 두 선 구분, 같은 출발점 밝힘) |
+| 5 | 매달 넣었다면 · 본전 날 | 저금통 실사 → 통장 두 장 → 손실 선 둘 | 5·7 | Pexels 실사 + 판 | bg/ndx1/stock/34282980.mp4 · bg/ndx1/board/two_books.png · bg/ndx1/board/dca_lines.png | shotcmp/r09.jpg | 나음·나음·나음 — 새 심사관 3명 12/2 PD(두 통장 대비 한눈에, 달러 기준 적힘 · 아래 주황 문구가 출처 줄과 바짝 붙음) |
+| 6 | 내 경우 · 식 · −20→+25% | 공책 손 실사 → 식 조각 '?' 열기 → 갈래 둘 | 2·4 | Pexels 실사 + 판 | bg/ndx1/stock/6326847.mp4 · bg/ndx1/board/my_formula.png · bg/ndx1/board/need_up.png · bg/ndx1/board/two_paths.png | shotcmp/r10.jpg | 나음·나음·나음 — 새 심사관 3명 12/2 PD(내 날짜에만 주황, 따라 하기 쉬움) |
+| 7 | 놓치기 쉬운 것 · 붙은 골짜기 · 가격지수 · 1987 하루 | 산길 뒷모습 실사 → 골짜기 둘 → 막대 둘 → 하루 막대 | 15·16 | Pexels 실사 + 판 | bg/ndx1/stock/36657225.mp4 · bg/ndx1/board/twin_valley.png · bg/ndx1/board/price_vs_etf.png · bg/ndx1/board/day1987.png | shotcmp/r11.jpg | 고치는 중 — 12/2 PD 1차 3/3 못함(되찾음 1/19 글자를 선이 관통) → visual 요청 |
+| 8 | 정리 표 · 창가 햇빛 3초 · 끝 줄 | 정리 표(한 판 4줄씩) → 숨 쉴 실사 → 최종 화면 | 9·14 | 판 + Pexels 실사 | bg/ndx1/board/summary_1.png · bg/ndx1/board/summary_2.png · bg/ndx1/stock/15671645.mp4 | shotcmp/r12.jpg | 나음·나음·나음 — 새 심사관 3명 12/2 PD(31번만 주황, 기간·기준·권유 아님 문구) |
+| 1~7 | 장 카드 | motion ndx1_asks.json(asks 1~7) → ChapterAsk | 8 | Remotion ChapterAsk(CC-1 재사용) | motion_preview/ndx1_asks.json · motion_preview/ndx1_asks.mp4 | shotcmp/r13.jpg | 같음·같음·같음 — 새 심사관 3명 12/2 PD(질문 뚜렷, 윗줄 작은 글씨 많음) |
 
 - 비교 그림·품질 판정 칸은 판이 나온 뒤(shotcmp, 새 심사관) 더한다 — CC-1·NDG-1과 같은 순서.
 - '지금' 숫자(11/25 −16.6%·50일째·원화 −28.3%)가 들어가는 판은 now_line·dots '지금' 점·krw_line·summary 4곳 — 12/3 올리기 전 확인에서 값이 바뀌면 그 판만 다시 그린다(교훈 11/20: 시장 숫자 판은 갈아 끼울 수 있게).

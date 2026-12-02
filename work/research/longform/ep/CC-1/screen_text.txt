@@ -161,7 +161,7 @@
 [scenes.34.lines.1.text] 일반형은 달마다 들쭉날쭉해서, 많은 달은 30만원, 적은 달은 20만원 정도였어요.
 [scenes.34.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.35.lines.0.text] 생활비로 쓰실 거라면, 얼마나 많이 들어오느냐만큼 얼마나 고르게 들어오느냐도 볼 대목이에요.
-[scenes.35.data.license] Pexels 7310973 무료(kaboompics)
+[scenes.35.data.license] Pexels 4818259 무료(Gustavo Fring)
 [scenes.35.data.say] 생활비로 쓰신다면
 [scenes.35.data.side] left
 [scenes.36.lines.0.text] 그럼 분배금을 꺼내 쓰지 않고 다시 사들였다면 어땠을까요.

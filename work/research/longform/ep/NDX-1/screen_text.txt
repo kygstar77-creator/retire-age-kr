@@ -1,0 +1,376 @@
+# 화면 글자 — NDX-1 (lfrender.py text가 만듦. 여기를 고치지 말고 대본·props·tsx를 고친 뒤 다시 뽑는다)
+# 그래프 제목·부제·출처·자막(lines.text)·막대 이름·코드에 박힌 글자. 썸네일 문구는 그림이라 안 들어간다.
+
+## props: video/ndx1.json
+[scenes.0.lines.0.text] 나스닥100이 고점에서 한때 20% 가까이 빠졌습니다.
+[scenes.0.data.license] Pexels 9902439 무료(Ron Lach)
+[scenes.0.data.say] 고점에서 한때 이만큼
+[scenes.0.data.side] left
+[scenes.1.lines.0.text] 지난 40년 동안 크게 빠졌을 때, 고점을 되찾기까지 며칠이 걸렸을까요?
+[scenes.1.lines.1.text] 고점에서 10% 넘게 빠진 적은 서른다섯 번이었어요.
+[scenes.1.lines.2.text] 지금 하락은 아직 안 끝났으니 빼고 보면, 열 번 중 아홉 번은 1년 안에 고점을 되찾았습니다.
+[scenes.1.data.part] deals
+[scenes.1.data.p.seed] ndx1
+[scenes.1.data.p.now.text] 지금
+[scenes.1.data.p.now.q] ?
+[scenes.1.data.p.xunit] %
+[scenes.1.data.p.xname] 얼마나 빠졌나
+[scenes.1.data.p.yunit] 일
+[scenes.1.data.p.yname] 되찾기까지 며칠
+[scenes.1.data.p.hline.text] 1년
+[scenes.1.data.title] 나스닥100 끝난 하락 34번
+[scenes.1.data.source] FRED NASDAQ100 종가 1986-01-02~2026-11-25 · 고점 대비 −10% 넘게 빠졌다 되찾은 구간
+[scenes.2.lines.0.text] 20%보다 깊게 빠졌던 여덟 번만 보면, 1년 안에 되찾은 건 다섯 번이었고요.
+[scenes.2.lines.1.text] 나머지 세 번은 1년을 넘겼고, 그중 한 번은 15년이 걸렸어요.
+[scenes.2.data.license] Pexels 8134590 무료(kaboompics)
+[scenes.2.data.say] 깊게 빠졌던 몇 번
+[scenes.2.data.side] left
+[scenes.3.lines.0.text] 이번 하락이 그 표에서 어디쯤인지, 원화로 세면 왜 더 깊게 빠졌는지도 같이 보겠습니다.
+[scenes.3.data.license] Pexels 13292544 무료(Gültekin Kaya)
+[scenes.3.data.say] 원화로 세면 왜
+[scenes.3.data.side] left
+[scenes.4.lines.0.text] 나스닥100 지수가 가장 높게 마감한 날은 올해 10월 6일이었습니다.
+[scenes.4.lines.1.text] 그 뒤 가장 낮았던 날은 11월 20일이에요.
+[scenes.4.data.q] 지금 어디쯤
+[scenes.4.data.top] 최고 2026-10-06 → 가장 낮은 종가 2026-11-20
+[scenes.4.data.cells.0] 고점 대비 ?%
+[scenes.4.data.seed] ndx1ask1
+[scenes.4.data.n] 1장
+[scenes.4.data.head] 지금 어디쯤
+[scenes.5.lines.0.text] 그날은 고점보다 20%에 조금 못 미치게 내려가 있었습니다.
+[scenes.5.lines.1.text] 그러고 나서 조금 올라, 11월 25일 종가로는 고점보다 17% 정도 아래예요.
+[scenes.5.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.6.lines.0.text] 이 편의 숫자는 전부 장이 끝났을 때의 종가로 셌습니다.
+[scenes.6.data.license] Pexels 9902439 무료(Ron Lach)
+[scenes.6.data.say] 장이 끝났을 때의 값
+[scenes.6.data.side] left
+[scenes.7.lines.0.text] 고점에서 10% 넘게 빠졌다가, 종가가 그 고점을 다시 넘는 날까지를 하락 한 번으로 셌어요.
+[scenes.7.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.8.lines.0.text] 그렇게 고점을 다시 넘은 하락을, 이 편에서는 끝난 하락이라고 부를게요.
+[scenes.8.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.9.lines.0.text] 자료는 1986년 1월부터 있습니다.
+[scenes.9.lines.1.text] 그때부터 지금까지, 이런 하락이 서른다섯 번 있었어요.
+[scenes.9.data.q] 지난 35번 전부
+[scenes.9.data.top] 1986-01-02 ~ 2026-11-25 · 고점 대비 −10% 넘은 하락
+[scenes.9.data.cells.0] 얼마나 빠졌나?
+[scenes.9.data.cells.1] 되찾기까지 며칠?
+[scenes.9.data.seed] ndx1ask2
+[scenes.9.data.n] 2장
+[scenes.9.data.head] 지난 35번 전부
+[scenes.10.lines.0.text] 1년 조금 넘을 때마다 한 번씩 찾아온 거예요.
+[scenes.10.data.license] Pexels 8134590 무료(kaboompics)
+[scenes.10.data.say] 한 번씩 찾아온 하락
+[scenes.10.data.side] left
+[scenes.11.lines.0.text] 하나 먼저 짚을게요.
+[scenes.11.lines.1.text] 여기서 세는 날수는, 고점 하루에 한꺼번에 넣었을 때 기준입니다.
+[scenes.11.lines.2.text] 매달 나눠 넣은 돈은 답이 다르게 나오는데, 그건 뒤에서 따로 셉니다.
+[scenes.11.data.license] Pexels 6326847 무료(kaboompics)
+[scenes.11.data.say] 하나 먼저 짚을게요
+[scenes.11.data.side] left
+[scenes.12.lines.0.text] 얼마나 깊이 빠졌는지로 나눠 보면, 대부분은 얕은 쪽이었어요.
+[scenes.12.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.13.lines.0.text] 바닥이 20%에 못 미쳐서 멈춘 게, 끝난 하락 네 번 중 세 번이었습니다.
+[scenes.13.lines.1.text] 20%보다 깊었던 건 여덟 번이었고요.
+[scenes.13.lines.2.text] 그 여덟 번도 반은 30% 안쪽에서 멈췄어요.
+[scenes.13.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.14.lines.0.text] 그럼 고점을 되찾는 데는 며칠이 걸렸을까요.
+[scenes.14.lines.1.text] 깊이마다, 보통 며칠 걸렸는지 보겠습니다.
+[scenes.14.data.license] Pexels 36657225 무료(K)
+[scenes.14.data.say] 되찾는 데는 며칠
+[scenes.14.data.side] left
+[scenes.15.lines.0.text] 20%에 못 미치게 빠졌을 때는, 석 달 조금 넘게 걸렸어요.
+[scenes.15.lines.1.text] 그보다 깊게 빠졌다가 30% 안쪽에서 멈췄을 때도, 넉 달 정도였습니다.
+[scenes.15.lines.2.text] 그런데 30%를 넘어가면 이야기가 달라져요.
+[scenes.15.lines.3.text] 되찾는 데 2년 가까이 걸렸습니다.
+[scenes.15.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.16.lines.0.text] 끝난 하락을 모두 합쳐 보면, 보통 넉 달이 안 걸렸어요.
+[scenes.16.lines.1.text] 가장 짧았던 건 2주도 안 걸렸습니다.
+[scenes.16.lines.2.text] 1년을 넘긴 건 세 번뿐이었어요.
+[scenes.16.data.license] Pexels 8134590 무료(kaboompics)
+[scenes.16.data.say] 보통 넉 달 안쪽
+[scenes.16.data.side] left
+[scenes.17.lines.0.text] 1987년 가을에 시작한 하락은, 되찾는 데 스무 달 가까이 걸렸습니다.
+[scenes.17.lines.1.text] 2021년 가을의 하락은 두 해가 조금 넘었고요.
+[scenes.17.lines.2.text] 그리고 마지막 한 번이, 15년이 걸린 그 하락입니다.
+[scenes.17.lines.3.text] 이 세 번은 공통점이 하나 있어요.
+[scenes.17.lines.4.text] 셋 다 바닥이 30%보다 깊었습니다.
+[scenes.17.data.part] deals
+[scenes.17.data.p.seed] ndx1
+[scenes.17.data.p.now.text] 지금
+[scenes.17.data.p.now.q] ?
+[scenes.17.data.p.xunit] %
+[scenes.17.data.p.xname] 얼마나 빠졌나
+[scenes.17.data.p.yunit] 일
+[scenes.17.data.p.yname] 되찾기까지 며칠
+[scenes.17.data.p.marks.0.text] 1987 · 602일
+[scenes.17.data.p.marks.1.text] 2021 · 756일
+[scenes.17.data.p.marks.2.text] 2000 · 5,699일 · −82.9%
+[scenes.17.data.p.vline.text] −30%
+[scenes.17.data.p.vline.side] right
+[scenes.17.data.title] 나스닥100 끝난 하락 34번
+[scenes.17.data.source] FRED NASDAQ100 종가 1986-01-02~2026-11-25 · 고점 대비 −10% 넘게 빠졌다 되찾은 구간
+[scenes.18.lines.0.text] 다만 30%보다 깊었어도, 1990년에는 일곱 달이 안 돼 되찾았어요.
+[scenes.18.data.license] Pexels 6975456 무료(T Leish)
+[scenes.18.data.say] 깊었어도 빨랐던 해
+[scenes.18.data.side] left
+[scenes.19.lines.0.text] 그 긴 하락은 2000년 봄에 시작됐습니다.
+[scenes.19.lines.1.text] 흔히 닷컴 거품이 꺼진 때라고 부르죠.
+[scenes.19.data.q] 닷컴은 왜 15년
+[scenes.19.data.top] 2000-03-27 고점 4,704.73
+[scenes.19.data.cells.0] 깊이 ?%
+[scenes.19.data.cells.1] 필요한 상승 ?%
+[scenes.19.data.cells.2] 끼어든 하락 ?%
+[scenes.19.data.layout] col
+[scenes.19.data.seed] ndx1ask3
+[scenes.19.data.n] 3장
+[scenes.19.data.head] 닷컴은 왜 15년
+[scenes.20.lines.0.text] 왜 이것만 이렇게 길었는지, 숫자로 보면 세 가지가 보여요.
+[scenes.20.lines.1.text] 먼저 깊이입니다.
+[scenes.20.data.license] Pexels 6975456 무료(T Leish)
+[scenes.20.data.say] 세 가지가 보여요
+[scenes.20.data.side] left
+[scenes.21.lines.0.text] 바닥에서는 고점보다 80% 넘게 빠져 있었어요.
+[scenes.21.lines.1.text] 바닥까지 내려가는 데만 2년 반이 걸렸고요.
+[scenes.21.lines.2.text] 다음은 산수예요.
+[scenes.21.lines.3.text] 이만큼 빠지면, 바닥 값의 여섯 배 가까이가 돼야 원래 자리로 돌아옵니다.
+[scenes.21.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.22.lines.0.text] 마지막은 그 긴 오르막 중간에 끼어든 하락입니다.
+[scenes.22.data.license] Pexels 13292544 무료(Gültekin Kaya)
+[scenes.22.data.say] 긴 오르막 중간
+[scenes.22.data.side] left
+[scenes.23.lines.0.text] 2007년 가을부터 이듬해 늦가을까지, 절반 넘게 또 빠졌어요.
+[scenes.23.lines.1.text] 그때는 지수가 2000년 고점을 아직 되찾지 못한 때였어요.
+[scenes.23.lines.2.text] 그래서 금융위기 하락은 따로 한 번으로 세지 않고, 이 15년 안에 들어 있습니다.
+[scenes.23.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.24.lines.0.text] 그리고 이 지수는 배당이 빠진, 가격만의 지수예요.
+[scenes.24.lines.1.text] 배당까지 넣어 세면 날수가 줄어들 수 있는데, 얼마나 줄어드는지까지는 이번에 확인하지 못했어요.
+[scenes.24.data.license] Pexels 6326847 무료(kaboompics)
+[scenes.24.data.say] 배당이 빠진 지수
+[scenes.24.data.side] left
+[scenes.25.lines.0.text] 거품이 왜 생겼고 무엇이 무너졌는지는 이 숫자 자료에 없어서, 여기서는 다루지 않아요.
+[scenes.25.data.license] Pexels 36657225 무료(K)
+[scenes.25.data.say] 여기서는 다루지 않아요
+[scenes.25.data.side] left
+[scenes.26.lines.0.text] 이제 이번 하락을 그 표 위에 올려 보겠습니다.
+[scenes.26.data.q] 이번 하락은 표 어디에
+[scenes.26.data.top] 바닥 −15~−25%에서 멈춘 10번 · 되찾기까지
+[scenes.26.data.cells.0] 짧으면 ?
+[scenes.26.data.cells.1] 길면 ?
+[scenes.26.data.seed] ndx1ask4
+[scenes.26.data.n] 4장
+[scenes.26.data.head] 이번 하락은 표 어디에
+[scenes.27.lines.0.text] 바닥이 지금과 비슷한 깊이에서 멈춘 하락은 열 번 있었어요.
+[scenes.27.lines.1.text] 이 하락들은 짧으면 석 달, 길면 열 달 만에 고점을 되찾았습니다.
+[scenes.27.lines.2.text] 한가운데는 일곱 달 정도였고요.
+[scenes.27.data.part] deals
+[scenes.27.data.p.seed] ndx1
+[scenes.27.data.p.now.text] 지금
+[scenes.27.data.p.now.q] ?
+[scenes.27.data.p.xunit] %
+[scenes.27.data.p.xname] 얼마나 빠졌나
+[scenes.27.data.p.yunit] 일
+[scenes.27.data.p.yname] 되찾기까지 며칠
+[scenes.27.data.p.vline.text] 지금 −19.8%
+[scenes.27.data.p.vline.side] line
+[scenes.27.data.p.range.loText] 103일
+[scenes.27.data.p.range.hiText] 307일
+[scenes.27.data.p.range.midText] 213.5일
+[scenes.27.data.title] 나스닥100 끝난 하락 34번
+[scenes.27.data.source] FRED NASDAQ100 종가 1986-01-02~2026-11-25 · 고점 대비 −10% 넘게 빠졌다 되찾은 구간
+[scenes.28.lines.0.text] 가장 최근은 2025년 봄의 하락이에요.
+[scenes.28.lines.1.text] 그때도 지금처럼 20% 언저리까지 빠졌다가, 넉 달 만에 되찾았습니다.
+[scenes.28.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.29.lines.0.text] 다만 이 열 번이 거기서 멈췄다는 건, 다 지나고 나서야 알 수 있었어요.
+[scenes.29.lines.1.text] 지금 하락이 여기서 멈출지, 더 깊어질지는 아직 아무도 모릅니다.
+[scenes.29.data.license] Pexels 9902439 무료(Ron Lach)
+[scenes.29.data.say] 아직 아무도 모릅니다
+[scenes.29.data.side] left
+[scenes.30.lines.0.text] 그래서 반대로, 결국 20%보다 깊어진 여덟 번도 봤어요.
+[scenes.30.lines.1.text] 그 여덟 번도 20% 선을 넘은 때는 저마다 달랐어요.
+[scenes.30.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.31.lines.0.text] 이번 하락은 한 달 반 만에 그 선 바로 앞까지 갔다가, 아직 넘지는 않았어요.
+[scenes.31.lines.1.text] 그러니까 날짜만 봐서는, 어느 쪽인지 가를 수가 없다는 뜻입니다.
+[scenes.31.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.32.lines.0.text] 이번에는 원화로 세 보겠습니다.
+[scenes.32.lines.1.text] 다른 영상 댓글에 이런 질문이 있었어요.
+[scenes.32.data.license] Pexels 13292544 무료(Gültekin Kaya)
+[scenes.32.data.say] 원화로 세 보겠습니다
+[scenes.32.data.side] left
+[scenes.33.lines.0.text] 달러로는 20%인데, 원화로는 그보다 많은 30%가 빠졌다고요.
+[scenes.33.lines.1.text] 그럼 이번이 더 크게 빠진 것 아니냐는 질문이었습니다.
+[scenes.33.lines.2.text] 그래서 지수에 그날그날 원/달러 환율을 곱해 다시 셌습니다.
+[scenes.33.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.34.lines.0.text] 그랬더니 원화로는 가장 비쌌던 날이 10월이 아니라 6월 말이었어요.
+[scenes.34.data.license] Pexels 9902439 무료(Ron Lach)
+[scenes.34.data.say] 원화로는 다른 날
+[scenes.34.data.side] left
+[scenes.35.lines.0.text] 그날부터 지난 바닥까지, 원화로는 30% 가까이 빠졌습니다.
+[scenes.35.lines.1.text] 그사이 원/달러 환율이 200원 넘게 내려왔기 때문이에요.
+[scenes.35.lines.2.text] 달러 값이 내려가면, 같은 지수라도 원화로 바꾼 값은 줄어들거든요.
+[scenes.35.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.36.lines.0.text] 그러니까 질문하신 분 말씀이 맞습니다.
+[scenes.36.data.license] Pexels 8134590 무료(kaboompics)
+[scenes.36.data.say] 말씀이 맞습니다
+[scenes.36.data.side] left
+[scenes.37.lines.0.text] 6월 말 원화 고점 근처에 넣었다면, 이번 하락이 더 깊었어요.
+[scenes.37.lines.1.text] 달러로 고점이던 날에 넣었다면, 원화로도 20% 조금 넘게 빠져 달러와 비슷했고요.
+[scenes.37.lines.2.text] 원화로 세면, 고점이 언제였는지부터 달라지는 거예요.
+[scenes.37.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.38.lines.0.text] 지금까지 센 날수는, 고점 하루에 한꺼번에 넣었을 때 기준이었죠.
+[scenes.38.data.q] 매달 넣었다면
+[scenes.38.data.top] 2021-11-19 고점
+[scenes.38.data.cells.0] 한 번에 → 본전 ?
+[scenes.38.data.cells.1] 매달 19일 → 본전 ?
+[scenes.38.data.layout] col
+[scenes.38.data.seed] ndx1ask5
+[scenes.38.data.n] 5장
+[scenes.38.data.head] 매달 넣었다면
+[scenes.39.lines.0.text] 다른 영상 댓글에는 이런 말도 있었어요.
+[scenes.39.lines.1.text] 매달 나눠 사는 사람이 왜 고점 회복을 따지느냐고요.
+[scenes.39.data.license] Pexels 34282980 무료(Just For Music And Film)
+[scenes.39.data.say] 매달 나눠 사는 사람
+[scenes.39.data.side] left
+[scenes.40.lines.0.text] 그래서 가장 최근의 긴 하락으로 직접 셌습니다.
+[scenes.40.lines.1.text] 2021년 11월 고점에 한꺼번에 넣은 돈은, 본전까지 두 해가 넘게 걸렸어요.
+[scenes.40.lines.2.text] 같은 날부터 매달 같은 날짜에 같은 돈을 넣었다면 어땠을까요.
+[scenes.40.lines.3.text] 본전은 1년 넉 달 정도에 돌아왔습니다.
+[scenes.40.lines.4.text] 아홉 달 가까이 먼저 온 거예요.
+[scenes.40.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.41.lines.0.text] 가장 깊이 빠졌을 때도, 매달 넣은 쪽이 훨씬 얕았어요.
+[scenes.41.lines.1.text] 가격이 내린 달에 같은 돈으로 더 많이 샀기 때문입니다.
+[scenes.41.data.license] Pexels 34282980 무료(Just For Music And Film)
+[scenes.41.data.say] 더 많이 샀기 때문
+[scenes.41.data.side] left
+[scenes.42.lines.0.text] 그때는 이번과 반대로 환율이 올랐어요.
+[scenes.42.lines.1.text] 그래서 지수가 빠진 걸 일부 메워 줘, 원화로 세면 두 쪽 다 더 빨랐습니다.
+[scenes.42.lines.2.text] 특히 한 번에 넣은 쪽은, 원화로 세니 달러로 셀 때보다 다섯 달 넘게 일찍 본전이었습니다.
+[scenes.42.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.43.lines.0.text] 2021년 하락에서는, 매달 넣은 돈의 본전이 지수가 고점을 되찾은 날보다 먼저 왔어요.
+[scenes.43.data.license] Pexels 6326847 무료(kaboompics)
+[scenes.43.data.say] 본전이 먼저 왔어요
+[scenes.43.data.side] left
+[scenes.44.lines.0.text] 다만 첫 돈을 고점에 크게 넣었다면, 지수가 고점을 되찾는 날이 본전 날에 가까워요.
+[scenes.44.lines.1.text] 이번 하락은 아직 진행 중이라, 같은 셈의 답은 아직 없습니다.
+[scenes.44.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.45.lines.0.text] 그럼 이 표를 내 돈에 어떻게 대 볼 수 있을까요.
+[scenes.45.data.q] 그래서, 내 경우라면
+[scenes.45.data.top] 내가 산 날 종가 ÷ 그때까지 가장 높았던 종가 − 1
+[scenes.45.data.foot] −20% → +?%
+[scenes.45.data.seed] ndx1ask6
+[scenes.45.data.n] 6장
+[scenes.45.data.head] 그래서, 내 경우라면
+[scenes.46.lines.0.text] 먼저 내가 처음 산 날이 고점에서 얼마나 아래였는지 보세요.
+[scenes.46.lines.1.text] 증권 앱 차트에서 그날 값과, 그 전까지 가장 높았던 값을 비교해 보면 됩니다.
+[scenes.46.data.license] Pexels 6326847 무료(kaboompics)
+[scenes.46.data.say] 처음 산 날
+[scenes.46.data.side] left
+[scenes.47.lines.0.text] 그리고 빠진 만큼보다 더 올라야 되찾는다는 걸 같이 보셔야 해요.
+[scenes.47.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.48.lines.0.text] 20% 빠지면, 그보다 많은 25%가 올라야 제자리입니다.
+[scenes.48.lines.1.text] 절반이 빠지면 두 배가 돼야 하고요.
+[scenes.48.lines.2.text] 가장 최근 종가로 보면, 고점까지 20% 가까이 더 올라야 해요.
+[scenes.48.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.49.lines.0.text] 10월 고점 근처에 한꺼번에 넣었다면, 지수가 고점을 되찾는 날이 내 본전 날에 가깝습니다.
+[scenes.49.data.license] Pexels 9902439 무료(Ron Lach)
+[scenes.49.data.say] 고점 근처에 넣었다면
+[scenes.49.data.side] left
+[scenes.50.lines.0.text] 원화로 넣었다면 지수만 보지 말고, 그사이 환율이 얼마나 움직였는지도 같이 보셔야 해요.
+[scenes.50.data.license] Pexels 13292544 무료(Gültekin Kaya)
+[scenes.50.data.say] 환율도 같이
+[scenes.50.data.side] left
+[scenes.51.lines.0.text] 가장 정확한 건, 내 계좌에 찍힌 산 가격과 지금 평가 금액을 바로 비교하는 거예요.
+[scenes.51.lines.1.text] 매달 넣고 있다면, 2021년처럼 내 본전 날이 지수가 고점을 되찾는 날과 다를 수 있어요.
+[scenes.51.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.52.lines.0.text] 이 표를 볼 때 놓치기 쉬운 게 있습니다.
+[scenes.52.data.q] 놓치기 쉬운 것
+[scenes.52.data.cells.0] 고점을 되찾았다고 끝이 아니었어요
+[scenes.52.data.cells.1] 이 지수와 내 계좌가 다르다
+[scenes.52.data.cells.2] 이 표는 종가로만 셌습니다
+[scenes.52.data.layout] col
+[scenes.52.data.seed] ndx1ask7
+[scenes.52.data.n] 7장
+[scenes.52.data.head] 놓치기 쉬운 것
+[scenes.53.lines.0.text] 고점을 되찾았다고 끝이 아니었어요.
+[scenes.53.data.license] Pexels 36657225 무료(K)
+[scenes.53.data.say] 끝이 아니었어요
+[scenes.53.data.side] left
+[scenes.54.lines.0.text] 2000년에는 고점을 되찾자마자 다시 10% 넘게 빠졌어요.
+[scenes.54.lines.1.text] 그리고 두 달쯤 뒤, 15년짜리 하락이 시작됐고요.
+[scenes.54.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.55.lines.0.text] 이 지수와 내 계좌가 다르다는 것도 있어요.
+[scenes.55.data.license] Pexels 6975456 무료(T Leish)
+[scenes.55.data.say] 내 계좌와 다른 점
+[scenes.55.data.side] left
+[scenes.56.lines.0.text] 배당이 빠져 있어서, 실제보다 늦게 되찾은 것처럼 보일 수 있습니다.
+[scenes.56.lines.1.text] 반대로 ETF 보수는 내 몫을 조금씩 줄이고요.
+[scenes.56.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.57.lines.0.text] 그리고 이 표는 종가로만 셌습니다.
+[scenes.57.data.license] Pexels 8134590 무료(kaboompics)
+[scenes.57.data.say] 종가로만 셌습니다
+[scenes.57.data.side] left
+[scenes.58.lines.0.text] 하루에 15%가 빠진 날도 있었어요.
+[scenes.58.lines.1.text] 앞에서 본 1987년 가을이었습니다.
+[scenes.58.lines.2.text] 그날 장 중간에 더 빠졌던 가격은, 이 표에 없습니다.
+[scenes.58.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.59.lines.0.text] 나스닥100이 고점에서 10% 넘게 빠진 하락은, 열 번 중 아홉 번이 한 해 안에 끝났습니다.
+[scenes.59.lines.1.text] 바닥이 30%보다 깊었던 몇 번만, 날수가 크게 늘었고요.
+[scenes.59.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.60.lines.0.text] 이번 하락이 어느 쪽이 될지는, 지난 날수가 말해 주지 않아요.
+[scenes.60.data.license] Pexels 36657225 무료(K)
+[scenes.60.data.say] 지난 날수가 말하지 않는
+[scenes.60.data.side] left
+[scenes.61.lines.0.text] 여기 나온 숫자는 지난 자료를 센 비교 자료이고, 사고팔라는 권유가 아닙니다.
+[scenes.61.lines.1.text] 지난 날수를 알면, 지금 빠진 숫자가 표의 어디쯤인지는 보입니다.
+[scenes.61.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.62.lines.0.text] 다음에 볼 날짜는 미국 연준의 12월 금리 회의예요.
+[scenes.62.lines.1.text] 금리와 함께 앞으로의 경제 전망을 내놓는 회의라서요.
+[scenes.62.data.license] Pexels 9902439 무료(Ron Lach)
+[scenes.62.data.say] 다음에 볼 날짜
+[scenes.62.data.side] left
+[scenes.63.lines.0.text] 내가 처음 산 날이 고점에서 몇 % 아래였는지, 댓글로 남겨 주세요.
+[scenes.63.lines.1.text] 도움이 되셨다면 구독으로 다음 편도 받아 보세요.
+[scenes.63.data.license] Pexels 6326847 무료(kaboompics)
+[scenes.63.data.say] 댓글로 남겨 주세요
+[scenes.63.data.side] left
+[scenes.64.data.license] Pexels 15671645 무료(Ammad Rasool)
+[scenes.64.data.side] left
+[scenes.65.lines.0.text] 일요일 오전 11시 반에는 배당 이야기입니다. 그때 뵙겠습니다.
+[scenes.65.data.license] Pexels 15671645 무료(Ammad Rasool)
+[strip.chapters.0.name] 지금 어디쯤
+[strip.chapters.1.name] 지난 35번 전부
+[strip.chapters.2.name] 닷컴은 왜 15년
+[strip.chapters.3.name] 이번 하락은 표 어디에
+[strip.chapters.4.name] 매달 넣었다면
+[strip.chapters.5.name] 그래서, 내 경우라면
+[strip.chapters.6.name] 놓치기 쉬운 것
+[strip.chapters.7.name] 정리
+[strip.side] right
+
+## 화면 코드: video/src/NDX1.tsx
+[NDX1.tsx] 달러로
+[NDX1.tsx] 1달러 값
+[NDX1.tsx] 원화로
+[NDX1.tsx] live: license 칸 비었음
+[NDX1.tsx] live: say에 숫자 금지
+[NDX1.tsx] 파이어맵
+[NDX1.tsx] 파이어맵
+[NDX1.tsx] 파이어맵
+[NDX1.tsx] pic: license 칸 비었음
+[NDX1.tsx] 파이어맵
+[NDX1.tsx] PD 글꼴
+
+## 화면 코드: video/src/parts/human.tsx
+
+## 화면 코드: video/src/parts/fm.tsx
+[fm.tsx] ${e}억 ${r.toLocaleString()}만원
+[fm.tsx] ${e}억원
+[fm.tsx] ${r.toLocaleString()}만원
+[fm.tsx] 1년 뒤 남은 돈
+[fm.tsx] 원금
+[fm.tsx] 떨어진 해
+[fm.tsx] 세금·건보료
+[fm.tsx] 월 100만원 원금
+[fm.tsx] 파이어맵
+[fm.tsx] 파이어맵
+
+## 화면 코드: video/src/parts/t1kit.tsx

@@ -57,6 +57,8 @@ DEEP = re.findall(r'  (\d{4}-\d\d-\d\d) 고점 · -20% 첫날 (\d{4}-\d\d-\d\d) 
 assert len(DEEP) == 8 and [x[2] for x in DEEP] == ['17', '32', '42', '16', '114', '22', '115', '44']
 DOT = re.search(r'닷컴 고점 \(datetime.date\(2000, 3, 27\), ([\d.]+)\) 바닥 \(datetime.date\(2002, 10, 7\), ([\d.]+)\) (\d+) 일 · 바닥→회복 (\d+) 일 · 바닥에서 고점까지 필요 (\d+) %', C4).groups()
 assert DOT == ('4704.73', '804.64', '924', '4775', '485') and '-82.9% → 되찾으려면 +484.8%' in C4
+NEED_DOT = re.search(r'닷컴 종가 4,704\.73 ÷ 804\.64 − 1 = \+([\d.]+)%', C4).group(1)   # 12/2 PD 10:37: 반올림한 82.9 말고 종가로(calc4 종가 줄)
+assert NEED_DOT == '484.7' and f"{(float(DOT[0]) / float(DOT[1]) - 1) * 100:.1f}" == NEED_DOT
 GFC = re.search(r'2007 고점 \(datetime.date\(2007, 10, 31\), ([\d.]+)\) → 바닥 \(datetime.date\(2008, 11, 20\), ([\d.]+)\) (-[\d.]+) % → 2007 고점 되찾음 (\S+)', C4).groups()
 assert GFC == ('2238.98', '1036.51', '-53.7', '2011-01-03')
 NEED = dict(re.findall(r'^(-[\d.]+)% → 되찾으려면 \+([\d.]+)%', C4, re.M))
@@ -117,6 +119,23 @@ def chart(pts, box, ymin, ymax, log=False):
 
 def pen(d, pts, X, Y, color=INK, w=6):
     d.line([(X(t), Y(v)) for t, v in pts], fill=color, width=w, joint='curve')
+
+# 12/2 PD 장면 심사 '선이 글자를 지나감'(dotcom·twin_valley) → 글자 칸이 선·다른 글자와 닿지 않는지 재고, 닿으면 다음 자리
+def line_mask(lines):            # lines: [(pts, X, Y, w)] — 그린 선과 같은 굵기로 가림판
+    m = Image.new('L', (W, H), 0); md = ImageDraw.Draw(m)
+    for pts, X, Y, w in lines: md.line([(X(t), Y(v)) for t, v in pts], fill=255, width=w + 4, joint='curve')
+    return m
+def tbox(xy, s, size, f=F_X, anchor='mm', pad=14):
+    x0, y0, x1, y1 = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox(xy, s, font=font(f, size), anchor=anchor)
+    return (int(x0 - pad), int(y0 - pad), int(x1 + pad), int(y1 + pad))
+def hits(m, b, placed=()):
+    if m.crop(b).getbbox(): return True
+    return any(not (b[2] <= q[0] or q[2] <= b[0] or b[3] <= q[1] or q[3] <= b[1]) for q in placed)
+def place(d, m, placed, cands, s, size, color, f=F_X):
+    for xy in cands:
+        b = tbox(xy, s, size, f)
+        if not hits(m, b, placed): T(d, xy, s, size, color, f); placed.append(b); return xy
+    raise AssertionError(f'글자 자리 없음: {s}')
 
 def flag(d, x, y, s, color=INK, size=52):
     d.line([(x, y), (x, y - 120)], fill=color, width=5); d.polygon([(x, y - 120), (x + 60, y - 102), (x, y - 84)], fill=color)
@@ -235,9 +254,14 @@ def dotcom(im):            # 골짜기 크게 4,705 → 805(2년 반) · −82.9
     T(d, (X(bt) + 30, by + 40), '805', 64, INK, F_X, 'lm')
     hand_arrow(d, (X(pk) + 20, yp + 60), (X(bt) - 10, by - 40), INK, 5); T(d, (X(D('2001-06-01')) + 60, 640), '2년 반', 54, INK, F_X, 'lm')
     T(d, (X(rc), yp - 46), '되찾음', 50, INK, F_X)
-    T(d, (1060, 430), '−82.9%', 140, OR, F_X)
-    T(d, (1060, 540), f"되찾으려면 +484.8%", 60, INK, F_X)
-    hand_under(d, 1060 - 50, 1060 + 290, 580, color=INK, seed=41)
+    m = line_mask([(pts, X, Y, 6)]); need = f"되찾으려면 +{NEED_DOT}%"
+    for cx, cy in [(cx, cy) for cy in (420, 400, 440, 380) for cx in (960, 900, 1020, 840)]:   # 큰 숫자·문구·밑줄 셋 다 선과 안 닿는 첫 자리
+        nb = tbox((cx, cy + 115), need, 60, pad=0); uy = nb[3] + 16
+        if not (hits(m, tbox((cx, cy), '−82.9%', 140)) or hits(m, tbox((cx, cy + 115), need, 60))
+                or m.crop((nb[0] - 14, uy - 14, nb[2] + 14, uy + 18)).getbbox()): break
+    else: raise AssertionError('dotcom 글자 자리 없음')
+    T(d, (cx, cy), '−82.9%', 140, OR, F_X); T(d, (cx, cy + 115), need, 60, INK, F_X)
+    hand_under(d, nb[0], nb[2], uy, color=INK, seed=41)
     source(d, SRC_N + ' · 2000-03-27 4,704.73 → 2002-10-07 804.64(924일) → 2015-11-03 · 금융위기 하락은 이 안에 들어 있음')
 
 # ── 4. 이번 하락은 표 어디에 ────────────────────────────────────────
@@ -260,7 +284,7 @@ def table10_1(im):         # 바닥이 지금과 비슷한(−15~−25%) 10번 �
     rows = []
     for p, t, x, r_, n in SAME[-3:]:
         c = INK if p != '2025-02-19' else OR
-        rows.append(((ko(p), pct(x), r_, f'{n}일'), (INK, c, INK, c)))
+        rows.append(((ko(p), pct(x), r_, f'{n}일'), (INK, INK, INK, c)))   # 12/2 PD 덤: 주황은 답(며칠) 한 칸만
     xs = table(d, ('고점', '바닥', '되찾은 날', '며칠'), rows, y0=330, dy=150)
     y = 330 + 2 * 150; hand_ellipse(d, (xs[3] - 150, y - 62, xs[3] + 150, y + 62), seed=51)
     T(d, (W // 2, 840), '10번 모두: 짧으면 103일 · 길면 307일 · 가운데 213.5일', 60, INK, F_X)
@@ -328,7 +352,7 @@ def two_books(im):         # 통장 두 장 — 한 번에 756일 vs 매달 19�
     dca = re.search(r'본전 (\S+) \(고점에서 (\d+)일', L5['매달 19일 같은 돈']).groups()
     slip(im, 150, 210, 740, 540, -2.0, mk('고점 날 한 번에', '2021-11-19', lump[0], f'{lump[1]}일', INK))
     slip(im, 1030, 230, 740, 540, 1.8, mk('그날부터 매달 19일', '같은 돈 · 17번 넣음', dca[0], f'{dca[1]}일', OR))
-    d = ImageDraw.Draw(im); T(d, (W // 2, 930), '아홉 달 가까이 먼저', 92, OR, F_X)
+    d = ImageDraw.Draw(im); T(d, (W // 2, 880), '아홉 달 가까이 먼저', 92, OR, F_X)   # 12/2 PD 덤: 출처 줄과 띄움(930→880)
     source(d, SRC_N + ' · 달러(지수 그대로) · 19일이 쉬는 날이면 다음 거래일 · 본전 = 가장 깊은 손실 뒤 평가액이 넣은 돈 이상인 첫날')
 
 def books():
@@ -406,10 +430,29 @@ def twin_valley(im):       # 2000-01 붙은 골짜기 둘 → 3/27 고점
     d = ImageDraw.Draw(im); TF(d, (W // 2, 96), '되찾자마자 다시 빠졌다 · 2000년 초', 86, INK, F_X)
     pts = rng('1999-12-20', '2000-04-07'); X, Y = chart(pts, (200, 260, 1720, 860), 3300, 4800)
     pen(d, pts, X, Y, INK, 7)
-    for s, lab, c, dy in (('2000-01-03', '고점 1/3', INK, -70), ('2000-01-19', '되찾음 1/19', INK, 120), ('2000-01-21', '새 고점 1/21', OR, -80),
-                          ('2000-01-28', '−10.5%', OR, 80), ('2000-03-27', '3/27 고점 → 15년', INK, -70)):
+    m = line_mask([(pts, X, Y, 7)]); placed = []
+    for s in ('2000-01-03', '2000-01-19', '2000-01-21', '2000-01-28', '2000-03-27'):
+        t = D(s); x, y = X(t), Y(RD[t]); placed.append((int(x - 20), int(y - 20), int(x + 20), int(y + 20)))
+    # 주황(답)은 새 고점 1/21·−10.5% 두 곳만 — 나머지 먹색. 자리는 점 둘레 후보 중 선·글자와 안 닿는 첫 자리
+    for s, lab, c, cand in (('2000-01-21', '새 고점 1/21', OR, ((120, -130), (150, -140), (120, -160), (0, -80))),
+                            ('2000-01-28', '−10.5%', OR, ((0, 80), (40, 90), (0, 110))),
+                            ('2000-01-03', '고점 1/3', INK, ((0, -70), (-40, -80), (-60, -110))),
+                            ('2000-01-19', '되찾음 1/19', INK, [(dx, dy) for dy in (-190, -230, -150) for dx in (-150, -120, -180, -60)]),
+                            ('2000-03-27', '3/27 고점 → 15년', INK, ((0, -70), (-60, -80)))):
         t = D(s); x, y = X(t), Y(RD[t]); d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=c)
-        T(d, (x - (90 if s == '2000-01-19' else 0), y + dy), lab, 52 if c == OR else 46, c, F_X)
+        if s != '2000-01-19': place(d, m, placed, [(x + a, y + b) for a, b in cand], lab, 52 if c == OR else 46, c); continue
+        # 1/19는 1/21과 붙어 있어 멀리 놓고 손 화살표로 잇는다 — 글자 칸·화살표 둘 다 선·다른 글자와 안 닿는 첫 자리
+        for a, b in cand:
+            xy = (x + a, y + b); bx = tbox(xy, lab, 46)
+            if hits(m, bx, placed): continue
+            a0 = (xy[0], bx[3] - 4 if b < 0 else bx[1] + 4); b0 = (x - 6, y + (-20 if b < 0 else 20))
+            am = Image.new('L', (W, H), 0); ImageDraw.Draw(am).line([a0, b0], fill=255, width=8)
+            if any(am.crop(q).getbbox() for q in placed[5:]): continue
+            mm = m.copy(); mm.paste(0, (int(x - 30), int(y - 30), int(x + 30), int(y + 30)))   # 점 둘레는 닿아도 됨
+            from PIL import ImageChops
+            if ImageChops.multiply(am, mm).getbbox(): continue
+            T(d, xy, lab, 46, c, F_X); placed.append(bx); hand_arrow(d, a0, b0, INK, 4); break
+        else: raise AssertionError('되찾음 1/19 자리 없음')
     assert f"{(RD[D('2000-01-28')] / RD[D('2000-01-21')] - 1) * 100:.1f}" == '-10.5'
     source(d, SRC_N + ' · 2000-01-03 고점 → 01-19 되찾음 → 01-21 새 고점 → 바닥 −10.5% → 02-03 되찾음 → 03-27 고점')
 

@@ -15,7 +15,7 @@ MP = os.path.join(EP, 'meta.json')
 m = json.load(open(MP, encoding='utf-8')) if os.path.exists(MP) else {}
 TITLES = ['나스닥100에 SCHD를 섞으면 덜 떨어질까? 섞는 비율별 실제 결과']
 THUMB = os.path.join(EP, 'thumb_sq1_b2.png')
-THUMB_TOP, THUMB_TEXT = '', '나스닥100에만 넣었다면 / SCHD랑 반반이면 얼마?'   # c1b 문구(copywriter 11/24 18:58 c1b 요청·11/25 19:01 고름)
+THUMB_TOP, THUMB_TEXT = '2011년 1억원 · 나스닥100과 SCHD', '나스닥100에만 넣었다면 / SCHD랑 반반이면 얼마?'   # 위 줄 12/2 visual: 그림(sq1_b2)과 맞춤 · c1b 문구(copywriter 11/24 18:58 c1b 요청·11/25 19:01 고름)
 
 heads = ['여는 말']
 starts, a = [0], 0

@@ -65,6 +65,7 @@ def make_hot(out, pic, ya, band=235, tshade=(380, 210), targets=(0.86, 0.80), ls
         y += int(s * ls)
     sm = im.resize((1280, 720), Image.LANCZOS); sm.save(os.path.join(O, out))
     for p in (412, 168): sm.resize((p, p * 9 // 16), Image.LANCZOS).save(os.path.join(O, out.replace('.png', f'_{p}.png')))
+    TB.write_lines(os.path.join(O, out), M.TOP, M.BIG, HOT)     # 12/2: 그림 글자 기록 → ytlong이 meta와 대조
 
 
 if __name__ == '__main__':

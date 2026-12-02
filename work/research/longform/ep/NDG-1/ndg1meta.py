@@ -56,7 +56,7 @@ assert len(desc) < 5000 and '{' not in desc
 m.update({
     'ep': 'NDG-1', 'series': '부동산 — 실거래',
     'title': TITLES[0], 'title_by': 'copywriter copy/ndg1/titles.md 1위 #11(11/25 짝 비교 2/2) · 11/30 18:51 확인', 'title_candidates': TITLES,
-    'thumb_text_top': '노원·도봉·강북 · 국토부 실거래', 'thumb_text': '거래 끊겼다는데 / 신고가는 어디서?', 'thumb': THUMB,
+    'thumb_text_top': '2021년부터 노도강 실거래 3만 8천 건', 'thumb_text': '거래 끊겼다 vs 신고가 / 어느 쪽이 맞았나?', 'thumb': THUMB,
     'thumb_status': 'copywriter 11/27 C-39 4차 d안(visual/NDG-1-thumb/ut3/ndg1_d.png, 412·168 축소본 있음) — 결론 숫자 없음(C-36), 12/1 다시 받기에 안 흔들림',
     'desc_first2': FIRST2, 'desc_first2_src': "copywriter titles.md 설명 첫 줄 A(11/30) + 둘째 줄 PD 12/1 — 대본 3장 460·90%, 4장 '여덟 묶음 모두 월계동'(calc 12/1)",
     'tags': ['노도강', '노도강 아파트', '노원구 아파트', '월계동 아파트', '아파트 실거래가'],

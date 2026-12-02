@@ -51,3 +51,24 @@ def skin_mask(base, grow=9):
     if n > 1:
         big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); im = Image.fromarray(((lab == big) * 255).astype(np.uint8))
     return im.filter(ImageFilter.MaxFilter(grow))
+
+
+# ── 그림 글자 기록(12/2 benchmark-loop 지시: 썸네일 글자 ≠ meta 3/3, ytlong A88·A101 검사가 그림 글자를 못 봄) ──
+#   make_*.py가 저장할 때 <png>.lines.json을 같이 쓴다 → ytlong이 meta thumb_text*보다 이것을 먼저 읽고, 둘이 다르면 막는다.
+#   ep 폴더로 복사한 썸네일엔: py -3.12 work/research/visual/thumb_base.py lines <png> "<위 줄>" "<큰 줄1>/<큰 줄2>" [주황 낱말]
+def write_lines(png, top, big, hot=None, pill=None, by='visual'):
+    import json, datetime
+    json.dump(dict(top=top or '', lines=list(big), hot=hot, pill=pill, by=by, at=datetime.datetime.now().strftime('%Y-%m-%d %H:%M')),
+              open(png + '.lines.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+def read_lines(png):
+    import json
+    p = png + '.lines.json'
+    return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else None
+
+
+if __name__ == '__main__':
+    import sys
+    if len(sys.argv) >= 5 and sys.argv[1] == 'lines':
+        write_lines(sys.argv[2], sys.argv[3], [x.strip() for x in sys.argv[4].split('/')], sys.argv[5] if len(sys.argv) > 5 else None)
+        print('써짐', sys.argv[2] + '.lines.json')

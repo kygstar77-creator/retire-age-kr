@@ -285,6 +285,19 @@ def gate(ep):
     try:
         import aitell as _ai2
         tl = [x.strip() for k, v in m.items() if (k.startswith('thumb_text') or k == 'thumb_pill') and not re.search(r'_(prev|by|tags)', k) and isinstance(v, str) for x in v.split('/')]
+        # 12/2 benchmark-loop: meta 글자 ≠ 그림 글자 3/3 → 그림을 만든 코드가 쓴 <thumb>.lines.json을 먼저 읽고, meta와 다르면 막는다
+        _tp = m.get('thumb') or ''
+        _lj = _tp + '.lines.json'
+        if _tp and os.path.isfile(_lj):
+            import json as _js
+            _L = _js.load(open(_lj, encoding='utf-8'))
+            pic = [x.strip() for x in [_L.get('top') or ''] + list(_L.get('lines') or []) + [_L.get('pill') or ''] if x and x.strip()]
+            _n = lambda xs: [re.sub(r'\s+', ' ', x) for x in xs if x]
+            meta_l = _n([(m.get('thumb_text_top') or '').strip()] + [x.strip() for x in (m.get('thumb_text') or '').split('/')] + [(m.get('thumb_pill') or '').strip()])
+            if _n(pic) != meta_l: bad.append(f'썸네일 그림 글자 ≠ meta — 그림 {pic} vs meta {meta_l} · meta thumb_text_top·thumb_text를 그림대로 고친다')
+            tl = pic
+        elif _tp:
+            bad.append(f'썸네일 그림 글자 기록 없음({os.path.basename(_lj)}) — py -3.12 work/research/visual/thumb_base.py lines <png> "<위 줄>" "<큰 줄1>/<큰 줄2>" (그림을 보고 적는다)')
         rel = _ai2.thumb_relative([x for x in tl if x])
         if rel: bad.append('썸네일 글자 ' + ' · '.join(rel[:3]) + ' — py -3.12 work/aitell.py thumb "<줄>"')
     except Exception as e:

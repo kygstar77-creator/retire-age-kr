@@ -27,6 +27,10 @@ STAGES = [
     ('만들기·롱폼',        g('run.py'),                  ['--to', 'viewer'],         7200, []),
     ('만들기·쇼츠',        g('shorts', 'make.py'),       ['auto'],                   5400, ['auto', '--upload']),
     ('만들기·카페 블로그',  g('cafe', 'daily.py'),        [],                         5400, ['--live']),
+    # 옛 firemap-watchdog·firemap-report 몫(12/3): 오늘 실제 발행(유튜브·카페·블로그 API 실측)·로그인/401·perf·visitors·
+    #   얼어붙은 지표·어뷰징 브레이크·verify today → research/reports/<날짜>_gen.txt. live면 텔레그램·STOP_blog·카페 rewrite까지.
+    #   맨 끝에 둔다 — 앞 단계가 막혀도 이 단계는 돌고, 막힌 단계 이름을 보고에 그대로 적는다. 대조표 work/gen/CUTOVER.md.
+    ('재기·감시 보고',     g('watch.py'),                [],                         3600, ['--live']),
 ]
 
 

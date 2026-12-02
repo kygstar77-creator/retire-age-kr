@@ -296,7 +296,7 @@ def brake(today, log):
         out.append('대조군(9/23 이전 글)이 검색에 안 잡힌다(%s) — 측정이 막혔을 수 있다, 이번 색인 숫자로 판단하지 않는다'
                    % today.get('control'))
     m = today.get('mature') or {}
-    basis_ok = str(m.get('basis', '')).startswith('어제')
+    basis_ok = str(m.get('basis', '')).startswith('어제(')   # 12/3: '어제 글 표본 없음 — 지난 글 전체'도 '어제'로 시작해 옛 글 표본으로 브레이크를 걸 뻔했다(11/27~12/2 perf_log 전부 이 basis)
     if basis_ok and m.get('n', 0) >= BRAKE_MIN_N and m.get('rate', 1) < BRAKE_RATE:
         out.append('블로그 색인 급락 — 어제 글 %d편 중 %d편만 색인 (%d%%, 기준 %d%%)'
                    % (m['n'], m['indexed'], round(m['rate'] * 100), round(BRAKE_RATE * 100)))

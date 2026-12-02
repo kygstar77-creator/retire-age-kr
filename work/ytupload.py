@@ -31,6 +31,10 @@ COUPANG_NOTE = '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이
 def upload(path, title, desc, privacy='private', tags='', paid=False, cover=None):
     # 유튜브는 제목·설명의 < > 를 받지 않는다(400 invalidDescription, 2026-09-28 나이키 숏폼). 전각으로 바꾼다.
     title, desc = [x.replace('<', '＜').replace('>', '＞') for x in (title, desc)]
+    # 정지 스위치(12/3): research/STOP_youtube(·STOP_shorts)는 shortsdaily.gate()에만 있었는데 새 기계(gen/shorts/make.py)는 그걸 안 부른다 — 길목에서 본다.
+    for nm in ('STOP_youtube', 'STOP_shorts'):
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'research', nm)
+        if os.path.exists(f): print('올리지 않는다: 정지 스위치', nm, open(f, encoding='utf-8', errors='ignore').readline().strip()[:120]); sys.exit(16)
     # 쿠팡 파트너스 관문(2026-09-30, work/research/coupang-policy.md 체크리스트 9·10):
     # 설명란에 쿠팡 링크가 있으면 ① 첫 줄이 대가성 문구 ② '유료 프로모션 포함'(paid=True → 영상에 '유료 광고 포함' 표시)이 둘 다 있어야 올린다.
     if 'coupang.com' in desc:

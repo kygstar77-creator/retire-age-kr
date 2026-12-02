@@ -344,6 +344,9 @@ def dup_check(ep, m, replace=None):
 def up(ep, replace=None):
     m, bad = gate(ep)
     bad += dup_check(ep, m, replace)
+    for nm in ('STOP_youtube', 'STOP_long'):   # 12/3: 정지 스위치가 쇼츠(shortsdaily)에만 있었다 — 롱폼 길목에도
+        f = os.path.join(HERE, 'research', nm)
+        if os.path.exists(f): bad.append(f'정지 스위치 {nm}: ' + open(f, encoding='utf-8', errors='ignore').readline().strip()[:120])
     if bad: print('관문 막힘:', *bad, sep='\n  '); sys.exit(3)
     from ytupload import service
     from googleapiclient.http import MediaFileUpload
@@ -405,6 +408,7 @@ if __name__ == '__main__':
     cmd, ep = sys.argv[1], os.path.abspath(sys.argv[2])
     if cmd == 'gate':
         m, bad = gate(ep); print('통과' if not bad else '막힘:\n  ' + '\n  '.join(bad))
+        if bad: sys.exit(3)   # 12/3: 막혀도 0으로 끝나(NDX-1·CC-1 실측) gen/run.py s_upload·gen/pipeline.py가 '통과'로 읽었다 — up과 같은 3
     elif cmd == 'up': up(ep, sys.argv[sys.argv.index('--replace') + 1] if '--replace' in sys.argv else None)
     elif cmd == 'preview': preview(ep, sys.argv[3])   # 공개 뒤: py -3.12 work/ytlong.py preview <ep폴더> <videoId>
     elif cmd == 'dup':   # 중복 검사만

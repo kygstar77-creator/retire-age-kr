@@ -618,6 +618,8 @@ def alert_login(reason):
     2026-09-25: 로그인이 13시간 막혀 블로그·카페 0편이었는데 아무도 몰랐다.
     같은 내용을 매시 보내면 알림이 무뎌지므로 6시간에 한 번만 보낸다."""
     stamp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'research', '.login_alert')
+    if os.environ.get('FIREMAP_NO_ALERT') == '1':   # 12/3 gen/watch.py 시험 실행: 로그인 판정은 하되 사장님 휴대폰으로는 안 보낸다
+        print('알림 안 보냄(FIREMAP_NO_ALERT=1):', str(reason)[:120]); return
     try:
         if os.path.exists(stamp) and time.time() - os.path.getmtime(stamp) < 6 * 3600: return
     except Exception: pass
@@ -1948,7 +1950,12 @@ def main():
             if cmd == 'shot':
                 page.goto(sys.argv[2], wait_until='domcontentloaded'); page.wait_for_timeout(5000)
                 page.screenshot(path=sys.argv[3], full_page=True); print(sys.argv[3]); return
-            if not logged_in(page): print('로그인 안 됨 — python work/naverpost.py login'); sys.exit(2)
+            if not logged_in(page):
+                # 12/3: 발행·verify 길목에서 로그인이 풀린 걸 알아도 종료코드 2만 내고 아무에게도 안 알렸다(알림은 check에만 있었다).
+                # LLM 감시 직원이 check를 하루 2번 돌려 메웠는데, 기계(gen/cafe/daily.py)는 check를 안 부른다 — 여기서 바로 알린다(6시간에 한 번).
+                print('로그인 안 됨 — python work/naverpost.py login')
+                alert_login(f'{cmd} 하려는데 쿠키가 만료됐다(로그인 화면으로 넘어간다)')
+                sys.exit(2)
             if cmd == 'verify':                       # python work/naverpost.py verify <pkg> [<pkg> ...]  또는 verify today
                 pkgs = sys.argv[2:]
                 if pkgs == ['today']:

@@ -107,7 +107,7 @@
 [scenes.17.data.p.yunit] 일
 [scenes.17.data.p.yname] 되찾기까지 며칠
 [scenes.17.data.p.marks.0.text] 1987 · 602일
-[scenes.17.data.p.marks.0.pos] right
+[scenes.17.data.p.marks.0.pos] down
 [scenes.17.data.p.marks.1.text] 2021 · 756일
 [scenes.17.data.p.marks.1.pos] up
 [scenes.17.data.p.marks.2.text] 2000 · 5,699일 · −82.9%
@@ -115,7 +115,7 @@
 [scenes.17.data.p.vline.text] −30%
 [scenes.17.data.p.vline.side] right
 [scenes.17.data.p.vline.textPos] bottom
-[scenes.17.data.title] 나스닥100 끝난 하락 34번
+[scenes.17.data.title] 1년을 넘긴 세 번
 [scenes.17.data.source] FRED NASDAQ100 종가 1986-01-02~2026-11-25 · 고점 대비 −10% 넘게 빠졌다 되찾은 구간
 [scenes.18.lines.0.text] 다만 30%보다 깊었어도, 1990년에는 일곱 달이 안 돼 되찾았어요.
 [scenes.18.data.license] Pexels 6975456 무료(T Leish)
@@ -183,7 +183,7 @@
 [scenes.27.data.p.range.loText] 103일
 [scenes.27.data.p.range.hiText] 307일
 [scenes.27.data.p.range.midText] 213.5일
-[scenes.27.data.title] 나스닥100 끝난 하락 34번
+[scenes.27.data.title] 지금과 비슷한 깊이 열 번
 [scenes.27.data.source] FRED NASDAQ100 종가 1986-01-02~2026-11-25 · 고점 대비 −10% 넘게 빠졌다 되찾은 구간
 [scenes.28.lines.0.text] 가장 최근은 2025년 봄의 하락이에요.
 [scenes.28.lines.1.text] 그때도 지금처럼 20% 언저리까지 빠졌다가, 넉 달 만에 되찾았습니다.

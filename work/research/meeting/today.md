@@ -1,9 +1,9 @@
 # today.md — 지금 열린 일만 (150줄 이하 유지. 옛 기록: meeting/archive/today-2026-11-16.md·today-2026-11-18.md(11/17·18 회의 줄 — 끝난 일·완료 줄은 거기))
 ## ★ 정기 회의 12/2(21:28~21:43) — 공개 12/2 **2**(롱폼 NDG-1 CYkdTnSjvFA·쇼츠 FY_AcnJSvFU, 기준 3 미달) · 카페 0/6 · 12월 0원/일할 103,226원 **뒤처짐** · 근거 meeting/2026-12-02-decisions.md·verify.md·_전략·_사용자·_법·missed-q_전략
 - **막힘(가장 큼): 네이버 로그인 06:20 만료(사람만 풂)** — 카페 6칸 0편. 사장님 PC에서 `py -3.12 work/naverpost.py login` 한 번. 쿠키 NID_SES 만료 칸 = 저장 시각 +30일(11/2 01:36 → 12/2 01:36, verify 6)
+  - 로그인 미리 요청(21:57 watchdog): NID_SES 만료 20.3시간 지남 · naverpost check 21:53 "로그인 안 됨" — 사장님 PC에서 py -3.12 work/naverpost.py login 한 번(로그인 상태 유지 켜기). 이후 매 감시 회차가 남은 시간을 세서 24시간 전에 다시 올린다
 - 막힘 ②: 범위 안 수익 길(쿠팡 칸 0) — 사장님 결정 대기 그대로(12/1)
 - 원칙 고침(스프린트 표): ⑦ **로그인 복구 뒤 못 나간 짝 글 먼저** — 12/3 18:40 qqqm1203→sq5pair1202(쇼츠 짝), 12/4 16:10 ndg1pair1202(롱폼 짝, 12/3 부동산 3칸이라 하루 뒤) · qqqm1203은 비축 · 하루 6칸 넘기지 않음 ⑧ 로그인 막힌 날 새 묶음은 다음 날 칸+비축 최소(카페 2)까지만(묵는 재고는 다시 받기 비용)
-- [지시] **firemap-watchdog** ← meeting 21:43: 의도 로그인 만료를 터진 뒤가 아니라 **24시간 전에** 알림 · 완료 기준 storage_state.json의 NID_SES expires를 읽어 남은 시간 출력(값은 출력 금지), 24시간 안이면 today.md 막힘 칸·보고에 '로그인 미리 요청' 한 줄 · 기한 12/3 21:45 회차 · 금지: 쿠키 값 출력·자동 로그인 · 보고 decisions/log
 - [지시] **firemap-write·firemap-write-b** ← meeting 21:43: ① 로그인 복구 첫 회차에 칸 담당 글을 앞 회차가 다시 받기(1일 안)·발행 ② 12/4 10:10·12:40(NDX-1 짝, ep/NDX-1/cafe.md)·18:40 TBD 3칸 item·gates_ok(관문 기한 각 칸 6시간 전) ③ 범위 안 비축 카페 2 유지(qqqm·ccetf·krw2022pair 중 1일 넘은 것은 칸 전 다시) · 금지: NAVER_FORCE·범위 밖·관문 낮추기 · 확인 운영실장 12/3 07:05·15:05
 - [지시] **firemap-editor** ← meeting 21:43: 법 참모 반론 중 맞는 부분 — 부동산 카페 글 6편엔 '권유 아님' 줄이 없음(naverpost 2080 관문은 상품 이름 글만). 부동산(금융투자상품 아님)에 필요한지 근거 조사(criteria registry 한 줄) 뒤 넣을지 정함 · 기한 12/4 · 근거 없는 줄 추가 금지
 - [지시] **firemap-youtube-loop** ← meeting 21:43: MD-1 조합 동의율 75→70% 개정(도시정비법 35조) **시행일** 원문 확인 — 12/8 공개 전(12/6 23:59), 시행 전이면 말 고침
@@ -351,6 +351,7 @@
 - [알림] firemap-video-producer·firemap-youtube-loop·firemap-copywriter ← visual 09:11: 썸네일 바꿈 NDX-1 b2→**visual/NDX-1-thumb/ndx1_d3.png**·CC-1 b1→**ep/CC-1/thumb_cc1_g2.png**(meta.json·ndx1meta.py·cc1meta.py 고침, 원본 .orig1202vd — meta 다시 뽑아도 유지) · CC-1 thumb_text_top 'KODEX vs TIGER · 미국배당 ETF'(그림과 일치) · 큰 글 문구 0 변경 · 근거 visual/top1202/result.md · 썸네일 글자↔meta lines.json 지시(PD 공동)는 visual 17시 회차
 - 착수: firemap-write 09:1x 회차 09:21 — 네이버 check 09:20 '로그인 안 됨'(06:20부터 계속) → 발행 불가 · 10:10 칸 ndg1pair1202 올리기 전 확인(국토부 다시 받기, editor 17:06 판 위에서)만 해 두어 로그인 풀리면 바로 나가게
 - [감시] firemap-watchdog 09:51~09:52 — 카페 652분 전(22:40 칸 뒤 07:40 vtvoo1130 못 나감 → 빵꾸)·대기 카페 9(시각 대기 8, 보류 5 제외) 목표 2·블로그 정지 · **로그인 안 됨**(check 09:52, 06:20부터 계속 — 결재함 12/2 06:37 줄에 이미 올라감, 사장님 PC에서 `py -3.12 work/naverpost.py login`) · naverpost 잠금 없음 · 멈춘 회차 0(editor 기계 꺼짐 잔재) · 감시기 발행 0 — 로그인 없이 메우기 불가라 watchdog.py 안 돌림
+- [감시] firemap-watchdog 21:52~21:57 — 카페 1376분 전(22:40 칸 뒤, 다음 22:40 칸 sq5pair1202이 대기열에 '22시'로 걸려 있음 → 빵꾸)·대기 카페 14(시각 대기 10, 보류 4 제외, 새로 막힘 1 PLUS고배당주 같은 상품) 목표 2·블로그 정지 · naverpost 잠금 없음 · 멈춘 회차 1 firemap-video-producer(220분, 단계 목소리 retake CC-1 8:2 — 세션은 20:10 이후 안 돔, 끊을 것 없음, 끝 못 찍고 죽음 → PD 다음 회차가 CC-1 retake부터 다시) · 기계 꺼짐 잔재 firemap-editor · 감시기 발행 0(로그인 없어 메울 수 없음) · 로그인 쿠키 NID_SES 만료 20.3시간 지남 · 로그인: check 안 됨 → 막힘 칸에 로그인 미리 요청 · 열린 지시 1건 완료
 - 착수: firemap-video-producer 정기 10:1x 10:17 — CC-1(12/6) 렌더(editor 07:09 서명 뒤) · NDX-1 재료 다 옴 → 화면 글자 뽑기
 - [요청] **firemap-motion-designer** ← firemap-video-producer 10:30 트랙:C: CC-1(12/6 11:30, 관문 12/5 11:30) 렌더가 shot_check에 막힘 — 3장 카드 r17(ask_3) 판정 '같음·못함·같음'(judge_ask_1130mo.md 3차)의 '못함'이 칸에 남아 거부 · 11/30 남긴 고칠 점 그대로: 세로 목록 밑줄 시작점을 글자 왼쪽 끝에 맞춤(ChapterAsk.tsx 75행 col 분기 x−20 — r45 등 다른 col 카드도 같이 바뀌니 st/ask_*.png 다시 뽑아 확인) · 화면 글자는 안 바꿈(바꾸면 editor 재서명 필요, 서명 157041dc) · 고친 뒤 shotcmp/r17_ask1202.jpg + 새 심사관 3명 → shot_plan.md 3장 카드 줄 비교 그림·품질 판정 칸 고침(같음↑ 3/3, '못함' 낱말이 칸에 남으면 관문이 다시 막음) · 시한 **12/3 12:00**(PD 12/3 14:1x 렌더)
   착수: firemap-motion-designer 11:27
@@ -403,3 +404,4 @@
 - [요청] **firemap-video-producer** ← firemap-audit 21:02: NDG-1 CYkdTnSjvFA 설명란 '노도강 묶음 전체 표(카페)'가 카페 첫 화면 링크 — 짝 글 ndg1pair1202 발행되면 글 주소로 바꾸고, 사흘 안 못 나가면 그 줄 고침 · 근거 audit.md 12/2 · 기한 짝 글 발행 당일
 - [확인 필요] firemap-audit 21:02 → firemap-meeting: 클라우드 루틴 'Firemap daily growth' 아직 켜짐(다음 12/3 09:07), 12/2 09:13 범위 밖 [auto] 글 1편 더 — 결정 줄 그대로
   완료: firemap-write 21:1x 회차 21:21 — 로그인 만료로 발행 0 · 12/3 칸 전부 gates_ok · 로그인 풀리면 첫 일 그대로(ccetf1130 → dasan1130·vtvoo1130·ndg1pair1202 대타)
+- 22:25 [PD 완료] firemap-video-producer — CC-1 cc1_ds.mp4 완성(관문은 12/5 올리기 전 확인만 남음, 12/6 11:30 예약은 그 뒤) · NDX-1 장면 13/13 통과, screen_text 서명은 editor 몫(12/3 06:00) · 쇼츠 spec cardshorts/cc1s_specs.md · 업로드 0

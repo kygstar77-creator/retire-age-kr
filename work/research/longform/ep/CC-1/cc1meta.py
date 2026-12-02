@@ -67,7 +67,7 @@ m.update({
     'chapters_note': f'video/cc1.json 장 카드 시작 프레임(11/28 PD cc1meta.py) — props 길이 {round(a / fps, 1)}초',
     'voice': f"Chirp 3 HD Charon {V.get('speakingRate')} · {V.get('done')}줄 · {V.get('seconds')}초",
     'missing': V.get('missing', 0),
-    'publishAt': '2026-11-30T11:30:00+09:00', 'privacy': 'private', 'privacy_note': '예약 공개(private+publishAt) — 정해진 시각에 공개로 바뀜',
+    'publishAt': '2026-12-06T11:30:00+09:00', 'privacy': 'private', 'privacy_note': '예약 공개(private+publishAt) — 정해진 시각에 공개로 바뀜',
     'paid': False, 'coupang': None, 'synthetic': True, 'veo': False,
     'synthetic_note': 'AI 음성 내레이션 → containsSyntheticMedia True. AI 생성 그림 없음(판은 calc 값으로 그림, 실사는 Pexels)',
     'answers': {
@@ -78,7 +78,7 @@ m.update({
         'q5_사람의몫': "예 — '분배금을 2.7배 받고도 1년 남은 돈은 적었다'·'끝날로 잡은 날이 마침 1년 중 가장 낮던 날'·'다시 넣은 쪽이 오히려 덜 남은 해도 있었다'는 원자료로 갈라 낸 우리 판단."},
     'endscreen': {'how': 'Studio 최종 화면 — 업로드 뒤', 'status': '미정 — link-plan-1125.md 짝 표대로(채팅 세션 몫)'},
     'made_by': 'firemap-video-producer', 'made_at': '2026-11-28',
-    'video': os.path.join(VID, 'out', 'cc1_dsl1128.mp4').replace('\\', '/'),
+    'video': os.path.join(VID, 'out', 'cc1_ds.mp4').replace('\\', '/'),
     'click_ok': [],
     'todo': '11/28 02:4x PD: meta 첫 판 — 남은 것 visual 장 카드 7장 다시 만들기(shot_check 못함 7·파일 8, 11/28 12:00) → editor screen_text 재서명 → cc1props → 3토막 통렌더 → screen·bgcheck·눈 검사·scorecard·bench → cafe_url → gate·예약 11/30 11:30(관문 11/29 11:30) · 재생목록(배당) 공개 뒤'})
 json.dump(m, open(MP, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

@@ -1629,11 +1629,11 @@
     {
      "text": "이번에 센 두 기간 모두 남은 돈은 일반형이 많았어요.",
      "audio": "audio/cc-1/333e1fc99cb7fb72.wav",
-     "frames": 98,
+     "frames": 104,
      "cap": null
     }
    ],
-   "frames": 191,
+   "frames": 197,
    "data": {
     "pic": "bg/cc1/board/cc1_summary.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -1849,7 +1849,7 @@
   "dark": [
    [
     0,
-    16458
+    16464
    ]
   ],
   "hide": [

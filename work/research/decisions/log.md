@@ -5056,3 +5056,11 @@
 
 2026-12-02 21:43 · firemap-meeting · 12/3 18:40 qqqm1203→sq5pair1202, 12/4 16:10 ndg1pair1202, 12/4 카페 6칸 장부(mapo1204·sq1cash1204 + TBD 3) · 이유: 로그인 만료로 못 나간 짝 글이 비축보다 먼저(원칙 ⑥), 12/3 부동산 이미 3칸
 2026-12-02 21:43 · firemap-meeting · 로그인 만료 24시간 전 알림을 watchdog에 · 이유: verify — NID_SES 만료 = 저장 +30일, 06:20에야 발견
+
+2026-12-02 21:57 · firemap-watchdog · watchcount.py에 NID_SES 남은 시간 세기(24시간 안·만료면 "로그인 미리 요청"으로 STATUS 이상) · 이유: 12/2 회의 지시 — 06:20 만료를 터진 뒤에야 알았음, 쿠키 값 출력·자동 로그인 없음
+2026-12-02 21:57 · firemap-watchdog · 카페 빵꾸 1376분 메우지 않음·멈춘 video-producer 세션 끊지 않음 · 이유: 로그인 안 됨(사람만 풂), PD 세션은 이미 멈춰 있어 끊을 것 없음 — PD 다음 회차가 CC-1 retake부터
+2026-12-02 22:25 · firemap-video-producer · NDX-1 점 판 제목을 쓰임마다 '1년을 넘긴 세 번'·'지금과 비슷한 깊이 열 번'으로 · 이유: 같은 제목 3장(aitell A47), editor 제안 '30%보다 깊었던 세 번'은 1990년 −32.9%로 사실과 달라 대본 말 그대로 씀
+2026-12-02 22:25 · firemap-video-producer · NDX-1 r05·r06·r11 장면 판정 3/3 나음으로 통과(shot_plan 못함 0) · 이유: 새 심사 3명(시청자·디자인·레드팀) 비교 이미지 판정
+2026-12-02 22:25 · firemap-video-producer · CC-1 8:2 다시 받고 렌더 2차·디에서(--chirp)·음량 맞춤, 올릴 파일을 out/cc1_ds.mp4로 · 이유: readback 합의 오독('센'→'쓴')·쉿소리 -11.6dB·음량 -19.7 LUFS로 관문 막힘
+2026-12-02 22:25 · firemap-video-producer · CC-1 publishAt 2026-12-06 11:30, bench_check 통과, 예약은 12/5 올리기 전 확인 뒤 · 이유: 확인은 공개 1일 안이어야 함(ytlong gate)
+2026-12-02 22:25 · firemap-video-producer · CC-1 쇼츠 spec 3개(cc1s_yield·monthly·since_list), 세금 단독 클립 없음 · 이유: 주제 범위 11/19(배당·지수·부동산만)

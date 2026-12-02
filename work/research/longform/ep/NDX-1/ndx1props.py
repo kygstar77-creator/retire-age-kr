@@ -106,7 +106,9 @@ def dots(use, idx):
         MISSING.append('점 그림 motion_preview/ndx1_dots.json (motion, 12/2 18:00)')
         return S('mo', idx, part='deals', p={}, title='', sub=None, source='', chapter='')
     p = json.loads(json.dumps(DOTS['data'])); p.update(DOTS.get('uses', {}).get(use, {}))
-    s = S('mo', idx, part='deals', p=p, title=DOTS['title'], sub=None, source=DOTS['source'], chapter=DOTS['chapter'])
+    # 판 제목 쓰임마다(editor 12/2 15:12 반려: 같은 제목 3장 = aitell A47) — 말은 대본 68·108행 그대로
+    t = {'three': '1년을 넘긴 세 번', 'now': '지금과 비슷한 깊이 열 번'}.get(use, DOTS['title'])
+    s = S('mo', idx, part='deals', p=p, title=t, sub=None, source=DOTS['source'], chapter=DOTS['chapter'])
     p['end'] = s['frames']
     return s
 

@@ -1,0 +1,12 @@
+{
+ "type": "chart",
+ "source": "국토교통부 아파트 매매 실거래 API(서울 송파구 11710, 헬리오시티 aptSeq 11710-8865) 2025.7~11월 vs 2026.7~11월 계약 평형별 중간값(calc_out_1202.txt, 12/2 받음)",
+ "made_at": "2026-12-02",
+ "by": "research/helio1203/mkimg.py",
+ "out": "img/00.png",
+ "topic": "헬리오시티 실거래가",
+ "num": "+16% / +3% / +1%",
+ "topic_px": 58,
+ "num_px": 44,
+ "follows": "경쟁 5 ilovelsj_/224495551972 표·차트 · 3 wutjsdkenl/224499053044 표 이미지 · 2 money_download/224497213460 차트"
+}

@@ -5540,9 +5540,9 @@
    "kind": "cafe",
    "item": "helio1203",
    "owner": "firemap-write",
-   "gates_ok": null,
+   "gates_ok": "2026-12-02 10:59",
    "published": null,
-   "note": "firemap-write 2026-12-01 23:16 배정(통계): 헬리오시티 실거래가 1년 평형별 흐름(부동산 2칸째, form 4) · kwvol 송파헬리오시티 45,840·헬리오시티 34,640(목동아파트 11,000·수원 5,690·판교 5,200보다 큼) · 같은 축 중앙(textrule 12/1 12:34, 카페 129편 하루당 조회) 종목·지수 1.0·배당 0.6·부동산 0.6 · 10/21 h1helio1021(직거래)와 다른 각도, 같은 날 22:40 강남 34평(강남구)과 구 다름 · 자료 국토부 실거래 · 관문 기한 10:10 | firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 부동산 2칸째, 관문 기한 10:10"
+   "note": "firemap-write 2026-12-01 23:16 배정(통계): 헬리오시티 실거래가 1년 평형별 흐름(부동산 2칸째, form 4) · kwvol 송파헬리오시티 45,840·헬리오시티 34,640(목동아파트 11,000·수원 5,690·판교 5,200보다 큼) · 같은 축 중앙(textrule 12/1 12:34, 카페 129편 하루당 조회) 종목·지수 1.0·배당 0.6·부동산 0.6 · 10/21 h1helio1021(직거래)와 다른 각도, 같은 날 22:40 강남 34평(강남구)과 구 다름 · 자료 국토부 실거래 · 관문 기한 10:10 | firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 부동산 2칸째, 관문 기한 10:10 | write-b 2026-12-02 10:43 착수(write 묶음 폴더 비어 있음 확인 — 겹침 막으려고 잡음): 국토부 송파 실거래로 헬리오시티 평형별 1년 | firemap-write-b 2026-12-02 10:59 지음: 국토부 송파 2021-01~2026-11 받음, 1,337건 · 39㎡ +16% vs 84㎡ +1%(7~11월끼리) · bench 6편·compare·research strict·prepublish·readcheck 0·aitell 5.7·frame·cafe3·selfcheck 사실 0·교차검증(제미나이 사실 1 반영·말투 14 중 11)·이해 시험 2회 6명 통과·editgate auto 10:57 966a0af0 · 발행 회차 write 15:10은 국토부 2026-06~11 다시 받아 calc.py 재실행, 숫자 바뀌면 고치고 재서명"
   },
   {
    "at": "2026-12-03 18:40",
@@ -5567,9 +5567,9 @@
    "kind": "cafe",
    "item": "h6sgn1203",
    "owner": "firemap-write-b",
-   "gates_ok": null,
+   "gates_ok": "2026-12-02 10:43",
    "published": null,
-   "note": "firemap-meeting 2026-12-01 21:5x 배정: yt_pair h6s_gangnam(WgFH4aUwTHk, 12/3 19:20) 짝 글 — write 12:32 묶음 완성, 발행 날 국토부 다시 받기"
+   "note": "firemap-meeting 2026-12-01 21:5x 배정: yt_pair h6s_gangnam(WgFH4aUwTHk, 12/3 19:20) 짝 글 — write 12:32 묶음 완성, 발행 날 국토부 다시 받기 | write-b 2026-12-02 10:43: 쓰기 관문 확인 — editgate check 통과(auto 12/1 12:32 해시 일치)·cover 통과·readcheck 0·research_check []·bench []·understand 판정 통과 → gates_ok. 남은 것=발행 날 올리기 전 확인(국토부 강남구 다시 받기·쇼츠 WgFH4aUwTHk 19:20 공개 oEmbed 200, 원문 주소 3개 다시 열기)"
   },
   {
    "at": "2026-12-04 11:30",

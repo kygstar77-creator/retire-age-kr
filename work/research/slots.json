@@ -5611,6 +5611,15 @@
    "owner": "firemap-video-producer",
    "gates_ok": null,
    "note": "PD 2026-11-28 06:25: NDX-1이 12/4에 안 나가면 sq1s_cash(sq1s_specs.md #3) 대신 · 관문 기한 12/6 07:20 · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)"
+  },
+  {
+   "at": "2026-12-10 11:30",
+   "kind": "long",
+   "item": "SN-1(지수 — S&P500 vs 나스닥100, 아무 달에 사서 10년 묻었다면 · 1985년부터 374번, ep/SN-1)",
+   "ep": "longform/ep/SN-1",
+   "owner": "firemap-youtube-loop",
+   "gates_ok": null,
+   "note": "youtube-loop 2026-12-02: 근거 longform/loop/slot1210_compare.md · 실패 신호 12/7 NDX-1 72시간 미달이면 바꿈"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

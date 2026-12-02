@@ -1,0 +1,268 @@
+{
+ "date": "2026-12-03",
+ "made": "2026-12-03T04:51+09:00",
+ "seeds": [
+  [
+   "배당",
+   "배당"
+  ],
+  [
+   "지수",
+   "지수투자"
+  ],
+  [
+   "부동산",
+   "부동산"
+  ]
+ ],
+ "info": {
+  "related_n": 1200,
+  "hints": [
+   "배당",
+   "지수투자",
+   "부동산"
+  ],
+  "kei_competition": "plAvgDepth(검색광고)",
+  "trend": "꺼짐 — NAVER API HUB 키 없음(naver_apihub.txt)",
+  "season_events": [
+   "종합부동산세 납부 2026-12-01",
+   "2026년 세제개편안 국회 심사 2026-09-03",
+   "한국부동산원 주간 아파트 가격동향 2026-12-03",
+   "SCHD 4분기 배당락일 2026-12-09",
+   "코스피200 정기변경 2026-12-11",
+   "연금저축·IRP 당해분 납입 마감 2026-12-31"
+  ],
+  "popular_n": 50,
+  "outlier_n": 13
+ },
+ "llm_calls": [
+  [
+   "titles",
+   "codex",
+   32
+  ]
+ ],
+ "sec": 46,
+ "candidates": {
+  "related": 20,
+  "kei": 19,
+  "trend": 0,
+  "season": 6,
+  "popular": 0,
+  "outlier": 8
+ },
+ "posterior": "cafe: 잰 편 0개, 기준 191개 log 중앙값 2.08, 사전 평균 0.998 분산 0.2699",
+ "items": [
+  {
+   "term": "주간 아파트값",
+   "scope": "부동산",
+   "score": 9,
+   "vol": 10,
+   "why": "한국부동산원 주간 아파트 가격동향 2026-12-03(남은 0일, lead 14) · 매주 목요일 14시 공표(머니투데이방송 2026-07-02 보도)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": 0.99,
+     "kei": 0.933,
+     "season": 1.771,
+     "outlier": 1.441
+    },
+    "scope": {
+     "부동산": 1.513,
+     "지수": 1.372,
+     "배당": 0.532
+    }
+   },
+   "item": "tf1203-1",
+   "board": "부동산",
+   "slot_hint": "2026-12-04 07",
+   "argv": [
+    "--topic",
+    "주간 아파트값",
+    "--item",
+    "tf1203-1",
+    "--query",
+    "주간 아파트값",
+    "--board",
+    "부동산",
+    "--slot",
+    "2026-12-04 07"
+   ]
+  },
+  {
+   "term": "배당금 ETF 파이어족",
+   "scope": "배당",
+   "score": 29.81,
+   "vol": 10,
+   "why": "아웃라이어 29.81배 「3억 배당금 ETF면 파이어족이 가능할까? ㄴㄴ 5억은 필요하다던데」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": 0.813,
+     "kei": 0.553,
+     "season": 0.849,
+     "outlier": 1.722
+    },
+    "scope": {
+     "지수": 1.094,
+     "배당": 2.081
+    }
+   },
+   "item": "tf1203-2",
+   "board": "배당주",
+   "slot_hint": "2026-12-04 10",
+   "argv": [
+    "--topic",
+    "배당금 ETF 파이어족",
+    "--item",
+    "tf1203-2",
+    "--query",
+    "배당금 ETF 파이어족",
+    "--board",
+    "배당주",
+    "--slot",
+    "2026-12-04 10"
+   ]
+  },
+  {
+   "term": "아파트값 동향",
+   "scope": "부동산",
+   "score": 8,
+   "vol": 15,
+   "why": "한국부동산원 주간 아파트 가격동향 2026-12-03(남은 0일, lead 14) · 매주 목요일 14시 공표(머니투데이방송 2026-07-02 보도)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": 0.136,
+     "kei": 1.332,
+     "season": 1.721,
+     "outlier": 0.95
+    },
+    "scope": {
+     "부동산": 1.045,
+     "지수": -0.315,
+     "배당": 0.992
+    }
+   },
+   "item": "tf1203-3",
+   "board": "부동산",
+   "slot_hint": "2026-12-04 12",
+   "argv": [
+    "--topic",
+    "아파트값 동향",
+    "--item",
+    "tf1203-3",
+    "--query",
+    "아파트값 동향",
+    "--board",
+    "부동산",
+    "--slot",
+    "2026-12-04 12"
+   ]
+  },
+  {
+   "term": "SCHD",
+   "scope": "배당",
+   "score": 7,
+   "vol": 49400,
+   "why": "SCHD 4분기 배당락일 2026-12-09(남은 6일, lead 10) · calendar.json · 공고 운용사 발표(미국 날짜)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": 1.22,
+     "kei": 1.63,
+     "season": 1.709,
+     "outlier": 0.428
+    },
+    "scope": {
+     "지수": 0.32,
+     "배당": 1.002
+    }
+   },
+   "item": "tf1203-4",
+   "board": "ETF",
+   "slot_hint": "2026-12-04 16",
+   "argv": [
+    "--topic",
+    "SCHD",
+    "--item",
+    "tf1203-4",
+    "--query",
+    "SCHD",
+    "--board",
+    "ETF",
+    "--slot",
+    "2026-12-04 16"
+   ]
+  },
+  {
+   "term": "지수투자",
+   "scope": "지수",
+   "score": 832050.0,
+   "vol": 1290,
+   "why": "KEI 832,050 = 검색 1,290² ÷ 광고 깊이 2",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": 1.468,
+     "kei": 2.441,
+     "season": 2.19,
+     "outlier": 0.464
+    },
+    "scope": {
+     "부동산": 0.941,
+     "지수": 1.689,
+     "배당": 0.459
+    }
+   },
+   "item": "tf1203-5",
+   "board": null,
+   "slot_hint": "2026-12-04 18",
+   "argv": [
+    "--topic",
+    "지수투자",
+    "--item",
+    "tf1203-5",
+    "--query",
+    "지수투자",
+    "--slot",
+    "2026-12-04 18"
+   ]
+  },
+  {
+   "term": "SCHD 월급 배당률",
+   "scope": "배당",
+   "score": 20.75,
+   "vol": 10,
+   "why": "아웃라이어 20.75배 「“SCHD가 월급 된다”…배당률 2.9%, 직접 계산해 보니」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": 1.461,
+     "kei": 1.361,
+     "season": 0.947,
+     "outlier": 1.893
+    },
+    "scope": {
+     "지수": 1.084,
+     "배당": 1.363
+    }
+   },
+   "item": "tf1203-6",
+   "board": "ETF",
+   "slot_hint": "2026-12-04 22",
+   "argv": [
+    "--topic",
+    "SCHD 월급 배당률",
+    "--item",
+    "tf1203-6",
+    "--query",
+    "SCHD 월급 배당률",
+    "--board",
+    "ETF",
+    "--slot",
+    "2026-12-04 22"
+   ]
+  }
+ ]
+}

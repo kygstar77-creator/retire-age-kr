@@ -1,0 +1,21 @@
+{"date": "2026-12-03", "term": "코스피 전망 지지선", "scope": "지수", "signal": "outlier", "medium": "yt"}
+{"date": "2026-12-03", "term": "배당금높은주식", "scope": "배당", "signal": "kei", "medium": "yt"}
+{"date": "2026-12-03", "term": "코스피200 정기변경", "scope": "지수", "signal": "season", "medium": "yt"}
+{"date": "2026-12-03", "term": "SCHD", "scope": "배당", "signal": "season", "medium": "yt"}
+{"date": "2026-12-03", "term": "미국배당다우존스", "scope": "배당", "signal": "season", "medium": "yt"}
+{"date": "2026-12-03", "term": "배당금 ETF 파이어족", "scope": "배당", "signal": "outlier", "medium": "yt"}
+{"date": "2026-12-03", "term": "나스닥 QQQ QLD TQQQ 백테스트", "scope": "지수", "signal": "outlier", "medium": "yt"}
+{"date": "2026-12-03", "term": "배당주", "scope": "배당", "signal": "related", "medium": "yt"}
+{"date": "2026-12-03", "term": "나스닥 레버리지 ETF 장기투자", "scope": "지수", "signal": "outlier", "medium": "yt"}
+{"date": "2026-12-03", "term": "주간 아파트값", "scope": "부동산", "signal": "season", "item": "tf1203-1", "medium": "cafe"}
+{"date": "2026-12-03", "term": "배당금 ETF 파이어족", "scope": "배당", "signal": "outlier", "item": "tf1203-2", "medium": "cafe"}
+{"date": "2026-12-03", "term": "아파트값 동향", "scope": "부동산", "signal": "season", "item": "tf1203-3", "medium": "cafe"}
+{"date": "2026-12-03", "term": "SCHD", "scope": "배당", "signal": "season", "item": "tf1203-4", "medium": "cafe"}
+{"date": "2026-12-03", "term": "지수투자", "scope": "지수", "signal": "kei", "item": "tf1203-5", "medium": "cafe"}
+{"date": "2026-12-03", "term": "SCHD 월급 배당률", "scope": "배당", "signal": "outlier", "item": "tf1203-6", "medium": "cafe"}
+{"date": "2026-12-03", "term": "코스피200 정기변경", "scope": "지수", "signal": "season", "medium": "blog"}
+{"date": "2026-12-03", "term": "코스피 전망 지지선", "scope": "지수", "signal": "outlier", "medium": "blog"}
+{"date": "2026-12-03", "term": "배당금높은주식", "scope": "배당", "signal": "kei", "medium": "blog"}
+{"date": "2026-12-03", "term": "부동산실거래가조회", "scope": "부동산", "signal": "related", "medium": "blog"}
+{"date": "2026-12-03", "term": "실거래가조회", "scope": "부동산", "signal": "kei", "medium": "blog"}
+{"date": "2026-12-03", "term": "지수투자", "scope": "지수", "signal": "related", "medium": "blog"}

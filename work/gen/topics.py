@@ -21,11 +21,7 @@ DAYS = 30
 MIN_SEC = 240        # 롱폼만(쇼츠 3분 이하 빼고 4분 이상)
 STRONG_X = 10.0      # 보고서 ④: 조회÷구독 10배 이상
 KEEP_PER_QUERY = 5   # 검색어마다 큐에 넣는 수(배수 순)
-QUERIES = [          # (범위, 검색어) — 범위 밖 검색어는 넣지 않는다
-    ('배당', '배당 ETF'), ('배당', '월배당 ETF'), ('배당', 'SCHD'),
-    ('지수', 'S&P500 ETF'), ('지수', '나스닥100 ETF'), ('지수', '코스피 지수'),
-    ('부동산', '아파트 실거래가'), ('부동산', '아파트 값 하락 실거래'), ('부동산', '서울 아파트 매매'),
-]
+QUERIES = __import__('topicfind').yt_queries()   # (범위, 검색어) — 12/3부터 손 목록 대신 기계가 매일 고른다(work/gen/topicfind, 손 목록 9개는 tfbuild.HAND_EXAMPLES)
 KST = datetime.timezone(datetime.timedelta(hours=9))
 QMARK = re.compile(r'[?？]|(일까|할까|을까|ㄹ까|나요|는가|인가|까요|뭘까|얼마|몇\s*[%번개억만년등위])')
 

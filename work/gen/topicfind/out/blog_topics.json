@@ -1,0 +1,757 @@
+{
+ "date": "2026-12-03",
+ "made": "2026-12-03T04:51+09:00",
+ "seeds": [
+  [
+   "배당",
+   "배당"
+  ],
+  [
+   "지수",
+   "지수투자"
+  ],
+  [
+   "부동산",
+   "부동산"
+  ]
+ ],
+ "info": {
+  "related_n": 1200,
+  "hints": [
+   "배당",
+   "지수투자",
+   "부동산"
+  ],
+  "kei_competition": "plAvgDepth(검색광고)",
+  "trend": "꺼짐 — NAVER API HUB 키 없음(naver_apihub.txt)",
+  "season_events": [
+   "종합부동산세 납부 2026-12-01",
+   "2026년 세제개편안 국회 심사 2026-09-03",
+   "한국부동산원 주간 아파트 가격동향 2026-12-03",
+   "SCHD 4분기 배당락일 2026-12-09",
+   "코스피200 정기변경 2026-12-11",
+   "연금저축·IRP 당해분 납입 마감 2026-12-31"
+  ],
+  "popular_n": 50,
+  "outlier_n": 13
+ },
+ "llm_calls": [
+  [
+   "titles",
+   "codex",
+   32
+  ]
+ ],
+ "sec": 46,
+ "candidates": {
+  "related": 20,
+  "kei": 19,
+  "trend": 0,
+  "season": 6,
+  "popular": 0,
+  "outlier": 8
+ },
+ "posterior": "기준 조회가 2개 미만 — 모두 같은 분포(무작위 뽑기)",
+ "items": [
+  {
+   "term": "코스피200 정기변경",
+   "scope": "지수",
+   "score": 4,
+   "vol": 120,
+   "why": "코스피200 정기변경 2026-12-11(남은 8일, lead 14) · 한국거래소 — 6·12월 선물옵션 만기(둘째 목요일) 다음 날 적용(비즈워치 2026-11-17 보도)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": 1.019,
+     "kei": 0.093,
+     "season": 1.408,
+     "outlier": 0.202
+    },
+    "scope": {
+     "부동산": -1.746,
+     "지수": 1.382,
+     "배당": 0.488
+    }
+   },
+   "rank": 1
+  },
+  {
+   "term": "코스피 전망 지지선",
+   "scope": "지수",
+   "score": 102.43,
+   "vol": 10,
+   "why": "아웃라이어 102.43배 「이광수 코스피 전망 \"지지선 다 깨졌다\"… 4,800선 내 주식, 지금 」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": 1.117,
+     "kei": 0.639,
+     "season": -1.313,
+     "outlier": 1.245
+    },
+    "scope": {
+     "지수": 0.642,
+     "배당": -0.211
+    }
+   },
+   "rank": 2
+  },
+  {
+   "term": "배당금높은주식",
+   "scope": "배당",
+   "score": 8742250.0,
+   "vol": 9350,
+   "why": "KEI 8,742,250 = 검색 9,350² ÷ 광고 깊이 10",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": -0.51,
+     "kei": 1.057,
+     "season": 0.174,
+     "outlier": 0.732
+    },
+    "scope": {
+     "부동산": -0.525,
+     "지수": 0.06,
+     "배당": 0.446
+    }
+   },
+   "rank": 3
+  },
+  {
+   "term": "부동산실거래가조회",
+   "scope": "부동산",
+   "score": 60500,
+   "vol": 60500,
+   "why": "월 검색 60,500(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 1.868,
+     "kei": -0.227,
+     "season": -0.082,
+     "outlier": -1.219
+    },
+    "scope": {
+     "부동산": 0.465,
+     "지수": -0.455,
+     "배당": -0.82
+    }
+   },
+   "rank": 4
+  },
+  {
+   "term": "실거래가조회",
+   "scope": "부동산",
+   "score": 306030000.0,
+   "vol": 30300,
+   "why": "KEI 306,030,000 = 검색 30,300² ÷ 광고 깊이 3",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": -1.249,
+     "kei": 1.114,
+     "season": -0.268,
+     "outlier": 1.086
+    },
+    "scope": {
+     "부동산": 0.696,
+     "지수": -0.887,
+     "배당": -0.006
+    }
+   },
+   "rank": 5
+  },
+  {
+   "term": "지수투자",
+   "scope": "지수",
+   "score": 1290,
+   "vol": 1290,
+   "why": "월 검색 1,290(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 0.093,
+     "kei": -1.354,
+     "season": -1.292,
+     "outlier": -1.107
+    },
+    "scope": {
+     "부동산": -0.366,
+     "지수": 0.107,
+     "배당": -0.614
+    }
+   },
+   "rank": 6
+  },
+  {
+   "term": "배당주",
+   "scope": "배당",
+   "score": 5240,
+   "vol": 5240,
+   "why": "월 검색 5,240(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 0.82,
+     "kei": 0.16,
+     "season": 0.464,
+     "outlier": 0.08
+    },
+    "scope": {
+     "부동산": -2.149,
+     "배당": 0.862
+    }
+   },
+   "rank": 7
+  },
+  {
+   "term": "SCHD",
+   "scope": "배당",
+   "score": 7,
+   "vol": 49400,
+   "why": "SCHD 4분기 배당락일 2026-12-09(남은 6일, lead 10) · calendar.json · 공고 운용사 발표(미국 날짜)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": -1.02,
+     "kei": 0.289,
+     "season": 1.033,
+     "outlier": -1.502
+    },
+    "scope": {
+     "부동산": -1.129,
+     "배당": 0.328
+    }
+   },
+   "rank": 8
+  },
+  {
+   "term": "고배당ETF",
+   "scope": "배당",
+   "score": 3290,
+   "vol": 3290,
+   "why": "월 검색 3,290(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 1.927,
+     "kei": -0.8,
+     "season": -1.965,
+     "outlier": 1.019
+    },
+    "scope": {
+     "부동산": -0.489,
+     "배당": 1.435
+    }
+   },
+   "rank": 9
+  },
+  {
+   "term": "아파트실거래가",
+   "scope": "부동산",
+   "score": 43400,
+   "vol": 43400,
+   "why": "월 검색 43,400(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 1.04,
+     "kei": -0.382,
+     "season": -0.442,
+     "outlier": 1.002
+    },
+    "scope": {
+     "부동산": -0.213,
+     "배당": -1.346
+    }
+   },
+   "rank": 10
+  },
+  {
+   "term": "나스닥 QQQ QLD TQQQ 백테스트",
+   "scope": "지수",
+   "score": 52.44,
+   "vol": 10,
+   "why": "아웃라이어 52.44배 「나스닥 폭락.. | QQQ·QLD·TQQQ, 과거 −20% 하락 뒤 성적」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": -1.264,
+     "kei": -0.381,
+     "season": -0.716,
+     "outlier": -0.175
+    },
+    "scope": {
+     "지수": 0.382,
+     "배당": -0.63
+    }
+   },
+   "rank": 11
+  },
+  {
+   "term": "배당ETF",
+   "scope": "배당",
+   "score": 1224612.5,
+   "vol": 3130,
+   "why": "KEI 1,224,612 = 검색 3,130² ÷ 광고 깊이 8",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": -1.016,
+     "kei": 1.581,
+     "season": 0.993,
+     "outlier": -0.857
+    },
+    "scope": {
+     "부동산": -0.854,
+     "배당": 0.311
+    }
+   },
+   "rank": 12
+  },
+  {
+   "term": "미국배당다우존스",
+   "scope": "배당",
+   "score": 5,
+   "vol": 4160,
+   "why": "SCHD 4분기 배당락일 2026-12-09(남은 6일, lead 10) · calendar.json · 공고 운용사 발표(미국 날짜)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": 0.513,
+     "kei": -1.264,
+     "season": 0.921,
+     "outlier": -0.074
+    },
+    "scope": {
+     "부동산": -0.738,
+     "배당": -0.257
+    }
+   },
+   "rank": 13
+  },
+  {
+   "term": "실거래가",
+   "scope": "부동산",
+   "score": 5387560.0,
+   "vol": 7340,
+   "why": "KEI 5,387,560 = 검색 7,340² ÷ 광고 깊이 10",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": -1.187,
+     "kei": 1.355,
+     "season": 0.072,
+     "outlier": 0.696
+    },
+    "scope": {
+     "부동산": -0.077,
+     "배당": -2.242
+    }
+   },
+   "rank": 14
+  },
+  {
+   "term": "주간 아파트값",
+   "scope": "부동산",
+   "score": 9,
+   "vol": 10,
+   "why": "한국부동산원 주간 아파트 가격동향 2026-12-03(남은 0일, lead 14) · 매주 목요일 14시 공표(머니투데이방송 2026-07-02 보도)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": 0.472,
+     "kei": 0.996,
+     "season": 1.584,
+     "outlier": -0.613
+    },
+    "scope": {
+     "부동산": 0.585,
+     "배당": 0.101
+    }
+   },
+   "rank": 15
+  },
+  {
+   "term": "배당금 ETF 파이어족",
+   "scope": "배당",
+   "score": 29.81,
+   "vol": 10,
+   "why": "아웃라이어 29.81배 「3억 배당금 ETF면 파이어족이 가능할까? ㄴㄴ 5억은 필요하다던데」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": -1.535,
+     "kei": 0.979,
+     "season": -1.078,
+     "outlier": 1.864
+    },
+    "scope": {
+     "지수": -0.155,
+     "배당": 0.066
+    }
+   },
+   "rank": 16
+  },
+  {
+   "term": "토지실거래가조회",
+   "scope": "부동산",
+   "score": 2330,
+   "vol": 2330,
+   "why": "월 검색 2,330(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 0.994,
+     "kei": 0.728,
+     "season": 0.004,
+     "outlier": 0.165
+    },
+    "scope": {
+     "부동산": -0.321,
+     "배당": -2.284
+    }
+   },
+   "rank": 17
+  },
+  {
+   "term": "SCHD 월급 배당률",
+   "scope": "배당",
+   "score": 20.75,
+   "vol": 10,
+   "why": "아웃라이어 20.75배 「“SCHD가 월급 된다”…배당률 2.9%, 직접 계산해 보니」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": -0.618,
+     "kei": -2.343,
+     "season": 0.091,
+     "outlier": 0.588
+    },
+    "scope": {
+     "지수": -0.95,
+     "배당": 1.631
+    }
+   },
+   "rank": 18
+  },
+  {
+   "term": "부동산실거래",
+   "scope": "부동산",
+   "score": 2190,
+   "vol": 2190,
+   "why": "월 검색 2,190(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 1.164,
+     "kei": 0.071,
+     "season": -0.229,
+     "outlier": -0.594
+    },
+    "scope": {
+     "부동산": 0.898,
+     "배당": -0.132
+    }
+   },
+   "rank": 19
+  },
+  {
+   "term": "배당",
+   "scope": "배당",
+   "score": 2690,
+   "vol": 2690,
+   "why": "월 검색 2,690(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 0.874,
+     "kei": -0.132,
+     "season": -0.902,
+     "outlier": -0.955
+    },
+    "scope": {
+     "부동산": -2.554,
+     "배당": 1.582
+    }
+   },
+   "rank": 20
+  },
+  {
+   "term": "나스닥 레버리지 ETF 장기투자",
+   "scope": "지수",
+   "score": 56.25,
+   "vol": 10,
+   "why": "아웃라이어 56.25배 「나스닥 2배, 3배 레버리지 ETF 장기투자 진짜 가능한가?」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": 0.316,
+     "kei": 0.805,
+     "season": 0.959,
+     "outlier": 1.761
+    },
+    "scope": {
+     "지수": 0.185
+    }
+   },
+   "rank": 21
+  },
+  {
+   "term": "SCHD 배당금",
+   "scope": "배당",
+   "score": 6,
+   "vol": 5020,
+   "why": "SCHD 4분기 배당락일 2026-12-09(남은 6일, lead 10) · calendar.json · 공고 운용사 발표(미국 날짜)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": -1.949,
+     "kei": -0.542,
+     "season": 0.232,
+     "outlier": -0.688
+    },
+    "scope": {
+     "부동산": -1.284,
+     "배당": 0.397
+    }
+   },
+   "rank": 22
+  },
+  {
+   "term": "미국배당ETF",
+   "scope": "배당",
+   "score": 924800.0,
+   "vol": 2720,
+   "why": "KEI 924,800 = 검색 2,720² ÷ 광고 깊이 8",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": -1.775,
+     "kei": 1.412,
+     "season": -1.217,
+     "outlier": -1.314
+    },
+    "scope": {
+     "부동산": -0.655,
+     "배당": 0.275
+    }
+   },
+   "rank": 23
+  },
+  {
+   "term": "코스피 주가전망 증시폭락",
+   "scope": "지수",
+   "score": 57.75,
+   "vol": 10,
+   "why": "아웃라이어 57.75배 「앞으로 세계 경제 ' 이렇게 ' 됩니다 ! 코스피 환율 코인 전부 맞춘 」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": -0.88,
+     "kei": -0.814,
+     "season": -1.058,
+     "outlier": 0.087
+    },
+    "scope": {
+     "지수": -0.751
+    }
+   },
+   "rank": 24
+  },
+  {
+   "term": "주택실거래가조회",
+   "scope": "부동산",
+   "score": 1080,
+   "vol": 1080,
+   "why": "월 검색 1,080(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 0.34,
+     "kei": -1.481,
+     "season": -0.295,
+     "outlier": -0.183
+    },
+    "scope": {
+     "부동산": -0.211,
+     "배당": -0.502
+    }
+   },
+   "rank": 25
+  },
+  {
+   "term": "고배당주",
+   "scope": "배당",
+   "score": 888040.0,
+   "vol": 2980,
+   "why": "KEI 888,040 = 검색 2,980² ÷ 광고 깊이 10",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": -0.107,
+     "kei": 0.164,
+     "season": -0.889,
+     "outlier": -1.56
+    },
+    "scope": {
+     "배당": -1.032
+    }
+   },
+   "rank": 26
+  },
+  {
+   "term": "월배당ETF",
+   "scope": "배당",
+   "score": 762612.5,
+   "vol": 2470,
+   "why": "KEI 762,612 = 검색 2,470² ÷ 광고 깊이 8",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": 0.507,
+     "kei": 0.936,
+     "season": 0.12,
+     "outlier": -1.187
+    },
+    "scope": {
+     "배당": -1.873
+    }
+   },
+   "rank": 27
+  },
+  {
+   "term": "아파트값 동향",
+   "scope": "부동산",
+   "score": 8,
+   "vol": 15,
+   "why": "한국부동산원 주간 아파트 가격동향 2026-12-03(남은 0일, lead 14) · 매주 목요일 14시 공표(머니투데이방송 2026-07-02 보도)",
+   "signal": "season",
+   "thompson": {
+    "signal": {
+     "related": -1.617,
+     "kei": -0.697,
+     "season": 0.348,
+     "outlier": -0.723
+    },
+    "scope": {
+     "부동산": 0.112
+    }
+   },
+   "rank": 28
+  },
+  {
+   "term": "배당금계산기",
+   "scope": "배당",
+   "score": 1440,
+   "vol": 1440,
+   "why": "월 검색 1,440(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 0.947,
+     "kei": -1.385,
+     "outlier": -1.138
+    },
+    "scope": {
+     "배당": 0.762
+    }
+   },
+   "rank": 29
+  },
+  {
+   "term": "미국배당주",
+   "scope": "배당",
+   "score": 264228.5714285714,
+   "vol": 1360,
+   "why": "KEI 264,229 = 검색 1,360² ÷ 광고 깊이 7",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": 0.147,
+     "kei": 0.406,
+     "outlier": -1.289
+    },
+    "scope": {
+     "배당": 0.632
+    }
+   },
+   "rank": 30
+  },
+  {
+   "term": "S&P500 나스닥100 세금 건보료",
+   "scope": "지수",
+   "score": 23.52,
+   "vol": 10,
+   "why": "아웃라이어 23.52배 「S&P500, 나스닥100 이렇게 샀다간 세금+건보료 폭탄 맞습니다 | 」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "related": 0.207,
+     "kei": -1.162,
+     "outlier": 1.083
+    },
+    "scope": {
+     "지수": 0.328
+    }
+   },
+   "rank": 31
+  },
+  {
+   "term": "미국배당주ETF",
+   "scope": "배당",
+   "score": 1370,
+   "vol": 1370,
+   "why": "월 검색 1,370(연관어, 힌트 배당,지수투자,부동산)",
+   "signal": "related",
+   "thompson": {
+    "signal": {
+     "related": 0.674,
+     "kei": -0.76,
+     "outlier": 0.115
+    },
+    "scope": {
+     "배당": 0.183
+    }
+   },
+   "rank": 32
+  },
+  {
+   "term": "미국월배당ETF",
+   "scope": "배당",
+   "score": 248512.5,
+   "vol": 1410,
+   "why": "KEI 248,512 = 검색 1,410² ÷ 광고 깊이 8",
+   "signal": "kei",
+   "thompson": {
+    "signal": {
+     "related": -1.679,
+     "kei": 1.007,
+     "outlier": -2.415
+    },
+    "scope": {
+     "배당": 0.353
+    }
+   },
+   "rank": 33
+  },
+  {
+   "term": "S&P500 대공황 신호",
+   "scope": "지수",
+   "score": 21.59,
+   "vol": 10,
+   "why": "아웃라이어 21.59배 「\"올해 번 돈 전부 날릴 위기입니다\" S&P500 대공황 신호 현금 싹 」(queue.json)",
+   "signal": "outlier",
+   "thompson": {
+    "signal": {
+     "outlier": 1.231
+    },
+    "scope": {
+     "지수": -0.699
+    }
+   },
+   "rank": 34
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-03",
+ "made": "2026-12-03T04:51+09:00",
+ "seeds": [
+  [
+   "배당",
+   "배당"
+  ],
+  [
+   "지수",
+   "지수투자"
+  ],
+  [
+   "부동산",
+   "부동산"
+  ]
+ ],
+ "info": {
+  "related_n": 1200,
+  "hints": [
+   "배당",
+   "지수투자",
+   "부동산"
+  ],
+  "kei_competition": "plAvgDepth(검색광고)",
+  "trend": "꺼짐 — NAVER API HUB 키 없음(naver_apihub.txt)",
+  "season_events": [
+   "종합부동산세 납부 2026-12-01",
+   "2026년 세제개편안 국회 심사 2026-09-03",
+   "한국부동산원 주간 아파트 가격동향 2026-12-03",
+   "SCHD 4분기 배당락일 2026-12-09",
+   "코스피200 정기변경 2026-12-11",
+   "연금저축·IRP 당해분 납입 마감 2026-12-31"
+  ],
+  "popular_n": 50,
+  "outlier_n": 13
+ },
+ "llm_calls": [
+  [
+   "titles",
+   "codex",
+   32
+  ]
+ ],
+ "sec": 46,
+ "candidates": {
+  "related": 20,
+  "kei": 19,
+  "trend": 0,
+  "season": 6,
+  "popular": 0,
+  "outlier": 8
+ },
+ "posterior": "yt: 잰 편 0개, 기준 6개 log 중앙값 6.04, 사전 평균 0.880 분산 0.0512",
+ "queries": [
+  {
+   "scope": "지수",
+   "term": "코스피 전망 지지선",
+   "signal": "outlier",
+   "vol": 10,
+   "why": "아웃라이어 102.43배 「이광수 코스피 전망 \"지지선 다 깨졌다\"… 4,800선 내 주식, 지금 」(queue.json)",
+   "thompson": {
+    "signal": {
+     "related": 0.93,
+     "kei": 0.833,
+     "season": 0.962,
+     "outlier": 1.04
+    },
+    "scope": {
+     "지수": 1.294,
+     "배당": 1.127
+    }
+   }
+  },
+  {
+   "scope": "배당",
+   "term": "배당금높은주식",
+   "signal": "kei",
+   "vol": 9350,
+   "why": "KEI 8,742,250 = 검색 9,350² ÷ 광고 깊이 10",
+   "thompson": {
+    "signal": {
+     "related": 0.948,
+     "kei": 0.953,
+     "season": 0.398,
+     "outlier": 0.768
+    },
+    "scope": {
+     "부동산": 0.754,
+     "지수": 0.562,
+     "배당": 0.88
+    }
+   }
+  },
+  {
+   "scope": "지수",
+   "term": "코스피200 정기변경",
+   "signal": "season",
+   "vol": 120,
+   "why": "코스피200 정기변경 2026-12-11(남은 8일, lead 14) · 한국거래소 — 6·12월 선물옵션 만기(둘째 목요일) 다음 날 적용(비즈워치 2026-11-17 보도)",
+   "thompson": {
+    "signal": {
+     "related": 0.686,
+     "kei": 0.608,
+     "season": 0.777,
+     "outlier": 0.56
+    },
+    "scope": {
+     "부동산": 0.829,
+     "지수": 1.255,
+     "배당": 0.964
+    }
+   }
+  },
+  {
+   "scope": "배당",
+   "term": "SCHD",
+   "signal": "season",
+   "vol": 49400,
+   "why": "SCHD 4분기 배당락일 2026-12-09(남은 6일, lead 10) · calendar.json · 공고 운용사 발표(미국 날짜)",
+   "thompson": {
+    "signal": {
+     "related": 0.194,
+     "kei": 1.049,
+     "season": 1.345,
+     "outlier": 0.885
+    },
+    "scope": {
+     "부동산": 0.703,
+     "배당": 0.95
+    }
+   }
+  },
+  {
+   "scope": "배당",
+   "term": "미국배당다우존스",
+   "signal": "season",
+   "vol": 4160,
+   "why": "SCHD 4분기 배당락일 2026-12-09(남은 6일, lead 10) · calendar.json · 공고 운용사 발표(미국 날짜)",
+   "thompson": {
+    "signal": {
+     "related": 0.927,
+     "kei": 0.714,
+     "season": 1.22,
+     "outlier": 0.51
+    },
+    "scope": {
+     "부동산": 0.78,
+     "배당": 0.937
+    }
+   }
+  },
+  {
+   "scope": "배당",
+   "term": "배당금 ETF 파이어족",
+   "signal": "outlier",
+   "vol": 10,
+   "why": "아웃라이어 29.81배 「3억 배당금 ETF면 파이어족이 가능할까? ㄴㄴ 5억은 필요하다던데」(queue.json)",
+   "thompson": {
+    "signal": {
+     "related": 0.781,
+     "kei": 0.926,
+     "season": 0.85,
+     "outlier": 0.975
+    },
+    "scope": {
+     "지수": 0.818,
+     "배당": 0.999
+    }
+   }
+  },
+  {
+   "scope": "지수",
+   "term": "나스닥 QQQ QLD TQQQ 백테스트",
+   "signal": "outlier",
+   "vol": 10,
+   "why": "아웃라이어 52.44배 「나스닥 폭락.. | QQQ·QLD·TQQQ, 과거 −20% 하락 뒤 성적」(queue.json)",
+   "thompson": {
+    "signal": {
+     "related": 0.842,
+     "kei": 0.494,
+     "season": 0.413,
+     "outlier": 0.993
+    },
+    "scope": {
+     "지수": 1.25,
+     "배당": 1.071
+    }
+   }
+  },
+  {
+   "scope": "배당",
+   "term": "배당주",
+   "signal": "related",
+   "vol": 5240,
+   "why": "월 검색 5,240(연관어, 힌트 배당,지수투자,부동산)",
+   "thompson": {
+    "signal": {
+     "related": 1.113,
+     "kei": 0.912,
+     "season": 0.896,
+     "outlier": 0.889
+    },
+    "scope": {
+     "부동산": 0.659,
+     "지수": 0.735,
+     "배당": 1.031
+    }
+   }
+  },
+  {
+   "scope": "지수",
+   "term": "나스닥 레버리지 ETF 장기투자",
+   "signal": "outlier",
+   "vol": 10,
+   "why": "아웃라이어 56.25배 「나스닥 2배, 3배 레버리지 ETF 장기투자 진짜 가능한가?」(queue.json)",
+   "thompson": {
+    "signal": {
+     "related": 1.057,
+     "kei": 0.506,
+     "season": 0.536,
+     "outlier": 1.221
+    },
+    "scope": {
+     "지수": 0.802,
+     "배당": 0.799
+    }
+   }
+  }
+ ]
+}

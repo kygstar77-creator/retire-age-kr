@@ -1,0 +1,54 @@
+{
+ "task": "topic_blog",
+ "about": "블로그 주제(out/blog_topics.json)를 낸 신호별 블로그 조회 — 글별 조회 출처 없음, record()로만",
+ "step": 0,
+ "current": null,
+ "arms": {
+  "related": {
+   "id": "related",
+   "text": "related",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "kei": {
+   "id": "kei",
+   "text": "kei",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "trend": {
+   "id": "trend",
+   "text": "trend",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "season": {
+   "id": "season",
+   "text": "season",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "popular": {
+   "id": "popular",
+   "text": "popular",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "outlier": {
+   "id": "outlier",
+   "text": "outlier",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  }
+ },
+ "candidates": [],
+ "assign": [],
+ "meta_prompts": [],
+ "updated": "2026-12-03T04:48+09:00"
+}

@@ -23,15 +23,15 @@
 
 | # | 요소 | 출처 URL | 우리 코드(파일:함수) | 자동화 여부 | 무엇을 베꼈나 | 스스로 나아지는 신호 |
 |---|---|---|---|---|---|---|
-| 1 | 제목 snippet.title | developers.google.com/youtube/v3/docs/videos · TubeBuddy Title Generator · vidIQ Title Generator | gen/yt/meta.py:gen_titles · title_problems | 자동 | LOLA(2406.02611): LLM 후보 + 밴딧. 검사는 ytlong.gate와 같은 값(100자·숫자 4개부터 막음·BANNED·aitell) + 원문에 없는 숫자 금지 | 실측 노출 클릭률(Reporting API reach) → optimize yt_title Thompson·OPRO 새 지시문 |
+| 1 | 제목 snippet.title | developers.google.com/youtube/v3/docs/videos · TubeBuddy Title Generator · vidIQ Title Generator | gen/yt/meta.py:gen_titles · title_problems | 자동 | LOLA(2406.02611): LLM 후보 + 밴딧. 검사는 ytlong.gate와 같은 값(100자·숫자 4개부터 막음·BANNED·aitell) + 원문에 없는 숫자 금지 + C-38 첫 마디(시청자 조건·떠도는 말, '세어 보니' 열기 금지, title_problems·c38_problem) + 대본 사실 대조(fact_check) | 실측 노출 클릭률(Reporting API reach) → optimize yt_title Thompson·OPRO 새 지시문 |
 | 2 | 제목·썸네일 A/B 테스트 후보 | support.google.com/youtube/answer/16391400 · TubeBuddy A/B Testing | gen/yt/meta.py:build → test_compare | 자동(생성)·수동(적용) | 최대 3개(도움말). 갈래마다 후보를 하나씩 둔다 | 걸린 쪽을 feedback.reattribute가 제목 글자·썸네일 aHash로 찾아 그 갈래에 점수를 준다 |
-| 3 | 썸네일 이미지 thumbnails.set | developers.google.com/youtube/v3/docs/thumbnails/set · answer/72431 · TubeBuddy Thumbnail Generator · vidIQ Thumbnail Maker | gen/yt/thumb.py:render · meta.py:gen_thumbs (설정 호출은 ytlong.up 그대로) | 자동 | 우리 꼴 make_cc1·thumb_base 그대로. registry C-02·C-13·C-35를 코드로 잰다. 잘림·겹침 검사 | 실측 클릭률 → optimize yt_thumb |
+| 3 | 썸네일 이미지 thumbnails.set | developers.google.com/youtube/v3/docs/thumbnails/set · answer/72431 · TubeBuddy Thumbnail Generator · vidIQ Thumbnail Maker | gen/yt/thumb.py:render · meta.py:gen_thumbs·thumbs_c39 · gen/yt/pair.py:c39 (설정 호출은 ytlong.up 그대로) | 자동 | 우리 꼴 make_cc1·thumb_base 그대로. registry C-02·C-13·C-35를 코드로 잰다. 잘림·겹침 검사. C-39: 같은 주제 경쟁 조회 상위 5(Data API search·videos, 캐시만) 옆에서 우리 후보 vs 경쟁 1위를 thumbpair 판·물음으로 자리 바꿔 2번 — 2번 다 이긴 후보만 남김(codexllm 그림 심사) | 실측 클릭률 → optimize yt_thumb |
 | 4 | 썸네일 미리보기(피드·검색 크기) | TubeBuddy Thumbnail Preview | gen/yt/thumb.py:render (_412·_168 png) | 자동 | 작은 크기 사본 | — |
 | 5 | 설명 snippet.description | videos 문서(5,000바이트) · vidIQ Description Generator | gen/yt/meta.py:build · gen_first2 · sources · credits | 자동 | 들어가는 것: 첫 두 문장(LLM, 숫자 대조), 권유 아님 줄(disclaim), 첫 5줄 카페, utm, 챕터, 출처, 스톡 출처, AI 음성 줄, 해시태그. 모두 ytlong.gate 항목 | 첫 두 문장은 OPRO 예시(exemplars_yt에 desc2)로 들어간다. 따로 된 갈래는 없다 |
 | 6 | 챕터(설명 속 타임스탬프) | answer/9884579 · TubeBuddy Chapter Editor | gen/yt/meta.py:chapter_list | 자동 | 0:00 시작·3개 이상·10초 이상(도움말). 시각은 렌더 입력 strip.starts에서 가져온다 | — |
 | 7 | 자동 챕터 | answer/57407 | (쓰지 않음) | 해당 없음 | 수동 챕터가 있으면 자동 챕터보다 우선한다(answer/9884579) | — |
 | 8 | 태그 snippet.tags | videos 문서(합 500자) · answer/146402 · TubeBuddy Keyword Explorer · vidIQ Keywords | gen/yt/meta.py:tag_candidates · naver_volume | 자동 | LLM 검색어 + 지난 편 실제 YT 검색어. 순서는 네이버 월 검색수를 쓴다. 유튜브 검색량 API가 없어서 쓰는 약한 대체 신호다 | feedback.sync가 편마다 실제 들어온 유튜브 검색어(Analytics YT_SEARCH)를 저장하고, 같은 축 다음 편 후보가 된다 |
-| 9 | 해시태그 | answer/6390658 | gen/yt/meta.py:hashtags | 자동 | 제목 위에 3개가 보이고 띄어쓰기는 금지(도움말). 태그 앞 3개를 쓴다 | 태그와 같다 |
+| 9 | 해시태그 | answer/6390658 · 같은 검색 상위 경쟁 영상의 실제 해시태그(Data API) | gen/yt/meta.py:pick_hashtags · pair.py:hashtag_stats | 자동 | 도움말: 띄어쓰기 금지·직접 관련된 것만·많을수록 관련성 떨어짐·60개 넘으면 무시. 경쟁 실측: 쓰는 영상 비율·개수 중앙값·자리(제목/설명)·자기 채널 이름 태그 비율을 그대로 따르고, 경쟁이 실제 쓴 해시태그 중 우리 대본·자료에 나오는 말만 많이 쓴 순서로 | 편마다 같은 주제 경쟁을 새로 재서 따른다 |
 | 10 | 카테고리 categoryId | videos 문서 | meta.py:build (27) = ytlong.up | 자동 | 기존 ytlong 값 | — |
 | 11 | 언어 defaultLanguage·defaultAudioLanguage | videos 문서 · answer/57407 '언어' | meta.py:build = ytlong.up | 자동 | ko | — |
 | 12 | 공개 범위·예약 status.privacyStatus·publishAt | videos 문서 · answer/57407 | meta.py:build (slots.json 칸) = ytlong.up | 자동 | private + publishAt(UTC) | 시각은 사장님이 정한 칸(slots.json)을 쓴다. 바꾸지 않는다 |
@@ -79,3 +79,14 @@
 | 29 | 쇼츠 리믹스 허용 | API가 없다 |
 
 2·23번은 값은 코드가 만들지만 Studio에 넣는 일은 사람이 한다.
+
+## 주제·키워드
+
+이 절은 `gen/topicfind`(12/3)가 맡는다. 방법·출처·약관은 `gen/topicfind/SOURCES.md`에 있다.
+
+| 요소 | 자동화 | 스스로 나아지는 신호 |
+|---|---|---|
+| 유튜브 검색어(topics.py QUERIES) | 자동. 씨앗은 범위 이름 3개뿐이고, 검색어는 매일 6개 신호(연관어·KEI·데이터랩·공식 일정·인기 차트·아웃라이어)에서 Thompson과 MMR로 고른다 | 롱폼 조회(learn views)를 검색어를 낸 신호별로 `optimize.record`(opro/topic_yt.json)에 넣는다 |
+| 카페 주제(out/cafe_topics.json) | 자동. `argv`가 cafe/run.py 인자다 | 카페 조회(사흘 지난 글)를 opro/topic_cafe.json에 넣는다 |
+| 블로그 주제(out/blog_topics.json) | 자동. rank 순서대로 쓴다 | 글별 조회 출처가 없어 record()로 넣을 때만 배운다 |
+| 데이터랩 추세·블로그 문서 수 | 코드는 있다. NAVER API HUB 키가 없어 꺼져 있다(사람 손: 가입·키 저장) | — |

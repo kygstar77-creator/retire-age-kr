@@ -1,0 +1,62 @@
+{
+ "task": "topic_yt",
+ "about": "유튜브 검색어(topics.py QUERIES)를 낸 신호별 롱폼 조회 — gen/topicfind",
+ "step": 0,
+ "current": null,
+ "arms": {
+  "related": {
+   "id": "related",
+   "text": "related",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "kei": {
+   "id": "kei",
+   "text": "kei",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "trend": {
+   "id": "trend",
+   "text": "trend",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "season": {
+   "id": "season",
+   "text": "season",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "popular": {
+   "id": "popular",
+   "text": "popular",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  },
+  "outlier": {
+   "id": "outlier",
+   "text": "outlier",
+   "step": -1,
+   "origin": "topicfind 신호",
+   "scores": []
+  }
+ },
+ "candidates": [],
+ "assign": [],
+ "meta_prompts": [],
+ "updated": "2026-12-03T04:51+09:00",
+ "ref": [
+  418,
+  169,
+  147,
+  17,
+  652,
+  596
+ ]
+}

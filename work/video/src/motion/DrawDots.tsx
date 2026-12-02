@@ -17,10 +17,11 @@ export type DrawDotsProps = {
   dropAt: number;                                   // 점이 떨어지는 줄(-1 = 처음부터 있음)
   nowAt: number;                                    // 주황 지금 점
   hline?: {v: number; text: string; at: number} | null;          // 가로 기준선(1년) — 위 점은 옅게
-  marks?: {i: number; text: string; at: number}[];  // 손 동그라미 + 이름표
+  marks?: {i: number; text: string; at: number; pos?: 'left' | 'right' | 'up'}[];  // 손 동그라미 + 이름표(pos 없으면 자동 — 12/2 심사: 이름표끼리 붙으면 자리를 props로 띄운다)
   upAt?: number;                                    // 축 밖(위) 점이 치솟는 줄
   dimAt?: number;                                   // 동그라미 안 친 점이 옅어지는 줄
-  vline?: {v: number; text: string; at: number; side: 'right' | 'line'} | null;   // 세로 선(−30% 오른쪽 칠 / 지금 세로선)
+  vline?: {v: number; text: string; at: number; side: 'right' | 'line'; textPos?: 'top' | 'bottom'} | null;   // 세로 선(−30% 오른쪽 칠 / 지금 세로선)
+  big?: {at: number; text: string; pre?: string | null; accent?: boolean}[];   // 12/2 심사 '큰 숫자 없음' — 줄마다 판 빈자리에 큰 숫자 하나(다음 at에서 바뀜), pre는 그 위 작은 한 줄
   group?: {idx: number[]; at: number} | null;      // 강조 묶음
   range?: {lo: number; hi: number; mid: number; loText: string; hiText: string; midText: string; at: number; midAt: number} | null;
   beats: number[];
@@ -96,22 +97,30 @@ export const DrawDots: React.FC<DrawDotsProps> = (p) => {
           return <HandCircle key={m.i} cx={X(q.dd)} cy={cy} rx={36} ry={32} p={g(f, at(m.at) + 4, 20, Easing.inOut(Easing.quad))} color={T.ink} />; })}
         {/* 지금 — 주황 점, 위로 점선, 끝에 '?' */}
         <line x1={nx} x2={nx} y1={ny - 18} y2={ny - 18 - (ny - 18 - (YT + 10)) * qO} stroke={T.accent} strokeWidth={5} strokeDasharray="10 10" opacity={nO > 0 ? 1 : 0} />
-        <circle cx={nx} cy={ny} r={17 * nO} fill={T.accent} />
-        <circle cx={nx} cy={ny} r={17 + 26 * ((f - nA) % 45) / 45} fill="none" stroke={T.accent} strokeWidth={4} opacity={f > nA && f < nA + 135 ? 0.6 * (1 - ((f - nA) % 45) / 45) : 0} />
+        <circle cx={nx} cy={ny} r={21 * nO} fill={T.accent} />
+        <circle cx={nx} cy={ny} r={21 + 28 * ((f - nA) % 45) / 45} fill="none" stroke={T.accent} strokeWidth={4} opacity={f > nA && f < nA + 135 ? 0.6 * (1 - ((f - nA) % 45) / 45) : 0} />
       </svg>
       {/* 눈금 글자 */}
-      {p.yticks.map((t) => <div key={t} style={lab({left: X0 - 170, top: Y(t) - 20, width: 150, textAlign: 'right', fontWeight: 500, fontSize: 32, color: T.ink3, opacity: base})}>{t.toLocaleString('en-US')}{p.yunit}</div>)}
-      {p.xticks.map((t) => <div key={t} style={lab({left: X(t) - 80, top: YB + 18, width: 160, textAlign: 'center', fontWeight: 500, fontSize: 32, color: T.ink3, opacity: base})}>−{t}{p.xunit}</div>)}
-      <div style={lab({left: X0 - 20, top: YT - 104, fontWeight: 700, fontSize: 38, color: T.ink2, opacity: base})}>{p.yname}</div>
-      <div style={lab({left: X1 + 40, top: YB + 18, fontWeight: 700, fontSize: 38, color: T.ink2, opacity: base})}>{p.xname} →</div>
-      {p.hline ? <div style={lab({left: X0 + 18, top: Y(p.hline.v) - 58, fontWeight: 800, fontSize: 42, color: T.ink, opacity: g(f, hA + 20, 12)})}>{p.hline.text}</div> : null}
-      {p.vline ? <div style={lab({left: vx + (vAcc ? 70 : 16), top: YT - 60, fontWeight: 800, fontSize: 44, color: vAcc ? T.accent : T.ink, opacity: g(f, vA + 14, 12)})}>{p.vline.text}</div> : null}
-      {/* 이름표 — 동그라미 옆 */}
-      {(p.marks ?? []).map((m) => { const q = p.pts[m.i]; const over = q.days > p.ymax; const cy = over ? YT - 30 : Y(q.days); const left = !over && X(q.dd) > 1150; const o = g(f, at(m.at) + 8, 12);
+      {/* 12/2 심사 '축 글자 작음' — 눈금 32→36, 축 이름 38→42 */}
+      {p.yticks.map((t) => <div key={t} style={lab({left: X0 - 180, top: Y(t) - 23, width: 160, textAlign: 'right', fontWeight: 500, fontSize: 36, color: T.ink3, opacity: base})}>{t.toLocaleString('en-US')}{p.yunit}</div>)}
+      {p.xticks.map((t) => <div key={t} style={lab({left: X(t) - 80, top: YB + 18, width: 160, textAlign: 'center', fontWeight: 500, fontSize: 36, color: T.ink3, opacity: base})}>−{t}{p.xunit}</div>)}
+      <div style={lab({left: X0 - 20, top: YT - 110, fontWeight: 700, fontSize: 42, color: T.ink2, opacity: base})}>{p.yname}</div>
+      <div style={lab({left: X1 + 40, top: YB + 16, fontWeight: 700, fontSize: 42, color: T.ink2, opacity: base})}>{p.xname} →</div>
+      {p.hline ? <div style={lab({left: X0 + 18, top: Y(p.hline.v) - 62, fontWeight: 800, fontSize: 46, color: T.ink, opacity: g(f, hA + 20, 12)})}>{p.hline.text}</div> : null}
+      {p.vline ? <div style={lab({left: vx + (vAcc ? 70 : 16), top: p.vline.textPos === 'bottom' ? YB - 66 : YT - 60, fontWeight: 800, fontSize: 44, color: vAcc ? T.accent : T.ink, opacity: g(f, vA + 14, 12)})}>{p.vline.text}</div> : null}
+      {/* 이름표 — 동그라미 옆(pos: left 점 왼쪽 오른끝 맞춤 · right 점 오른쪽 · up 점 위 가운데) */}
+      {(p.marks ?? []).map((m) => { const q = p.pts[m.i]; const over = q.days > p.ymax; const cy = over ? YT - 30 : Y(q.days); const pos = m.pos ?? (!over && X(q.dd) > 1150 ? 'left' : 'right'); const o = g(f, at(m.at) + 8, 12);
         const parts = m.text.split(' · '); const t1 = over ? parts.slice(0, 2).join(' · ') : m.text, t2 = over ? parts.slice(2).join(' · ') : '';
-        return <div key={m.i} style={lab({left: left ? X(q.dd) - 560 : X(q.dd) + 50, width: 510, textAlign: left ? 'right' : 'left', top: cy - 30 + (1 - o) * 10, fontWeight: 800, fontSize: 48, color: T.ink, opacity: o})}>{t1}{t2 ? <div style={{fontSize: 38, color: T.ink2}}>{t2}</div> : null}</div>; })}
+        const box: React.CSSProperties = pos === 'left' ? {left: X(q.dd) - 600, width: 550, textAlign: 'right', top: cy - 36} : pos === 'up' ? {left: X(q.dd) - 300 + 60, width: 600, textAlign: 'center', top: cy - 120} : {left: X(q.dd) + 50, width: 550, textAlign: 'left', top: cy - 36};
+        return <div key={m.i} style={lab({...box, top: (box.top as number) + (1 - o) * 10, fontWeight: 800, fontSize: 56, color: T.ink, opacity: o})}>{t1}{t2 ? <div style={{fontSize: 46, color: T.ink2}}>{t2}</div> : null}</div>; })}
+      {/* 큰 숫자 — 판 빈자리(가로 −20~−30%, 세로 400~800일 칸엔 점이 없다), 줄마다 하나 */}
+      {(p.big ?? []).map((b, k, all) => { const a0 = at(b.at), a1 = k + 1 < all.length ? at(all[k + 1].at) : 1e9; const o = g(f, a0 + 6, 10) * (1 - g(f, a1, 8)); if (o <= 0) return null; const s = 0.86 + 0.14 * g(f, a0 + 6, 10, Easing.out(Easing.back(2.2)));
+        return <div key={k} style={lab({left: 620, top: 290, width: 560, textAlign: 'center', opacity: o, transform: `scale(${s})`, transformOrigin: '50% 80%'})}>
+          {b.pre ? <div style={{fontWeight: 800, fontSize: 58, color: T.ink, lineHeight: 1.1}}>{b.pre}</div> : <div style={{height: 64}} />}
+          <div style={{fontWeight: 800, fontSize: 168, color: b.accent ? T.accent : T.ink, lineHeight: 1.0, letterSpacing: -4}}>{b.text}</div>
+        </div>; })}
       {/* 지금 글자와 '?' */}
-      <div style={lab({left: nx - 430, top: ny - 28, width: 400, textAlign: 'right', fontWeight: 800, fontSize: 42, color: T.accent, opacity: g(f, nA + 6, 12)})}>{p.now.text}</div>
+      <div style={lab({left: nx - 430, top: ny - 34, width: 400, textAlign: 'right', fontWeight: 800, fontSize: 52, color: T.accent, opacity: g(f, nA + 6, 12)})}>{p.now.text}</div>
       <div style={lab({left: nx - 60, top: YT - 70, width: 120, textAlign: 'center', fontWeight: 800, fontSize: 84, color: T.accent, opacity: g(f, nA + 36, 12), transform: `scale(${0.8 + 0.2 * g(f, nA + 36, 12)})`})}>{p.now.q}</div>
       {rg ? <>
         <div style={lab({left: X1 + 46, top: Y(rg.lo) - 24, fontWeight: 800, fontSize: 40, color: T.ink, opacity: g(f, rA + 10, 12)})}>{rg.loText}</div>

@@ -16,6 +16,7 @@ export type ChapterAskProps = {
   seed: string;
   q: string;                 // 장 질문(큰 글자)
   top?: string;              // 기준 한 줄 — 기간·조건
+  topZ?: number;             // 기준 한 줄 글자 크기(기본 58) — 12/2 CC-1 3장 심사 '날짜 줄이 작아 눈에 안 들어옴'
   cells?: string[];          // 단서 칸 2~3개
   mark?: number;             // 손 동그라미 칠 칸(없으면 -1)
   foot?: string;             // 식 한 줄(선택)
@@ -40,7 +41,7 @@ export const ChapterAsk: React.FC<ChapterAskProps> = (p) => {
   const rowH = cz * (col ? 1.95 : 1.55);
   const fz = cells.length ? 66 : 120;
   // 블록 전체 높이를 재서 자막 위 영역(90~880)의 가운데에 둔다 — 11/27 첫 미리보기: 위에 몰려 아래 절반이 빔
-  const hTop = p.top ? 104 : 0, hQ = qz * 1.2, hC = cells.length ? 90 + (col ? cells.length * rowH : rowH) : 0, hF = p.foot ? (cells.length ? 30 : 90) + fz * 1.2 : 0;
+  const tz = p.topZ ?? 58; const hTop = p.top ? Math.round(tz * 1.8) : 0, hQ = qz * 1.2, hC = cells.length ? 90 + (col ? cells.length * rowH : rowH) : 0, hF = p.foot ? (cells.length ? 30 : 90) + fz * 1.2 : 0;
   const y0 = Math.round(90 + (790 - (hTop + hQ + hC + hF)) / 2);
   const yTop = y0, yq = y0 + hTop, yC = yq + hQ + 90, yF = yq + hQ + hC + (cells.length ? 30 : 90);
   // 질문 들어오기
@@ -60,7 +61,7 @@ export const ChapterAsk: React.FC<ChapterAskProps> = (p) => {
       <style>{FONT_CSS}</style>
       <PaperBg />
       <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '50% 45%'}}>
-        {p.top ? <div style={{position: 'absolute', left: 160, width: 1600, top: yTop, textAlign: 'center', ...F, fontWeight: 700, fontSize: 58, color: T.ink, opacity: topO, letterSpacing: -1}}>{p.top}</div> : null}
+        {p.top ? <div style={{position: 'absolute', left: 160, width: 1600, top: yTop, textAlign: 'center', ...F, fontWeight: 700, fontSize: tz, color: T.ink, opacity: topO, letterSpacing: -1}}>{p.top}</div> : null}
         <div style={{position: 'absolute', left: 160, width: 1600, top: yq, display: 'flex', justifyContent: 'center'}}>
           <div style={{...F, fontWeight: 800, fontSize: qz, color: T.ink, lineHeight: 1.18, letterSpacing: -2, textAlign: 'center', wordBreak: 'keep-all', ...qStyle}}>{p.q}</div>
         </div>
@@ -72,7 +73,8 @@ export const ChapterAsk: React.FC<ChapterAskProps> = (p) => {
           return <React.Fragment key={i}>
             <div style={{position: 'absolute', left: x, width: col ? colW + 40 : cw, top: y, textAlign: col ? 'left' : 'center', ...F, fontWeight: 800, fontSize: cz, color: T.ink, opacity: o,
               transform: `translateX(${(1 - o) * (col ? -30 : 24)}px)`, whiteSpace: 'nowrap'}}>{c}</div>
-            {i !== mk ? <HandUnderline x={col ? x - 20 : x + cw / 2 - Math.min(cw - 40, w + 60) / 2} y={y + cz * 1.28} w={col ? colW + 40 : Math.min(cw - 40, w + 60)} p={g(f, cA(i) + 6, 12)} color={T.ink2} seed={i + 2} stroke={7} /> : null}
+            {/* 12/2 motion: 세로 목록 밑줄은 그 글자 왼쪽 끝에서 시작해 그 글자 길이만(심사 '밑줄이 왼쪽으로 삐져나옴') */}
+            {i !== mk ? <HandUnderline x={col ? x + 2 : x + cw / 2 - Math.min(cw - 40, w + 60) / 2} y={y + cz * 1.28} w={col ? w + 10 : Math.min(cw - 40, w + 60)} p={g(f, cA(i) + 6, 12)} color={col ? T.ink : T.ink2} seed={i + 2} stroke={col ? 9 : 7} /> : null}
             {col && p.num ? <><div style={{position: 'absolute', left: colL - 130, width: 80, top: y, textAlign: col ? 'left' : 'center', ...F, fontWeight: 800, fontSize: cz, color: T.ink2, opacity: o}}>{i + 1}</div>
               <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}><HandCircle cx={colL - 90} cy={y + cz * 0.62} rx={cz * 0.62} ry={cz * 0.62} p={g(f, cA(i) + 4, 12)} color={T.ink3} /></svg></> : null}
             {!col && i > 0 ? <HandDivider x={x} y={y - 6} h={cz * 1.4} p={g(f, cA(i) - 4, 10)} color={T.ink2} /> : null}

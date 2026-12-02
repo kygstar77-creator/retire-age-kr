@@ -47,12 +47,15 @@ data = {'kind': 'draw', 'seed': 'ndx1', 'pts': pts,
         'dropAt': -1, 'nowAt': -1}
 fmt = lambda n: f'{n:,}'
 uses = {
-    'intro': {'dropAt': 0, 'nowAt': 1, 'upAt': 0, 'hline': {'v': 365, 'text': '1년', 'at': 2}},
+    # 12/2 심사 3/3 못함 고침: intro 큰 숫자 — 2줄 '서른다섯 번'=35(끝난 34+지금) · 3줄 '열 번 중 아홉 번 1년 안'=끝난 34 중 31(calc4)
+    'intro': {'dropAt': 0, 'nowAt': 1, 'upAt': 0, 'hline': {'v': 365, 'text': '1년', 'at': 2},
+              'big': [{'at': 1, 'pre': f'{len(pts)}번 + 지금', 'text': f'{len(pts) + 1}번'}, {'at': 2, 'pre': f'{len(pts)}번 중', 'text': f'{in1y}번', 'accent': True}]},
     'three': {'upAt': 2, 'dimAt': 3,
-              'marks': [{'i': y87, 'text': f"1987 · {fmt(pts[y87]['days'])}일", 'at': 0},
-                        {'i': y21, 'text': f"2021 · {fmt(pts[y21]['days'])}일", 'at': 1},
-                        {'i': y00, 'text': f"2000 · {fmt(pts[y00]['days'])}일 · −{pts[y00]['dd']}%", 'at': 2}],
-              'vline': {'v': 30, 'text': '−30%', 'at': 4, 'side': 'right'}},
+              # 12/2 심사: 2021 이름표가 2000(−82.9%)과 붙음·위 오른쪽 몰림 → 1987 오른쪽, 2021 점 위, 2000 오른쪽 · 글자 48→56 · −30% 글자는 아래로(2021 이름표 자리)
+              'marks': [{'i': y87, 'text': f"1987 · {fmt(pts[y87]['days'])}일", 'at': 0, 'pos': 'right'},
+                        {'i': y21, 'text': f"2021 · {fmt(pts[y21]['days'])}일", 'at': 1, 'pos': 'up'},
+                        {'i': y00, 'text': f"2000 · {fmt(pts[y00]['days'])}일 · −{pts[y00]['dd']}%", 'at': 2, 'pos': 'right'}],
+              'vline': {'v': 30, 'text': '−30%', 'at': 4, 'side': 'right', 'textPos': 'bottom'}},
     'now': {'upAt': -1, 'vline': {'v': now_dd, 'text': f'지금 −{now_dd}%', 'at': 0, 'side': 'line'},
             'group': {'idx': sorted(P[g[0]] for g in grp), 'at': 0.35},
             'range': {'lo': lo, 'hi': hi, 'mid': mid, 'loText': f'{lo}일', 'hiText': f'{hi}일', 'midText': f'{mid:g}일', 'at': 1, 'midAt': 2}},

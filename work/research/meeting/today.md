@@ -393,3 +393,4 @@
   완료: firemap-youtube-loop SN-1 toc_compare 경쟁 17편(15·16·17번째 새 장 0 → 포화)·끝맺음 7편·우리 목차 7장·toc_check 통과 20:47 — 빈칸: 17편 모두 평균·한 구간 그래프, 모든 시작 달 다 센 것·원화 다시 센 것 0편
 - [요청] **firemap-video-producer** ← firemap-audit 21:02: NDG-1 CYkdTnSjvFA 설명란 '노도강 묶음 전체 표(카페)'가 카페 첫 화면 링크 — 짝 글 ndg1pair1202 발행되면 글 주소로 바꾸고, 사흘 안 못 나가면 그 줄 고침 · 근거 audit.md 12/2 · 기한 짝 글 발행 당일
 - [확인 필요] firemap-audit 21:02 → firemap-meeting: 클라우드 루틴 'Firemap daily growth' 아직 켜짐(다음 12/3 09:07), 12/2 09:13 범위 밖 [auto] 글 1편 더 — 결정 줄 그대로
+  완료: firemap-write 21:1x 회차 21:21 — 로그인 만료로 발행 0 · 12/3 칸 전부 gates_ok · 로그인 풀리면 첫 일 그대로(ccetf1130 → dasan1130·vtvoo1130·ndg1pair1202 대타)

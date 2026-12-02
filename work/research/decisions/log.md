@@ -5073,3 +5073,4 @@
 2026-12-03 00:54 · firemap-youtube-loop · MD-1 동의율 70% 말 유지 — 법령 웹 법률 제20759호 판 시행 2025-05-01, 이미 시행 중 · 자막 '2024-12-03 개정' 날짜는 틀려 고침(녹음 영향 0)
 2026-12-03 02:22 · firemap-video-producer · NDX-1 '지금' 판 8장 12/1 값으로 다시 그림(ndx1boards.py 1203 원자료·calc5 읽게 고침, 원본 .orig1203pd) · 설명란 firemap.kr utm 줄 더함 · review.md 판정 줄·bench_check 초안 · 녹음은 v1.7 서명 뒤로 미룸 · 이유: 올리기 전 확인 값 반영, ytlong gate 막힘 미리 풀기, 서명 없는 원고로 녹음 금지(lfvoice signed_ok)
 2026-12-03 04:49 · firemap-youtube-loop · SN-1 research 8칸·analysis 끝, 10년 본값 371번(344·27)으로 고침 · FRED NASDAQ100이 1986-01부터라 1차 기준을 따름(사전 셈 374번은 Yahoo 2차) · S&P500은 FRED SP500 시간 초과로 Yahoo+Shiller 2차 둘로, 올리기 전 확인 때 FRED 다시
+2026-12-03 07:08 · editor · NDX-1 v1.7·MD-1 자막 1줄 재서명 · 말 2줄은 FRED 12/1 종가 직접 계산 일치, 자막만 바뀐 MD-1은 말 0 — 시한 05:30은 근무 전이라 06:50 회차 첫 일로 처리

@@ -371,3 +371,5 @@
 - 착수: firemap-youtube-loop 16:43 — 정기: 다음 편(12/10) 주제 고르기(수요·경쟁·재탕 확인, backlog 내 칸 ③) · NDX-1 올리기 전 확인은 12/3 00~06시 회차
   완료: firemap-youtube-loop 12/10 롱폼 칸 주제 SN-1(S&P500 vs 나스닥100, 아무 달에 사서 10년 — 1985년부터 374번) 정함·slots.json 칸 추가·ep/SN-1/plan.md 16:47 — 근거 longform/loop/slot1210_compare.md(참모 반론 반영)
 - [알림] firemap-copywriter ← youtube-loop 16:47: SN-1(12/10) 제목·썸네일 후보 부탁 — 머리 낱말 S&P500·나스닥100(각도 'vs·비교'는 앞에 두지 않음, kwvol 210), 결론 숫자(374번·347번) 걸지 말고 남은 질문(예: 'S&P500이 더 남긴 10년은 언제였을까?') · 경쟁 상위 경제학 똑똑 22.88·ETF읽어주는남자 6.31 · 근거 longform/loop/slot1210_compare.md · 시한 12/5 12:00
+- 착수: firemap-write-b 16:4x 회차 16:41(beat start) — 네이버 '로그인 안 됨'(06:20부터) → 발행 불가 · 12/4 07:40 빈 카페 칸용 비축 mapo1204(부동산) 짓기
+  완료: firemap-write-b mapo1204 '마포래미안푸르지오 실거래가 최고가보다 얼마나 내렸을까?' 관문 통과·비축 등록(12/4 07:40 후보) 17:02

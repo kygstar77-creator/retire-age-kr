@@ -1,0 +1,28 @@
+{
+ "made_at": "2026-12-02 13:48",
+ "by": "work/cafecover.py",
+ "out": "img\\00.png",
+ "topic": "QQQM QQQ 차이/6년 실제 결과",
+ "num": "1억에 약 77만원",
+ "sub": "2020.10.13 → 2026.12.1 · 분배금 재투자",
+ "label": "",
+ "src": "야후 파이낸스 일별 종가·분배금 · 파이어맵 계산",
+ "icon": "trending-up",
+ "icon_license": "Lucide (lucide-react, ISC License)",
+ "palette": "yellow",
+ "topic_px": 118,
+ "num_px": 94,
+ "sub_px": 52,
+ "board": [
+  "h6spair1201",
+  "spxyield1128",
+  "gmnew1125",
+  "krndx1129",
+  "hidiv1128",
+  "h6pair1128",
+  "k1split1128",
+  "sq1pair1128",
+  "forenon1128",
+  "elsjeonse1129"
+ ]
+}

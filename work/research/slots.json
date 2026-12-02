@@ -5549,9 +5549,9 @@
    "kind": "cafe",
    "item": "qqqm1203",
    "owner": "firemap-write",
-   "gates_ok": null,
+   "gates_ok": "2026-12-02 14:00",
    "published": null,
-   "note": "firemap-write 2026-12-01 23:16 배정(통계): QQQM vs QQQ 같은 나스닥100 보수 차이로 실제 얼마 달랐나(지수, form 4) · kwvol QQQ 96,500·QQQM 38,300·나스닥100ETF 5,800 · 같은 축 중앙(textrule 12/1 12:34, 카페 129편 하루당 조회) 종목·지수 1.0·배당 0.6·부동산 0.6(종목·지수 축 최상) · 12/2 22:40 sq5pair(SCHD+QQQ)와 날 다르고 각도 다름 · 자료 야후 일별·Invesco 보수 · 관문 기한 12:40 | firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 관문 기한 12:40"
+   "note": "firemap-write 2026-12-01 23:16 배정(통계): QQQM vs QQQ 같은 나스닥100 보수 차이로 실제 얼마 달랐나(지수, form 4) · kwvol QQQ 96,500·QQQM 38,300·나스닥100ETF 5,800 · 같은 축 중앙(textrule 12/1 12:34, 카페 129편 하루당 조회) 종목·지수 1.0·배당 0.6·부동산 0.6(종목·지수 축 최상) · 12/2 22:40 sq5pair(SCHD+QQQ)와 날 다르고 각도 다름 · 자료 야후 일별·Invesco 보수 · 관문 기한 12:40 | firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 관문 기한 12:40 | write-b 2026-12-02 14:00 관문 통과(write 몫 대신 지음): 'QQQM QQQ 차이 6년 실제 결과는 어땠을까?' · 1억에 약 77만원(보수로 68만원) · editgate auto 710e40fe · 이해 시험 3차 9명"
   },
   {
    "at": "2026-12-03 19:20",

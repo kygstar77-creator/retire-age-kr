@@ -110,13 +110,19 @@
  ],
  "bg": [
   {
-   "src": "bg/gen/cut/15082793_0.0_r973.mp4",
+   "src": "bg/gen/cut/8103672_0.0_r886.mp4",
    "from": 0,
-   "frames": 973,
+   "frames": 886,
+   "start": 0
+  },
+  {
+   "src": "bg/gen/cut/8103672_29.5_r87.mp4",
+   "from": 886,
+   "frames": 87,
    "start": 0
   }
  ],
- "credits": "Lucas Park (Pexels License)",
+ "credits": "MART  PRODUCTION (Pexels License)",
  "gen": {
   "from_ep": "H-6",
   "highlight": {
@@ -126,6 +132,25 @@
    "score": 95,
    "hook_sentence": "은마아파트 34평, 전용 84㎡ 실거래가 1년 사이 얼마나 내렸을까요?",
    "virality_reason": "Presents a massive price drop of over 8억 on a famous landmark apartment right at the start, immediately hooking viewers interested in real estate."
-  }
+  },
+  "bg_rejected": [
+   {
+    "src": "bg/h6/stock/30975009.mp4",
+    "hits": [
+     {
+      "t": 0.0,
+      "box": [
+       425,
+       1408,
+       508,
+       1436
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

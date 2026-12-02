@@ -146,19 +146,19 @@
  ],
  "bg": [
   {
-   "src": "bg/gen/cut/15082793_0.0_r99.mp4",
+   "src": "bg/gen/cut/29303349_0.0_r99.mp4",
    "from": 0,
    "frames": 99,
    "start": 0
   },
   {
-   "src": "bg/gen/cut/30975009_0.0_r941.mp4",
+   "src": "bg/gen/cut/8103672_0.0_r941.mp4",
    "from": 99,
    "frames": 941,
    "start": 0
   }
  ],
- "credits": "Lucas Park · Stephen Leonardi (Pexels License)",
+ "credits": "MART  PRODUCTION · 성창 남 (Pexels License)",
  "gen": {
   "from_ep": "H-6",
   "highlight": {
@@ -168,6 +168,49 @@
    "score": 94,
    "hook_sentence": "은마 숫자를 볼 때 걸리기 쉬운 함정이 있어요.",
    "virality_reason": "Summarizes critical mistakes people make when analyzing housing data, functioning as a powerful listicle that maximizes retention and shareability."
-  }
+  },
+  "bg_rejected": [
+   {
+    "src": "bg/h6/stock/30975009.mp4",
+    "hits": [
+     {
+      "t": 0.0,
+      "box": [
+       425,
+       1408,
+       508,
+       1436
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     },
+     {
+      "t": 8.0,
+      "box": [
+       435,
+       1411,
+       473,
+       1431
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     },
+     {
+      "t": 18.0,
+      "box": [
+       398,
+       1415,
+       425,
+       1427
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

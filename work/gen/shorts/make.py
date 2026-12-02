@@ -79,6 +79,29 @@ def stock_dur(path):
     return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0
 
 
+def bg_hits(cut):
+    """실사 컷이 ytupload 안전 영역 관문(work/safezone.py)에 걸릴 글자를 품었는지 — 렌더 전에 같은 OCR·같은 판정(safezone.boxes·judge)으로 본다.
+    C1S 배경은 가로 실사를 세로 화면에 꽉 채우므로(가운데 9:16) 가운데를 잘라 1080×1920 좌표로 잰다. 12/3 gen_h6_1이 실사 속 동 번호 '614'(왼쪽 위)로 막힌 뒤 넣음."""
+    import safezone
+    hits = []
+    for t, img in safezone.frames(cut, 1.0):
+        h, w = img.shape[:2]; cw = int(h * 9 / 16)
+        if w > cw: img = img[:, (w - cw) // 2:(w - cw) // 2 + cw]
+        for bx in safezone.boxes(img):
+            why = safezone.judge(bx)
+            if why: hits.append({'t': round(t, 1), 'box': [int(v) for v in bx], 'why': why})
+    return hits
+
+
+def broll_order(T, b):
+    """b 다음으로 쓸 실사 — 같은 편의 남은 실사를 장면 거리 순으로(롱폼과 같은 실사 안에서만 바꾼다)."""
+    seen, out = set(), []
+    for sg in T['segments']:
+        x = sg['broll']
+        if x and x['src'] not in seen and os.path.exists(os.path.join(VID, 'public', x['src'])): seen.add(x['src']); out.append(x)
+    return [b] + [x for x in out if x['src'] != b['src']]
+
+
 def build_props(name, ep, T, h, lines):
     """기존 c1clip props 꼴(research/cardshorts/h6s_before/h6bclip.py) — 줄 녹음은 롱폼 것 그대로, 배경은 그 줄 장면의 Pexels 실사(롱폼 broll, 앞 장면이 판이면 바로 앞 broll)."""
     import imageio_ffmpeg
@@ -99,23 +122,29 @@ def build_props(name, ep, T, h, lines):
         else: cuts.append({'b': b, 'frames': s['frames']})
     cuts[-1]['frames'] += TAIL
     bg, at, used = [], 0, {}
+    rejected = []
     for c in cuts:
-        src = os.path.join(VID, 'public', c['b']['src']); assert os.path.exists(src), c['b']['src']
-        st = used.get(c['b']['src'], 0.0); fr = c['frames']; d = stock_dur(src)
-        cid = os.path.splitext(os.path.basename(src))[0]
-        cut = f'bg/gen/cut/{cid}_{st:.1f}_r{fr}.mp4'; cp = os.path.join(VID, 'public', cut)
-        if not os.path.exists(cp):   # h6bclip.py와 같은 ffmpeg 자르기(B프레임 없이 -g 10). 실사가 짧으면 되감아 이어 붙임(-stream_loop)
-            os.makedirs(os.path.dirname(cp), exist_ok=True)
-            loop = ['-stream_loop', '-1'] if d - st < fr / 30 + 0.5 else []
-            subprocess.run([FF, '-y', '-v', 'error', *loop, '-ss', f'{st if not loop else 0}', '-i', src, '-t', f'{fr / 30 + 0.5:.2f}', '-an', '-r', '30',
-                            '-c:v', 'libx264', '-g', '10', '-bf', '0', '-crf', '18', '-pix_fmt', 'yuv420p', cp], check=True)
-        used[c['b']['src']] = st + fr / 30
+        fr = c['frames']; cut = None
+        for b in broll_order(T, c['b']):   # 안전 영역에 걸리는 글자가 든 실사면 같은 편의 다음 실사
+            src = os.path.join(VID, 'public', b['src'])
+            st = used.get(b['src'], 0.0); d = stock_dur(src)
+            cid = os.path.splitext(os.path.basename(src))[0]
+            k = f'bg/gen/cut/{cid}_{st:.1f}_r{fr}.mp4'; cp = os.path.join(VID, 'public', k)
+            if not os.path.exists(cp):   # h6bclip.py와 같은 ffmpeg 자르기(B프레임 없이 -g 10). 실사가 짧으면 되감아 이어 붙임(-stream_loop)
+                os.makedirs(os.path.dirname(cp), exist_ok=True)
+                loop = ['-stream_loop', '-1'] if d - st < fr / 30 + 0.5 else []
+                subprocess.run([FF, '-y', '-v', 'error', *loop, '-ss', f'{st if not loop else 0}', '-i', src, '-t', f'{fr / 30 + 0.5:.2f}', '-an', '-r', '30',
+                                '-c:v', 'libx264', '-g', '10', '-bf', '0', '-crf', '18', '-pix_fmt', 'yuv420p', cp], check=True)
+            hz = bg_hits(cp)
+            if hz: rejected.append({'src': b['src'], 'hits': hz[:3]}); continue
+            cut = k; c['b'] = b; used[b['src']] = st + fr / 30; break
+        if not cut: raise RuntimeError(f'{name}: 안전 영역에 안 걸리는 실사가 이 편에 없다 — {[r["src"] for r in rejected]}')
         bg.append({'src': cut, 'from': at, 'frames': fr, 'start': 0}); at += fr
     for s in scenes: s.pop('_src')
     lic = sorted({re.search(r'[(](.*)[)]', c['b']['license']).group(1).strip() for c in cuts if re.search(r'[(](.*)[)]', c['b'].get('license', ''))})
     q = two_lines(h['hook_sentence'] or lines[0]['text'])
     return {'fps': 30, 'name': name, 'v': 1, 'look': 'live', 'question': q, 'hot': '', 'answer': None, 'base': base_line(ep),
-            'scenes': scenes, 'bg': bg, 'credits': ' · '.join(lic) + ' (Pexels License)', 'gen': {'from_ep': ep, 'highlight': h}}
+            'scenes': scenes, 'bg': bg, 'credits': ' · '.join(lic) + ' (Pexels License)', 'gen': {'from_ep': ep, 'highlight': h, 'bg_rejected': rejected}}
 
 
 def review_md(p, hook):

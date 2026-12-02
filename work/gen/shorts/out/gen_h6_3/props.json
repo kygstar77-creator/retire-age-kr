@@ -113,13 +113,13 @@
  ],
  "bg": [
   {
-   "src": "bg/gen/cut/6611954_0.0_r1049.mp4",
+   "src": "bg/gen/cut/8103672_0.0_r1049.mp4",
    "from": 0,
    "frames": 1049,
    "start": 0
   }
  ],
- "credits": "Tima Miroshnichenko (Pexels License)",
+ "credits": "MART  PRODUCTION (Pexels License)",
  "gen": {
   "from_ep": "H-6",
   "highlight": {
@@ -129,6 +129,49 @@
    "score": 92,
    "hook_sentence": "재건축으로 오른 값의 일부를 나라가 거둬 가는 거예요.",
    "virality_reason": "Delivers a shocking statistic about a massive government development charge that directly impacts property owners and triggers intense curiosity."
-  }
+  },
+  "bg_rejected": [
+   {
+    "src": "bg/h6/stock/30975009.mp4",
+    "hits": [
+     {
+      "t": 0.0,
+      "box": [
+       425,
+       1408,
+       508,
+       1436
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     },
+     {
+      "t": 8.0,
+      "box": [
+       435,
+       1411,
+       473,
+       1431
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     },
+     {
+      "t": 18.0,
+      "box": [
+       398,
+       1415,
+       425,
+       1427
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

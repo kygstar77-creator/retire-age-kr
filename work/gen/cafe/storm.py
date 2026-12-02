@@ -24,6 +24,28 @@ OFFICIAL = [
 ]
 APT_REGION = {'서울': '200', '수도권': '300', '경기': 'C00', '인천': '700', '부산': '500', '대구': '600', '광주': '800', '대전': '900',
               '울산': 'A00', '세종': 'B00', '지방': '400'}   # ECOS 901Y089 항목 목록(StatisticItemList, 12/3 확인)
+APT_PAT = r'아파트|집값|매매가'
+FRED_CYCLE = {'NASDAQ100': 'D', 'SP500': 'D'}          # FRED 시리즈 페이지 Frequency: Daily
+CYCLE_RANK = {'D': 0, 'W': 1, 'M': 2, 'Q': 3, 'A': 4}  # ECOS 주기 기호(D·M·Q·A) + 주간 W — 왼쪽일수록 촘촘
+PERIOD_WORDS = [(r'일간|일별|실시간|오늘', 'D'), (r'주간|주별|이번\s?주|금주', 'W'), (r'월간|월별|이번\s?달', 'M')]
+
+
+def data_cycles(text, scope=None):
+    """official_for가 이 주제 글자에 붙일 공식 시계열의 주기들(네트워크 안 부름 — 아래 official_for와 같은 낱말 규칙)."""
+    out = {FRED_CYCLE[src[1]] if src[0] == 'fred' else src[2] for pat, src in OFFICIAL if re.search(pat, text, re.I)}
+    if scope == '부동산' or re.search(APT_PAT, text): out.add('M')   # ECOS 901Y089는 월(M)
+    return out
+
+
+def period_mismatch(text, scope=None):
+    """주제가 '주간 아파트값'처럼 자료보다 촘촘한 주기를 말하면 그 까닭(문자열), 맞으면 None.
+       12/3 tf1203-1: 주제는 부동산원 주간 동향인데 붙는 자료는 ECOS 월간 → 글이 주간 숫자 없이 '주간'을 말하게 된다."""
+    need = [c for pat, c in PERIOD_WORDS if re.search(pat, text)]
+    if not need: return None
+    have = data_cycles(text, scope)
+    fin = min((CYCLE_RANK[c] for c in have), default=None)
+    bad = [c for c in need if fin is None or fin > CYCLE_RANK[c]]
+    return f"주제 주기 {'·'.join(bad)} · 공식 자료 주기 {'·'.join(sorted(have)) or '없음'}" if bad else None
 
 
 def official_for(item):
@@ -53,7 +75,7 @@ def official_for(item):
                     o.fred_series(src[1], src[2]) if src[0] == 'fred' else o.ecos_series(*src[1:])
                 except Exception as e:
                     print('  공식 원문 실패', src[2], type(e).__name__)
-        if item.get('scope') == '부동산' or re.search(r'아파트|집값|매매가', text):
+        if item.get('scope') == '부동산' or re.search(APT_PAT, text):
             regs = [r for r in APT_REGION if r in text]
             for r in ['전국'] + regs:
                 try: o.ecos_series('901Y089', 'M', '100' if r == '전국' else APT_REGION[r], f'아파트 매매 실거래가격지수({r})', '200601')

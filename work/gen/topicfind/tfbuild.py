@@ -14,6 +14,7 @@
 #      popular : 유튜브 인기 차트(videos.list chart=mostPopular regionCode=KR, 1단위) 제목 → 범위 안 제목의 검색어(LLM, 제목 낱말만)
 #      outlier : queue.json의 10배(STRONG_X) 영상 제목 → 검색어(LLM, 제목 낱말만) · 배수 순 — 1of10 방식
 #   ③ 범위 판정: LLM(codexllm.ask 먼저)이 검색어마다 배당/지수/부동산/X — 예시는 손 목록 시절 QUERIES 9개 그대로. 결과는 state/scope.json에 쌓아 다시 묻지 않는다.
+#   ③' 주기 맞추기: 주제·일정 이름이 '주간·일간·월간'을 말하는데 카페가 붙일 공식 자료(cafe/storm.data_cycles)가 그보다 성기면 버린다(12/3 tf1203-1 '주간 아파트값' ↔ ECOS 월간).
 #   ④ 고르기: 칸마다 Thompson sampling(Russo 외 arXiv 1707.02038) — 신호별·범위별 사후분포에서 한 번씩 뽑아 가장 큰 신호·범위,
 #      그 안에서 MMR(Carbonell·Goldstein 1998, KeyBERT 구현 diversity 기본값 0.5)로 이미 고른 것과 겹치지 않는 후보. 칸을 여러 개 한꺼번에 채우는
 #      것은 병렬 Thompson(Kandasamy 외 AISTATS 2018, arXiv 1705.09236 — 칸마다 따로 뽑는다).
@@ -247,7 +248,13 @@ def titles_to_queries(titled):
 # ───────── 후보 모으기 ─────────
 def candidates(need, exclude_yt):
     """{신호: [{'term','scope','score','why'}]} — 갈래마다 자기 순서. 범위 판정은 순서대로 필요한 만큼만(LLM 호출 아끼기)."""
-    C = {s: [] for s in F.SIGNALS}; info = {}
+    C = {s: [] for s in F.SIGNALS}; info = {'period_drop': []}
+    from cafe import storm   # fix.py와 같은 import(gen/storm 폴더와 이름이 겹친다) — 주제가 말하는 주기 ↔ 카페가 붙일 공식 자료 주기(storm.data_cycles)
+
+    def pok(text, scope, term):
+        why = storm.period_mismatch(text, scope)
+        if why: info['period_drop'].append(f'{term} — {why}')
+        return not why
     good = F.good_terms('yt') + F.good_terms('cafe')
     rel = searchad([t for _, t in SEEDS] + good)
     info['related_n'] = len(rel); info['hints'] = [t for _, t in SEEDS] + good
@@ -258,7 +265,7 @@ def candidates(need, exclude_yt):
             part = ordered[i:i + LLM_CHUNK]
             sc = classify([r['kw'] for r in part])
             for r in part:
-                if sc.get(r['kw']) in F.SCOPES: got.append({'term': r['kw'], 'scope': sc[r['kw']], 'score': r['_s'], 'vol': r['vol'], 'why': why(r)})
+                if sc.get(r['kw']) in F.SCOPES and pok(r['kw'], sc[r['kw']], r['kw']): got.append({'term': r['kw'], 'scope': sc[r['kw']], 'score': r['_s'], 'vol': r['vol'], 'why': why(r)})
             if len([g for g in got if F.norm(g['term']) not in exclude_yt]) >= need: break
         C[sig] = got
 
@@ -287,7 +294,7 @@ def candidates(need, exclude_yt):
     sc = classify([k for k, _ in terms])
     for i, (k, e) in enumerate(terms):
         s = e.get('scope') or sc.get(k)
-        if s in F.SCOPES:
+        if s in F.SCOPES and pok(k + ' ' + e['name'], s, k):   # 일정 이름의 주기까지 본다(부동산원 '주간' 동향 → 월 자료면 버림)
             v = vol.get(F.norm(k), {}).get('vol')
             C['season'].append({'term': k, 'scope': s, 'score': len(terms) - i, 'vol': v,
                                 'why': f"{e['name']} {e['start'].isoformat()}(남은 {(e['start'] - today()).days}일, lead {e['lead']}) · {e['src'][:70]}"})
@@ -300,6 +307,7 @@ def candidates(need, exclude_yt):
     qs = titles_to_queries(titled)
     vol = searchad([q for _, q, _, _, _ in qs]) if qs else {}
     for sig, q, s, t, o in qs:
+        if not pok(q, s, q): continue
         C[sig].append({'term': q, 'scope': s, 'score': o, 'vol': vol.get(F.norm(q), {}).get('vol'),
                        'why': f'유튜브 인기 차트 KR {51 - o}위(제목은 저장 안 함 — 개발자 정책 III.E.4)' if sig == 'popular' else f'아웃라이어 {o}배 「{t[:40]}」(queue.json)'})
     for s in C: C[s] = sorted(C[s], key=lambda c: -(c['score'] or 0))

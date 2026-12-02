@@ -83,6 +83,16 @@ def checks(md, facts):
     src = [r[0] for r in fact_rows(facts) if len(r[0]) >= 4]
     at = [(i, l) for i, l in speech_lines(md) if ATTR.search(l) and not any(s in l for s in src)]
     if at: out.append(('사실표 밖 인물 발언 (지휘자 12/2 지시 2)', '사실표에 없는 사람의 말·주장 문장 — 지운다(출처가 경쟁 영상 제목뿐인 주장은 사실이 아니다):\n' + '\n'.join(f'  {i}줄: {l}' for i, l in at)))
+    # ⑥ 대본 채점 gen/craft/scriptcheck.py(커밋 c3dca1b) — 결정적 관문 + LLM 이진 문항 3개(2분 안 답·제목 약속·투자 권유).
+    #    12/3 지휘자: 투자 권유 판정이 시험 두 번 중 한 번 45행을 놓침 → LLM 판정은 두 번 돌리고 하나라도 걸리면 실패(같은 문항이 둘 다 걸리면 지적 줄을 합친다).
+    from craft import scriptcheck
+    got = {}
+    for k in range(2):
+        for name, msg in scriptcheck.check(md, facts, llm=True):
+            key = re.sub(r'\s*\[[^\]]*판정\]$', '', name)   # '[codex 판정]' 꼬리만 다름
+            if key not in got: got[key] = (name, msg)
+            elif msg != got[key][1] and msg not in got[key][1]: got[key] = (got[key][0], got[key][1] + f'\n  (판정 {k + 1}회째)\n' + msg)
+    out += list(got.values())
     return out
 
 

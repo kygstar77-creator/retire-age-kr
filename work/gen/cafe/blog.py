@@ -228,7 +228,7 @@ def main():
     s = getattr(official, 'series', {}) or {}
     if item.get('dart') and s:
         y = max(s); basis = f"금융감독원 전자공시(DART) {s[y][3]}(결산 기준일 {s[y][6]}) {P.TODAY} 조회"
-        src_line = f"{name} 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)"
+        src_line = P.dart_src(name, official)
     else:
         basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({x['title'].split('(')[-1].rstrip(')') for x in official.docs}))
     tg, vol = tags(title, body)

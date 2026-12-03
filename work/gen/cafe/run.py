@@ -72,7 +72,7 @@ def main():
     s = getattr(official, 'series', {}) or {}
     if item.get('dart') and s:
         y = max(s); basis = f"DART {s[y][3]}(결산 기준일 {s[y][6]}) {P.TODAY} 조회"
-        src_line = f"{item['dart'][1]} 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)"
+        src_line = P.dart_src(item['dart'][1], official)
     else:
         basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({d0['title'].split('(')[-1].rstrip(')') for d0 in official.docs}))
     # 12/3 v10: checklist '공식 출처와 계산 기준을 명시하는가 → 아니오'(출처 줄만 있고 세후 값의 계산 기준이 없음) → 사실표 계산 줄의 세율 그대로 한 줄

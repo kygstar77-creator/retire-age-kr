@@ -335,6 +335,16 @@ def _status(u):
     except Exception as e: return getattr(e, 'code', type(e).__name__)
 
 
+def dart_src(name, official):
+    """DART 배당 글 출처 줄 — 실제로 쓴 공식 문서 종류를 다 적는다(정기보고서 · 배당결정 공시 · 법령 조문).
+       12/3 v15: checklist '공식 공시·법령 출처와 파이어맵 계산값을 구분해 밝혔는가 → 아니오'(출처 줄이 정기보고서 하나뿐인데 본문은 배당결정 공시·세법 값을 씀)."""
+    out = [f'{name} 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)']
+    if any('배당결정' in d['title'] for d in official.docs): out.append(f'{name} 현금ㆍ현물배당결정 공시(금융감독원 DART)')
+    laws = [re.sub(r'\s*\[.*', '', d['title']) for d in official.docs if '국가법령정보센터' in d['title']]
+    if laws: out.append(' · '.join(dict.fromkeys(laws)) + '(국가법령정보센터)')
+    return ' · '.join(out)
+
+
 def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src_line, basis, method=''):
     os.makedirs(pkg, exist_ok=True)
     summary = [s.lstrip('-•* ').strip() for s in summary if '한눈에 정리' not in s and s.strip('-•* ')]

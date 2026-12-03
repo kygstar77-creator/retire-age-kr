@@ -83,6 +83,7 @@ def checks(md, facts):
     src = [r[0] for r in fact_rows(facts) if len(r[0]) >= 4]
     at = [(i, l) for i, l in speech_lines(md) if ATTR.search(l) and not any(s in l for s in src)]
     if at: out.append(('사실표 밖 인물 발언 (지휘자 12/2 지시 2)', '사실표에 없는 사람의 말·주장 문장 — 지운다(출처가 경쟁 영상 제목뿐인 주장은 사실이 아니다):\n' + '\n'.join(f'  {i}줄: {l}' for i, l in at)))
+    out += [('가상 인물 (옛 SKILL 10/21)', m) for m in __import__('legacy.cafecheck', fromlist=['x']).persona_msgs(open(md, encoding='utf-8').read())]   # CUTOVER B42
     # ⑤-2 구어 아닌 말 — ytlong gate가 녹음 원고(say)에 거는 aitell.spoken_check(data/not_spoken.json)를 대본 단계에서 먼저(12/3 지휘자: 어느 관문에도 없었다)
     sp, _ = aitell.spoken_check(aitell.script_lines(md, 'say'))
     if sp: out.append(('구어 아닌 말 (aitell.spoken_check · data/not_spoken.json · ytlong gate)', f'구어 아닌 말 {len(sp)}곳 — 바꿀 말로 고쳐 쓴다:\n'

@@ -31,7 +31,8 @@ RUNSTATE = os.path.join(HERE, 'state', 'run.json')
 COMPS = os.path.join(HERE, 'state', 'comps.json')
 PY = [sys.executable]
 KST = datetime.timezone(datetime.timedelta(hours=9))
-DAILY = ('learn', 'optimize')
+DAILY = ('learn', 'optimize', 'reserve')
+RESERVE_MIN = 2   # 옛 firemap-youtube-loop·video-producer SKILL '대본 비축은 늘 2편 이상 유지한다'(CUTOVER B37) — 새 값 아님
 import gemini
 
 
@@ -292,7 +293,7 @@ def s_screen(ctx):
         old = sd + '_stale_' + datetime.datetime.now(KST).strftime('%Y%m%d%H%M'); os.replace(sd, old)
         print(f'  대본·사실표가 바뀜 — 옛 화면은 {os.path.relpath(old, REPO)}로 옮김', flush=True)
     os.makedirs(sd, exist_ok=True); jsave(sj, {'sig': sig, 'at': now()})
-    try: res = screen.make_screen(d, None, ep=E if os.path.exists(os.path.join(E, 'voice.json')) else None)
+    try: res = screen.make_screen(d, None, ep=E if os.path.exists(os.path.join(E, 'voice.json')) else None, unit=ep)
     except gemini.Exhausted: raise
     except RuntimeError as e: raise Stop(str(e))
     bad = [r for r in res if not os.path.exists(os.path.join(sd, f"scene{r['n']}", 'succ_rendered.txt'))]
@@ -341,7 +342,9 @@ def say_commas(d, recs):
     sp = os.path.join(d, 'say.json'); pairs = jload(sp, []) or []
     ask = '\n'.join(['한국어 TTS가 아래 문장을 읽었더니 두 받아쓰기 모델이 모두 같은 자리를 다르게 들었습니다. 그 자리를 또렷하게 읽히도록',
                      '쉼표(,)나 띄어쓰기만 넣은 조각을 만드세요. 낱말·글자는 하나도 바꾸지 마세요. 조각은 원문에 그대로 있는 4~20자.',
-                     *[f"- 원문: {r['text']}\n  들린 것: {' / '.join(r.get('heard') or [])}\n  표시: {r.get('flag')}" for r in recs],
+                     '표시 괄호 안 "A→B"가 틀리게 들린 글자입니다. 그 글자가 든 낱말 바로 앞에서 끊어 읽히게 하세요.',
+                     *[f"- 원문: {r['text']}\n  들린 것: {' / '.join(r.get('heard') or [])}\n  표시: {r.get('flag')}"
+                       + ''.join(f"\n  이미 해 봤는데 또 걸림: {x} → {y}" for x, y in pairs if x in r['text']) for r in recs],
                      'JSON 배열만: [["원문 조각", "쉼표 넣은 조각"], ...]'])
     got, _ = lfpack.ask_json(ask, 'say-commas', '[')
     norm = lambda x: re.sub(r'[\s,]', '', x)
@@ -349,7 +352,7 @@ def say_commas(d, recs):
     only = lambda a: body.count(a) == sum(r['text'].count(a) for r in recs)
     add = [[a, b] for a, b in (g for g in got if isinstance(g, list) and len(g) == 2)
            if isinstance(a, str) and isinstance(b, str) and a != b and norm(a) == norm(b) and any(a in r['text'] for r in recs) and only(a) and [a, b] not in pairs]
-    if add: jsave(sp, pairs + add)
+    if add: jsave(sp, [q for q in pairs if q[0] not in {x for x, _ in add}] + add)   # 같은 조각의 옛 쌍(또 걸린 것)은 새 쌍으로 바꾼다
     print(f'  say.json 쉼표 쌍 {add}', flush=True)
     return len(add)
 
@@ -464,7 +467,7 @@ def s_render(ctx):
 def s_viewer(ctx):
     v = os.path.join(WORK, 'viewer.py')
     if not os.path.exists(v): return 'viewer.py 없음 — 건너뜀(자리만)'
-    code, tail = sh([v, ctx['ep']], ok=(0, 1, 3, 75))
+    code, tail = sh([v, ctx['ep']] + __import__('legacy.rival', fromlist=['x']).args(ctx['ep']), ok=(0, 1, 3, 75))   # CUTOVER B24 경쟁 1위 --rival
     if code == 3: raise Stop('기계 시청: 제미나이 한도가 다 막힘 — 다음 실행에서 이어 감')
     if code == 75: raise Stop('기계 시청: 렌더 중인 영상이라 기다림')
     first = next((l for l in tail.splitlines() if 'VIEWER' in l), tail.splitlines()[-1] if tail else '')
@@ -570,8 +573,40 @@ def s_upload(ctx):
     return f'업로드 끝 {vid} · 올린 뒤 호출(meta.apply_after_upload) 함'
 
 
+def new_ep_name(taken=()):
+    """새 편 이름 G-<월일>, 같은 날 이미 있으면 G-<월일>2, 3 … (lfrender 출력 이름 [a-z]숫자.mp4 꼴을 지키려고 글자 대신 숫자)"""
+    base = 'G-' + datetime.datetime.now(KST).strftime('%m%d'); ep = base; k = 2
+    while os.path.exists(ep_dir(ep)) or ep in taken: ep = f'{base}{k}'; k += 1
+    return ep
+
+
+def reserve_left(st):
+    """비축 대본 중 아직 녹음 안 한 편(ep/<편>/voice.json 없음·지금 만드는 편 아님)."""
+    cur = (st.get('cur') or {}).get('ep')
+    return [r for r in st.get('reserve') or [] if r['ep'] != cur and not os.path.exists(os.path.join(ep_dir(r['ep']), 'voice.json'))
+            and os.path.exists(os.path.join(ep_dir(r['ep']), 'script.md.edit.json'))]
+
+
+def s_reserve(ctx):
+    """CUTOVER B37 대본 비축 — 옛 youtube-loop·video-producer SKILL 순서 그대로: '대본 비축은 늘 2편 이상 유지한다' ·
+    '모자라면 다음 회차 첫 일이 비축분 만들기' · '무료 TTS 한 창에 1편분을 녹음한다'(녹음은 본편만, 비축은 대본까지).
+    같은 부품 topics → plan → script → export(관문·편집 서명 그대로)를 따로 연 편에 돌리고 state/run.json reserve에 적는다.
+    새 편(인자 없이 실행)은 비축분이 있으면 그 편을 screen부터 잇는다(main)."""
+    st = ctx['st']; st['reserve'] = reserve_left(st); made = []
+    while len(st['reserve']) < RESERVE_MIN:
+        sub = {'ep': new_ep_name({r['ep'] for r in st['reserve']} | {ctx['ep']}), 'vid': None, 'out': None, 'dry': ctx.get('dry')}
+        for f in (s_topics, s_plan, s_script, s_export):
+            try: print(f'  비축 {sub["ep"]} {f.__name__[2:]}: {f(sub)[:160]}', flush=True)
+            except (Stop, gemini.Exhausted): raise
+            except Exception as e: raise Stop(f'비축 {sub["ep"]} {f.__name__[2:]} 오류 {type(e).__name__}: {str(e)[:200]}')   # 되먹임 단계처럼 본편은 계속
+        st['reserve'].append({'ep': sub['ep'], 'vid': sub['vid'], 'out': os.path.relpath(sub['out'], REPO), 'at': now()}); jsave(RUNSTATE, st)
+        made.append(sub['ep'])
+    return f"대본 비축 {len(st['reserve'])}편(최소 {RESERVE_MIN})" + (f" · 새로 {', '.join(made)}" if made else ' — 충분')
+
+
 STEPS = [('learn', s_learn, '공개 48시간 지난 편 + 생성 편 지속 곡선 → 문장·규칙 후보(하루 한 번)'),
          ('optimize', s_optimize, 'OPRO 대본 지시문: 실측 record → 사후확률 판정 → 새 후보(gen/optimize.py, 하루 한 번)'),
+         ('reserve', s_reserve, '대본 비축 2편(옛 SKILL "모자라면 다음 회차 첫 일", CUTOVER B37): 모자라면 topics→plan→script→export를 새 편에(하루 한 번)'),
          ('topics', s_topics, '경쟁 아웃라이어 검색 → 주제 큐'),
          ('plan', s_plan, '기획 TEA 장면 계획·스토리보드(gen/plan.py)'),
          ('script', s_script, '대본 TEA 해설 + 관문 재작성 루프(gen/script.py·fix.py)'),
@@ -612,9 +647,13 @@ def main(a):
         print(f"이어 하기: {ep} — 지난번 {cur.get('stopped_at') or start} 단계에서 멈춤({(cur.get('reason') or '')[:120]}) → {start}부터")
     else:
         ep = opt('--ep'); vid = opt('--vid'); start = opt('--from'); out = None
-        if not ep:   # 새 편 이름 G-<월일>, 같은 날 이미 있으면 G-<월일>2, 3 … (lfrender 출력 이름 [a-z]숫자.mp4 꼴을 지키려고 글자 대신 숫자)
-            base = 'G-' + datetime.datetime.now(KST).strftime('%m%d'); ep = base; k = 2
-            while os.path.exists(ep_dir(ep)) and not (cur.get('ep') == ep and cur.get('vid') == vid): ep = f'{base}{k}'; k += 1
+        rs = reserve_left(st) if not (ep or vid or start) else []
+        if rs:   # 비축 대본(B37)이 있으면 새 주제 대신 가장 오래된 비축 편을 screen부터 잇는다
+            r = rs[0]; st['reserve'] = [x for x in st.get('reserve') or [] if x['ep'] != r['ep']]
+            ep, vid, start, out = r['ep'], r['vid'], 'screen', os.path.join(REPO, r['out'])
+            print(f"비축 대본 {ep}({r['at']}) → screen부터")
+        elif not ep:
+            ep = cur['ep'] if (cur.get('ep') and cur.get('vid') == vid and vid and os.path.exists(ep_dir(cur['ep']))) else new_ep_name()
         if start and cur.get('ep') == ep and cur.get('out'): out = os.path.join(REPO, cur['out']); vid = vid or cur.get('vid')
     if opt('--only'): todo = [opt('--only')]
     else:
@@ -623,7 +662,7 @@ def main(a):
     if opt('--to'):
         if opt('--to') not in todo: print(f'--to {opt("--to")}: 이 편은 이미 그 단계를 지났다(다음 단계 {start})'); todo = [n for n in todo if n in DAILY]
         else: todo = todo[:todo.index(opt('--to')) + 1]
-    ctx, done = {'ep': ep, 'vid': vid, 'out': out, 'dry': '--dry' in a}, []
+    ctx, done = {'ep': ep, 'vid': vid, 'out': out, 'dry': '--dry' in a, 'st': st}, []
 
     def save_cur(nxt, stopped=None, reason=None):
         st['cur'] = {'ep': ep, 'vid': ctx.get('vid'), 'out': os.path.relpath(ctx['out'], REPO) if ctx.get('out') else None,

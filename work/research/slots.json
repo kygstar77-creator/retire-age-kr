@@ -644,7 +644,7 @@
    {
     "item": "MD-1(부동산 — 목동 재건축, 14개 단지 진행 단계별 1년 실거래, ep/MD-1)",
     "ep": "longform/ep/MD-1",
-    "status": "2026-11-30 16:27 youtube-loop: 1일차 첫 조각 — 수요 kwvol 목동재건축 20,670·단지명 4~8천(각도 대지지분 400·단계 10은 앞에 안 둠)·3배 넘는 경쟁 6편(갈아탈ZIP 42.8배 11/23)·댓글 질문 5개 → plan.md · toc_compare 1차 12편(시간표 7편, 포화 아직) · 재탕: H-3 목동 실거래 — 새 것 3개는 원문(정비몽땅·양천구 고시) 확인 뒤 확정, 못 채우면 주제 교체 · 관문 미통과(비축 아직 0/1) · 12/8 11:30 부동산 차례 후보",
+    "status": "2026-12-04 youtube-loop: 12/8 11:30 칸으로 옮김(비축에서 뺌 — 비축 롱폼 다시 0/1) | 2026-11-30 16:27 youtube-loop: 1일차 첫 조각 — 수요 kwvol 목동재건축 20,670·단지명 4~8천(각도 대지지분 400·단계 10은 앞에 안 둠)·3배 넘는 경쟁 6편(갈아탈ZIP 42.8배 11/23)·댓글 질문 5개 → plan.md · toc_compare 1차 12편(시간표 7편, 포화 아직) · 재탕: H-3 목동 실거래 — 새 것 3개는 원문(정비몽땅·양천구 고시) 확인 뒤 확정, 못 채우면 주제 교체 · 관문 미통과(비축 아직 0/1) · 12/8 11:30 부동산 차례 후보",
     "by": "firemap-youtube-loop",
     "at": "2026-11-30 16:27",
     "gates_ok": null
@@ -5764,15 +5764,16 @@
   {
    "at": "2026-12-08 11:30",
    "kind": "long",
-   "item": "G-1203(지수 — 이광수 코스피 전망 \"지지선 다 깨졌다\"… 4,800선 내 주식, 지금 버텨도 될까?, ep/G-1203)",
-   "owner": "gen/run.py",
+   "item": "MD-1(부동산 — 목동 재건축, 14개 단지 진행 단계별 1년 실거래, ep/MD-1)",
+   "ep": "longform/ep/MD-1",
+   "owner": "firemap-youtube-loop",
    "gates_ok": null,
-   "note": "gen/lfpack.slot 2026-12-03 18:01: 옛 칸 규칙(long_every_days 2·long_anchor 2026-11-02·cadence long 11:30·lead 24시간·앞뒤 하루 롱폼 없음 ytlong C1)으로 기계가 고름 · 관문 통과 전(gates_ok None)"
+   "note": "youtube-loop 2026-12-04 04:4x: G-1203에서 MD-1로 바꿈 — G-1203은 gen/state/run.json 12/3 20:21 '대본 관문 5번 고쳐도 실패 — 이 편은 멈춤'(대본 52줄·이해 시험·5문항·첫 60초 없음, 12/3 밤 유튜브 옛 방식 복귀로 기계 롱폼 회차 없음) · MD-1은 심사 7.13 통과·editor 서명 12/3 07:07(해시 일치)·이해 시험 있음, 녹음·렌더·shot_plan 파일은 PD · 관문 기한 12/7 11:30 | 옛 줄: gen/lfpack.slot 2026-12-03 18:01: 옛 칸 규칙(long_every_days 2·long_anchor 2026-11-02·cadence long 11:30·lead 24시간·앞뒤 하루 롱폼 없음 ytlong C1)으로 기계가 고름 · 관문 통과 전(gates_ok None)"
   },
   {
    "at": "2026-12-10 11:30",
    "kind": "long",
-   "item": "SN-1(지수 — S&P500 vs 나스닥100, 아무 달에 사서 10년 묻었다면 · 1985년부터 374번, ep/SN-1)",
+   "item": "SN-1(지수 — S&P500 vs 나스닥100, 아무 달에 사서 10년 묻었다면 · 1986년부터 371번(FRED 1차, 12/3 research), ep/SN-1)",
    "ep": "longform/ep/SN-1",
    "owner": "firemap-youtube-loop",
    "gates_ok": null,

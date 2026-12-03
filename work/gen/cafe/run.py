@@ -80,9 +80,13 @@ def main():
     # 표지: 주제어 = 주제 앞 두 낱말, 숫자 줄 = 마지막 해 1주 배당금(공식 원문 값)
     w = a.topic.split()
     num = (f"{max(s)}년 1주 {s[max(s)][0]}원" + ('' if str(s[max(s)][6]).endswith('12-31') else ' 누적') if item.get('dart') and s else '')
+    ld = P.last_decision(official)   # 12/3 v5: 표지 숫자 줄 "2026년 1주 5,347원 누적"이 경쟁 표지보다 3번 다 못함, "1주 4,601원"(마지막 배당결정 한 번 값)은 3번 중 2번 나음 → 마지막 배당결정 값
+    if item.get('dart') and ld: num = f'{ld[1]}분기 1주 {ld[2]}원'
     # 12/3 v2: 제목 '3분기 배당금 4,601원'인데 표지는 '2026년 1주 5,347원'(9/30까지 누적) — 제목에 공식 원문 숫자가 있으면 표지 숫자 줄도 제목에서 주제어만 뺀 그 말로 맞춘다
     tnum = ' '.join(x for x in title.split() if x not in w).strip()
-    if V._nums(tnum) and V._nums(tnum) <= P.official_nums(official): num = tnum
+    # 12/3 v5: 제목 "4분기 배당금과 일정, 공시에서 확인할 내용"의 "4"만 보고 숫자 줄로 썼다(경쟁 표지 비교 못함) → 원·% 값이 든 말일 때만
+    # 12/3 v6: 제목 말 "주당 4,601원은?"이 띠 표지에서 경쟁 비교 0/3, 같은 값 "1주 4,601원"은 3/3 나음 → 제목 숫자가 마지막 배당결정 값과 같으면 그대로 둔다
+    if EL.fact_tokens(tnum) and V._nums(tnum) <= P.official_nums(official) and not (ld and ld[2] in tnum): num = tnum
     rc, msg = P.cover(pkg, '/'.join([w[0], ' '.join(w[1:]) or w[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
     print('   표지', rc, msg.strip().splitlines()[-1] if msg.strip() else '')
     if rc == 0: print('   표지 확인', P.cover_review(pkg))

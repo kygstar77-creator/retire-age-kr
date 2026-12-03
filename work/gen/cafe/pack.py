@@ -95,9 +95,10 @@ def images(pkg, official, name):
         last = next((x for x in official.docs if '배당결정' in x['title'] and add and f'{y}년 {add[-1][0]}분기' in x['title']), None)
         pay = last and re.search(r'지급 예정일 \d{4}-\d{2}-\d{2}\((\d+월 \d+일)\)', ' '.join(last['snippets']))
         _B.card(os.path.join(pkg, 'img', '01.png'), f'{y}년 {add[-1][0]}분기 배당' + (f' · 지급 예정일 {pay[1]}' if pay else '') if add else f'{y}년 배당',
-                f'{name} {y}년 ' + (f'{add[0][0]}~{add[-1][0]}분기 1주 배당금 합계' if ok_sum else '1주 배당금' + (f'({s[y][6][5:7].lstrip("0")}월 말 기준일까지)' if part else '')),
-                f'{s[y][0]}원', parts=[(f'{q}분기', int(v.replace(',', '')), f'{v}원') for q, v in add] if ok_sum else (),
-                sub=None if ok_sum else f'{ys[0]}년 {s[ys[0]][0]}원', src='금융감독원 DART 정기보고서 · 배당결정 공시', scene='coins_calendar')
+                # 12/3 v7: 큰 숫자 '1~3분기 합계 5,347원'이 경쟁 그림(374원→4,601원·100주 세후)보다 '못함' → 큰 숫자는 마지막 분기 1주 값, 합계는 보조 줄(시험 3번 모두 '나음')
+                f'{name} {y}년 ' + (f'{add[-1][0]}분기 1주 배당금' if ok_sum else '1주 배당금' + (f'({s[y][6][5:7].lstrip("0")}월 말 기준일까지)' if part else '')),
+                f'{add[-1][1]}원' if ok_sum else f'{s[y][0]}원', parts=[(f'{q}분기', int(v.replace(',', '')), f'{v}원') for q, v in add] if ok_sum else (),
+                sub=f'{add[0][0]}~{add[-1][0]}분기 합계 {s[y][0]}원' if ok_sum else f'{ys[0]}년 {s[ys[0]][0]}원', src='금융감독원 DART 정기보고서 · 배당결정 공시', scene='coins_calendar')
         rows = [[f'{y}년' + ('' if s[y][3] == '사업보고서' else f'({s[y][6][5:7].lstrip("0")}월까지)'), f'{s[y][0]}원', (f'{s[y][1]}%' if s[y][1] not in (None, '-') else '-')] for y in ys]
         tax = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
         m = tax and re.search(r'1주 ([\d,]+)원 × 100주 = 세전 ([\d,]+)원 .*세금 합계 ([\d,]+)원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
@@ -153,6 +154,13 @@ def series_images(pkg, official, rec, names):
     return out
 
 
+def last_decision(official):
+    """마지막 분기 배당결정 공시 (해, 분기, 보통주 1주 값) — DART 원문 문서 제목·첫 조각에서."""
+    qs = [(int(m[1]), int(q[1]), v[1]) for x in official.docs if '배당결정' in x['title']
+          for m, q, v in [(re.search(r'(\d{4})년', x['title']), re.search(r'(\d)분기', x['title']), re.search(r'보통주 ([\d,]+)원', x['snippets'][0]))] if m and q and v]
+    return max(qs) if qs else None
+
+
 def cover_icon(pkg, topic, num, sub, src):
     r = subprocess.run([PY, os.path.join(WORK, 'cafecover.py'), pkg, '--topic', topic, '--num', num, '--sub', sub, '--src', src],
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
@@ -160,11 +168,18 @@ def cover_icon(pkg, topic, num, sub, src):
 
 
 def cover(pkg, topic, num, sub, src):
-    ill = illust(scene_for(' '.join([topic, num, sub])))   # 12/3: 아이콘 표지가 경쟁 대표 그림보다 '못함'·최근 10장 옆 '구별 안 됨' → 사물 그림(없으면 아이콘 그대로)
+    # 12/3: 아이콘 표지가 경쟁 대표 그림보다 '못함'·최근 10장 옆 '구별 안 됨' → 사물 그림(없으면 아이콘 그대로)
+    # 12/3 v6: 오른쪽 아래 400px 그림도 '못함 — 여백이 많아 시선이 덜 끌림' → 바탕색과 같은 색 그림(사물은 아래 45%)을 판 전체에 깐다
+    sys.path.insert(0, WORK); import cafecover as CC
+    bg = CC.pick_bg(CC.recent_covers(10, exclude=os.path.abspath(pkg)))
+    ill = illust(scene_for(' '.join([topic, num, sub])), ILL_BG[bg], low=True)
     if not ill: return cover_icon(pkg, topic, num, sub, src)
     # 사물 그림이 크면 보조 줄 자리가 없다(주제어 96px 아래로 줄면 cafecover가 거부) → 보조 줄은 출처 줄로 옮긴다
-    r = subprocess.run([PY, os.path.join(WORK, 'cafecover.py'), pkg, '--topic', topic, '--num', num, '--sub', '', '--src', sub or src, '--photo', ill],
-                       capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+    # 12/3 v6: 주제어 두 줄('삼성전자/배당금')은 글 칸이 좁아 113px → 한 줄 148px이 경쟁 비교 3/3 나음 → 한 줄부터, 거부되면 두 줄
+    for t in dict.fromkeys([topic.replace('/', ' '), topic]):
+        r = subprocess.run([PY, os.path.join(WORK, 'cafecover.py'), pkg, '--topic', t, '--num', num, '--sub', '', '--src', sub or src, '--photo', ill, '--bleed', '560', '--bg', bg],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+        if not r.returncode: break
     if r.returncode: return cover_icon(pkg, topic, num, sub, src)   # 그래도 거부하면 아이콘 표지로
     return r.returncode, (r.stdout + r.stderr)[-600:]
 
@@ -174,8 +189,12 @@ def cover_review(pkg):
     p100, pb = os.path.join(pkg, 'cover_100.png'), os.path.join(pkg, 'cover_board.png')
     a = llm('첫 그림은 100px로 줄인 카페 글 표지입니다. 읽히는 글자를 그대로 한 줄로 적으세요. 하나도 안 읽히면 "안 읽힘"이라고만 쓰세요.', 'cover-100', [p100]).strip().split('\n')[0]
     # 12/3 v3: cafecover.board()는 새 표지를 맨 오른쪽(빨간 테두리)에 놓는데 '왼쪽 첫 칸이 새 표지'라고 물어 남의 표지를 판정했다 → 그림 배치대로 묻는다
-    b = llm('그림은 맨 오른쪽 빨간 테두리 칸이 새 표지이고 그 왼쪽이 최근 표지 10장입니다. 새 표지가 바탕색·그림으로 나머지와 구별되면 무엇으로 구별되는지 한 줄로, '
-            '구별 안 되면 "구별 안 됨"이라고만 쓰세요.', 'cover-board', [pb]).strip().split('\n')[0]
+    # 12/3 v5: 같은 비교판을 세 번 읽히면 '구별 안 됨' 1 · '노란 바탕으로 구별' 3처럼 갈린다 → 세 번 읽고 많은 쪽(Self-Consistency, Wang et al. 2022 다수결). 둘 다 같은 무게라 기준을 늦추지 않는다
+    bs = [llm('그림은 맨 오른쪽 빨간 테두리 칸이 새 표지이고 그 왼쪽이 최근 표지 10장입니다. 새 표지가 바탕색·그림으로 나머지와 구별되면 무엇으로 구별되는지 한 줄로, '
+              '구별 안 되면 "구별 안 됨"이라고만 쓰세요.', 'cover-board', [pb]).strip().split('\n')[0] for _ in range(3)]
+    no = [x for x in bs if re.search(r'구별 ?안', x)]
+    b = no[0] if len(no) >= 2 else next(x for x in bs if not re.search(r'구별 ?안', x))
+    b += f' (3번 읽기 중 구별 {3 - len(no)})'
     open(os.path.join(pkg, 'cover_review.md'), 'w', encoding='utf-8').write(
         f'# 표지 확인 {TODAY} (Gemini 그림 읽기 — work/gen/cafe/pack.py)\n100px 읽힘: {a}\n최근 10장 옆 구별: {b}\n')
     return a, b
@@ -494,31 +513,48 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         try: fails = json.load(open(cj, encoding='utf-8')).get('fail', [])
         except Exception: fails = []
         qs = [q for f in fails if f.startswith('[점검]') and '사실' in f.split('→')[0] for q in re.findall(r'"([^"]{8,})"', f)]
-        quoted = [x.strip() for q in qs for x in SENT.split(q) if len(x.strip()) >= 8]
+        # 12/3 v6: 인용이 ' / '로 이어지고, 같은 회차 Self-Refine이 말끝을 바꿔(-습니다→-어요) 글자 그대로는 3회 내내 안 맞았다 → ' / '로 나누고 앞 20자로 맞춘다
+        quoted = [x.strip().strip('…').strip() for q in qs for y in q.split(' / ') for x in SENT.split(y) if len(x.strip()) >= 8]
         if quoted:
             D = _doc(pkg)
+            import difflib   # 12/3 v8: 한눈에 정리 줄은 '개인의 금융소득'→'개인 금융소득'처럼 한 글자만 달라 안 맞았다 → 20자 넘게 이어서 같으면 같은 주장
+            lcs = lambda a, b: difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b)).size
+            hit = lambda s: next((x for x in quoted if s.strip().rstrip('.') in x or x.rstrip('.') in s or lcs(x, s) >= min(20, len(x) - 2)), None)
             for di, li, si, s, _ in list(_sents(D)):
-                if D[di]['lead'] or re.search(r'\d', s): continue
-                if any(s.strip().rstrip('.') in x or x.rstrip('.') in s for x in quoted):
-                    _drop(D, di, li, si); log.append('사실표 밖 주장 지움(checklist 인용): ' + s[:50])
+                x = hit(s)
+                if not x: continue
+                lead_ok = not D[di]['lead'] or sum(1 for t in D[di]['lines'][li] if t) > 1
+                if not re.search(r'\d', s) and lead_ok:
+                    _drop(D, di, li, si); log.append('사실표 밖 주장 지움(checklist 인용): ' + s[:50]); continue
+                # 12/3 v8: 인용이 숫자 든 문장의 한 마디("15.4%지만 실제 입금액은 … 달라질 수 있습니다")거나 첫머리라 지우지 못해 4회 내내 남았다
+                #   → 그 마디만 빼고 다시 쓰게 해서, 숫자가 같고 인용 앞 12자가 없어졌을 때만 넣는다
+                c = _cut_clause(s, x)
+                if c: D[di]['lines'][li][si] = c; log.append('사실표 밖 마디 뺌(checklist 인용): ' + s[:40])
+            for d in D:   # 목록 줄('- …')에 든 인용도 같은 방법
+                for li, l in enumerate(d['lines']):
+                    if isinstance(l, str) and l.lstrip().startswith(('-', '·')) and (x := hit(l.lstrip('-· ').strip())):
+                        head = l[:len(l) - len(l.lstrip('-· '))]; c = _cut_clause(l.lstrip('-· ').strip(), x)
+                        if c: d['lines'][li] = head + c; log.append('사실표 밖 마디 뺌(목록 줄): ' + l[:40])
+                        elif not re.search(r'\d', l): d['lines'][li] = None; log.append('사실표 밖 목록 줄 지움: ' + l[:40])
             _save(pkg, D)
-    # ⑩ 한 문장 숫자 5개 이상(readcheck '숫자과다'와 같은 셈): 숫자는 그대로 두고 여러 문장으로 나누게 하고 코드가 숫자·셈을 맞춰 본다. 안 되면 쉼표마다 목록 줄로(readcheck "표로 빼거나 문장을 나눈다")
+    # ⑩ 한 문장 숫자 5개 이상(readcheck '숫자과다'와 같은 셈) → 목록 줄로 뺀다(readcheck "표로 빼거나 문장을 나눈다").
+    #    12/3 v5: 짧은 문장 셋으로 나누게 했더니 '숫자가 많은 문장이 네 줄 연달아'에 걸렸다 → 목록(readcheck sents는 '- ' 줄을 건너뛴다). 숫자는 코드가 원문과 맞춰 본다
     UNIT = re.compile(r'\d[\d,.]*\s*(?:%|원|만원|억원|배|명|건|년|월|일|%p)')
-    D = _doc(pkg)
-    for di, li, si, s, _ in list(_sents(D)):
-        if D[di]['lead'] or len(UNIT.findall(s)) < 5: continue
-        new = None
+    while True:
+        D = _doc(pkg); hit = None
+        for di, li, si, s, _ in _sents(D):
+            if not D[di]['lead'] and len(UNIT.findall(s)) >= 5: hit = (di, li, si, s); break
+        if not hit: break
+        di, li, si, s = hit; rows = None
         for _ in range(3):
-            c = llm('\n'.join(['아래 문장을 같은 뜻으로 2~3문장으로 나누세요. 한 문장에 숫자는 4개까지. 문장 끝맺음은 서로 다르게(-요와 -습니다를 섞어). 숫자는 하나도 빼거나 더하지 말고, 말투(-요/-습니다)는 그대로. 나눈 문장만 한 줄에 이어서 내놓으세요.', '', '문장: ' + s]),
-                    'num-split').strip().strip('"').split('\n')[0].strip()
-            parts = [x for x in SENT.split(c) if x.strip()]
-            if c and V._nums(c) == V._nums(s) and len(parts) > 1 and all(len(UNIT.findall(x)) < 5 for x in parts) and len({x.rstrip('.!? ')[-2:] for x in parts}) > 1: new = parts; break   # 나눈 문장 맺음이 다 같으면 readcheck 어미반복
-        if new: D[di]['lines'][li][si] = ' '.join(new); log.append('숫자 많은 문장 나눔: ' + s[:40])
-        elif s.count(', ') >= 2:
-            L = D[di]['lines']; row = L[li]
-            L[li:li + 1] = [row[:si], *['- ' + x.strip().rstrip('.') for x in s.split(', ')], [x for x in row[si + 1:]]]
-            log.append('숫자 많은 문장 목록으로: ' + s[:40]); _save(pkg, D); D = _doc(pkg); break
-    _save(pkg, D)
+            c = llm('\n'.join(['아래 문장을 숫자 없는 짧은 머리말 한 줄과 "- "로 시작하는 목록 2~4줄로 바꾸세요. 숫자는 하나도 빼거나 더하지 말고, 새 사실은 넣지 마세요. 바꾼 줄만 내놓으세요.', '', '문장: ' + s]), 'num-list').strip()
+            ls = [x.strip() for x in c.split('\n') if x.strip()]
+            if len(ls) >= 3 and not re.search(r'\d', ls[0]) and all(x.startswith('- ') for x in ls[1:]) and V._nums(c) == V._nums(s): rows = ls; break
+        if not rows: rows = ['- ' + x.strip().rstrip('.') for x in s.split(', ')] if s.count(', ') >= 1 else None
+        if not rows: break
+        L = D[di]['lines']; row = L[li]
+        L[li:li + 1] = [x for x in ([row[:si]] if any(row[:si]) else []) + rows + ([row[si + 1:]] if any(row[si + 1:]) else [])]
+        _save(pkg, D); log.append('숫자 많은 문장 목록으로: ' + s[:40])
     # ④ 같은 맺음 세 번째부터: 숫자 없는 문장만 지운다(숫자 든 문장은 Self-Refine 지적으로)
     D = _doc(pkg); cnt = {}
     for di, li, si, s, _ in list(_sents(D)):
@@ -582,7 +618,82 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             o = open(odf, encoding='utf-8').read()
             open(odf, 'w', encoding='utf-8').write(re.sub(r'(?m)^태그\s*[:：].*$', '태그: ' + ', '.join(keep), o))
             log.append(f'본문에서 빠진 태그 뺌: {sorted(set(P_["tags"]) - set(keep))}')
+    # ⑫ 숫자 든 문장(숫자 둘 이상) 네 줄 연달아(readcheck body_style 셈 그대로) → 그 네 문장을 목록 줄로(readcheck "표로 빼거나": sents는 '- ' 줄을 건너뛴다).
+    #    12/3 v8: Self-Refine 1회 뒤 '2분기 배당금은 … 374원이며, 지급 예정일은 8월 28일이었어요' 등 네 줄이 새로 생겼다 — 말로 시키면 다른 곳에 또 생긴다(v5)
+    import readcheck as RC
+    for _ in range(6):
+        ss = RC.sents(RC.body_of(pkg)); run, seq = 0, None
+        for i, x in enumerate(ss):
+            run = run + 1 if len(re.findall(r'\d[\d,.]*', x)) >= 2 else 0
+            if run == 4: seq = ss[i - 3:i + 1]; break
+        if not seq: break
+        D = _doc(pkg); locs = []
+        for x in seq:
+            loc = next(((di, li, si) for di, li, si, t, _ in _sents(D, body_only=False) if (x.strip() in t or t.strip() in x) and (di, li, si) not in locs), None)
+            if loc: locs.append(loc)
+        if not locs: break
+        for di, li in sorted({(a, b) for a, b, _ in locs}, reverse=True):
+            row, out, cur = D[di]['lines'][li], [], []
+            for si, t in enumerate(row):
+                if t is None: continue
+                if (di, li, si) in locs:
+                    if cur: out.append(cur); cur = []
+                    out.append('- ' + t.strip())
+                else: cur.append(t)
+            if cur: out.append(cur)
+            D[di]['lines'][li:li + 1] = out
+        _save(pkg, D); log.append('숫자 문장 네 줄 연달아 → 목록: ' + seq[0][:30])
+    # ⑪ 같은 말끝 세 문장 연속(readcheck '어미반복' 셈 그대로: readcheck.sents·끝 한글 두 자) → 세 번째 문장 말끝만 바꾼다.
+    #    12/3 v6: Self-Refine에 말로 시키면 문장을 붙여 86자 '긴문장'을 만들거나(3회) 다른 곳에 새로 생겼다(1회 4곳→2회 1곳→3회 긴문장) → 코드가 한 문장씩.
+    #    카페 '-니다'는 표로 바꾸고(있습니다→있어요 등), 표에 없거나 블로그('-다')면 그 한 문장만 다시 쓰게 해 숫자가 같고 말끝이 달라졌을 때만 넣는다.
+    import readcheck as RC
+    for _ in range(12):
+        ss = RC.sents(RC.body_of(pkg)); ends = [(re.sub(r'[^가-힣]', '', x)[-2:], x) for x in ss if len(re.sub(r'[^가-힣]', '', x)) >= 2]
+        hit, run, prev = None, 1, None
+        for e, x in ends:
+            if e == prev:
+                run += 1
+                if run == 3: hit = (e, x); break
+            else: run, prev = 1, e
+        if not hit: break
+        e, x = hit; D = _doc(pkg)
+        loc = next(((di, li, si, t) for di, li, si, t, _ in _sents(D, body_only=False) if x.strip() in t or t.strip() in x), None)
+        if not loc: break
+        di, li, si, t = loc; new = _yo(t) if medium == 'cafe' else None
+        if not new:
+            for _ in range(3):
+                c = llm('\n'.join([f'아래 문장의 말끝만 바꿔 "{e}"로 끝나지 않게 한 문장으로 다시 쓰세요. 뜻·숫자·낱말은 그대로, 새 사실 금지. '
+                                   + ('평어체("-다")는 지키세요.' if medium == 'blog' else '"-요" 말투로.') + ' 다시 쓴 문장만 내놓으세요.', '', '문장: ' + t]), 'end-repeat').strip().strip('"').split('\n')[0].strip()
+                if c and V._nums(c) == V._nums(t) and re.sub(r'[^가-힣]', '', c)[-2:] != e: new = c; break
+        if not new: break
+        D[di]['lines'][li][si] = new; _save(pkg, D); log.append(f'같은 말끝 "{e}" 세 번째 바꿈: {t[:30]} → {new[-12:]}')
     return log
+
+
+def _cut_clause(s, x):
+    """문장 s에서 사실표 밖 마디 x만 뺀 한 문장(⑨). 숫자가 같고 x 앞 12자가 없어야 받는다. 못 하면 None."""
+    for _ in range(3):
+        c = llm('\n'.join(['아래 문장에서 「' + x[:80] + '」 부분(근거 없는 주장)만 빼고 한 문장으로 다시 쓰세요. 다른 숫자·뜻·말투는 그대로, 새 사실 금지. 다시 쓴 문장만 내놓으세요.',
+                           '', '문장: ' + s]), 'fact-clause').strip().strip('"').split('\n')[0].strip()
+        if c and V._nums(c) == V._nums(s) and x[:12] not in c and len(c) < len(s): return c
+    return None
+
+
+_YO = [('있습니다', '있어요'), ('없습니다', '없어요'), ('았습니다', '았어요'), ('었습니다', '었어요'), ('였습니다', '였어요'), ('했습니다', '했어요'),
+       ('겠습니다', '겠어요'), ('됩니다', '돼요'), ('합니다', '해요'), ('집니다', '져요'), ('납니다', '나요'), ('줍니다', '줘요'), ('봅니다', '봐요')]
+
+
+def _yo(s):
+    """'-니다.' 한 문장을 '-요.'로(⑪). 표에 없는 꼴이면 None."""
+    m = re.search(r'([가-힣]*)니다([.!]?)\s*$', s)
+    if not m: return None
+    for a, b in _YO:
+        if s.rstrip().rstrip('.!').endswith(a): return s.rstrip().rstrip('.!')[:-len(a)] + b + '.'
+    t = s.rstrip().rstrip('.!')
+    if t.endswith('입니다'):
+        pre = t[:-3]; ch = pre[-1:] if pre else ''
+        if '가' <= ch <= '힣': return pre + ('이에요' if (ord(ch) - 0xAC00) % 28 else '예요') + '.'
+    return None
 
 
 def restore(snap, pkg):
@@ -618,11 +729,15 @@ CARD_PAL = {   # cafecover.py PAL과 같은 색(바탕, 글, 숫자, 보조) + �
 }
 
 
-def illust(scene, bg='dark navy color #0F1B3D'):
+LOW = ' Composition: all objects sit in the lower 45% of the frame, the upper 55% of the frame is completely empty plain background.'
+ILL_BG = {'navy': 'dark navy color #0F1B3D', 'light': 'very light grey color #F7F8FA', 'yellow': 'bright yellow color #FFD43B', 'blue': 'royal blue color #1F4FD8'}   # cafecover.py PAL 바탕색
+
+
+def illust(scene, bg='dark navy color #0F1B3D', wide=False, low=False):
     """글자 없는 주제 사물 그림 PNG 경로(없으면 None — 부른 쪽이 그림 없이 그린다)."""
     import glob as _g, hashlib, shutil
     os.makedirs(ILL_DIR, exist_ok=True)
-    prompt = ILL_SCENE[scene] + ILL_STYLE.replace('{bg}', bg)
+    prompt = ILL_SCENE[scene] + ILL_STYLE.replace('{bg}', bg) + (' Wide landscape composition, objects spread across the width.' if wide else '') + (LOW if low else '')
     f = os.path.join(ILL_DIR, f"{scene}_{hashlib.md5(prompt.encode()).hexdigest()[:8]}.png")
     if os.path.exists(f): return f
     c = _g.glob(os.path.join(os.environ.get('LOCALAPPDATA', ''), 'OpenAI', 'Codex', 'bin', '*', 'codex.exe'))
@@ -630,7 +745,7 @@ def illust(scene, bg='dark navy color #0F1B3D'):
     d = f[:-4] + '_work'; shutil.rmtree(d, True); os.makedirs(d)   # tempfile.mkdtemp 폴더는 3.12 ACL이 codex 샌드박스가 쓴 파일을 못 읽게 막는다(12/3 PermissionError)
     try:
         subprocess.run([max(c, key=os.path.getmtime), 'exec', '--skip-git-repo-check', '--sandbox', 'workspace-write', '--ephemeral', '-C', d, '-'],
-                       input='Use your image generation tool to create one square image and save it in the current directory as out.png. Image: ' + prompt,
+                       input=f'Use your image generation tool to create one {"wide 16:9 landscape" if wide else "square"} image and save it in the current directory as out.png. Image: ' + prompt,
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900, cwd=d)
         if os.path.exists(os.path.join(d, 'out.png')): shutil.copy(os.path.join(d, 'out.png'), f); return f
     except Exception as e:

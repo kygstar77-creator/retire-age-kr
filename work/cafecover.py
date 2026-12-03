@@ -106,10 +106,10 @@ HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 body{width:1080px;height:1080px;background:%(bg)s;font-family:PD;position:relative;overflow:hidden}
 #ico{position:absolute;right:64px;bottom:120px}
 .label{position:absolute;left:80px;top:76px;font:700 40px PD;color:%(mut)s;white-space:nowrap}
-#col{position:absolute;left:80px;top:150px;width:920px;display:flex;flex-direction:column;gap:34px}
+#col{position:absolute;left:80px;top:150px;width:920px;display:flex;flex-direction:column;gap:34px;z-index:1}
 .k{font-family:BH;line-height:1.06;white-space:nowrap}
 #topic{color:%(ink)s} #num{color:%(acc)s} #sub{color:%(ink)s;font-family:PD;font-weight:700;line-height:1.2}
-.src{position:absolute;left:80px;bottom:52px;font:700 26px PD;color:%(mut)s;white-space:nowrap;max-width:920px}
+.src{position:absolute;left:80px;bottom:52px;font:700 26px PD;color:%(mut)s;white-space:nowrap;max-width:920px;z-index:1;background:%(bg)s;padding:4px 12px;border-radius:10px}
 </style></head><body>
 <div class='label'>%(label)s</div>
 <div id='col'>
@@ -163,7 +163,7 @@ def board(new_png, recent, out, new_name='새 표지'):
     return out
 
 
-def make(pkg, topic, num='', sub='', icon='auto', label='', src='', bg='auto', out=None, page=None, photo=None):
+def make(pkg, topic, num='', sub='', icon='auto', label='', src='', bg='auto', out=None, page=None, photo=None, bleed=0):
     pkg = os.path.abspath(pkg) if pkg else None
     side = os.path.dirname(os.path.abspath(out)) if out else pkg   # --out을 주면 묶음에는 아무것도 쓰지 않는다(견본)
     out = os.path.abspath(out or os.path.join(pkg, 'img', '00.png'))
@@ -178,8 +178,17 @@ def make(pkg, topic, num='', sub='', icon='auto', label='', src='', bg='auto', o
     if bg == 'auto': bg = pick_bg(recent)
     b, ink, acc, mut = PAL[bg]
     # --photo: 주제 사물 그림으로 아이콘 대신 글자 없는 사물 그림(12/3 경쟁 글 대표 그림 비교 '못함' — "대비와 이미지로 시선", 경쟁 3장 모두 3D 사물 그림)
-    ico = (f'<img id="ico" src="{Path(os.path.abspath(photo)).as_uri()}" style="position:absolute;right:56px;bottom:96px;width:400px;height:400px;border-radius:44px">'
-           if photo else icon_svg(icon, acc, 300))
+    if photo and bleed:   # 12/3 v6 경쟁 비교 '못함 — 여백이 많아 시선이 덜 끌림'(경쟁 대표 그림은 사물이 판 전체) → 바탕과 같은 색 그림을 판 전체에 깔고, 글자는 사물 윗선(bleed px) 위에만
+        ico = (f'<img src="{Path(os.path.abspath(photo)).as_uri()}" style="position:absolute;left:0;top:0;width:1080px;height:1080px;object-fit:cover;z-index:0">'
+               f'<div id="ico" style="position:absolute;left:0;top:{bleed}px;width:1080px;height:{1080 - bleed}px"></div>'
+               # 12/3 경쟁 비교 '대비가 약해 밋밋함' → 숫자 줄을 글자색 띠 위 바탕색 글자로(경쟁 대표 그림의 띠·밑줄 강조), 주제어에 그림자
+               f'<style>#num{{background:{ink};color:{b};padding:8px 28px 14px;border-radius:22px;align-self:flex-start}}#topic{{text-shadow:5px 6px 0 rgba(0,0,0,.18)}}</style>')
+    elif photo:   # 정사각 그림은 오른쪽 아래 400px, 가로 그림은 아래 폭 전체(12/3 v6 경쟁 비교 '여백이 많아 시선이 덜 끌림')
+        from PIL import Image as _I
+        pw, ph = _I.open(photo).size
+        w, h = (400, 400) if pw <= ph * 1.2 else (968, round(968 * ph / pw))
+        ico = f'<img id="ico" src="{Path(os.path.abspath(photo)).as_uri()}" style="position:absolute;right:56px;bottom:96px;width:{w}px;height:{h}px;border-radius:44px;object-fit:cover">'
+    else: ico = icon_svg(icon, acc, 300)
     if photo: icon = 'photo:' + os.path.basename(photo)
     html = HTML % dict(f=FONTS, bg=b, ink=ink, acc=acc, mut=mut, label=esc(label), topic=esc(topic), num=esc(num), sub=esc(sub),
                        src=esc(src).replace('<br>', '/'), icon=ico)
@@ -239,7 +248,7 @@ if __name__ == '__main__':
     ap.add_argument('pkg', nargs='?')
     ap.add_argument('--topic', required=True); ap.add_argument('--num', default=''); ap.add_argument('--sub', default='')
     ap.add_argument('--icon', default='auto'); ap.add_argument('--label', default=''); ap.add_argument('--src', default='')
-    ap.add_argument('--bg', default='auto', choices=['auto'] + list(PAL)); ap.add_argument('--out'); ap.add_argument('--photo')
+    ap.add_argument('--bg', default='auto', choices=['auto'] + list(PAL)); ap.add_argument('--out'); ap.add_argument('--photo'); ap.add_argument('--bleed', type=int, default=0)
     a = ap.parse_args()
     if not a.pkg and not a.out: ap.error('pkg 또는 --out')
-    make(a.pkg, a.topic, a.num, a.sub, a.icon, a.label, a.src, a.bg, a.out, photo=a.photo)
+    make(a.pkg, a.topic, a.num, a.sub, a.icon, a.label, a.src, a.bg, a.out, photo=a.photo, bleed=a.bleed)

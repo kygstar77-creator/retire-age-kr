@@ -5085,3 +5085,4 @@
 - 2026-12-03 20:02 firemap-video-producer · NDX-1 예약 업로드 7jpGepPUpEU(12/4 11:30) · 마지막 렌더 jpeg 프레임·--timeout=60000·--concurrency=4(16:23 첫 시도는 compositor 28초 시간 초과로 1395프레임에서 멈춤) · 후처리 deess --chirp → alimiter 0.6 → loudnorm(−17.0 LUFS·참 피크 −3.3·쉿소리 −13.8·치직 0) · 화면 관문·ytlong gate 통과
 2026-12-03 20:53 · firemap-youtube-loop · SN-1 대본 v1 Claude 본 채택(제미나이 초안 '평균'·'확률' 오류, 가져온 줄 0) · 1차 원문 없는 6장 겹침·편입 규칙은 말에서 뺌 · 근거 ep/SN-1/draft_compare.md
 2026-12-03 20:53 · firemap-youtube-loop · aitell.script_check에서 지수 이름(S&P500·나스닥100) 속 숫자를 값으로 안 셈 · 같은 파일 script_numbers(10/21) 기준과 하나로, 두 지수 편이 이름만으로 104/1,000 걸림(값만 세면 58) · 백업 aitell.py.pre1203yl
+2026-12-03 22:49 · youtube-loop · SN-1 이해 시험 1·2차(새 심사관 6명) 뒤 대본 v1.2(말 10곳, 숫자 값 0) · 이유: 1차 3/3 '배당 빠진 지수 값'·'배수 한가운데'·'고점 78번' 모름 → 2차에서 앞 셋 중 둘 0/3, 남은 '배당'·'212번'을 v1.2로 · '격자·막대 안 그려짐' 6/6은 화면이 같이 나오는 말이라 대본 그대로 shot_plan에서 맞춤

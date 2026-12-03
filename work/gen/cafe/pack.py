@@ -812,6 +812,17 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             else:
                 D[di]['lines'][li][si] = s[:na.start()] + ('아니다.' if medium == 'blog' else '아니에요.') + ' ' + s[na.end():]
             log.append('첫 문단 숫자 많은 문장 둘로: ' + s[:40])
+        # 12/3 b31: 한눈에 정리 '2026년 1~3분기 … 각각 372원·5월 29일, 374원·8월 28일, 4,601원·11월 27일이다.'(숫자 10개)는
+        #    '이며'가 없어 위에서 못 나눴다 → 'N~M분기 … 각각 A, B, C'에서 항목 수가 분기 수와 같으면 분기마다 한 문장(값·날짜는 원문 그대로)
+        elif (D[di]['lead'] or D[di]['summ']) and len(UNIT.findall(s)) >= 5:
+            rg = re.search(r'(\d)~(\d)분기', s); ea = re.search(r'각각 (.+?)(이다|이에요|예요)\.$', s)
+            items = ea[1].split(', ') if ea else []
+            if rg and ea and int(rg[2]) - int(rg[1]) + 1 == len(items) > 1:
+                head = s[:ea.start()].replace('각각', '').rstrip()
+                new = [head.replace(rg[0], f'{int(rg[1]) + k}분기') + ' ' + it + ea[2] + '.' for k, it in enumerate(items)]
+                if all(len(UNIT.findall(x)) < 5 for x in new) and set().union(*map(V._nums, new)) >= V._nums(s):
+                    D[di]['lines'][li][si:si + 1] = new
+                    log.append(f'첫 문단 숫자 많은 각각 문장 {len(new)}개로: ' + s[:40])
     _save(pkg, D)
     while True:
         D = _doc(pkg); hit = None

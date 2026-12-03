@@ -7,7 +7,7 @@
 #   ① Temp remotion-webpack-bundle-*·remotion-v*-assets*: 렌더가 돌고 있으면 24시간, 아니면 6시간 지난 것(렌더마다 새로 만든다)
 #   ② Temp codexllm_*: 1시간 지난 것(codexllm.ask가 쓰고 버린 빈 폴더)
 #   ③ Temp dispmerge*: 2일 지났고 HEAD가 원격에 이미 있는 것(병합용 사본, 고친 것 없음 확인 후)
-#   ④ work/video/out 영상: git에 안 올린 것만 — 시험 이름(old_·_dsl·_cNN·test·try)은 2일, 나머지는 14일 지난 것
+#   ④ work/video/out 영상: git에 안 올린 것만 — 시험 이름(old_·_dsl·_cNN·test·try)·조각(_part_)은 6시간, 최종본 _ds가 있는 중간본은 12시간, 나머지는 14일
 #   ⑤ work/gen/out·work/research 영상·소리(mp4·webm·mov·wav·m4a): git에 안 올린 것, 21일 지난 것
 # 절대 안 지움: git에 올린 파일, 글·설정(json·txt·md·py), 키, _boss_*, ~/Downloads, .claude·.codex·huggingface(사장님 자료·모델).
 import datetime, glob, json, os, re, shutil, subprocess, sys, time
@@ -18,6 +18,7 @@ LIVE = '--live' in sys.argv
 NOW = time.time(); H = 3600; D = 86400
 MEDIA = ('.mp4', '.webm', '.mov', '.wav', '.m4a', '.mkv')
 TRY = re.compile(r'(^old_|_dsl|_c\d\d|test|try)', re.I)
+PART = re.compile(r'_part_\d+-\d+\.', re.I)   # 쇼츠 조각 렌더(합친 뒤 안 씀)
 
 
 def size(p):
@@ -79,7 +80,12 @@ def candidates():
     vo = os.path.join(REPO, 'work', 'video', 'out')
     for p in glob.glob(os.path.join(vo, '*')):
         if not p.lower().endswith(MEDIA) or os.path.normcase(p) in tr: continue
-        if age(p) > (2 * D if TRY.search(os.path.basename(p)) else 14 * D): yield '④ 렌더 영상', p
+        n = os.path.basename(p)
+        # 12/4 사장님 "그저께부터 엄청 쌓았잖아": 시험 렌더·쇼츠 조각은 6시간, 최종본(_ds)이 있는 중간본은 12시간
+        if TRY.search(n) or PART.search(n): lim = 6 * H
+        elif os.path.exists(re.sub(r'(\.\w+)$', r'_ds', p)) and not n.endswith('_ds.mp4'): lim = 12 * H
+        else: lim = 14 * D
+        if age(p) > lim: yield '④ 렌더 영상', p
     for base in (os.path.join(REPO, 'work', 'gen', 'out'), os.path.join(REPO, 'work', 'research')):
         for r, _, fs in os.walk(base):
             for f in fs:

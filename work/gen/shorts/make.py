@@ -249,24 +249,35 @@ def cut_props(name, ep, T, h, lines):
     fr = sum(l['frames'] for l in L) + TAIL
     b0 = next((s['broll'] for s in lines if s['broll']), None)
     if not b0: raise RuntimeError(f'{name}: 이 편에 남은 실사 없음')
-    rejected, cut = [], None
-    for b in broll_order(T, b0):
+    # 12/3 coordinator: 롱폼 실사(문·벽)가 주제와 무관 → 주제 배경(topicbg.py, 옛 쇼츠 bg_plan 눈 검사 클립 재사용)을 먼저, 없으면 그 편 롱폼 실사
+    import topicbg
+    mt = json.load(open(os.path.join(EPS, ep, 'meta.json'), encoding='utf-8')).get('title', '')
+    tlog = []
+    try: tc = topicbg.candidates(' '.join([mt, h.get('hook_sentence') or '', lines[0]['text']]), tlog)
+    except Exception as e: tc = []; tlog.append(f'주제 배경 실패 {type(e).__name__}: {str(e)[:80]}')
+    rejected, cut, need = [], None, fr / 30 + 0.5
+    for b in tc + broll_order(T, b0):
         src = os.path.join(VID, 'public', b['src']); d = stock_dur(src)
+        st = float(b.get('start') or 0); us = min(float(b.get('usable') or d), d - st)
         cid = os.path.splitext(os.path.basename(src))[0]
-        k = f'bg/gen/cut/{cid}_0.0_r{fr}.mp4'; cp = os.path.join(VID, 'public', k)
+        k = f'bg/gen/cut/{cid}_{st:.1f}_u{us:.1f}_r{fr}.mp4'; cp = os.path.join(VID, 'public', k)
         if not os.path.exists(cp):
             os.makedirs(os.path.dirname(cp), exist_ok=True)
-            loop = ['-stream_loop', '-1'] if d < fr / 30 + 0.5 else []
-            subprocess.run([FF, '-y', '-v', 'error', *loop, '-i', src, '-t', f'{fr / 30 + 0.5:.2f}', '-an', '-r', '30',
-                            '-c:v', 'libx264', '-g', '10', '-bf', '0', '-crf', '18', '-pix_fmt', 'yuv420p', cp], check=True)
+            enc = ['-an', '-r', '30', '-vf', 'scale=-2:1920', '-c:v', 'libx264', '-g', '10', '-bf', '0', '-crf', '18', '-pix_fmt', 'yuv420p']
+            if us >= need: subprocess.run([FF, '-y', '-v', 'error', '-ss', f'{st:.2f}', '-i', src, '-t', f'{need:.2f}', *enc, cp], check=True)
+            else:   # 쓸 수 있는 길이만 잘라 두고 그 조각을 되풀이(눈 검사 뒤 구간 — 표지판 등 — 이 나오지 않게)
+                seg = cp[:-4] + '_seg.mp4'
+                subprocess.run([FF, '-y', '-v', 'error', '-ss', f'{st:.2f}', '-i', src, '-t', f'{us:.2f}', *enc, seg], check=True)
+                subprocess.run([FF, '-y', '-v', 'error', '-stream_loop', '-1', '-i', seg, '-t', f'{need:.2f}', '-c', 'copy', cp], check=True)
+                os.remove(seg)
         hz = bg_hits(cp)
         if hz: rejected.append({'src': b['src'], 'hits': hz[:3]}); continue
-        cut = {'src': k, 'stock': b['src'], 'license': b.get('license', '')}; break
+        cut = {'src': k, 'stock': b['src'], 'license': b.get('license', ''), 'why': b.get('why', '그 편 롱폼 실사')}; break
     if not cut: raise RuntimeError(f'{name}: 안전 영역에 안 걸리는 실사가 이 편에 없다 — {[r["src"] for r in rejected]}')
     m = re.search(r'[(](.*)[)]', cut['license'])
     return {'mode': 'cut', 'fps': 30, 'name': name, 'question': two_lines(h['hook_sentence'] or lines[0]['text']), 'base': base_line(ep),
             'video': source_video(ep), 'scenes': [{'lines': L, 'frames': fr}], 'bg': cut,
-            'credits': (m.group(1).strip() if m else cut['stock']) + ' (Pexels License)', 'gen': {'from_ep': ep, 'highlight': h, 'bg_rejected': rejected}}
+            'credits': (m.group(1).strip() if m else cut['stock']) + ' (Pexels License)', 'gen': {'from_ep': ep, 'highlight': h, 'bg_rejected': rejected, 'bg_topic': tlog}}
 
 
 def _font(px):
@@ -358,6 +369,34 @@ def same_text(a, b, th=0.6):
     return bool(a) and _lcs(a, b) >= th * len(a)
 
 
+CLAUSE_END = ('는데', '은데', '지만', '니까', '면서', '어서', '아서', '해서', '고', '면', '며', '서')
+
+
+def _cap_chunks(text):
+    """자막 덩어리(2행 이하)를 문장 단위로 — 12/3 '요즘은 34억을 조금'처럼 문장 중간에서 끊기지 않게.
+    문장부호(. ? ! ,) 뒤 → 그래도 2행 넘으면 절 끝(는데·지만·고·면·서·며 …로 끝나는 어절) 뒤에서 나누고, 2행 안에 드는 만큼 앞에서부터 묶는다.
+    절 하나가 혼자 2행을 넘을 때만 예전처럼 행 단위로 자른다."""
+    fits = lambda t: len(_rows(t, CAP_PX, CAP_W)) <= 2
+    pieces = []
+    for sent in re.split(r'(?<=[.?!,])\s+', text.strip()):
+        if fits(sent): pieces.append(sent); continue
+        cur = []
+        for w in sent.split():
+            cur.append(w)
+            if re.sub(r'[^가-힣]', '', w).endswith(CLAUSE_END): pieces.append(' '.join(cur)); cur = []
+        if cur: pieces.append(' '.join(cur))
+    out, cur = [], ''
+    for pc in pieces:
+        t = (cur + ' ' + pc).strip()
+        if cur and not fits(t): out.append(cur); cur = pc
+        else: cur = t
+    if cur: out.append(cur)
+    chunks = []
+    for c in out:
+        rows = _rows(c, CAP_PX, CAP_W); chunks += [rows[i:i + 2] for i in range(0, len(rows), 2)]
+    return chunks
+
+
 def captions(p):
     """줄마다 2행 이하 덩어리로 나누고, 그 줄 길이를 글자 수 비율로 나눠 [(시작초, 끝초, 행들)].
     위 제목(고리 질문)과 같은 줄은 자막을 띄우지 않는다 — 같은 문장이 화면에 두 번(12/3 coordinator: 실패)."""
@@ -365,7 +404,7 @@ def captions(p):
     for l in p['scenes'][0]['lines']:
         rows = _rows(l['text'], CAP_PX, CAP_W); dur = l['frames'] / 30
         if len(_norm(l['text'])) >= 8 and same_text(l['text'], title): t += dur; continue
-        chunks = [rows[i:i + 2] for i in range(0, len(rows), 2)]
+        chunks = _cap_chunks(l['text'])
         n = sum(len(''.join(c)) for c in chunks) or 1; a = t
         for c in chunks:
             b = a + dur * len(''.join(c)) / n; out.append((a, b, c)); a = b
@@ -553,13 +592,26 @@ def meta(p):
     return title, desc, L.get('videoId')
 
 
+def facts_check(nm):
+    """사실 관문(12/3 coordinator '틀리면 그 구간은 내보내지 않는다'): out/<이름>/facts.json(화면 숫자를 국토교통부 실거래 원자료로 다시 받아 본 기록).
+    ok false → 막음. 숫자가 화면(제목·줄)에 있는데 기록이 없거나 기록의 줄이 지금 줄과 다르면 '확인 안 함'으로 막음."""
+    d = os.path.join(OUT, nm); p = json.load(open(os.path.join(d, 'props.json'), encoding='utf-8'))
+    lines = [l['text'] for s in p['scenes'] for l in s['lines']]
+    f = os.path.join(d, 'facts.json'); F = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
+    if F and F.get('lines') and F['lines'] != lines: F = None
+    if F is None:
+        if re.search(r'\d', ' '.join(p['question'] + lines)): return False, '화면 숫자 사실 확인 안 함(facts.json 없음·구간 바뀜)'
+        return True, '화면에 숫자 없음'
+    return bool(F.get('ok')), (F.get('why') or '')[:200]
+
+
 def gates(nm):
     """ytupload.upload(work/ytupload.py L30~)의 관문을 같은 순서·같은 함수로. 업로드(videos.insert)는 부르지 않는다."""
     d = os.path.join(OUT, nm); mp4 = os.path.join(d, nm + '.mp4'); p = json.load(open(os.path.join(d, 'props.json'), encoding='utf-8'))
     import aitell, ytplaceholder, lfrender, safezone, bgcheck, shortsdaily
     sys.path.insert(0, os.path.join(WORK, 'research', 'cardshorts')); import emptyscan
     sys.path.insert(0, VID); import loudnorm
-    res = []
+    res = [('사실(facts.json)',) + tuple(facts_check(nm))]
     try: title, desc, _ = meta(p); res.append(('쇼츠 제목 C5', True, title))
     except RuntimeError as e: title, desc = ' '.join(p['question']), ''; res.append(('쇼츠 제목 C5', False, str(e)))
     ok, msg, hits = aitell.gate_text(re.sub(r'https?://\S+', ' ', title + '\n\n' + desc), False); res.append(('AI 티(제목·설명)', ok, msg))
@@ -691,16 +743,18 @@ def auto(ep=None, live=False):
                 if not ok6: raise RuntimeError(why6)
                 say('경쟁', why6)
                 meta(pp)   # C5 제목 — 렌더 전에 먼저 걸러 렌더를 아낀다
-            except RuntimeError as e: say(nm, '만들지 않음:', str(e)[:200]); continue
+                okf, whyf = facts_check(nm)
+                if not okf: raise RuntimeError('사실: ' + whyf)
+            except RuntimeError as err: say(nm, '만들지 않음:', str(err)[:200]); continue   # 'as e'는 편 변수 e를 지운다(12/3 UnboundLocalError)
             tried = []
             while True:
                 lay = optimize.layout_for(nm, LAYOUTS, exclude=tried)
                 if not lay: say(nm, '남은 배치 없음'); break
                 say('배치', lay, '(Thompson)')
                 try: rc = render_cut(nm, lay)
-                except Exception as e:   # renderlock.Busy(다른 렌더가 120분 넘게 잡음) — 배치 탓이 아니니 관문 기록에 넣지 않고 이번 회차를 멈춘다
-                    if type(e).__name__ != 'Busy': raise
-                    say('렌더 줄 막힘 — 이번 회차 멈춤:', str(e)[:120]); return 2
+                except Exception as err:   # renderlock.Busy(다른 렌더가 120분 넘게 잡음) — 배치 탓이 아니니 관문 기록에 넣지 않고 이번 회차를 멈춘다
+                    if type(err).__name__ != 'Busy': raise
+                    say('렌더 줄 막힘 — 이번 회차 멈춤:', str(err)[:120]); return 2
                 if rc: optimize.layout_gate(nm, lay, False, '렌더 실패'); tried.append(lay); continue
                 ok = gates(nm); g = open(os.path.join(d, 'gates.md'), encoding='utf-8').read()
                 optimize.layout_gate(nm, lay, ok, ' / '.join(l for l in g.splitlines() if '| 막힘 |' in l))

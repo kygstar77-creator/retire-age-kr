@@ -66,11 +66,12 @@
   }
  ],
  "bg": {
-  "src": "bg/gen/cut/8103672_0.0_r676.mp4",
-  "stock": "bg/h6/stock/8103672.mp4",
-  "license": "Pexels 8103672 무료(MART  PRODUCTION)"
+  "src": "bg/gen/cut/6221104_0.0_u7.8_r676.mp4",
+  "stock": "bg/h1s_helio/6221104.mp4",
+  "license": "Pexels 6221104 (cottonbro studio)",
+  "why": "눈 검사 클립 재사용(h1s_gap: 흰 하늘 아래 고층 아파트 한 동 올려다봄) · 주제어 ['아파트']"
  },
- "credits": "MART  PRODUCTION (Pexels License)",
+ "credits": "cottonbro studio (Pexels License)",
  "gen": {
   "from_ep": "H-6",
   "highlight": {
@@ -81,7 +82,53 @@
    "hook_sentence": "은마아파트 34평, 전용 84㎡ 실거래가 1년 사이 얼마나 내렸을까요?",
    "virality_reason": "Presents a massive price drop of over 8억 on a famous landmark apartment right at the start, immediately hooking viewers interested in real estate."
   },
-  "bg_rejected": []
+  "bg_rejected": [
+   {
+    "src": "bg/h1s_helio/35451155.mp4",
+    "hits": [
+     {
+      "t": 3.0,
+      "box": [
+       128,
+       1471,
+       562,
+       1583
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     },
+     {
+      "t": 4.0,
+      "box": [
+       14,
+       1420,
+       533,
+       1655
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안",
+       "왼쪽 48px 안"
+      ]
+     },
+     {
+      "t": 7.0,
+      "box": [
+       108,
+       1481,
+       219,
+       1594
+      ],
+      "why": [
+       "아래 672px(채널 이름·제목·구독) 안"
+      ]
+     }
+    ]
+   }
+  ],
+  "bg_topic": [
+   "주제어 ['아파트'] → 후보 8"
+  ]
  },
  "layout": {
   "crop": [

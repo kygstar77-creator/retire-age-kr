@@ -33,7 +33,7 @@
 import os, sys, json, datetime
 import numpy as np
 
-VERSION = 'shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203'
+VERSION = 'shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203 | shorts⑥ ref-only 1203'
 NC_ENFORCE = '2026-10-21'; NC_FRAC = 0.30
 CAP_BAND = (1100, 1240); CAP_MIN_H = 56; CAP_FRAC = 0.70
 # B-13(기준 리뉴얼 10/19, criteria/B-screen-1019.md): 자막 가운데 x 범위 — 옛 250~690은 글자 가운데 468 기준(근거 없음).
@@ -265,7 +265,9 @@ def judge(vertical, fr):
     warn = []
     if box_frac > NC_FRAC:
         m = f'클로드 티 ⑥ 프레임 {box_frac:.0%}에 흰 판(사장님 10/19 "쇼츠도 칸 뺀다" — 실사 위 큰 글자로, B-14)'
-        (why if nc_enforced() else warn).append(m + ('' if nc_enforced() else f' [경고 — {NC_ENFORCE}부터 거부]'))
+        # 12/3 사장님 결정: 근거 없는 숫자로 거부 안 함. 30%는 10/19 3db4949에서 '경쟁 쇼츠 10편 흰 판 0'으로 정했는데
+        # 그 근거는 틀렸고(B-14: 경쟁 25편 중 흰 판 4편) 30% 자체를 잰 자료가 없다 → 쇼츠 ⑥은 참고(경고)로만 남긴다.
+        warn.append(m + ' [참고 — 근거 없는 30%라 거부 안 함, 12/3]')
     if small_frac > NC_FRAC: warn.append(f'클로드 티 ⑦ 프레임 {small_frac:.0%}에 작은 글자 3줄↑(칸 이름·설명은 말로) [경고]')
     return not why, why, {'bg_frac': round(bg_ok, 3), 'bg_run': best, 'cap_frac': None if cap is None else round(cap, 3), 'bg_fail_t': bad, 'box_frac': box_frac, 'small_frac': small_frac, 'warn': warn}
 

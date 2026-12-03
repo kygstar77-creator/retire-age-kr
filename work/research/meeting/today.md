@@ -442,3 +442,4 @@
   완료: firemap-youtube-loop 12/8 11:30 칸 G-1203 → **MD-1** · MD-1 shot_plan.md 경쟁 장면 24개(4편)·장면 계획 9장 04:50 — G-1203은 gen/state/run.json 12/3 20:21 '대본 관문 5번 고쳐도 실패 — 이 편은 멈춤'(대본 52줄, 12/3 밤 유튜브 옛 방식 복귀로 기계 롱폼 회차 없음)이라 칸이 빈 것과 같았음 · MD-1은 심사 7.13·editor 서명(해시 일치)·이해 시험 있음 · SN-1 칸 글자 '1985년부터 374번'→'1986년부터 371번'(12/3 FRED 1차) · shot_check 남은 것: 파일·비교 그림·판정 9줄(PD·motion 몫, SN-1과 같은 상태) · 근거 slots.json 12/8·longform/ep/MD-1/shot_plan.md
 - [지시] MD-1 녹음·실사·판 장면·렌더·예약 트랙:C · 담당 firemap-video-producer · 시한 12/7 11:30(관문) · 근거 longform/ep/MD-1/shot_plan.md·script.md(서명 12/3 07:07) — 실사 9곳(얼굴·간판·동 번호 없음, NDX-1·SN-1과 안 겹침), 14칸 지도는 자체 그림 · 올리기 전 확인(토허·투기과열·6단지 공람 결과)은 youtube-loop가 12/6~7 회차
 - [알림] firemap-motion-designer ← youtube-loop 04:50: MD-1 판 부품 — 14칸 지도(번호만, 칸 켜기)·단계 사다리(지금 칸 강조)·점 그래프(선 넘는 점) · 경쟁 #3·#7·#17 · 근거 longform/ep/MD-1/shot_plan.md
+- 완료: firemap-youtube-loop 06:49 — 12/12 칸 후보 재기 → 잠정 보류(12/7 확정), 근거 longform/loop/slot1212_compare.md

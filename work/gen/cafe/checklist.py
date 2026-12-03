@@ -137,6 +137,10 @@ def causal(body, official):
     return out
 
 
+# 기준에서 쪼갠 질문(LLM·질의마다 저장) 말고 늘 묻는 항목. 12/3 사장님 '3분기 4,601원이 1·2분기의 12배인데 왜가 없다' → 가장 큰 변화와 그 이유.
+FIXED = [{'criterion': '가장 큰 변화의 이유(사장님 12/3)', 'fixed': True,
+          'q': '글에 나온 값 가운데 가장 크게 오르거나 내린 변화(급등·급락)가 있으면, 글이 그 변화를 짚고 회사가 공시한 이유로 왜 그렇게 바뀌었는지 답하는가?'
+               ' (그런 변화가 없거나, 공시에 이유가 없다고 글이 밝혔으면 예)'}]
 FACT_Q = re.compile(r'사실표|원문|근거|값|숫자|금액|일치|정확')
 def grounded(x, official):
     """'값이 사실표에 있나'류 점검에서 LLM이 '아니오'라고 한 인용문의 숫자가 전부 공식 원문 문서에 있으면 True.
@@ -164,11 +168,11 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
     query_r = query if facts is not None else build_query(topic, medium, facts_of(official, text=response))   # 채점·답하기는 글에 나온 숫자의 원문부터
     crit = criteria_for(query, cache)
     sc = score(query_r, crit, response) if scored or not cache.get('scores') else cache['scores']
-    items = items_for(query, crit, cache)
+    items = [x for x in items_for(query, crit, cache) if not x.get('fixed')] + FIXED
     ans = answer(query_r, items, response)
     for i, x in enumerate(items):
         a = ans.get(i + 1, {}); x['answer'] = a.get('answer', '답 없음'); x['quote'] = a.get('quote', '')
-        if x['answer'] != '예' and grounded(x, official):   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙) — LLM 판정보다 앞선다
+        if x['answer'] != '예' and not x.get('fixed') and grounded(x, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙) — LLM 판정보다 앞선다
             x['llm_answer'], x['answer'] = x['answer'], '예'
     cz = causal(P['body'], official)
     code = EL.check(pkg)

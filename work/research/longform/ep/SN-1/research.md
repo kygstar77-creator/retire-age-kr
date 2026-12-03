@@ -12,6 +12,7 @@
 - S4 FRED DEXKOUS — 원/달러 현물(연준 H.10 뉴욕 정오 매입률) 일별 1981-04-13~2026-11-23 → 달마다 마지막 값 · https://fred.stlouisfed.org/series/DEXKOUS (raw/fred_DEXKOUS_1203.csv)
 - S5 (2차) Yahoo Finance QQQ·SPY 월봉 '수정 종가'(분배금 재투자 반영) 1999-04~2026-11 · https://finance.yahoo.com/quote/QQQ/history/ · https://finance.yahoo.com/quote/SPY/history/ (loop/slot1210/yh_QQQ_1202.json·yh_SPY_1202.json) — 대조로 S1과 같은 기간 가격지수 승패가 갈리는지 셈
 - S6 (우리 셈, S1·S2·S4 위) 규칙: 어느 달 말 종가에 1억을 넣고, 꼭 H년 뒤 같은 달 말 종가에 뺀다. 시작 달은 두 지수 다 값이 있는 1986-01부터, 10년이면 2016-11 시작까지(371번). 원화 = 달러 배수 × (끝 달 환율 ÷ 시작 달 환율). calc.py
+- S7 Nasdaq 지수 공식 페이지 'NDX' 개요 — 'non-financial companies'(나스닥 상장 비금융 대형 100곳) · https://indexes.nasdaqomx.com/Index/Overview/NDX · 확인 2026-12-04(youtube-loop, 대본 1장 '은행 같은 금융 회사는 뺍니다' 근거)
 - 대조: S1 월말과 Yahoo ^NDX 월봉 491달 — 차이 가운데 0.000%, 0.5% 넘는 달 12, 가장 큰 차이 1.68%(calc_out_1203 2행) · S2 대신 S3로 S&P500을 세면 10년 승패 333번 중 328번 같음
 
 # 경쟁

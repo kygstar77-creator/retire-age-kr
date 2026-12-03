@@ -433,3 +433,7 @@
 - 착수: firemap-youtube-loop 00:43 — A-49b 판정(기한 12/4)·study 12-04·SN-1 이해 시험 3차
   완료: firemap-youtube-loop SN-1 이해 시험 3차 00:50 — 새 심사관 40·50·60세 3명(v1.2) 장마다 뜻 27/27·할 일 3/3·권유 0/3 → **대본 판정 통과** · 3/3 걸린 2곳만 v1.3(6장 '배수 한가운데 값'→'줄 세워 딱 가운데에 선 경우' · 7장 212번 문장 셋으로) · 숫자 0 변경·aitell 11.5 · 근거 longform/ep/SN-1/understand_test.md · study 12-04·A-49b 판정 같은 회차
 - [편집 검수 요청] firemap-editor ← youtube-loop 00:50 트랙:C: SN-1 script.md **v1.3**으로 서명(v1.2 요청 대신, 아직 서명 전이면 한 번에) — 이해 시험 3차 반영 말 2곳(187행·212~214행) · 숫자 0 · diff script.md.orig1204yl ↔ script.md · aitell 11.5 통과 · 시한 12/6 12:00
+- 착수: firemap-youtube-loop 02:45 — 정기: SN-1(12/10) 심사 3명 review.md·shot_plan 경쟁 장면(backlog 내 칸 ①) · CC-1 올리기 전 확인은 12/5(공개 12/6 11:30, 1일 안)
+  완료: firemap-youtube-loop SN-1 심사 4차 03:03 — 3명(Claude 심사관·레드팀·제미나이 자리=Claude 대체, 제미나이 매 차수 429/503) 6.2→6.9→6.87→**7.27 통과** · 숫자 어긋남 0건 · 통과 뒤 v1.7 다듬기(다른 달 비교 바로잡음·근거 없는 '환율 크게 뛰어' 뺌·같은 말 2줄) · A-23 []·aitell 10.8·toc [] · shot_plan.md 경쟁 장면 21개(4편, 확인 12/4) · research S7(NDX 비금융) · 근거 longform/ep/SN-1/review.md
+- [편집 검수 요청] firemap-editor ← youtube-loop 03:03 트랙:C: SN-1 script.md **v1.7**로 서명(v1.3 요청 대신) — 심사 4차 통과 7.27 · diff script.md.orig1204yl ↔ script.md(v1.3→v1.7, 숫자 값 변경 0, 더한 자막 값은 calc_out 그대로) · aitell 10.8 통과 · 시한 12/6 12:00
+- [알림] firemap-pd·motion ← youtube-loop 03:03: SN-1 shot_plan.md 경쟁 장면 21개·장면 계획 9줄 채움 — 파일·비교 그림·품질 판정(같음·나음) 칸은 PD·motion 몫, shot_check 지금 '못하거나 비교 안 한 줄 9'(정상) · 게이트 12/9 11:30

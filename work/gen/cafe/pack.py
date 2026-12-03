@@ -526,15 +526,28 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         for t in toks: seen.setdefault(t, set()).add(pid)
     _save(pkg, D)
     # ⑧ 출처 줄 되풀이: 끝 메타에 '출처:' 줄이 있는데 본문 절에도 '출처:' 줄이 또 있으면 본문 쪽을 지운다(12/3 v3 checklist '공식 출처와 계산 기준' 아니오 — 인용이 c02 끝 '출처:' 줄)
-    D = _doc(pkg)
-    if any(isinstance(l, str) and l.strip().startswith('출처:') for d in D if d['summ'] for l in d['lines']):
-        for d in D:
-            if d['summ']: continue
+    #    12/3 b17: 블로그는 끝 메타가 '한눈에 정리' 다음 묶음(b05)에 '- 출처:'로 있어 못 잡았고, Self-Refine이 본문에 '출처: [삼성전자 … 분기보고서](https://images.samsung.com/…)'를 지었다
+    #    (사실표 밖 주소 · readcheck 'URL을 그대로 두면 링크 카드') → 끝 묶음도 메타로 보고 '- 출처:'도 같은 줄로 센다. 본문 줄의 주소는 [글](주소)→글, 맨 주소는 뺀다.
+    D = _doc(pkg); SRC_L = re.compile(r'^\s*(?:[-·※]\s*)?출처\s*[:：]')
+    meta = [i for i, d in enumerate(D) if d['summ'] or i == len(D) - 1]
+    if any(isinstance(l, str) and SRC_L.match(l) for i in meta for l in D[i]['lines']):
+        for i, d in enumerate(D):
+            if i in meta: continue
             for li, l in enumerate(d['lines']):
-                if isinstance(l, str) and l.strip().startswith('출처:'): d['lines'][li] = None; log.append('본문 출처 줄 되풀이 지움: ' + l.strip()[:40])
-                elif isinstance(l, list) and len([x for x in l if x]) == 1 and next(x for x in l if x).strip().startswith('출처:'):
-                    l[:] = [None] * len(l); log.append('본문 출처 줄 되풀이 지움: ' + ''.join(x for x in l if x)[:40])
-        _save(pkg, D)
+                if isinstance(l, str) and SRC_L.match(l): d['lines'][li] = None; log.append('본문 출처 줄 되풀이 지움: ' + l.strip()[:40])
+                elif isinstance(l, list) and len([x for x in l if x]) == 1 and SRC_L.match(next(x for x in l if x)):
+                    log.append('본문 출처 줄 되풀이 지움: ' + ''.join(x for x in l if x)[:40]); l[:] = [None] * len(l)
+    URL = re.compile(r'\[([^\]]+)\]\(https?://[^)\s]+\)|\(?https?://[^\s)]+\)?')
+    for i, d in enumerate(D):
+        if i in meta: continue
+        for li, l in enumerate(d['lines']):
+            for si, t in (enumerate(l) if isinstance(l, list) else [(None, l)]):
+                if t and URL.search(t):
+                    c = re.sub(r'\s{2,}', ' ', URL.sub(lambda m: m.group(1) or '', t)).strip()
+                    if si is None: d['lines'][li] = c
+                    else: l[si] = c
+                    log.append('본문 주소 뺌: ' + t.strip()[:40])
+    _save(pkg, D)
     # ⑨ 사실표 밖 주장: 직전 checklist(WritingBench·CheckEval)가 '사실 제한' 문항에서 인용한 문장 중 숫자 없는 것은 지운다(Self-Refine 4회에도 '남은 주주환원 재원은 …' 등이 되살아남)
     cj = os.path.join(pkg, 'checklist.json')
     if os.path.exists(cj):

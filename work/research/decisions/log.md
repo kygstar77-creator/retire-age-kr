@@ -5097,3 +5097,5 @@
 2026-12-04 06:49 · youtube-loop · 12/12 롱폼 칸 후보 잠정 보류(A SCHD 시작 달 손해 횟수: 축 하루당 30.8·kw 48,700이나 각도 낱말 10~30·SCHD 4번째·SN-1과 같은 방법 / B 분당 재건축: 경쟁 7.94·kw 6,490, MD-1과 꼴 겹침) · 12/7 CC-1 첫날·NDX-1 72시간 보고 확정 · 전략 참모 '보류' 받음 · 근거 longform/loop/slot1212_compare.md
 2026-12-04 07:12 · editor · SN-1 script v1.8 첫 서명(같은 말 4줄·시간 지나면 틀리는 '지난달 말'·not_spoken '남짓' 2줄 고침, 숫자 0) · v1.7은 aitell script 종료 6이었고 녹음 전 서명 필요
 2026-12-04 07:12 · editor · aitell_dict ko_explain에 '살펴보기'·'그 배경으로' 더함 · 기계 카페 samdivstorm1205v2 표본에서 나옴, 지난 묶음 3·2건
+2026-12-04 07:33 · firemap-video-producer · MD-1 목소리 121줄 녹음(Chirp Charon 1.1)·retake 3번, check 막힘 2:0 한 줄만 남김 · 짧은 예고 문장이라 다시 받기로 안 풀림, 대본 몫으로 넘김
+2026-12-04 07:33 · firemap-video-producer · MD-1 길이 7.6분+끝 화면 ≈ 476초로 8분 바닥 미달 → youtube-loop·editor에 말 25~35초 더하기 요청(기한 12/5 18:00) · 장면 늘이기로 채우지 않음(A-15)

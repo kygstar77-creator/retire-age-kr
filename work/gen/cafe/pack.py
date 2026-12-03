@@ -814,21 +814,28 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             L[i:j] = rows; i += len(rows); tb += 1
     if tb: _save(pkg, D); log.append(f'마크다운 표 {tb}개 → 목록 줄')
     UNUM = r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)'
-    keep = set().union(*[EL.nums(t) for t in EL.load(pkg)['img_text']] or [set()])   # 그림에 쓴 숫자는 본문에 남아야 한다(elements.img_text) — 12/3 v14 '세후 389,245원' 마디를 뺐다
+    keep = set().union(*[EL.nums(t) for t in EL.load(pkg)['img_text']] or [set()]) \
+        | set().union(set(), *[EL.nums(l) for l in RC.body_of(pkg).split('\n') if l.startswith('· 같은 계산으로 보유 주식 수별')])   # ⑯ 줄은 빼면 다음 회차에 또 넣는다
+    # 그림에 쓴 숫자는 본문에 남아야 한다(elements.img_text) — 12/3 v14 '세후 389,245원' 마디를 뺐다
     for _ in range(40):
         txt = RC.body_of(pkg)
         if len(re.findall(UNUM, txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break
         D = _doc(pkg)
-        cand = [(di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines'])
-                if isinstance(l, str) and l.startswith('- ') and ' · ' in l and re.search(UNUM, l.rsplit(' · ', 1)[1]) and not EL.nums(l.rsplit(' · ', 1)[1]) & keep]
+        # 12/3 b23: 블로그 목록 줄은 '· '로 시작하고 해마다 줄 칸은 ', '로 이어('· 2018년 1주당 1,416원, 연결 배당성향 21.90%, 현금배당수익률 3.70%') 한 번도 안 걸렸다
+        #   → 줄 머리 '- '·'· ', 칸 구분 ' · '·', ' 둘 다. 끝 칸은 '이름 숫자단위'로 끝나는 짧은 마디만(문장 마디 ', 실제 입금은 …'은 안 뺀다). 빈 줄 건너 이어진 같은 꼴 줄도 한 묶음
+        SEP = re.compile(r' · |, ')
+        tail = lambda l: l[list(SEP.finditer(l))[-1].end():] if SEP.search(l) else ''
+        ok = lambda l: isinstance(l, str) and l.startswith(('- ', '· ')) and re.fullmatch(r'[^,.!?]{0,20}?\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)', tail(l)) and not EL.nums(tail(l)) & keep
+        cand = [(di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines']) if ok(l)]
         if not cand: break
-        di, li = max(cand, key=lambda c: (D[c[0]]['lines'][c[1]].count(' · '), c))
-        L, k = D[di]['lines'], D[di]['lines'][li].count(' · ')   # 같은 꼴 목록 줄이 이어지면(해마다 표) 같은 칸을 함께 뺀다 — 줄마다 칸 수가 들쭉날쭉하지 않게
-        same = lambda j: 0 <= j < len(L) and isinstance(L[j], str) and L[j].startswith('- ') and L[j].count(' · ') == k and not EL.nums(L[j].rsplit(' · ', 1)[1]) & keep
+        di, li = max(cand, key=lambda c: (len(SEP.findall(D[c[0]]['lines'][c[1]])), c))
+        L, k = D[di]['lines'], len(SEP.findall(D[di]['lines'][li]))   # 같은 꼴 목록 줄이 이어지면(해마다 표) 같은 칸을 함께 뺀다 — 줄마다 칸 수가 들쭉날쭉하지 않게
+        same = lambda j: 0 <= j < len(L) and ok(L[j]) and len(SEP.findall(L[j])) == k
+        step = lambda j, s: next((t for t in range(j + s, -1 if s < 0 else len(L), s) if not (isinstance(L[t], str) and not L[t].strip())), None)
         a, b = li, li
-        while same(a - 1): a -= 1
-        while same(b + 1): b += 1
-        for j in range(a, b + 1): L[j] = L[j].rsplit(' · ', 1)[0]
+        while (p := step(a, -1)) is not None and same(p): a = p
+        while (p := step(b, 1)) is not None and same(p): b = p
+        for j in [j for j in range(a, b + 1) if same(j)]: L[j] = L[j][:list(SEP.finditer(L[j]))[-1].start()]
         _save(pkg, D); log.append(f'숫자 밀도: 목록 {b - a + 1}줄 끝 마디 뺌(예: "{D[di]["lines"][li]}")')
     return log
 

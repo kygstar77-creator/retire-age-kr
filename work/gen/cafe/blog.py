@@ -259,13 +259,14 @@ def main():
         fb = [str(x) for _, b in res for x in b]
         if not fb: break
         n_ref = rnd + 1
-        print(f'⑧ 고치기 {rnd + 1}회 지적 {len(fb)} · 고친 조각', P.refine(pkg, '\n'.join(fb), official, 'blog'), '· 코드로 고치기', len(P.code_fix(pkg, 'blog', cafe_pkg, official)))
+        print(f'⑧ 고치기 {rnd + 1}회 지적 {len(fb)} · 고친 조각', P.refine(pkg, '\n'.join(fb), official, 'blog'), '· 코드로 고치기', len(P.code_fix(pkg, 'blog', cafe_pkg, official, bases=(snap,))))
         res, cl = gates(pkg, cafe_pkg, a.topic, official); show(res)
         if bad(res) < best[0]: best = (bad(res), res); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
     if bad(res) > best[0]:
         print('   가장 나았던 판으로 되돌림'); P.restore(snap, pkg); res, cl = gates(pkg, cafe_pkg, a.topic, official)
     if n_ref: cl = CL.run(pkg, a.topic, official, scored=True)   # 고친 뒤 최종 글 점수(되먹임 extra checklist_mean)
     print(f'걸림 {sum(1 for _, b in res if b)}/{len(res)} · WritingBench 평균 {cl["mean"]} · LLM 호출 {len(L.CALLS)} · {round(time.time() - t0)}초')
+    P.save_base(pkg, sum(1 for _, b in res if b), a.item + ' 블로그')   # 12/4: 관문을 더 많이 통과한 판을 다음 달리기의 기준판으로(pack.keep_backed)
     json.dump({'gates': res, 'calls': L.CALLS, 'arm': arm}, open(os.path.join(d, 'raw', 'blog_run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 

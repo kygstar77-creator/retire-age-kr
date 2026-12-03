@@ -393,7 +393,11 @@ def refine(pkg, feedback, official, medium='cafe'):
         if not re.match(r'[bc]\d\d\.txt$', f): continue
         p = os.path.join(pkg, f); t = open(p, encoding='utf-8').read().strip()
         if re.match(r'(## |■ ?)한눈에 정리', t): continue
-        new = re.sub(r'^```\w*\n?|\n?```$', '', llm('\n'.join([REFINE_BLOG if medium == 'blog' else REFINE, '', '검사기 지적:', feedback, '', '조각:', t]), 'Self-Refine').strip()).strip()
+        # 12/4 순돌이: v34 블로그 '공시된 매수 마감일까지 …'(공시에 없는 말)는 여기서 사실표 줄 없이 지어졌다 → 매수 기한은 사실표 한국거래소 줄만 쓰게
+        kr = krx_rule_line(official)
+        buy = (['매수 기한(언제까지 사야 배당을 받나)은 회사 공시에 나오지 않습니다. 쓸 때는 이 사실표 문장만 근거로 쓰세요: ' + kr] if kr
+               else ['매수 기한(언제까지 사야 배당을 받나)은 사실표에 없으니 쓰지 마세요.'])
+        new = re.sub(r'^```\w*\n?|\n?```$', '', llm('\n'.join([REFINE_BLOG if medium == 'blog' else REFINE, *buy, '', '검사기 지적:', feedback, '', '조각:', t]), 'Self-Refine').strip()).strip()
         keep = [l for l in new.split('\n') if not l.strip() or l.startswith(head) or V._nums(l) <= ok]
         if not t.startswith(head) and keep and keep[0].startswith(head): keep = keep[1:]   # 첫머리에 소제목을 새로 달지 않는다
         if t.startswith(head):   # 12/3 v2 블로그: 고친 판 맨 앞에 꾸밈 없는 제목 줄("삼성전자 2026년 배당 흐름")이 붙었다 — 소제목 앞의 문장 아닌 줄은 버리고 원래 소제목을 둔다
@@ -542,7 +546,134 @@ def _meta_back(pkg, medium, log):
     except Exception as e: print('   _meta_back 예외:', repr(e)[:120])
 
 
-def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
+# ───────── 매수 기한 문장(12/4 순돌이: v34 블로그 '공시된 매수 마감일까지 매수 결제가 완료돼야 한다' — 매수 기한은 공시에 없다) ─────────
+# 어디서 왔나: 사실표에는 한국거래소 T+2 줄('기준일 2영업일 전까지 사야')뿐이고 초안(blog_sections·sections)에는 매수 문장이 없었다.
+#   checklist가 '매수 기준을 설명하는가 → 아니오'라 하자 Self-Refine(REFINE_BLOG)이 사실표 줄 없이 지어 넣었다(경쟁 글 제목의 '매수 마감일' 말).
+#   → refine 질의에 T+2 사실표 줄을 붙이고(refine), 남은 문장은 코드가 규칙 문장으로 바꾼다(여기).
+BUY = re.compile(r'매수\s*(?:마감|기한)|최종\s*매수|언제까지\s*(?:사|매수)|매수\s*결제|마지막\s*매수')
+KRX_RULE = '배당을 받으려면 배당기준일 2영업일 전까지 사야 {}(한국거래소 T+2 결제).'
+def krx_rule_line(official):
+    """사실표의 한국거래소 T+2 옮긴 줄(rm.krx_settlement). 없으면 None — 그때는 매수 기한을 쓰지 않는다."""
+    for d in (official.docs if official else []):
+        if 'T+2' in d['title']:
+            m = re.search(r'옮긴 것: ([^\n]*2영업일 전[^\n]*)', '\n'.join(d['snippets']))
+            return m[1].strip() if m else None
+    return None
+
+
+def buy_rule(pkg, medium, official, log):
+    import elements as EL, readcheck as RC
+    has = krx_rule_line(official); ok = official_nums(official)
+    pn = EL.proper_nouns(EL.facts_of_pkg(pkg) or '')
+    D = _doc(pkg); done = '2영업일 전' in _text(D)
+    rule = KRX_RULE.format('한다' if medium == 'blog' else '해요')
+    noise = lambda: len(EL.check(pkg)) + len(RC.check(RC.body_of(pkg)))
+    for di, li, si, s, _ in list(_sents(D, body_only=False)):
+        if not BUY.search(s) or '2영업일' in s: continue
+        if not has or done:
+            _drop(D, di, li, si); _save(pkg, D); log.append('매수 기한 문장 지움(규칙은 이미 있음/사실표에 없음): ' + s[:50]); continue
+        # 1) 그 문장의 다른 말(공시에서 확인할 값 등 — 태그 낱말)은 두고 매수 기한만 규칙으로 고쳐 쓰게(LLM) 2) 안 되면 규칙 한 문장(고유명사를 붙여 elements.generic에 안 걸리게)
+        name = next((p for p in pn if p in s), None) or next((p for p in pn if p in _text(D)), '')
+        rule = (name + ' ' if name else '') + KRX_RULE.format('한다' if medium == 'blog' else '해요')
+        cands = []
+        for _ in range(3):
+            c = llm('\n'.join(['아래 문장에서 "언제까지 사야 배당을 받나"(매수 기한)에 관한 말만 이 사실로 고쳐 한 문장으로 다시 쓰세요: "배당기준일 2영업일 전까지 사야 한다(한국거래소 T+2 결제)". '
+                                '매수 기한이 공시에 나온다는 말, "매수 마감일" 같은 말은 쓰지 마세요. 나머지 낱말·숫자는 그대로, 새 사실 금지, 말투(' + ('평어체 "-다"' if medium == 'blog' else '해요체') + ') 그대로. 다시 쓴 문장만 내놓으세요.',
+                                '', '문장: ' + s]), 'buy-rule').strip().strip('"').split('\n')[0].strip()
+            if c and '2영업일 전' in c and not re.search(r'매수\s*마감|공시된\s*매수|최종\s*매수', c) and V._nums(c) <= ok | V._nums(s) and (lambda e: EL.P_END.search(e) if medium == 'blog' else (EL.Y_END.search(e) or EL.H_END.search(e)))(re.sub(r'\([^)]*\)(?=[.!?]?$)', '', c)):   # 끝 괄호 '(한국거래소 T+2 결제).'는 빼고 맺음을 본다
+                cands.append(c); break
+        cands.append(rule)
+        # readcheck '숫자가 많은 문장이 네 줄 연달아'(숫자 둘 이상 문장): '2영업일'+'T+2'가 둘로 세진다 → 지적이 늘면 괄호를 '한국거래소 결제 규칙'으로(규칙 '2영업일 전'은 그대로)
+        cands += [c.replace('한국거래소 T+2 결제', '한국거래소 결제 규칙') for c in cands]
+        before, best = noise(), None
+        for c in cands:
+            D[di]['lines'][li][si] = c; _save(pkg, D); n = noise()
+            if best is None or n < best[0]: best = (n, c)
+            if n <= before: break
+        D[di]['lines'][li][si] = best[1]; _save(pkg, D); done = True
+        log.append(f'매수 기한 문장을 한국거래소 규칙으로: {s[:40]} → {best[1][:60]}')
+    for d in D:   # 목록 줄('- 매수 마감일 …')
+        for li, l in enumerate(d['lines']):
+            if isinstance(l, str) and l.strip() and not EL.is_meta_line(l) and BUY.search(l) and '2영업일' not in l:
+                if has and not done: d['lines'][li] = re.match(r'\s*(?:[-·]\s*)?', l)[0] + rule; done = True
+                else: d['lines'][li] = None
+                log.append('매수 기한 목록 줄 고침: ' + l.strip()[:50])
+    _save(pkg, D)
+
+
+# ───────── 사실 받친 문장 지키기(12/4 순돌이: v32에 있던 12.3배 이유 문장이 v34 고치기에서 빠짐) ─────────
+# 기준판 = 관문을 더 많이 통과한 이전 판: raw/<pkg>_base(달리기 사이, 걸린 관문 수는 raw/<pkg>_base.json) + 이번 달리기의 가장 나았던 판(pkg_best·pkg_blog_best).
+# 기준판에 있던 '사실이 받친 문장'(숫자가 모두 공식 원문 값인 문장, 또는 공시 이유 문장 — 보고서·공시에서 '밝혔다')이
+#   지금 판 어느 한 문장에도 그 숫자가 다 같이 남아 있지 않으면, 기준판에서 바로 앞 문장 뒤(없으면 그 조각 본문 끝)에 되살린다.
+#   되살려서 코드 검사(elements·readcheck) 지적이 늘면 그 문장은 넣지 않는다(관문은 그대로, 판정 약하게 하지 않음).
+def base_dir(pkg): return os.path.join(os.path.dirname(os.path.abspath(pkg)), 'raw', os.path.basename(os.path.normpath(pkg)) + '_base')
+
+
+def save_base(pkg, fails, note=''):
+    """이번 판이 기준판보다 관문을 더 많이 통과했으면(걸린 관문 수가 적으면) 기준판으로 둔다."""
+    import shutil
+    try:
+        b = base_dir(pkg); j = b + '.json'
+        old = json.load(open(j, encoding='utf-8')).get('fails', 99) if os.path.exists(j) else 99
+        if fails < old:
+            shutil.rmtree(b, True); shutil.copytree(pkg, b)
+            json.dump({'fails': fails, 'note': note, 'at': datetime.datetime.now().isoformat(timespec='seconds')}, open(j, 'w', encoding='utf-8'), ensure_ascii=False)
+            print(f'   기준판 바꿈: 걸린 관문 {old} → {fails}')
+    except Exception as e: print('   save_base 예외:', repr(e)[:160])
+
+
+def _backed(s, ok):
+    n = V._nums(s)
+    if not n or not n <= ok: return False
+    return True
+
+
+def _is_reason(s): return bool(re.search(r'밝혔|밝히고|밝힌다', s) and re.search(r'보고서|공시', s))
+
+
+def keep_backed(pkg, official, medium, log, bases=()):
+    import difflib, elements as EL, readcheck as RC
+    ok = official_nums(official) if official else set()
+    if not ok: return
+    bases = [b for b in [base_dir(pkg), *bases] if b and os.path.isdir(b)]
+    def sents_of(t):
+        out = []
+        for l in t.split('\n'):
+            if not l.strip() or l.lstrip().startswith(('#', '■', '|')) or EL.is_meta_line(l): continue
+            pre = re.match(r'\s*(?:[-·]\s+)?', l)[0]
+            out += [(pre, x.strip()) for x in SENT.split(l[len(pre):].strip()) if x.strip()]
+        return out
+    sim = lambda a, b: difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+    def covered(s, cur):   # 숫자 문장: 그 숫자가 지금 판 글 어디에든 다 남아 있으면 잃지 않은 것 · 이유 문장: 이유 문장 하나가 그 숫자 둘 이상을 함께 가지면
+        if any(sim(s, c) >= 0.6 for _, c in cur): return True
+        if _is_reason(s): return any(_is_reason(c) and len(V._nums(s) & V._nums(c)) >= min(2, len(V._nums(s))) for _, c in cur)
+        return V._nums(s) <= allnums()
+    allnums = lambda: set().union(*[V._nums(open(os.path.join(pkg, g), encoding='utf-8').read()) for g in os.listdir(pkg) if re.match(r'[bc]\d\d\.txt$', g)])
+    def noise():
+        return len(EL.check(pkg)) + len(RC.check(RC.body_of(pkg)))
+    for b in bases:
+        for f in sorted(x for x in os.listdir(b) if re.match(r'[bc]\d\d\.txt$', x)):
+            p = os.path.join(pkg, f)
+            if not os.path.exists(p): continue
+            bt = open(os.path.join(b, f), encoding='utf-8').read(); bs = sents_of(bt)
+            for i, (pre, s) in enumerate(bs):
+                cur = sents_of(open(p, encoding='utf-8').read())
+                if not (_backed(s, ok) and (_is_reason(s) or not re.match(r'(## |■ ?)한눈에 정리', bt.strip()))) or covered(s, cur): continue
+                if BUY.search(s) and '2영업일' not in s: continue
+                t = open(p, encoding='utf-8').read(); before = noise()
+                prev = next((c for j in range(i - 1, -1, -1) for _, c in [bs[j]] if covered(c, cur)), None)
+                tl = t.rstrip('\n').split('\n')
+                at = next((k + 1 for k, l in enumerate(tl) if prev and (prev in l or max((sim(prev, c) for _, c in sents_of(l)), default=0) >= 0.6)), None)
+                if at is None:   # 바로 앞 문장이 없으면 그 조각 본문 끝(끝 묶음 앞)
+                    at = next((k for k, l in enumerate(tl) if EL.is_meta_line(l) or re.match(r'\s*(?:-|※)\s*기준일', l)), len(tl))
+                    while at > 0 and not tl[at - 1].strip(): at -= 1
+                new = tl[:at] + ['', pre + s] + tl[at:]
+                open(p, 'w', encoding='utf-8').write(re.sub(r'\n{3,}', '\n\n', '\n'.join(new)).strip() + '\n')
+                if noise() > before: open(p, 'w', encoding='utf-8').write(t); log.append(f'기준판 문장 되살리면 지적이 늘어 둠({f}): ' + s[:50])
+                else: log.append(f'기준판({os.path.basename(b)})에 있던 사실 문장 되살림({f}): ' + s[:60])
+
+
+def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
     import elements as EL
     log = []
     _meta_back(pkg, medium, log)
@@ -1059,6 +1190,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             t = open(f, encoding='utf-8').read()
             if DP.search(t):
                 open(f, 'w', encoding='utf-8').write(DP.sub('금융감독원 전자공시(DART)', t, 1)); log.append(f'DART 처음 나온 곳 풀어 씀({os.path.basename(f)})'); break
+    for step in (lambda: buy_rule(pkg, medium, official, log), lambda: keep_backed(pkg, official, medium, log, bases)):   # 12/4 순돌이 결함 두 가지
+        try: step()
+        except Exception as e: print('   code_fix 12/4 단계 예외:', repr(e)[:160])
     try:   # 12/3 블로그 v30: 회차마다 무엇을 고쳤는지 남지 않아 첫 문장이 어디서 빠졌는지 못 찾았다 — raw/code_fix_<매체>.log에 쌓는다
         with open(os.path.join(os.path.dirname(os.path.abspath(pkg)), 'raw', f'code_fix_{medium}.log'), 'a', encoding='utf-8') as fh:
             fh.write(datetime.datetime.now().strftime('%H:%M:%S') + ' ' + str(len(log)) + '\n' + ''.join(f'  {x}\n' for x in log))

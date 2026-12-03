@@ -120,7 +120,7 @@ def main():
         if not fb: break
         hits = aitell.score(aitell.pkg_text(pkg)[0])[1]; rnd_n[0] += 1
         print(f'⑧ 고치기 {rnd + 1}회(Self-Refine) 지적 {len(fb) + len(hits)} · 고친 조각', P.refine(pkg, '\n'.join(fb + [str(h) for h in hits]), official),
-              '· 코드로 고치기', len(P.code_fix(pkg, 'cafe', official=official)))
+              '· 코드로 고치기', len(P.code_fix(pkg, 'cafe', official=official, bases=(snap,))))
         res = gates_all()
         for name, bad in res: print(('   통과 ' if not bad else '   걸림 ') + name + ('' if not bad else ' — ' + ' / '.join(str(b)[:160] for b in bad)))
         if bad_n(res) < best[0]: best = (bad_n(res), res); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
@@ -128,6 +128,7 @@ def main():
         print('   가장 나았던 판으로 되돌림'); P.restore(snap, pkg); res = gates_all()
     if rnd_n[0]: CL.run(pkg, a.topic, official, scored=True)   # 고친 뒤 최종 글 점수(되먹임 extra checklist_mean)
     print(f'관문 {len(res)}개 중 걸림 {sum(1 for _, b in res if b)} · LLM 호출 {len(L.CALLS)} · claude 막힘: {L._DEAD[:1] or "없음"} · {round(time.time() - t0)}초')
+    P.save_base(pkg, sum(1 for _, b in res if b), a.item + ' 카페')   # 12/4: 관문을 더 많이 통과한 판을 다음 달리기의 기준판으로(pack.keep_backed)
     json.dump({'gates': res, 'calls': L.CALLS, 'arm': arm}, open(os.path.join(d, 'raw', 'run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 

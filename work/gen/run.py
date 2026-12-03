@@ -477,6 +477,38 @@ def s_viewer(ctx):
     return first or '기계 시청 끝'
 
 
+def thumb_photos(ep, topic):
+    """썸네일 배경 사진이 없으면 옛 디자이너 순서(research/visual/H-5-thumb/pex.py search→get)를 그대로 돈다:
+    Pexels 가로 사진 검색 8장 → 견본(alt)을 보고 3장 고름 → large2x를 research/visual/<편>-thumb/photo/에, 출처는 sources.json.
+    여러 장이면 meta.gen_thumbs가 후보마다 돌려 쓰고 C-39 짝 비교가 고른다. 키는 Documents\\pexels_key.txt에서만 읽고 찍지 않는다."""
+    from yt import thumb   # work/thumb.py(쇼츠 쪽)와 이름이 같아 꾸러미 이름으로 (meta.py와 같음)
+    if thumb.photos(ep)[0]: return
+    import urllib.request, urllib.parse, lfpack
+    kp = os.path.join(os.path.expanduser('~'), 'Documents', 'pexels_key.txt')
+    if not os.path.exists(kp): raise Stop('썸네일 배경 사진 없음 + pexels_key.txt 없음')
+    key = open(kp, encoding='utf-8-sig').read().strip().split('=')[-1].strip(); UA = {'User-Agent': 'Mozilla/5.0'}
+    api = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'Authorization': key, **UA}), timeout=30))
+    qs, _ = lfpack.ask_json(f'''유튜브 롱폼 썸네일 배경 사진을 Pexels에서 찾는다. 주제: {topic}
+글자가 위에 올라가므로 주제 분위기가 드러나는 실사 사진(사람 얼굴 클로즈업·로고·글자 많은 사진은 피함).
+영어 검색어 3개를 좋은 순서로 JSON 배열만: ["...", "...", "..."]''', 'thumb-photo-q', '[')
+    cand = []
+    for q in [q for q in qs if isinstance(q, str)][:3]:
+        cand = api('https://api.pexels.com/v1/search?' + urllib.parse.urlencode({'query': q, 'per_page': 8, 'orientation': 'landscape'})).get('photos', [])
+        if len(cand) >= 3: break
+    if not cand: raise Stop(f'썸네일 배경 사진: Pexels 검색 결과 없음 {qs}')
+    pick, _ = lfpack.ask_json(f'''주제 "{topic}" 유튜브 썸네일 배경으로 쓸 사진 3장을 고르세요(번호). 글자가 얹혀도 읽히는 단순한 배경이 좋다.
+''' + '\n'.join(f'{i}. {p.get("alt", "")[:100]}' for i, p in enumerate(cand)) + '\nJSON 배열만: [번호, 번호, 번호]', 'thumb-photo-pick', '[')
+    pick = [i for i in pick if isinstance(i, int) and 0 <= i < len(cand)][:3] or list(range(min(3, len(cand))))
+    d = os.path.join(thumb.VIS, f'{ep}-thumb', 'photo'); os.makedirs(d, exist_ok=True)
+    sp = os.path.join(d, 'sources.json'); src = jload(sp, {}) or {}
+    for i in dict.fromkeys(pick):
+        p = cand[i]; name = f"p_{p['id']}.jpg"
+        open(os.path.join(d, name), 'wb').write(urllib.request.urlopen(urllib.request.Request(p['src']['large2x'], headers=UA), timeout=60).read())
+        src[name] = {'site': 'Pexels', 'id': p['id'], 'by': p['photographer'], 'url': p['url'], 'alt': p.get('alt', ''),
+                     'license': 'Pexels License(무료·상업 이용 가능·출처 표기 의무 없음)', 'query': qs, 'by_tool': 'gen/run.py thumb_photos'}
+    jsave(sp, src); print(f'  썸네일 배경 사진 {len(src)}장 ← Pexels {qs[:1]}', flush=True)
+
+
 def s_meta(ctx):
     """유튜브 포장(gen/yt/meta.py, 커밋 f8a3322): meta.build(편) → 제목·설명·태그·챕터·썸네일 후보·자막 → meta_for_ytlong을 ep/<편>/meta.json으로.
     video = 렌더본(work/video/out/<x>_ds.mp4가 있으면 그것, 없으면 <x>.mp4 — lfrender 출력 이름), missing = voice.json의 missing.
@@ -497,6 +529,7 @@ def s_meta(ctx):
         rbad, rinfo = lfpack.research(ep, d, it)
     except RuntimeError as e: raise Stop(str(e))
     print(f'  칸 {at}({how}) · research.md {rinfo} · research_gate 문제 {len(rbad)}', flush=True)
+    thumb_photos(ep, (jload(os.path.join(d, 'plan.json'), {}) or {}).get('topic') or ep)
     try: g = ytmeta.build(ep)
     except SystemExit as e: raise Stop(f'meta.build 멈춤: {e}')
     m = dict(old); m.update(g['meta_for_ytlong'])

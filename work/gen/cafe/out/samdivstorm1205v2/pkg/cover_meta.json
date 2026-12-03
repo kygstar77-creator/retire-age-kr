@@ -1,19 +1,20 @@
 {
- "made_at": "2026-12-03 07:33",
+ "made_at": "2026-12-03 20:20",
  "by": "work/cafecover.py",
  "out": "img\\00.png",
- "topic": "삼성전자/배당금",
- "num": "3분기 4,601원",
- "sub": "금융감독원 DART 원문 그대로",
+ "topic": "삼성전자 배당금",
+ "num": "3분기 1주 4,601원",
+ "sub": "",
  "label": "",
- "src": "DART",
- "icon": "trending-up",
- "icon_license": "Lucide (lucide-react, ISC License)",
+ "src": "금융감독원 DART 원문 그대로",
+ "icon": "photo:coins_calendar_4ffe5478.png",
+ "icon_license": "생성 그림(글자 없음) — work/gen/cafe/pack.py illust",
  "palette": "yellow",
- "topic_px": 123,
- "num_px": 91,
- "sub_px": 44,
+ "topic_px": 148,
+ "num_px": 110,
+ "sub_px": 0,
  "board": [
+  "helio1203",
   "h6spair1201",
   "spxyield1128",
   "gmnew1125",
@@ -22,7 +23,6 @@
   "h6pair1128",
   "k1split1128",
   "sq1pair1128",
-  "forenon1128",
-  "elsjeonse1129"
+  "forenon1128"
  ]
 }

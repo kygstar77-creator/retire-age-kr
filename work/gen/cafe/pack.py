@@ -596,9 +596,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     #    → lead는 '이며, ·이고, '에서 두 문장으로만 나눈다(낱말·숫자 그대로, 맺음은 그 글 말투: 블로그 '-이다', 카페 '-이에요/예요')
     D = _doc(pkg)
     for di, li, si, s, _ in list(_sents(D)):
-        mm = re.search(r'([가-힣])(이며|이고), ', s)
+        mm = re.search(r'\d[\d,.]*\s*(원|만원|억원|배|명|건|년|월|일|%p?)(이며|이고),? ', s)   # 숫자+단위 바로 뒤 '이며'만(b20: 쉼표 없는 '5,347원이며 연간…'도)
         if D[di]['lead'] and len(UNIT.findall(s)) >= 5 and mm:
-            j = (ord(mm[1]) - 0xAC00) % 28
+            j = (ord(mm[1][-1]) - 0xAC00) % 28 if '가' <= mm[1][-1] <= '힣' else 0   # '%'(퍼센트)는 받침 없음
             end = '이다.' if medium == 'blog' else ('이에요.' if j else '예요.')
             D[di]['lines'][li][si] = s[:mm.start(2)] + end + ' ' + s[mm.end():]
             log.append('첫 문단 숫자 많은 문장 둘로: ' + s[:40])

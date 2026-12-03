@@ -431,6 +431,23 @@ def retime(P, vj):
     return P
 
 
+def rescreen_still(ctx, over):
+    """렌더본 같은 화면 구간 [(초, 시작초)] → 그 구간 한가운데가 든 화면 장면(gen/screen scene<n>)의 succ_rendered를 치워 다시 만들게 한다.
+    다시 만들 때 gen/screen.process_scene이 같은 관문(still_err)을 미리보기에 걸어 TEA 되먹임으로 나눈다."""
+    import lfrender
+    d = out_of(ctx); E = ep_dir(ctx['ep']); P = jload(lfrender.props_path(E)); edge, i, t = [], 0, 0.0
+    for n in P['gen_from']['scenes']:
+        rec = jload(os.path.join(d, 'screen', f'scene{n}', 'succ_rendered.txt'), {}) or {}
+        cnt = len((jload(rec.get('props') or '', {}) or {}).get('scenes') or [])
+        for s in P['scenes'][i:i + cnt]: edge.append((n, t, t + s['frames'] / P.get('fps', 30))); t = edge[-1][2]
+        i += cnt
+    hit = sorted({next((n for n, a, b in edge if a <= st + g / 2 < b), edge[-1][0]) for g, st in over})
+    for n in hit:
+        f = os.path.join(d, 'screen', f'scene{n}', 'succ_rendered.txt')
+        if os.path.exists(f): os.replace(f, f[:-4] + '.still_' + datetime.datetime.now(KST).strftime('%H%M') + '.txt')
+    return hit
+
+
 def s_render(ctx):
     """voice.json 길이로 props를 다시 맞추고(retime) → lfrender.py render <ep폴더>(관문: 화면 글자 편집 서명·누적 막대·로고·목소리·겹침 → renderlock 안 렌더 →
     렌더본 화면 관문) → work/video/out/<편>.mp4."""
@@ -454,10 +471,18 @@ def s_render(ctx):
         left = sum(len(clickscan.bursts(*clickscan.load(f))) for f in glob.glob(os.path.join(ad, '*.wav')))
         if left: raise Stop(f'문장 wav 치직 {clicks}곳 → clickscan fix 뒤에도 {left}곳 — 멈춤')
         fixed = f' · 치직 {clicks}곳 clickscan fix'
-    code, tail = sh([os.path.join(WORK, 'lfrender.py'), 'render', E], ok=(0, 1, 75))
-    if code == 75: raise Stop('렌더 줄이 바쁨(renderlock 75) — 다음 실행에서 이어 감')
-    if code: raise Stop('lfrender 관문/렌더 거부 — ' + tail.replace('\n', ' | ')[-500:])
     mp4 = os.path.join(VID, 'out', lfrender.comp_id(E).lower() + '.mp4'); ds = mp4[:-4] + '_ds.mp4'
+    for k in range(4):
+        code, tail = sh([os.path.join(WORK, 'lfrender.py'), 'render', E], ok=(0, 1, 75))
+        if code == 75: raise Stop('렌더 줄이 바쁨(renderlock 75) — 다음 실행에서 이어 감')
+        if not code: break
+        # lfrender 처방 '같은 화면 최장 N초 … 위 구간에 장면을 나누거나 판 절반 이상을 바꾼 뒤 다시'(렌더본 화면 관문 U5) → 걸린 구간의 화면 장면만 다시
+        sj = jload(mp4[:-4] + '.screen.json', {}) or {}
+        over = sj.get('still_over') if not sj.get('ok') and sj.get('mtime') and os.path.exists(mp4) and abs(sj['mtime'] - os.path.getmtime(mp4)) < 2 else None
+        if k == 3 or not over: raise Stop('lfrender 관문/렌더 거부' + (' (화면 다시 3바퀴 뒤)' if over else '') + ' — ' + tail.replace('\n', ' | ')[-500:])
+        ns = rescreen_still(ctx, over)
+        print(f'  렌더본 같은 화면 {over} → {k + 1}바퀴 화면 장면 {ns} 다시', flush=True)
+        s_screen(ctx); P = jload(pp); write_props(ep, retime(P, os.path.join(E, 'voice.json'))); register_comp(ep, P['gen_from']['comp'])
     cfg = jload(os.path.join(E, 'tts.json'), {}) or {}
     code, tail = sh([os.path.join(VID, 'deess.py'), mp4, ds] + (['--chirp'] if 'chirp' in str(cfg.get('model', '')) else []), ok=(0, 1))
     if code: raise Stop('deess 뒤에도 쉿소리 기준(-12dB) 못 넘음 — ' + tail.replace('\n', ' | ')[-300:])

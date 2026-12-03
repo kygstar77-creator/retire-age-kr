@@ -369,6 +369,23 @@ def _selfcheck():
 
 
 # ───────── 장면 하나: TEA process_scene ─────────
+def still_err(mp4, props):
+    """lfrender 렌더본 화면 관문 U5(같은 화면 STILL_MAX초 이하, lfrender.still_runs 같은 함수·같은 기준)를 장면 미리보기에. 걸리면 TEA 되먹임 글.
+    처방은 lfrender 거부 글 그대로('위 구간에 장면을 나누거나 판 절반 이상을 바꾼 뒤 다시') + 그 구간 item 번호."""
+    import lfrender
+    runs, _ = lfrender.still_runs(mp4)
+    bad = [(g, st) for g, st in runs if g > lfrender.STILL_MAX]
+    if not bad: return None
+    edge, k = [], 0
+    for s in props['scenes']: edge.append((k, k + s['frames'] / props.get('fps', 30))); k = edge[-1][1]
+    out = []
+    for g, st in bad:
+        mid = st + g / 2; i = next((j for j, (a, b) in enumerate(edge) if a <= mid < b), len(edge) - 1)
+        out.append(f"item {i}(kind {props['scenes'][i]['kind']}, 대본 줄 {len(props['scenes'][i]['lines'])}개) {st:.1f}초부터 같은 화면 {g:.1f}초")
+    return (f"렌더본 화면 관문(lfrender U5 같은 화면 {lfrender.STILL_MAX:g}초 이하) 거부: " + ' · '.join(out) +
+            " — 그 item의 lines를 둘 이상의 item으로 나누고, 나눈 item마다 kind나 data를 달리해 판 절반 이상이 바뀌게 한다(장면을 나누거나 판 절반 이상을 바꾼 뒤 다시).")
+
+
 def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', comp=None, facts=None):
     facts = facts if facts is not None else load_facts(d)
     n = sb['n']; base = os.path.join(d, 'screen', f'scene{n}')
@@ -418,6 +435,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
                 print(f'  장면 {n} v{v} 미리보기 렌더({cid}, {sum(s["frames"] for s in props["scenes"]) / 30:.0f}초)…', flush=True)
                 ok, err = render_preview(pf, mp4, cid, f'gen 미리보기 scene{n} v{v}')
                 if err and err.startswith('BUSY'): rec['stopped'] = err; break
+            if not err and os.path.exists(mp4): err = still_err(mp4, props)   # 12/3 G-1203 렌더 뒤에야 걸린 9.5초 정지 화면 — 미리보기에서 같은 관문으로 먼저
         rec['versions'].append({'v': v, 'error': err, 'mp4': mp4 if not err else None})
         if err:
             open(os.path.join(code_dir, f'scene{n}_v{v}_error.log'), 'a', encoding='utf-8').write(err + '\n')   # TEA video_renderer ≈118-119

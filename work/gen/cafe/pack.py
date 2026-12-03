@@ -509,7 +509,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             for _ in range(3):
                 c = llm('\n'.join([f'아래 문장에서 {", ".join(third)}라는 값을 빼고 같은 뜻으로 한 문장만 다시 쓰세요(앞 문단에서 이미 말한 값이라 "이 배당금"처럼 가리키면 됩니다). '
                                    '다른 숫자는 그대로 두고 새 숫자·새 사실은 넣지 마세요. 말투(-요/-습니다)도 그대로. 다시 쓴 문장만 내놓으세요.', '', '문장: ' + s]), 'fact-repeat').strip().strip('"').split('\n')[0].strip()
-                if c and V._nums(c) == want and not EL.fact_tokens(c) & set(third):
+                # 12/3 v15: '2026년 3분기 주당 배당금 4,601원을 기준으로 하면 … 460,100원' — 다시 쓴 문장이 '2026년 3분기'를 '이 배당금'으로 줄이면 숫자가 달라 3번 다 버렸다
+                #   → 새 숫자가 없고(부분집합) 원·% 값(되풀이한 값 빼고)이 다 남으면 받는다
+                if c and V._nums(c) <= want and (EL.fact_tokens(s) - set(third)) <= EL.fact_tokens(c) and not EL.fact_tokens(c) & set(third):
                     D[di]['lines'][li][si] = c; log.append(f'같은 숫자 {third[0]} 빼고 다시 씀: ' + s[:40]); toks = EL.fact_tokens(c); break
         for t in toks: seen.setdefault(t, set()).add(pid)
     _save(pkg, D)
@@ -529,7 +531,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         try: fails = json.load(open(cj, encoding='utf-8')).get('fail', [])
         except Exception: fails = []
         # 12/3 v13: checklist.json fail 줄은 인용이 길면 잘려서 닫는 따옴표가 없다("… 배당의 지속 가") → 끝까지 열린 인용도 받는다(잘린 끝 조각은 hit의 'x in s'로 맞는다)
-        qs = [q for f in fails if f.startswith('[점검]') and '사실' in f.split('→')[0] for q in re.findall(r'"([^"]{8,})(?:"|$)', f)]
+        #   12/3 v15: 같은 문장을 '정보와 해석의 경계 … 공식 자료에 근거' 문항도 인용 — 사실표 근거를 묻는 문항(사실·근거·공식)이면 다 받는다
+        qs = [q for f in fails if f.startswith('[점검]') and re.search(r'사실|근거|공식', f.split('→')[0]) for q in re.findall(r'"([^"]{8,})(?:"|$)', f)]
         # 12/3 v6: 인용이 ' / '로 이어지고, 같은 회차 Self-Refine이 말끝을 바꿔(-습니다→-어요) 글자 그대로는 3회 내내 안 맞았다 → ' / '로 나누고 앞 20자로 맞춘다
         quoted = [x.strip().strip('…').strip() for q in qs for y in q.split(' / ') for x in SENT.split(y) if len(x.strip()) >= 8]
         if quoted:

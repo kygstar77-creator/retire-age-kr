@@ -70,7 +70,8 @@ def upload(path, title, desc, privacy='private', tags='', paid=False, cover=None
         import shortsdaily
         ok_49, msg_49 = shortsdaily.a49_check(path); print(msg_49)
         if not ok_49: print('올리지 않는다: A-49 관문'); sys.exit(15)
-    # 디자인 관문(work/bgcheck.py): 쇼츠 = v3(10/16) 실사 배경 + 자막 한 줄 72px 기준 · 롱폼 = 10/17 기준(실사 10%↑·컷 분당 3↑·같은 판 20초↓·판 큰 글자 9%↑·판 8줄↓, visual-gap-1017)
+    # 디자인 관문(work/bgcheck.py): 쇼츠 = v3(10/16) 실사 배경 + 자막 한 줄 72px 기준 · 롱폼 = 10/17 기준(실사 10%↑·컷 분당 3↑·판 큰 글자 9%↑·판 8줄↓, visual-gap-1017)
+    #   같은 판 20·40초는 12/3 사장님 결정('필요해서 오래 떠 있으면 괜찮다')으로 참고만 — bgcheck.judge_long이 warn으로 찍고 거부 사유에서 뺀다
     import bgcheck
     ok_bg, msg_bg = bgcheck.gate(path)
     print(msg_bg)

@@ -12,7 +12,7 @@
 #   얼굴 없는 채널 기준은 수페TV 3편 전체 길이 실측이다(visual-gap-1017 5절).
 #   ① 실사 장면(화면을 꽉 채운 실사 — 판 뒤에 깐 배경은 아님) 전체의 10% 이상     (수페 7.7~22.4%, R-1·H-1 0%, P-1 5.1%)
 #   ② 화면 전체 컷(ffmpeg scene 0.3, 320px) 분당 3회 이상                           (수페 2.9~4.4, R-1 0, H-1 1.3, P-1 4.5)
-#   ③ 같은 판(컷과 컷 사이, 실사 아닌 구간) 20초 이하 — 10/19 둘로 나눔(design-spec-1016 §10, quality-gap-1019 ②):
+#   ③ [12/3 사장님 결정 — 참고만, 거부 안 함] 같은 판(컷과 컷 사이, 실사 아닌 구간) 20초 이하 — 10/19 둘로 나눔(design-spec-1016 §10, quality-gap-1019 ②):
 #      판 안에서 8초 안에 새 요소(점·선·꼬리표·칸)가 계속 붙으면 '움직이는 판' → 40초까지(수페 2:17→2:47 핀 1→4개). 아니면 20초 그대로(TQQQI 60초 정지 판).
 #      요소 추가 = 1초 간격 두 프레임 사이 새로 생긴 잉크(바탕과 다른 점, 320×180, 보드 안만 — 자막 띠 바뀜은 빼고)가 보드의 0.15% 이상. 앞 프레임 잉크를 2점 넓혀 빼므로 천천히 다가가기(1.00→1.03)는 세지 않는다.
 #      컷 분당(②)에는 넣지 않는다 — ②는 화면 통째 바뀜을 재는 값이다.
@@ -33,7 +33,7 @@
 import os, sys, json, datetime
 import numpy as np
 
-VERSION = 'shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14'
+VERSION = 'shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203'
 NC_ENFORCE = '2026-10-21'; NC_FRAC = 0.30
 CAP_BAND = (1100, 1240); CAP_MIN_H = 56; CAP_FRAC = 0.70
 # B-13(기준 리뉴얼 10/19, criteria/B-screen-1019.md): 자막 가운데 x 범위 — 옛 250~690은 글자 가운데 468 기준(근거 없음).
@@ -229,15 +229,15 @@ def judge_long(d):
     mh = float(np.median([f['maxh'] for f in board])) if board else 0.0
     ln = float(np.median([f['n'] for f in board])) if board else 0.0
     small = [f['t'] for f in board if f['maxh'] < BIG_MIN]; many = [f['t'] for f in board if f['n'] > LINES_MAX]
-    why = []
+    why, warn = [], []
     if live < LIVE_MIN: why.append(f'실사 장면 {live:.0%} < {LIVE_MIN:.0%}(관점·사례·비유·장 머리를 TallyBroll·StockShot 꽉 찬 실사로)')
     if cpm < CUT_PM: why.append(f'화면 전체 컷 분당 {cpm:.1f}회 < {CUT_PM:g}회(판 위 요소만 바꾸지 말고 판↔실사↔표로 화면을 통째 바꾼다)')
-    if over: why.append(f'같은 판 기준 넘음(움직임 없는 판 {BOARD_MAX:g}초·8초 안 요소 추가 판 {BOARD_MOVE_MAX:g}초) ' + ', '.join(f'{int(r[1] // 60)}:{r[1] % 60:02.0f}~ {r[0]:.0f}초(한도 {r[2]:g}·추가 {r[3]}번·최장 간격 {r[4]:.0f}초)' for r in over[:5]))
+    # 12/3 사장님 결정: 같은 화면이 내용상 필요해서 오래 떠 있으면 괜찮다 — 같은 판 길이(20·40초)는 참고로만 찍고 거부 사유에서 뺀다(lfrender U5와 같은 결정)
+    if over: warn.append(f'참고 · 같은 판 기준 넘음(움직임 없는 판 {BOARD_MAX:g}초·8초 안 요소 추가 판 {BOARD_MOVE_MAX:g}초) ' + ', '.join(f'{int(r[1] // 60)}:{r[1] % 60:02.0f}~ {r[0]:.0f}초(한도 {r[2]:g}·추가 {r[3]}번·최장 간격 {r[4]:.0f}초)' for r in over[:5]))
     if board and mh < BIG_MIN: why.append(f'판 가장 큰 글자 중앙 {mh:.1f}% < {BIG_MIN:g}%(제목 100px 위 가운데·핵심 숫자 크게)')
     if board and ln > LINES_MAX: why.append(f'판 글자 줄 중앙 {ln:.0f}줄 > {LINES_MAX}줄(판 하나에 말 하나·숫자 둘까지)')
     bx = [f['box'] for f in fr if not f['live'] and f.get('box') is not None]
     box_frac = round(sum(b >= 2 for b in bx) / len(bx), 3) if bx else 0.0
-    warn = []
     if box_frac > NC_FRAC:
         m = f'클로드 티 ⑥ 판 프레임 {box_frac:.0%}가 UI 상자 2개↑(흰 둥근 보드·알약 꼬리표·칸 — 종이 위에 바로, no-claude-look-1019)'
         (why if nc_enforced() else warn).append(m + ('' if nc_enforced() else f' [경고 — {NC_ENFORCE}부터 거부]'))
@@ -287,7 +287,7 @@ def gate(mp4, quiet=False):
     s = o['sum']
     if 'live_frac' in s:   # 롱폼(10/17 기준)
         msg = (f"롱폼 화면 관문 {'통과' if o['ok'] else '걸림'}: 실사 {s['live_frac']:.0%}(≥{LIVE_MIN:.0%}) · 컷 분당 {s['cuts_pm']:.1f}(≥{CUT_PM:g}) · "
-               f"같은 판 최장 {s['board_max_s']:.0f}초(정지 ≤{BOARD_MAX:g}·추가 판 ≤{BOARD_MOVE_MAX:g}, 넘음 {len(s.get('board_over', []))}) · 판 큰 글자 {s['big_med']:.1f}%(≥{BIG_MIN:g}) · 판 글자 줄 {s['lines_med']:.0f}(≤{LINES_MAX})" +
+               f"같은 판 최장 {s['board_max_s']:.0f}초(정지 ≤{BOARD_MAX:g}·추가 판 ≤{BOARD_MOVE_MAX:g}, 넘음 {len(s.get('board_over', []))} — 12/3 사장님 결정으로 참고만) · 판 큰 글자 {s['big_med']:.1f}%(≥{BIG_MIN:g}) · 판 글자 줄 {s['lines_med']:.0f}(≤{LINES_MAX})" +
                ('' if o['ok'] else ' — ' + ' · '.join(o['why'])) + (' · ' + ' · '.join(s['warn']) if s.get('warn') else ''))
         return o['ok'], msg
     msg = (f"디자인 관문 {'통과' if o['ok'] else '걸림'}: 배경 실사 {s['bg_frac']:.0%}(연속 없음 최장 {s['bg_run']}초)" +

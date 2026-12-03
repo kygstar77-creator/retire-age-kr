@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(HERE);
 import plan as P
 PY = sys.executable
 MAX_RETRIES = P.MAX_RETRIES   # TEA generate_video.py:682 기본 5
+PACK = {}   # run.py s_script가 {ep, title, item}을 넣으면 checks 끝에 lfpack.script_checks(이해 시험·5문항·첫 60초)를 돈다
 
 # ───────── 사실표 ─────────
 # 형식: 기존 편 facts.txt 그대로(research/longform/ep/NDX-1/facts.txt) — '# 대조' 아래 | 원문 | 원값 | 대본 값 | 출처 | 표.
@@ -27,11 +28,37 @@ def facts_for(it, d):
         f = storm.fill_facts(it, d)
     except ImportError:
         if not os.path.exists(f): open(f, 'w', encoding='utf-8').write(FACTS_HEAD)
+    official_only(f)
     if not fact_rows(f):
         why = '사실표 없음 — 조사 단계 필요'
         json.dump({'ok': False, 'error': why}, open(os.path.join(d, 'gate.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         raise RuntimeError(why)
     return f
+
+
+UNVERIFIED = '# 확인 안 됨 — 공식 출처 없음(대본·화면에 쓰지 않는다)'
+
+
+def official_only(facts):
+    """12/3 지휘자: 숫자 출처는 KRX·한국은행·공식 언론 원문만. 공식 출처가 없으면 그 숫자를 빼고 '확인 안 됨'으로 남긴다.
+    STORM(gen/cafe/storm.verify)은 공식 원문(출처 'S1 …')이 없으면 네이버 블로그 2곳('2차 …')으로도 줄을 세운다 — 블로그는 언론 원문이 아니다
+    (G-1203 화면 출처에 개인 블로그 blog.naver.com/tnsmdduddj가 찍힘). 출처가 '2차'뿐인 줄을 표에서 빼 파일 끝 '확인 안 됨'으로 옮긴다.
+    표에서 빠지면 scriptnum(사실표 숫자 대조)·화면 숫자 관문이 그 숫자를 쓰지 못하게 막는다."""
+    t = open(facts, encoding='utf-8').read(); keep, gone = [], []
+    for l in t.splitlines():
+        c = [x.strip() for x in l.strip().strip('|').split('|')]
+        if l.startswith('|') and len(c) >= 4 and c[0] != '원문' and not set(c[0]) <= set('-: ') and c[-1].startswith('2차'): gone.append(l)
+        else: keep.append(l)
+    if not gone: return 0
+    # scriptnum은 facts.txt 전체 숫자를 보므로 뺀 줄은 다른 파일로(같은 폴더 facts_unverified.txt). 표에서 안 쓰게 된 출처 주소 줄(S2 …)도 뺀다.
+    used = set(re.findall(r'\bS\d+\b', '\n'.join(l for l in keep if l.startswith('|'))))
+    keep = [l for l in keep if not (re.match(r'S\d+ https?://', l) and l.split()[0] not in used)]
+    if UNVERIFIED not in keep: keep += ['', UNVERIFIED, '- 뺀 줄은 같은 폴더 facts_unverified.txt']
+    open(facts, 'w', encoding='utf-8').write('\n'.join(keep) + '\n')
+    uv = os.path.join(os.path.dirname(facts), 'facts_unverified.txt')
+    open(uv, 'a', encoding='utf-8').write('\n'.join([UNVERIFIED] + gone) + '\n')
+    print(f'  사실표: 출처가 블로그(2차)뿐인 줄 {len(gone)}개 → 확인 안 됨(facts_unverified.txt)', flush=True)
+    return len(gone)
 
 
 def fact_rows(facts):
@@ -85,7 +112,13 @@ def checks(md, facts):
     if at: out.append(('사실표 밖 인물 발언 (지휘자 12/2 지시 2)', '사실표에 없는 사람의 말·주장 문장 — 지운다(출처가 경쟁 영상 제목뿐인 주장은 사실이 아니다):\n' + '\n'.join(f'  {i}줄: {l}' for i, l in at)))
     try: out += [('가상 인물 (옛 SKILL 10/21)', m) for m in __import__('legacy.cafecheck', fromlist=['x']).persona_msgs(open(md, encoding='utf-8').read())]   # CUTOVER B42
     except Exception as e: print(f'  legacy.cafecheck 실패(건너뜀): {type(e).__name__}: {e}', flush=True)
-    # ⑤-2 구어 아닌 말 — ytlong gate가 녹음 원고(say)에 거는 aitell.spoken_check(data/not_spoken.json)를 대본 단계에서 먼저(12/3 지휘자: 어느 관문에도 없었다)
+    # ⑦ C7 금지 표현 — ytlong gate(§5.1 C7)가 대본에서 잡는 같은 목록(ytlong.BANNED)을 렌더 전 대본 단계에서 먼저. 12/3 G-1203 '무조건 버티는'이 gate에서야 걸렸다
+    import ytlong
+    c7 = [(i, l, [w for w in ytlong.BANNED if w in l]) for i, l in speech_lines(md)]
+    c7 = [x for x in c7 if x[2]]
+    if c7: out.append(('C7 금지 표현 (ytlong.BANNED · ytlong gate §5.1)', 'C7 금지 표현 — 그 말을 빼고 다시 쓴다(뜻을 바꾸지 말고 다른 말로, 질문이면 질문 그대로):\n'
+                       + '\n'.join(f'  {i}줄: [{",".join(w)}] {l}' for i, l, w in c7)))
+    # ⑤-2 구어 아닌 말 —ytlong gate가 녹음 원고(say)에 거는 aitell.spoken_check(data/not_spoken.json)를 대본 단계에서 먼저(12/3 지휘자: 어느 관문에도 없었다)
     sp, _ = aitell.spoken_check(aitell.script_lines(md, 'say'))
     if sp: out.append(('구어 아닌 말 (aitell.spoken_check · data/not_spoken.json · ytlong gate)', f'구어 아닌 말 {len(sp)}곳 — 바꿀 말로 고쳐 쓴다:\n'
                        + '\n'.join(f'  {i}줄: {w} → {t}  ({l[:60]})' for w, i, l, t in sp)))
@@ -104,6 +137,15 @@ def checks(md, facts):
             if key not in got: got[key] = (name, msg)
             elif msg != got[key][1] and msg not in got[key][1]: got[key] = (got[key][0], got[key][1] + f'\n  (판정 {k + 1}회째)\n' + msg)
     out += list(got.values())
+    # ⑧ 길이 — ytlong gate 8분(롱폼 길이)을 대본 단계에서: 말 글자 합 < plan.LT chars[0](옛 롱폼 실측 아래 사분위·8분 × 말 속도)이면 늘려 쓴다
+    tot = sum(len(re.sub(r'\s', '', l)) for _, l in sl)
+    if tot < P.LT['chars'][0]:
+        out.append(('롱폼 길이 (ytlong gate 8분 · gen/plan.length_target 옛 롱폼 실측)', f'말 글자 {tot}자 ≈ {tot / P.LT["cps"] / 60:.1f}분 < {P.LT["chars"][0]}자({P.LT["sec"][0] // 60}분, '
+                    f'{P.LT["cps"]}자/초) — 장마다 사실표의 숫자 비교·함정·누구라면 어떤지를 더 담아 늘린다(같은 말 되풀이 금지). 줄이지 않는다.'))
+    # ⑨ pack 시험을 대본 단계에서 먼저(지휘자 12/3 5번) — 값싼 검사가 다 통과한 뒤에만(LLM 호출이 많다). PACK은 run.py s_script가 채운다.
+    if not out and PACK.get('ep'):
+        import lfpack
+        out += lfpack.script_checks(PACK['ep'], os.path.dirname(md), PACK.get('title') or '', PACK.get('item') or {}, P.LT['cps'])
     return out
 
 

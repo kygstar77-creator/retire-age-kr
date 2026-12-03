@@ -82,8 +82,41 @@ SUB_WORDS = [
     ('`Animation` type', 'motion type', 'Manim Animation 클래스 → 움직임 종류'),
 ]
 
+def length_target():
+    """⑤ 길이·장 수 목표 — 옛 흐름이 실제로 낸 결과를 잰다(12/3 지휘자: '옛 흐름이 결과를 낸 건 따른다'). 새로 정한 숫자 없음.
+    TEA 원문 '장면 3~7개'는 수학 정리 해설 기준이라 G-1203이 5장·178초로 나왔다(ytlong 8분 관문에 걸림).
+      초: state/legacy_pubvids.json 공개 롱폼(#shorts 아님) 길이의 사분위(p25~p75). 아래는 ytlong gate 8분(중간 광고 자격)보다 낮출 수 없다.
+      장: 옛 편 ep/*/meta.json chapters 개수의 사분위(생성기 편 made_by=gen/run.py 제외).
+      말 속도: 옛 편 voice.json(Chirp 3 HD Charon) 글자(공백 뺌)/초 중앙, 줄당 글자 중앙."""
+    import statistics as S
+    q = lambda xs, p: sorted(xs)[min(len(xs) - 1, int(len(xs) * p))]
+    pv = json.load(open(os.path.join(HERE, 'state', 'legacy_pubvids.json'), encoding='utf-8'))['videos']
+    secs = [v['sec'] for v in pv if '#shorts' not in v.get('title', '').lower() and v.get('sec', 0) > 90]
+    EPS = os.path.join(WORK, 'research', 'longform', 'ep'); ch, cps, cpl = [], [], []
+    for m in glob.glob(os.path.join(EPS, '*', 'meta.json')):
+        try: j = json.load(open(m, encoding='utf-8'))
+        except Exception: continue
+        if j.get('made_by') == 'gen/run.py': continue
+        if j.get('chapters'): ch.append(len(j['chapters']))
+        v = os.path.join(os.path.dirname(m), 'voice.json')
+        try: vj = json.load(open(v, encoding='utf-8'))
+        except Exception: continue
+        if 'Charon' not in vj.get('voice', '') or not vj.get('seconds'): continue
+        ls = [re.sub(r'\s', '', l['text']) for s in vj['sections'] for l in s['lines']]
+        if ls: cps.append(sum(map(len, ls)) / vj['seconds']); cpl.append(S.median(map(len, ls)))
+    lo, hi = max(8 * 60, q(secs, .25)), max(8 * 60, q(secs, .75))   # 8분 = ytlong gate(281행)
+    r = S.median(cps)
+    return {'sec': (lo, hi), 'chapters': (q(ch, .25), q(ch, .75)), 'cps': round(r, 2), 'chars': (round(lo * r), round(hi * r)),
+            'chars_per_line': round(S.median(cpl)), 'n': {'videos': len(secs), 'chapters': len(ch), 'voice': len(cps)}}
+
+
+LT = length_target()
+
 # prompt_scene_plan.txt — (원문 줄에 들어 있는 글, 새 줄(None=지움), 이유)
 SUB_PLAN = [
+    # TEA 원문 "2. The total number of scenes should be between 3 and 7." → ⑤ 옛 공개 롱폼 장 수 사분위
+    ('The total number of scenes should be between 3 and 7.', f'2. The total number of scenes should be between {LT["chapters"][0]} and {LT["chapters"][1]}. Each scene is one chapter of a {LT["sec"][0] // 60}-{LT["sec"][1] // 60} minute narrated video.',
+     f'⑤ 장 수: TEA 3~7(수학 정리) → 옛 롱폼 meta.json 장 수 사분위 {LT["chapters"]}(n={LT["n"]["chapters"]})'),
     # TEA 원문 "*Use only Manim built-in elements and procedural generation." → ① 도구 이름
     ('*Use only Manim built-in elements', '7. **No External Assets:** Do not import any external files (images, audio, video). *Use only the built-in scene kinds of our screen (Remotion scene list JSON) and procedural generation.',
      '① 도구 이름: Manim 내장 요소 → 우리 화면 장면 kind'),

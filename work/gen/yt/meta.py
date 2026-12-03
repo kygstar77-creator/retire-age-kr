@@ -292,7 +292,8 @@ JSON 배열만: [{{"top": "위 흰 줄(작은 글, 주제·범위)", "big": ["�
 # ───────── 챕터·자막 ─────────
 def chapter_list(c):
     comp = c['ep'].replace('-', '').lower(); pp = os.path.join(VID, comp + '.json')
-    if os.path.exists(pp):
+    # 12/3: 생성기 props(gen/screen.py)에는 장 띠(strip)가 없다 — 있을 때만 strip, 없으면 voice.json 장(G-1203이 장 1개로 나와 C9에 걸림)
+    if os.path.exists(pp) and ((json.load(open(pp, encoding='utf-8')).get('strip') or {}).get('chapters')):
         P = json.load(open(pp, encoding='utf-8')); fps = P.get('fps', 30); st = P.get('strip') or {}
         names = [c['secs'][0][0] if c['secs'] else '여는 말'] + [x['name'] for x in st.get('chapters', [])]
         starts = [0] + list(st.get('starts', []))

@@ -322,6 +322,27 @@ def ground(items, facts):
     return None
 
 
+# 본문 요소 칸과 '이 화면 몇 번째 줄에 나타나나' 자리 — video/src/X1.tsx Rows(rows[i][3])·Bars(bars[i][4])·List5(items)
+BODY = {'rows': ('rows', 3), 'bars': ('bars', 4), 'list5': ('items', None)}
+
+
+def empty_body(it):
+    """빈 화면(제목만 있고 본문 없음)을 렌더 전에 거부한다. 초가 아니라 '본문이 있나'만 본다.
+    12/3 실측 G-1203 1:30~1:45 '지지선 붕괴 뒤 이어지는 과정': rows 2개의 등장 줄 번호가 4·5인데 그 화면 줄은 0~3뿐이라
+    X1.tsx가 둘 다 마지막 줄 중간으로 미뤄 화면 대부분이 제목만 떠 있었다(f95·f101)."""
+    b = BODY.get(it.get('kind'))
+    if not b: return None
+    key, ai = b; el = it['data'].get(key); n = len(it.get('lines') or [])
+    if not isinstance(el, list) or not el:
+        return f'data.{key} is empty — a screen with only a title and no body is an empty screen. Put the body elements in data.{key}.'
+    if ai is None: return None
+    ats = [x[ai] if isinstance(x, list) and len(x) > ai else None for x in el]
+    over = [a for a in ats if isinstance(a, int) and a >= n]
+    if over: return (f'data.{key} element appear indexes {over} point past this screen\'s narration lines (this screen has {n} lines: 0..{n - 1}; '
+                     f'the index counts lines of THIS screen, not the whole narration). Use 0..{n - 1} or leave it out.')
+    return None   # 첫 줄 뒤에 차례로 나타나는 건(장면 9·10처럼) 본문이 있는 화면이다 — 막지 않는다
+
+
 def check_items(items, c, n_lines):
     """TEA에서 Manim이 코드를 읽다 내는 오류 자리 — 렌더 전에 바로 알 수 있는 것만: JSON 꼴, 모르는 kind, 줄 번호 빠짐·겹침·순서."""
     if not isinstance(items, list) or not items: return 'Output must be a non-empty JSON array of screens.'
@@ -335,6 +356,8 @@ def check_items(items, c, n_lines):
         #   LLM은 그 오류 문장으로 자리를 못 찾아 lines만 고치다 5회를 다 썼다 — <Frame>으로 그리는 kind는 렌더 전에 title을 요구한다
         if it['kind'] in c.get('frame_kinds', ()) and not (isinstance(it['data'].get('title'), str) and it['data']['title'].strip()):
             return f'Item {i} ({it["kind"]}): data.title (non-empty string) is required — this kind is drawn inside <Frame>, which renders d.title as the screen heading. Add a short title; keep "lines" as they were.'
+        e = empty_body(it)
+        if e: return f'Item {i} ({it["kind"]}): {e}'
         seq += it['lines']
     if seq != list(range(n_lines)):
         return (f'"lines" must be plain integers (narration indexes), together exactly 0..{n_lines - 1}, each once, in order — e.g. "lines": [0, 1, 2]. '
@@ -369,7 +392,7 @@ def _selfcheck():
 
 
 # ───────── 장면 하나: TEA process_scene ─────────
-def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', comp=None, facts=None):
+def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', comp=None, facts=None, ref=None):
     facts = facts if facts is not None else load_facts(d)
     n = sb['n']; base = os.path.join(d, 'screen', f'scene{n}')
     code_dir, media = os.path.join(base, 'code'), os.path.join(base, 'media')
@@ -386,6 +409,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
     gen = GEN_PROMPT.format(scene_number=n, topic=plan['topic'], description=plan['description'], scene_outline=so.get('outline', ''),
                             scene_implementation=impl, lines='\n'.join(f'{i}: {l["text"]}' for i, l in enumerate(lines)),
                             docs=docs, kinds=', '.join(kinds), colors=', '.join(colors(c)), facts='| 원문 | 원값 | 출처 |\n' + facts_text(facts))
+    if ref: gen += '\n\n' + ref   # CUTOVER B9: 화면 단계 앞에서 고른 경쟁 장면·구상(gen/lfpack shot_pick ← run.py s_screen)
     v = 0; f0 = os.path.join(code_dir, f'scene{n}_v0.json')
     # 12/3 이어 하기: 한도로 멈춘 실행이 남긴 가장 늦은 판부터 다시 본다(v0부터 다시 보면 같은 오류에 고치기 호출을 또 쓴다). TEA generate_video.py:568 이어 하기의 판 단위판
     have = [int(m.group(1)) for m in (re.fullmatch(rf'scene{n}_v(\d+)\.json', x) for x in os.listdir(code_dir)) if m]
@@ -456,7 +480,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
     return rec
 
 
-def make_screen(d, scenes=None, ep=None, vfix=FEEDBACK_ROUNDS, critic='code2video', unit=None):
+def make_screen(d, scenes=None, ep=None, vfix=FEEDBACK_ROUNDS, critic='code2video', unit=None, refs=None):
     """run.py s_screen에 붙일 함수. 장면마다 차례로 process_scene(렌더가 한 번에 하나라 TEA의 동시 실행 대신 순서대로)."""
     plan = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8'))
     sb = json.load(open(os.path.join(d, 'storyboard.json'), encoding='utf-8'))['scenes']
@@ -471,7 +495,7 @@ def make_screen(d, scenes=None, ep=None, vfix=FEEDBACK_ROUNDS, critic='code2vide
         if scenes and s['n'] not in scenes: continue
         sec = next((x for x in secs if x['title'].strip() == s['title'].strip()), secs[s['n'] - 1] if s['n'] - 1 < len(secs) else None)
         if not sec or not sec['lines']: out.append({'n': s['n'], 'stopped': 'script.md에 이 장면의 말 줄이 없음'}); continue
-        out.append(process_scene(d, s, plan, sec, vfix, critic, comp, facts))
+        out.append(process_scene(d, s, plan, sec, vfix, critic, comp, facts, (refs or {}).get(s['n'])))
     json.dump({'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'lines_info': info, 'scenes': out, 'llm_calls': CALLS},
               open(os.path.join(d, 'screen', 'screen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return out

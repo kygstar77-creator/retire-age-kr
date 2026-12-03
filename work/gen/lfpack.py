@@ -538,9 +538,10 @@ PERSONA = {'40세': '40세 회사원. 월급에서 조금씩 ETF를 사 본 적�
            '60세': '60세 은퇴 준비 중. 예금이 대부분이고 주식은 거의 안 해 봤다. 영어 약어를 잘 모른다.'}
 
 
-def understand(ep, m):
+def understand(ep, m, secs=None, out_md=None):
+    """secs·out_md를 주면 대본 단계(gen/fix 고치기 루프 안, script_checks)에서 같은 시험을 돈다 — 그때는 out_md에 적는다."""
     E = os.path.join(EPS, ep); thumb = m.get('thumb') or ''
-    secs = sections(ep)
+    secs = secs or sections(ep)
     script = '\n'.join(f'[{k}장] ' + ' '.join(ls) for k, (n, ls) in enumerate(secs))[:9000]
     rounds = {}
     for r in (1, 2):
@@ -589,12 +590,17 @@ def understand(ep, m):
     left = '; '.join(dict.fromkeys(str(res[a][0].get('left', '')).strip()[:60] for res, _, _ in rounds.values() for a in AGES if str(res[a][0].get('left', '')).strip() not in ('', '없음')))
     L += ['', f'남은 궁금증: {left or "없음"}', '',
           f"판정: {'통과 — 1·2차 6명 제목·장 뜻 맞음, 권유로 들림 0' if not bad else '미달 — ' + ' · '.join(bad[:6])} · gen/lfpack understand"]
-    open(os.path.join(E, 'understand_test.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
-    return bad, {'걸린 곳': len(bad)}
+    open(out_md or os.path.join(E, 'understand_test.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    # 고치기 루프에 넘길 원문: 권유로 들린 곳·헷갈린 곳·틀린 장(심사관 말 그대로)
+    notes = [f"{r}차 {a} 권유로 들린 곳: {str(res[a][0].get('advice', ''))[:120]}" for r, (res, jj, _) in rounds.items() for a in AGES
+             if '예' in str((jj.get(a) or {}).get('advice', ''))]
+    notes += [f"{r}차 판정: {str(jj.get('why', ''))[:160]}" for r, (res, jj, _) in rounds.items() if str(jj.get('why', '')).strip() not in ('', '없음')]
+    return bad, {'걸린 곳': len(bad), 'notes': notes}
 
 
 # ───────── 7. §5.2 5문항 ─────────
-def answers(ep, m):
+def answers(ep, m, brief=None, write=True):
+    """brief(대본 글)·write=False면 대본 단계 시험 — meta.json을 건드리지 않고 걸린 문항과 근거만 돌려준다."""
     E = os.path.join(EPS, ep)
     qs = re.findall(r'^\d\.\s+\*\*(.+?)\*\*\s*:\s*(.+)$', rd(POLICY), re.M)[:5]
     if len(qs) != 5: raise RuntimeError('yt-policy-algorithm.md §5.2 5문항을 못 읽음')
@@ -603,11 +609,12 @@ def answers(ep, m):
         '유튜브 정책 판단 5문항에 이 영상으로 답하세요. 답은 "예 — 근거" 또는 "아니오 — 근거"(근거는 대본·제목·설명에 있는 것만, 한두 문장).',
         *[f'q{i + 1} {n}: {t}' for i, (n, t) in enumerate(qs)], '',
         f'제목: {m.get("title")}', f'썸네일 글자: {m.get("thumb_text_top") or ""} / {m.get("thumb_text") or ""}',
-        '설명 앞부분: ' + (m.get('desc') or '')[:600], '대본(장별):', script_brief(ep)[:8000], '',
+        '설명 앞부분: ' + (m.get('desc') or '')[:600], '대본(장별):', (brief or script_brief(ep))[:8000], '',
         '채널 최근 5편 제목(2번 문항용): ' + ' | '.join(f"{u.get('ep')} {u.get('title')}" for u in recent), '',
         'JSON만: {"q1":"예|아니오 — 근거","q2":"...","q3":"...","q4":"...","q5":"..."}']), 'answers', prefer=('claude', 'codex', 'gemini'))
     ans = {k: str(j.get(f'q{i + 1}', '')).strip() for i, k in enumerate(ANS_KEYS)}
     wrong = [k for k, w in zip(ANS_KEYS, ANS_WANT) if not ans[k].startswith(w)]
+    if not write: return [f'5문항 통과 쪽 아님: {k} {ans[k][:160]}' for k in wrong], {'엔진': eng}
     mp = os.path.join(E, 'meta.json'); M = jl(mp, {})
     if wrong:
         M.pop('answers', None); M['answers_rejected'] = dict(ans, by=f'gen/lfpack answers({eng})', at=stamp(), why='통과 쪽 답이 아님: ' + '·'.join(wrong))
@@ -616,6 +623,41 @@ def answers(ep, m):
         M.pop('answers_rejected', None)
     jw(mp, M)
     return [f'5문항 통과 쪽 아님: {k} {ans[k][:60]}' for k in wrong], {'엔진': eng}
+
+
+def first60(ep, item, ours):
+    """bench '첫 60초' 칸과 같은 대조(잘된 예 = 큐 원본 영상 첫 60초 자막) — 반환 (같은가, 경쟁 한 줄, 우리 한 줄). 자막을 못 받으면 None."""
+    segs = transcript(ep, item.get('videoId')) if item.get('videoId') else None
+    theirs = ' '.join(x['t'] for x in (segs or []) if x['s'] < 60)
+    if not theirs: return None
+    fj, _ = ask_json('\n'.join(['잘된 경쟁 영상의 첫 60초 자막과 우리 영상 첫 60초 말입니다.', '경쟁: ' + theirs[:1500], '우리: ' + ' '.join(ours)[:1500], '',
+                                '경쟁 첫 60초가 시청자를 붙잡는 방법(물음·답 약속·숫자 등)을 우리도 하는지. JSON만: {"theirs":"한 줄","ours":"한 줄","same":true|false}']), 'bench-first60')
+    return fj.get('same') is True, str(fj.get('theirs', '')), str(fj.get('ours', ''))
+
+
+def script_checks(ep, d, title, item, cps):
+    """지휘자 12/3 5번: pack의 understand·§5.2 5문항·bench 첫 60초를 대본 단계(gen/fix 고치기 루프)에서 먼저 돌려, 걸린 말을 고치기 프롬프트에 넘긴다.
+    pack 단계는 렌더본·제목·썸네일로 같은 시험을 다시 하고 관문 파일(understand_test.md·meta answers·bench_check.md)을 적는다.
+    반환 [(검사 이름, 실패 메시지)] — gen/fix.checks와 같은 꼴."""
+    import lfvoice
+    secs = [(s['title'], s['lines']) for s in lfvoice.sections(d)]
+    m = {'title': title}; out = []
+    bad, info = understand(ep, m, secs, os.path.join(d, 'raw', 'understand_script.md'))
+    if bad: out.append(('이해 시험 40·50·60세 (gen/lfpack understand · ytlong gate understand_test.md)',
+                        '처음 보는 시청자 심사에서 걸림: ' + ' · '.join(bad[:6]) + '\n' + '\n'.join('  ' + x for x in info.get('notes', [])[:8]) +
+                        '\n  권유로 들린 문장은 사라·팔라·버텨라·검토하라 같은 행동 지시 없이, 확인할 숫자와 조건만 말하도록 고쳐 쓴다.'))
+    brief = '\n'.join(f'[{i}장 {n}]\n' + '\n'.join(ls) for i, (n, ls) in enumerate(secs))
+    bad, _ = answers(ep, m, brief, write=False)
+    if bad: out.append(('§5.2 판단 5문항 (gen/lfpack answers · yt-policy-algorithm.md · ytlong gate)', '\n'.join('  ' + b for b in bad) +
+                        '\n  q1(바꿔끼우기)이 예이면: 제목·숫자만 바꿔 다른 편이 되지 않게, 이 주제에만 있는 사실표 값의 비교·계산과 그 의미를 장마다 넣는다.'))
+    acc, first = 0.0, []
+    for _, ls in secs:
+        for l in ls:
+            if acc < 60: first.append(l)
+            acc += len(re.sub(r'\s', '', l)) / cps
+    f = first60(ep, item, first)
+    if f and not f[0]: out.append(('잘된 예 첫 60초 (gen/lfpack bench · ytlong gate bench_check.md)', f'경쟁 첫 60초: {f[1][:160]}\n  우리 첫 60초: {f[2][:160]}\n  경쟁이 시청자를 붙잡는 방법을 우리 첫 60초에도 넣는다.'))
+    return out
 
 
 # ───────── 8. bench_check.md ─────────
@@ -699,14 +741,12 @@ def sb_frame(M, t, out):
     im.crop((x, y, x + w, y + h)).convert('RGB').save(out); return True
 
 
-def shot(ep, m, comps, out_dir):
-    import research_gate
-    from PIL import Image
-    E = os.path.join(EPS, ep); sd = os.path.join(E, 'shotcmp'); os.makedirs(sd, exist_ok=True)
-    mp4 = m.get('video') or ''
-    if not os.path.isfile(mp4): raise RuntimeError('렌더본 없음 — render 단계 먼저')
-    # 경쟁 장면: 장 목록이 있는 영상 중 스토리보드를 받은 4편 이상, 영상마다 장 시작 +8초 3장면
-    ref, picked = [], []
+def shot_refs(ep, comps):
+    """경쟁 장면 조사 — CUTOVER B9: 화면 단계 앞에서 한다(옛 PD 순서: 경쟁 장면 보고 → 구상 → 만듦). 결과는 ep/<편>/shot_ref.json에 두고 다시 부르면 읽기만.
+    장 목록이 있는 경쟁 영상 중 공개 스토리보드를 받은 5편, 영상마다 장 시작 +8초 3장면 → LLM(그림 입력)이 무엇을 어떻게·종류 한 줄."""
+    E = os.path.join(EPS, ep); rp = os.path.join(E, 'shot_ref.json'); R = jl(rp, {}) or {}
+    if R.get('rows'): return R['rows']
+    picked = []
     for c in comps:
         if len(picked) >= 5: break
         M = storyboard(ep, c['id'])
@@ -722,7 +762,46 @@ def shot(ep, m, comps, out_dir):
                                      '그림마다 무엇을 어떻게 보여 줬는지 한 줄, 종류(실사 영상·AI 인물·AI 상황 장면·움직이는 그래픽·지도·자료 화면·사진·사람 진행자 중 하나).',
                                      'JSON만: [{"what":"...","kind":"..."}]']), 'shot-ref', '[', images=[p for _, _, p in fr], prefer=('codex', 'gemini'))
         for (t, n, p), x in zip(fr, j):
-            rows.append((c, t, n, p, str(x.get('what', ''))[:80], str(x.get('kind', ''))[:12], eng))
+            rows.append({'id': c['id'], 'title': c['title'], 'channel': c['channel'], 't': t, 'ch': n, 'png': p,
+                         'what': str(x.get('what', ''))[:80], 'kind': str(x.get('kind', ''))[:12], 'eng': eng})
+    R['rows'] = rows; R['at'] = stamp(); jw(rp, R)
+    return rows
+
+
+def shot_pick(ep, scenes, rows, sig=''):
+    """우리 장면마다 따라 할 경쟁 장면 #와 구상 한 줄 — 화면 단계가 이 구상을 장면 생성 프롬프트에 넣는다(B9). scenes=[(n, 장 제목, 첫 말)].
+    대본이 바뀌면(sig) 다시 고른다. 반환 {n: {'ref': 경쟁 장면 번호(1부터), 'idea': 구상}}"""
+    E = os.path.join(EPS, ep); rp = os.path.join(E, 'shot_ref.json'); R = jl(rp, {}) or {}
+    if R.get('pick') and R.get('pick_sig') == sig: return {int(k): v for k, v in R['pick'].items()}
+    j, eng = ask_json('\n'.join(['잘된 경쟁 영상의 장면 목록과 우리 영상의 장 목록입니다. 우리 장마다 따라 할 경쟁 장면 하나를 고르고(같은 내용을 보여 준 장면 — 숫자 흐름·비교·사례·질문 등),',
+                                 '그 장면처럼 우리 화면을 어떻게 만들지 구상 한 줄(무엇을 어떤 모양으로, 경쟁 장면보다 같거나 낫게)을 쓰세요.',
+                                 '경쟁 장면:', *[f"#{i + 1} [{r['kind']}] {r['what']} — {r['title'][:30]}" for i, r in enumerate(rows)], '',
+                                 '우리 장:', *[f'{n}. {t} — {l[:80]}' for n, t, l in scenes], '',
+                                 'JSON만: {"1": {"ref": 경쟁 장면 번호, "idea": "구상 한 줄"}, ...우리 장마다}']), 'shot-pick')
+    pick = {}
+    for n, _, _ in scenes:
+        x = j.get(str(n)) or {}
+        try: k = int(str(x.get('ref')).lstrip('#'))
+        except Exception: continue
+        if 1 <= k <= len(rows): pick[n] = {'ref': k, 'idea': str(x.get('idea', ''))[:200], 'eng': eng}
+    R['pick'] = pick; R['pick_sig'] = sig; R['pick_at'] = stamp(); jw(rp, R)
+    return pick
+
+
+def shot_ref_text(r, k, idea):
+    """화면 생성 프롬프트에 붙일 글(gen/screen process_scene)."""
+    return (f'Competitor scene to follow (#{k}, from a successful video on the same topic "{r["title"][:50]}", {r["channel"][:20]}): '
+            f'[{r["kind"]}] {r["what"]}\nOur plan for this screen (make it equal or better than the competitor scene): {idea}')
+
+
+def shot(ep, m, comps, out_dir):
+    import research_gate
+    from PIL import Image
+    E = os.path.join(EPS, ep); sd = os.path.join(E, 'shotcmp'); os.makedirs(sd, exist_ok=True)
+    mp4 = m.get('video') or ''
+    if not os.path.isfile(mp4): raise RuntimeError('렌더본 없음 — render 단계 먼저')
+    rows = shot_refs(ep, comps)
+    pick = {int(k): v for k, v in ((jl(os.path.join(E, 'shot_ref.json'), {}) or {}).get('pick') or {}).items()}
     # 우리 장면: 챕터마다 시작 +5초 렌더본 한 장 → 같은 주제(목차 맞대기에서 이어진 경쟁 장) 경쟁 장면과 나란히
     secs = sections(ep); sb = jl(os.path.join(out_dir, 'storyboard.json'), {}) or {}
     plan_rows = []
@@ -730,23 +809,25 @@ def shot(ep, m, comps, out_dir):
         ours = os.path.join(sd, f'ours_{k}.png')
         subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-ss', str(s + 5), '-i', mp4, '-frames:v', '1', ours], capture_output=True)
         if not os.path.exists(ours) or not rows: plan_rows.append((k, name, None, None, '비교 못 함')); continue
-        ri = k % len(rows); c, t, n, p, what, kind, _ = rows[ri]
+        pk = pick.get(k + 1)   # 우리 장 k(0부터) = 화면 장면 n=k+1
+        ri = pk['ref'] - 1 if pk else k % len(rows); p = rows[ri]['png']
         cmpf = os.path.join(sd, f'cmp_{k}.jpg')
         a, b = Image.open(ours).convert('RGB'), Image.open(p).convert('RGB'); h = 360
         a = a.resize((int(a.width * h / a.height), h)); b = b.resize((int(b.width * h / b.height), h))
         cv = Image.new('RGB', (a.width + b.width + 20, h), 'white'); cv.paste(a, (0, 0)); cv.paste(b, (a.width + 20, 0)); cv.save(cmpf)
         jj, je = ask_json('왼쪽은 우리 영상 장면, 오른쪽은 같은 주제 경쟁 영상 장면입니다. 정보 영상 시청자가 보기에 왼쪽이 오른쪽과 비교해 '
                           '"나음", "같음", "못함" 중 하나와 이유 한 줄. JSON만: {"v":"나음|같음|못함","why":"..."}', 'shot-judge', images=[cmpf], prefer=('codex', 'gemini'))
-        plan_rows.append((k, name, ri, f'shotcmp/cmp_{k}.jpg', f"{jj.get('v', '못함')} — {str(jj.get('why', ''))[:60]} (경쟁 장면 #{ri + 1}과 나란히, {je} 판정)"))
+        plan_rows.append((k, name, ri if pk else None, f'shotcmp/cmp_{k}.jpg', f"{jj.get('v', '못함')} — {str(jj.get('why', ''))[:60]} (경쟁 장면 #{ri + 1}과 나란히, {je} 판정)"))
     sbs = {s_.get('n'): s_ for s_ in sb.get('scenes', [])}
     L = [f'# {ep} 장면 대조 (gen/lfpack shot · {stamp()}) — 경쟁 장면은 공개 스토리보드(sb0, 영상 파일 아님)에서 장 시작 +8초 한 칸, 설명·판정은 LLM(그림 입력)',
-         '- 우리 화면은 gen/screen(TEA 스토리보드 → Remotion)이 먼저 만들었다. 경쟁 장면을 보고 구상하지 않았으므로 "따라 한 경쟁 장면" 칸은 비운다(관문이 막는다 — 장면 조사를 화면 단계 앞으로 옮겨야 풀림).', '',
+         '- 경쟁 장면 조사(shot_refs)와 장마다 따라 할 장면·구상(shot_pick)은 화면 단계(gen/run s_screen) 앞에서 했고, 그 구상이 장면 생성 프롬프트에 들어갔다(CUTOVER B9). 구상 없이 만든 장은 "따라 한 경쟁 장면" 칸을 비운다(관문이 막는다).', '',
          '# 경쟁 장면', '| # | 영상 주소(&t=초) | 채널 | 무엇을 어떻게 보여 줬나 | 종류 | 확인일 |', '|---|---|---|---|---|---|',
-         *[f"| {i + 1} | {yurl(c['id'], t)} | {c['channel'][:16]} | {what.replace('|', '/')} | {kind} | {today()} |" for i, (c, t, n, p, what, kind, _) in enumerate(rows)], '',
+         *[f"| {i + 1} | {yurl(r['id'], r['t'])} | {r['channel'][:16]} | {r['what'].replace('|', '/')} | {r['kind']} | {today()} |" for i, r in enumerate(rows)], '',
          '# 장면 계획', '| 장 | 대본 줄(요지) | 구상 | 따라 한 경쟁 장면 # | 도구 | 파일 | 비교 그림 | 품질 판정 |', '|---|---|---|---|---|---|---|---|']
     for k, name, ri, cmpf, v in plan_rows:
         first = (secs[k][1][0] if k < len(secs) and secs[k][1] else '')[:40].replace('|', '/')
-        vis = ' / '.join(x.get('visual', '')[:40] for x in (sbs.get(k + 1) or {}).get('scene_list', [])[:2]).replace('|', '/') or 'TEA 스토리보드 없음'
-        L.append(f"| {name} | {first} | {vis} | 없음 — 만들 때 경쟁 장면을 보지 않음 | Remotion · gen/screen(TEA) | {mp4} | {cmpf or '없음'} | {v} |")
+        pk = pick.get(k + 1)
+        vis = (pk['idea'] if pk else ' / '.join(x.get('visual', '')[:40] for x in (sbs.get(k + 1) or {}).get('scene_list', [])[:2]) or 'TEA 스토리보드 없음').replace('|', '/')
+        L.append(f"| {name} | {first} | {vis} | {('#' + str(ri + 1)) if ri is not None else '없음 — 만들 때 경쟁 장면을 보지 않음'} | Remotion · gen/screen(TEA) | {mp4} | {cmpf or '없음'} | {v} |")
     open(os.path.join(E, 'shot_plan.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     return research_gate.shot_check(E, [c[1] for c in m.get('chapters') or []]), {'경쟁 장면': len(rows), '영상': len(picked)}

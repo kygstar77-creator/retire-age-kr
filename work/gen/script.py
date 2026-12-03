@@ -23,7 +23,7 @@ SUB_NARR = [
     # TEA "If groups are used, specify transitions (`Shift`, `Transform`, `FadeIn`, `FadeOut`) ..." → ①
     ('specify transitions (`Shift`', '        - If groups are used, specify transitions (shift, transform, fade in, fade out) with motion type, direction, magnitude, target group, and duration (seconds).', '① Manim 클래스 이름 → 움직임 이름'),
     # TEA "Provide the full narration script for Scene {scene_number}." → ③ 한국어 + lfvoice가 읽는 꼴
-    ('Provide the full narration script for Scene', '    - Provide the full narration script for Scene {scene_number} in Korean, one spoken sentence per line, each line starting with "- " (our voice tool reads only these lines).', '③ 출력 언어 · 우리 목소리 도구(lfvoice.sections)가 "- 문장" 줄만 읽는다'),
+    ('Provide the full narration script for Scene', '    - Provide the full narration script for Scene {scene_number} in Korean, one spoken sentence per line, each line starting with "- " (our voice tool reads only these lines). Length: about {narr_chars} Korean characters in total (about {narr_lines} spoken sentences) — this scene is one chapter of the video; fill it with the question, numbers, traps and who-it-applies-to from the description, not with repetition.', '③ 출력 언어 · 우리 목소리 도구(lfvoice.sections)가 "- 문장" 줄만 읽는다 · ⑤ 장 길이 = plan.length_target(옛 롱폼 실측) ÷ 장 수'),
     # TEA "**Embed precise animation timing cues** within the narration script" → 꼬리표 꼴만 우리 것으로
     ('**Embed precise animation timing cues**', '    - **Embed precise animation timing cues** at the end of the spoken line as "(화면: …)" (our voice tool strips that part before speaking).', 'lfvoice.sections()가 줄 끝 "(화면…" 부분을 지우고 읽는다 — TEA의 큐 넣기를 그 꼴로'),
 ]
@@ -32,12 +32,16 @@ SUB_NARR = [
 def changes(): return P.changes() + len(SUB_NARR) + 1   # +1 = technical_implementation 자리 채움(NO_TECH)
 
 
-def narration_one(plan, sb, d, kinds):
+def narration_one(plan, sb, d, kinds, ver=0, fix_note=''):
     s = next(x for x in plan['scenes'] if x['n'] == sb['n'])
-    txt = P.cached(d, f'scene{s["n"]}_animation_narration.txt', lambda: P.llm(P.adapt('prompt_scene_animation_narration.txt', SUB_NARR,
-                        {'scene_number': s['n'], 'topic': plan['topic'], 'description': plan['description'], 'scene_outline': s['outline'],
-                         'scene_vision_storyboard': sb['plan_text'], 'technical_implementation_plan': NO_TECH, 'relevant_plugins': kinds}),
-                f'narration{s["n"]}'))
+    per = round(sum(P.LT['chars']) / 2 / len(plan['scenes']))   # ⑤ 옛 롱폼 글자 수 사분위 가운데 ÷ 장 수
+    prompt = P.adapt('prompt_scene_animation_narration.txt', SUB_NARR,
+                     {'scene_number': s['n'], 'topic': plan['topic'], 'description': plan['description'], 'scene_outline': s['outline'],
+                      'scene_vision_storyboard': sb['plan_text'], 'technical_implementation_plan': NO_TECH, 'relevant_plugins': kinds,
+                      'narr_chars': per, 'narr_lines': max(1, round(per / P.LT['chars_per_line']))})
+    if fix_note: prompt += '\n\n' + fix_note
+    txt = P.cached(d, f'scene{s["n"]}_animation_narration.txt' if not ver else f'scene{s["n"]}_animation_narration_v{ver}_fix_log.txt',
+                   lambda: P.llm(prompt, f'narration{s["n"]}' + (f'_v{ver}' if ver else '')))
     m = re.search(r'(<SCENE_ANIMATION_NARRATION_PLAN>.*?</SCENE_ANIMATION_NARRATION_PLAN>)', txt, re.DOTALL)
     block = m.group(1) if m else txt
     nar = block.split('[NARRATION]', 1)[-1]
@@ -59,6 +63,25 @@ def make_script(d):
     # TEA는 장면 전부 동시 — 무료 Gemini 한도(429, 12/2 시험)로 2개씩
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(2, len(sbs))) as ex:
         secs = sorted(ex.map(lambda sb: narration_one(plan, sb, d, kinds), sbs), key=lambda x: x['n'])
+    # ⑤ 길이 관문: 말 글자 합이 옛 롱폼 아래 사분위(plan.LT chars[0] — 8분 아래로 안 내려감)보다 짧으면, 장 몫(그 값 ÷ 장 수)보다 짧은 장만
+    #    TEA 고치기 꼴(_v{n}_fix_log)로 다시 쓴다(storyboard 재시도와 같은 2번). 그래도 짧으면 그대로 두고 ytlong gate 8분 관문이 막는다.
+    ln = lambda s: sum(len(re.sub(r'\s', '', t)) for t in s['lines'])
+    for ver in (1, 2):
+        tot = sum(map(ln, secs)); need = P.LT['chars'][0]
+        if tot >= need: break
+        floor = need / len(secs); short = [s['n'] for s in secs if ln(s) < floor]
+        print(f'  대본 길이 {tot}자 < {need}자(옛 롱폼 {P.LT["sec"][0]}초 × {P.LT["cps"]}자/초) — 짧은 장 {short} 다시({ver}번째)', flush=True)
+        by = {s['n']: s for s in secs}
+        def redo(sb):
+            s = by[sb['n']]
+            note = (f'[LENGTH FIX] Your previous narration for this scene had {ln(s)} Korean characters ({len(s["lines"])} sentences); '
+                    f'it must be at least {round(floor)} characters. Previous narration:\n' + '\n'.join('- ' + t for t in s['lines']) +
+                    '\nWrite the full narration again, longer: add the concrete question, the numbers from the description, the traps and who this applies to. Do not repeat sentences.')
+            return narration_one(plan, sb, d, kinds, ver, note)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+            for r in ex.map(redo, [sb for sb in sbs if sb['n'] in short]):
+                if r['lines'] and ln(r) > ln(by[r['n']]): by[r['n']] = r
+        secs = [by[s['n']] for s in secs]
     out = [f"# {plan['topic']}", '',
            f"생성: work/gen (TEA scene_plan → vision_storyboard → animation_narration, 바꾼 곳 {changes()}) · 숫자 사실 확인 안 함", '']
     for s in secs:

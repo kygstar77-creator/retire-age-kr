@@ -172,6 +172,7 @@ def s_script(ctx):
         base = plan.rules_text
         plan.rules_text = lambda: base() + '\n\n' + ins
     secs = script.make_script(d)
+    fix.PACK.update(ep=ctx['ep'], title=(jload(os.path.join(d, 'plan.json'), {}) or {}).get('topic') or '', item=it)   # 대본 단계 pack 시험(지휘자 12/3 5번)
     try: v = fix.fix_loop(d, facts)
     except gemini.Exhausted: raise
     except RuntimeError as e: raise Stop(str(e))
@@ -282,6 +283,77 @@ def _src_sig(d):
     return h.hexdigest()
 
 
+def add_broll(ep, base, P):
+    """옛 X-1 꼴(video/x1.json, 10/19~21 PD)을 그대로: 판 장면의 첫 줄에 숫자가 없으면 그 줄을 한 줄짜리 꽉 찬 실사(TallyBroll)로 떼어 앞에 둔다.
+    X-1 실측: 실사 장면 50개 중 49개가 한 줄, 실사 51줄 중 36줄이 숫자 없는 줄(숫자는 판에서 — TallyBroll이 say 숫자를 거부), 화면 27%.
+    ytlong gate·ytupload의 롱폼 디자인 관문(bgcheck: 실사 ≥10%·컷 분당 ≥3)이 내는 처방 '관점·사례·비유·장 머리를 TallyBroll 꽉 찬 실사로' 그대로.
+    영상은 pexelsvid.py와 같은 Pexels 영상 API(가로·1920 이하 가장 큰 HD) → video/public/bg/gen/<편>/, 출처는 ep/<편>/bg_used.json(meta 설명란 출처·썸네일 사진이 읽음)."""
+    tsx = os.path.join(VID, 'src', base + '.tsx')
+    if not (os.path.exists(tsx) and "'broll'" in open(tsx, encoding='utf-8').read()): return f'실사 없음(틀 {base}에 broll 장면이 없다)'
+    cand = [i for i, s in enumerate(P['scenes']) if s['kind'] != 'broll' and len(s['lines']) >= 2 and not re.search(r'\d', s['lines'][0]['text'])]
+    if not cand: return '실사 0(첫 줄에 숫자 없는 판 없음)'
+    import lfpack, urllib.request, urllib.parse
+    q, _ = lfpack.ask_json('아래 한국어 문장마다, 그 문장 뒤에 깔 실사 영상(사람 얼굴 클로즈업·상표·글자 화면 피함)을 Pexels에서 찾을 영어 검색어 2~4낱말.\n'
+                           + '\n'.join(f'{k}. {P["scenes"][i]["lines"][0]["text"]}' for k, i in enumerate(cand)) + '\nJSON 배열만(차례대로): ["...", ...]', 'broll-q', '[')
+    key = open(os.path.join(os.path.expanduser('~'), 'Documents', 'pexels_key.txt'), encoding='utf-8-sig').read().strip().split('=')[-1].strip()
+    UA = {'User-Agent': 'Mozilla/5.0'}; low = ep.replace('-', '').lower(); rel = f'bg/gen/{low}'; od = os.path.join(VID, 'public', 'bg', 'gen', low)
+    os.makedirs(od, exist_ok=True); E = ep_dir(ep); bu = os.path.join(E, 'bg_used.json'); used = {}; credit = {}
+    for k, i in reversed(list(enumerate(cand))):   # 뒤에서부터 끼워 넣어 앞 번호가 안 밀리게
+        qq = q[k] if k < len(q) and isinstance(q[k], str) else ''
+        if not qq: continue
+        try:
+            vs = json.load(urllib.request.urlopen(urllib.request.Request('https://api.pexels.com/videos/search?' + urllib.parse.urlencode(
+                {'query': qq, 'per_page': 5, 'orientation': 'landscape', 'size': 'medium'}), headers={'Authorization': key, **UA}), timeout=20)).get('videos', [])
+        except Exception as e: print(f'  실사 검색 실패 {qq}: {type(e).__name__}', flush=True); continue
+        v = next((v for v in vs if v['id'] not in used), None)
+        fs = [f for f in (v or {}).get('video_files', []) if f.get('file_type') == 'video/mp4' and f.get('width') and f['width'] <= 1920 and f['width'] >= f['height']]
+        if not fs: continue
+        f = max(fs, key=lambda f: f['width']); fn = os.path.join(od, f"{v['id']}.mp4")
+        if not os.path.exists(fn): open(fn, 'wb').write(urllib.request.urlopen(urllib.request.Request(f['link'], headers=UA), timeout=120).read())
+        used[v['id']] = used.get(v['id'], 0) + 1
+        credit[v['id']] = {'id': v['id'], 'file': f"{rel}/{v['id']}.mp4", 'query': qq, 'desc_line': f"영상 일부: {v['user']['name']} / Pexels ({v['url']})"}
+        s = P['scenes'][i]; l0 = s['lines'][0]
+        br = {'kind': 'broll', 'lines': [l0], 'frames': l0['frames'],
+              'data': {'src': f"{rel}/{v['id']}.mp4", 'license': f"Pexels {v['id']} 무료({v['user']['name']})", 'say': '', 'side': 'left', 'chapter': None, 'from': 0}}
+        s['lines'] = s['lines'][1:]; s['frames'] = sum(x['frames'] for x in s['lines'])
+        # 판 안 '몇 번째 줄에 나타나나' 번호를 한 칸 당긴다(screen.BODY: rows[3]·bars[4], Pair at2, LineS tags[3])
+        dd = s['data']
+        for key_, (fld, ai) in screen_body().items():
+            if s['kind'] == key_ and ai is not None:
+                for x in dd.get(fld) or []:
+                    if isinstance(x, list) and len(x) > ai and isinstance(x[ai], int): x[ai] = max(0, x[ai] - 1)
+        if isinstance(dd.get('at2'), int): dd['at2'] = max(0, dd['at2'] - 1)
+        for t in dd.get('tags') or []:
+            if isinstance(t, list) and len(t) > 3 and isinstance(t[3], int): t[3] = max(0, t[3] - 1)
+        P['scenes'].insert(i, br)
+    jsave(bu, [dict(c, used=used[c['id']]) for c in credit.values()])
+    tot = sum(s['frames'] for s in P['scenes']) or 1
+    return f"실사 {sum(used.values())}장면(X-1 꼴 · 화면 {sum(s['frames'] for s in P['scenes'] if s['kind'] == 'broll') / tot:.0%}) → {os.path.relpath(bu, REPO)}"
+
+
+def screen_body():
+    import screen
+    return screen.BODY
+
+
+def scene_refs(ctx, d, sig):
+    """CUTOVER B9 — 옛 PD 순서(경쟁 장면 조사 → 장마다 따라 할 장면·구상 → 만듦)를 화면 단계 앞에: gen/lfpack shot_refs(공개 스토리보드 장면 설명)·shot_pick.
+    표본은 toc가 쓴 경쟁 목차 표본(toc_comps.json), 없으면 같은 lfpack.competitors. 실패하면 찍고 구상 없이 만든다(shot_plan의 '따라 한 경쟁 장면' 칸이 비어 관문이 막는다)."""
+    import lfpack, lfvoice
+    ep = ctx['ep']
+    try:
+        it = (jload(os.path.join(d, 'plan.json'), {}) or {}).get('queue_item') or {}
+        comps = lfpack.toc_comps(ep) or lfpack.competitors(ep, it)[0]
+        rows = lfpack.shot_refs(ep, comps)
+        if not rows: print('  경쟁 장면 조사: 스토리보드를 받은 경쟁 장면 0 — 구상 없이 만든다', flush=True); return {}
+        secs = lfvoice.sections(ep_dir(ep))
+        pick = lfpack.shot_pick(ep, [(k + 1, s['title'], ' '.join(s['lines'][:2])) for k, s in enumerate(secs)], rows, sig)
+        print(f'  경쟁 장면 조사 {len(rows)}개 → 장 {len(pick)}/{len(secs)}개에 따라 할 장면·구상 (ep/{ep}/shot_ref.json)', flush=True)
+        return {n: lfpack.shot_ref_text(rows[p['ref'] - 1], p['ref'], p['idea']) for n, p in pick.items()}
+    except Exception as e:
+        print(f'  경쟁 장면 조사 실패(구상 없이 만듦): {type(e).__name__}: {str(e)[:200]}', flush=True); return {}
+
+
 def s_screen(ctx):
     """gen/screen.py make_screen(장면마다 TEA 생성→미리보기 렌더→오류 되먹임 5회, 통과하면 Code2Video 렌더 후 비평) → assemble → props·tsx·GenComps 등록 →
     lfrender.write_screen_text(ep/<편>/screen_text.txt — 편집자가 보고 lfrender.py stamp). 대본·사실표·스토리보드가 바뀌면 옛 screen/은 screen_stale_<시각>/으로 옮기고 새로 만든다."""
@@ -293,7 +365,8 @@ def s_screen(ctx):
         old = sd + '_stale_' + datetime.datetime.now(KST).strftime('%Y%m%d%H%M'); os.replace(sd, old)
         print(f'  대본·사실표가 바뀜 — 옛 화면은 {os.path.relpath(old, REPO)}로 옮김', flush=True)
     os.makedirs(sd, exist_ok=True); jsave(sj, {'sig': sig, 'at': now()})
-    try: res = screen.make_screen(d, None, ep=E if os.path.exists(os.path.join(E, 'voice.json')) else None, unit=ep)
+    refs = scene_refs(ctx, d, sig)
+    try: res = screen.make_screen(d, None, ep=E if os.path.exists(os.path.join(E, 'voice.json')) else None, unit=ep, refs=refs)
     except gemini.Exhausted: raise
     except RuntimeError as e: raise Stop(str(e))
     bad = [r for r in res if not os.path.exists(os.path.join(sd, f"scene{r['n']}", 'succ_rendered.txt'))]
@@ -301,11 +374,12 @@ def s_screen(ctx):
                       f"{(' 남은 지적 ' + str(len(r['unresolved']))) if r.get('unresolved') else ''}" for r in res)
     if bad: raise Stop(f'화면 통과 못 한 장면 {[r["n"] for r in bad]} — {summ}')
     base, P, ns = screen.assemble(d)
+    bnote = add_broll(ep, base, P)
     P['gen_from'] = {'comp': base, 'scenes': ns, 'out': os.path.relpath(d, REPO).replace(os.sep, '/'), 'sig': sig}
     pp = write_props(ep, P); cid = register_comp(ep, base)
     lfrender.write_screen_text(E)
     sig_note = sign_screen(E, d, res)
-    return (sig_note + ' · ' + f"{summ} · LLM {len(screen.CALLS)}회 → {os.path.relpath(pp, REPO)}(틀 {base}→{cid}, {sum(s['frames'] for s in P['scenes']) / 30:.0f}초, 목소리 전 길이) · "
+    return (sig_note + ' · ' + bnote + ' · ' + f"{summ} · LLM {len(screen.CALLS)}회 →{os.path.relpath(pp, REPO)}(틀 {base}→{cid}, {sum(s['frames'] for s in P['scenes']) / 30:.0f}초, 목소리 전 길이) · "
             f"편집자 확인 자리: {os.path.relpath(os.path.join(E, 'screen_text.txt'), REPO)}")
 
 
@@ -440,6 +514,9 @@ def s_render(ctx):
     pp = lfrender.props_path(E)
     P = jload(pp)
     if not P or 'gen_from' not in P: raise Stop(f'props {os.path.relpath(pp, REPO)} 없음(또는 생성기 것이 아님) — screen 단계가 안 끝났다')
+    import screen   # 빈 화면(본문 0개·본문이 화면 줄 밖에서 나타남)은 렌더하지 않는다 — screen.empty_body(12/3 G-1203 f101)
+    empty = [(i, e) for i, s in enumerate(P['scenes']) for e in [screen.empty_body(s)] if e]
+    if empty: raise Stop('빈 화면 — screen 단계부터 다시: ' + ' / '.join(f'화면 {i} {e[:90]}' for i, e in empty))
     write_props(ep, retime(P, os.path.join(E, 'voice.json')))
     register_comp(ep, P['gen_from']['comp'])
     # ytlong gate 처방을 렌더 앞뒤에서 기계가 적용(관문 기준은 그대로, 같은 도구·같은 잣대):

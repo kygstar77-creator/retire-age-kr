@@ -83,7 +83,7 @@ def candidates():
         n = os.path.basename(p)
         # 12/4 사장님 "그저께부터 엄청 쌓았잖아": 시험 렌더·쇼츠 조각은 6시간, 최종본(_ds)이 있는 중간본은 12시간
         if TRY.search(n) or PART.search(n): lim = 6 * H
-        elif os.path.exists(re.sub(r'(\.\w+)$', r'_ds', p)) and not n.endswith('_ds.mp4'): lim = 12 * H
+        elif os.path.exists(re.sub(r'(\.\w+)$', r'_ds\1', p)) and not n.endswith('_ds.mp4'): lim = 12 * H
         else: lim = 14 * D
         if age(p) > lim: yield '④ 렌더 영상', p
     for base in (os.path.join(REPO, 'work', 'gen', 'out'), os.path.join(REPO, 'work', 'research')):

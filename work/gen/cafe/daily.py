@@ -185,8 +185,8 @@ def publish(pkg, medium):
     if os.path.exists(pub):
         m = re.search(r'cafe\.naver\.com/firemap/(\d+)' if medium == 'cafe' else r'blog\.naver\.com/\w+/(\d+)', open(pub, encoding='utf-8').read())
         base = item[:-5] if item.endswith('_blog') else item
+        aid = m.group(1) if m else None   # 12/3 helio1203(firemap/509): research/ 묶음엔 run_log가 없어 '글 None' — 글 번호는 주소에서 늘 읽는다
         if m and os.path.exists(os.path.join(OUT, base, 'raw', 'run_log.json' if medium == 'cafe' else 'blog_run_log.json')):
-            aid = m.group(1)
             import feedback as FB
             FB.O.link('cafe_post' if medium == 'cafe' else 'blog_post', base, aid)   # 성과 되먹임 잇기 — item 이름 그대로
     return {'naverpost': rc, 'tail': out.splitlines()[-4:], 'article': aid, 'sec': round(time.time() - t), 'log': logp}

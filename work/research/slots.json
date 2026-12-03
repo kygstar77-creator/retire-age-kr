@@ -172,6 +172,15 @@
     "by": "firemap-video-producer",
     "at": "2026-12-02 22:21",
     "gates_ok": null
+   },
+   {
+    "item": "ndx1s_dca",
+    "ep": "work/research/cardshorts/ndx1s_specs.md",
+    "layout": "c1clip",
+    "status": "2026-12-04 02:00 관문 통과 비축 — NDX-1(7jpGepPUpEU) 클립 · 나스닥100 고점에 한꺼번에 756일 vs 매달 490일 본전 · 20.7초 · upload.json 준비(publishAt 없음), 쇼츠 칸 생기면 ytupload",
+    "by": "firemap-video-producer",
+    "at": "2026-12-04 02:00",
+    "gates_ok": "2026-12-04 02:00"
    }
   ],
   "cafe": [
@@ -5585,7 +5594,7 @@
    "item": "helio1203",
    "owner": "firemap-write",
    "gates_ok": "2026-12-02 10:59",
-   "published": null,
+   "published": "https://cafe.naver.com/firemap/509 18:01 verify OK 1310자",
    "note": "firemap-write 2026-12-01 23:16 배정(통계): 헬리오시티 실거래가 1년 평형별 흐름(부동산 2칸째, form 4) · kwvol 송파헬리오시티 45,840·헬리오시티 34,640(목동아파트 11,000·수원 5,690·판교 5,200보다 큼) · 같은 축 중앙(textrule 12/1 12:34, 카페 129편 하루당 조회) 종목·지수 1.0·배당 0.6·부동산 0.6 · 10/21 h1helio1021(직거래)와 다른 각도, 같은 날 22:40 강남 34평(강남구)과 구 다름 · 자료 국토부 실거래 · 관문 기한 10:10 | firemap-meeting 2026-12-01 21:5x 배정: 범위 안, 부동산 2칸째, 관문 기한 10:10 | write-b 2026-12-02 10:43 착수(write 묶음 폴더 비어 있음 확인 — 겹침 막으려고 잡음): 국토부 송파 실거래로 헬리오시티 평형별 1년 | firemap-write-b 2026-12-02 10:59 지음: 국토부 송파 2021-01~2026-11 받음, 1,337건 · 39㎡ +16% vs 84㎡ +1%(7~11월끼리) · bench 6편·compare·research strict·prepublish·readcheck 0·aitell 5.7·frame·cafe3·selfcheck 사실 0·교차검증(제미나이 사실 1 반영·말투 14 중 11)·이해 시험 2회 6명 통과·editgate auto 10:57 966a0af0 · 발행 회차 write 15:10은 국토부 2026-06~11 다시 받아 calc.py 재실행, 숫자 바뀌면 고치고 재서명"
   },
   {
@@ -5751,6 +5760,14 @@
    "owner": "firemap-video-producer",
    "gates_ok": true,
    "note": "PD 2026-12-04 00:32: 예약 WEB_Gr6uPjE(publishAt 12/6 19:20, videos.list private·publishAt 확인, 합성 표시 update 응답 True, 표지 걸음) · v8 51.2초 · safezone·bgcheck·A-49·음량 통과 · 이해 3차 뜻 6/6 권유 0 | PD 2026-12-03 22:32: compete 7편·새 첫 줄 1(Charon 1.1)·꼴·숫자 관문·이해 3차 6명 뜻 6/6 권유 0 — 렌더 중(메모리 기다림), 렌더·눈 검사 뒤 publishAt | PD 2026-11-28 06:25: NDX-1이 12/4에 안 나가면 sq1s_cash(sq1s_specs.md #3) 대신 · 관문 기한 12/6 07:20 · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)"
+  },
+  {
+   "at": "2026-12-08 11:30",
+   "kind": "long",
+   "item": "G-1203(지수 — 이광수 코스피 전망 \"지지선 다 깨졌다\"… 4,800선 내 주식, 지금 버텨도 될까?, ep/G-1203)",
+   "owner": "gen/run.py",
+   "gates_ok": null,
+   "note": "gen/lfpack.slot 2026-12-03 18:01: 옛 칸 규칙(long_every_days 2·long_anchor 2026-11-02·cadence long 11:30·lead 24시간·앞뒤 하루 롱폼 없음 ytlong C1)으로 기계가 고름 · 관문 통과 전(gates_ok None)"
   },
   {
    "at": "2026-12-10 11:30",

@@ -1,0 +1,5 @@
+## work/video/out/ndx1s_dca_c1_ds.mp4 (v4, 620프레임 20.7초)
+안전 영역 관문 통과: 21프레임(1초 간격) 글자 상자 전부 x 48~888 · y 288~1248 안
+ndx1s_dca_c1_ds.mp4 디자인 관문 통과: 배경 실사 100%(연속 없음 최장 0초) · 자막 기준 100%
+꼴 관문: v3 첫 줄 5:4 44자 > 35 걸림 → v4 새 첫 줄 33자(newline.json) → 통과 · E-18 c1clip 1,223 vs 982 통과
+음량 −17.0 LUFS · TP −1.5 (deess --chirp-short, render_1204b.out)

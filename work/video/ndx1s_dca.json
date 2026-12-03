@@ -1,0 +1,195 @@
+{
+ "fps": 30,
+ "name": "ndx1s_dca",
+ "v": 3,
+ "look": "live",
+ "question": [
+  "나스닥100 고점부터 매달",
+  "넣었다면, 본전은?"
+ ],
+ "hot": "본전",
+ "answer": {
+  "label": "나스닥100 2021-11-19 고점부터 · 매달 19일 같은 돈",
+  "items": [
+   "매달 넣으면 본전 490일 (한꺼번에 756일)"
+  ],
+  "arrow": false
+ },
+ "base": "2021년 하락 한 번의 기록(늘 그렇다는 뜻 아님) · FRED 나스닥100 종가 · 달러 기준 · 파이어맵 계산",
+ "long": "7jpGepPUpEU",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "2021년 11월 고점부터",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "한꺼번에 넣으면 본전",
+      "756일",
+      "",
+      4,
+      "ink"
+     ],
+     [
+      "매달 넣으면 본전",
+      "490일",
+      "",
+      54,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "2021년 고점에 한꺼번에 넣은 돈은 본전까지 두 해 넘게.",
+     "audio": "audio/ndx1s/5a7090104fdf3612.wav",
+     "frames": 122
+    }
+   ],
+   "frames": 122
+  },
+  {
+   "kind": "bars",
+   "label": "본전까지 며칠",
+   "source": null,
+   "data": {
+    "head": "2021년 11월 고점부터 본전까지",
+    "bars": [
+     [
+      "한꺼번에",
+      756,
+      "756일",
+      0,
+      "ink"
+     ],
+     [
+      "매달 같은 돈",
+      490,
+      "490일",
+      0,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 2,
+     "text": "같은 날부터 매달 같은 날짜에 같은 돈을 넣었다면 어땠을까요.",
+     "audio": "audio/ndx-1/183f26f3e939077f.wav",
+     "frames": 135
+    },
+    {
+     "n": 3,
+     "text": "본전은 1년 넉 달 정도에 돌아왔습니다.",
+     "audio": "audio/ndx-1/120a35cdae1d0d3e.wav",
+     "frames": 67
+    }
+   ],
+   "frames": 202
+  },
+  {
+   "kind": "vs",
+   "label": "먼저 온 날",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "매달 쪽이 먼저",
+      "266일",
+      "",
+      5,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 4,
+     "text": "아홉 달 가까이 먼저 온 거예요.",
+     "audio": "audio/ndx-1/6ab21b05cf0aaf36.wav",
+     "frames": 59
+    }
+   ],
+   "frames": 59
+  },
+  {
+   "kind": "vs",
+   "label": "가장 깊이 빠졌을 때",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "가장 깊을 때 한꺼번에",
+      "−35.6%",
+      "",
+      19,
+      "ink"
+     ],
+     [
+      "매달 넣은 쪽",
+      "−22.6%",
+      "",
+      79,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "가장 깊이 빠졌을 때도, 매달 넣은 쪽이 훨씬 얕았어요.",
+     "audio": "audio/ndx-1/d0a57061e5a57b42.wav",
+     "frames": 99
+    },
+    {
+     "n": 6,
+     "text": "가격이 내린 달에 같은 돈으로 더 많이 샀기 때문입니다.",
+     "audio": "audio/ndx-1/69fae8e60760eaf0.wav",
+     "frames": 102
+    }
+   ],
+   "frames": 237
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/ndx1/cut/6326847_0_r122.mp4",
+   "from": 0,
+   "frames": 122,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/36657225_0_r135.mp4",
+   "from": 122,
+   "frames": 135,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_12_r67.mp4",
+   "from": 257,
+   "frames": 67,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/34282980_0_r59.mp4",
+   "from": 324,
+   "frames": 59,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/36657225_5_r99.mp4",
+   "from": 383,
+   "frames": 99,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_30_r138.mp4",
+   "from": 482,
+   "frames": 138,
+   "start": 0
+  }
+ ],
+ "credits": "Gültekin Kaya · Just For Music And Film · K · kaboompics (Pexels License)"
+}

@@ -531,9 +531,21 @@ def _orphan_labels(D, EL):
 BLOG_HOLD = '· 보유 수량을 바꿔 같은 방식으로 계산한 세후 금액은 '   # ⑯ 블로그 줄 머리(숫자 밀도 keep에서도 씀)
 
 
+def _meta_back(pkg, medium, log):
+    """블로그 끝 묶음(기준일·계산·출처·고지)은 blog.write_pkg가 만든 그대로 — raw/blog_meta.json(12/3 v28: 고치기가 출처 줄을 망가뜨림)."""
+    if medium != 'blog': return
+    f = os.path.join(os.path.dirname(os.path.abspath(pkg)), 'raw', 'blog_meta.json')
+    try:
+        m = json.load(open(f, encoding='utf-8')); g = os.path.join(pkg, m['f'])
+        if os.path.exists(g) and open(g, encoding='utf-8').read() != m['text']: open(g, 'w', encoding='utf-8').write(m['text']); log.append('끝 묶음(기준일·출처·고지) 원본으로 되돌림')
+    except FileNotFoundError: pass
+    except Exception as e: print('   _meta_back 예외:', repr(e)[:120])
+
+
 def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     import elements as EL
     log = []
+    _meta_back(pkg, medium, log)
     # ① 자료 얘기: 머리말("제공된 두 시점의 자료를 보면")만 떼고, 문장 전체가 자료 얘기면 지운다. '한눈에 정리' 줄도 본다.
     D = _doc(pkg)
     for d in D:
@@ -1026,6 +1038,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         for j in [j for j in range(a, b + 1) if same(j)]: L[j] = L[j][:list(SEP.finditer(L[j]))[-1].start()]
         _save(pkg, D); log.append(f'숫자 밀도: 목록 {b - a + 1}줄 끝 마디 뺌(예: "{D[di]["lines"][li]}")')
     # 12/3 블로그 v24: 기준일 줄만 'DART'를 풀어 썼는데 본문 8문장째에 먼저 나와 readcheck '설명없음' — 읽는 순서로 처음 나오는 DART를 푼다
+    _meta_back(pkg, medium, log)
     import glob
     if any(w == 'DART' for _, w, _ in RC.acronyms(RC.body_of(pkg))):
         fs = sorted(glob.glob(os.path.join(pkg, 'b[0-9]*.txt'))) or sorted(glob.glob(os.path.join(pkg, 'c[0-9]*.txt')))

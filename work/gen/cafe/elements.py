@@ -287,8 +287,13 @@ def body_paras(P):
         for p in re.split(r'\n\s*\n', t):
             ls = [l for l in p.split('\n') if l.strip() and not is_meta_line(l) and not l.strip().startswith(('#', '■'))
                   and not re.match(r'^\s*-\s*(기준일|지난 기록|자료 수집)', l)]
-            if ls: out.append('\n'.join(ls))
-    return out
+            if not ls: continue
+            # 12/3 블로그 v28: 블로그는 목록 줄 사이에 빈 줄을 넣어(one_per_line) 해마다 표('· 2021년 1주당 1,444원'·2022·2023 같은 값)가 문단 셋으로 세어져 fact_repeat —
+            #   끝맺음 없는 값 줄(표 칸, claim_units와 같은 기준)이 빈 줄 건너 이어지면 한 문단
+            cell = lambda x: all(LIST_L.match(l) and not re.search(r'[.!?]$', l.strip()) for l in x.split('\n'))
+            if out and out[-1][0] == id(t) and cell(out[-1][1]) and cell('\n'.join(ls)): out[-1] = (id(t), out[-1][1] + '\n' + '\n'.join(ls))
+            else: out.append((id(t), '\n'.join(ls)))
+    return [p for _, p in out]
 
 
 FACT_TOK = re.compile(r'\d[\d,]*(?:\.\d+)?\s*(?:%p|%|원)')

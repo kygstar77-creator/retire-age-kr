@@ -329,20 +329,65 @@ def sign_screen(E, d, res):
     return '화면 글자 서명 gen/screen'
 
 
+def _lfv(args):
+    r = subprocess.run(PY + [os.path.join(WORK, 'lfvoice.py')] + args, cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return r.returncode, (r.stdout or '') + (r.stderr or '')
+
+
 def s_voice(ctx):
     """기존 부품: lfvoice.py make <ep폴더>(편집 서명 script.md.edit.json 없으면 녹음 안 함 — 관문 그대로) → lfvoice.py check(말 속도·음높이)."""
     need(ctx['ep'], 'script.md', 'tts.json')
     d = ep_dir(ctx['ep']); vj = os.path.join(d, 'voice.json')
     made = 'voice.json 있음(대본보다 새것) — 다시 안 만듦'
     if not (os.path.exists(vj) and os.path.getmtime(vj) >= os.path.getmtime(os.path.join(d, 'script.md'))):
-        sh([os.path.join(WORK, 'lfvoice.py'), 'make', d]); sh([os.path.join(WORK, 'lfvoice.py'), 'check', d]); made = 'voice.json 만듦·check 통과'
-    # 받아쓰기 대조(ytlong gate C-readback) — lfvoice.py readback --resume(같은 글·소리로 이미 통과한 줄은 건너뜀)
+        sh([os.path.join(WORK, 'lfvoice.py'), 'make', d]); made = 'voice.json 만듦'
+    # check·readback은 매번(이어 하기로 make를 건너뛰어도). 막히면 lfvoice·ytlong이 출력에 적는 처방을 기계가 그대로 적용하고 다시 돈다(최대 3바퀴, 관문 기준은 그대로):
+    #   ① check '→ 다시 받기: … retake <ep> 장:줄 --takes 3 --nat'(붙음/끊김) → 그 명령 그대로
+    #   ② check '튀는 문장'(음높이·빠르기) 줄 → 'retake 장:줄 --takes 3'(lfvoice.retake: takes번 받고 못 넘으면 가장 덜 벗어난 것)
+    #   ③ check '→ 쉼이 길다: tts.json "pause_v": 2 … 다시 받기·build' → tts.json에 pause_v 2가 없을 때만 넣고 make 다시(이미 2면 할 것 없음 — check는 쉼으로 막지 않는다, 막는 곳은 렌더본 ytlong gate)
+    #   ④ readback 합의오독·받아쓰기 실패·숫자 줄 → 그 줄 'retake --takes 3' 뒤 'readback --resume'(걸렸던 줄은 다시 듣는다)
+    #   TTS는 tts.json 그대로(Chirp 3 HD Charon) — 모델·목소리를 바꾸지 않는다.
     import ytlong
-    if ytlong.readback_check(d):
-        sh([os.path.join(WORK, 'lfvoice.py'), 'readback', d, '--resume'], ok=(0, 1))
-    rb = ytlong.readback_check(d)
-    if rb: raise Stop('받아쓰기 대조 안 됨 — ' + ' · '.join(rb)[:400])
-    return made + ' · readback 통과(ytlong.readback_check)'
+    LV = os.path.join(WORK, 'lfvoice.py'); log = []
+    for k in range(4):
+        rc, out = _lfv(['check', d])
+        cfg = jload(os.path.join(d, 'tts.json'), {}) or {}
+        if '"pause_v": 2' in out and cfg.get('pause_v') != 2:
+            if k == 3: raise Stop('쉼 처방(pause_v 2) 뒤에도 3바퀴 — 멈춤')
+            cfg['pause_v'] = 2; jsave(os.path.join(d, 'tts.json'), cfg); log.append(f'{k + 1}바퀴 pause_v 2·다시 녹음')
+            print('  쉼 처방: tts.json pause_v 2 → make 다시', flush=True)
+            sh([LV, 'make', d]); continue
+        if rc != 0:
+            if k == 3: raise Stop('lfvoice check 3바퀴 다시 받기 뒤에도 막힘 — ' + ' / '.join(out.strip().splitlines()[-6:])[:400])
+            nat = re.search(r'retake \S+ ([\d:,]+) --takes 3 --nat', out)
+            V = jload(vj, {}) or {}; odd = []
+            for l in out.splitlines():   # '  <장 이름 12자> | <문장 24자> | 9.0음절/초 · 135Hz | 빠름'
+                m = re.match(r'\s+(.{1,12}) \| (.{1,24}) \| [\d.]+음절/초', l)
+                if not m: continue
+                for si, sec in enumerate(V.get('sections', [])):
+                    if sec['title'][:12] != m.group(1): continue
+                    for li, ln in enumerate(sec['lines']):
+                        if ln['text'][:24] == m.group(2): odd.append(f'{si}:{li}')
+            natl = nat.group(1).split(',') if nat else []
+            odd = [x for x in dict.fromkeys(odd) if x not in natl]
+            if not natl and not odd: raise Stop('lfvoice check 막힘(처방 줄 없음 — 편 단위·속도 등) — ' + ' / '.join(out.strip().splitlines()[-6:])[:400])
+            print(f'  check 막힘 {k + 1}바퀴 — 다시 받기 붙음/끊김 {natl} · 튀는 줄 {odd}', flush=True)
+            log.append(f'{k + 1}바퀴 check 다시 받기 {natl + odd}')
+            if natl: sh([LV, 'retake', d, ','.join(natl), '--takes', '3', '--nat'])
+            if odd: sh([LV, 'retake', d, ','.join(odd), '--takes', '3'])
+            continue
+        # check 통과 → 받아쓰기 대조
+        if ytlong.readback_check(d): sh([LV, 'readback', d, '--resume'], ok=(0, 1))
+        rb = ytlong.readback_check(d)
+        if not rb: break
+        rbj = {x['at']: x for x in (jload(os.path.join(d, 'check', 'voice_readback.json'), []) or [])}
+        flagged = [a for a, x in rbj.items() if any(f in (x.get('flag') or '') for f in ('받아쓰기 실패', '합의오독', '숫자'))]
+        if k == 3 or not flagged: raise Stop('받아쓰기 대조 안 됨' + (' (3바퀴 다시 받기 뒤)' if flagged else '') + ' — ' + ' · '.join(rb)[:400])
+        print(f'  받아쓰기 걸림 {k + 1}바퀴 — 다시 받기 {flagged}', flush=True)
+        log.append(f'{k + 1}바퀴 readback 다시 받기 {flagged}')
+        sh([LV, 'retake', d, ','.join(sorted(flagged, key=lambda a: tuple(map(int, a.split(':'))))), '--takes', '3'])
+    made += ' · check·readback 통과' + (f" ({' / '.join(log)})" if log else '')
+    return made
 
 
 def retime(P, vj):
@@ -418,6 +463,19 @@ def s_meta(ctx):
             f"5문항 {'있음' if m.get('answers') else '없음(ytlong gate가 막음)'}")
 
 
+def s_toc(ctx):
+    """녹음 전 경쟁 목차 맞대기(10/19 '목차 근거 없는 대본은 녹음 전에 막는다' — lfvoice make가 toc_check를 본다).
+    장 이름은 script.md 장 머리(lfvoice·meta 장 이름과 같은 것), 경쟁 표본은 큐 item 검색어로 gen/yt/pair 검색. 문제가 남으면 멈춘다(관문을 낮추지 않음)."""
+    import lfpack
+    ep = ctx['ep']; E = ep_dir(ep); need(ep, 'script.md'); d = out_of(ctx)
+    it = (jload(os.path.join(d, 'plan.json'), {}) or {}).get('queue_item') or {}
+    m = {'chapters': [[0, n] for n, _ in lfpack.sections(ep)]}
+    try: bad, info, comps = lfpack.toc(ep, it, m)
+    except RuntimeError as e: raise Stop(str(e))
+    if bad: raise Stop(f'toc_compare.md 관문 문제 {len(bad)} — ' + ' / '.join(bad[:3]) + f' · {info}')
+    return f'toc_compare.md toc_check 통과 {info} · LLM {len(lfpack.CALLS)}회'
+
+
 def s_pack(ctx):
     """ytlong gate가 읽는 묶음을 gen/lfpack이 실제 조사·검사로 만든다: toc_compare.md(경쟁 목차·기대하는 장·끝맺음·우리 목차·비교 3줄) →
     review.md(LLM 심사 3명) → understand_test.md(40·50·60세 1·2차) → meta.json answers(§5.2, 통과 쪽 답일 때만) → bench_check.md → shot_plan.md.
@@ -433,8 +491,13 @@ def s_pack(ctx):
             return r
         except Exception as e:
             rep.append(f'{name} 못 만듦 {type(e).__name__}: {str(e)[:160]}'); return None
-    r = run('toc', lfpack.toc, ep, it, m)
-    if r: comps = r[2]
+    import research_gate
+    tp = os.path.join(E, 'toc_compare.md'); chs = [c[1] for c in m.get('chapters') or []]
+    if os.path.exists(tp) and os.path.getmtime(tp) >= os.path.getmtime(os.path.join(E, 'script.md')) and lfpack.toc_comps(ep) and not research_gate.toc_check(E, chs):
+        comps = lfpack.toc_comps(ep); rep.append(f'toc 그대로(toc 단계가 만든 것, meta 장 이름으로 toc_check 통과) 표본 {len(comps)}')
+    else:
+        r = run('toc', lfpack.toc, ep, it, m)
+        if r: comps = r[2]
     run('review', lfpack.review, ep, m)
     run('understand', lfpack.understand, ep, m)
     run('answers', lfpack.answers, ep, m)
@@ -475,6 +538,7 @@ STEPS = [('learn', s_learn, '공개 48시간 지난 편 + 생성 편 지속 곡�
          ('script', s_script, '대본 TEA 해설 + 관문 재작성 루프(gen/script.py·fix.py)'),
          ('export', s_export, '관문 통과 대본을 ep/<편>/로(gen/fix.py export)'),
          ('screen', s_screen, '화면 props·컴포지션(gen/screen.py) + 화면 글자(편집 확인용)'),
+         ('toc', s_toc, '경쟁 목차 맞대기 gen/lfpack.toc → toc_compare.md(lfvoice make가 녹음 전에 요구)'),
          ('voice', s_voice, '목소리 lfvoice(편집 서명 관문)'),
          ('render', s_render, '목소리 길이로 다시 맞춤 → 렌더 lfrender(관문·렌더본 화면 관문)'),
          ('viewer', s_viewer, '완성본 기계 시청 viewer.py'),

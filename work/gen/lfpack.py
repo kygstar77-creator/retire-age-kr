@@ -295,14 +295,38 @@ def desc_chapters(desc):
     return ch if len(ch) >= 3 else []
 
 
+def ytinfo(ep, vid):
+    """yt-dlp -j(영상 파일은 받지 않음, storyboard와 같은 방법) → {chapters:[(초, 이름)], segs:[{s,t}]|None}. 자막은 공개 자막(없으면 자동 자막) json3.
+    12/3 실측: youtube_transcript_api가 이 PC IP에서 IpBlocked(5편 모두) — yt-dlp 자막 주소는 받아졌다."""
+    pj = os.path.join(cache(ep, 'tx'), vid + '.ytdlp.json'); c = jl(pj)
+    if c is not None: return c
+    r = subprocess.run([sys.executable, '-m', 'yt_dlp', '--js-runtimes', 'node', '-j', '--skip-download', yurl(vid)], capture_output=True, text=True, encoding='utf-8', errors='ignore', timeout=180)
+    try: j = json.loads(r.stdout)
+    except Exception: return {'chapters': [], 'segs': None, 'err': 'yt-dlp 못 읽음'}
+    ch = [(int(x.get('start_time') or 0), (x.get('title') or '').strip()) for x in j.get('chapters') or [] if (x.get('title') or '').strip()]
+    segs, src = None, None
+    for kind in ('subtitles', 'automatic_captions'):
+        u = next((x['url'] for x in (j.get(kind) or {}).get('ko') or [] if x.get('ext') == 'json3'), None)
+        if not u: continue
+        try:
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read())
+            segs = [{'s': round(e['tStartMs'] / 1000, 1), 't': ''.join(x.get('utf8', '') for x in e['segs']).replace('\n', ' ').strip()} for e in d.get('events', []) if e.get('segs')]
+            segs = [x for x in segs if x['t']]; src = kind; break
+        except Exception: continue
+    out = {'chapters': ch if len(ch) >= 3 else [], 'segs': segs, 'cap': src, 'at': stamp()}
+    jw(pj, out); return out
+
+
 def transcript(ep, vid):
     p = os.path.join(cache(ep, 'tx'), vid + '.json'); c = jl(p)
-    if c is not None: return c.get('segs')
+    if c is not None and c.get('segs') is not None: return c.get('segs')
+    if c is not None and c.get('err') not in ('IpBlocked', 'RequestBlocked'): return None   # 자막 자체가 없음 — 막힘(IP)은 다시 시도한다
     try:
         from youtube_transcript_api import YouTubeTranscriptApi
         segs = [{'s': round(x.start, 1), 't': x.text.replace('\n', ' ')} for x in YouTubeTranscriptApi().fetch(vid, languages=['ko'])]
     except Exception as e:
-        jw(p, {'err': type(e).__name__}); return None
+        segs = (ytinfo(ep, vid) or {}).get('segs')   # 막히면 yt-dlp 자막
+        if not segs: jw(p, {'err': type(e).__name__}); return None
     jw(p, {'segs': segs, 'at': stamp()}); return segs
 
 
@@ -332,27 +356,50 @@ def _dur(s):
     m = re.match(r'P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', s or ''); return int(m[1] or 0) * 3600 + int(m[2] or 0) * 60 + int(m[3] or 0) if m else 0
 
 
+def comp_query(ep, item):
+    # 녹음 전(voice 관문이 toc_compare.md를 요구, lfvoice make)에는 meta.build가 아직 안 돌아 c39 검색어가 없다 — 큐 item의 검색어(topics가 경쟁 아웃라이어를 찾은 말)를 쓴다
+    return (meta_gen(ep).get('c39') or {}).get('query') or item.get('query')
+
+
+def toc_comps(ep):
+    # toc가 쓴 경쟁 표본(장 목록·자막 포함) — pack의 shot이 같은 표본을 쓴다
+    return jl(os.path.join(cache(ep), 'toc_comps.json')) or []
+
+
 def competitors(ep, item, need=13, pool_max=30):
     """경쟁 목차 표본: gen/yt/pair.competitors(meta.build가 이미 부른 검색 캐시, 4분 이상·우리 채널 뺌·조회 순) + 큐 원본 영상.
     → [{id, title, channel, views, published, dur, chapters, ch_src, segs}] (장 목록이 있는 영상만, 조회 순)"""
     from yt import pair
     import ytupload
-    g = meta_gen(ep); q = (g.get('c39') or {}).get('query')
-    if not q: raise RuntimeError('meta_gen.json에 경쟁 검색어(c39.query) 없음 — meta 단계 먼저')
+    q = comp_query(ep, item)
+    if not q: raise RuntimeError('경쟁 검색어 없음(meta_gen c39.query도 큐 item query도 없음)')
     _, allv = pair.competitors(ep, q)
-    ids = list(dict.fromkeys(([item['videoId']] if item.get('videoId') else []) + [v['id'] for v in allv]))[:pool_max]
     yt = ytupload.service(); V = {}
+    # pair(C-39용)는 조회 순 25개 한 번 — 12/3 G-1203 '코스피 지수'는 4분 이상이 4편뿐이라 A-05 '상위 10편'이 안 찼다.
+    # 목차 표본은 같은 검색어를 관련도 순·조회 순 50개씩 더 받아 넓힌다(search.list 100단위씩, 결과는 캐시).
+    sj = os.path.join(cache(ep), 'toc_search.json'); more = jl(sj)
+    if not more or more.get('q') != q:
+        ids_ = []
+        for order in ('relevance', 'viewCount'):
+            try: ids_ += [i['id']['videoId'] for i in yt.search().list(part='id', q=q, type='video', regionCode='KR', relevanceLanguage='ko', order=order, maxResults=50).execute().get('items', [])]
+            except Exception as e: print(f'  목차 표본 검색 실패 {order} {type(e).__name__}', flush=True)
+        more = {'q': q, 'ids': list(dict.fromkeys(ids_)), 'at': stamp()}; jw(sj, more)
+    ids = list(dict.fromkeys(([item['videoId']] if item.get('videoId') else []) + [v['id'] for v in allv] + more['ids']))
     for k in range(0, len(ids), 50):
         for v in yt.videos().list(part='snippet,statistics,contentDetails', id=','.join(ids[k:k + 50])).execute().get('items', []): V[v['id']] = v
     jw(os.path.join(cache(ep), 'videos.json'), V)
+    me = pair.my_channel(yt)
+    ids = [i for i in ids if i in V and V[i]['snippet']['channelId'] != me and _dur(V[i]['contentDetails'].get('duration')) >= 240]
+    ids = ids[:1] + sorted(ids[1:], key=lambda i: -int(V[i]['statistics'].get('viewCount', 0)))   # 큐 원본 영상 + 조회 순
+    ids = ids[:pool_max]
     out, skipped = [], []
     for vid in ids:
         v = V.get(vid)
         if not v: continue
         dur = _dur(v['contentDetails'].get('duration'))
-        if dur < 240: continue
         segs = transcript(ep, vid)
         ch, src = desc_chapters(v['snippet'].get('description')), '설명란 챕터'
+        if not ch: ch, src = (ytinfo(ep, vid) or {}).get('chapters') or [], '유튜브 챕터(yt-dlp)'
         if not ch and segs: ch, src = tx_chapters(ep, vid, segs, dur), '자막을 LLM이 나눔'
         row = {'id': vid, 'title': v['snippet']['title'], 'channel': v['snippet']['channelTitle'], 'views': int(v['statistics'].get('viewCount', 0)),
                'published': v['snippet']['publishedAt'][:10], 'dur': dur, 'chapters': ch, 'ch_src': src, 'segs': segs}
@@ -365,7 +412,7 @@ def competitors(ep, item, need=13, pool_max=30):
 def toc(ep, item, m):
     import research_gate
     E = os.path.join(EPS, ep); chs = [c[1] for c in m.get('chapters') or []]
-    if len(chs) < 3: raise RuntimeError('meta.json chapters 3개 미만 — meta 단계 먼저')
+    if len(chs) < 3: raise RuntimeError('장 3개 미만(script.md 장 머리 또는 meta.json chapters)')
     comps, skipped = competitors(ep, item)
     if not comps: raise RuntimeError('장 목록을 읽은 경쟁 영상 0편')
     lst = '\n'.join(f"#{i + 1} " + ' / '.join(f'[{k}] {n}' for k, (s, n) in enumerate(c['chapters'])) for i, c in enumerate(comps))
@@ -413,6 +460,17 @@ def toc(ep, item, m):
     for k, qn in (mp.get('gaps') or {}).items():
         if str(k).isdigit() and str(qn).isdigit() and int(qn) < len(rq) and int(k) not in ours_ev:
             ours_ev.setdefault(int(k), []).append(re.findall(research_gate.URL_RE, rq[int(qn)])[0])
+    # 12/3 G-1203: 한 번에 주제·빈 장을 같이 물으면 여는 장(1장)의 질문을 놓쳤다(질문 '4800선이 무너질 경우…'가 있는데 null) —
+    #   근거가 빈 장만 따로 한 번 더 묻는다. 그래도 null이면 '근거 없음'으로 남겨 관문이 막는다.
+    lack = [k for k in range(len(secs)) if k not in ours_ev]
+    if lack and rq:
+        g2, _ = ask_json('\n'.join([
+            '우리 영상 장(번호. 이름 — 첫 두 줄):', *[f'{k}. {secs[k][0]} — ' + ' / '.join(secs[k][1][:2]) for k in lack], '',
+            '자료조사 질문(번호. 질문):', *[f'{k}. {re.sub(research_gate.URL_RE, "", q).strip()[:90]}' for k, q in enumerate(rq)], '',
+            '장마다 그 장이 답하는 질문 번호 하나(정말 이어지는 것이 없으면 null). JSON만: {"장 번호": 질문 번호 또는 null}']), 'toc-gap')
+        for k, qn in (g2 or {}).items():
+            if str(k).isdigit() and int(k) in lack and str(qn).isdigit() and int(qn) < len(rq):
+                ours_ev.setdefault(int(k), []).append(re.findall(research_gate.URL_RE, rq[int(qn)])[0])
     # 우리 목차 — meta 챕터 이름 그대로(장 순서 = 대본 장 순서, meta.chapter_list가 voice.json 장에서 만든다)
     tbl = ['| 장 | 근거 |', '|---|---|']
     for k, name in enumerate(chs):
@@ -431,7 +489,7 @@ def toc(ep, item, m):
     end_lines = [f"- #{i + 1} {c['channel'][:20]} {yurl(c['id'], t0)} — {str((ej.get('ends') or {}).get(str(i + 1), '못 받음'))[:100]}" for i, (c, t0, _) in enumerate(end_txt)]
     cj, _ = ask_json('\n'.join(['경쟁 영상 장 목록:', lst[:6000], '', '우리 영상 장:', our, '',
                                 '세 줄만(숫자 쓰지 말 것): 경쟁이 잘하는 것, 우리가 따라갈 것, 우리가 다르게 할 것. JSON만: {"good":"...","follow":"...","diff":"..."}']), 'toc-compare')
-    out = [f'# {ep} 목차 맞대기 (gen/lfpack toc · {stamp()}) — 경쟁 표본은 gen/yt/pair 검색 캐시(meta.build 검색어 {meta_gen(ep).get("c39", {}).get("query")}) + 큐 원본 영상',
+    out = [f'# {ep} 목차 맞대기 (gen/lfpack toc · {stamp()}) — 경쟁 표본은 gen/yt/pair 검색 캐시(검색어 {comp_query(ep, item)}) + 큐 원본 영상',
            f'장 목록: 설명란 챕터가 있으면 그것, 없으면 자막(youtube_transcript_api)을 LLM이 나눔 · 주제 묶기 LLM({eng}) · 자막·설명 원문은 gen/yt/cache/{ep}/(커밋 안 함)', '',
            '# 경쟁 목차',
            *[f"{i + 1}. {yurl(c['id'])} · {c['channel'][:20]} · 조회 {c['views']:,} · 올림 {c['published']} · 확인 {today()} · {c['ch_src']} · 새 장 {novel[i]} · "
@@ -443,6 +501,7 @@ def toc(ep, item, m):
             '# 우리 목차', *tbl, '',
             '# 경쟁 비교 3줄', f"- 경쟁이 잘하는 것: {cj.get('good', '못 받음')}", f"- 우리가 따라갈 것: {cj.get('follow', '못 받음')}", f"- 우리가 다르게 할 것: {cj.get('diff', '못 받음')}", '']
     open(os.path.join(E, 'toc_compare.md'), 'w', encoding='utf-8').write('\n'.join(out))
+    jw(os.path.join(cache(ep), 'toc_comps.json'), comps)
     return research_gate.toc_check(E, chs), {'표본': len(comps), '못 읽음': len(skipped), '기대하는 장': len(exp), '끝맺음': len(end_lines)}, comps
 
 

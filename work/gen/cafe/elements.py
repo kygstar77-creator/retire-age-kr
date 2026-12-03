@@ -3,7 +3,7 @@
 #   py -3.12 work/gen/cafe/elements.py --coverage    → work/gen/COVERAGE.md '블로그·카페' 절 본문
 # 숫자 문턱은 짓지 않는다: 공식 숫자(제목 100자·태그 30개)만 그대로 쓰고, 나머지 '얼마나'는 우리 발행 글 실측 분포(ref_*)와 견준다.
 #   실측 창 = 매체별 최근 발행 15편(PUB_N) — 이 15는 내 판단(12/3 어미 실측을 한 창과 같게 둠), 출처 없음.
-import glob, hashlib, json, os, re, sys, urllib.request
+import collections, glob, hashlib, json, os, re, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(os.path.dirname(HERE))
 RESEARCH = os.path.join(WORK, 'research')
 sys.path.insert(0, WORK)
@@ -53,6 +53,12 @@ E = [
          code='elements.py:no_info', auto='자동', copied='글쓴이가 모은 자료를 말하는 문장(모은 정보·자료에는 … 없) 정규식', sig='Self-Refine 지적'),
     dict(k='hearsay', el='이름 없는 2차 출처("일부 자료는", "알려져")', m='bc', src=['사장님 12/2 "사실·숫자는 공식 원문에서만"', 'samdivstorm1205v2 손 읽기 12/3: "일부 자료는 … 특별 배당으로 소개"'],
          code='elements.py:hearsay', auto='자동', copied='이름 없는 출처 말(일부 자료·일부 보도·알려져·전해) 정규식', sig='Self-Refine 지적'),
+    dict(k='fact_repeat', el='같은 사실(숫자)을 여러 번 다시 말함', m='bc', src=['순돌이 12/3 지시 "같은 사실을 2번 넘게 다시 말하면 걸리도록, 사실표 키나 숫자 단위로"', 'samdivstorm1205v2 손 읽기 12/3: 15.4% ×3 · 5,347원 누적 ×3'],
+         code='elements.py:fact_repeat · pack.code_fix ③', auto='자동', copied='원·% 붙은 값을 문단 단위로 셈(한눈에 정리 뺌), 3문단부터 숫자를 잃지 않는 문장 지움', sig='Self-Refine 지적'),
+    dict(k='closing_repeat', el='같은 맺음꼴 반복("~해 보세요"·"~하는 편이 좋아요")', m='bc', src=['aitell.py 같은 문장 꼬리 두 어절 ×3(기존 기준)', 'samdivstorm1205v2 손 읽기 12/3: "확인해 보세요" ×3'],
+         code='elements.py:closing_repeat · pack.code_fix ④', auto='자동', copied='aitell 꼬리 두 어절 ×3에서 앞 어절은 끝 음절만 봄, 세 번째부터 숫자를 잃지 않는 문장 지움', sig='Self-Refine 지적'),
+    dict(k='year_gap', el='해마다 흐름에서 사이 해 건너뜀', m='bc', src=['checklist 점검 "연도별 흐름에서 중간 연도를 건너뛰지 않는가" 12/3 아니오', 'samdivstorm1205v2 손 읽기 12/3: 2019 빠짐 · 2020→2023'],
+         code='elements.py:year_gap · pack.code_fix ②', auto='자동', copied='facts.txt 해마다 줄 기준, 건너뛰면 그 줄 값 그대로 목록', sig='Self-Refine 지적'),
     dict(k='sum_parts', el='합계·누계를 말하면 더한 값도 다 쓰기', m='bc', src=['사장님 12/3 지시(깨진 약속)', 'samdivstorm1205v2 손 읽기 12/3: 1~3분기 누계 5,347원인데 2분기 374원이 본문에 없음'],
          code='checklist.py(요구 줄 → 점검 항목)', auto='자동', copied='질의 요구 줄', sig='checklist 지적 → Self-Refine',
          req='합계·누계를 말하면 그 합을 이루는 값(분기별·연도별 금액)을 빠짐없이 함께 쓴다. 연도 흐름을 말하면 중간 해를 건너뛰지 않는다'),
@@ -250,8 +256,60 @@ def meta_lead(P):
 
 
 NO_INFO = re.compile(r'(모은|찾은|받은|제공된|주어진)\s*(정보|자료|사실표|문서)\w{0,3}\s[^.!?\n]*?(없|않)')
+# 12/3 v2 블로그 "제공된 두 시점의 자료를 보면 …" — 없다·않다로 안 끝나도 '우리가 받은 자료' 얘기는 독자에게 뜻이 없다(NO_INFO를 넓힘, 말 목록은 그대로)
+DATA_TALK = re.compile(r'(모은|찾은|받은|제공된|주어진)\s*(?:[가-힣\d]+\s+){0,2}?(정보|자료|사실표|문서)|사실표')
+DATA_CLAUSE = re.compile(r'^(?:[가-힣\d]+\s+){0,2}?(모은|찾은|받은|제공된|주어진)\s*(?:[가-힣\d]+\s+){0,2}?(정보|자료|사실표|문서)(?:를|을|에서는|에서|에)?\s*(?:보면|따르면|기준으로|살펴보면)\s*,?\s*')
 def no_info(P):
-    return [f'자료 얘기 문장(독자에게 빈 약속) — 지운다: {s.strip()[:90]}' for s in re.split(r'(?<=[.!?])\s+|\n', P['body']) if NO_INFO.search(s)]
+    return [f'자료 얘기 문장(독자에게 빈 약속) — 지운다: {s.strip()[:90]}' for s in re.split(r'(?<=[.!?])\s+|\n', P['body']) if NO_INFO.search(s) or DATA_TALK.search(s)]
+
+
+# ───────── 12/3 순돌이 지시: Self-Refine에 말로 시켜도 안 고쳐진 것은 코드로 센다(새 기준 숫자 없음) ─────────
+def body_paras(P):
+    """'한눈에 정리' 절·출처/고지 줄·소제목 줄을 뺀 문단(빈 줄로 나눔 — 붙은 목록 줄 묶음은 한 문단)."""
+    out = []
+    for _, t in P['parts']:
+        if re.match(r'(## |■ ?)한눈에 정리', t.strip()): continue
+        for p in re.split(r'\n\s*\n', t):
+            ls = [l for l in p.split('\n') if l.strip() and not is_meta_line(l) and not l.strip().startswith(('#', '■'))
+                  and not re.match(r'^\s*-\s*(기준일|지난 기록|자료 수집)', l)]
+            if ls: out.append('\n'.join(ls))
+    return out
+
+
+FACT_TOK = re.compile(r'\d[\d,]*(?:\.\d+)?\s*(?:%p|%|원)')
+def fact_tokens(s): return {re.sub(r'\s', '', m.group(0)) for m in FACT_TOK.finditer(s)}
+def fact_repeat(P):
+    """같은 사실 숫자(원·% 붙은 값)를 문단 3곳 넘게 다시 말함. 12/3 v2 카페: 15.4% ×3 · '5,347원은 9/30까지 누적' ×3.
+    기준 '2번까지'는 지휘자 지시("같은 사실을 2번 넘게 다시 말하면 걸리도록") 그대로, '한눈에 정리'는 되짚는 절이라 뺀다."""
+    c = collections.Counter(t for p in body_paras(P) for t in fact_tokens(p))
+    return [f'같은 숫자 "{t}"를 {n}문단에서 말함 — 2문단까지만, 그 뒤는 지운다' for t, n in sorted(c.items()) if n > 2]
+
+
+def closing_key(s):
+    """맺음꼴 — aitell '같은 문장 꼬리 두 어절'에서 앞 어절은 끝 음절만 남긴다('확인해 보세요'·'비교해 보세요' → '해 보세요')."""
+    w = re.sub(r'[.!?…"\')\]]+$', '', s.strip()).split()
+    return (re.sub(r'[^가-힣]', '', w[-2])[-1:] + ' ' + w[-1]) if len(w) >= 4 and re.search(r'[가-힣]', w[-2]) else None
+def closing_repeat(P):
+    """같은 맺음꼴 3번 이상(aitell 꼬리 두 어절 ×3 기준 그대로). 12/3 v2 카페: '확인해 보세요' ×3 · '편이 좋아요' ×3.
+    목록 줄은 aitell --skip-list처럼 뺀다."""
+    import aitell
+    ss = aitell.sentences(aitell.skip_blocks('\n\n'.join(body_paras(P)))[0])
+    c = collections.Counter(k for k in map(closing_key, ss) if k)
+    return [f'같은 맺음 "~{k}" ×{n} — 둘까지만' for k, n in sorted(c.items()) if n >= 3]
+
+
+YEAR_ROW = re.compile(r'^\|\s*(\d{4})년\(사업보고서[^|]*\|\s*1주 ([\d,\-]+)원(?: · 연결 배당성향 ([^%|]+)%)?(?: · 시가배당률 ([^%|]+)%)?', re.M)
+def yearly(pkg):
+    """facts.txt(묶음 폴더 옆)의 해마다 줄 {해: (1주 배당금, 연결 배당성향, 시가배당률)} — rm.dart_dividend가 쓰는 줄."""
+    f = os.path.join(os.path.dirname(os.path.abspath(pkg)), 'facts.txt')
+    if not os.path.exists(f): return {}
+    return {int(m.group(1)): m.groups()[1:] for m in YEAR_ROW.finditer(open(f, encoding='utf-8').read())}
+def year_gap(P):
+    """사실표에 해마다 값이 있는데 본문이 그 사이 해를 건너뜀. 12/3 v2 카페 2019 빠짐 · 블로그 '2020년 → 2023년'(checklist '중간 연도를 건너뛰지 않는가' 아니오)."""
+    Y = yearly(P['pkg'])
+    said = sorted(y for y in Y if re.search(rf'(?<!\d){y}년', '\n'.join(text_lines(P['body']))))
+    miss = [y for y in sorted(Y) if said and said[0] < y < said[-1] and y not in said]
+    return [f'해마다 흐름에서 {", ".join(f"{y}년" for y in miss)}이 빠짐({said[0]}~{said[-1]}년 사이) — 건너뛰지 말고 해마다 목록으로'] if miss else []
 
 
 HEARSAY = re.compile(r'일부\s*(자료|보도|기사|매체|전문가|분석)|일부에서는|알려져\s*있|전해졌|라는\s*(말|얘기|평가)이\s*있')
@@ -399,6 +457,7 @@ def pii(P): return [f'{n} 꼴: {m.group(0)}' for r, n in PII for m in r.finditer
 
 CHECKS = [('title_len', title_len), ('title_body', title_in_body), ('title_repeat', title_repeat), ('title_special', title_special),
           ('title_dup', title_dup), ('kw_stuff', kw_stuff), ('hidden', hidden), ('subhead', subheads), ('meta_lead', meta_lead), ('no_info', no_info), ('hearsay', hearsay),
+          ('fact_repeat', fact_repeat), ('closing_repeat', closing_repeat), ('year_gap', year_gap),
           ('register', register), ('table_text', table_text), ('img_text', img_text), ('img_reuse', img_reuse), ('source', source_line),
           ('tags', tags), ('cafe_tags', cafe_no_tags), ('template', self_dup), ('links', links), ('affiliate', affiliate),
           ('ai_notice', ai_notice), ('ai_leak', ai_leak), ('wrong', pii)]

@@ -113,55 +113,58 @@
 | 13 | 절차·비교·사례 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224305800678 | checklist.py | 자동 | 질의 요구 줄 | checklist 점수 기록 |
 | 14 | "모은 정보에는 ~이 없다" 같은 빈 약속·자료 얘기 | 둘 다 | 사장님 12/3 지시(사람이 읽고 걸리는 것: 깨진 약속·AI 티) · samdivstorm1205v2 손 읽기 12/3: "모은 정보에는 … 없으므로" 2곳 | elements.py:no_info | 자동 | 글쓴이가 모은 자료를 말하는 문장(모은 정보·자료에는 … 없) 정규식 | Self-Refine 지적 |
 | 15 | 이름 없는 2차 출처("일부 자료는", "알려져") | 둘 다 | 사장님 12/2 "사실·숫자는 공식 원문에서만" · samdivstorm1205v2 손 읽기 12/3: "일부 자료는 … 특별 배당으로 소개" | elements.py:hearsay | 자동 | 이름 없는 출처 말(일부 자료·일부 보도·알려져·전해) 정규식 | Self-Refine 지적 |
-| 16 | 합계·누계를 말하면 더한 값도 다 쓰기 | 둘 다 | 사장님 12/3 지시(깨진 약속) · samdivstorm1205v2 손 읽기 12/3: 1~3분기 누계 5,347원인데 2분기 374원이 본문에 없음 | checklist.py(요구 줄 → 점검 항목) | 자동 | 질의 요구 줄 | checklist 지적 → Self-Refine |
-| 17 | 첫 문단이 글 소개(메타 설명)로 끝나지 않기 | 둘 다 | arXiv 2503.05244 부록 C.6("An introduction or overview that does not truly complete the query is a failed response") · work/selfcheck.py SELF_TALK | elements.py:meta_lead · checklist.py | 자동 | C.6 채점 규칙 + SELF_TALK 말 목록 | checklist 지적 → Self-Refine |
-| 18 | 어미(문체) 일관 | 둘 다 | 사장님 12/3 지시("어미가 섞인 것") · 기억 owner: 카페 합쇼·해요 / 블로그 평어체 · work/selfcheck.py TARGET | elements.py:register | 자동 | 절마다 합쇼·해요·평어 비율이 우리 발행 글 절 비율 범위(실측)를 벗어나면 지적 | 발행 글이 쌓이면 범위가 바뀐다 |
-| 19 | 표 내용은 검색에 안 잡힘 → 글로도 | 둘 다 | https://help.naver.com/service/5593/contents/15520 · https://help.naver.com/service/5593/contents/15537 · https://help.naver.com/service/5622/contents/15278 | elements.py:table_text | 자동 | 표 안 숫자가 표 밖 글에도 있는지 | — |
-| 20 | 그림 정보를 글로도 쓰기 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224305800678 | elements.py:img_text · pack.images(img_text.json) | 자동 | 표지·그림 숫자가 본문에 있는지 | — |
-| 21 | 관련 없는·재사용 그림 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220754140850 | elements.py:img_reuse | 자동 | 지난 묶음 그림과 바이트 해시가 같으면 지적 | — |
-| 22 | 대표사진 | 둘 다 | https://help.naver.com/service/5593/contents/15524 · https://help.naver.com/service/5622/contents/15338 | pack.cover · gates 대표사진 정사각형 | 자동(기존) | — | — |
-| 23 | 캡션이 제목 반복 금지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220736004033 | — | 해당 없음 | 우리 묶음은 캡션을 달지 않는다(order.txt 꼴) | — |
-| 24 | 그림 대체텍스트(alt) | 둘 다 | https://searchadvisor.naver.com/guide/content-basic | — | 수동 | 서치어드바이저(웹 문서) 안내뿐, 스마트에디터 ONE·카페 도움말에 alt 입력 칸 안내 없음(조사 확인 범위) | — |
-| 25 | 출처·원문 표기 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://help.naver.com/service/5593/contents/15532 · https://help.naver.com/service/5622/contents/15251 | pack.write_pkg · blog.write_pkg · elements.py:source_line | 자동 | 출처는 이름으로(본문 맨 주소는 링크 카드 깨짐 — readcheck) | — |
-| 26 | 공식 출처 인용·숫자 원문 대조 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · 사장님 12/2 "숫자는 원문 출처 없으면 쓰지 않는다" | storm.official_for · verify.verify(SAFE·RARR) · pack.keep_checked | 자동(기존) | — | — |
-| 27 | 출처 없는 인과 주장 | 둘 다 | 사장님 12/3 지시 · SAFE(arXiv 2403.18802) rate | checklist.py:causal | 자동 | 인과 표지가 든 문장을 공식 원문만 지식으로 SAFE 판정 | checklist 지적 → Self-Refine |
-| 28 | 블로그 태그 30개 이하 | 블로그 | https://help.naver.com/service/5593/contents/15541 | blog.py:tags · elements.py:tags | 자동 | 30 그대로(naverpost도 [:30]) | — |
-| 29 | 태그가 글을 요약 | 블로그 | https://help.naver.com/service/5593/contents/15425 | blog.py:tags · elements.py:tags | 자동 | 태그 후보 중 본문에 있는 말만, 월 검색수(kwvol) 순 | kwvol 검색수가 바뀌면 고르는 태그도 바뀐다 |
-| 30 | 카페 태그 | 카페 | https://help.naver.com/service/5622/contents/12240 | elements.py:cafe_no_tags | 자동 | 입력 불가(2026-12-02 공지) → 태그 줄을 안 쓴다 | — |
-| 31 | 주제 일관성 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://searchadvisor.naver.com/guide/content-basic | aitell.scope_check · checklist.build_query | 자동(기존) | 배당·지수·부동산만(사장님 11/19) | — |
-| 32 | 블로그 카테고리 | 블로그 | https://help.naver.com/service/5593/contents/15233 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220760111725 | blog.py:category | 자동 | 지난 블로그 묶음 중 제목이 가까운 글의 카테고리 다수결 | — |
-| 33 | 카페 게시판 | 카페 | https://help.naver.com/service/5622/contents/15705 · https://help.naver.com/service/5622/contents/15683 | run.py --board | 자동(기존 인자) | — | — |
-| 34 | 카페 말머리·글 양식 | 카페 | https://help.naver.com/service/5622/contents/15706 | — | 해당 없음 | 우리 카페 게시판은 말머리·양식을 쓰지 않는다(order.txt 꼴) | — |
-| 35 | 공개·검색 허용 | 둘 다 | https://help.naver.com/service/5593/contents/15420 · https://help.naver.com/service/5622/contents/15212 | naverpost 전체공개 선택 | 자동(기존) | — | — |
-| 36 | 예약 발행·발행 시각 | 둘 다 | https://help.naver.com/service/5593/contents/15428 | research/slots.json · naverpost | 사장님 결정 | 빈도·시각은 사장님만(기억) | — |
-| 37 | 고정 간격·하루 상한(숫자 비공개) | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220760111725 · https://help.naver.com/service/5593/contents/20795 · https://help.naver.com/service/5622/contents/855 | naverpost DAY_CAP | 자동(기존) | 블로그 1·카페 6(사장님) | — |
-| 38 | 템플릿 대량 생산·자기 중복 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224335446939 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221570404745 | elements.py:self_dup | 자동 | 지난 같은 매체 묶음과 12자 조각 겹침 — 기준은 발행 글끼리 겹침 최댓값(실측) | — |
-| 39 | 충분한 길이 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=223367781299 · github.com/0x8905/naver-blog-automation nblog/gate.py(MIT) | checklist.py · pack.bench(경쟁 글 글자 수) | 자동 | 공식 숫자 없음 → 질의 요구 줄 + 경쟁 글 글자 수 비교(기존 bench) | checklist 점수 기록 |
-| 40 | 외부 링크 과다·같은 링크 반복·죽은 링크 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220748087250 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221849996116 | elements.py:links | 자동 | 같은 주소 2번 이상 지적, 주소마다 응답 확인 | — |
-| 41 | 그림 링크 고지 | 둘 다 | https://help.naver.com/service/5626/contents/22928 | — | 해당 없음 | 그림에 링크를 걸지 않는다 | — |
-| 42 | 협찬·제휴 고지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=222115575681 · https://help.naver.com/service/5626/contents/22928 · github.com/0x8905/naver-blog-automation nblog/gate.py(MIT) | elements.py:affiliate | 자동 | nblog "제휴 고지문구 없음" — 쿠팡 등 제휴 주소가 있으면 고지 줄 필수 | — |
-| 43 | 내돈내산 컴포넌트 | 블로그 | https://help.naver.com/service/5593/contents/22399 | — | 해당 없음 | 상품 후기 글이 아니다 | — |
-| 44 | 생성형 AI 사용 고지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=223367781299 · work/selfcheck.py 197행 | elements.py:ai_notice · pack.write_pkg · blog.write_pkg | 자동 | "생성형 AI를 활용했다면 해당 사실을 문서에 명시할 것을 권고" — 블로그 지난 고지 줄 꼴 | — |
-| 45 | AI 자기소개·허용 외 문자 | 둘 다 | github.com/0x8905/naver-blog-automation nblog/gate.py(MIT) | elements.py:ai_leak | 자동 | AI_LEAK·FOREIGN 정규식 그대로 | — |
-| 46 | 기계적으로 만든 티 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221570404745 | aitell.gate_pkg · checklist.py | 자동(기존) | — | aitell 점수 |
-| 47 | 블로그↔카페 같은 글 금지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221387860477 · https://help.naver.com/service/5593/contents/9564 · https://help.naver.com/service/5626/contents/11951 · 기억 blog-noindex 9/29 12자 조각 실측 0.00 | elements.py:cross_dup | 자동 | 12자 조각 겹침(출처·고지 줄 뺌), 발행 글 실측 0.00이 기준 | — |
-| 48 | 지난 글 갱신 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://help.naver.com/service/5626/contents/22929 | 카페: work/cafeedit.py(naverpost edit·editimg, 기존) · 블로그: 없음 | 수동 | 카페는 적용 코드(cafeedit.py — editor 통과 표시 edit-ok 뒤 --apply)가 있지만 갱신할 글 고르기·새 원고 만들기는 이 생성기에 안 이어졌고, 적용은 로그인 편집기라 이번 지시(로그인·발행 금지)로 시험 못 함. 블로그 글 고치기 코드는 없음 | — |
-| 49 | 틀린 정보·전화번호·개인정보 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224335446939 · https://help.naver.com/service/5626/contents/22928 | verify.verify · elements.py:pii | 자동 | 전화번호·주민번호 꼴 정규식 | — |
-| 50 | 투자 권유 아님 | 둘 다 | 사장님 지시 · work/disclaim.py | pack.DISCLAIM · editgate.disclaim_check | 자동(기존) | — | — |
-| 51 | 마무리(한눈에 정리·기준일·출처) | 둘 다 | work/research/samdiv1103·jamwon1001 지난 묶음 꼴 | pack.write_pkg · blog.write_pkg | 자동 | 공식 마무리 꼴은 없음 → 지난 묶음 꼴 | — |
-| 52 | 질의별 기준 5개 채점(글 잘 쓰기) | 둘 다 | arXiv 2503.05244 · github.com/X-PLUG/WritingBench(Apache-2.0) | checklist.py | 자동 | 부록 C.5 기준 만들기·C.6 채점 프롬프트 한국어판, 기준마다 따로 채점 후 평균 | checklist.json 점수 → optimize record extra |
-| 53 | 예/아니오 점검 항목 | 둘 다 | CheckEval arXiv 2611.04091 | checklist.py:items | 자동 | 기준을 긍정문 예/아니오 항목으로 쪼갠다(부정문은 불일치 5.6배) | 못 지킨 항목 → Self-Refine |
-| 54 | 개요 넓히기 | 둘 다 | arXiv 2501.09751 · github.com/zjunlp/OmniThink(MIT) | omnithink.py · run.py ②-2 · blog.py ② | 자동 | MindMap(GenConcept·ExtendConcept, depth 2) → PolishPageOutline | — |
-| 55 | 지적받은 곳 고치기 | 둘 다 | Self-Refine arXiv 2303.17651 | pack.refine · run.py ⑧ · blog.py | 자동 | — | 관문·checklist 지적 |
-| 56 | 성과 되먹임(카페 조회·댓글, 블로그 공감·댓글·색인) | 둘 다 | https://help.naver.com/service/5622/contents/21851 · https://help.naver.com/service/5622/contents/5064 · https://help.naver.com/service/5626/contents/22924 | feedback.py → optimize.record·decide · daily.py(매일 cycle, --slot 발행 뒤 optimize.link) | 자동 | 카페 ArticleListV2dot1(readCount·commentCount), 블로그 공개 post-list(sympathyCnt·commentCnt) | Thompson 배정·OPRO 새 지시문 |
-| 57 | 하루치 지휘(주제 → 카페판·블로그판 → 관문 → 발행) | 둘 다 | work/gen/daily.py 단계 표(12/3) · work/gen/topicfind/out/cafe_topics.json·blog_topics.json | daily.py:main(만들기·대기) · daily.py:slot_main(--slot 칸 발행·빈칸 메우기) | 자동 | topicfind argv를 run.py에 그대로, 칸 시각은 옛 firemap-write(-b) 지시문에서 옮긴 SLOTS, 발행은 naverpost.py 관문 그대로(강제 인자 없음), 메우기는 work/watchdog.py 순서 | 시간 예산 = 지난 기록의 한 편 최대 소요 |
-| 58 | 블로그 글별 조회수·검색 유입 | 블로그 | 기억 "조회수·유입경로는 공개 안 됨" | — | 수동 | 글별 조회·유입은 로그인한 통계 화면에만 있다(공개 API 없음), 로그인 금지 | — |
+| 16 | 같은 사실(숫자)을 여러 번 다시 말함 | 둘 다 | 순돌이 12/3 지시 "같은 사실을 2번 넘게 다시 말하면 걸리도록, 사실표 키나 숫자 단위로" · samdivstorm1205v2 손 읽기 12/3: 15.4% ×3 · 5,347원 누적 ×3 | elements.py:fact_repeat · pack.code_fix ③ | 자동 | 원·% 붙은 값을 문단 단위로 셈(한눈에 정리 뺌), 3문단부터 숫자를 잃지 않는 문장 지움 | Self-Refine 지적 |
+| 17 | 같은 맺음꼴 반복("~해 보세요"·"~하는 편이 좋아요") | 둘 다 | aitell.py 같은 문장 꼬리 두 어절 ×3(기존 기준) · samdivstorm1205v2 손 읽기 12/3: "확인해 보세요" ×3 | elements.py:closing_repeat · pack.code_fix ④ | 자동 | aitell 꼬리 두 어절 ×3에서 앞 어절은 끝 음절만 봄, 세 번째부터 숫자를 잃지 않는 문장 지움 | Self-Refine 지적 |
+| 18 | 해마다 흐름에서 사이 해 건너뜀 | 둘 다 | checklist 점검 "연도별 흐름에서 중간 연도를 건너뛰지 않는가" 12/3 아니오 · samdivstorm1205v2 손 읽기 12/3: 2019 빠짐 · 2020→2023 | elements.py:year_gap · pack.code_fix ② | 자동 | facts.txt 해마다 줄 기준, 건너뛰면 그 줄 값 그대로 목록 | Self-Refine 지적 |
+| 19 | 합계·누계를 말하면 더한 값도 다 쓰기 | 둘 다 | 사장님 12/3 지시(깨진 약속) · samdivstorm1205v2 손 읽기 12/3: 1~3분기 누계 5,347원인데 2분기 374원이 본문에 없음 | checklist.py(요구 줄 → 점검 항목) | 자동 | 질의 요구 줄 | checklist 지적 → Self-Refine |
+| 20 | 첫 문단이 글 소개(메타 설명)로 끝나지 않기 | 둘 다 | arXiv 2503.05244 부록 C.6("An introduction or overview that does not truly complete the query is a failed response") · work/selfcheck.py SELF_TALK | elements.py:meta_lead · checklist.py | 자동 | C.6 채점 규칙 + SELF_TALK 말 목록 | checklist 지적 → Self-Refine |
+| 21 | 어미(문체) 일관 | 둘 다 | 사장님 12/3 지시("어미가 섞인 것") · 기억 owner: 카페 합쇼·해요 / 블로그 평어체 · work/selfcheck.py TARGET | elements.py:register | 자동 | 절마다 합쇼·해요·평어 비율이 우리 발행 글 절 비율 범위(실측)를 벗어나면 지적 | 발행 글이 쌓이면 범위가 바뀐다 |
+| 22 | 표 내용은 검색에 안 잡힘 → 글로도 | 둘 다 | https://help.naver.com/service/5593/contents/15520 · https://help.naver.com/service/5593/contents/15537 · https://help.naver.com/service/5622/contents/15278 | elements.py:table_text | 자동 | 표 안 숫자가 표 밖 글에도 있는지 | — |
+| 23 | 그림 정보를 글로도 쓰기 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224305800678 | elements.py:img_text · pack.images(img_text.json) | 자동 | 표지·그림 숫자가 본문에 있는지 | — |
+| 24 | 관련 없는·재사용 그림 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220754140850 | elements.py:img_reuse | 자동 | 지난 묶음 그림과 바이트 해시가 같으면 지적 | — |
+| 25 | 대표사진 | 둘 다 | https://help.naver.com/service/5593/contents/15524 · https://help.naver.com/service/5622/contents/15338 | pack.cover · gates 대표사진 정사각형 | 자동(기존) | — | — |
+| 26 | 캡션이 제목 반복 금지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220736004033 | — | 해당 없음 | 우리 묶음은 캡션을 달지 않는다(order.txt 꼴) | — |
+| 27 | 그림 대체텍스트(alt) | 둘 다 | https://searchadvisor.naver.com/guide/content-basic | — | 수동 | 서치어드바이저(웹 문서) 안내뿐, 스마트에디터 ONE·카페 도움말에 alt 입력 칸 안내 없음(조사 확인 범위) | — |
+| 28 | 출처·원문 표기 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://help.naver.com/service/5593/contents/15532 · https://help.naver.com/service/5622/contents/15251 | pack.write_pkg · blog.write_pkg · elements.py:source_line | 자동 | 출처는 이름으로(본문 맨 주소는 링크 카드 깨짐 — readcheck) | — |
+| 29 | 공식 출처 인용·숫자 원문 대조 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · 사장님 12/2 "숫자는 원문 출처 없으면 쓰지 않는다" | storm.official_for · verify.verify(SAFE·RARR) · pack.keep_checked | 자동(기존) | — | — |
+| 30 | 출처 없는 인과 주장 | 둘 다 | 사장님 12/3 지시 · SAFE(arXiv 2403.18802) rate | checklist.py:causal | 자동 | 인과 표지가 든 문장을 공식 원문만 지식으로 SAFE 판정 | checklist 지적 → Self-Refine |
+| 31 | 블로그 태그 30개 이하 | 블로그 | https://help.naver.com/service/5593/contents/15541 | blog.py:tags · elements.py:tags | 자동 | 30 그대로(naverpost도 [:30]) | — |
+| 32 | 태그가 글을 요약 | 블로그 | https://help.naver.com/service/5593/contents/15425 | blog.py:tags · elements.py:tags | 자동 | 태그 후보 중 본문에 있는 말만, 월 검색수(kwvol) 순 | kwvol 검색수가 바뀌면 고르는 태그도 바뀐다 |
+| 33 | 카페 태그 | 카페 | https://help.naver.com/service/5622/contents/12240 | elements.py:cafe_no_tags | 자동 | 입력 불가(2026-12-02 공지) → 태그 줄을 안 쓴다 | — |
+| 34 | 주제 일관성 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://searchadvisor.naver.com/guide/content-basic | aitell.scope_check · checklist.build_query | 자동(기존) | 배당·지수·부동산만(사장님 11/19) | — |
+| 35 | 블로그 카테고리 | 블로그 | https://help.naver.com/service/5593/contents/15233 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220760111725 | blog.py:category | 자동 | 지난 블로그 묶음 중 제목이 가까운 글의 카테고리 다수결 | — |
+| 36 | 카페 게시판 | 카페 | https://help.naver.com/service/5622/contents/15705 · https://help.naver.com/service/5622/contents/15683 | run.py --board | 자동(기존 인자) | — | — |
+| 37 | 카페 말머리·글 양식 | 카페 | https://help.naver.com/service/5622/contents/15706 | — | 해당 없음 | 우리 카페 게시판은 말머리·양식을 쓰지 않는다(order.txt 꼴) | — |
+| 38 | 공개·검색 허용 | 둘 다 | https://help.naver.com/service/5593/contents/15420 · https://help.naver.com/service/5622/contents/15212 | naverpost 전체공개 선택 | 자동(기존) | — | — |
+| 39 | 예약 발행·발행 시각 | 둘 다 | https://help.naver.com/service/5593/contents/15428 | research/slots.json · naverpost | 사장님 결정 | 빈도·시각은 사장님만(기억) | — |
+| 40 | 고정 간격·하루 상한(숫자 비공개) | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220760111725 · https://help.naver.com/service/5593/contents/20795 · https://help.naver.com/service/5622/contents/855 | naverpost DAY_CAP | 자동(기존) | 블로그 1·카페 6(사장님) | — |
+| 41 | 템플릿 대량 생산·자기 중복 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224335446939 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221570404745 | elements.py:self_dup | 자동 | 지난 같은 매체 묶음과 12자 조각 겹침 — 기준은 발행 글끼리 겹침 최댓값(실측) | — |
+| 42 | 충분한 길이 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=223367781299 · github.com/0x8905/naver-blog-automation nblog/gate.py(MIT) | checklist.py · pack.bench(경쟁 글 글자 수) | 자동 | 공식 숫자 없음 → 질의 요구 줄 + 경쟁 글 글자 수 비교(기존 bench) | checklist 점수 기록 |
+| 43 | 외부 링크 과다·같은 링크 반복·죽은 링크 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=220748087250 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221849996116 | elements.py:links | 자동 | 같은 주소 2번 이상 지적, 주소마다 응답 확인 | — |
+| 44 | 그림 링크 고지 | 둘 다 | https://help.naver.com/service/5626/contents/22928 | — | 해당 없음 | 그림에 링크를 걸지 않는다 | — |
+| 45 | 협찬·제휴 고지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=222115575681 · https://help.naver.com/service/5626/contents/22928 · github.com/0x8905/naver-blog-automation nblog/gate.py(MIT) | elements.py:affiliate | 자동 | nblog "제휴 고지문구 없음" — 쿠팡 등 제휴 주소가 있으면 고지 줄 필수 | — |
+| 46 | 내돈내산 컴포넌트 | 블로그 | https://help.naver.com/service/5593/contents/22399 | — | 해당 없음 | 상품 후기 글이 아니다 | — |
+| 47 | 생성형 AI 사용 고지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=223367781299 · work/selfcheck.py 197행 | elements.py:ai_notice · pack.write_pkg · blog.write_pkg | 자동 | "생성형 AI를 활용했다면 해당 사실을 문서에 명시할 것을 권고" — 블로그 지난 고지 줄 꼴 | — |
+| 48 | AI 자기소개·허용 외 문자 | 둘 다 | github.com/0x8905/naver-blog-automation nblog/gate.py(MIT) | elements.py:ai_leak | 자동 | AI_LEAK·FOREIGN 정규식 그대로 | — |
+| 49 | 기계적으로 만든 티 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221570404745 | aitell.gate_pkg · checklist.py | 자동(기존) | — | aitell 점수 |
+| 50 | 블로그↔카페 같은 글 금지 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=221387860477 · https://help.naver.com/service/5593/contents/9564 · https://help.naver.com/service/5626/contents/11951 · 기억 blog-noindex 9/29 12자 조각 실측 0.00 | elements.py:cross_dup | 자동 | 12자 조각 겹침(출처·고지 줄 뺌), 발행 글 실측 0.00이 기준 | — |
+| 51 | 지난 글 갱신 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224296857688 · https://help.naver.com/service/5626/contents/22929 | 카페: work/cafeedit.py(naverpost edit·editimg, 기존) · 블로그: 없음 | 수동 | 카페는 적용 코드(cafeedit.py — editor 통과 표시 edit-ok 뒤 --apply)가 있지만 갱신할 글 고르기·새 원고 만들기는 이 생성기에 안 이어졌고, 적용은 로그인 편집기라 이번 지시(로그인·발행 금지)로 시험 못 함. 블로그 글 고치기 코드는 없음 | — |
+| 52 | 틀린 정보·전화번호·개인정보 | 둘 다 | https://m.blog.naver.com/PostView.naver?blogId=naver_search&logNo=224335446939 · https://help.naver.com/service/5626/contents/22928 | verify.verify · elements.py:pii | 자동 | 전화번호·주민번호 꼴 정규식 | — |
+| 53 | 투자 권유 아님 | 둘 다 | 사장님 지시 · work/disclaim.py | pack.DISCLAIM · editgate.disclaim_check | 자동(기존) | — | — |
+| 54 | 마무리(한눈에 정리·기준일·출처) | 둘 다 | work/research/samdiv1103·jamwon1001 지난 묶음 꼴 | pack.write_pkg · blog.write_pkg | 자동 | 공식 마무리 꼴은 없음 → 지난 묶음 꼴 | — |
+| 55 | 질의별 기준 5개 채점(글 잘 쓰기) | 둘 다 | arXiv 2503.05244 · github.com/X-PLUG/WritingBench(Apache-2.0) | checklist.py | 자동 | 부록 C.5 기준 만들기·C.6 채점 프롬프트 한국어판, 기준마다 따로 채점 후 평균 | checklist.json 점수 → optimize record extra |
+| 56 | 예/아니오 점검 항목 | 둘 다 | CheckEval arXiv 2611.04091 | checklist.py:items | 자동 | 기준을 긍정문 예/아니오 항목으로 쪼갠다(부정문은 불일치 5.6배) | 못 지킨 항목 → Self-Refine |
+| 57 | 개요 넓히기 | 둘 다 | arXiv 2501.09751 · github.com/zjunlp/OmniThink(MIT) | omnithink.py · run.py ②-2 · blog.py ② | 자동 | MindMap(GenConcept·ExtendConcept, depth 2) → PolishPageOutline | — |
+| 58 | 지적받은 곳 고치기 | 둘 다 | Self-Refine arXiv 2303.17651 | pack.refine · run.py ⑧ · blog.py | 자동 | — | 관문·checklist 지적 |
+| 59 | 성과 되먹임(카페 조회·댓글, 블로그 공감·댓글·색인) | 둘 다 | https://help.naver.com/service/5622/contents/21851 · https://help.naver.com/service/5622/contents/5064 · https://help.naver.com/service/5626/contents/22924 | feedback.py → optimize.record·decide · daily.py(매일 cycle, --slot 발행 뒤 optimize.link) | 자동 | 카페 ArticleListV2dot1(readCount·commentCount), 블로그 공개 post-list(sympathyCnt·commentCnt) | Thompson 배정·OPRO 새 지시문 |
+| 60 | 하루치 지휘(주제 → 카페판·블로그판 → 관문 → 발행) | 둘 다 | work/gen/daily.py 단계 표(12/3) · work/gen/topicfind/out/cafe_topics.json·blog_topics.json | daily.py:main(만들기·대기) · daily.py:slot_main(--slot 칸 발행·빈칸 메우기) | 자동 | topicfind argv를 run.py에 그대로, 칸 시각은 옛 firemap-write(-b) 지시문에서 옮긴 SLOTS, 발행은 naverpost.py 관문 그대로(강제 인자 없음), 메우기는 work/watchdog.py 순서 | 시간 예산 = 지난 기록의 한 편 최대 소요 |
+| 61 | 블로그 글별 조회수·검색 유입 | 블로그 | 기억 "조회수·유입경로는 공개 안 됨" | — | 수동 | 글별 조회·유입은 로그인한 통계 화면에만 있다(공개 API 없음), 로그인 금지 | — |
 
 ### 세는 법
 
-요소 58개 중 해당 없음·사장님 결정 5개를 빼면 53개가 남는다.
+요소 61개 중 해당 없음·사장님 결정 5개를 빼면 56개가 남는다.
 
-- **코드가 하는 것: 50개.** 자동·자동(기존)·자동(기존 인자)이다.
+- **코드가 하는 것: 53개.** 자동·자동(기존)·자동(기존 인자)이다.
 - **사람 손이 남는 것: 3개.** 아래 표와 같다.
 
 | 요소 | 남는 이유 |

@@ -1,6 +1,6 @@
 # 카페 대표 이미지(표지) 1080x1080 생성기 — visual-designer 2026-10-17
 #   py -3.12 work/cafecover.py <pkg> --topic "전세대출 이자/은행마다 다르다" --num "한 달 8만원 차이" \
-#        [--sub "2억 빌리면 · 8월 평균"] [--icon landmark|auto] [--label "금감원 9월 공시"] [--src "출처 한 줄"] [--bg auto|navy|light|yellow|blue] [--out 경로]
+#        [--sub "2억 빌리면 · 8월 평균"] [--icon landmark|auto] [--label "금감원 9월 공시"] [--src "출처 한 줄"] [--bg auto|navy|light|yellow|blue] [--out 경로] [--photo 글자 없는 사물 그림.png]
 #   py -3.12 work/cafecover.py --icons 전세        # 주제어로 쓸 만한 아이콘 이름 보기
 # 왜(벤치마크 10/16 research/growth/cafe-gap-1016.md):
 #   ① 표지 20장 모두 남색 바탕 글자뿐 — 주제 사물 그림 0/20, 100px 판에서 서로 구별 안 됨
@@ -163,7 +163,7 @@ def board(new_png, recent, out, new_name='새 표지'):
     return out
 
 
-def make(pkg, topic, num='', sub='', icon='auto', label='', src='', bg='auto', out=None, page=None):
+def make(pkg, topic, num='', sub='', icon='auto', label='', src='', bg='auto', out=None, page=None, photo=None):
     pkg = os.path.abspath(pkg) if pkg else None
     side = os.path.dirname(os.path.abspath(out)) if out else pkg   # --out을 주면 묶음에는 아무것도 쓰지 않는다(견본)
     out = os.path.abspath(out or os.path.join(pkg, 'img', '00.png'))
@@ -177,8 +177,12 @@ def make(pkg, topic, num='', sub='', icon='auto', label='', src='', bg='auto', o
     recent = recent_covers(10, exclude=pkg)
     if bg == 'auto': bg = pick_bg(recent)
     b, ink, acc, mut = PAL[bg]
+    # --photo: 주제 사물 그림으로 아이콘 대신 글자 없는 사물 그림(12/3 경쟁 글 대표 그림 비교 '못함' — "대비와 이미지로 시선", 경쟁 3장 모두 3D 사물 그림)
+    ico = (f'<img id="ico" src="{Path(os.path.abspath(photo)).as_uri()}" style="position:absolute;right:56px;bottom:96px;width:400px;height:400px;border-radius:44px">'
+           if photo else icon_svg(icon, acc, 300))
+    if photo: icon = 'photo:' + os.path.basename(photo)
     html = HTML % dict(f=FONTS, bg=b, ink=ink, acc=acc, mut=mut, label=esc(label), topic=esc(topic), num=esc(num), sub=esc(sub),
-                       src=esc(src).replace('<br>', '/'), icon=icon_svg(icon, acc, 300))
+                       src=esc(src).replace('<br>', '/'), icon=ico)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     hp = os.path.splitext(out)[0] + '_cover.html'
     open(hp, 'w', encoding='utf-8').write(html)
@@ -215,7 +219,7 @@ def make(pkg, topic, num='', sub='', icon='auto', label='', src='', bg='auto', o
     t100 = os.path.join(side, stem + 'cover_100.png'); im.resize((100, 100), Image.LANCZOS).save(t100)
     bp = board(out, recent, os.path.join(side, stem + 'cover_board.png'), '새: ' + (os.path.basename(os.path.dirname(pkg)) if pkg else os.path.basename(side)))
     meta = dict(made_at=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), by='work/cafecover.py', out=os.path.relpath(out, side),
-                topic=topic, num=num, sub=sub, label=label, src=src, icon=icon, icon_license=ICON_LICENSE, palette=bg,
+                topic=topic, num=num, sub=sub, label=label, src=src, icon=icon, icon_license=('생성 그림(글자 없음) — work/gen/cafe/pack.py illust' if photo else ICON_LICENSE), palette=bg,
                 topic_px=T['px'], num_px=N['px'] if N['txt'] else 0, sub_px=S['px'] if S['txt'] else 0,
                 board=[n for _, n, _ in recent])
     json.dump(meta, open(os.path.join(side, stem + 'cover_meta.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -235,7 +239,7 @@ if __name__ == '__main__':
     ap.add_argument('pkg', nargs='?')
     ap.add_argument('--topic', required=True); ap.add_argument('--num', default=''); ap.add_argument('--sub', default='')
     ap.add_argument('--icon', default='auto'); ap.add_argument('--label', default=''); ap.add_argument('--src', default='')
-    ap.add_argument('--bg', default='auto', choices=['auto'] + list(PAL)); ap.add_argument('--out')
+    ap.add_argument('--bg', default='auto', choices=['auto'] + list(PAL)); ap.add_argument('--out'); ap.add_argument('--photo')
     a = ap.parse_args()
     if not a.pkg and not a.out: ap.error('pkg 또는 --out')
-    make(a.pkg, a.topic, a.num, a.sub, a.icon, a.label, a.src, a.bg, a.out)
+    make(a.pkg, a.topic, a.num, a.sub, a.icon, a.label, a.src, a.bg, a.out, photo=a.photo)

@@ -78,18 +78,33 @@ def images(pkg, official, name):
     class _B:   # blogimg.bignum·table을 부를 때 글을 적어 두고 그대로 넘긴다
         bignum = staticmethod(lambda f, *a, **k: _rec(blogimg.bignum, f, *a, **k))
         table = staticmethod(lambda f, *a, **k: _rec(blogimg.table, f, *a, **k))
+        @staticmethod
+        def card(f, *a, **k):   # 카드 글(꼬리표·이름·숫자·막대 칸·보조 줄)도 img_text.json에
+            _rec(lambda *_a, **_k: None, f, *a, sub=[k.get('sub') or ''] + [f'{n} {x}' for n, _, x in k.get('parts', ())])
+            return card(f, *a, **k)
     if s and isinstance(next(iter(s.values())), tuple) and len(next(iter(s.values()))) >= 7:   # DART 배당 해마다
         ys = sorted(y for y in s if s[y][0] not in (None, '-'))
         y = ys[-1]; part = s[y][3] != '사업보고서'
         # 12/3 첫 시험: 경쟁 글 그림 비교에서 표·선 둘 다 '못함'(bench.md) → 첫 본문 그림은 결론 숫자 하나(blogimg.bignum, 9/29 학습)로
-        _B.bignum(os.path.join(pkg, 'img', '01.png'), f'{name} {y}년 1주 배당금' + (f'({s[y][6][5:7].lstrip("0")}월 말 기준일까지)' if part else ''),
-                       f'{s[y][0]}원', sub=f'{ys[0]}년 {s[ys[0]][0]}원', src='금융감독원 DART 정기보고서')
+        # 12/3 v2: 이 그림이 경쟁 그림보다 '못함' — "무엇을 합산한 금액인지 설명이 부족"(bench.md Gemini 판정) → 누적이면 분기 배당결정 값을 더한 꼴로 보인다
+        qs = [(re.search(r'(\d)분기', x['title'])[1], re.search(r'보통주 ([\d,]+)원', x['snippets'][0])[1]) for x in official.docs
+              if '배당결정' in x['title'] and f'{y}년' in x['title'] and re.search(r'(\d)분기', x['title']) and re.search(r'보통주 ([\d,]+)원', x['snippets'][0])]
+        add = sorted(dict(qs).items())
+        ok_sum = part and add and sum(int(v.replace(',', '')) for _, v in add) == int(str(s[y][0]).replace(',', ''))
+        # 12/3 v3: 흰 바탕 결론 숫자도 '못함'("어두운 배경과 동전 이미지", "큰 숫자만 보여 맥락이 덜 선명") → 어두운 카드 + 사물 그림 + 분기 값 막대(card)
+        last = next((x for x in official.docs if '배당결정' in x['title'] and add and f'{y}년 {add[-1][0]}분기' in x['title']), None)
+        pay = last and re.search(r'지급 예정일 \d{4}-\d{2}-\d{2}\((\d+월 \d+일)\)', ' '.join(last['snippets']))
+        _B.card(os.path.join(pkg, 'img', '01.png'), f'{y}년 {add[-1][0]}분기 배당' + (f' · 지급 예정일 {pay[1]}' if pay else '') if add else f'{y}년 배당',
+                f'{name} {y}년 ' + (f'{add[0][0]}~{add[-1][0]}분기 1주 배당금 합계' if ok_sum else '1주 배당금' + (f'({s[y][6][5:7].lstrip("0")}월 말 기준일까지)' if part else '')),
+                f'{s[y][0]}원', parts=[(f'{q}분기', int(v.replace(',', '')), f'{v}원') for q, v in add] if ok_sum else (),
+                sub=None if ok_sum else f'{ys[0]}년 {s[ys[0]][0]}원', src='금융감독원 DART 정기보고서 · 배당결정 공시', scene='coins_calendar')
         rows = [[f'{y}년' + ('' if s[y][3] == '사업보고서' else f'({s[y][6][5:7].lstrip("0")}월까지)'), f'{s[y][0]}원', (f'{s[y][1]}%' if s[y][1] not in (None, '-') else '-')] for y in ys]
         tax = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
         m = tax and re.search(r'1주 ([\d,]+)원 × 100주 = 세전 ([\d,]+)원 .*세금 합계 ([\d,]+)원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
         if m:   # 12/3 재실행: 연도별 표가 경쟁 그림보다 '못함'(단순 텍스트 표) → 둘째 그림도 결론 숫자 하나(100주 세후)
-            _B.bignum(os.path.join(pkg, 'img', '02.png'), f'마지막 배당 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
-                           sub=f'세전 {m[2]}원 − 세금 15.4% {m[3]}원', src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13')
+            _B.card(os.path.join(pkg, 'img', '02.png'), '100주 기준 · 세금 15.4%', f'마지막 배당 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
+                    parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'{m[3]}원')], sub=f'세전 {m[2]}원',
+                    src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13', scene='wallet_coins', wide=True)
             done = ['01.png', '02.png']; return done
         _B.table(os.path.join(pkg, 'img', '02.png'), f'{name} 보통주 1주당 현금배당금', ['연도', '1주 배당금', '연결 배당성향'], rows,
                       note='마지막 해는 보고서 기준일까지 누적', src='금융감독원 DART 정기보고서 「배당에 관한 사항」')
@@ -138,9 +153,19 @@ def series_images(pkg, official, rec, names):
     return out
 
 
-def cover(pkg, topic, num, sub, src):
+def cover_icon(pkg, topic, num, sub, src):
     r = subprocess.run([PY, os.path.join(WORK, 'cafecover.py'), pkg, '--topic', topic, '--num', num, '--sub', sub, '--src', src],
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+    return r.returncode, (r.stdout + r.stderr)[-600:]
+
+
+def cover(pkg, topic, num, sub, src):
+    ill = illust(scene_for(' '.join([topic, num, sub])))   # 12/3: 아이콘 표지가 경쟁 대표 그림보다 '못함'·최근 10장 옆 '구별 안 됨' → 사물 그림(없으면 아이콘 그대로)
+    if not ill: return cover_icon(pkg, topic, num, sub, src)
+    # 사물 그림이 크면 보조 줄 자리가 없다(주제어 96px 아래로 줄면 cafecover가 거부) → 보조 줄은 출처 줄로 옮긴다
+    r = subprocess.run([PY, os.path.join(WORK, 'cafecover.py'), pkg, '--topic', topic, '--num', num, '--sub', '', '--src', sub or src, '--photo', ill],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+    if r.returncode: return cover_icon(pkg, topic, num, sub, src)   # 그래도 거부하면 아이콘 표지로
     return r.returncode, (r.stdout + r.stderr)[-600:]
 
 
@@ -148,7 +173,8 @@ def cover_review(pkg):
     """cafecover.py 머리말: cover_100.png·cover_board.png를 보고 두 줄을 적는다 — 사람 대신 Gemini 그림 읽기(STORM 밖)."""
     p100, pb = os.path.join(pkg, 'cover_100.png'), os.path.join(pkg, 'cover_board.png')
     a = llm('첫 그림은 100px로 줄인 카페 글 표지입니다. 읽히는 글자를 그대로 한 줄로 적으세요. 하나도 안 읽히면 "안 읽힘"이라고만 쓰세요.', 'cover-100', [p100]).strip().split('\n')[0]
-    b = llm('그림은 왼쪽 첫 칸이 새 표지이고 나머지가 최근 표지 10장입니다. 새 표지가 바탕색·그림으로 나머지와 구별되면 무엇으로 구별되는지 한 줄로, '
+    # 12/3 v3: cafecover.board()는 새 표지를 맨 오른쪽(빨간 테두리)에 놓는데 '왼쪽 첫 칸이 새 표지'라고 물어 남의 표지를 판정했다 → 그림 배치대로 묻는다
+    b = llm('그림은 맨 오른쪽 빨간 테두리 칸이 새 표지이고 그 왼쪽이 최근 표지 10장입니다. 새 표지가 바탕색·그림으로 나머지와 구별되면 무엇으로 구별되는지 한 줄로, '
             '구별 안 되면 "구별 안 됨"이라고만 쓰세요.', 'cover-board', [pb]).strip().split('\n')[0]
     open(os.path.join(pkg, 'cover_review.md'), 'w', encoding='utf-8').write(
         f'# 표지 확인 {TODAY} (Gemini 그림 읽기 — work/gen/cafe/pack.py)\n100px 읽힘: {a}\n최근 10장 옆 구별: {b}\n')
@@ -339,3 +365,342 @@ def refine(pkg, feedback, official, medium='cafe'):
         if lost: print(f'   {f}: 고친 판이 원문 숫자 {sorted(lost)[:5]}를 잃어 되돌림'); continue
         if len(out) > 40 and out != t: open(p, 'w', encoding='utf-8').write(out + '\n'); n += 1
     return n
+
+
+# ───────── 코드로 고치기(12/3 순돌이 지시 "LLM에 말로 시켜도 안 고쳐진 건 코드로") ─────────
+# elements.py 검사(no_info·fact_repeat·closing_repeat·year_gap·cross_dup)가 잡는 것 가운데 글을 새로 짓지 않고 고칠 수 있는 것만:
+#   자료 얘기 머리말 떼기·문장 지우기 / 해마다 값은 사실표 줄 그대로 목록 / 같은 숫자·같은 맺음 세 번째부터 숫자를 잃지 않는(글 다른 곳에 다 있는) 문장만 지우기 /
+#   블로그가 카페와 겹치는 문장은 숫자 없으면 지우고, 숫자 있으면 한 문장만 다시 쓰게 해서(숫자 같고 겹침 0일 때만) 바꾼다.
+#   첫머리(c00·b00)와 '한눈에 정리'는 지우지 않는다(자료 얘기 줄만 예외).
+SENT = re.compile(r'(?<=[.!?])\s+')
+LIST_HEAD = ('#', '■', '|', '-', '·', '•', '*', '※', '출처')
+
+
+def _doc(pkg):
+    import elements as EL
+    D = []
+    for f in sorted(f for f in os.listdir(pkg) if re.match(r'[bc]\d\d\.txt$', f)):
+        t = open(os.path.join(pkg, f), encoding='utf-8').read().strip('\n')
+        lines = [l if (not l.strip() or l.lstrip().startswith(LIST_HEAD) or EL.is_meta_line(l)) else [s for s in SENT.split(l.strip()) if s.strip()]
+                 for l in t.split('\n')]
+        D.append({'f': f, 'summ': bool(re.match(r'(## |■ ?)한눈에 정리', t.strip())), 'lead': not D, 'lines': lines})
+    return D
+
+
+def _save(pkg, D):
+    for d in D:
+        ls = [(' '.join(x for x in l if x) if isinstance(l, list) else l) for l in d['lines']]
+        t = re.sub(r'\n{3,}', '\n\n', '\n'.join(l.rstrip() for l in ls if l is not None)).strip()
+        open(os.path.join(pkg, d['f']), 'w', encoding='utf-8').write(t + '\n')
+
+
+def _sents(D, body_only=True):
+    """(문서, 줄, 문장 번호, 문장, 문단 번호) — 문단은 빈 줄로 나눈다."""
+    pid = 0
+    for di, d in enumerate(D):
+        if body_only and d['summ']: continue
+        pid += 1
+        for li, l in enumerate(d['lines']):
+            if isinstance(l, str):
+                if not l.strip(): pid += 1
+                continue
+            for si, s in enumerate(l):
+                if s is not None: yield di, li, si, s, pid
+
+
+def _text(D, skip=None):
+    return '\n'.join((' '.join(s for j, s in enumerate(l) if s is not None and (di, li, j) != skip) if isinstance(l, list) else (l or ''))
+                     for di, d in enumerate(D) for li, l in enumerate(d['lines']))
+
+
+def _drop(D, di, li, si): D[di]['lines'][li][si] = None
+
+
+def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
+    import elements as EL
+    log = []
+    # ① 자료 얘기: 머리말("제공된 두 시점의 자료를 보면")만 떼고, 문장 전체가 자료 얘기면 지운다. '한눈에 정리' 줄도 본다.
+    D = _doc(pkg)
+    for d in D:
+        for li, l in enumerate(d['lines']):
+            if isinstance(l, str):
+                if l.lstrip().startswith(('-', '·')) and (EL.NO_INFO.search(l) or EL.DATA_TALK.search(l) or EL.HEARSAY.search(l)):
+                    d['lines'][li] = None; log.append('자료 얘기 줄 지움: ' + l.strip()[:50])
+                continue
+            for si, s in enumerate(l):
+                s2 = EL.DATA_CLAUSE.sub('', s)
+                if EL.NO_INFO.search(s2) or EL.DATA_TALK.search(s2) or EL.HEARSAY.search(s2): l[si] = None; log.append('자료 얘기 지움: ' + s[:50])
+                elif s2 != s: l[si] = s2; log.append('자료 머리말 뗌: ' + s[:40])
+    _save(pkg, D)
+    # ② 해마다 값: 사이 해를 건너뛰면 본문의 해마다 문장을 지우고 사실표 해마다 줄을 목록으로 둔다(값·말 모두 facts.txt 그대로)
+    Y = EL.yearly(pkg)
+    if EL.year_gap(EL.load(pkg)):
+        D = _doc(pkg); vals = {v.replace(',', '') for r in Y.values() for v in r if v}
+        hit, at, want = [], None, set()
+        for di, li, si, s, _ in list(_sents(D)):
+            if D[di]['lead']: continue
+            ys = {int(y) for y in re.findall(r'(?<!\d)(\d{4})년', s)}
+            toks = {t.rstrip('원%p').replace(',', '') for t in EL.fact_tokens(s)}
+            if ys and ys <= set(Y) and toks <= vals:
+                hit.append(s); _drop(D, di, li, si); at = at or (di, li, si)
+                if '배당성향' in s: want.add(1)
+                if re.search(r'수익률|시가배당률', s): want.add(2)
+        if at is None:   # 첫머리만 해를 말했으면 첫 본문 절 끝에 둔다
+            di = next(i for i, d in enumerate(D) if not d['lead'] and not d['summ']); at = (di, len(D[di]['lines']), 0)
+        if medium == 'blog':
+            rows = ['사업보고서 기준 해마다 보통주 1주당 배당금'] + [f'· {y}년 1주당 {r[0]}원' + (f', 연결 배당성향 {r[1]}%' if 1 in want and r[1] else '') +
+                                                       (f', 현금배당수익률 {r[2]}%' if 2 in want and r[2] else '') for y, r in sorted(Y.items())]
+        else:
+            rows = ['연도별 보통주 1주당 현금배당금(DART 사업보고서 기준)'] + [f'- {y}년 {r[0]}원' + (f' · 배당성향 {r[1]}%' if 1 in want and r[1] else '') +
+                                                             (f' · 배당수익률 {r[2]}%' if 2 in want and r[2] else '') for y, r in sorted(Y.items())]
+        di, li, si = at; L = D[di]['lines']   # 첫 해마다 문장 자리에 둔다 — 그 줄 앞 문장은 위, 뒤 문장은 아래로
+        if li < len(L) and isinstance(L[li], list): L[li:li + 1] = [L[li][:si], '', *rows, '', L[li][si:]]
+        else: L[li:li] = ['', *rows, '']
+        _save(pkg, D); log.append(f'해마다 목록 {len(Y)}줄로 바꿈(지운 문장 {len(hit)})')
+    # ③ 같은 숫자 세 번째 문단부터: 그 문장의 숫자가 글 다른 곳에 다 남아 있으면 지운다
+    D = _doc(pkg); seen = {}
+    for di, li, si, s, pid in list(_sents(D)):
+        toks = EL.fact_tokens(s)
+        third = [t for t in toks if pid not in seen.get(t, set()) and len(seen.get(t, set())) >= 2]
+        if third and not D[di]['lead'] and V._nums(s) <= V._nums(_text(D, (di, li, si))):
+            _drop(D, di, li, si); log.append(f'같은 숫자 {third[0]} 세 번째 지움: ' + s[:50])
+            L = D[di]['lines'][li]   # 남은 문장에 원·% 값이 하나도 없고 숫자도 다른 데 다 있으면 그 사실을 되풀이하던 문단 — 같이 지운다(12/3 '4분기 배당이 포함된 연간 확정액으로 보면 안 됩니다' 홀로 남음)
+            left = [(j, x) for j, x in enumerate(L) if x]
+            if left and not any(EL.fact_tokens(x) for _, x in left) and all(V._nums(x) <= V._nums(_text(D, (di, li, j))) for j, x in left):
+                for j, x in left: L[j] = None; log.append('그 문단 남은 문장도 지움: ' + x[:50])
+            continue
+        if third and not D[di]['lead']:   # 다른 숫자가 이 문장에만 있으면 지울 수 없다 → 되풀이한 값만 빼고 다시 쓰게 하고, 코드가 숫자를 맞춰 본다(12/3 v3 '4,601원을 기준으로 하면 100주 … 460,100원')
+            want = V._nums(s) - set().union(*(V._nums(x) for x in third))
+            for _ in range(3):
+                c = llm('\n'.join([f'아래 문장에서 {", ".join(third)}라는 값을 빼고 같은 뜻으로 한 문장만 다시 쓰세요(앞 문단에서 이미 말한 값이라 "이 배당금"처럼 가리키면 됩니다). '
+                                   '다른 숫자는 그대로 두고 새 숫자·새 사실은 넣지 마세요. 말투(-요/-습니다)도 그대로. 다시 쓴 문장만 내놓으세요.', '', '문장: ' + s]), 'fact-repeat').strip().strip('"').split('\n')[0].strip()
+                if c and V._nums(c) == want and not EL.fact_tokens(c) & set(third):
+                    D[di]['lines'][li][si] = c; log.append(f'같은 숫자 {third[0]} 빼고 다시 씀: ' + s[:40]); toks = EL.fact_tokens(c); break
+        for t in toks: seen.setdefault(t, set()).add(pid)
+    _save(pkg, D)
+    # ⑧ 출처 줄 되풀이: 끝 메타에 '출처:' 줄이 있는데 본문 절에도 '출처:' 줄이 또 있으면 본문 쪽을 지운다(12/3 v3 checklist '공식 출처와 계산 기준' 아니오 — 인용이 c02 끝 '출처:' 줄)
+    D = _doc(pkg)
+    if any(isinstance(l, str) and l.strip().startswith('출처:') for d in D if d['summ'] for l in d['lines']):
+        for d in D:
+            if d['summ']: continue
+            for li, l in enumerate(d['lines']):
+                if isinstance(l, str) and l.strip().startswith('출처:'): d['lines'][li] = None; log.append('본문 출처 줄 되풀이 지움: ' + l.strip()[:40])
+                elif isinstance(l, list) and len([x for x in l if x]) == 1 and next(x for x in l if x).strip().startswith('출처:'):
+                    l[:] = [None] * len(l); log.append('본문 출처 줄 되풀이 지움: ' + ''.join(x for x in l if x)[:40])
+        _save(pkg, D)
+    # ⑨ 사실표 밖 주장: 직전 checklist(WritingBench·CheckEval)가 '사실 제한' 문항에서 인용한 문장 중 숫자 없는 것은 지운다(Self-Refine 4회에도 '남은 주주환원 재원은 …' 등이 되살아남)
+    cj = os.path.join(pkg, 'checklist.json')
+    if os.path.exists(cj):
+        try: fails = json.load(open(cj, encoding='utf-8')).get('fail', [])
+        except Exception: fails = []
+        qs = [q for f in fails if f.startswith('[점검]') and '사실' in f.split('→')[0] for q in re.findall(r'"([^"]{8,})"', f)]
+        quoted = [x.strip() for q in qs for x in SENT.split(q) if len(x.strip()) >= 8]
+        if quoted:
+            D = _doc(pkg)
+            for di, li, si, s, _ in list(_sents(D)):
+                if D[di]['lead'] or re.search(r'\d', s): continue
+                if any(s.strip().rstrip('.') in x or x.rstrip('.') in s for x in quoted):
+                    _drop(D, di, li, si); log.append('사실표 밖 주장 지움(checklist 인용): ' + s[:50])
+            _save(pkg, D)
+    # ⑩ 한 문장 숫자 5개 이상(readcheck '숫자과다'와 같은 셈): 숫자는 그대로 두고 여러 문장으로 나누게 하고 코드가 숫자·셈을 맞춰 본다. 안 되면 쉼표마다 목록 줄로(readcheck "표로 빼거나 문장을 나눈다")
+    UNIT = re.compile(r'\d[\d,.]*\s*(?:%|원|만원|억원|배|명|건|년|월|일|%p)')
+    D = _doc(pkg)
+    for di, li, si, s, _ in list(_sents(D)):
+        if D[di]['lead'] or len(UNIT.findall(s)) < 5: continue
+        new = None
+        for _ in range(3):
+            c = llm('\n'.join(['아래 문장을 같은 뜻으로 2~3문장으로 나누세요. 한 문장에 숫자는 4개까지. 문장 끝맺음은 서로 다르게(-요와 -습니다를 섞어). 숫자는 하나도 빼거나 더하지 말고, 말투(-요/-습니다)는 그대로. 나눈 문장만 한 줄에 이어서 내놓으세요.', '', '문장: ' + s]),
+                    'num-split').strip().strip('"').split('\n')[0].strip()
+            parts = [x for x in SENT.split(c) if x.strip()]
+            if c and V._nums(c) == V._nums(s) and len(parts) > 1 and all(len(UNIT.findall(x)) < 5 for x in parts) and len({x.rstrip('.!? ')[-2:] for x in parts}) > 1: new = parts; break   # 나눈 문장 맺음이 다 같으면 readcheck 어미반복
+        if new: D[di]['lines'][li][si] = ' '.join(new); log.append('숫자 많은 문장 나눔: ' + s[:40])
+        elif s.count(', ') >= 2:
+            L = D[di]['lines']; row = L[li]
+            L[li:li + 1] = [row[:si], *['- ' + x.strip().rstrip('.') for x in s.split(', ')], [x for x in row[si + 1:]]]
+            log.append('숫자 많은 문장 목록으로: ' + s[:40]); _save(pkg, D); D = _doc(pkg); break
+    _save(pkg, D)
+    # ④ 같은 맺음 세 번째부터: 숫자 없는 문장만 지운다(숫자 든 문장은 Self-Refine 지적으로)
+    D = _doc(pkg); cnt = {}
+    for di, li, si, s, _ in list(_sents(D)):
+        k = EL.closing_key(s)
+        if not k: continue
+        if cnt.get(k, 0) >= 2 and not D[di]['lead'] and V._nums(s) <= V._nums(_text(D, (di, li, si))):
+            _drop(D, di, li, si); log.append(f'같은 맺음 ~{k} 세 번째 지움: ' + s[:50]); continue
+        cnt[k] = cnt.get(k, 0) + 1
+    _save(pkg, D)
+    # ⑤ 블로그↔카페 12자 조각 겹침(elements.cross_dup 기준 그대로)
+    if cafe_pkg and os.path.exists(os.path.join(cafe_pkg, 'order.txt')):
+        cs = EL.shingles(EL.load(cafe_pkg)['body'])
+        D = _doc(pkg)
+        for d in D:
+            for li, l in enumerate(d['lines']):
+                items = [(None, l)] if isinstance(l, str) else list(enumerate(l))
+                for si, s in items:
+                    if not s or not s.strip() or EL.is_meta_line(s) or not (EL.shingles(s) & cs): continue
+                    head = s.startswith('■')
+                    if not head and not re.search(r'\d', s) and not d['lead']:
+                        l[si] = None; log.append('카페와 겹친 문장 지움: ' + s[:50]); continue
+                    new = None
+                    for _ in range(3):
+                        c = llm('\n'.join(['아래 블로그 문장을 같은 뜻·같은 숫자로 평어체("-다") 한 문장으로 다시 쓰세요. 같은 카페 글과 12글자 넘게 이어서 겹치는 말이 없도록 낱말과 순서를 바꾸세요. '
+                                           '새 사실·새 숫자 금지. 다시 쓴 문장만 내놓으세요.' if not head else
+                                           '아래 블로그 소제목을 같은 뜻으로 다시 쓰세요. 같은 카페 글 소제목과 12글자 넘게 이어서 겹치지 않게. "■ "로 시작하는 한 줄만 내놓으세요.',
+                                           '', '문장: ' + s]), 'cross-dup').strip().strip('"').split('\n')[0].strip()
+                        if c and V._nums(c) == V._nums(s) and not (EL.shingles(c) & cs) and (not head or c.startswith('■')): new = c; break
+                    if new:
+                        if si is None: d['lines'][li] = new
+                        else: l[si] = new
+                        log.append(f'카페와 겹친 문장 다시 씀: {s[:30]} → {new[:30]}')
+                    elif not head and not d['lead'] and si is not None and V._nums(s) <= V._nums(_text(D, (D.index(d), li, si))):
+                        l[si] = None; log.append('카페와 겹친 문장(못 바꿈) 지움: ' + s[:50])
+        _save(pkg, D)
+    # ⑥ 그림 글 숫자가 본문에 없으면(elements.img_text — 네이버 검색 블로그 224296857688 '그림 정보를 글로도') 그 숫자가 든 공식 원문 줄의 조각만
+    #    그림 바로 앞 조각에 목록 한 줄로 둔다. 12/3 v2 카페: 그림 02 '세후 389,245원'·'세금 70,855원'이 본문에 없어 checklist가 끝까지 막았다.
+    itf, odf = os.path.join(pkg, 'img_text.json'), os.path.join(pkg, 'order.txt')
+    if official is not None and os.path.exists(itf) and os.path.exists(odf):
+        order = [l.strip() for l in open(odf, encoding='utf-8').read().splitlines()]
+        have = EL.nums(EL.load(pkg)['body']); D = _doc(pkg)
+        src = [l for x in official.docs for l in '\n'.join(x['snippets']).split('\n')]
+        for img, ts in json.load(open(itf, encoding='utf-8')).items():
+            miss = set().union(set(), *[EL.nums(t) for t in ts]) - have
+            if not miss or 'img/' + img not in order: continue
+            part = next((o for o in reversed(order[:order.index('img/' + img)]) if re.match(r'[bc]\d\d\.txt$', o)), None)
+            line = max(src, key=lambda l: len(EL.nums(l) & miss))
+            segs = [re.sub(r'\(파이어맵 계산\)', '', g).strip() for g in line.split(' · ') if EL.nums(g) & miss]
+            if not segs or not part: continue
+            m = re.search(r'× ([\d,]+주)', line)
+            row = ('· ' if medium == 'blog' else '- ') + (f'{m[1]} 기준 ' if m and m[1] not in ' '.join(segs) else '') + ' · '.join(segs)
+            d = next(x for x in D if x['f'] == part)
+            li = max(range(len(d['lines'])), key=lambda i: len(V._nums(' '.join(x for x in d['lines'][i] if x) if isinstance(d['lines'][i], list) else (d['lines'][i] or '')) & V._nums(line)))
+            d['lines'][li + 1:li + 1] = ['', row]; have |= EL.nums(row); log.append(f'그림 {img} 숫자 본문에 둠: {row}')
+        _save(pkg, D)
+    # ⑦ 블로그 태그는 본문에 있는 말만(elements.tags) — 위에서 문장을 지우거나 다시 써 본문에서 빠진 태그는 뺀다
+    if medium == 'blog' and os.path.exists(odf):
+        P_ = EL.load(pkg); b = re.sub(r'\s+', '', P_['body'])
+        keep = [t for t in P_['tags'] if re.sub(r'\s+', '', t) in b]
+        if keep and len(keep) < len(P_['tags']):
+            o = open(odf, encoding='utf-8').read()
+            open(odf, 'w', encoding='utf-8').write(re.sub(r'(?m)^태그\s*[:：].*$', '태그: ' + ', '.join(keep), o))
+            log.append(f'본문에서 빠진 태그 뺌: {sorted(set(P_["tags"]) - set(keep))}')
+    return log
+
+
+def restore(snap, pkg):
+    """가장 나았던 판으로 되돌림 — 폴더째 지우면(rmtree) 다른 프로세스가 폴더를 열고 있을 때 WinError 32로 죽고 안이 빈다(12/3 v3). 안의 것만 바꾼다."""
+    import shutil
+    for n in os.listdir(pkg):
+        q = os.path.join(pkg, n); shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
+    shutil.copytree(snap, pkg, dirs_exist_ok=True)
+
+# ───────── 결론 숫자 카드(어두운 바탕 + 주제 사물 그림) ─────────
+# 12/3 v2 재실행: 흰 바탕 결론 숫자 그림(blogimg.bignum)·표지가 경쟁 글 대표 그림 3장 모두에 '못함'(bench.md Gemini —
+#   "오른쪽은 어두운 배경과 동전 이미지로 배당 주제를 바로 보여 주고 핵심 금액도 강조", "대비와 이미지로 시선을 더 끈다").
+# 경쟁 그림 3장(bench_raw/cmp_0~2) 모두 '주제 사물 3D 그림 + 큰 숫자 글자' 꼴 → 그대로 따라 한다:
+#   사물 그림은 글자 없는 그림만 생성(숫자를 지어낼 틈이 없다), 숫자·글은 코드가 공식 원문 값으로 얹는다.
+# 그림 생성: Gemini 이미지 모델은 무료 한도 0(12/3 429 'limit: 0') → Codex 앱 image_generation(ChatGPT 구독, codexllm.py와 같은 실행 파일).
+# 색은 표지(cafecover.py 'navy' 판: 바탕 #0F1B3D · 글 #FFFFFF · 강조 #FFD43B · 보조 #A5B4D4) 그대로.
+NAVY, WHITE, YEL, PALE = (15, 27, 61), (255, 255, 255), (255, 212, 59), (165, 180, 212)
+ILL_DIR = os.path.join(HERE, 'cache', 'illust')   # 같은 장면은 다시 만들지 않는다(구독 한도)
+ILL_STYLE = (' Glossy 3D render illustration, objects centered and filling about 80% of the frame, soft studio light, vivid colors.'
+             ' Background: plain flat solid {bg}, completely uniform, no gradient, no floor, no shadow plane.'
+             ' Absolutely no text, no letters, no numbers, no currency symbols, no logos, no brand names anywhere.')
+ILL_SCENE = {   # 주제어 → 사물 장면(경쟁 그림에 실제로 나온 사물: 동전 더미·달력·지갑 — bench_raw/cmp_0~2)
+    'coins_calendar': 'Three stacks of shiny gold coins of increasing height with a small red spiral desk calendar (blank pages) behind them.',
+    'wallet_coins': 'An open brown leather wallet with gold coins spilling out of it next to a small white receipt paper with only grey lines.',
+    'coins_chart': 'Stacks of gold coins of increasing height from left to right with a simple rising arrow made of glass above them.',
+    'house_coins': 'A small white house model with a blue roof standing next to stacks of gold coins.',
+}
+
+
+CARD_PAL = {   # cafecover.py PAL과 같은 색(바탕, 글, 숫자, 보조) + 그림 바탕 말
+    'navy': (NAVY, WHITE, YEL, PALE, 'dark navy color #0F1B3D'),
+    'yellow': ((255, 212, 59), (15, 27, 61), (15, 27, 61), (63, 58, 30), 'bright yellow color #FFD43B'),
+}
+
+
+def illust(scene, bg='dark navy color #0F1B3D'):
+    """글자 없는 주제 사물 그림 PNG 경로(없으면 None — 부른 쪽이 그림 없이 그린다)."""
+    import glob as _g, hashlib, shutil
+    os.makedirs(ILL_DIR, exist_ok=True)
+    prompt = ILL_SCENE[scene] + ILL_STYLE.replace('{bg}', bg)
+    f = os.path.join(ILL_DIR, f"{scene}_{hashlib.md5(prompt.encode()).hexdigest()[:8]}.png")
+    if os.path.exists(f): return f
+    c = _g.glob(os.path.join(os.environ.get('LOCALAPPDATA', ''), 'OpenAI', 'Codex', 'bin', '*', 'codex.exe'))
+    if not c: return None
+    d = f[:-4] + '_work'; shutil.rmtree(d, True); os.makedirs(d)   # tempfile.mkdtemp 폴더는 3.12 ACL이 codex 샌드박스가 쓴 파일을 못 읽게 막는다(12/3 PermissionError)
+    try:
+        subprocess.run([max(c, key=os.path.getmtime), 'exec', '--skip-git-repo-check', '--sandbox', 'workspace-write', '--ephemeral', '-C', d, '-'],
+                       input='Use your image generation tool to create one square image and save it in the current directory as out.png. Image: ' + prompt,
+                       capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900, cwd=d)
+        if os.path.exists(os.path.join(d, 'out.png')): shutil.copy(os.path.join(d, 'out.png'), f); return f
+    except Exception as e:
+        print('  그림 생성 실패', type(e).__name__, str(e)[:200])
+    finally:
+        shutil.rmtree(d, True)
+    return None
+
+
+def scene_for(text):
+    if re.search(r'부동산|아파트|집값|전세|월세', text): return 'house_coins'
+    if re.search(r'세후|세금|실수령|입금', text): return 'wallet_coins'
+    if re.search(r'지수|ETF|S&P|나스닥|코스피|상승', text): return 'coins_chart'
+    return 'coins_calendar'
+
+
+def big(d, xy, s, font, fill, bg):
+    """큰 숫자: 그림자 + 테두리(경쟁 그림 3장 모두 숫자에 테두리·그림자 — bench_raw/cmp_0~2)."""
+    sh = tuple(max(0, c - 40) for c in bg); o = max(4, font.size // 28)
+    d.text((xy[0] + o, xy[1] + o), s, font=font, fill=sh, stroke_width=o, stroke_fill=sh)
+    d.text(xy, s, font=font, fill=fill, stroke_width=max(2, o // 2), stroke_fill=(255, 255, 255) if sum(bg) < 300 else (15, 27, 61))
+
+
+def card(path, tag, label, number, sub=None, parts=(), src=None, scene=None, wide=False, pal='navy', W=1080, H=720):
+    """어두운 바탕 결론 숫자 카드: 위 알약 꼬리표·이름, 가운데 큰 숫자(폭 전체), 아래 왼쪽 나눔 막대·보조 줄, 아래 오른쪽 주제 사물 그림."""
+    import blogimg
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    BGc, INKc, NUMc, SUBc, ill_bg = CARD_PAL[pal]
+    im = Image.new('RGB', (W, H), BGc); pad = 64
+    ill = illust(scene, ill_bg) if scene else None
+    d = ImageDraw.Draw(im); y = pad
+    tf = blogimg.F(30, True); tw = d.textlength(tag, font=tf)
+    d.rounded_rectangle((pad, y, pad + tw + 48, y + 60), radius=30, fill=NUMc if pal == 'navy' else INKc); d.text((pad + 24, y + 11), tag, font=tf, fill=BGc); y += 92
+    lf = blogimg.F(44, True)
+    for ln in blogimg.wrap(label, lf, W - pad * 2): d.text((pad, y), ln, font=lf, fill=INKc); y += 60
+    y += 10
+    # 큰 숫자: 경쟁 그림처럼 굵은 제목 글꼴(BlackHanSans — cafecover 표지와 같은 글꼴), 폭 전체
+    bh = os.path.join(WORK, 'video', 'public', 'fonts', 'BlackHanSans.ttf')
+    NF = (lambda s: ImageFont.truetype(bh, s)) if os.path.exists(bh) else (lambda s: blogimg.F(s, True))
+    size = 200
+    while size > 60 and d.textlength(number, font=NF(size)) > W - pad * 2: size -= 6
+    sz = int(H * 0.6); gx = W - sz - 16
+    if ill and wide:   # 숫자를 폭 전체로 크게 — 그림은 숫자 줄 아래 남는 칸에(12/3 02 '못함': "오른쪽이 큰 숫자로 시선")
+        ny = y + int(size * 1.12); sz = min(sz, H - ny - 6); gx = W - sz - 24
+        g = Image.open(ill).convert('RGB').resize((sz, sz))
+        m = Image.new('L', (sz, sz), 0); ImageDraw.Draw(m).ellipse((sz * 0.04, sz * 0.04, sz * 0.96, sz * 0.96), fill=255)
+        im.paste(g, (gx, H - sz - 6), m.filter(ImageFilter.GaussianBlur(sz // 14))); d = ImageDraw.Draw(im)
+        big(d, (pad, y), number, NF(size), NUMc, BGc); y = ny; tw_max = gx - pad - 8
+    elif ill:   # 이름 줄 아래 오른쪽 그림(가장자리를 바탕색으로 흐려 이음). 숫자·막대는 그림 왼쪽 칸에만 — 12/3 시험: 글이 그림에 닿으면 '핵심 금액이 지갑 그림과 겹쳐 읽기 어렵다'(Gemini)
+        g = Image.open(ill).convert('RGB').resize((sz, sz))
+        m = Image.new('L', (sz, sz), 0); ImageDraw.Draw(m).ellipse((sz * 0.04, sz * 0.04, sz * 0.96, sz * 0.96), fill=255)
+        im.paste(g, (gx, max(y - 10, H - sz - 30)), m.filter(ImageFilter.GaussianBlur(sz // 14)))
+        d = ImageDraw.Draw(im)
+    if not (ill and wide):
+        tw_max = (gx - pad - 8) if ill else W - pad * 2
+        while size > 60 and d.textlength(number, font=NF(size)) > tw_max: size -= 6
+        big(d, (pad, y), number, NF(size), NUMc, BGc); y += int(size * 1.12)
+    if parts:   # 값 비율대로 칸을 나눈 막대 + 칸 이름·값
+        tot = sum(v for _, v, _ in parts) or 1; x = pad; cols = [(120, 160, 240), PALE, YEL, (255, 140, 90)] if pal == 'navy' else [(29, 78, 216), (194, 65, 12), (15, 27, 61), (63, 58, 30)]
+        for i, (nm, v, txt) in enumerate(parts):
+            w = max(8, int(tw_max * v / tot)) if i < len(parts) - 1 else pad + tw_max - x
+            d.rectangle((x, y, x + w - 3, y + 30), fill=cols[i % len(cols)]); x += w
+        y += 46; sf = blogimg.F(30, True); x = pad
+        for i, (nm, _, txt) in enumerate(parts):   # 칸 이름·값은 한 덩어리로(줄을 넘길 때 값만 떨어지지 않게)
+            s = ('  ·  ' if i else '') + f'{nm} {txt}'
+            if x + d.textlength(s, font=sf) > pad + tw_max: x = pad; y += 42; s = s.lstrip(' ·')
+            d.text((x, y), s, font=sf, fill=INKc); x += d.textlength(s, font=sf)
+        y += 44
+    if sub:
+        sf = blogimg.F(30)
+        for ln in blogimg.wrap(sub, sf, tw_max): d.text((pad, y + 4), ln, font=sf, fill=SUBc); y += 42
+    if src: d.text((pad, H - 44), src, font=blogimg.F(20), fill=SUBc)
+    im.save(path); return path

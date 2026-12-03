@@ -60,11 +60,12 @@ def main():
     print('⑥ 묶음')
     body = vv['text']
     title_c, _ = P.ask_lines('\n'.join([f'주제: {a.topic}', '글:', body[:3000], '',
-                                        '네이버 카페 정보글 제목 후보 5개를 한 줄에 하나씩. 30자 이내, 물음표는 0~1개, 숫자는 글에 있는 값만. 과장·단정(무조건·반드시·확정) 금지.', TITLE_PROMISE + lead_v[:600]] + ([inst] if inst else [])), 'title', official)
+                                        '네이버 카페 정보글 제목 후보 5개를 한 줄에 하나씩. 30자 이내, 물음표는 0~1개, 숫자는 글에 있는 값만, 숫자는 한 제목에 하나까지("3분기"의 3도 숫자). 과장·단정(무조건·반드시·확정) 금지.', TITLE_PROMISE + lead_v[:600]] + ([inst] if inst else [])), 'title', official)
     # 12/3 첫 시험: '실수령'이 든 제목을 editgate.calc_check가 연봉 계산기 주제로 읽었다 → 배당 계산기 말고 다른 계산기 꼴은 거른다
     import editgate
     other = [pt for pt, ph in editgate.CALC if ph != 'dividend']
-    title = next((t.strip('"\' ') for t in title_c if len(t) <= 30 and not any(re.search(pt, t) for pt in other)), a.topic)
+    import readcheck   # 12/3 v2: '삼성전자 3분기 배당금 4,601원'(숫자 2개)이 readcheck 제목 규칙에 끝까지 걸렸다 — 후보를 고를 때 같은 함수로 거른다
+    title = next((t.strip('"\' ') for t in title_c if len(t) <= 30 and not any(re.search(pt, t) for pt in other) and not readcheck.title_check(t.strip('"\' '))), a.topic)
     summ, sdrop = P.ask_lines('\n'.join(['글:', body, '', '글 끝 "한눈에 정리" 4~6줄. 줄마다 한 가지, 글에 있는 사실만. ' + K.ADD_NUM]), 'summary', official, 6)
     summ = [l for l in summ if not (EL.NO_INFO.search(l) or EL.HEARSAY.search(l))]   # 12/3 v2: '한눈에 정리'는 Self-Refine이 건너뛰어 '모은 정보에 없습니다' 줄이 끝까지 남았다 — 같은 검사로 뺀다
     imgs = P.images(pkg, official, item.get('dart', ('', a.topic))[1])
@@ -75,6 +76,7 @@ def main():
     else:
         basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({d0['title'].split('(')[-1].rstrip(')') for d0 in official.docs}))
     P.write_pkg(pkg, title, lead_v, secs_v, summ, imgs, a.board, a.slot, (a.calc.format(item=a.item) if any(re.search(pt, title) for pt, ph in editgate.CALC if ph == 'dividend') else ''), src_line, basis)
+    print('   코드로 고치기', len(P.code_fix(pkg, 'cafe', official=official)), '곳')   # 자료 얘기·해마다 목록·같은 숫자/맺음 세 번째(pack.code_fix)
     # 표지: 주제어 = 주제 앞 두 낱말, 숫자 줄 = 마지막 해 1주 배당금(공식 원문 값)
     w = a.topic.split()
     num = (f"{max(s)}년 1주 {s[max(s)][0]}원" + ('' if str(s[max(s)][6]).endswith('12-31') else ' 누적') if item.get('dart') and s else '')
@@ -106,12 +108,13 @@ def main():
         fb = [str(b) for name, bad in res if name.startswith(('aitell', 'readcheck', 'checklist')) for b in bad]
         if not fb: break
         hits = aitell.score(aitell.pkg_text(pkg)[0])[1]; rnd_n[0] += 1
-        print(f'⑧ 고치기 {rnd + 1}회(Self-Refine) 지적 {len(fb) + len(hits)} · 고친 조각', P.refine(pkg, '\n'.join(fb + [str(h) for h in hits]), official))
+        print(f'⑧ 고치기 {rnd + 1}회(Self-Refine) 지적 {len(fb) + len(hits)} · 고친 조각', P.refine(pkg, '\n'.join(fb + [str(h) for h in hits]), official),
+              '· 코드로 고치기', len(P.code_fix(pkg, 'cafe', official=official)))
         res = gates_all()
         for name, bad in res: print(('   통과 ' if not bad else '   걸림 ') + name + ('' if not bad else ' — ' + ' / '.join(str(b)[:160] for b in bad)))
         if bad_n(res) < best[0]: best = (bad_n(res), res); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
     if bad_n(res) > best[0]:   # 고치다 나빠지면(12/3: AI 티 13.8 → 20.5) 가장 나았던 판으로 되돌린다 — 원문에 없는 장치
-        print('   가장 나았던 판으로 되돌림'); shutil.rmtree(pkg); shutil.copytree(snap, pkg); res = gates_all()
+        print('   가장 나았던 판으로 되돌림'); P.restore(snap, pkg); res = gates_all()
     if rnd_n[0]: CL.run(pkg, a.topic, official, scored=True)   # 고친 뒤 최종 글 점수(되먹임 extra checklist_mean)
     print(f'관문 {len(res)}개 중 걸림 {sum(1 for _, b in res if b)} · LLM 호출 {len(L.CALLS)} · claude 막힘: {L._DEAD[:1] or "없음"} · {round(time.time() - t0)}초')
     json.dump({'gates': res, 'calls': L.CALLS, 'arm': arm}, open(os.path.join(d, 'raw', 'run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

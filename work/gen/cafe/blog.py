@@ -125,7 +125,7 @@ def images(pkg, official, name):
             blogimg.bignum(os.path.join(pkg, 'img', '01.png'), lab, num, sub=sub, src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13')
             texts['01.png'] = [lab, num, sub]; done.append('01.png')
             # 12/3: 블로그는 사진 4장이 naverpost 관문(need=4) — 03 세금 계산 순서(계산 문서 값 그대로)
-            st = [(f'1주 {m[1]}원 × 100주', f'세전 {m[2]}원'), ('세금 15.4%(소득세 14% + 지방소득세 1.4%)', f'{m[3]}원'), ('세후', f'{m[4]}원')]
+            st = [(f'1주 {m[1]}원 × 100주', f'세전 {m[2]}원'), ('세금 15.4%(소득세 14% + 지방소득세는 소득세의 10%)', f'{m[3]}원'), ('세후', f'{m[4]}원')]
             blogimg.steps(os.path.join(pkg, 'img', '03.png'), '100주 배당 세금 계산 순서', st, src='소득세법 제129조 · 지방세법 제103조의13')
             texts['03.png'] = ['100주 배당 세금 계산 순서'] + [x for r in st for x in r]; done.append('03.png')
         if len(ys) >= 2:   # 02 해마다 1주 배당금 선 그래프(00 표와 같은 원문 값)
@@ -217,9 +217,10 @@ def main():
     print('⑥ 묶음')
     body = vv['text']
     tc, _ = P.ask_lines('\n'.join([f'주제: {a.topic}', '글:', body[:3000], '', '네이버 블로그 글 제목 후보 5개를 한 줄에 하나씩. 100자 이하(블로그 도움말 15514), '
-                                   '같은 낱말 두 번 쓰지 않기, 숫자는 글에 있는 값만, 과장·단정 금지, 장식 기호 금지.', '제목이 묻거나 약속하는 답(숫자·결론)은 아래 첫 문단에 이미 있는 것만 쓴다. 첫 문단:\n' + lead_v[:600]] + ([inst] if inst else [])), 'blog-title', official)
+                                   '같은 낱말 두 번 쓰지 않기, 숫자는 글에 있는 값만, 숫자는 한 제목에 하나까지("3분기"의 3도 숫자), 과장·단정 금지, 장식 기호 금지.', '제목이 묻거나 약속하는 답(숫자·결론)은 아래 첫 문단에 이미 있는 것만 쓴다. 첫 문단:\n' + lead_v[:600]] + ([inst] if inst else [])), 'blog-title', official)
     cafe_title = open(os.path.join(cafe_pkg, 'title.txt'), encoding='utf-8').read().strip() if os.path.exists(os.path.join(cafe_pkg, 'title.txt')) else ''
-    title = next((t.strip('"\' ') for t in tc if len(t) <= 100 and t.strip('"\' ') != cafe_title and not EL.DECOR.search(t)), a.topic)
+    import readcheck   # 12/3 v2: 제목 숫자 3개로 readcheck에 끝까지 걸렸다 — 고를 때 같은 함수로 거른다
+    title = next((t.strip('"\' ') for t in tc if len(t) <= 100 and t.strip('"\' ') != cafe_title and not EL.DECOR.search(t) and not readcheck.title_check(t.strip('"\' '))), a.topic)
     summ, _ = P.ask_lines('\n'.join(['글:', body, '', '글 끝 "한눈에 정리" 4~6줄. 줄마다 한 가지, 글에 있는 사실만, 평어체("-다"). ' + K.ADD_NUM]), 'blog-summary', official, 6)
     summ = [l for l in summ if not (EL.NO_INFO.search(l) or EL.HEARSAY.search(l))]   # 12/3 v2: '한눈에 정리'는 Self-Refine이 건너뛰어 '모은 정보에 없습니다' 줄이 끝까지 남았다 — 같은 검사로 뺀다
     name = item.get('dart', ('', a.topic))[1]
@@ -233,6 +234,7 @@ def main():
     tg, vol = tags(title, body)
     cat = category(title, a.topic, a.us)
     write_pkg(pkg, title, lead_v, secs_v, summ, imgs, cat, tg, src_line, basis)
+    print('   코드로 고치기', len(P.code_fix(pkg, 'blog', cafe_pkg, official)), '곳')   # pack.code_fix — 카페와 겹친 문장까지
     print('   제목', title, '· 카테고리', cat, '· 태그', len(tg))
     print('⑦ 관문(블로그) + checklist + 카페와 겹침')
     def show(res):
@@ -245,11 +247,11 @@ def main():
         fb = [str(x) for _, b in res for x in b]
         if not fb: break
         n_ref = rnd + 1
-        print(f'⑧ 고치기 {rnd + 1}회 지적 {len(fb)} · 고친 조각', P.refine(pkg, '\n'.join(fb), official, 'blog'))
+        print(f'⑧ 고치기 {rnd + 1}회 지적 {len(fb)} · 고친 조각', P.refine(pkg, '\n'.join(fb), official, 'blog'), '· 코드로 고치기', len(P.code_fix(pkg, 'blog', cafe_pkg, official)))
         res, cl = gates(pkg, cafe_pkg, a.topic, official); show(res)
         if bad(res) < best[0]: best = (bad(res), res); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
     if bad(res) > best[0]:
-        print('   가장 나았던 판으로 되돌림'); shutil.rmtree(pkg); shutil.copytree(snap, pkg); res, cl = gates(pkg, cafe_pkg, a.topic, official)
+        print('   가장 나았던 판으로 되돌림'); P.restore(snap, pkg); res, cl = gates(pkg, cafe_pkg, a.topic, official)
     if n_ref: cl = CL.run(pkg, a.topic, official, scored=True)   # 고친 뒤 최종 글 점수(되먹임 extra checklist_mean)
     print(f'걸림 {sum(1 for _, b in res if b)}/{len(res)} · WritingBench 평균 {cl["mean"]} · LLM 호출 {len(L.CALLS)} · {round(time.time() - t0)}초')
     json.dump({'gates': res, 'calls': L.CALLS, 'arm': arm}, open(os.path.join(d, 'raw', 'blog_run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

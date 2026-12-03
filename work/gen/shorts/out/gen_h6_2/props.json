@@ -1,164 +1,156 @@
 {
+ "mode": "cut",
  "fps": 30,
  "name": "gen_h6_2",
- "v": 1,
- "look": "live",
  "question": [
   "은마 숫자를 볼 때 걸리기",
   "쉬운 함정이 있어요"
  ],
- "hot": "",
- "answer": null,
  "base": "국토교통부 아파트 매매 실거래 상세(공공데이터포털 RTMSDataSvcAptTradeDev, 강남구 2025.10~2026.11, 2026-11-19·11-22 받음, 해제 거래 뺌)",
+ "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/h6_dsl1125.mp4",
  "scenes": [
   {
-   "kind": "ask",
-   "label": "",
-   "source": null,
-   "data": {},
    "lines": [
     {
      "n": 1,
      "text": "그럼 나는 무엇을 확인해야 할까요. 처지별로 나눠 볼게요.",
-     "audio": "audio/h-6/6e24846d2929085d.wav",
-     "frames": 99
-    }
-   ],
-   "frames": 99
-  },
-  {
-   "kind": "ask",
-   "label": "",
-   "source": null,
-   "data": {},
-   "lines": [
+     "frames": 99,
+     "src": [
+      380.633,
+      383.933
+     ],
+     "kind": "ask"
+    },
     {
      "n": 2,
      "text": "은마 숫자를 볼 때 걸리기 쉬운 함정이 있어요.",
-     "audio": "audio/h-6/37dffc67fa361840.wav",
-     "frames": 71
-    }
-   ],
-   "frames": 71
-  },
-  {
-   "kind": "pic",
-   "label": "",
-   "source": null,
-   "data": {},
-   "lines": [
+     "frames": 71,
+     "src": [
+      470.533,
+      472.9
+     ],
+     "kind": "ask"
+    },
     {
      "n": 3,
      "text": "비싼 한 건과 싼 한 건을 붙이는 것. 어느 날, 어느 층을 고르느냐에 따라 4억이 안 되던 차이가 10억으로 보입니다.",
-     "audio": "audio/h-6/fd703197507648f2.wav",
-     "frames": 190
-    }
-   ],
-   "frames": 190
-  },
-  {
-   "kind": "pic",
-   "label": "",
-   "source": null,
-   "data": {},
-   "lines": [
+     "frames": 190,
+     "src": [
+      472.9,
+      479.233
+     ],
+     "kind": "pic"
+    },
     {
      "n": 4,
      "text": "이번 달 거래 숫자를 다 들어온 숫자로 읽는 것.",
-     "audio": "audio/h-6/22dcc9e4fcd1f1c9.wav",
-     "frames": 81
-    }
-   ],
-   "frames": 81
-  },
-  {
-   "kind": "pic",
-   "label": "",
-   "source": null,
-   "data": {},
-   "lines": [
+     "frames": 81,
+     "src": [
+      479.233,
+      481.933
+     ],
+     "kind": "pic"
+    },
     {
      "n": 5,
      "text": "재초환 평균을 내 몫으로 읽는 것.",
-     "audio": "audio/h-6/60d1bbef4fe4ae77.wav",
-     "frames": 61
-    }
-   ],
-   "frames": 61
-  },
-  {
-   "kind": "pic",
-   "label": "",
-   "source": null,
-   "data": {},
-   "lines": [
+     "frames": 61,
+     "src": [
+      481.933,
+      483.967
+     ],
+     "kind": "pic"
+    },
     {
      "n": 6,
      "text": "그리고 매물 수를 팔린 건수처럼 읽는 것이요.",
-     "audio": "audio/h-6/03aafee97e4a1fd8.wav",
-     "frames": 107
-    }
-   ],
-   "frames": 107
-  },
-  {
-   "kind": "broll",
-   "label": "",
-   "source": null,
-   "data": {},
-   "lines": [
+     "frames": 107,
+     "src": [
+      483.967,
+      487.533
+     ],
+     "kind": "pic"
+    },
     {
      "n": 7,
      "text": "직접 보시는 방법은 간단해요.",
-     "audio": "audio/h-6/fc731e9883ddb31a.wav",
-     "frames": 58
-    }
-   ],
-   "frames": 58
-  },
-  {
-   "kind": "pic",
-   "label": "",
-   "source": null,
-   "data": {},
-   "lines": [
+     "frames": 58,
+     "src": [
+      487.533,
+      489.467
+     ],
+     "kind": "broll"
+    },
     {
      "n": 8,
      "text": "국토교통부 실거래가 공개시스템에서 은마, 같은 면적, 지난 1년을 고르세요.",
-     "audio": "audio/h-6/1f81c61510dbe36e.wav",
-     "frames": 147
+     "frames": 147,
+     "src": [
+      489.467,
+      494.367
+     ],
+     "kind": "pic"
     },
     {
      "n": 9,
      "text": "해제라고 적힌 거래는 빼시고요.",
-     "audio": "audio/h-6/1e3e410ad48a6d19.wav",
-     "frames": 52
+     "frames": 52,
+     "src": [
+      494.367,
+      496.1
+     ],
+     "kind": "pic"
     },
     {
      "n": 10,
      "text": "인가가 난 7월 앞뒤로 나눠 가운데 값을 적으면, 오늘 숫자를 다시 세실 수 있습니다.",
-     "audio": "audio/h-6/662f0c3c2aa19897.wav",
-     "frames": 138
+     "frames": 138,
+     "src": [
+      496.1,
+      500.7
+     ],
+     "kind": "pic"
+    },
+    {
+     "n": 11,
+     "text": "지난 실거래는 지난 일을 말해 줄 뿐이고, 재초환 평균은 내 몫을 말해 주지 않습니다.",
+     "frames": 143,
+     "src": [
+      500.7,
+      505.467
+     ],
+     "kind": "ask"
+    },
+    {
+     "n": 12,
+     "text": "설명란에 링크한 파이어맵 카페 글에 76건 표를 올려 뒀어요.",
+     "frames": 128,
+     "src": [
+      505.467,
+      509.733
+     ],
+     "kind": "pic"
+    },
+    {
+     "n": 13,
+     "text": "거기서 내 평형 줄만 찾아 가운데 값을 한 번 세 보세요.",
+     "frames": 85,
+     "src": [
+      509.733,
+      512.567
+     ],
+     "kind": "pic"
     }
    ],
-   "frames": 373
+   "frames": 1396
   }
  ],
- "bg": [
-  {
-   "src": "bg/gen/cut/29303349_0.0_r99.mp4",
-   "from": 0,
-   "frames": 99,
-   "start": 0
-  },
-  {
-   "src": "bg/gen/cut/8103672_0.0_r941.mp4",
-   "from": 99,
-   "frames": 941,
-   "start": 0
-  }
- ],
- "credits": "MART  PRODUCTION · 성창 남 (Pexels License)",
+ "bg": {
+  "src": "bg/gen/cut/8103672_0.0_r1396.mp4",
+  "stock": "bg/h6/stock/8103672.mp4",
+  "license": "Pexels 8103672 무료(MART  PRODUCTION)"
+ },
+ "credits": "MART  PRODUCTION (Pexels License)",
  "gen": {
   "from_ep": "H-6",
   "highlight": {
@@ -171,46 +163,40 @@
   },
   "bg_rejected": [
    {
-    "src": "bg/h6/stock/30975009.mp4",
+    "src": "bg/h6/stock/29303349.mp4",
     "hits": [
      {
-      "t": 0.0,
+      "t": 34.0,
       "box": [
-       425,
-       1408,
-       508,
-       1436
+       28,
+       1400,
+       71,
+       1420
       ],
       "why": [
-       "아래 672px(채널 이름·제목·구독) 안"
-      ]
-     },
-     {
-      "t": 8.0,
-      "box": [
-       435,
-       1411,
-       473,
-       1431
-      ],
-      "why": [
-       "아래 672px(채널 이름·제목·구독) 안"
-      ]
-     },
-     {
-      "t": 18.0,
-      "box": [
-       398,
-       1415,
-       425,
-       1427
-      ],
-      "why": [
-       "아래 672px(채널 이름·제목·구독) 안"
+       "아래 672px(채널 이름·제목·구독) 안",
+       "왼쪽 48px 안"
       ]
      }
     ]
    }
   ]
+ },
+ "layout": {
+  "crop": [
+   522,
+   928,
+   699,
+   0
+  ],
+  "fg": [
+   0,
+   0,
+   1080,
+   1920
+  ],
+  "bg": "none",
+  "face_cx": "no_cascade",
+  "name": "fill"
  }
 }

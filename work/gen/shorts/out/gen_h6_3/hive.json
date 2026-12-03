@@ -628,5 +628,107 @@
  "pair": [
   69,
   83
- ]
+ ],
+ "tries": {
+  "69-83": {
+   "prune": {
+    "judged": [
+     {
+      "scene_id": 69,
+      "thought": "First line must be kept.",
+      "delete": false
+     },
+     {
+      "scene_id": 70,
+      "thought": "Keep to introduce the topic of additional costs.",
+      "delete": false
+     },
+     {
+      "scene_id": 71,
+      "thought": "Keep to explain what the contribution fee is.",
+      "delete": false
+     },
+     {
+      "scene_id": 72,
+      "thought": "Delete as it provides overly detailed and meandering numbers for a short-form video.",
+      "delete": true
+     },
+     {
+      "scene_id": 73,
+      "thought": "Delete as it continues the detailed specific numbers unnecessary for the main narrative.",
+      "delete": true
+     },
+     {
+      "scene_id": 74,
+      "thought": "Delete as it's part of the excluded detailed reporting numbers.",
+      "delete": true
+     },
+     {
+      "scene_id": 75,
+      "thought": "Delete as it's a disclaimer about unverified documents that slows down the short.",
+      "delete": true
+     },
+     {
+      "scene_id": 76,
+      "thought": "Delete as it is minor detail regarding why costs rose before transitioning to the highlight section.",
+      "delete": true
+     },
+     {
+      "scene_id": 77,
+      "thought": "Delete to streamline the transition to the main highlight points.",
+      "delete": true
+     },
+     {
+      "scene_id": 78,
+      "thought": "Highlight line, cannot be deleted.",
+      "delete": false
+     },
+     {
+      "scene_id": 79,
+      "thought": "Highlight line, cannot be deleted.",
+      "delete": false
+     },
+     {
+      "scene_id": 80,
+      "thought": "Highlight line, cannot be deleted.",
+      "delete": false
+     },
+     {
+      "scene_id": 81,
+      "thought": "Highlight line, cannot be deleted.",
+      "delete": false
+     },
+     {
+      "scene_id": 82,
+      "thought": "Highlight line, cannot be deleted.",
+      "delete": false
+     },
+     {
+      "scene_id": 83,
+      "thought": "Last line must be kept.",
+      "delete": false
+     }
+    ],
+    "deleted": [
+     72,
+     73,
+     74,
+     75,
+     76,
+     77
+    ]
+   },
+   "end_ok": true,
+   "end": {
+    "judged": [
+     {
+      "scene_id": 83,
+      "thought": "예정액 통지에 이어 조합원 평균 부담액을 제시해 핵심 정보를 마무리하며, 중립적으로 끝납니다.",
+      "ending": true,
+      "follows_previous": true
+     }
+    ]
+   }
+  }
+ }
 }

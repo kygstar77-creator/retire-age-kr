@@ -444,157 +444,127 @@
   "judged": [
    {
     "scene_id": 107,
-    "thought": "Keep the first line per rules.",
+    "thought": "첫 줄이므로 유지합니다. 다음 내용의 안내 역할도 합니다.",
     "delete": false
    },
    {
     "scene_id": 108,
-    "thought": "Not essential for the core takeaway of the short.",
+    "thought": "보유 조합원 대상 감면 설명은 뒤의 핵심 숫자 함정과 확인 방법에서 벗어나는 세부 조언입니다.",
     "delete": true
    },
    {
     "scene_id": 109,
-    "thought": "Detailed tax reduction rules can be removed.",
+    "thought": "감면 조건의 세부 설명으로, 핵심 흐름에 필요하지 않습니다.",
     "delete": true
    },
    {
     "scene_id": 110,
-    "thought": "Detailed percentages are not needed for a tight short.",
+    "thought": "감면율의 구체 예시는 핵심 흐름에 필요하지 않습니다.",
     "delete": true
    },
    {
     "scene_id": 111,
-    "thought": "Specific numbers slow down the pace.",
+    "thought": "감면 후 예상액 예시는 평균을 개인 몫으로 오해하지 말라는 뒤의 요점과 중복될 수 있습니다.",
     "delete": true
    },
    {
     "scene_id": 112,
-    "thought": "Minor explanation of numbers.",
+    "thought": "숫자를 개인 부담액으로 단정하지 말라는 주의는 뒤의 하이라이트에서 다룹니다.",
     "delete": true
    },
    {
     "scene_id": 113,
-    "thought": "Extra details on tax reduction.",
+    "thought": "보유 기간별 감면 예시는 핵심 흐름에 필요하지 않은 세부 정보입니다.",
     "delete": true
    },
    {
     "scene_id": 114,
-    "thought": "Conditional rules are too granular.",
+    "thought": "감면 제외 조건의 세부 설명은 핵심 흐름에 필요하지 않습니다.",
     "delete": true
    },
    {
     "scene_id": 115,
-    "thought": "Secondary question, unnecessary.",
+    "thought": "보유 기간 산정 시점에 관한 곁가지 질문입니다.",
     "delete": true
    },
    {
     "scene_id": 116,
-    "thought": "Answer to secondary question.",
+    "thought": "보유 기간 산정 규칙의 세부 설명은 핵심 흐름에 필요하지 않습니다.",
     "delete": true
    },
    {
     "scene_id": 117,
-    "thought": "Viewer comment reference, can be cut.",
+    "thought": "댓글 언급과 납부 유예 설명으로 넘어가는 연결부는 핵심 흐름에 필요하지 않습니다.",
     "delete": true
    },
    {
     "scene_id": 118,
-    "thought": "Exception rule detail.",
+    "thought": "고령 조합원의 납부 유예 조건은 별도의 세부 조언입니다.",
     "delete": true
    },
    {
     "scene_id": 119,
-    "thought": "Tangential info.",
+    "thought": "분담금 유예 관련 부연은 핵심 숫자 확인 흐름에서 벗어납니다.",
     "delete": true
    },
    {
     "scene_id": 120,
-    "thought": "Subscription period details.",
+    "thought": "분양신청 기간의 법정 기한은 핵심 흐름에 필요하지 않은 절차 정보입니다.",
     "delete": true
    },
    {
     "scene_id": 121,
-    "thought": "News report details.",
+    "thought": "은마의 향후 분양신청 계획은 핵심 흐름에 필요하지 않은 절차 정보입니다.",
     "delete": true
    },
    {
     "scene_id": 122,
-    "thought": "Cash settlement details.",
+    "thought": "현금청산 절차는 핵심 숫자 확인 흐름에서 벗어납니다.",
     "delete": true
    },
    {
     "scene_id": 123,
-    "thought": "Compensation process details.",
+    "thought": "보상 협의와 법원 절차의 세부 설명은 핵심 흐름에 필요하지 않습니다.",
     "delete": true
    },
    {
     "scene_id": 124,
-    "thought": "Advice for sellers is not the main focus.",
+    "thought": "매도자를 위한 거래 확인 조언은 뒤의 실거래 확인 방법과 겹칩니다.",
     "delete": true
    },
    {
     "scene_id": 125,
-    "thought": "Transition for buyers.",
+    "thought": "매수자 조언으로 화제를 돌리는 연결 문장입니다.",
     "delete": true
    },
    {
     "scene_id": 126,
-    "thought": "Complex buyer qualification rule.",
+    "thought": "매수자 자격 제한에 관한 별도 법률 조언은 핵심 흐름에 필요하지 않습니다.",
     "delete": true
    },
    {
     "scene_id": 127,
-    "thought": "Action advice for buyers.",
+    "thought": "예외 여부를 확인하라는 부연은 핵심 숫자 확인 흐름에서 벗어납니다.",
     "delete": true
    },
    {
     "scene_id": 128,
-    "thought": "Lease advice, unnecessary.",
+    "thought": "전세 계약 조언은 핵심 숫자 확인 흐름에서 벗어납니다.",
     "delete": true
    },
    {
-    "scene_id": 129,
-    "thought": "Highlight line, must keep.",
+    "scene_id": 138,
+    "thought": "앞서 제시한 거래 숫자와 재초환 평균의 주의점을 간결하게 요약합니다.",
     "delete": false
    },
    {
-    "scene_id": 130,
-    "thought": "Highlight line, must keep.",
+    "scene_id": 139,
+    "thought": "자료가 있는 곳을 안내해 뒤의 확인 방법과 연결합니다.",
     "delete": false
    },
    {
-    "scene_id": 131,
-    "thought": "Highlight line, must keep.",
-    "delete": false
-   },
-   {
-    "scene_id": 132,
-    "thought": "Highlight line, must keep.",
-    "delete": false
-   },
-   {
-    "scene_id": 133,
-    "thought": "Highlight line, must keep.",
-    "delete": false
-   },
-   {
-    "scene_id": 134,
-    "thought": "Highlight line, must keep.",
-    "delete": false
-   },
-   {
-    "scene_id": 135,
-    "thought": "Highlight line, must keep.",
-    "delete": false
-   },
-   {
-    "scene_id": 136,
-    "thought": "Highlight line, must keep.",
-    "delete": false
-   },
-   {
-    "scene_id": 137,
-    "thought": "Keep the last line per rules.",
+    "scene_id": 140,
+    "thought": "마지막 줄이므로 유지합니다. 시청자가 자료를 확인하도록 안내합니다.",
     "delete": false
    }
   ],
@@ -624,6 +594,754 @@
  },
  "pair": [
   107,
-  137
- ]
+  140
+ ],
+ "tries": {
+  "107-137": {
+   "prune": {
+    "judged": [
+     {
+      "scene_id": 107,
+      "thought": "Keep the first line per rules.",
+      "delete": false
+     },
+     {
+      "scene_id": 108,
+      "thought": "Not essential for the core takeaway of the short.",
+      "delete": true
+     },
+     {
+      "scene_id": 109,
+      "thought": "Detailed tax reduction rules can be removed.",
+      "delete": true
+     },
+     {
+      "scene_id": 110,
+      "thought": "Detailed percentages are not needed for a tight short.",
+      "delete": true
+     },
+     {
+      "scene_id": 111,
+      "thought": "Specific numbers slow down the pace.",
+      "delete": true
+     },
+     {
+      "scene_id": 112,
+      "thought": "Minor explanation of numbers.",
+      "delete": true
+     },
+     {
+      "scene_id": 113,
+      "thought": "Extra details on tax reduction.",
+      "delete": true
+     },
+     {
+      "scene_id": 114,
+      "thought": "Conditional rules are too granular.",
+      "delete": true
+     },
+     {
+      "scene_id": 115,
+      "thought": "Secondary question, unnecessary.",
+      "delete": true
+     },
+     {
+      "scene_id": 116,
+      "thought": "Answer to secondary question.",
+      "delete": true
+     },
+     {
+      "scene_id": 117,
+      "thought": "Viewer comment reference, can be cut.",
+      "delete": true
+     },
+     {
+      "scene_id": 118,
+      "thought": "Exception rule detail.",
+      "delete": true
+     },
+     {
+      "scene_id": 119,
+      "thought": "Tangential info.",
+      "delete": true
+     },
+     {
+      "scene_id": 120,
+      "thought": "Subscription period details.",
+      "delete": true
+     },
+     {
+      "scene_id": 121,
+      "thought": "News report details.",
+      "delete": true
+     },
+     {
+      "scene_id": 122,
+      "thought": "Cash settlement details.",
+      "delete": true
+     },
+     {
+      "scene_id": 123,
+      "thought": "Compensation process details.",
+      "delete": true
+     },
+     {
+      "scene_id": 124,
+      "thought": "Advice for sellers is not the main focus.",
+      "delete": true
+     },
+     {
+      "scene_id": 125,
+      "thought": "Transition for buyers.",
+      "delete": true
+     },
+     {
+      "scene_id": 126,
+      "thought": "Complex buyer qualification rule.",
+      "delete": true
+     },
+     {
+      "scene_id": 127,
+      "thought": "Action advice for buyers.",
+      "delete": true
+     },
+     {
+      "scene_id": 128,
+      "thought": "Lease advice, unnecessary.",
+      "delete": true
+     },
+     {
+      "scene_id": 129,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 130,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 131,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 132,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 133,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 134,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 135,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 136,
+      "thought": "Highlight line, must keep.",
+      "delete": false
+     },
+     {
+      "scene_id": 137,
+      "thought": "Keep the last line per rules.",
+      "delete": false
+     }
+    ],
+    "deleted": [
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128
+    ]
+   },
+   "end_ok": false,
+   "end": {
+    "judged": [
+     {
+      "scene_id": 137,
+      "thought": "마지막 문장은 실거래가를 확인하는 방법을 마무리하며 하이라이트와 관련된 중립적이고 실용적인 결말입니다. 다만 ‘인가가 난 7월’은 바로 앞 문장에 나오지 않아 자연스럽게 이어지지 않습니다.",
+      "ending": true,
+      "follows_previous": false
+     }
+    ]
+   }
+  },
+  "107-138": {
+   "prune": {
+    "judged": [
+     {
+      "scene_id": 107,
+      "thought": "첫 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 108,
+      "thought": "보유자별 재초환 감면 설명은 뒤의 숫자 해석 함정과 직접 연결되지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 109,
+      "thought": "감면율의 세부 조건은 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 110,
+      "thought": "20년 보유 시 감면율 예시는 감면 설명의 세부 내용입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 111,
+      "thought": "예정액 감면 계산 예시는 핵심 주제에서 벗어납니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 112,
+      "thought": "앞선 계산 예시를 보충하는 설명으로, 해당 대목을 덜어내면 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 113,
+      "thought": "6년 보유 시 계산 예시는 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 114,
+      "thought": "감면 제외 조건의 세부 내용은 이번 핵심 주제와 거리가 있습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 115,
+      "thought": "보유 기간 계산 기준에 관한 별도 설명입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 116,
+      "thought": "보유 기간 계산 기준의 세부 정보는 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 117,
+      "thought": "시청자 댓글을 소개하는 대목은 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 118,
+      "thought": "납부 유예 제도의 자격과 신청 방법은 별도 정보입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 119,
+      "thought": "분담금 유예 여부에 대한 부연은 핵심 주제와 직접 연결되지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 120,
+      "thought": "분양신청 기간 설명은 은마 숫자 해석 흐름에서 벗어납니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 121,
+      "thought": "은마의 분양신청 계획 보도는 핵심 함정 설명에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 122,
+      "thought": "현금청산 설명은 별도의 조합원 선택 정보입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 123,
+      "thought": "보상 협의와 법원 절차 설명은 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 124,
+      "thought": "매도 희망자를 위한 실거래 확인 조언은 뒤의 공통 확인 방법과 겹칩니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 125,
+      "thought": "매수자 조언으로 넘어가는 연결 문장입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 126,
+      "thought": "매수 시 조합원 자격 승계 조건은 핵심 주제와 별개입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 127,
+      "thought": "예외와 확인처 안내는 매수자 조언의 부연입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 128,
+      "thought": "전세 계약 조언은 핵심 숫자 해석 흐름과 무관합니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 129,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 130,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 131,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 132,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 133,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 134,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 135,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 136,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 137,
+      "thought": "하이라이트 문장이므로 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 138,
+      "thought": "마지막 문장이므로 유지합니다.",
+      "delete": false
+     }
+    ],
+    "deleted": [
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128
+    ]
+   },
+   "end_ok": false,
+   "end": {
+    "judged": [
+     {
+      "scene_id": 138,
+      "thought": "앞에서 실거래 숫자를 다시 세는 방법을 안내한 뒤, 강조점인 재초환 평균의 한계를 짚으며 마무리해도 자연스럽습니다. 다만 직전 문장에는 재초환 평균이 나오지 않아 바로 이어지는 말로는 연결되지 않습니다.",
+      "ending": true,
+      "follows_previous": false
+     }
+    ]
+   }
+  },
+  "107-139": {
+   "prune": {
+    "judged": [
+     {
+      "scene_id": 107,
+      "thought": "처지별 확인 사항으로 넘어가는 도입부라 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 108,
+      "thought": "계속 보유할 조합원이 확인할 핵심 항목을 제시합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 109,
+      "thought": "보유 기간과 주택 수에 따른 감면 기준을 설명합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 110,
+      "thought": "최대 감면율을 보여 주는 기준이라 유지합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 111,
+      "thought": "감면 후 금액을 보여 주는 구체적인 예시입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 112,
+      "thought": "예시 금액을 개인 부담액으로 오해하지 않게 해 줍니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 113,
+      "thought": "앞선 감면 예시를 반복해 숫자를 추가하므로 생략해도 흐름이 유지됩니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 114,
+      "thought": "감면 적용 여부를 가르는 중요한 조건입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 115,
+      "thought": "보유 기간 계산 시점에 관한 질문으로 다음 설명을 연결합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 116,
+      "thought": "보유 기간 산정의 기준일을 알려 줍니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 117,
+      "thought": "납부 유예 설명의 맥락을 제공하는 도입부입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 118,
+      "thought": "고령 1주택자의 납부 유예 조건을 설명하는 실용 정보입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 119,
+      "thought": "재초환과 분담금 제도를 구분해 줍니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 120,
+      "thought": "분양신청 기간을 알려 주는 실용적인 정보입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 121,
+      "thought": "보도에 나온 은마의 향후 계획은 핵심 기준과 거리가 있고 다른 신청 안내와 중복됩니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 122,
+      "thought": "분양신청을 하지 않았을 때의 결과를 설명합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 123,
+      "thought": "현금청산 보상 절차를 간결하게 보충합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 124,
+      "thought": "매도하려는 시청자에게 필요한 확인 방법을 제시합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 125,
+      "thought": "매수자 조언으로 넘어가는 연결 문장입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 126,
+      "thought": "매수자의 조합원 자격에 관한 핵심 주의사항입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 127,
+      "thought": "예외 가능성과 확인할 곳을 안내합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 128,
+      "thought": "전세를 구하는 시청자에게 필요한 확인 사항입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 129,
+      "thought": "뒤의 핵심 함정 목록을 여는 강조 문장입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 130,
+      "thought": "비교 기준에 따라 가격 차이가 달라 보이는 함정을 강조합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 131,
+      "thought": "신고된 거래 건수 해석의 함정을 짚습니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 132,
+      "thought": "평균 재초환액을 개인 부담액으로 오해하는 문제를 짚습니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 133,
+      "thought": "매물 수와 거래 건수의 혼동을 짚습니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 134,
+      "thought": "직접 확인하는 방법으로 전환합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 135,
+      "thought": "실거래가를 확인할 구체적인 경로와 조건을 안내합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 136,
+      "thought": "해제 거래를 제외하라는 실무적인 주의사항입니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 137,
+      "thought": "인가 시점을 기준으로 거래를 나눠 비교하는 방법을 설명합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 138,
+      "thought": "지난 거래와 평균액의 한계를 다시 요약합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 139,
+      "thought": "자료가 있는 곳을 안내하는 마지막 문장이므로 유지합니다.",
+      "delete": false
+     }
+    ],
+    "deleted": [
+     113,
+     121
+    ]
+   },
+   "end_ok": false,
+   "end": {
+    "judged": [
+     {
+      "scene_id": 139,
+      "thought": "The linked table is a relevant practical resource for the Short’s discussion of checking figures, so it can serve as a neutral ending. But the previous line mentions neither the cafe nor the 76-case table, which LAST introduces.",
+      "ending": true,
+      "follows_previous": false
+     }
+    ]
+   }
+  },
+  "107-140": {
+   "prune": {
+    "judged": [
+     {
+      "scene_id": 107,
+      "thought": "첫 줄이므로 유지합니다. 다음 내용의 안내 역할도 합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 108,
+      "thought": "보유 조합원 대상 감면 설명은 뒤의 핵심 숫자 함정과 확인 방법에서 벗어나는 세부 조언입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 109,
+      "thought": "감면 조건의 세부 설명으로, 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 110,
+      "thought": "감면율의 구체 예시는 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 111,
+      "thought": "감면 후 예상액 예시는 평균을 개인 몫으로 오해하지 말라는 뒤의 요점과 중복될 수 있습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 112,
+      "thought": "숫자를 개인 부담액으로 단정하지 말라는 주의는 뒤의 하이라이트에서 다룹니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 113,
+      "thought": "보유 기간별 감면 예시는 핵심 흐름에 필요하지 않은 세부 정보입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 114,
+      "thought": "감면 제외 조건의 세부 설명은 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 115,
+      "thought": "보유 기간 산정 시점에 관한 곁가지 질문입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 116,
+      "thought": "보유 기간 산정 규칙의 세부 설명은 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 117,
+      "thought": "댓글 언급과 납부 유예 설명으로 넘어가는 연결부는 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 118,
+      "thought": "고령 조합원의 납부 유예 조건은 별도의 세부 조언입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 119,
+      "thought": "분담금 유예 관련 부연은 핵심 숫자 확인 흐름에서 벗어납니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 120,
+      "thought": "분양신청 기간의 법정 기한은 핵심 흐름에 필요하지 않은 절차 정보입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 121,
+      "thought": "은마의 향후 분양신청 계획은 핵심 흐름에 필요하지 않은 절차 정보입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 122,
+      "thought": "현금청산 절차는 핵심 숫자 확인 흐름에서 벗어납니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 123,
+      "thought": "보상 협의와 법원 절차의 세부 설명은 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 124,
+      "thought": "매도자를 위한 거래 확인 조언은 뒤의 실거래 확인 방법과 겹칩니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 125,
+      "thought": "매수자 조언으로 화제를 돌리는 연결 문장입니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 126,
+      "thought": "매수자 자격 제한에 관한 별도 법률 조언은 핵심 흐름에 필요하지 않습니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 127,
+      "thought": "예외 여부를 확인하라는 부연은 핵심 숫자 확인 흐름에서 벗어납니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 128,
+      "thought": "전세 계약 조언은 핵심 숫자 확인 흐름에서 벗어납니다.",
+      "delete": true
+     },
+     {
+      "scene_id": 138,
+      "thought": "앞서 제시한 거래 숫자와 재초환 평균의 주의점을 간결하게 요약합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 139,
+      "thought": "자료가 있는 곳을 안내해 뒤의 확인 방법과 연결합니다.",
+      "delete": false
+     },
+     {
+      "scene_id": 140,
+      "thought": "마지막 줄이므로 유지합니다. 시청자가 자료를 확인하도록 안내합니다.",
+      "delete": false
+     }
+    ],
+    "deleted": [
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128
+    ]
+   },
+   "end_ok": true,
+   "end": {
+    "judged": [
+     {
+      "scene_id": 140,
+      "thought": "앞에서 안내한 76건 표를 활용하는 구체적인 행동으로 끝나므로 하이라이트와 관련된 자연스러운 마무리입니다. ‘거기서’는 직전의 카페 글을 가리키므로 자연스럽게 이어집니다.",
+      "ending": true,
+      "follows_previous": true
+     }
+    ]
+   }
+  }
+ }
 }

@@ -7,7 +7,7 @@
   "실거래가 1년 사이 얼마나 내렸을까요?"
  ],
  "base": "국토교통부 아파트 매매 실거래 상세(공공데이터포털 RTMSDataSvcAptTradeDev, 강남구 2025.10~2026.11, 2026-11-19·11-22 받음, 해제 거래 뺌)",
- "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/h6_dsl1125.mp4",
+ "video": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\video\\out\\h6.mp4",
  "scenes": [
   {
    "lines": [
@@ -82,5 +82,21 @@
    "virality_reason": "Presents a massive price drop of over 8억 on a famous landmark apartment right at the start, immediately hooking viewers interested in real estate."
   },
   "bg_rejected": []
+ },
+ "layout": {
+  "crop": [
+   1920,
+   929,
+   0,
+   0
+  ],
+  "fg": [
+   48,
+   380,
+   984,
+   476
+  ],
+  "bg": "image",
+  "name": "pad16_image"
  }
 }

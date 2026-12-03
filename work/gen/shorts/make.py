@@ -232,9 +232,13 @@ FONT = os.path.join(VID, 'public', 'fonts', 'pd700.ttf')
 
 
 def source_video(ep):
+    """meta.json video. 그 파일이 지워졌으면(12/3 h6_dsl1125.mp4 사라짐) work/video/out/<편>.mp4 — 길이가 롱폼 props 합과 0.1초 안일 때만(같은 줄 시각)."""
     m = json.load(open(os.path.join(EPS, ep, 'meta.json'), encoding='utf-8'))
-    v = m.get('video'); assert v and os.path.exists(v), f'{ep} meta.json video 없음: {v}'
-    return v
+    v = m.get('video')
+    if v and os.path.exists(v): return v
+    alt = os.path.join(VID, 'out', ep.replace('-', '').lower() + '.mp4')
+    if os.path.exists(alt) and abs(stock_dur(alt) - transcript_of(ep)['duration']) < 0.1: return alt
+    raise AssertionError(f'{ep} 롱폼 완성본 없음: meta.json {v} · {alt}')
 
 
 def cut_props(name, ep, T, h, lines):
@@ -452,6 +456,7 @@ def render_cut(nm, layout='pad16_image'):
     for l in p['scenes'][0]['lines']:
         if rng and abs(rng[-1][1] - l['src'][0]) < 0.02: rng[-1][1] = l['src'][1]
         else: rng.append(list(l['src']))
+    if not os.path.exists(p['video']): p['video'] = source_video(p['gen']['from_ep'])
     G = layout_geom(layout, p['video'], rng); p['layout'] = dict(G, name=layout)
     json.dump(p, open(pf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     tail = TAIL / 30   # 끝 여백(기존 TAIL 36프레임) — 롱폼 다음 줄이 새어 나오지 않게 마지막 화면 멈춤·무음

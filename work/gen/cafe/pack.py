@@ -686,6 +686,18 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             li = max(range(len(d['lines'])), key=lambda i: len(V._nums(' '.join(x for x in d['lines'][i] if x) if isinstance(d['lines'][i], list) else (d['lines'][i] or '')) & V._nums(line)))
             d['lines'][li + 1:li + 1] = ['', row]; have |= EL.nums(row); log.append(f'그림 {img} 숫자 본문에 둠: {row}')
         _save(pkg, D)
+    # ⑯ 블로그: 사실표 계산 줄 '같은 계산으로 보유 주식 수별 세후'(storm.official_for)가 본문에 없으면 100주 세후 값이 든 줄 바로 뒤에 목록 한 줄로.
+    #    12/3 b19~b21: checklist '해당하는 보유 주식 수별 계산'이 100주 하나로는 8회 중 7회 아니오 — 말로 시키면 숫자 줄을 늘려 밀도·되풀이에 걸린다
+    if medium == 'blog' and official is not None:
+        hl = next((l for x in official.docs if x.get('kind') == '계산' for l in x['snippets'] if l.startswith('같은 계산으로 보유 주식 수별')), None)
+        if hl and not (EL.nums(hl) <= EL.nums(EL.load(pkg)['body'])):
+            row = '· ' + re.sub(r'\(파이어맵 계산\)$', '', hl)
+            D = _doc(pkg); tax = next((x for x in official.docs if x.get('kind') == '계산' and '세후' in ' '.join(x['snippets'])), None)
+            m = tax and re.search(r'세금 합계 [\d,]+원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
+            flat = lambda l: ' '.join(x for x in l if x) if isinstance(l, list) else (l or '')
+            at = next(((di, li) for di, d in enumerate(D) if not d['summ'] for li, l in enumerate(d['lines']) if m and m[1] + '원' in flat(l)), None)
+            if at:
+                D[at[0]]['lines'][at[1] + 1:at[1] + 1] = ['', row]; _save(pkg, D); log.append('보유 주식 수별 세후 줄 둠: ' + row)
     # ⑦ 블로그 태그는 본문에 있는 말만(elements.tags) — 위에서 문장을 지우거나 다시 써 본문에서 빠진 태그는 뺀다
     if medium == 'blog' and os.path.exists(odf):
         P_ = EL.load(pkg); b = re.sub(r'\s+', '', P_['body'])

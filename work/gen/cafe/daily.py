@@ -68,6 +68,47 @@ def topics():
     return out, (blog if bt.get('date') == day else None), f'오늘 주제 파일 없음 → slots.json TBD {len(tbd)}칸 · 지난 주제({ct.get("date")}) 안 만든 것 {len(left)}개'
 
 
+def today_slots(taken=()):
+    """오늘 남은 칸 시각('YYYY-MM-DD HH', slot.txt·--slot과 같은 꼴) 중 대기 묶음(research/*/pkg/slot.txt, 발행 안 됨)·taken이 안 쓴 것.
+    CUTOVER D10(12/3 이식 담당 실측): topicfind argv의 --slot이 다음 날 칸이라 새 묶음이 'early'로 거부됐다 → 오늘 남은 칸이 있으면 그 칸."""
+    t = now(); used = set(taken)
+    for f in glob.glob(os.path.join(WORK, 'research', '*', 'pkg', 'slot.txt')):
+        if os.path.exists(os.path.join(os.path.dirname(f), 'published.txt')): continue
+        try: used.add(open(f, encoding='utf-8').read().strip()[:13])
+        except Exception: pass
+    day = t.strftime('%Y-%m-%d')
+    return [f'{day} {s[:2]}' for s in SLOTS if datetime.datetime.combine(t.date(), datetime.time(int(s[:2]), int(s[3:])), KST) > t and f'{day} {s[:2]}' not in used]
+
+
+def retarget(x, at):
+    """주제 argv의 --slot을 at으로(없으면 붙임) — slot_hint도 같이(장부 ledger_fill이 이 칸 TBD를 찾는다)."""
+    a = list(x['argv']); i = a.index('--slot') if '--slot' in a else None
+    if i is not None: a[i + 1] = at
+    else: a += ['--slot', at]
+    return dict(x, argv=a, slot_hint=at)
+
+
+# 짝 글(CUTOVER B36·C7): 어제·오늘 공개한 우리 영상 제목 → 카페 주제. 범위는 배당·지수·부동산만(사장님 11/19 — 기억 decide-by-stats).
+#   게시판 이름은 topicfind cafe_topics.json에 실제로 쓰인 것(배당→배당주·ETF, 부동산→부동산)만.
+PAIR_SCOPE = [('부동산', re.compile(r'부동산|아파트|실거래|전세|월세|청약|집값|분양|재건축|노도강|강남|평')),
+              ('ETF', re.compile(r'ETF|지수|코스피|코스닥|S&P|나스닥|QQQ|SCHD|SPY|VOO|인덱스')),
+              ('배당주', re.compile(r'배당|분배금|주주환원'))]
+def pair_items():
+    try:
+        (GEN in sys.path or sys.path.append(GEN)); P = __import__('legacy.pairs', fromlist=['x']).pair_topics()
+    except Exception as e:
+        print('legacy.pairs.pair_topics 예외(짝 글 없이 계속):', repr(e)[:200]); return []
+    out = []
+    for v in P:
+        term = re.sub(r'\s*#\S+', '', v['title']).strip()
+        board = next((b for b, r in PAIR_SCOPE if r.search(term)), None)
+        if not board: print('  짝 글 범위 밖(배당·지수·부동산 아님) 뺌:', term[:40]); continue
+        item = 'pair' + now().strftime('%m%d') + '-' + re.sub(r'[^A-Za-z0-9]', '', v['videoId'])[:6]
+        out.append({'term': term, 'item': item, 'board': board, 'pair': v,
+                    'argv': ['--topic', term, '--item', item, '--query', term, '--board', board]})
+    return out
+
+
 def gates_of(item, medium):
     """run.py·blog.py가 남긴 관문 기록 → (모두 통과?, 걸린 관문 이름들)."""
     j = load(os.path.join(OUT, item, 'raw', 'run_log.json' if medium == 'cafe' else 'blog_run_log.json'))
@@ -249,7 +290,12 @@ def main():
         run['feedback_error'] = repr(e)[:300]; print('되먹임 실패(생성은 계속):', repr(e)[:200])
     # 2) 주제
     cafe, blog, why = topics(); run['topics'] = why
+    pairs = [p for p in pair_items() if not os.path.exists(os.path.join(OUT, p['item'], 'raw', 'run_log.json'))]   # 이미 만든 짝 글은 다시 안 만든다
+    cafe = pairs + cafe
     if mx: cafe = cafe[:mx]
+    # D10: 오늘 남은 칸이 있으면 오늘 칸을 쓴다(다음 날 칸이면 naverpost가 'early'로 거부). 칸이 모자라면 원래 argv 칸 그대로
+    free = today_slots(); cafe = [retarget(x, free.pop(0)) if free else x for x in cafe]
+    run['slots'] = [x.get('slot_hint') for x in cafe]
     print('주제', why, '· 카페', [x['term'] for x in cafe], '· 블로그', blog and blog['term'])
     if not cafe and not blog:
         run['result'] = '주제 없음'; save(); print('주제 없음 — 멈춤'); sys.exit(1)

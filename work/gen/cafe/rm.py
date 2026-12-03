@@ -174,8 +174,53 @@ class OfficialRM:
             if tot and re.fullmatch(r'[\d,]+', tot):
                 t = int(tot.replace(',', '')); lines.append(f'배당금총액 {tot}원' + (f'(약 {round(t / 1e12)}조 원, 파이어맵 계산)' if t >= 1e12 else ''))
             self.add(link, f'{name} {(base or str(year))[:4]}년 {q} 현금ㆍ현물배당결정(DART)', lines)
-            out.append((q, dps, base, pay))
+            out.append((q, dps, base, pay, board))
         return out
+
+    KRX_EXDIV = 'https://global.krx.co.kr/contents/GLB/06/0602/0602010204/GLB0602010204T1.jsp'
+    def krx_settlement(self):
+        """매수 기한 근거: 한국거래소 공식 누리집(Global KRX) 'Ex-dividends·Ex-rights' 설명의 T+2 문장을 원문 그대로 + 그 문장만으로 옮긴 한국어 한 줄.
+        12/3 확인: law.krx.co.kr(규정 원문)은 응답 없음, 특일정보(공휴일) API는 키 미신청 403 → 날짜 계산(휴장일)은 하지 않고 규칙만 싣는다."""
+        try: v = urllib.request.urlopen(urllib.request.Request(self.KRX_EXDIV, headers=PCUA), timeout=20).read().decode('utf-8', 'ignore')
+        except Exception: return None
+        t = _txt(v)
+        hit = [s.strip() for s in re.split(r'(?<=\.)\s+', t) if 'T+2' in s or '2 days before the book closing date' in s]
+        if not any('T+2' in s for s in hit): return None
+        self.add(self.KRX_EXDIV, '한국거래소 결제일(T+2)·배당락 설명(Global KRX, 매수 기한 근거)',
+                 [f'한국거래소 원문: {s}' for s in hit] +
+                 ['위 원문을 옮긴 것: 보통거래는 산 날을 포함해 3영업일째(T+2)에 결제되므로, 배당기준일에 주주로 오르려면 기준일 2영업일 전까지 사야 하고 '
+                  '기준일 하루 전 영업일부터는 배당락(그날 산 주식은 배당 없음)이다. 휴장일에 따라 실제 날짜는 달라진다'])
+        return hit
+
+    def dart_dividend_reason(self, corp_code, name, year, board):
+        """배당결정 공시 11번(기타 투자판단)은 상투문뿐이라 '왜 이만큼'이 없다(12/3 20261029800101 원문 확인).
+        이사회결의일 뒤에 낸 정기보고서 '6. 배당에 관한 사항'에서 그 결의일이 들어간 문장을 그대로 가져온다 — 회사가 공시한 사유만, 말은 짓지 않는다.
+        없으면 아무것도 넣지 않는다."""
+        m = re.match(r'(\d{4})-(\d\d)-(\d\d)', board or '')
+        if not m: return None
+        day = f'{int(m.group(1))}년 {int(m.group(2))}월 {int(m.group(3))}일'
+        sys.path.insert(0, WORK); import apis
+        k = apis.key('dart')
+        u = f'https://opendart.fss.or.kr/api/list.json?crtfc_key={k}&corp_code={corp_code}&bgn_de={board.replace("-", "")[:8]}&end_de={year}1231&pblntf_ty=A&page_count=100'
+        try: L = json.load(urllib.request.urlopen(u, timeout=20)).get('list', [])
+        except Exception: return None
+        for x in sorted(L, key=lambda x: x['rcept_no'], reverse=True):
+            rc = x['rcept_no']; link = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + rc
+            try: page = urllib.request.urlopen(urllib.request.Request(link, headers=PCUA), timeout=20).read().decode('utf-8', 'ignore')
+            except Exception: continue
+            for t, r, dcm, ele, off, ln, dtd in re.findall(r"\['text'\]\s*=\s*\"([^\"]+)\";.*?\['rcpNo'\]\s*=\s*\"(\d+)\";.*?\['dcmNo'\]\s*=\s*\"(\d+)\";.*?\['eleId'\]\s*=\s*\"(\d+)\";"
+                                                           r".*?\['offset'\]\s*=\s*\"(\d+)\";.*?\['length'\]\s*=\s*\"(\d+)\";.*?\['dtd'\]\s*=\s*\"([^\"]+)\";", page, re.S):
+                if '배당에 관한 사항' not in t: continue
+                try: v = urllib.request.urlopen(urllib.request.Request(f'https://dart.fss.or.kr/report/viewer.do?rcpNo={r}&dcmNo={dcm}&eleId={ele}&offset={off}&length={ln}&dtd={dtd}',
+                                                                       headers=PCUA), timeout=20).read().decode('utf-8', 'ignore')
+                except Exception: continue
+                sents = [s.strip() for s in re.split(r'(?<=다\.)\s+', _txt(v))]
+                hit = [s for s in sents if day in s and len(s) < 400]
+                if not hit: continue
+                self.add(link, f'{name} 배당 사유({x["report_nm"].strip()} 6. 배당에 관한 사항, DART)',
+                         [f'{name} {x["report_nm"].strip()}(DART {x["rcept_dt"][:4]}-{x["rcept_dt"][4:6]}-{x["rcept_dt"][6:]} 공시, 접수번호 {rc}) 6. 배당에 관한 사항 원문 문장'] + hit)
+                return hit
+        return None
 
     # ── 법령 조문(국가법령정보센터 웹 — work/lawweb.py 기존 부품 그대로 부름). 낱말이 든 줄만 문서로 ──
     def law_article(self, law, jo, words):

@@ -96,6 +96,12 @@ def _block(src, name):
     return ''
 
 
+def frame_kinds(c):
+    """<Frame s={s}>로 그리는 kind(그 컴포넌트 코드에 '<Frame'이 있다) — Frame이 d.title을 제목으로 쓴다."""
+    t = open(c['tsx'], encoding='utf-8').read()
+    return {k for k, comp in c['kinds'].items() if '<Frame' in (_block(t, comp) or '')}
+
+
 def kind_docs(cid, c, kinds):
     """TEA 치트시트 자리: 각 kind를 그리는 실제 코드 + 그 컴포지션 props의 실제 예시 하나."""
     t = open(c['tsx'], encoding='utf-8').read()
@@ -325,6 +331,10 @@ def check_items(items, c, n_lines):
             return f'Item {i}: each item must be {{"kind", "data" (object), "lines" (array of narration indexes)}}.'
         if it.get('kind') not in c['kinds']: return f'Item {i}: unknown kind "{it.get("kind")}". Allowed kinds: {", ".join(c["kinds"])}.'
         if not it['lines']: return f'Item {i}: "lines" is empty — every screen must show at least one narration line.'
+        # 12/3 실측(G-1203 장면4 v0·v3): bars에 title이 없어 Frame→TallyFrame.titleSize([...undefined])가 'TypeError: t is not iterable'로 렌더째 죽었고,
+        #   LLM은 그 오류 문장으로 자리를 못 찾아 lines만 고치다 5회를 다 썼다 — <Frame>으로 그리는 kind는 렌더 전에 title을 요구한다
+        if it['kind'] in c.get('frame_kinds', ()) and not (isinstance(it['data'].get('title'), str) and it['data']['title'].strip()):
+            return f'Item {i} ({it["kind"]}): data.title (non-empty string) is required — this kind is drawn inside <Frame>, which renders d.title as the screen heading. Add a short title; keep "lines" as they were.'
         seq += it['lines']
     if seq != list(range(n_lines)):
         return (f'"lines" must be plain integers (narration indexes), together exactly 0..{n_lines - 1}, each once, in order — e.g. "lines": [0, 1, 2]. '
@@ -398,7 +408,7 @@ def process_scene(d, sb, plan, sec, vfix=FEEDBACK_ROUNDS, critic='code2video', c
             for it in items:
                 if isinstance(it, dict) and isinstance(it.get('lines'), list):
                     it['lines'] = [x['index'] if isinstance(x, dict) and isinstance(x.get('index'), int) else x for x in it['lines']]
-        err = err or check_items(items, {'kinds': kinds}, len(lines))
+        err = err or check_items(items, {'kinds': kinds, 'frame_kinds': frame_kinds(c)}, len(lines))
         err = err or ground(items, facts)   # 지휘자 12/3: 숫자는 사실표 행에 있어야 하고 source는 그 행 출처 칸으로만 — 없으면 이 오류가 TEA 루프로 되먹여지고 MAX_RETRIES 뒤 멈춘다
         mp4 = os.path.join(media, f'scene{n}_v{v}.mp4')
         if not err:

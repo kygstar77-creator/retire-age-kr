@@ -7,7 +7,7 @@ import json, os, re, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__)); GEN = os.path.dirname(HERE); WORK = os.path.dirname(GEN); REPO = os.path.dirname(WORK)
 VID = os.path.join(WORK, 'video'); EPS = os.path.join(WORK, 'research', 'longform', 'ep'); OUT = os.path.join(HERE, 'out')
-sys.path.insert(0, HERE); sys.path.insert(0, GEN); sys.path.insert(0, WORK)
+sys.path.insert(0, HERE); sys.path.insert(0, WORK); sys.path.append(GEN)   # GEN은 맨 뒤 — work/gen/selfcheck.py·run.py가 work/의 같은 이름을 가리지 않게(12/3 카페 담당 실측)
 import highlights as H
 
 NUM_CLIPS = 3   # 원본 generate_shorts(num_clips=3) 기본값
@@ -537,7 +537,13 @@ def render(nm):
 def meta(p):
     """올릴 제목·설명·롱폼 videoId(learn/<편>.json) — gates와 auto가 같은 값을 쓴다."""
     f = os.path.join(GEN, 'learn', p['gen']['from_ep'] + '.json'); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
-    title = ' '.join(p['question']) + ' #shorts'
+    # C5(CUTOVER, video-producer SKILL 202행 '해시태그 빼고 35자·숫자 1~2'): 말을 새로 짓지 않고 화면 질문(두 줄)에서 고른다 —
+    #   통째 → '?' 있는 줄 → 나머지 줄 순서로 처음 통과하는 것. 하나도 없으면 RuntimeError(gen/legacy/shorts.py title_check)
+    tc = __import__('legacy.shorts', fromlist=['x']).title_check
+    cands = [' '.join(p['question'])] + sorted(p['question'], key=lambda r: '?' not in r)
+    title = next((c + ' #shorts' for c in cands if not tc(c + ' #shorts')), None)
+    if title is None:
+        bad = tc(cands[0] + ' #shorts'); raise RuntimeError('; '.join(bad))
     desc = (f"전체 계산: https://youtu.be/{L.get('videoId', '')}\n\n" if L.get('videoId') else '') + f"자료: {p['base']}\n배경 영상: {p['credits']}\nAI 음성 내레이션"
     return title, desc, L.get('videoId')
 
@@ -548,8 +554,9 @@ def gates(nm):
     import aitell, ytplaceholder, lfrender, safezone, bgcheck, shortsdaily
     sys.path.insert(0, os.path.join(WORK, 'research', 'cardshorts')); import emptyscan
     sys.path.insert(0, VID); import loudnorm
-    title, desc, _ = meta(p)
     res = []
+    try: title, desc, _ = meta(p); res.append(('쇼츠 제목 C5', True, title))
+    except RuntimeError as e: title, desc = ' '.join(p['question']), ''; res.append(('쇼츠 제목 C5', False, str(e)))
     ok, msg, hits = aitell.gate_text(re.sub(r'https?://\S+', ' ', title + '\n\n' + desc), False); res.append(('AI 티(제목·설명)', ok, msg))
     other = [x for x in ytplaceholder.find(title + '\n' + desc) if x != 'VIDEOID']; res.append(('자리표시자', not other, str(other)))
     res.append(('화면(롱폼)',) + tuple(lfrender.screen_ok_for_upload(mp4)))
@@ -598,6 +605,11 @@ def next_slot(S, kind='shorts'):
 
 def upload_stage(nm, at, live=False):
     import ytupload
+    # C4(CUTOVER): 옛 shortsdaily.publish 순서 그대로 — 경쟁(C6, auto에서) 뒤 shortsdaily.gate()(감사 정지 스위치·하루 DAY_CAP편·MIN_GAP_H 간격),
+    #   SHORTS_FORCE=1이면 넘김(옛 코드 그대로). 막히면 올리지 않는다(시험도 같은 판정을 받는다).
+    import shortsdaily
+    g4 = shortsdaily.gate()
+    if g4 and os.environ.get('SHORTS_FORCE') != '1': return {'ok': False, 'dry': not live, 'msg': f'쇼츠 하루 한도(shortsdaily.gate, C4): {g4}'}
     d = os.path.join(OUT, nm); p = json.load(open(os.path.join(d, 'props.json'), encoding='utf-8'))
     title, desc, _ = meta(p)
     # ytupload의 A-49 관문(shortsdaily.a49_review)은 research/cardshorts/<mp4 이름 앞머리>/review.md만 찾는다 — 기존 쇼츠와 같은 자리에 둔다(mp4는 .gitignore)
@@ -665,12 +677,26 @@ def auto(ep=None, live=False):
             got = pick(e, only=[i])
             if not got: say(unit, '구간 없음(끝 판정 통과 짝 없음)'); continue
             nm = got[0][0]; say('구간', got[0])
+            pp = json.load(open(os.path.join(OUT, nm, 'props.json'), encoding='utf-8'))
+            try:   # C6(CUTOVER): 재료 고른 직후 경쟁 쇼츠 5편 — 미만이면 만들지 않는다. 검색어 = 화면 질문(경쟁 제목은 gen/yt/cache에만)
+                q0 = ' '.join(pp['question']).rstrip('?'); w = re.sub(r'[^\w\s]', ' ', pp['question'][0]).split()
+                for q in dict.fromkeys([q0, pp['question'][0], ' '.join(w[:2]), w[0]]):   # 옛 관문 문구 '검색어를 넓힌다' — 화면 질문에서 점점 짧게(새 말 안 지음)
+                    ok6, why6 = __import__('legacy.shorts', fromlist=['x']).compete(nm, q)
+                    if ok6: break
+                if not ok6: raise RuntimeError(why6)
+                say('경쟁', why6)
+                meta(pp)   # C5 제목 — 렌더 전에 먼저 걸러 렌더를 아낀다
+            except RuntimeError as e: say(nm, '만들지 않음:', str(e)[:200]); continue
             tried = []
             while True:
                 lay = optimize.layout_for(nm, LAYOUTS, exclude=tried)
                 if not lay: say(nm, '남은 배치 없음'); break
                 say('배치', lay, '(Thompson)')
-                if render_cut(nm, lay): optimize.layout_gate(nm, lay, False, '렌더 실패'); tried.append(lay); continue
+                try: rc = render_cut(nm, lay)
+                except Exception as e:   # renderlock.Busy(다른 렌더가 120분 넘게 잡음) — 배치 탓이 아니니 관문 기록에 넣지 않고 이번 회차를 멈춘다
+                    if type(e).__name__ != 'Busy': raise
+                    say('렌더 줄 막힘 — 이번 회차 멈춤:', str(e)[:120]); return 2
+                if rc: optimize.layout_gate(nm, lay, False, '렌더 실패'); tried.append(lay); continue
                 ok = gates(nm); g = open(os.path.join(d, 'gates.md'), encoding='utf-8').read()
                 optimize.layout_gate(nm, lay, ok, ' / '.join(l for l in g.splitlines() if '| 막힘 |' in l))
                 if ok: break

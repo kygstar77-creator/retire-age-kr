@@ -37,6 +37,9 @@ def main():
     print('① 조사(STORM §3.1·3.2)'); official, convs, related = storm.research(item, d)
     if not official.docs: raise SystemExit('공식 원문 사실표가 비었다 — 멈춤(사실·숫자는 공식 원문에서만)')
     arm, inst = FB.O.instruction_for('cafe_post', a.item)   # optimize(OPRO+Thompson)가 고른 지시문 — 실측은 feedback.py가 되먹인다
+    try:   # 옛 담당 장점(CUTOVER D16·D17): 형식 4종·제목 끝맺음을 Thompson으로 — 실패하면 예외만 찍고 지시문은 그대로
+        (os.path.dirname(HERE) in sys.path or sys.path.append(os.path.dirname(HERE))); inst = (inst or '') + __import__('legacy.variants', fromlist=['x']).cafe_text(a.item)
+    except Exception as e: print('   legacy.variants 예외:', repr(e)[:200])
     print('   지시문(optimize cafe_post)', arm[:8], repr(inst[:80]))
     print('   관점', len(convs), '· 대화', sum(len(t) for _, t in convs), '턴 · 공식 문서', len(official.docs))
     facts = storm.fill_facts(item, d); print('   사실표', facts)

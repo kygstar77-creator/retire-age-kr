@@ -607,11 +607,18 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         if vm:
             D = _doc(pkg); LL = D[0]['lines']
             pos = [(i, j) for i, l in enumerate(LL) if isinstance(l, list) for j, x in enumerate(l) if x]
-            if pos and vm[2] not in LL[pos[0][0]][pos[0][1]]:
+            s0 = LL[pos[0][0]][pos[0][1]] if pos else ''
+            if vm[2] not in s0:
+                # 12/3 블로그 v27: Self-Refine·⑫ 뒤 첫 문단이 목록 줄뿐이라 ⑱이 넣을 자리를 못 찾아 멈췄다(StopIteration) → 목록 줄에 값이 있으면 그 줄을 문장 줄로 올린다
                 hit_ = next(((i, j) for i, j in pos if vm[2] in LL[i][j]), None)
+                hl_ = None if hit_ else next((i for i, l in enumerate(LL) if isinstance(l, str) and l.lstrip().startswith(('-', '·')) and vm[2] in l), None)
                 if hit_: s0 = LL[hit_[0]][hit_[1]]; LL[hit_[0]][hit_[1]] = None
+                elif hl_ is not None: s0 = LL[hl_].lstrip('-· ').strip(); LL[hl_] = None
                 else: s0 = f"{why[-1]['title'].split()[0]} {vm[1]}분기 배당금은 1주당 {vm[2]}" + ('이다.' if medium == 'blog' else '이에요.')
-                i0, j0 = pos[0]; LL[i0][j0:j0] = [s0]; _save(pkg, D); log.append('첫 문장을 이번 배당 값 문장으로: ' + s0[:60])
+                if pos: i0, j0 = pos[0]; LL[i0][j0:j0] = [s0]
+                else: LL[0:0] = [[s0], '']
+                _save(pkg, D); log.append('첫 문장을 이번 배당 값 문장으로: ' + s0[:60]); D = _doc(pkg)
+            protect.add(s0.strip())   # ⑫가 목록으로 빼지 않게
         rn = {n for n in (m.group(1).replace(',', '') for m in re.finditer(r'(\d[\d,.]*\d|\d)(?!\d)(?!\s*(?:년|월|일))', ' '.join(wl))) if len(n.replace('.', '')) >= 2}
         lead = ' '.join(s for l in D[0]['lines'] if isinstance(l, list) for s in l if s)
         CAUSE = r'(때문|에 따라|에 따른|해서|라서|므로|위해|돼 |되어 )'
@@ -659,8 +666,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
                     old_ss = [(i, j) for i, l in enumerate(D[0]['lines']) if isinstance(l, list) for j, s in enumerate(l)
                               if s and (big := {n for n in V._nums(s) if len(n.replace('.', '')) >= 2}) and big <= rn | {ratio}]   # '1주당'의 1은 안 셈(rn과 같은 자). 첫 문장도(12/3 v24: Self-Refine이 배수 문장을 맨 앞으로 옮겨 두 번 됨)
                     for i, j in old_ss: D[0]['lines'][i][j] = None
-                    li = next(i for i, l in enumerate(D[0]['lines']) if isinstance(l, list) and any(l))
-                    L = D[0]['lines'][li]; k = next(j for j, s in enumerate(L) if s) + 1
+                    li = next((i for i, l in enumerate(D[0]['lines']) if isinstance(l, list) and any(l)), None)
+                    if li is None: D[0]['lines'][0:0] = [[], '']; li = 0
+                    L = D[0]['lines'][li]; k = next((j for j, s in enumerate(L) if s), -1) + 1
                     L[k:k] = ss; _save(pkg, D); protect.update(x.strip() for x in ss)
                     try: os.makedirs(os.path.dirname(wc), exist_ok=True); open(wc, 'w', encoding='utf-8').write(' '.join(ss))
                     except Exception as e: print('   why_lead 저장 예외:', repr(e)[:120])

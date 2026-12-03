@@ -105,13 +105,15 @@ def images(pkg, official, name):
         if m:   # 12/3 재실행: 연도별 표가 경쟁 그림보다 '못함'(단순 텍스트 표) → 둘째 그림도 결론 숫자 하나(100주 세후)
             # 12/3 v11: 같은 그림이 '지급일' 경쟁 그림(nahai03)에 3번 다 '못함 — 매수 기한·날짜가 크게 보임'. 매수 기한은 사실표에 없다(지어내지 않는다)
             #   → 사실표에 있는 날짜만: 꼬리표에 마지막 분기 지급 예정일, 보조 줄에 작년 4분기(결산) 배당기준일·이사회결의일(시험 3번 중 1번 '나음', 원래 판 0번)
+            krx = any('결제일(T+2)' in x['title'] for x in official.docs)
             q4 = next((x for x in official.docs if '배당결정' in x['title'] and f'{y - 1}년 4분기' in x['title']), None)
             q4m = q4 and re.search(r'배당기준일 [\d-]+\((\d+월 \d+일)\).*?이사회결의일 [\d-]+\((\d+월 \d+일)\)', ' '.join(q4['snippets']))
             _B.card(os.path.join(pkg, 'img', '02.png'), (f'{add[-1][0]}분기 {pay[1]} 지급 · 100주 기준' if add and pay else '100주 기준 · 세금 15.4%'),
                     f'{name} 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
                     parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'{m[3]}원')],   # 12/3 v16: 칸 이름이 앞에 붙어 그림에 '세금 세금 70,855원'
-                    sub=(f'작년 4분기: {q4m[1]} 기준 · {q4m[2]} 결정' if q4m else f'세전 {m[2]}원'),
-                    src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13', scene='wallet_coins')
+                    # 12/3 순돌이: 매수 기한은 한국거래소 T+2 설명(rm.krx_settlement)이 사실표에 있을 때만 — 날짜는 휴장일 확인 못 해 규칙만
+                    sub=('매수 기한: 기준일 2영업일 전(T+2)' if krx else f'작년 4분기: {q4m[1]} 기준 · {q4m[2]} 결정' if q4m else f'세전 {m[2]}원'),
+                    src='DART 배당결정 공시 · 소득세법 · 지방세법' + (' · 한국거래소' if krx else ''), scene='wallet_coins')
             done = ['01.png', '02.png']; return done
         _B.table(os.path.join(pkg, 'img', '02.png'), f'{name} 보통주 1주당 현금배당금', ['연도', '1주 배당금', '연결 배당성향'], rows,
                       note='마지막 해는 보고서 기준일까지 누적', src='금융감독원 DART 정기보고서 「배당에 관한 사항」')
@@ -349,7 +351,10 @@ def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src
     os.makedirs(pkg, exist_ok=True)
     summary = [s.lstrip('-•* ').strip() for s in summary if '한눈에 정리' not in s and s.strip('-•* ')]
     basis = basis.replace('DART ', '금융감독원 전자공시(DART) ', 1)   # readcheck '설명없음': 처음 나오는 DART를 풀어 쓴다
-    parts = [lead] + cafe_secs + ['\n'.join(['## 한눈에 정리', '', *[f'- {s}' for s in summary], '', *([calc, ''] if calc else []),
+    try:   # 옛 담당 장점(CUTOVER D19): 제목과 주제어가 겹치는 우리 공개 영상 한 줄(없으면 ''). 실패는 찍고 넘어감
+        (os.path.dirname(HERE) in sys.path or sys.path.append(os.path.dirname(HERE))); vline = __import__('legacy.pairs', fromlist=['x']).video_line(title)
+    except Exception as e: print('   legacy.pairs.video_line 예외:', repr(e)[:200]); vline = ''
+    parts = [lead] + cafe_secs + ['\n'.join(['## 한눈에 정리', '', *[f'- {s}' for s in summary], '', *([vline, ''] if vline else []), *([calc, ''] if calc else []),
                                               f'※ 기준일: {basis}. {DISCLAIM[2:]}', *([f'※ 계산: {method}'] if method else []), f'출처: {src_line}', AI_NOTE])]
     for f in os.listdir(pkg):
         if re.match(r'c\d\d\.txt$', f): os.remove(os.path.join(pkg, f))
@@ -470,6 +475,59 @@ def _text(D, skip=None):
 def _drop(D, di, li, si): D[di]['lines'][li][si] = None
 
 
+def _units(D, EL):
+    """elements.claim_units와 같은 단위를 _doc 구조에서: (문서, 줄, 문장 번호 또는 None(목록 줄), 요약인가, 글)."""
+    for di, d in enumerate(D):
+        for li, l in enumerate(d['lines']):
+            if l is None: continue
+            if isinstance(l, str):
+                if EL.LIST_L.match(l) and re.search(r'[.!?]$', l.strip()) and not EL.is_meta_line(l) and not re.match(r'^\s*-\s*(기준일|지난 기록|자료 수집|계산)', l):
+                    yield di, li, None, d['summ'], EL.LIST_L.sub('', l).strip()
+                continue
+            for si, s in enumerate(l):
+                if s is not None and re.search(r'[.!?]$', s.strip()): yield di, li, si, d['summ'], s.strip()
+
+
+BACKREF = re.compile(r'^(이|그|이런|그런|이러한|그러한)\s|^(이는|그는|이처럼|그래서|따라서|그러므로|이 때문에)')
+def _drop_unit(D, u, keep_nums=False):
+    """단위 하나 지움. keep_nums면 지운 뒤 그 단위의 숫자가 글에 다 남을 때만(아니면 되돌리고 False).
+    같은 문단 바로 뒤 문장이 앞 문장을 가리키면('이 금액은 …') 함께 지운다 — 그 문장 숫자가 글에 안 남으면 둘 다 되돌린다.
+    12/3 v19: ⑲가 '1~3분기 누계는 1주당 5,347원입니다'만 지워 '이 금액은 9월 30일까지의 누계이므로 …'가 100주 세전 460,100원을 가리키게 됐다."""
+    di, li, si, _, s = u; L = D[di]['lines']
+    old = L[li] if si is None else L[li][si]
+    if old is None: return False
+    if si is None: L[li] = None; deps = []
+    else:
+        deps = []
+        for sj in range(si + 1, len(L[li])):
+            t = L[li][sj]
+            if t is None: continue
+            if not BACKREF.match(t.strip()): break
+            deps.append((sj, t))
+        L[li][si] = None
+        for sj, _t in deps: L[li][sj] = None
+    left = V._nums(_text(D))
+    if (keep_nums and not V._nums(s) <= left) or not set().union(*[V._nums(t) for _, t in deps]) <= left:
+        if si is None: L[li] = old
+        else:
+            L[li][si] = old
+            for sj, t in deps: L[li][sj] = t
+        return False
+    return True
+
+
+def _orphan_labels(D, EL):
+    """끝맺음 없는 이름표 줄(예: '비교 기준') 뒤에 목록·표 줄이 더 없으면 지운다 — ⑲·⑳이 목록을 다 지웠을 때."""
+    for d in D:
+        L = d['lines']
+        for li, l in enumerate(L):
+            if not isinstance(l, list): continue
+            xs = [x for x in l if x]
+            if len(xs) != 1 or re.search(r'[.!?]$', xs[0].strip()): continue
+            nxt = next((y for y in L[li + 1:] if y is not None and (not isinstance(y, str) or y.strip()) and (not isinstance(y, list) or any(y))), None)
+            if not (isinstance(nxt, str) and (EL.LIST_L.match(nxt) or nxt.lstrip().startswith('|'))): L[li] = None
+
+
 def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     import elements as EL
     log = []
@@ -511,6 +569,106 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         if li < len(L) and isinstance(L[li], list): L[li:li + 1] = [L[li][:si], '', *rows, '', L[li][si:]]
         else: L[li:li] = ['', *rows, '']
         _save(pkg, D); log.append(f'해마다 목록 {len(Y)}줄로 바꿈(지운 문장 {len(hit)})')
+    # ㉑ '-고요,' 이어 붙이기(카페): 12/3 v22 Self-Refine이 checklist '-요/-습니다 섞기' 지적에 문장을 '…4,601원이고요, 1주 보유 기준 세전 금액은 이와 같습니다'처럼
+    #    '-고요,'로 8번 이어 붙였다(AI 티 — 덧말이 숫자 문장에 붙어 ⑳ 일반론 검사를 피함). → 끊어서 두 문장으로: 앞은 '-요.'로 끝내고, 뒤 덧말은 홀로 서서 ⑳가 본다.
+    #    바꿀 꼴이 확실한 것만(숫자·단위 뒤 '이고요', '되고요', '하고요', 과거 '-었/았/였/혔/했고요'), 나머지 '고요,'는 '고,'로.
+    if medium == 'cafe':
+        GY = {'되': '돼요', '하': '해요'}
+        def _gy(m):
+            a, p = m.group(1), m.group(2)
+            if a == '이':   # 받침 있는 낱말·'%'(퍼센트) 뒤만 — '높이고요'(동사) 같은 꼴은 안 건드린다
+                ch = m.string[m.start() - 1:m.start()]
+                if ch == '%' or ('가' <= ch <= '힣' and not (ord(ch) - 0xAC00) % 28 and ch in '주배'): return '예요.'
+                if '가' <= ch <= '힣' and (ord(ch) - 0xAC00) % 28 and ch in '원일년액월분': return '이에요.'
+                return '이고,' if p == ',' else m.group(0)
+            return (GY.get(a) or a + '어요') + '.'
+        for f in sorted(os.listdir(pkg)):
+            if not (f[:1] == 'c' and f.endswith('.txt')): continue
+            fp = os.path.join(pkg, f); t0 = open(fp, encoding='utf-8').read()
+            t1 = re.sub(r'(이|되|하|[았었였혔했켰겼됐])고요([,.])', _gy, t0)
+            t1 = re.sub(r'고요,', '고,', t1)
+            if t1 != t0: open(fp, 'w', encoding='utf-8').write(t1); log.append(f'{f} -고요 이어 붙이기 끊음 {t0.count("고요") - t1.count("고요")}곳')
+    # ⑱ 가장 큰 변화의 '왜': 사실표에 직전 분기 대비 배수(storm 계산)와 회사가 공시한 사유 문장(rm.dart_dividend_reason)이 있는데 첫 문단에 없으면
+    #    그 두 줄만으로 1~2문장을 쓰게 하고 코드가 숫자(원문에 있는 것만·배수·사유 숫자 하나 이상)와 말끝을 맞춰 본 뒤 첫 문장 바로 뒤에 넣는다.
+    #    12/3 사장님: 3분기 4,601원이 1·2분기의 12배인데 이유가 없었다(배당결정 공시엔 사유 없음 → 분기보고서 '배당에 관한 사항' 문장).
+    protect = set()
+    why = [d for d in (official.docs if official else []) if '배당 사유' in d['title']]
+    jump = [d for d in (official.docs if official else []) if '직전 분기 대비' in d['title']]
+    if why and jump:
+        D = _doc(pkg)
+        jl = '\n'.join(jump[-1]['snippets']).split('\n')[0]; wl = [x for x in '\n'.join(why[-1]['snippets']).split('\n')[1:] if x.strip()]
+        ratio = re.search(r'약 ([\d.]+)배', jl).group(1)
+        rn = {n for n in (m.group(1).replace(',', '') for m in re.finditer(r'(\d[\d,.]*\d|\d)(?!\d)(?!\s*(?:년|월|일))', ' '.join(wl))) if len(n.replace('.', '')) >= 2}
+        lead = ' '.join(s for l in D[0]['lines'] if isinstance(l, list) for s in l if s)
+        CAUSE = r'(때문|에 따라|에 따른|해서|라서|므로|위해|돼 |되어 )'
+        calc_ok = lambda ss: any(ratio in V._nums(x) for x in ss) and all('계산' in x for x in ss if ratio in V._nums(x))
+        # 12/3 v20: '…정책에 따라 현금배당을 확대했어요'는 checklist가 해석이라 했고(공시 사실과 해석 구분 → 아니오), 'FCF'는 readcheck 설명없음
+        #   → 이유 문장은 회사가 밝힌 말로('밝혔') 옮기고, 영문 약어는 우리말 뒤 괄호에만(잉여현금흐름(FCF))
+        bare = lambda x: re.search(r'(?<![(A-Za-z])[A-Z]{2,}(?![A-Za-z)])', x)
+        # 12/3 v21: '…50%를 재원으로 하는 정책에 따라 시행하기로 했다고 밝혔어요'도 checklist '왜' → 아니오 — 정책만으론 12배가 설명 안 된다
+        #   → 원문 사유 숫자 둘 이상(남은 재원 규모 + 이번에 결의한 총액처럼): 규모가 커진 까닭이 숫자로 보이게
+        # 12/3 v23: 같은 문항이 또 아니오 — '30조원을 시행'만으론 정규 배당보다 커진 까닭이 안 보인다. 원문이 '정규 분기배당을 포함해'라고 쓴 총액이면 그 말까지
+        reg = '정규' in ' '.join(wl)
+        cause_ok = lambda ss: any(len(rn & V._nums(x)) >= 2 and re.search(CAUSE, x) and re.search(r'밝혔|밝히고|밝힌다', x) and not bare(x) and (not reg or '정규' in x) for x in ss)
+        # 12/3 v19: Self-Refine이 첫 문단을 고쳐 '12.3배'·'30조원'은 남았지만 '왜'(근거)와 '계산' 표시가 빠졌다 — 숫자만 보면 건너뛴다 → 문장 꼴까지 본다
+        lead_ss = [s for l in D[0]['lines'] if isinstance(l, list) for s in l if s]
+        protect.update(s.strip() for s in lead_ss if calc_ok([s]) or cause_ok([s]))
+        if not (calc_ok(lead_ss) and cause_ok(lead_ss)):
+            m = re.search(r'\((\S*보고서)', why[-1]['title']); rep = why[-1]['title'].split()[0] + ' ' + (m.group(1) if m else '정기보고서')   # 날짜는 빼고 이름만(숫자 줄임)
+            src = [jl.replace('(파이어맵 계산)', '')] + wl
+            ok_n = V._nums('\n'.join(src) + ' ' + lead + ' ' + rep)
+            # 12/3 v25: 1회째에 맞춘 이유 문장이 Self-Refine 뒤 회차에서 LLM 4번 다 못 맞춰 빠졌고, 그 판이 '가장 나은 판'으로 남아 '왜' 문항 아니오 —
+            #   한 번 맞춘 두 문장은 raw/why_lead_<매체>.txt에 두고 다음 회차엔 그것부터(같은 검사를 다시 거친다)
+            wc = os.path.join(os.path.dirname(os.path.abspath(pkg)), 'raw', f'why_lead_{medium}.txt')
+            prev = open(wc, encoding='utf-8').read().strip() if os.path.exists(wc) else ''
+            for t in range(5):
+                if t == 0 and not prev: continue
+                # 문장마다 숫자 하나: readcheck body_style '숫자 둘 이상 문장 네 줄 연달아'(기존 셈) — 일반론을 지운 첫 문단은 숫자 문장만 남아 ⑫가 목록으로 바꿨다(12/3 tfix)
+                # 12/3 v19 checklist: '약 12.3배예요'는 공시 사실과 계산을 안 가른다 → 배수 문장에 '계산'을 밝힌다.
+                #   '30조원 규모로 결의했어요'는 무엇을 했나일 뿐 왜가 아니다(가장 큰 변화의 이유 → 아니오) → 원문이 밝힌 근거(재원·정책)를 '~해서/~에 따라' 꼴로.
+                c = prev if t == 0 else llm('\n'.join([f'아래 공식 원문 줄만 써서 글 첫 문단에 넣을 짧은 문장 두 개를 쓰세요. 첫 문장은 이번 배당이 직전 분기의 몇 배인지를 쓰되 공시 값이 아니라 계산한 값임을 "계산하면"으로 밝히고, '
+                                   f'둘째 문장은 {rep}에 회사가 밝힌 이유 — 왜 이번에 크게 늘었는지, 원문에 나온 근거(재원·정책)를 "~해서"나 "~에 따라" 꼴로 — 를 회사가 밝힌 말로 옮기세요("{rep}에서 회사는 …라고 밝혔어요" 꼴). 원문 근거에 나온 남은 재원 규모와 이번에 결의한 총액을 그대로 함께 넣어 왜 이번 배당이 커졌는지 숫자로 보이게 하고(원문이 그 총액에 정규 분기배당이 포함됐다고 쓰면 그 말도 그대로), 띄어쓰기 빼고 80자 안으로 쓰고, '
+                                   '"확대"·"늘렸다"처럼 원문에 없는 해석 말은 쓰지 마세요. 영문 약어는 우리말 뜻 뒤 괄호에만 쓰세요(예: 잉여현금흐름(FCF)). '
+                                   '첫 문장은 숫자 하나만, 둘째 문장은 숫자 셋까지 쓰세요(날짜·연도·분기도 숫자로 셉니다 — "3분기" 대신 "이번", "2분기" 대신 "직전 분기"). 원문을 따옴표로 옮기지 말고, '
+                                   '원문에 없는 말·새 숫자·전망·평가는 더하지 마세요. '
+                                   + ('말투는 평어체(-다)로만.' if medium == 'blog' else '말투는 "-요"로 끝내세요.') + ' 문장만 내놓으세요.', ''] + src), 'why-lead').strip().strip('"')
+                ss = [s for s in SENT.split(c.replace('\n', ' ')) if s.strip()]
+                good_end = all((EL.P_END.search(s) and not EL.H_END.search(s)) if medium == 'blog' else (EL.Y_END.search(s) or EL.H_END.search(s)) for s in ss)
+                # 배수 문장만 숫자 하나(첫 문장과 '숫자 둘 이상' 연달음을 끊는다), 이유 문장은 원문 근거(남은 재원·결의 총액)까지 셋
+                one = all(len(re.findall(r'\d[\d,.]*', x)) < (2 if ratio in V._nums(x) else 4) for x in ss) and not re.search(r'[“”"]', c)
+                import readcheck as RC; rc_bad = [k for k, _, _ in RC.check(' '.join(ss)) if k in ('긴문장', '겹말', '조사')]   # 12/3 v23: 83자 이유 문장이 readcheck 긴문장 — 같은 검사를 미리
+                why_no = [k for k, v in (('readcheck ' + '·'.join(rc_bad), not rc_bad), ('문장수', ss and len(ss) <= 2), ('숫자하나', one), ('새숫자', V._nums(c) <= ok_n), ('말끝', good_end), ('계산표시', calc_ok(ss)), ('이유꼴', cause_ok(ss))) if not v]
+                if why_no: log.append(f'이유 문장 버림({"·".join(why_no)}): ' + ' '.join(ss)[:200])
+                if not why_no:
+                    # 첫 문단에 이미 있던 배수·사유 문장(숫자가 배수·사유 숫자뿐인 것, 첫 문장 빼고)은 새 두 문장으로 바꾼다 — 같은 말 두 번 안 되게
+                    old_ss = [(i, j) for i, l in enumerate(D[0]['lines']) if isinstance(l, list) for j, s in enumerate(l)
+                              if s and (big := {n for n in V._nums(s) if len(n.replace('.', '')) >= 2}) and big <= rn | {ratio}]   # '1주당'의 1은 안 셈(rn과 같은 자). 첫 문장도(12/3 v24: Self-Refine이 배수 문장을 맨 앞으로 옮겨 두 번 됨)
+                    for i, j in old_ss: D[0]['lines'][i][j] = None
+                    li = next(i for i, l in enumerate(D[0]['lines']) if isinstance(l, list) and any(l))
+                    L = D[0]['lines'][li]; k = next(j for j, s in enumerate(L) if s) + 1
+                    L[k:k] = ss; _save(pkg, D); protect.update(x.strip() for x in ss)
+                    try: os.makedirs(os.path.dirname(wc), exist_ok=True); open(wc, 'w', encoding='utf-8').write(' '.join(ss))
+                    except Exception as e: print('   why_lead 저장 예외:', repr(e)[:120])
+                    log.append(f'첫 문단에 가장 큰 변화의 이유 넣음(옛 문장 {len(old_ss)}개 바꿈): ' + c[:60]); break
+            else: log.append('이유 문장 못 맞춤(숫자·말끝) — 그대로')
+    # ⑲ 같은 주장 되풀이(elements.claim_repeat 기준 그대로: 본문 1번·요약 1번까지) → 본문은 처음 것, 요약은 첫 줄만 남기고 지운다. 지우면 사라지는 숫자가 있으면 두고(Self-Refine 지적으로).
+    D = _doc(pkg); U = list(_units(D, EL))
+    for g in EL.claim_groups([(u[3], u[4]) for u in U]):
+        # 본문·요약 따로 1개만 남긴다. 뒤 것부터 지우고, 숫자를 잃어 못 지우면 앞 것을 지워 본다
+        #   (12/3 tfix: 첫 문단 '100주 … 460,100원으로 계산돼요'와 세금까지 든 목록 줄 — 목록 줄은 못 지워 둘 다 남았다)
+        for side in (False, True):
+            xs = [i for i in g if U[i][3] == side]; left = len(xs)
+            for i in xs[1:] + xs[:1]:
+                if left > 1 and _drop_unit(D, U[i], keep_nums=True): left -= 1; log.append('같은 주장 되풀이 지움: ' + U[i][4][:50])
+    _orphan_labels(D, EL); _save(pkg, D)
+    # ⑳ 일반론: 사실표(facts.txt) 값도 이 글의 고유명사도 없는 문장(elements.generic 기준 그대로) → 지운다. 이름표 줄만 남으면 그것도.
+    facts = EL.facts_of_pkg(pkg)
+    if facts:
+        fn, pn = EL.nums(facts), EL.proper_nouns(facts)
+        D = _doc(pkg)
+        for u in list(_units(D, EL)):
+            if EL.is_generic(u[4], fn, pn) and _drop_unit(D, u): log.append('일반론 지움: ' + u[4][:50])
+        _orphan_labels(D, EL); _save(pkg, D)
     # ③ 같은 숫자 세 번째 문단부터: 그 문장의 숫자가 글 다른 곳에 다 남아 있으면 지운다
     D = _doc(pkg); seen = {}
     for di, li, si, s, pid in list(_sents(D)):
@@ -574,6 +732,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             hit = lambda s: next((x for x in quoted if s.strip().rstrip('.') in x or x.rstrip('.') in s or lcs(x, s) >= min(20, len(x) - 2)), None)
             for di, li, si, s, _ in list(_sents(D, body_only=False)):   # 12/3 b21: 블로그 한눈에 정리는 문장 줄이라 body_only로 빠져 "지속 가능성은 … 살펴야 한다"가 3회 남았다
                 x = hit(s)
+                if s.strip() in protect: continue   # ⑱이 넣은·맞춘 배수·이유 문장은 '왜' 문항 답이라 ⑨가 자르지 않는다(12/3 v25: '사실과 해석 구분' 문항이 이유 문장을 인용)
                 if not x: continue
                 lead_ok = not D[di]['lead'] or sum(1 for t in D[di]['lines'][li] if t) > 1
                 if not re.search(r'\d', s) and lead_ok:
@@ -701,12 +860,13 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             li = max(range(len(d['lines'])), key=lambda i: len(V._nums(' '.join(x for x in d['lines'][i] if x) if isinstance(d['lines'][i], list) else (d['lines'][i] or '')) & V._nums(line)))
             d['lines'][li + 1:li + 1] = ['', row]; have |= EL.nums(row); log.append(f'그림 {img} 숫자 본문에 둠: {row}')
         _save(pkg, D)
-    # ⑯ 블로그: 사실표 계산 줄 '같은 계산으로 보유 주식 수별 세후'(storm.official_for)가 본문에 없으면 100주 세후 값이 든 줄 바로 뒤에 목록 한 줄로.
+    # ⑯ 블로그·카페: 사실표 계산 줄 '같은 계산으로 보유 주식 수별 세후'(storm.official_for)가 본문에 없으면 100주 세후 값이 든 줄 바로 뒤에 목록 한 줄로.
     #    12/3 b19~b21: checklist '해당하는 보유 주식 수별 계산'이 100주 하나로는 8회 중 7회 아니오 — 말로 시키면 숫자 줄을 늘려 밀도·되풀이에 걸린다
-    if medium == 'blog' and official is not None:
+    #    12/3 카페 v22: 같은 꼴 문항 '보유 수량별 배당금 정보'가 5회 내내 아니오(100주 하나) → 카페도 같은 줄('- ' 목록)
+    if official is not None:
         hl = next((l for x in official.docs if x.get('kind') == '계산' for l in '\n'.join(x['snippets']).split('\n') if l.startswith('같은 계산으로 보유 주식 수별')), None)
         if hl and not (EL.nums(hl) <= EL.nums(EL.load(pkg)['body'])):
-            row = '· ' + re.sub(r'\(파이어맵 계산\)$', '', hl)
+            row = ('· ' if medium == 'blog' else '- ') + re.sub(r'\(파이어맵 계산\)$', '', hl)
             D = _doc(pkg); tax = next((x for x in official.docs if x.get('kind') == '계산' and '세후' in ' '.join(x['snippets'])), None)
             m = tax and re.search(r'세금 합계 [\d,]+원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
             flat = lambda l: ' '.join(x for x in l if x) if isinstance(l, list) else (l or '')
@@ -815,7 +975,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     if tb: _save(pkg, D); log.append(f'마크다운 표 {tb}개 → 목록 줄')
     UNUM = r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)'
     keep = set().union(*[EL.nums(t) for t in EL.load(pkg)['img_text']] or [set()]) \
-        | set().union(set(), *[EL.nums(l) for l in RC.body_of(pkg).split('\n') if l.startswith('· 같은 계산으로 보유 주식 수별')])   # ⑯ 줄은 빼면 다음 회차에 또 넣는다
+        | set().union(set(), *[EL.nums(l) for l in RC.body_of(pkg).split('\n') if l.startswith(('· 같은 계산으로 보유 주식 수별', '- 같은 계산으로 보유 주식 수별'))])   # ⑯ 줄은 빼면 다음 회차에 또 넣는다
     # 그림에 쓴 숫자는 본문에 남아야 한다(elements.img_text) — 12/3 v14 '세후 389,245원' 마디를 뺐다
     for _ in range(40):
         txt = RC.body_of(pkg)
@@ -837,6 +997,15 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         while (p := step(b, 1)) is not None and same(p): b = p
         for j in [j for j in range(a, b + 1) if same(j)]: L[j] = L[j][:list(SEP.finditer(L[j]))[-1].start()]
         _save(pkg, D); log.append(f'숫자 밀도: 목록 {b - a + 1}줄 끝 마디 뺌(예: "{D[di]["lines"][li]}")')
+    # 12/3 블로그 v24: 기준일 줄만 'DART'를 풀어 썼는데 본문 8문장째에 먼저 나와 readcheck '설명없음' — 읽는 순서로 처음 나오는 DART를 푼다
+    import glob
+    if any(w == 'DART' for _, w, _ in RC.acronyms(RC.body_of(pkg))):
+        fs = sorted(glob.glob(os.path.join(pkg, 'b[0-9]*.txt'))) or sorted(glob.glob(os.path.join(pkg, 'c[0-9]*.txt')))
+        DP = re.compile(r'(?:금융감독원\s*)?(?<![(A-Za-z])DART(?![A-Za-z)])')
+        for f in fs:
+            t = open(f, encoding='utf-8').read()
+            if DP.search(t):
+                open(f, 'w', encoding='utf-8').write(DP.sub('금융감독원 전자공시(DART)', t, 1)); log.append(f'DART 처음 나온 곳 풀어 씀({os.path.basename(f)})'); break
     return log
 
 

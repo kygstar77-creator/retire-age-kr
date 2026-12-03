@@ -709,6 +709,25 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
                 if c and V._nums(c) == V._nums(t) and re.sub(r'[^가-힣]', '', c)[-2:] != e: new = c; break
         if not new: break
         D[di]['lines'][li][si] = new; _save(pkg, D); log.append(f'같은 말끝 "{e}" 세 번째 바꿈: {t[:30]} → {new[-12:]}')
+    # ⑭ 1,000자당 숫자 35 넘음(readcheck body_style 셈 그대로: 단위 붙은 숫자 ÷ 공백 뺀 글자) → 목록 줄 끝 ' · ' 마디(단위 숫자 든 것)를 하나씩 뺀다.
+    #    마디 많은 줄부터, 같으면 뒤 줄부터(해마다 표의 배당수익률·배당성향이 먼저 빠진다). 문장은 건드리지 않는다.
+    #    12/3 v12: ⑨가 checklist 인용(숫자 없는 풀이 문장)을 지우자 3회째 숫자 밀도 35 → readcheck 걸림 — 말로 시키면 숫자 문장을 지우거나 새 풀이를 짓는다
+    UNUM = r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)'
+    for _ in range(40):
+        txt = RC.body_of(pkg)
+        if len(re.findall(UNUM, txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break
+        D = _doc(pkg)
+        cand = [(di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines'])
+                if isinstance(l, str) and l.startswith('- ') and ' · ' in l and re.search(UNUM, l.rsplit(' · ', 1)[1])]
+        if not cand: break
+        di, li = max(cand, key=lambda c: (D[c[0]]['lines'][c[1]].count(' · '), c))
+        L, k = D[di]['lines'], D[di]['lines'][li].count(' · ')   # 같은 꼴 목록 줄이 이어지면(해마다 표) 같은 칸을 함께 뺀다 — 줄마다 칸 수가 들쭉날쭉하지 않게
+        same = lambda j: 0 <= j < len(L) and isinstance(L[j], str) and L[j].startswith('- ') and L[j].count(' · ') == k
+        a, b = li, li
+        while same(a - 1): a -= 1
+        while same(b + 1): b += 1
+        for j in range(a, b + 1): L[j] = L[j].rsplit(' · ', 1)[0]
+        _save(pkg, D); log.append(f'숫자 밀도: 목록 {b - a + 1}줄 끝 마디 뺌(예: "{D[di]["lines"][li]}")')
     return log
 
 

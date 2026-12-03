@@ -53,7 +53,18 @@ def official_for(item):
     o = RMmod.OfficialRM(); text = ' '.join(str(item.get(k, '')) for k in ('topic', 'clicked_title', 'query'))
     if item.get('dart'):
         c, n, y = item['dart']; o.dart_dividend(c, n, int(y))
-        o.dart_decisions(c, n, datetime.datetime.now(KST).year)   # 올해 분기 배당결정 공시(기준일·지급일·1주당 금액)
+        decs = o.dart_decisions(c, n, datetime.datetime.now(KST).year)   # 올해 분기 배당결정 공시(기준일·지급일·1주당 금액)
+        # 12/3 사장님 기준: 3분기 4,601원이 1·2분기(372·374원)의 12배인데 '왜'가 글에 없었다. 배당결정 공시엔 사유가 없어서
+        #   그 결의일이 적힌 정기보고서 '배당에 관한 사항' 문장을 사실표로 가져온다(공식 출처만). 직전 분기 대비 배수는 코드가 계산.
+        o.krx_settlement()   # 매수 기한 근거(한국거래소 T+2 설명) — 12/3 카페 img/02가 경쟁 그림보다 '못함: 매수 기한이 크게'
+        if decs:
+            o.dart_dividend_reason(c, n, datetime.datetime.now(KST).year, decs[-1][4])
+            if len(decs) >= 2:
+                (q0, d0, *_), (q1, d1, *_) = decs[-2], decs[-1]
+                a, b = int(d0.replace(',', '')), int(d1.replace(',', ''))
+                if a: o.add([d for d in o.docs if '배당결정' in d['title']][-1]['url'],
+                            f'{n} 직전 분기 대비 배당 변화(파이어맵 계산)',
+                            [f'{q1} 1주 {d1}원은 {q0} {d0}원의 약 {b / a:.1f}배(파이어맵 계산)'], kind='계산')
         # 배당 세금: 소득세법 제129조 ①2나 '100분의 14' · 지방세법 제103조의13 '소득세의 100분의 10'(지난 묶음 samdiv1103 출처 줄과 같은 조문)
         o.law_article('소득세법', '제129조', ['배당소득에 대해서는', '그 밖의 배당소득'])
         o.law_article('지방세법', '제103조의13', ['100분의 10'])
@@ -83,6 +94,9 @@ def official_for(item):
             for r in ['전국'] + regs:
                 try: o.ecos_series('901Y089', 'M', '100' if r == '전국' else APT_REGION[r], f'아파트 매매 실거래가격지수({r})', '200601')
                 except Exception as e: print('  공식 원문 실패', r, type(e).__name__)
+    try:   # 옛 담당 장점(CUTOVER D2): 대출 금리(금감원)·서울 구 실거래(국토부) 원천 — 주제 글자에 해당 말이 있을 때만, 실패는 찍고 넘어감
+        (os.path.dirname(HERE) in sys.path or sys.path.append(os.path.dirname(HERE))); __import__('legacy.research_src', fromlist=['x']).add_sources(o, text, item.get('scope'))
+    except Exception as e: print('  legacy.research_src 예외:', repr(e)[:200])
     return o
 
 
@@ -155,7 +169,8 @@ def fill_facts(item, out_dir):
           dict에 'dart': (corp_code, 이름, 첫해) / 'us': 기호 / 'fred': [(id, 이름)] / 'ecos': [(stat, 주기, 항목, 이름, 시작)]를 주면 그 공식 원문을 쓴다.
     이미 행이 있는 facts.txt는 손대지 않고 그 경로를 돌려준다(사람이 '대본 값'을 채운 표를 덮지 않게)."""
     f = os.path.join(out_dir, 'facts.txt')
-    if os.path.exists(f) and any(l.startswith('| ') and not l.startswith('| 원문') for l in open(f, encoding='utf-8')): return f
+    # 사람이 '대본 값' 칸을 하나라도 채운 표만 지킨다. 전부 '대본 전'인 표는 기계가 만든 것이라 새 조사(사유·T+2 등)로 다시 쓴다.
+    if os.path.exists(f) and any(l.startswith('| ') and not l.startswith('| 원문') and l.split(' | ')[2:3] != ['대본 전'] for l in open(f, encoding='utf-8')): return f
     item = resolve(item, out_dir)
     official, convs, _ = research(item, out_dir)
     today = datetime.datetime.now(KST).strftime('%Y-%m-%d')

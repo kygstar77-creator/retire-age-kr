@@ -695,7 +695,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         for side in (False, True):
             xs = [i for i in g if U[i][3] == side]; left = len(xs)
             for i in xs[1:] + xs[:1]:
-                if left > 1 and _drop_unit(D, U[i], keep_nums=True): left -= 1; log.append('같은 주장 되풀이 지움: ' + U[i][4][:50])
+                if left > 1 and U[i][4].strip() not in protect and _drop_unit(D, U[i], keep_nums=True): left -= 1; log.append('같은 주장 되풀이 지움: ' + U[i][4][:50])
     _orphan_labels(D, EL); _save(pkg, D)
     # ⑳ 일반론: 사실표(facts.txt) 값도 이 글의 고유명사도 없는 문장(elements.generic 기준 그대로) → 지운다. 이름표 줄만 남으면 그것도.
     facts = EL.facts_of_pkg(pkg)
@@ -1048,6 +1048,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             t = open(f, encoding='utf-8').read()
             if DP.search(t):
                 open(f, 'w', encoding='utf-8').write(DP.sub('금융감독원 전자공시(DART)', t, 1)); log.append(f'DART 처음 나온 곳 풀어 씀({os.path.basename(f)})'); break
+    try:   # 12/3 블로그 v30: 회차마다 무엇을 고쳤는지 남지 않아 첫 문장이 어디서 빠졌는지 못 찾았다 — raw/code_fix_<매체>.log에 쌓는다
+        with open(os.path.join(os.path.dirname(os.path.abspath(pkg)), 'raw', f'code_fix_{medium}.log'), 'a', encoding='utf-8') as fh:
+            fh.write(datetime.datetime.now().strftime('%H:%M:%S') + ' ' + str(len(log)) + '\n' + ''.join(f'  {x}\n' for x in log))
+    except Exception as e: print('   code_fix 기록 예외:', repr(e)[:120])
     return log
 
 

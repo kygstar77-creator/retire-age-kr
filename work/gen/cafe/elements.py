@@ -55,6 +55,19 @@ E = [
          code='elements.py:hearsay', auto='자동', copied='이름 없는 출처 말(일부 자료·일부 보도·알려져·전해) 정규식', sig='Self-Refine 지적'),
     dict(k='fact_repeat', el='같은 사실(숫자)을 여러 번 다시 말함', m='bc', src=['순돌이 12/3 지시 "같은 사실을 2번 넘게 다시 말하면 걸리도록, 사실표 키나 숫자 단위로"', 'samdivstorm1205v2 손 읽기 12/3: 15.4% ×3 · 5,347원 누적 ×3'],
          code='elements.py:fact_repeat · pack.code_fix ③', auto='자동', copied='원·% 붙은 값을 문단 단위로 셈(한눈에 정리 뺌), 3문단부터 숫자를 잃지 않는 문장 지움', sig='Self-Refine 지적'),
+    dict(k='claim_repeat', el='같은 주장(숫자 없는 말 포함)을 본문·요약에서 되풀이', m='bc',
+         src=['사장님 12/3 "누적액은 연간 확정액이 아니므로 … 비교하면 안 된다"가 첫 문단·비교 기준·한눈에 정리 3번 — 요약 1회 + 본문 1회까지'],
+         code='elements.py:claim_repeat · pack.code_fix ⑲', auto='자동', copied='12자 조각(cross_dup 자) 또는 원·% 값 모음이 같고 숫자가 포함 관계면 같은 주장, 본문 1·요약 1 넘으면 뒤의 것을 지움', sig='Self-Refine 지적'),
+    dict(k='generic', el='이 글이 아니어도 되는 정의·훈계 문장', m='bc',
+         src=['사장님 12/3 "현금 배당은 주주 계좌로 현금이 지급되는 방식이다" 등', '기억 no-filler-no-ai-tell "문장마다 할 일"'],
+         code='elements.py:generic · pack.code_fix ⑳', auto='자동', copied='사실표(facts.txt) 숫자도 이 글의 고유명사(주제 이름·법 이름·원문 기관)도 없으면 지움', sig='Self-Refine 지적'),
+    dict(k='why_change', el='가장 큰 변화(급등·급락)의 이유', m='bc',
+         src=['사장님 12/3 "3분기 4,601원이 1·2분기의 12배인데 왜가 없다"'],
+         code='rm.dart_dividend_reason · storm.official_for(직전 분기 대비 배수) · pack.code_fix ⑱ · checklist.FIXED', auto='자동',
+         copied='결의일이 적힌 정기보고서 「배당에 관한 사항」 문장을 사실표로, 첫 문단에 배수·사유 한 문장씩', sig='checklist 고정 항목'),
+    dict(k='buy_deadline', el='배당 받으려면 언제까지 사야 하나(매수 기한)', m='bc',
+         src=['한국거래소 Global KRX Ex-dividends·Ex-rights 설명(T+2) https://global.krx.co.kr/contents/GLB/06/0602/0602010204/GLB0602010204T1.jsp'],
+         code='rm.krx_settlement · pack.images 02 카드', auto='자동', copied='규칙(기준일 2영업일 전)만 — 휴장일 자료(특일정보 API 미신청 403)가 없어 날짜는 계산 안 함', sig='—'),
     dict(k='closing_repeat', el='같은 맺음꼴 반복("~해 보세요"·"~하는 편이 좋아요")', m='bc', src=['aitell.py 같은 문장 꼬리 두 어절 ×3(기존 기준)', 'samdivstorm1205v2 손 읽기 12/3: "확인해 보세요" ×3'],
          code='elements.py:closing_repeat · pack.code_fix ④', auto='자동', copied='aitell 꼬리 두 어절 ×3에서 앞 어절은 끝 음절만 봄, 세 번째부터 숫자를 잃지 않는 문장 지움', sig='Self-Refine 지적'),
     dict(k='year_gap', el='해마다 흐름에서 사이 해 건너뜀', m='bc', src=['checklist 점검 "연도별 흐름에서 중간 연도를 건너뛰지 않는가" 12/3 아니오', 'samdivstorm1205v2 손 읽기 12/3: 2019 빠짐 · 2020→2023'],
@@ -287,6 +300,73 @@ def fact_repeat(P):
     return [f'같은 숫자 "{t}"를 {n}문단에서 말함 — 2문단까지만, 그 뒤는 지운다' for t, n in sorted(c.items()) if n > 2]
 
 
+LIST_L = re.compile(r'^\s*[-·•*]\s+')
+def claim_units(P):
+    """주장 단위 [(한눈에 정리인가, 글)] — 문장(마침표로 나눔)과 목록 줄('- '·'· ' 한 줄 = 한 단위). 소제목·출처/고지 줄·끝맺음 없는 이름표 줄은 뺀다.
+    fact_repeat(body_paras)와 달리 '한눈에 정리'도 넣는다(12/3 사장님 기준 '요약 1회 + 본문 1회까지')."""
+    out = []
+    for _, t in P['parts']:
+        summ = bool(re.match(r'(## |■ ?)한눈에 정리', t.strip()))
+        for l in t.split('\n'):
+            if not l.strip() or is_meta_line(l) or l.strip().startswith(('#', '■', '|')) or re.match(r'^\s*-\s*(기준일|지난 기록|자료 수집|계산)', l): continue
+            if LIST_L.match(l):   # 목록 줄은 문장으로 끝날 때만 주장(값만 늘어놓은 줄 '· 2025년 1주당 1,668원'은 표 칸)
+                if re.search(r'[.!?]$', l.strip()): out.append((summ, LIST_L.sub('', l).strip()))
+                continue
+            for s in re.split(r'(?<=[.!?])\s+', l.strip()):
+                if re.search(r'[.!?]$', s.strip()): out.append((summ, s.strip()))
+    return out
+
+
+def _sh(s, k=12):
+    t = re.sub(r'\s+', '', s)
+    return {t[i:i + k] for i in range(max(0, len(t) - k + 1))}
+def _alln(s): return {m.group(0).replace(',', '') for m in NUM.finditer(s)}
+def same_claim(a, b):
+    """같은 주장: (12자 조각 겹침(cross_dup·self_dup과 같은 자) 또는 원·% 값 모음이 같음) 그리고 한쪽 숫자가 다른 쪽 숫자에 다 들어 있음.
+    해마다 목록 줄('2021년 1주당 1,444원, 연결 배당성향 …')은 조각이 겹쳐도 숫자가 달라 다른 주장, '4,601원 … 지급 예정일 11월 27일'은 날짜를 더 말해 다른 주장."""
+    ta, tb, na, nb = fact_tokens(a), fact_tokens(b), _alln(a), _alln(b)
+    return ((ta and ta == tb) or bool(_sh(a) & _sh(b))) and (na <= nb or nb <= na)
+def claim_groups(units):
+    """union-find로 같은 주장끼리 묶는다 → [[단위 번호…]]"""
+    par = list(range(len(units)))
+    def f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for i in range(len(units)):
+        for j in range(i + 1, len(units)):
+            if same_claim(units[i][1], units[j][1]): par[f(j)] = f(i)
+    g = collections.defaultdict(list)
+    for i in range(len(units)): g[f(i)].append(i)
+    return [v for v in g.values() if len(v) > 1]
+def claim_repeat(P):
+    """같은 주장을 본문 2번 이상 또는 요약 2번 이상. 12/3 사장님: '누적액은 연간 확정액이 아니므로 … 비교하면 안 된다'가 첫 문단·비교 기준·한눈에 정리 3번인데
+    fact_repeat가 못 잡음 — 원인 ① '한눈에 정리'를 셈에서 뺌 ② 원·% 값 없는 주장은 안 셈 ③ 본문 2문단까지 허용. 기준은 사장님 말 '요약 1회 + 본문 1회'."""
+    U = claim_units(P); out = []
+    for g in claim_groups(U):
+        b, s = [i for i in g if not U[i][0]], [i for i in g if U[i][0]]
+        if len(b) > 1 or len(s) > 1: out.append(f'같은 주장 본문 {len(b)}번·요약 {len(s)}번(본문 1·요약 1까지): ' + ' / '.join(U[i][1][:40] for i in g))
+    return out
+
+
+def facts_of_pkg(pkg):
+    """묶음 옆 facts.txt(storm.fill_facts가 쓰는 공식 원문 사실표) — 없으면 None."""
+    p = os.path.join(os.path.dirname(os.path.abspath(pkg)), 'facts.txt')
+    return open(p, encoding='utf-8').read() if os.path.exists(p) else None
+def proper_nouns(facts):
+    """이 글의 고유명사: 사실표 '주제:' 첫 낱말(회사·종목 이름) + 사실표에 나온 법 이름(소득세법 등) + DART. 내가 짓는 목록 아님 — 사실표에서만 뽑는다."""
+    m = re.search(r'주제:\s*(\S+)', facts)
+    return {x for x in ([m.group(1)] if m else []) + re.findall(r'[가-힣]+법(?=\s*제\d)', facts) + re.findall(r'([가-힣]{3,}) 원문:', facts)   # '한국거래소 원문:'(rm.krx_settlement)
+            + (['DART'] if 'DART' in facts else []) if x}
+def generic(P):
+    """사실표 값도 이 글의 고유명사도 없는 문장 = 이 글이 아니어도 되는 정의·훈계(12/3 사장님: '현금 배당은 주주 계좌로 현금이 지급되는 방식이다' 등).
+    판정은 코드: 두 자리 이상 숫자가 사실표(facts.txt)에 있거나, proper_nouns 중 하나가 들어 있으면 통과. 새 숫자 기준 없음(no-filler 원칙 '문장마다 할 일')."""
+    facts = facts_of_pkg(P['pkg'])
+    if not facts: return []
+    fn, pn = nums(facts), proper_nouns(facts)
+    return [f'사실표 값·고유명사 없는 일반론: {s[:60]}' for _, s in claim_units(P) if is_generic(s, fn, pn)]
+def is_generic(s, fn, pn): return not (nums(s) & fn) and not any(p in s for p in pn)
+
+
 def closing_key(s):
     """맺음꼴 — aitell '같은 문장 꼬리 두 어절'에서 앞 어절은 끝 음절만 남긴다('확인해 보세요'·'비교해 보세요' → '해 보세요')."""
     w = re.sub(r'[.!?…"\')\]]+$', '', s.strip()).split()
@@ -462,7 +542,7 @@ def pii(P): return [f'{n} 꼴: {m.group(0)}' for r, n in PII for m in r.finditer
 
 CHECKS = [('title_len', title_len), ('title_body', title_in_body), ('title_repeat', title_repeat), ('title_special', title_special),
           ('title_dup', title_dup), ('kw_stuff', kw_stuff), ('hidden', hidden), ('subhead', subheads), ('meta_lead', meta_lead), ('no_info', no_info), ('hearsay', hearsay),
-          ('fact_repeat', fact_repeat), ('closing_repeat', closing_repeat), ('year_gap', year_gap),
+          ('fact_repeat', fact_repeat), ('claim_repeat', claim_repeat), ('generic', generic), ('closing_repeat', closing_repeat), ('year_gap', year_gap),
           ('register', register), ('table_text', table_text), ('img_text', img_text), ('img_reuse', img_reuse), ('source', source_line),
           ('tags', tags), ('cafe_tags', cafe_no_tags), ('template', self_dup), ('links', links), ('affiliate', affiliate),
           ('ai_notice', ai_notice), ('ai_leak', ai_leak), ('wrong', pii)]

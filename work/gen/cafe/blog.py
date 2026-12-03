@@ -78,9 +78,14 @@ def category(title, topic, us=None):
         try:
             t = open(o, encoding='utf-8').read(); m = re.search(r'^카테고리\s*[:：]\s*(.+)$', t, re.M)
             tf = os.path.join(os.path.dirname(o), 'title.txt')
-            if m and os.path.exists(tf): rows.append((RMmod.overlap(title + ' ' + topic, open(tf, encoding='utf-8').read()), m.group(1).strip()))
+            if m and os.path.exists(tf):
+                tt = open(tf, encoding='utf-8').read(); rows.append((RMmod.overlap(title + ' ' + topic, tt), m.group(1).strip(), tt))
         except Exception: pass
     if not us: rows = [r for r in rows if r[1] != '미국주식']   # 12/3 v2 손 읽기: 삼성전자 글이 '미국주식'으로 갔다(제목 낱말 겹침 다수결) — 미국 기호(--us) 없는 글은 미국주식에 안 넣는다
+    # 12/3 b17: '삼성전자 배당금' 블로그가 '부동산'으로 갔다('입금·확인' 같은 낱말 겹침) → 주제 낱말(첫 낱말=종목명 빼고) 앞 두 자가 제목에 든 지난 글이 있으면 그 글들로만 다수결
+    keys = [w[:2] for w in topic.split()[1:] if len(w) >= 2]
+    same = [r for r in rows if any(k in r[2] for k in keys)]
+    rows = [r[:2] for r in (same or rows)]
     top = [c for s, c in sorted(rows, reverse=True)[:10] if s > 0]
     return collections.Counter(top).most_common(1)[0][0] if top else '경제지식'
 

@@ -589,6 +589,17 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
                         if c: d['lines'][li] = head + c; log.append('사실표 밖 마디 뺌(목록 줄): ' + l[:40])
                         elif not re.search(r'\d', l): d['lines'][li] = None; log.append('사실표 밖 목록 줄 지움: ' + l[:40])
             _save(pkg, D)
+    # ⑰ 블로그 말투: 합쇼('-니다')·해요('-요') 문장은 맺음만 평어로 다시 쓰게 하고 코드가 숫자·사실·맺음을 맞춰 본다(elements.register와 같은 H_END·Y_END·P_END).
+    #    12/3 b23: 한눈에 정리(고치기 대상 아님)가 '…함께 살펴야 합니다'로 나와 register b04 합쇼 0.20 — 고치기를 거치지 않는 조각이라 말로는 못 고친다
+    if medium == 'blog':
+        D = _doc(pkg); ch = 0
+        for di, li, si, s, _ in list(_sents(D, body_only=False)):
+            if not (EL.H_END.search(s.strip()) or EL.Y_END.search(s.strip())): continue
+            for _ in range(3):
+                c = llm('\n'.join(['아래 문장의 끝맺음만 평어체("-다")로 바꿔 한 문장으로 다시 쓰세요. 숫자·낱말·뜻은 그대로, 새 사실 금지. 다시 쓴 문장만 내놓으세요.', '', '문장: ' + s]), 'register').strip().strip('"').split('\n')[0].strip()
+                if c and V._nums(c) == V._nums(s) and EL.fact_tokens(c) <= EL.fact_tokens(s) and EL.P_END.search(c) and not EL.H_END.search(c):
+                    D[di]['lines'][li][si] = c; ch += 1; break
+        if ch: _save(pkg, D); log.append(f'평어 아닌 문장 {ch}개 맺음만 평어로')
     # ⑩ 한 문장 숫자 5개 이상(readcheck '숫자과다'와 같은 셈) → 목록 줄로 뺀다(readcheck "표로 빼거나 문장을 나눈다").
     #    12/3 v5: 짧은 문장 셋으로 나누게 했더니 '숫자가 많은 문장이 네 줄 연달아'에 걸렸다 → 목록(readcheck sents는 '- ' 줄을 건너뛴다). 숫자는 코드가 원문과 맞춰 본다
     UNIT = re.compile(r'\d[\d,.]*\s*(?:%|원|만원|억원|배|명|건|년|월|일|%p)')
@@ -597,10 +608,14 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     D = _doc(pkg)
     for di, li, si, s, _ in list(_sents(D, body_only=False)):   # b22: 한눈에 정리(summ)도 목록으로 못 빼니 같은 방법
         mm = re.search(r'\d[\d,.]*\s*(원|만원|억원|배|명|건|년|월|일|%p?)(이며|이고),? ', s)   # 숫자+단위 바로 뒤 '이며'만(b20: 쉼표 없는 '5,347원이며 연간…'도)
-        if (D[di]['lead'] or D[di]['summ']) and len(UNIT.findall(s)) >= 5 and mm:
-            j = (ord(mm[1][-1]) - 0xAC00) % 28 if '가' <= mm[1][-1] <= '힣' else 0   # '%'(퍼센트)는 받침 없음
-            end = '이다.' if medium == 'blog' else ('이에요.' if j else '예요.')
-            D[di]['lines'][li][si] = s[:mm.start(2)] + end + ' ' + s[mm.end():]
+        na = re.search(r'아니므로,? ', s)   # b23: '…5,347원은 연간 확정액이 아니므로 2025년 … 1,668원과 …' — '아니므로'는 '아니다.'로 끊는다
+        if (D[di]['lead'] or D[di]['summ']) and len(UNIT.findall(s)) >= 5 and (mm or na):
+            if mm:
+                j = (ord(mm[1][-1]) - 0xAC00) % 28 if '가' <= mm[1][-1] <= '힣' else 0   # '%'(퍼센트)는 받침 없음
+                end = '이다.' if medium == 'blog' else ('이에요.' if j else '예요.')
+                D[di]['lines'][li][si] = s[:mm.start(2)] + end + ' ' + s[mm.end():]
+            else:
+                D[di]['lines'][li][si] = s[:na.start()] + ('아니다.' if medium == 'blog' else '아니에요.') + ' ' + s[na.end():]
             log.append('첫 문단 숫자 많은 문장 둘로: ' + s[:40])
     _save(pkg, D)
     while True:

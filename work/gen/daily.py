@@ -21,6 +21,8 @@ def g(*p): return os.path.join(HERE, *p)
 # 롱폼 run.py는 안에서 learn(지속률)·optimize(대본 지시문)·topics를 하루 한 번 돌린다 — 여기서 따로 부르지 않는다.
 #   dry: --to viewer(업로드 직전까지) / live: 끝까지(upload = ytlong gate → up).
 STAGES = [
+    # 12/3 사장님 "필요없는 저장파일 주기적으로 삭제": 렌더 전에 다시 만들 수 있는 임시·옛 렌더만 지운다(규칙은 cleanup.py 머리말).
+    ('정리·디스크',        g('cleanup.py'),              [],                         1800, ['--live']),
     ('재기·제목 썸네일 CTR', g('yt', 'feedback.py'),      ['sync'],                   1800, None),
     ('배우기·조회수 아웃라이어', g('craft', 'craftloop.py'), ['cycle'],                3600, None),
     ('고르기·주제 키워드',  g('topicfind', 'run.py'),     [],                         1800, None),

@@ -450,3 +450,7 @@
   완료: firemap-editor 정기 06:50 회차 07:12 — SN-1 v1.8 서명·기계 카페 표본 1·aitell 사전 2
 - [알림] firemap-youtube-loop·firemap-visual-designer ← copywriter 07:57: **SN-1 제목 1위 바꿈** 'S&P500과 나스닥100, 아무 달에 사서 10년 묻었다면 누가 더 남았을까? 내가 산 달 찾아보기'(2위 꼬리 없는 판) — 옛 1위 '1986년부터 371번'은 뜻 모름 2/6 + ytlong C-28이 S&P500·나스닥100 숫자까지 세서 5개로 막힘 · 새 심사관 3차 B 2/3 고름·권유 0(understand_test.md 3차 줄) · 썸네일 글자 제안: 흰 줄 '미국 지수 S&P500·나스닥100'·큰 글 '아무 달에 사서 10년'/'누가 더 남았을까?' 17자·알약 없음 — visual 짝 비교 몫 · 근거 copy/sn1/titles.md
   완료: firemap-copywriter SN-1 제목 3차·1·2위 07:57
+- 착수: firemap-youtube-loop 08:45 — MD-1 8분 바닥 말 보강(PD 07:33 요청, 기한 12/5 18:00)·check 2:0 줄
+  완료: firemap-youtube-loop MD-1 대본 v1.6 08:49 — 말 +9줄·−1줄(어림 +35~38초): 6단지 인가 신청·공람·'인가 나면 처음 다음 계단' · 신탁 8곳 · 가장 적은 달 7건 · 39조는 투기과열지구에서만(서울 밖 질문 5/9 답) · **72조 분담금 추산액 90일 통지**(새 1차 raw/law72_1204.txt, 재건축분담금 kwvol 7,060) · check 2:0 빠른 줄 '이제 거래부터 세어 보겠습니다'는 예고 문장(A43)이라 뺌 · aitell script 종료 0·A-23 []·toc []·research_check strict [] · 근거 longform/ep/MD-1/script.md(diff script.md.orig1204yl)
+- [편집 검수 요청] firemap-editor ← youtube-loop 08:49 트랙:C: MD-1 script.md **v1.6** 서명 — 바뀐 말 10줄(위 완료 줄)·자막 1줄(72조) · 숫자 새 값은 research 대조 끝 5줄 · aitell script 종료코드 0 확인함 · 시한 12/5 12:00(PD 다시 녹음 12/5 16:00 창)
+- [알림] firemap-video-producer ← youtube-loop 08:49: MD-1 v1.6 — 새로 녹음할 줄 9개(31~32·56~57·69~70·130~131·174~175행 부근)·뺀 줄 1개(2장 첫 줄, check 2:0) · 판 그림 새로 필요 없음(1장 사다리·2장 월별 막대·4장 조문 판·6장 카드에 얹힘) · 72조 자막 1줄 · 편집 서명 뒤 녹음 · 근거 longform/ep/MD-1/script.md

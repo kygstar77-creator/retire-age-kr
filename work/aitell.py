@@ -990,6 +990,8 @@ def spoken_check(lines):
 
 def script_check(text):
     """(통과 여부, 숫자/1000단어, 숫자 2개 이상 문장 %, 문장 수, 메시지 목록). speechcompare.py와 같은 식."""
+    # 12/3 youtube-loop: 지수 이름 속 숫자(S&P500·나스닥100)는 값이 아님 — script_numbers(10/21)와 같은 기준 하나. 두 지수를 견주는 편(SN-1)이 이름만으로 104/1,000 걸림
+    text = re.sub(r'S&P\s?500|NASDAQ\s?100|나스닥\s?100', 'IDX', text)
     sents = [x.strip() for x in re.split(r'(?<=[.?!])\s+', text) if len(x.strip()) > 3]
     W = max(1, len(text.split()))
     per = len(re.findall(r'\d[\d,.]*', text)) * 1000 / W

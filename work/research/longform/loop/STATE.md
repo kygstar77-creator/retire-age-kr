@@ -1,3 +1,4 @@
+2026-12-03 20:53 · youtube-loop · SN-1 대본 v1(Claude 전 장·제미나이 4부분 비교, 숫자 대조 0·A-23 0·aitell 11.5)·editor 요청 · aitell script_check 지수 이름 숫자 빼기 · 판단: 6장 겹침·편입 규칙은 1차 원문 전이라 말 0, 길이 ≈8분 반이라 PD 바닥 여유 좁음 · 다음: 운용사 QQQ·SPY 보유 원문(6장 살릴지)·이해 시험 40·50·60세·심사 3명·shot_plan, MD-1 12/7 확인, 12/8 G-1203 칸 회의 판단 대기
 [PD] NDX-1 예약 업로드 끝 20:04 — https://youtu.be/7jpGepPUpEU (2026-12-04 11:30 공개, gate 통과)
 2026-12-03 04:49 · youtube-loop · SN-1 research 8칸(strict 통과)·analysis ①~⑧·실험 줄 · 판단: 1차 FRED 기준 371번(344·27)으로 본값 바꾸고 copywriter 알림, 원화 승패 뒤집힘 0을 5장 핵심으로(산수), 6장 상위 10종목은 운용사 원문 받기 전엔 숫자 안 넣음 · 다음: SN-1 대본 v1(Claude·제미나이 두 초안)·운용사 보유 종목 원문·나스닥 편입 규칙 원문, NDX-1 editor v1.7 서명 확인, A-49b 12/4
 [PD] NDX-1 '지금' 판 8장 다시(12/1 −11.9%·원화 −21.3%)·gate 막힘 6→3(review 판정·bench_check 초안·utm 줄) · 남음: editor v1.7 서명(05:30 요청) → 녹음 2줄+retake 18줄+readback → 렌더 · 롱폼 업로드 0 02:22

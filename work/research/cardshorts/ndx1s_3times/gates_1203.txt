@@ -1,0 +1,4 @@
+## work/video/out/ndx1s_3times_c1_ds.mp4 (v8)
+안전 영역 관문 통과: 52프레임(1초 간격) 글자 상자 전부 x 48~888 · y 288~1248 안
+ndx1s_3times_c1_ds.mp4 디자인 관문 통과: 배경 실사 98%(연속 없음 최장 1초) · 자막 기준 100%
+음량 −17.0 LUFS · TP −1.4 (deess --chirp-short, render_1203d.out)

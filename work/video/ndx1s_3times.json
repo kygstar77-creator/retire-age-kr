@@ -1,0 +1,350 @@
+{
+ "fps": 30,
+ "name": "ndx1s_3times",
+ "v": 8,
+ "look": "live",
+ "question": [
+  "나스닥100 1년 넘게 걸린",
+  "3번, 공통점은?"
+ ],
+ "hot": "공통점",
+ "answer": {
+  "label": "나스닥100 고점 → 다시 그 값 · 1986~2026, 고점 되찾은 34번",
+  "items": [
+   "셋 다 바닥 −30%보다 깊었다"
+  ],
+  "arrow": false
+ },
+ "base": "FRED NASDAQ100(나스닥 OMX) 일별 종가 1986~2026 · 파이어맵 계산",
+ "long": "7jpGepPUpEU",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "1986년부터",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "1년 넘긴 3번 바닥",
+      "−30%보다 깊음",
+      "",
+      3,
+      "ink"
+     ],
+     [
+      "고점서 10% 넘게",
+      "35번",
+      "",
+      134,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "나스닥100이 크게 빠졌을 때, 며칠 만에 고점을 되찾았을까요?",
+     "audio": "audio/ndx1s/2b82bea9981f7dd4.wav",
+     "frames": 95
+    },
+    {
+     "n": 2,
+     "text": "고점에서 10% 넘게 빠진 적은 서른다섯 번이었어요.",
+     "audio": "audio/ndx-1/087aab1e4543f3a3.wav",
+     "frames": 98
+    }
+   ],
+   "frames": 193
+  },
+  {
+   "kind": "bars",
+   "label": "깊이마다 날수",
+   "source": null,
+   "data": {
+    "head": "되찾기까지 보통 며칠",
+    "bars": [
+     [
+      "−10~−20%",
+      98.5,
+      "98.5일",
+      0,
+      "ink"
+     ],
+     [
+      "−20~−30%",
+      118.5,
+      "118.5일",
+      0,
+      "ink"
+     ],
+     [
+      "−30% 넘음",
+      679,
+      "679일",
+      0,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "20%에 못 미치게 빠졌을 때는, 석 달 조금 넘게 걸렸어요.",
+     "audio": "audio/ndx-1/73ae59dd02063c69.wav",
+     "frames": 121
+    },
+    {
+     "n": 4,
+     "text": "그보다 깊게 빠졌다가 30% 안쪽에서 멈췄을 때도, 넉 달 정도였습니다.",
+     "audio": "audio/ndx-1/eeebbb8a1a5c2cfb.wav",
+     "frames": 146
+    },
+    {
+     "n": 5,
+     "text": "그런데 30%를 넘어가면 이야기가 달라져요.",
+     "audio": "audio/ndx-1/968d41782ed9d734.wav",
+     "frames": 88
+    },
+    {
+     "n": 6,
+     "text": "되찾는 데 2년 가까이 걸렸습니다.",
+     "audio": "audio/ndx-1/899d0028c78a016a.wav",
+     "frames": 60
+    }
+   ],
+   "frames": 415
+  },
+  {
+   "kind": "vs",
+   "label": "끝난 34번",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "고점 되찾은 34번",
+      "보통 112일",
+      "",
+      56,
+      "ink"
+     ],
+     [
+      "가장 짧았던 때",
+      "13일",
+      "",
+      140,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "끝난 하락을 모두 합쳐 보면, 보통 넉 달이 안 걸렸어요.",
+     "audio": "audio/ndx-1/d2452e2932ee3f11.wav",
+     "frames": 112
+    },
+    {
+     "n": 8,
+     "text": "가장 짧았던 건 2주도 안 걸렸습니다.",
+     "audio": "audio/ndx-1/f5fd501f17dc01bd.wav",
+     "frames": 71
+    }
+   ],
+   "frames": 183
+  },
+  {
+   "kind": "vs",
+   "label": "1년 넘긴 3번",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "1987년 하락",
+      "602일",
+      "",
+      152,
+      "ink"
+     ],
+     [
+      "2021년 하락",
+      "756일",
+      "",
+      250,
+      "ink"
+     ],
+     [
+      "2000년 하락",
+      "5,699일(15년)",
+      "",
+      371,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "1년을 넘긴 건 세 번뿐이었어요.",
+     "audio": "audio/ndx-1/1ed1a18254cb1533.wav",
+     "frames": 65
+    },
+    {
+     "n": 10,
+     "text": "1987년 가을에 시작한 하락은, 되찾는 데 스무 달 가까이 걸렸습니다.",
+     "audio": "audio/ndx-1/066f853ecc844f47.wav",
+     "frames": 146
+    },
+    {
+     "n": 11,
+     "text": "2021년 가을의 하락은 두 해가 조금 넘었고요.",
+     "audio": "audio/ndx-1/af6cb646096a68d6.wav",
+     "frames": 99
+    },
+    {
+     "n": 12,
+     "text": "그리고 마지막 한 번이, 15년이 걸린 그 하락입니다.",
+     "audio": "audio/ndx-1/deb36eeec491c6f0.wav",
+     "frames": 102
+    }
+   ],
+   "frames": 412
+  },
+  {
+   "kind": "vs",
+   "label": "공통점",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "세 번 다 바닥이",
+      "−30%보다 깊음",
+      "",
+      82,
+      "ink"
+     ],
+     [
+      "1990년 −32.9%",
+      "205일",
+      "",
+      221,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 13,
+     "text": "이 세 번은 공통점이 하나 있어요.",
+     "audio": "audio/ndx-1/873952276c5b60ae.wav",
+     "frames": 55
+    },
+    {
+     "n": 14,
+     "text": "셋 다 바닥이 30%보다 깊었습니다.",
+     "audio": "audio/ndx-1/fc48be820ddf6ba9.wav",
+     "frames": 91
+    },
+    {
+     "n": 15,
+     "text": "다만 30%보다 깊었어도, 1990년에는 일곱 달이 안 돼 되찾았어요.",
+     "audio": "audio/ndx-1/bc8a8766ed8d9c8a.wav",
+     "frames": 150
+    }
+   ],
+   "frames": 332
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/ndx1/cut/13292544_0_r95.mp4",
+   "from": 0,
+   "frames": 95,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_5_r98.mp4",
+   "from": 95,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/6326847_0_r121.mp4",
+   "from": 193,
+   "frames": 121,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/6326847_5_r146.mp4",
+   "from": 314,
+   "frames": 146,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_12_r88.mp4",
+   "from": 460,
+   "frames": 88,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/36657225_0_r60.mp4",
+   "from": 548,
+   "frames": 60,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_32_r112.mp4",
+   "from": 608,
+   "frames": 112,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_18_r71.mp4",
+   "from": 720,
+   "frames": 71,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/36657225_3_r65.mp4",
+   "from": 791,
+   "frames": 65,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_23_r146.mp4",
+   "from": 856,
+   "frames": 146,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/36657225_6_r99.mp4",
+   "from": 1002,
+   "frames": 99,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/34282980_0_r102.mp4",
+   "from": 1101,
+   "frames": 102,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_30_r55.mp4",
+   "from": 1203,
+   "frames": 55,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_37.5_r91.mp4",
+   "from": 1258,
+   "frames": 91,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/34282980_2.6_r186.mp4",
+   "from": 1349,
+   "frames": 186,
+   "start": 0
+  }
+ ],
+ "credits": "Gültekin Kaya · Just For Music And Film · K · kaboompics (Pexels License)"
+}

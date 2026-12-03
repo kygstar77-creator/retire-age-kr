@@ -1,0 +1,29 @@
+{
+ "name": "ndx1s_3times",
+ "ep": "NDX-1",
+ "from_long": "7jpGepPUpEU",
+ "mp4": "work/video/out/ndx1s_3times_c1_ds.mp4",
+ "publishAt": "2026-12-06T19:20:00+09:00",
+ "publish_plan": "slots 12/6 19:20 ndx1s(지수 축, copywriter 12/1 07:56) · 관문 기한 12/6 07:20 · ndx1s_specs.md #1",
+ "title": "나스닥100 고점 되찾는 데 1년 넘긴 3번, 공통점은? #shorts",
+ "description": "전체 계산: https://youtu.be/7jpGepPUpEU · 이번 주 값: 12월 1일 종가로 나스닥100은 10월 6일 고점보다 11.9% 아래(FRED, 12/3 확인)\n\n나스닥100이 1986년부터 고점에서 10% 넘게 빠진 35번 가운데, 다시 고점을 되찾은 34번(나머지 1번은 10월 6일 고점에서 시작해 아직 안 끝난 지금 하락)을 바닥 깊이로 나눠 보면 되찾기까지 걸린 날수의 가운데 값이 −10~−20%는 98.5일, −20~−30%는 118.5일, −30%보다 깊으면 679일이었어요. 1년을 넘긴 세 번(1987년 602일·2021년 756일·2000년 5,699일)은 모두 바닥이 −30%보다 깊었습니다. 다만 1990년(−32.9%)은 205일 만에 되찾아, 깊다고 다 1년을 넘긴 건 아니에요.\n\n지난 40년 동안 그랬다는 기록이에요. 지금 하락이 얼마나 갈지 말하는 것이 아니고, 특정 상품을 사거나 팔라는 뜻도 아닙니다.\n\n자료: FRED NASDAQ100(나스닥 OMX) 일별 종가 1986-01-02~ · 날수는 고점 날부터 그 값을 다시 넘은 날까지 달력 날(주말 포함) · 배당 빠진 가격 지수 · 파이어맵 계산\n배경 영상: Gültekin Kaya · Just For Music And Film · K · kaboompics (Pexels License)\nAI 음성 내레이션",
+ "tags": "나스닥100,나스닥 하락,QQQ,나스닥 회복,미국 주식",
+ "layout": "c1clip",
+ "look": "live",
+ "title_review": {
+  "understand": "understand.md"
+ },
+ "cover": "work/research/cardshorts/ndx1s_3times/cover_1203.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "WEB_Gr6uPjE",
+ "uploaded_at": "2026-12-04 00:32:17",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-06T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
+}

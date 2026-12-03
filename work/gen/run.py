@@ -315,7 +315,9 @@ def sign_screen(E, d, res):
     import screen, aitell, lfrender
     bad = [f"장면{r['n']} 멈춤" for r in res if r.get('stopped')]
     st = open(os.path.join(E, 'screen_text.txt'), encoding='utf-8').read()
-    body = '\n'.join(l.split('] ', 1)[1] for l in st.splitlines() if l.startswith('[') and '] ' in l)
+    # 이 편 props 칸만 본다 — '## 화면 코드:' 칸은 여러 편이 같이 쓰는 부품(parts/fm.tsx '월 100만원 원금' 등)이고, gen_from.sig는 해시(12/3 실측 '2204' 오탐)
+    props_part = st.split('\n## 화면 코드:', 1)[0]
+    body = '\n'.join(l.split('] ', 1)[1] for l in props_part.splitlines() if l.startswith('[') and '] ' in l and not l.startswith('[gen_from.'))
     ok_n = screen._nums(open(os.path.join(E, 'script.md'), encoding='utf-8').read() + open(os.path.join(E, 'facts.txt'), encoding='utf-8').read())
     extra = sorted(screen._nums(body) - ok_n)
     if extra: bad.append('대본·사실표에 없는 화면 숫자 ' + ', '.join(extra[:6]))

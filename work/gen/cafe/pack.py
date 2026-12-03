@@ -649,6 +649,12 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             if not segs or not part: continue
             m = re.search(r'× ([\d,]+주)', line)
             row = ('· ' if medium == 'blog' else '- ') + (f'{m[1]} 기준 ' if m and m[1] not in ' '.join(segs) else '') + ' · '.join(segs)
+            # 12/3 b19: 카페도 같은 원문 줄로 같은 목록 줄을 만들어 블로그↔카페 겹침(cross_dup)에 걸렸다 → 블로그는 조각 순서·'기준' 자리를 바꾼 꼴 가운데 카페와 12자 조각이 안 겹치는 것
+            if medium == 'blog' and cafe_pkg and os.path.exists(os.path.join(cafe_pkg, 'order.txt')):
+                import itertools
+                cs = EL.shingles(EL.load(cafe_pkg)['body']); pre = f'{m[1]} ' if m and m[1] not in ' '.join(segs) else ''
+                alts = [f'· {pre}{" · ".join(p)}' for p in itertools.permutations(segs)] + [f'· {" · ".join(p)}' + (f'({m[1]} 기준)' if pre else '') for p in itertools.permutations(segs)]
+                row = next((a for a in alts if not EL.shingles(a) & cs), row)
             d = next(x for x in D if x['f'] == part)
             li = max(range(len(d['lines'])), key=lambda i: len(V._nums(' '.join(x for x in d['lines'][i] if x) if isinstance(d['lines'][i], list) else (d['lines'][i] or '')) & V._nums(line)))
             d['lines'][li + 1:li + 1] = ['', row]; have |= EL.nums(row); log.append(f'그림 {img} 숫자 본문에 둠: {row}')

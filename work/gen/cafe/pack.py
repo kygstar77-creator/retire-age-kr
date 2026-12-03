@@ -103,9 +103,15 @@ def images(pkg, official, name):
         tax = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
         m = tax and re.search(r'1주 ([\d,]+)원 × 100주 = 세전 ([\d,]+)원 .*세금 합계 ([\d,]+)원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
         if m:   # 12/3 재실행: 연도별 표가 경쟁 그림보다 '못함'(단순 텍스트 표) → 둘째 그림도 결론 숫자 하나(100주 세후)
-            _B.card(os.path.join(pkg, 'img', '02.png'), '100주 기준 · 세금 15.4%', f'마지막 배당 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
-                    parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'{m[3]}원')], sub=f'세전 {m[2]}원',
-                    src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13', scene='wallet_coins', wide=True)
+            # 12/3 v11: 같은 그림이 '지급일' 경쟁 그림(nahai03)에 3번 다 '못함 — 매수 기한·날짜가 크게 보임'. 매수 기한은 사실표에 없다(지어내지 않는다)
+            #   → 사실표에 있는 날짜만: 꼬리표에 마지막 분기 지급 예정일, 보조 줄에 작년 4분기(결산) 배당기준일·이사회결의일(시험 3번 중 1번 '나음', 원래 판 0번)
+            q4 = next((x for x in official.docs if '배당결정' in x['title'] and f'{y - 1}년 4분기' in x['title']), None)
+            q4m = q4 and re.search(r'배당기준일 [\d-]+\((\d+월 \d+일)\).*?이사회결의일 [\d-]+\((\d+월 \d+일)\)', ' '.join(q4['snippets']))
+            _B.card(os.path.join(pkg, 'img', '02.png'), (f'{add[-1][0]}분기 {pay[1]} 지급 · 100주 기준' if add and pay else '100주 기준 · 세금 15.4%'),
+                    f'{name} 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
+                    parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'세금 {m[3]}원')],
+                    sub=(f'작년 4분기: {q4m[1]} 기준 · {q4m[2]} 결정' if q4m else f'세전 {m[2]}원'),
+                    src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13', scene='wallet_coins')
             done = ['01.png', '02.png']; return done
         _B.table(os.path.join(pkg, 'img', '02.png'), f'{name} 보통주 1주당 현금배당금', ['연도', '1주 배당금', '연결 배당성향'], rows,
                       note='마지막 해는 보고서 기준일까지 누적', src='금융감독원 DART 정기보고서 「배당에 관한 사항」')
@@ -329,12 +335,12 @@ def _status(u):
     except Exception as e: return getattr(e, 'code', type(e).__name__)
 
 
-def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src_line, basis):
+def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src_line, basis, method=''):
     os.makedirs(pkg, exist_ok=True)
     summary = [s.lstrip('-•* ').strip() for s in summary if '한눈에 정리' not in s and s.strip('-•* ')]
     basis = basis.replace('DART ', '금융감독원 전자공시(DART) ', 1)   # readcheck '설명없음': 처음 나오는 DART를 풀어 쓴다
     parts = [lead] + cafe_secs + ['\n'.join(['## 한눈에 정리', '', *[f'- {s}' for s in summary], '', *([calc, ''] if calc else []),
-                                              f'※ 기준일: {basis}. {DISCLAIM[2:]}', f'출처: {src_line}', AI_NOTE])]
+                                              f'※ 기준일: {basis}. {DISCLAIM[2:]}', *([f'※ 계산: {method}'] if method else []), f'출처: {src_line}', AI_NOTE])]
     for f in os.listdir(pkg):
         if re.match(r'c\d\d\.txt$', f): os.remove(os.path.join(pkg, f))
     order = ['카페 발행 순서', '제목: title.txt', f'게시판: {board}', 'img/00.png']
@@ -378,6 +384,16 @@ def refine(pkg, feedback, official, medium='cafe'):
         if t.startswith(head):   # 12/3 v2 블로그: 고친 판 맨 앞에 꾸밈 없는 제목 줄("삼성전자 2026년 배당 흐름")이 붙었다 — 소제목 앞의 문장 아닌 줄은 버리고 원래 소제목을 둔다
             while keep and not keep[0].startswith(head) and not re.search(r'[.!?다요]$', keep[0].strip()): keep = keep[1:]
             if not keep or not keep[0].startswith(head): keep = [t.split('\n', 1)[0]] + keep
+        # 12/3 v11: 고치기마다 숫자 없는 새 문장("세후 실수령액은 … 원 단위로 반올림했어요", "배당수익률만 보고 …")을 지어 넣어 checklist '사실 제한'이 4회 내내 새로 걸렸다
+        #   → 원래 조각의 어느 문장과도 12자 넘게 이어서 겹치지 않는 숫자 없는 새 문장은 버린다(고쳐 쓴 문장은 원문과 겹치니 남는다. 12자는 elements.cross_dup 겹침 기준)
+        import difflib
+        olds = [x for l in t.split('\n') for x in SENT.split(l.strip()) if x.strip()]
+        same = lambda a: any(difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b)).size >= 12 for b in olds)
+        def _guard(l):
+            if not l.strip() or l.startswith(head) or l.lstrip().startswith(LIST_HEAD): return l
+            ss = [x for x in SENT.split(l.strip()) if x.strip() and (re.search(r'\d', x) or same(x))]
+            return ' '.join(ss) if ss else None
+        keep = [g for g in (_guard(l) for l in keep) if g is not None]
         out = re.sub(r'\n{3,}', '\n\n', '\n'.join(keep)).strip()
         rest = set().union(set(), *[V._nums(open(os.path.join(pkg, g), encoding='utf-8').read()) for g in os.listdir(pkg) if g != f and re.match(r'[bc]\d\d\.txt$', g)])
         lost = (V._nums(t) & ok) - V._nums(out) - rest   # 12/3 v2 블로그: 고치기에서 2분기 374원이 빠져 '누계 5,347원'의 더한 값이 안 맞게 됐다 — 글 어디에도 안 남는 공식 원문 숫자를 잃은 조각만 그대로 둔다(12/3 v2 재실행: '4분기'의 4 때문에 자료 얘기 문장 지우기가 전부 되돌려졌다)
@@ -643,6 +659,32 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             if cur: out.append(cur)
             D[di]['lines'][li:li + 1] = out
         _save(pkg, D); log.append('숫자 문장 네 줄 연달아 → 목록: ' + seq[0][:30])
+    # ⑬ 절마다 말투 비율(elements.register: 우리 발행 카페 글 절 범위 실측)을 벗어나면 합쇼체 문장을 해요체로 하나씩 바꾼다(표 _yo, 하나 건너 하나부터).
+    #    12/3 v9: [코드 register] c00~c03 합쇼 0.67~0.75(범위 ~0.60) — Self-Refine에 '섞어 쓰라'고 하면 한 문장 안에서 '했어요, …이었습니다'처럼 섞었다
+    if medium == 'cafe':
+        ref = EL.register_ref('cafe')
+        if ref:
+            hi_h, lo_y = max(r[0] for r in ref), min(r[1] for r in ref)
+            D = _doc(pkg)
+            for d in D:
+                def _r(): return EL._register('\n'.join((' '.join(x for x in l if x) if isinstance(l, list) else (l or '')) for l in d['lines']))
+                r = _r()
+                if not r or r[3] < 3 or (r[0] <= hi_h and r[1] >= lo_y): continue
+                hs = [(li, si) for li, l in enumerate(d['lines']) if isinstance(l, list) for si, t in enumerate(l) if t and EL.H_END.search(t.strip()) and _yo(t)]
+                for li, si in hs[1::2] + hs[0::2]:
+                    t = d['lines'][li][si]; d['lines'][li][si] = _yo(t); log.append(f'말투 비율({d["f"]}): {t[-10:]} → {d["lines"][li][si][-8:]}')
+                    r = _r()
+                    if r[0] <= hi_h and r[1] >= lo_y: break
+            # 12/3 v11: '한눈에 정리' 목록 줄이 모두 '-습니다'라 checklist '절마다 -요·-습니다를 섞는가 → 아니오'(목록 줄은 register 셈 밖) → 둘째 줄부터 하나 건너 하나를 해요체로
+            for d in D:
+                if not d['summ']: continue
+                rows = [i for i, l in enumerate(d['lines']) if isinstance(l, str) and l.startswith('- ') and EL.H_END.search(l.strip())]
+                ys = [i for i, l in enumerate(d['lines']) if isinstance(l, str) and l.startswith('- ') and EL.Y_END.search(l.strip())]
+                if len(rows) >= 2 and not ys:
+                    for i in rows[1::2]:
+                        c = _yo(d['lines'][i][2:])
+                        if c: log.append(f'말투 섞기(한눈에 정리): {d["lines"][i][-10:]} → {c[-8:]}'); d['lines'][i] = '- ' + c
+            _save(pkg, D)
     # ⑪ 같은 말끝 세 문장 연속(readcheck '어미반복' 셈 그대로: readcheck.sents·끝 한글 두 자) → 세 번째 문장 말끝만 바꾼다.
     #    12/3 v6: Self-Refine에 말로 시키면 문장을 붙여 86자 '긴문장'을 만들거나(3회) 다른 곳에 새로 생겼다(1회 4곳→2회 1곳→3회 긴문장) → 코드가 한 문장씩.
     #    카페 '-니다'는 표로 바꾸고(있습니다→있어요 등), 표에 없거나 블로그('-다')면 그 한 문장만 다시 쓰게 해 숫자가 같고 말끝이 달라졌을 때만 넣는다.

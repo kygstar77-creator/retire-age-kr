@@ -318,7 +318,8 @@ def hearsay(P):
     return [f'이름 없는 출처 — 공식 원문 값만 남기고 지운다: {s.strip()[:90]}' for s in re.split(r'(?<=[.!?])\s+|\n', P['body']) if HEARSAY.search(s)]
 
 
-H_END = re.compile(r'(습니다|습니까|입니다|됩니다|합니다|십시오|ㅂ니다|답니다|랍니다)[.!?]?$')
+# 12/3 v10: 'ㅂ니다'는 낱자라 '다릅니다·보여줍니다'(완성 글자)를 못 잡아 평어로 셌다 → 합쇼 평서·의문은 끝 '니다·니까'로
+H_END = re.compile(r'(니다|니까|십시오)[.!?]?$')
 Y_END = re.compile(r'(요|죠)[.!?]?$')
 P_END = re.compile(r'(다|라|까)[.!?]?$')
 def _register(text):

@@ -147,7 +147,7 @@ def images(pkg, official, name):
     return sorted(done)
 
 
-def write_pkg(pkg, title, lead_t, secs, summary, imgs, cat, tg, src_line, basis):
+def write_pkg(pkg, title, lead_t, secs, summary, imgs, cat, tg, src_line, basis, method=''):
     os.makedirs(pkg, exist_ok=True)
     for f in os.listdir(pkg):
         if re.match(r'b\d\d\.txt$', f): os.remove(os.path.join(pkg, f))
@@ -159,7 +159,7 @@ def write_pkg(pkg, title, lead_t, secs, summary, imgs, cat, tg, src_line, basis)
         return one_per_line('\n'.join(lines))
     summary = [s.lstrip('-•* ').strip() for s in summary if '한눈에 정리' not in s and s.strip('-•* ')]
     parts = [one_per_line(lead_t)] + [sec(s) for s in secs] + ['\n\n'.join(['■ 한눈에 정리', *summary]),
-             '\n'.join([f'- 기준일: {basis}', f'- 출처: {src_line}', f'- {DISCLAIM_B}', f'- {AI_NOTE_B}'])]
+             '\n'.join([f'- 기준일: {basis}', *([f'- 계산: {method}'] if method else []), f'- 출처: {src_line}', f'- {DISCLAIM_B}', f'- {AI_NOTE_B}'])]
     order = ['블로그 발행 순서', '제목: title.txt', f'카테고리: {cat}', f'태그: {", ".join(tg)}']
     for i, p in enumerate(parts):
         open(os.path.join(pkg, f'b{i:02d}.txt'), 'w', encoding='utf-8').write(p.strip() + '\n'); order.append(f'b{i:02d}.txt')
@@ -233,7 +233,11 @@ def main():
         basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({x['title'].split('(')[-1].rstrip(')') for x in official.docs}))
     tg, vol = tags(title, body)
     cat = category(title, a.topic, a.us)
-    write_pkg(pkg, title, lead_v, secs_v, summ, imgs, cat, tg, src_line, basis)
+    # 12/3 카페 v10과 같은 이유(checklist '계산 기준 명시') — 사실표 계산 줄의 세율 그대로
+    tx = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
+    tr = tx and re.search(r'× ([\d,]+주) = 세전 .*?소득세 ([\d.]+%)', ' '.join(tx['snippets']))
+    method = f'{tr[1]} 세후 금액은 세전(1주 배당금 × {tr[1]})에서 소득세 {tr[2]}와 지방소득세를 뺀 값(소득세법 제129조 · 지방세법 제103조의13, 파이어맵 계산)' if tr else ''
+    write_pkg(pkg, title, lead_v, secs_v, summ, imgs, cat, tg, src_line, basis, method)
     print('   코드로 고치기', len(P.code_fix(pkg, 'blog', cafe_pkg, official)), '곳')   # pack.code_fix — 카페와 겹친 문장까지
     print('   제목', title, '· 카테고리', cat, '· 태그', len(tg))
     print('⑦ 관문(블로그) + checklist + 카페와 겹침')

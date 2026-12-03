@@ -160,6 +160,8 @@ class OfficialRM:
                 return None
             dps, dpsp = get('1주당 배당금', '보통주'), get('1주당 배당금', '종류주')
             base, pay, board = get('배당기준일'), get('지급 예정'), get('이사회결의일')
+            # 12/3 v12: 3분기 4,601원이 정기인지 특별인지 독자 셋 중 둘이 헷갈림(understand.md) — 공시 원문 '배당구분'·'배당금총액'·'시가배당률' 칸을 그대로 싣는다
+            kind_, yl, ylp, tot = get('배당구분'), get('시가배당률', '보통주'), get('시가배당률', '종류주'), get('배당금총액')
             if not dps: continue
             q = {'03': '1분기', '06': '2분기', '09': '3분기', '12': '4분기(결산)'}.get((base or '----------')[5:7], '')
             md = lambda d: f'{d}({int(d[5:7])}월 {int(d[8:10])}일)' if d and re.match(r'\d{4}-\d\d-\d\d', d) else (d or '-')
@@ -168,6 +170,9 @@ class OfficialRM:
                      f'배당기준일 {md(base)} · 배당금 지급 예정일 {md(pay)} · 이사회결의일 {md(board)}'
                      + (f' · 조회일 {datetime.date.today()} 기준 지급 예정일이 이미 지났음(실제 입금은 각자 계좌 확인)' if pay and pay[:10] < str(datetime.date.today()) else ''),
                      f'{q} 1주 {dps}원 × 100주 = 세전 {int(dps.replace(",", "")) * 100:,}원(파이어맵 계산)']
+            if kind_ or yl: lines.append(f'배당구분 {kind_ or "-"}(공시 원문 칸) · 시가배당률 보통주 {yl or "-"}% · 종류주(우선주) {ylp or "-"}%')
+            if tot and re.fullmatch(r'[\d,]+', tot):
+                t = int(tot.replace(',', '')); lines.append(f'배당금총액 {tot}원' + (f'(약 {round(t / 1e12)}조 원, 파이어맵 계산)' if t >= 1e12 else ''))
             self.add(link, f'{name} {(base or str(year))[:4]}년 {q} 현금ㆍ현물배당결정(DART)', lines)
             out.append((q, dps, base, pay))
         return out

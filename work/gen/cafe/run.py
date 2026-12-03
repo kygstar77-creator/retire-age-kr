@@ -75,7 +75,11 @@ def main():
         src_line = f"{item['dart'][1]} 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)"
     else:
         basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({d0['title'].split('(')[-1].rstrip(')') for d0 in official.docs}))
-    P.write_pkg(pkg, title, lead_v, secs_v, summ, imgs, a.board, a.slot, (a.calc.format(item=a.item) if any(re.search(pt, title) for pt, ph in editgate.CALC if ph == 'dividend') else ''), src_line, basis)
+    # 12/3 v10: checklist '공식 출처와 계산 기준을 명시하는가 → 아니오'(출처 줄만 있고 세후 값의 계산 기준이 없음) → 사실표 계산 줄의 세율 그대로 한 줄
+    tx = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
+    tr = tx and re.search(r'× ([\d,]+주) = 세전 .*?소득세 ([\d.]+%)', ' '.join(tx['snippets']))
+    method = f'{tr[1]} 세후 금액은 세전(1주 배당금 × {tr[1]})에서 소득세 {tr[2]}와 지방소득세를 뺀 값(소득세법 제129조 · 지방세법 제103조의13, 파이어맵 계산)' if tr else ''
+    P.write_pkg(pkg, title, lead_v, secs_v, summ, imgs, a.board, a.slot, (a.calc.format(item=a.item) if any(re.search(pt, title) for pt, ph in editgate.CALC if ph == 'dividend') else ''), src_line, basis, method)
     print('   코드로 고치기', len(P.code_fix(pkg, 'cafe', official=official)), '곳')   # 자료 얘기·해마다 목록·같은 숫자/맺음 세 번째(pack.code_fix)
     # 표지: 주제어 = 주제 앞 두 낱말, 숫자 줄 = 마지막 해 1주 배당금(공식 원문 값)
     w = a.topic.split()

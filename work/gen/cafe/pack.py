@@ -616,6 +616,13 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         if not k: continue
         if cnt.get(k, 0) >= 2 and not D[di]['lead'] and V._nums(s) <= V._nums(_text(D, (di, li, si))):
             _drop(D, di, li, si); log.append(f'같은 맺음 ~{k} 세 번째 지움: ' + s[:50]); continue
+        if cnt.get(k, 0) >= 2:   # 12/3 b18·b19: 숫자 든 세 번째 '~야 한다'는 Self-Refine에 말로 시켜도 두 번 다 남았다 → 맺음만 다시 쓰게 하고 코드가 숫자·맺음을 맞춰 본다
+            for _ in range(3):
+                c = llm('\n'.join(['아래 문장의 끝맺음 "~' + k + '"만 다른 꼴로 바꿔 한 문장으로 다시 쓰세요. 숫자·낱말·뜻·말투(' + ('평어체 "-다"' if medium == 'blog' else '해요체') + ')는 그대로, 새 사실 금지. 다시 쓴 문장만 내놓으세요.', '', '문장: ' + s]), 'closing').strip().strip('"').split('\n')[0].strip()
+                k2 = EL.closing_key(c)
+                if c and V._nums(c) == V._nums(s) and k2 != k and cnt.get(k2, 0) < 2 and EL.fact_tokens(c) <= EL.fact_tokens(s) \
+                        and (EL.P_END if medium == 'blog' else EL.Y_END).search(c) and not EL.H_END.search(c):
+                    D[di]['lines'][li][si] = c; log.append(f'같은 맺음 ~{k} 세 번째 맺음만 바꿈: {s[:30]} → {c[-20:]}'); k = k2; break
         cnt[k] = cnt.get(k, 0) + 1
     _save(pkg, D)
     # ⑤ 블로그↔카페 12자 조각 겹침(elements.cross_dup 기준 그대로)

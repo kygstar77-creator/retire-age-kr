@@ -467,7 +467,9 @@ def s_render(ctx):
 def s_viewer(ctx):
     v = os.path.join(WORK, 'viewer.py')
     if not os.path.exists(v): return 'viewer.py 없음 — 건너뜀(자리만)'
-    code, tail = sh([v, ctx['ep']] + __import__('legacy.rival', fromlist=['x']).args(ctx['ep']), ok=(0, 1, 3, 75))   # CUTOVER B24 경쟁 1위 --rival
+    try: rival = __import__('legacy.rival', fromlist=['x']).args(ctx['ep'])   # CUTOVER B24 경쟁 1위 --rival — 실패해도 막지 않고 찍고 넘어감(12/3 지휘자)
+    except Exception as e: rival = []; print(f'  legacy.rival 실패(건너뜀): {type(e).__name__}: {e}', flush=True)
+    code, tail = sh([v, ctx['ep']] + rival, ok=(0, 1, 3, 75))
     if code == 3: raise Stop('기계 시청: 제미나이 한도가 다 막힘 — 다음 실행에서 이어 감')
     if code == 75: raise Stop('기계 시청: 렌더 중인 영상이라 기다림')
     first = next((l for l in tail.splitlines() if 'VIEWER' in l), tail.splitlines()[-1] if tail else '')

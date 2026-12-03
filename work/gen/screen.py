@@ -464,7 +464,8 @@ def make_screen(d, scenes=None, ep=None, vfix=FEEDBACK_ROUNDS, critic='code2vide
     facts = load_facts(d)
     if not facts: raise RuntimeError(f'사실표 행 없음 — {os.path.join(d, "facts.txt")}(cafe.storm.fill_facts 뒤에도). 숫자·출처를 댈 데가 없어 화면을 만들지 않는다')
     allk = [x['kind'] for s in sb for x in s['scene_list']] or ['big']
-    comp = __import__('legacy.motion', fromlist=['x']).pick_comp(unit or os.path.basename(os.path.normpath(ep or d)), allk)   # CUTOVER B43 지난 편 틀 빼고 Thompson(unit = 편 이름 — optimize._learn(learn/<편>.json)이 실측을 붙이는 열쇠) · 옛: pick_comp(allk) —2026-12-03 실측: 장면마다 고르면 1장면 X1·2장면 NDX1로 갈려 assemble이 멈춘다 — 편 전체 kind로 한 번
+    try: comp = __import__('legacy.motion', fromlist=['x']).pick_comp(unit or os.path.basename(os.path.normpath(ep or d)), allk)   # CUTOVER B43 지난 편 틀 빼고 Thompson(unit = 편 이름 — optimize._learn(learn/<편>.json)이 실측을 붙이는 열쇠) · 옛: pick_comp(allk) —2026-12-03 실측: 장면마다 고르면 1장면 X1·2장면 NDX1로 갈려 assemble이 멈춘다 — 편 전체 kind로 한 번
+    except Exception as e: comp = pick_comp(allk); print(f'  legacy.motion 실패 — 옛 pick_comp(건너뜀): {type(e).__name__}: {e}', flush=True)
     out = []
     for s in sb:
         if scenes and s['n'] not in scenes: continue

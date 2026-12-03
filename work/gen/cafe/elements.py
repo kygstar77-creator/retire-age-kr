@@ -361,7 +361,7 @@ def facts_of_pkg(pkg):
 def proper_nouns(facts):
     """이 글의 고유명사: 사실표 '주제:' 첫 낱말(회사·종목 이름) + 사실표에 나온 법 이름(소득세법 등) + DART. 내가 짓는 목록 아님 — 사실표에서만 뽑는다."""
     m = re.search(r'주제:\s*(\S+)', facts)
-    return {x for x in ([m.group(1)] if m else []) + re.findall(r'[가-힣]+법(?=\s*제\d)', facts) + re.findall(r'([가-힣]{3,}) 원문:', facts)   # '한국거래소 원문:'(rm.krx_settlement)
+    return {x for x in ([m.group(1)] if m else []) + re.findall(r'[가-힣]+법(?=\s*제\d)', facts) + re.findall(r'([가-힣]{3,}) 원문(?::|\s*\|)', facts)   # '한국거래소 원문:'(rm.krx_settlement) · 12/4 사장님 승인: 표 형태 사실행 인식('| 한국거래소 원문 |')
             + (['DART'] if 'DART' in facts else []) if x}
 def generic(P):
     """사실표 값도 이 글의 고유명사도 없는 문장 = 이 글이 아니어도 되는 정의·훈계(12/3 사장님: '현금 배당은 주주 계좌로 현금이 지급되는 방식이다' 등).

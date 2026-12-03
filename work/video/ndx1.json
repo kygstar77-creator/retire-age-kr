@@ -228,21 +228,12 @@
      },
      "xmin": 8,
      "xmax": 46,
-     "xticks": [
-      10,
-      20,
-      30,
-      40
-     ],
+     "xticks": [],
      "xunit": "%",
      "xname": "얼마나 빠졌나",
      "ymax": 800,
      "yticks": [
-      0,
-      200,
-      400,
-      600,
-      800
+      0
      ],
      "yunit": "일",
      "yname": "되찾기까지 며칠",
@@ -324,7 +315,7 @@
    "lines": [
     {
      "text": "나스닥100 지수가 가장 높게 마감한 날은 올해 10월 6일이었습니다.",
-     "audio": "audio/ndx-1/c09e6520975bba7c.wav",
+     "audio": "audio/ndx-1/4efbda354a352f4f.wav",
      "frames": 125,
      "cap": null
     },
@@ -359,13 +350,13 @@
      "cap": null
     },
     {
-     "text": "그러고 나서 조금 올라, 11월 25일 종가로는 고점보다 17% 정도 아래예요.",
-     "audio": "audio/ndx-1/132fc606bcd61046.wav",
-     "frames": 158,
+     "text": "그러고 나서 조금씩 올라, 12월 1일 종가로는 고점보다 12% 정도 아래예요.",
+     "audio": "audio/ndx-1/ec54f67e5cb905bb.wav",
+     "frames": 156,
      "cap": null
     }
    ],
-   "frames": 263,
+   "frames": 261,
    "data": {
     "pic": "bg/ndx1/board/now_line.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -911,21 +902,12 @@
      },
      "xmin": 8,
      "xmax": 46,
-     "xticks": [
-      10,
-      20,
-      30,
-      40
-     ],
+     "xticks": [],
      "xunit": "%",
      "xname": "얼마나 빠졌나",
      "ymax": 800,
      "yticks": [
-      0,
-      200,
-      400,
-      600,
-      800
+      0
      ],
      "yunit": "일",
      "yname": "되찾기까지 며칠",
@@ -1423,21 +1405,12 @@
      },
      "xmin": 8,
      "xmax": 46,
-     "xticks": [
-      10,
-      20,
-      30,
-      40
-     ],
+     "xticks": [],
      "xunit": "%",
      "xname": "얼마나 빠졌나",
      "ymax": 800,
      "yticks": [
-      0,
-      200,
-      400,
-      600,
-      800
+      0
      ],
      "yunit": "일",
      "yname": "되찾기까지 며칠",
@@ -1756,11 +1729,11 @@
     {
      "text": "원화로 세면, 고점이 언제였는지부터 달라지는 거예요.",
      "audio": "audio/ndx-1/d5e8c7785282f43c.wav",
-     "frames": 103,
+     "frames": 94,
      "cap": null
     }
    ],
-   "frames": 387,
+   "frames": 378,
    "data": {
     "pic": "bg/ndx1/board/krw_line.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -2014,7 +1987,7 @@
     {
      "text": "먼저 내가 처음 산 날이 고점에서 얼마나 아래였는지 보세요.",
      "audio": "audio/ndx-1/b83bcc191169fe4c.wav",
-     "frames": 96,
+     "frames": 101,
      "cap": null
     },
     {
@@ -2024,13 +1997,13 @@
      "cap": null
     }
    ],
-   "frames": 243,
+   "frames": 248,
    "data": {
     "src": "bg/ndx1/stock/6326847.mp4",
     "license": "Pexels 6326847 무료(kaboompics)",
     "say": "처음 산 날",
     "side": "left",
-    "from": 117
+    "from": 111
    }
   },
   {
@@ -2074,13 +2047,13 @@
      "cap": null
     },
     {
-     "text": "가장 최근 종가로 보면, 고점까지 20% 가까이 더 올라야 해요.",
-     "audio": "audio/ndx-1/ac122d015b6cf086.wav",
-     "frames": 120,
+     "text": "가장 최근 종가로 보면, 고점까지 아직 10% 넘게 더 올라야 해요.",
+     "audio": "audio/ndx-1/89f27a510c8496c7.wav",
+     "frames": 125,
      "cap": null
     }
    ],
-   "frames": 310,
+   "frames": 315,
    "data": {
     "pic": "bg/ndx1/board/need_up.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -2216,7 +2189,7 @@
     {
      "text": "2000년에는 고점을 되찾자마자 다시 10% 넘게 빠졌어요.",
      "audio": "audio/ndx-1/3cc8b8db074ddac8.wav",
-     "frames": 108,
+     "frames": 128,
      "cap": null
     },
     {
@@ -2226,7 +2199,7 @@
      "cap": null
     }
    ],
-   "frames": 197,
+   "frames": 217,
    "data": {
     "pic": "bg/ndx1/board/twin_valley.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -2297,11 +2270,11 @@
     {
      "text": "그리고 이 표는 종가로만 셌습니다.",
      "audio": "audio/ndx-1/5c50a74096157525.wav",
-     "frames": 72,
+     "frames": 67,
      "cap": null
     }
    ],
-   "frames": 72,
+   "frames": 67,
    "data": {
     "src": "bg/ndx1/stock/8134590.mp4",
     "license": "Pexels 8134590 무료(kaboompics)",
@@ -2353,7 +2326,7 @@
     {
      "text": "나스닥100이 고점에서 10% 넘게 빠진 하락은, 열 번 중 아홉 번이 한 해 안에 끝났습니다.",
      "audio": "audio/ndx-1/3b1092396372711b.wav",
-     "frames": 156,
+     "frames": 158,
      "cap": null
     },
     {
@@ -2363,7 +2336,7 @@
      "cap": null
     }
    ],
-   "frames": 260,
+   "frames": 262,
    "data": {
     "pic": "bg/ndx1/board/summary_1.png",
     "license": "파이어맵 자체 제작 판(출처는 판 안)",
@@ -2484,11 +2457,11 @@
     {
      "text": "",
      "audio": null,
-     "frames": 171,
+     "frames": 180,
      "cap": null
     }
    ],
-   "frames": 171,
+   "frames": 180,
    "data": {
     "src": "bg/ndx1/stock/15671645.mp4",
     "license": "Pexels 15671645 무료(Ammad Rasool)",
@@ -2515,8 +2488,8 @@
    ],
    "frames": 714,
    "data": {
-    "pic": "bg/ndx1/stock/sunset_last.jpg",
-    "license": "Pexels 15671645 무료(Ammad Rasool)",
+    "pic": "bg/ndx1/stock/hill_end.jpg",
+    "license": "Pexels 36657225 무료(K)",
     "baked": true,
     "zoom": [
      1.0,
@@ -2565,13 +2538,13 @@
   ],
   "starts": [
    908,
-   1786,
-   4166,
-   5650,
-   8378,
-   10166,
-   11536,
-   12500
+   1784,
+   4164,
+   5648,
+   8367,
+   10155,
+   11535,
+   12514
   ],
   "total": 8,
   "topic": null,
@@ -2579,7 +2552,7 @@
   "dark": [
    [
     0,
-    15408
+    15433
    ]
   ],
   "hide": [
@@ -2588,28 +2561,28 @@
     1122
    ],
    [
-    1771,
-    1964
+    1769,
+    1962
    ],
    [
-    4151,
-    4304
+    4149,
+    4302
    ],
    [
-    5635,
-    5730
+    5633,
+    5728
    ],
    [
-    8363,
-    8494
+    8352,
+    8483
    ],
    [
-    10151,
-    10247
+    10140,
+    10236
    ],
    [
-    11521,
-    11610
+    11520,
+    11609
    ]
   ],
   "top": 3,

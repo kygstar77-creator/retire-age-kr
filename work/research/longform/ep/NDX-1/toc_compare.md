@@ -76,8 +76,8 @@
 | 3 닷컴은 왜 15년 | 4:00 | 2000-03-27 고점 → 바닥 −82.9% → 2015-11-03 · 원문에 있는 이유만(가격지수라 배당 빠짐 — 배당 넣으면 짧아지는지는 확인 필요) · 나머지 33번과 얼마나 다른가 | https://www.youtube.com/watch?v=TT46dYq2-SI (08:42 닷컴) · https://www.youtube.com/watch?v=dPgPHCUwRRs (06:15 긴 하락장 3번) |
 | 4 이번 하락은 표 어디에 | 5:30 | 우리 몫: 지금 −19.8%·49일째를 35번 표 위에 점 하나로 · 같은 깊이(−15~25%)에서 멈춘 지난 하락의 회복 날수 범위 · 더 깊어진 하락(2000·2022)은 −20%를 몇 날째에 지났나 | https://www.youtube.com/watch?v=-EKY0sC4Kd4 (5:59 하락 속도, 배수 11.8) · https://www.youtube.com/watch?v=TT46dYq2-SI (07:08 −15% vs −20%, 배수 96.5) |
 | 5 매달 넣었다면 | 7:00 | 2021-11-19 고점부터 매달 같은 돈을 넣은 경우 본전 날(같은 FRED 자료, calc.py) vs 고점 한 번 · 원화로 세면(ECOS, 확인 필요) | https://www.youtube.com/watch?v=fewTitcsbWk (01:49 534일 vs 409일·04:13 환율, 배수 2.7) · https://www.youtube.com/watch?v=cBijkLa6QEM (적립 회복 기간) |
-| 6 그래서·누구라면 | 8:30 | 회복 산수(−20%면 +25%) · 갖고 계신 분(내 산 날을 표에 놓아 보는 법)·새로 시작하려는 분(기다림에도 값이 있었다 — 셀 수 있을 때만) — 권유 없음 | https://www.youtube.com/watch?v=cBijkLa6QEM (회복 산수) · https://www.youtube.com/watch?v=7qSqQJAiJJA (05:56 기회비용, 배수 21.7) |
-| 7 함정 | 9:30 | 가격지수 vs 내 ETF(보수·배당·환율) · 본전 찾고 다시 빠진 적(1987→1989, 2000-01 짧은 회복 뒤) · 하루 종가 기준이라 장중 값과 다름 | https://www.youtube.com/watch?v=CcJUEAoQVrU (03:52 본전은 안전선 아님) · https://www.youtube.com/watch?v=FuMxH_PLR9M (06:21 2001년 재하락) |
+| 6 그래서, 내 경우라면 (12/3 PD: 대본 장 이름 — 처음 이름 그래서·누구라면) | 8:30 | 회복 산수(−20%면 +25%) · 갖고 계신 분(내 산 날을 표에 놓아 보는 법)·새로 시작하려는 분(기다림에도 값이 있었다 — 셀 수 있을 때만) — 권유 없음 | https://www.youtube.com/watch?v=cBijkLa6QEM (회복 산수) · https://www.youtube.com/watch?v=7qSqQJAiJJA (05:56 기회비용, 배수 21.7) |
+| 7 놓치기 쉬운 것 (12/3 PD: 대본 장 이름 — 처음 이름 함정) | 9:30 | 가격지수 vs 내 ETF(보수·배당·환율) · 본전 찾고 다시 빠진 적(1987→1989, 2000-01 짧은 회복 뒤) · 하루 종가 기준이라 장중 값과 다름 | https://www.youtube.com/watch?v=CcJUEAoQVrU (03:52 본전은 안전선 아님) · https://www.youtube.com/watch?v=FuMxH_PLR9M (06:21 2001년 재하락) |
 | 8 끝 | 10:30 | 세 숫자 한 번 · '지난 날수는 앞날을 말해 주지 않는다' · 마음으로 닫는 한 줄 · 고정 끝 줄 | https://www.youtube.com/watch?v=-EKY0sC4Kd4&t=585 · https://www.youtube.com/watch?v=TT46dYq2-SI&t=608 |
 
 # 경쟁 비교 3줄

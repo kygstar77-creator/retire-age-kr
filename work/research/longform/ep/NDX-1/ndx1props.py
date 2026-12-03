@@ -158,11 +158,11 @@ scenes += [ask(7, [106]), broll('hill', [107], '끝이 아니었어요'), board(
            board('price_vs_etf', [111, 112]), broll('calendar', [113], '종가로만 셌습니다'), board('day1987', [114, 115, 116])]
 # 8 정리 (117~126) — 장 카드 없음(motion asks 1~7), 정리 판이 8장 시작 · 댓글 줄 뒤 숨 쉴 실사 5.7초(말 없음) → 다음 편 안내 + 최종 화면 20초
 scenes += [board('summary_1', [117, 118]), broll('hill', [119], '지난 날수가 말하지 않는 것'[:13]), board('summary_2', [120, 121]),
-           broll('window', [122, 123], '다음에 볼 날짜'), broll('notebook', [124, 125], '댓글로 남겨 주세요'), broll('sunset', [], None, quiet=171)]   # 12/1 PD: 말 합 477.8초 → 8분 바닥(A-15 중간 광고) 2.2초 모자람, 대본을 늘리지 않고 끝 숨 쉴 실사(규칙 '3초 이상')를 5.7초로
-END_PIC = 'bg/ndx1/stock/sunset_last.jpg'
-pc = cid_of('sunset')
+           broll('window', [122, 123], '다음에 볼 날짜'), broll('notebook', [124, 125], '댓글로 남겨 주세요'), broll('sunset', [], None, quiet=180)]   # 12/1 PD: 말 합 477.8초 → 8분 바닥(A-15 중간 광고) 2.2초 모자람, 대본을 늘리지 않고 끝 숨 쉴 실사(규칙 '3초 이상')를 5.7초로 · 12/3 PD: v1.7 녹음 뒤 480.0초(바닥에 딱 걸림) → 6.0초(quiet 180)
+END_PIC = 'bg/ndx1/stock/hill_end.jpg'   # 12/3 PD: sunset 끝 프레임(밝기 20)은 U5 8초에 걸림 → sunset_open(16.5초)은 U5 6.0초로 통과했지만 bgcheck 평평도 0.547(≥0.45)이라 '판'으로 세어 같은 판 24초(≤20)에 걸림 → hill 클립 9초(숲길 뒷모습, 평평도 0.005·밝기 104), 확대 1.0→1.10 모의 U5 최장 2.0초
+pc = cid_of('hill')
 scenes += [S('pic', [126], pic=END_PIC, license=f"Pexels {pc} 무료({CR[pc]['author'].strip()})" if pc in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
-if pc not in CR: MISSING.append('실사 sunset(끝 그림)')
+if pc not in CR: MISSING.append('실사 hill(끝 그림)')
 scenes[-1]['frames'] += END_PAD
 scenes[-1]['lines'].append({'text': '', 'audio': None, 'frames': END_PAD, 'cap': None, 'i': None})
 

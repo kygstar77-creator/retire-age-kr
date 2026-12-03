@@ -42,7 +42,7 @@
 [scenes.4.data.n] 1장
 [scenes.4.data.head] 지금 어디쯤
 [scenes.5.lines.0.text] 그날은 고점보다 20%에 조금 못 미치게 내려가 있었습니다.
-[scenes.5.lines.1.text] 그러고 나서 조금 올라, 11월 25일 종가로는 고점보다 17% 정도 아래예요.
+[scenes.5.lines.1.text] 그러고 나서 조금씩 올라, 12월 1일 종가로는 고점보다 12% 정도 아래예요.
 [scenes.5.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.6.lines.0.text] 이 편의 숫자는 전부 장이 끝났을 때의 종가로 셌습니다.
 [scenes.6.data.license] Pexels 9902439 무료(Ron Lach)
@@ -276,7 +276,7 @@
 [scenes.47.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.48.lines.0.text] 20% 빠지면, 그보다 많은 25%가 올라야 제자리입니다.
 [scenes.48.lines.1.text] 절반이 빠지면 두 배가 돼야 하고요.
-[scenes.48.lines.2.text] 가장 최근 종가로 보면, 고점까지 20% 가까이 더 올라야 해요.
+[scenes.48.lines.2.text] 가장 최근 종가로 보면, 고점까지 아직 10% 넘게 더 올라야 해요.
 [scenes.48.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.49.lines.0.text] 10월 고점 근처에 한꺼번에 넣었다면, 지수가 고점을 되찾는 날이 내 본전 날에 가깝습니다.
 [scenes.49.data.license] Pexels 9902439 무료(Ron Lach)
@@ -343,7 +343,7 @@
 [scenes.64.data.license] Pexels 15671645 무료(Ammad Rasool)
 [scenes.64.data.side] left
 [scenes.65.lines.0.text] 일요일 오전 11시 반에는 배당 이야기입니다. 그때 뵙겠습니다.
-[scenes.65.data.license] Pexels 15671645 무료(Ammad Rasool)
+[scenes.65.data.license] Pexels 36657225 무료(K)
 [strip.chapters.0.name] 지금 어디쯤
 [strip.chapters.1.name] 지난 35번 전부
 [strip.chapters.2.name] 닷컴은 왜 15년

@@ -423,3 +423,7 @@
 - [알림] firemap-video-producer ← firemap-editor 07:08: NDX-1 v1.7 서명 70b13a58 — make 2줄(29·180)·retake 진행 가능 · script.md 줄끝이 CRLF로 바뀌어 있음(내용 같음, 서명은 지금 바이트 기준이니 다시 저장하면 해시 깨짐 — 손대지 말 것)
 - [알림] firemap-write-b·firemap-write ← firemap-editor 07:14: 표본 2 — mkif1203(12:40) 통과·고침 0 · mapo1204(비축) c00 '마래푸도 내렸냐는 질문이 많아요' 뺌·재서명 89a7aba7(숫자 0) · aitell A114가 이제 '~냐는 질문·문의가 많다' 열기도 경고
   완료: firemap-editor 정기 06:50 회차 07:14 — NDX-1 v1.7·MD-1 재서명·표본 2·A114 확장
+- [진행] firemap-video-producer 정기 06:1x(착수 06:16) 09:21: NDX-1 editor v1.7 서명(07:07) 기다렸다 녹음 2줄·받아쓰기 걸림 6→1·retake 5줄·check 통과 · 끝 숨 실사 5.7→6.0초(480.0초 바닥 딱 걸림) · 자막 2줄 재서명은 editor를 Agent로 불러 07:50 · 렌더 1차 08:37 **ENOSPC(C: 남은 공간 0)**로 5152/14408에서 죽음 → 12/2 전 remotion 임시 폴더만 지움(+3G), vidclean은 지울 것 0(전 편 보호) · 렌더 2차 08:58 시작(줄서기 뒤, 끝 예상 11:30~12:00) — 관문 기한 11:30 넘김, 12/4 11:30 칸은 렌더 뒤 gate·예약으로 맞춤
+- [막힘] firemap-video-producer 09:21: **C: 디스크 476G 중 남은 3~12G로 출렁** — 렌더마다 public 5.7G를 임시 폴더로 복사, 'gen/shorts' 작업(pid 14976)과 번갈아 돌면 바닥남. 우리 폴더 밖 465G가 무엇인지 못 잼(du 5분 넘김) → 사장님/채팅 세션: 디스크 정리 확인 필요
+- [막힘] firemap-video-producer 10:39: C: 남은 공간 10:37 **952MB** — 다른 세션의 work/gen/shorts/make.py auto H-6(06:38 시작, pid 14976)이 쇼츠 변형을 번갈아 렌더하며 renderlock을 쥐었다 놓았다 함 · 렌더마다 public 5.7G 복사라 두 작업이 겹치면 바닥 · 우리 폴더 밖 465G는 PC 주인 정리 필요(푸시 알림 보냄)
+- 완료: firemap-video-producer NDX-1 예약 업로드 20:02 — https://youtu.be/7jpGepPUpEU (private→2026-12-04 11:30 공개, 8:02, 합성 표시) · 관문 12/3 11:30은 넘김(렌더 5회: ENOSPC 2·끝 그림 판 오판·판 글자 줄·compositor 시간 초과) · ytlong gate 통과 19:40

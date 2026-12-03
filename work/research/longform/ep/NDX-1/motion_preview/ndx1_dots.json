@@ -185,21 +185,12 @@
   },
   "xmin": 8,
   "xmax": 46,
-  "xticks": [
-   10,
-   20,
-   30,
-   40
-  ],
+  "xticks": [],
   "xunit": "%",
   "xname": "얼마나 빠졌나",
   "ymax": 800,
   "yticks": [
-   0,
-   200,
-   400,
-   600,
-   800
+   0
   ],
   "yunit": "일",
   "yname": "되찾기까지 며칠",
@@ -298,5 +289,6 @@
    }
   }
  },
- "_note": "2026-12-02 motion ndx1dots.py — calc_out_1125·calc2_out_1127·calc4_out_1127 assert. ndx1props dots(use)가 data에 uses[use]를 덮어씀(p.end=장면 프레임)"
+ "_note": "2026-12-02 motion ndx1dots.py — calc_out_1125·calc2_out_1127·calc4_out_1127 assert. ndx1props dots(use)가 data에 uses[use]를 덮어씀(p.end=장면 프레임)",
+ "pd_1203": "12/3 PD: ytlong 판 글자 줄 중앙 12(≤8) — 점 그림 3번(38프레임)이 OCR 상자 13~19개(눈금 글자 9개 포함). 눈금 글자 지움(y 0일만·x 없음), 기준은 1년 선·세로선(지금 −19.8%·−30%)·축 이름. 가린 프레임 모의 58/86 ≤8. 원본 .orig1203pd"
 }

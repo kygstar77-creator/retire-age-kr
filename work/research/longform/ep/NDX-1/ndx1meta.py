@@ -77,7 +77,7 @@ m.update({
         'q5_사람의몫': "예 — '같은 깊이 10번은 짧으면 석 달 길면 열 달'·'원화로 세면 고점 날이 달라 더 깊다'·'매달 넣었으면 아홉 달 가까이 먼저 본전'은 원자료로 갈라 낸 우리 판단."},
     'endscreen': {'how': 'Studio 최종 화면 — 업로드 뒤', 'status': '미정 — link-plan-1125.md 짝 표대로(채팅 세션 몫)'},
     'made_by': 'firemap-video-producer', 'made_at': '2026-12-02',
-    'video': os.path.join(VID, 'out', 'ndx1.mp4').replace('\\', '/'),
+    'video': os.path.join(VID, 'out', 'ndx1_ds.mp4').replace('\\', '/'),
     'click_ok': [],
     'todo': '12/2 06:2x PD 첫 판 — 남은 것: visual 판 22장·motion 점 그림(12/2 18:00) → ndx1props.py → ndx1meta.py 다시(챕터) → lfrender text·editor stamp → 렌더 → screen·bgcheck·눈 검사·scorecard → 12/3 올리기 전 확인(FIRST2·지금 값) → cafe_url → gate·예약 12/4 11:30(관문 12/3 11:30)'})
 json.dump(m, open(MP, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

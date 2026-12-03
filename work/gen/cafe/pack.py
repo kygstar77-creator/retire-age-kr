@@ -713,17 +713,32 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     # ⑭ 1,000자당 숫자 35 넘음(readcheck body_style 셈 그대로: 단위 붙은 숫자 ÷ 공백 뺀 글자) → 목록 줄 끝 ' · ' 마디(단위 숫자 든 것)를 하나씩 뺀다.
     #    마디 많은 줄부터, 같으면 뒤 줄부터(해마다 표의 배당수익률·배당성향이 먼저 빠진다). 문장은 건드리지 않는다.
     #    12/3 v12: ⑨가 checklist 인용(숫자 없는 풀이 문장)을 지우자 3회째 숫자 밀도 35 → readcheck 걸림 — 말로 시키면 숫자 문장을 지우거나 새 풀이를 짓는다
+    # ⑮(⑭ 앞) 마크다운 표 → 목록 줄: elements.table_text '표 내용은 검색에 안 잡힘 → 글로도'. 칸은 '첫 칸 둘째 칸 · 머리 값 · 머리 값'(해마다 목록 ②와 같은 꼴).
+    #    12/3 v14: Self-Refine이 해마다 목록을 표로 바꿔 [코드 table_text] '표에만 있는 숫자 29개' — 말로 시키면 다음 회차에 또 표로 만든다
+    D = _doc(pkg); tb = 0
+    for d in D:
+        L = d['lines']; i = 0
+        while i < len(L):
+            if not (isinstance(L[i], str) and L[i].strip().startswith('|')): i += 1; continue
+            j = i
+            while j < len(L) and isinstance(L[j], str) and L[j].strip().startswith('|'): j += 1
+            cells = [[c.strip() for c in r.strip().strip('|').split('|')] for r in L[i:j]]
+            head = cells[0]; body = [c for c in cells[1:] if not all(re.fullmatch(r':?-+:?', x) for x in c if x)]
+            rows = ['- ' + ' '.join(c[:2]) + ''.join(f' · {h} {v}' for h, v in zip(head[2:], c[2:]) if v) for c in body if c and c[0]]
+            L[i:j] = rows; i += len(rows); tb += 1
+    if tb: _save(pkg, D); log.append(f'마크다운 표 {tb}개 → 목록 줄')
     UNUM = r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)'
+    keep = set().union(*[EL.nums(t) for t in EL.load(pkg)['img_text']] or [set()])   # 그림에 쓴 숫자는 본문에 남아야 한다(elements.img_text) — 12/3 v14 '세후 389,245원' 마디를 뺐다
     for _ in range(40):
         txt = RC.body_of(pkg)
         if len(re.findall(UNUM, txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break
         D = _doc(pkg)
         cand = [(di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines'])
-                if isinstance(l, str) and l.startswith('- ') and ' · ' in l and re.search(UNUM, l.rsplit(' · ', 1)[1])]
+                if isinstance(l, str) and l.startswith('- ') and ' · ' in l and re.search(UNUM, l.rsplit(' · ', 1)[1]) and not EL.nums(l.rsplit(' · ', 1)[1]) & keep]
         if not cand: break
         di, li = max(cand, key=lambda c: (D[c[0]]['lines'][c[1]].count(' · '), c))
         L, k = D[di]['lines'], D[di]['lines'][li].count(' · ')   # 같은 꼴 목록 줄이 이어지면(해마다 표) 같은 칸을 함께 뺀다 — 줄마다 칸 수가 들쭉날쭉하지 않게
-        same = lambda j: 0 <= j < len(L) and isinstance(L[j], str) and L[j].startswith('- ') and L[j].count(' · ') == k
+        same = lambda j: 0 <= j < len(L) and isinstance(L[j], str) and L[j].startswith('- ') and L[j].count(' · ') == k and not EL.nums(L[j].rsplit(' · ', 1)[1]) & keep
         a, b = li, li
         while same(a - 1): a -= 1
         while same(b + 1): b += 1

@@ -324,7 +324,8 @@ def sim(a, b):
     A, B = _grams(a), _grams(b); return len(A & B) / math.sqrt(len(A) * len(B)) if A and B else 0.0   # 글자 2-gram 코사인(0/1 벡터)
 
 
-def allocate(C, n, medium, seed, exclude=()):
+def allocate(C, n, medium, seed, exclude=(), past=()):
+    """past = 지난 편 제목(B3 재탕 확인) — MMR 겹침 비교에 이미 고른 것과 같은 자리로 넣는다(새 문턱 없음, DIVERSITY 그대로)."""
     ps, pc, why = F.posteriors(medium)
     rnd = random.Random(seed)
     used = set(F.norm(x) for x in exclude); chosen = []
@@ -339,7 +340,7 @@ def allocate(C, n, medium, seed, exclude=()):
         scope = max(draw_c, key=draw_c.get)
         pool = [c for c in live[sig] if c['scope'] == scope]
         top = max(c['score'] or 0 for c in pool) or 1
-        mmr = lambda c: (1 - DIVERSITY) * ((c['score'] or 0) / top) - DIVERSITY * max([sim(c['term'], x['term']) for x in chosen] or [0])
+        mmr = lambda c: (1 - DIVERSITY) * ((c['score'] or 0) / top) - DIVERSITY * max([sim(c['term'], x['term']) for x in chosen] + [sim(c['term'], t) for t in past] or [0])
         c = max(pool, key=mmr)
         used.add(F.norm(c['term']))
         chosen.append(dict(c, signal=sig, thompson={'signal': {k: round(v, 3) for k, v in draw_s.items()}, 'scope': {k: round(v, 3) for k, v in draw_c.items()}}))
@@ -349,6 +350,19 @@ def allocate(C, n, medium, seed, exclude=()):
 def recent_yt(days):
     lim = (today() - datetime.timedelta(days=days)).isoformat()
     return {F.norm(r['term']) for r in F.picks('yt') if r.get('date', '') >= lim and r.get('date') != today().isoformat()}
+
+
+def past_yt_titles(days):
+    """B3(옛 youtube-loop '재탕 확인'): 최근 days일 우리 롱폼 제목(uploads.jsonl, 교체된 줄 뺌)."""
+    lim = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).isoformat()
+    out = []
+    try:
+        for l in open(os.path.join(WORK, 'research', 'longform', 'loop', 'uploads.jsonl'), encoding='utf-8'):
+            try: r = json.loads(l)
+            except ValueError: continue
+            if r.get('title') and not r.get('replaced') and (r.get('publishAt') or '') >= lim: out.append(re.sub(r'#\S+', '', r['title']).strip())
+    except OSError: pass
+    return out
 
 
 def used_cafe_items():
@@ -368,7 +382,7 @@ def build():
     n_cafe = len(cad.get('cafe') or [])     # 카페 하루 칸 수(slots.json cadence)
     C, info = candidates(max(N_YT, n_cafe), excl)
     seed = int(today().strftime('%Y%m%d'))
-    yt, why_yt = allocate(C, N_YT, 'yt', seed, excl)
+    yt, why_yt = allocate(C, N_YT, 'yt', seed, excl, past_yt_titles(topics.DAYS))
     cafe, why_cafe = allocate(C, n_cafe, 'cafe', seed + 1, used_cafe_items())
     blog, why_blog = allocate(C, sum(len(v) for v in C.values()), 'blog', seed + 2)    # 블로그 칸은 cadence에 없다 → 전체를 Thompson 순서로 줄 세움, 위에서부터 쓴다
     board = None

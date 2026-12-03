@@ -25,6 +25,26 @@ def text_rules(top, big):
     return p
 
 
+def _lum(rgb):
+    """WCAG 2.x 상대 휘도(sRGB 선형화)."""
+    c = [v / 255 for v in rgb[:3]]; c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contrast(im, xy, text, font, fill):
+    """C-13 '글자-배경 대비 3:1 이상'(WCAG 큰 글) — 글자 바로 바깥 둘레(MaxFilter 5px − 글자 칠)의 평균 휘도 대 글자색.
+    C-14대로 테두리가 대비를 맞추는 수단이면 둘레는 테두리 색이 된다 → 테두리가 빠지거나 얇아지면 사진이 둘레로 들어와 대비가 떨어진다."""
+    import numpy as np
+    from PIL import ImageFilter
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).text(xy, text, font=font, fill=255)
+    fm = np.asarray(m) > 0; r = (np.asarray(m.filter(ImageFilter.MaxFilter(5))) > 0) & ~fm
+    a = np.asarray(im.convert('RGB'), dtype=np.float64) / 255
+    if not r.any(): return None
+    lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4); L = (lin @ np.array([0.2126, 0.7152, 0.0722]))[r].mean()
+    l1, l2 = sorted((_lum(fill), L), reverse=True)
+    return round(float((l1 + 0.05) / (l2 + 0.05)), 2)
+
+
 def char_range():
     """C-02(두 줄 합 높이 ≤ 화면 45%)와 C-35(줄 폭 85~95%)를 함께 지키는 줄당 글자 수(공백 빼고) — 새 기준이 아니라 두 적용값에서 나오는 셈.
     줄 높이 한도 s = 1080×0.45 ÷ (2×줄 간격 1.10) → 그 크기에서 한글 한 자 폭(NotoSansKR-Black '가')으로 85%·95% 폭을 나눈다."""
@@ -72,14 +92,17 @@ def render(out_png, photo, top, big, hot=None, ya=0.5):
     im = M.shade(im, max(0, y - 160), HH, band); im = M.shade(im, 0, tshade[0], tshade[1], top=True); d = ImageDraw.Draw(im)
     boxes = [d.textbbox((X0, 36), top, font=M.f(ts, '700'), stroke_width=tsw)]
     d.text((X0, 36), top, font=M.f(ts, '700'), fill=M.WHITE, stroke_width=tsw, stroke_fill=M.INK)
+    drawn = [((X0, 36), top, M.f(ts, '700'), M.WHITE)]
     for k, (t, s) in enumerate(zip(big, sizes)):
         fnt = M.f(s, 'black'); yy = y - int(s * 0.12)
         boxes.append(d.textbbox((X0, yy), t, font=fnt, stroke_width=sw))
         d.text((X0, yy), t, font=fnt, fill=M.WHITE if k == 0 else M.ORANGE, stroke_width=sw, stroke_fill=M.INK)   # C-13
+        drawn.append(((X0, yy), t, fnt, M.WHITE if k == 0 else M.ORANGE))
         if k == 0 and hot and hot in t:
             x = X0 + d.textlength(t[:t.index(hot)], font=fnt)
             d.text((x, yy), hot, font=fnt, fill=M.ORANGE, stroke_width=sw, stroke_fill=M.INK)
         y += int(s * ls)
+    cr = [contrast(im, *x) for x in drawn]   # 덧칠(hot)은 같은 테두리·같은 주황이라 줄 단위로 잰다
     sm = im.resize((1280, 720), Image.LANCZOS); sm.save(out_png)
     for p in (412, 168): sm.resize((p, p * 9 // 16), Image.LANCZOS).save(out_png.replace('.png', f'_{p}.png'))
     TB.write_lines(out_png, top, big, hot, by='gen/yt/thumb.py')
@@ -91,7 +114,9 @@ def render(out_png, photo, top, big, hot=None, ya=0.5):
         if boxes[i][3] > boxes[i + 1][1]: prob.append(f'겹침: 글자 상자 {i}·{i + 1} 세로로 {boxes[i][3] - boxes[i + 1][1]}px')
     for i, w in enumerate(widths):
         if not WMIN <= w <= WMAX: prob.append(f'C-35 큰 글 {i + 1}줄 폭 {w:.0%}(85~95% 밖)')
+    for i, c in enumerate(cr):
+        if c is not None and c < 3: prob.append(f'C-13 대비 {c}:1 < 3:1 (글자 상자 {i})')
     big_top = min(b[1] for b in boxes[1:]) / HH
     if big_top < 1 - HMAX - 0.02: prob.append(f'C-02 큰 글이 아래 {1 - big_top:.0%}까지 올라옴')
     return dict(png=os.path.basename(out_png), photo=photo, gamma=gamma, top_px=ts, sizes=sizes, widths=widths,
-                big_area=round(1 - big_top, 3), boxes=boxes, luma=round(TB.luma(out_png), 1), problems=prob)
+                big_area=round(1 - big_top, 3), boxes=boxes, contrast=cr, luma=round(TB.luma(out_png), 1), problems=prob)

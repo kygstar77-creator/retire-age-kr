@@ -151,9 +151,17 @@ def posteriors(medium):
             y = (math.log(max(s['value'], 1)) / md, sb)
             if a in by_sig: by_sig[a].append(y)
             if scope_of.get(s['unit']) in by_scope: by_scope[scope_of[s['unit']]].append(y)
+    nl = 0
+    if medium == 'yt':   # legacy 이식: 옛 롱폼 7일 조회를 범위 관측에 더한다(각자 자기 중앙값으로 나눈 y — legacy_prior.py 머리말)
+        try:
+            if HERE not in sys.path: sys.path.insert(0, HERE)
+            import legacy_prior
+            for sc, obs in legacy_prior.scope_obs().items():
+                if sc in by_scope: by_scope[sc] += obs; nl += len(obs)
+        except Exception: pass
     post = lambda obs: {k: optimize._post(m0, sb, v) for k, v in obs.items()}
     n = sum(len(v) for v in by_sig.values())
-    return post(by_sig), post(by_scope), f'{medium}: 잰 편 {n}개, 기준 {len(S.get("ref") or [])}개 log 중앙값 {md:.2f}, 사전 평균 {m0:.3f} 분산 {sb:.4f}'
+    return post(by_sig), post(by_scope), f'{medium}: 잰 편 {n}개(옛 편 범위 관측 {nl}개), 기준 {len(S.get("ref") or [])}개 log 중앙값 {md:.2f}, 사전 평균 {m0:.3f} 분산 {sb:.4f}'
 
 
 def good_terms(medium):

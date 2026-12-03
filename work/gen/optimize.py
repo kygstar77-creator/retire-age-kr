@@ -91,8 +91,18 @@ TASKS = {
         what='롱폼 썸네일 문구 지시문(gen/yt/meta.py 썸네일 글 후보 프롬프트 끝에 덧붙임)',
         score='노출 클릭률(ytreach csv 공개 뒤 받은 날 전부, 노출 수 가중) — gen/yt/feedback.value',
         buckets=100, instruction_pos='Q_end'),
+    # 12/3 옛 직원 이식(work/gen/legacy): 옛 지시문이 감으로 고른 갈림길 — 우리 실측으로 갈리지 않았다 → 고정 갈래 Thompson(arm_for)이 실측으로 고른다.
+    #   OPRO 단계 없음. 점수 꼴은 위 갈래와 같다(카페 = cafe_post 꼴, 롱폼 = longform_script 꼴). 근거는 legacy/variants.py 머리 주석.
+    'cafe_form': dict(what='카페 글 형식 4종(옛 firemap-write form.txt: 1 원문 정리·2 계산 사례·3 일정·4 통계 기록) — legacy/variants.py',
+                      score='cafe_post와 같음(카페 readCount, 사흘 지난 글)', buckets=INF, instruction_pos=None),
+    'cafe_title_end': dict(what='카페 제목 끝맺음(명사로 끝 vs 물음으로 끝, 옛 titlestudy·textrule 판정 보류) — legacy/variants.py',
+                           score='cafe_post와 같음(카페 readCount, 사흘 지난 글)', buckets=INF, instruction_pos=None),
+    'yt_motion': dict(what='롱폼 화면 틀(Remotion 컴포지션) 고르기 — 옛 motion-designer "편마다 같은 틀 반복 금지"(B43) · legacy/motion.py',
+                      score='longform_script와 같음(learn/<편>.json left_at_30s, 조회 가중)', buckets=100, instruction_pos=None),
 }
 YT_CTR = ('yt_title', 'yt_thumb')
+CAFE_FIXED = ('cafe_form', 'cafe_title_end')   # 단위 = 카페 item — 글 번호(ext)는 cafe_post 배정에서 가져온다(따로 link 안 해도 됨)
+FIXED = CAFE_FIXED + ('yt_motion',)
 
 
 # ───────── 상태 파일 ─────────
@@ -212,8 +222,12 @@ def _cafe_list():
 def collect(task):
     """배정된 편마다 실측 원값을 붙인다(변환은 posteriors에서)."""
     S = load(task); got = []
-    if task == 'cafe_post':
+    if task == 'cafe_post' or task in CAFE_FIXED:
         ref = _cafe_list(); S['cafe_ref'] = list(ref.values())
+    if task in CAFE_FIXED:   # 글 번호는 cafe_post 배정(같은 item)에서 — 카페 쪽이 optimize.link('cafe_post', item, articleId) 한 번만 하면 된다
+        cp = {x['unit']: x.get('ext') for x in load('cafe_post')['assign']}
+        for x in S['assign']:
+            if not x.get('ext') and cp.get(x['unit']): x['ext'] = cp[x['unit']]
     if task == 'shorts_pick': rows = _shorts_rows()
     if task == 'shorts_layout':
         ret = _retention(); S['ref'] = [v for v, n in ret.values() if n >= MIN_VIEWS]
@@ -223,7 +237,7 @@ def collect(task):
         extra = {}
         if task in YT_CTR:
             v, extra = ytfb.value(task, x, ctr)
-        elif task == 'longform_script':
+        elif task in ('longform_script', 'yt_motion'):
             L = _learn(x['unit']); v = L and L.get('left_at_30s'); extra = {'views': L and L.get('views')}
         elif task == 'shorts_pick':
             r = next((r for r in rows if (x.get('ext') and r.get('id') == x['ext']) or os.path.splitext(os.path.basename(r.get('spec') or ''))[0] == x['unit']), None)
@@ -285,6 +299,25 @@ def layout_for(unit, layouts, exclude=()):
     save(task, S); return arm
 
 
+def arm_for(task, unit, arms, pool=None):
+    """고정 갈래(FIXED) 배정 — layout_for와 같은 법(갈래마다 사후분포에서 한 번씩 뽑아 가장 큰 쪽), 관문 떨어짐 장치는 없다.
+    arms = {이름: 설명} 전부(장부에 올림). pool = 이번에 뽑을 수 있는 이름(옛 규칙이 거른 것, 없으면 전부).
+    같은 unit이면 같은 갈래를 돌려준다(다시 돌려도 같다)."""
+    S = load(task)
+    for k, v in arms.items():
+        if k not in S['arms']: S['arms'][k] = {'id': k, 'text': v, 'step': 0, 'origin': 'legacy 이식(옛 지시문 갈림길)', 'scores': []}
+    x = next((x for x in S['assign'] if x['unit'] == unit), None)
+    if x and x['arm'] in arms: return x['arm']
+    pool = [a for a in (pool or arms) if a in arms] or list(arms)
+    rnd = random.Random(int(hashlib.md5(f'{task}|{unit}'.encode('utf-8')).hexdigest()[:8], 16))
+    post = posteriors(task, S)
+    draw = {a: rnd.gauss(*post.get(a, (0.0, 1.0))) for a in pool}
+    arm = max(pool, key=lambda a: draw[a])
+    S['assign'] = [y for y in S['assign'] if y['unit'] != unit] + [{'unit': unit, 'arm': arm, 'at': datetime.datetime.now(KST).isoformat(timespec='minutes'),
+                                                                    'ext': None, 'thompson': {a: round(v, 4) for a, v in draw.items()}}]
+    save(task, S); return arm
+
+
 def layout_gate(unit, arm, ok, why=''):
     """관문 결과를 배치 갈래에 적는다(통과 수·떨어진 수·마지막 이유). 떨어짐은 시청 점수가 아니다 — 사후분포에 넣지 않는다."""
     S = load('shorts_layout'); g = S.setdefault('gate', {}).setdefault(arm, {'pass': 0, 'fail': 0})
@@ -310,7 +343,7 @@ def observations(task, S):
     """(사전 평균, 사전 분산, {arm: [(y, 관측 분산)]}, 설명). 조사 0절 3번 점수 정의."""
     import math
     obs = {a: [] for a in S['arms']}
-    if task == 'longform_script':
+    if task in ('longform_script', 'yt_motion'):
         leg = [(L['left_at_30s'], L['views']) for L in (_learn(f[:-5]) for f in os.listdir(os.path.join(HERE, 'learn')) if f.endswith('.json')) if L and L.get('views')]
         sb = _var([y for y, _ in leg])                                    # 편 사이 분산(5편 표준편차 0.090)
         if sb is None: return None

@@ -12,7 +12,7 @@ import datetime, json, os, re, subprocess, sys, time
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(HERE); REPO = os.path.dirname(WORK)
 R = os.path.join(WORK, 'research')
-sys.path.insert(0, WORK)
+sys.path.insert(0, WORK); sys.path.insert(1, HERE)   # gen 모듈(yt·legacy·optimize)
 KST = datetime.timezone(datetime.timedelta(hours=9))
 LIVE = '--live' in sys.argv
 BROWSER = '--no-browser' not in sys.argv
@@ -287,6 +287,68 @@ class Watch:
                 self.bad(f"올라간 글 본문·사진 모자람 {name} 글자 {r.get('text')}/{r.get('want')} 사진 {r.get('img')}/{r.get('want_img')}"
                          + ('' if LIVE else ' (시험이라 rewrite 안 함)'))
 
+    # ── legacy 이식(2026-12-03, CUTOVER A8·B34·B29·A21·A22·A25·B38·B39·D20) ──
+    # A8 옛 firemap-watchdog: 지각한 칸을 대기 묶음으로 메운다. 실제 발행 코드는 work/watchdog.py 그대로(STOP_<매체>·상한·20분 간격을 그 안에서 지킨다).
+    #    하루 한 번 이 감시가 돌 때만 부른다 — 칸 시각마다 도는 예약은 사장님 몫(예약을 만들지 않는다).
+    def fill(self):
+        live = LIVE and BROWSER
+        code, out = run([os.path.join(WORK, 'watchdog.py')] + ([] if live else ['--check']), 1800 if live else 900)
+        did = [l.strip() for l in out.splitlines() if l.strip().startswith(('!', '→'))]
+        self.lines.append('칸 메우기(watchdog' + ('' if live else ' --check') + '): ' + ('; '.join(did)[:300] if did else '지각 없음'))
+        if code is None: self.bad('watchdog 시간 넘김')
+        self.data['fill'] = did
+
+    # B34 옛 PD '공개 직후 첫 댓글': gen/yt/meta.py가 쓴 first_comment.txt를 work/ytcomment.py로 단다(공개 영상만·한 번만·같은 문장 금지는 그 안에서).
+    def comment(self):
+        from yt import feedback as FB
+        done = {json.loads(l)['videoId'] for l in open(os.path.join(R, 'longform', 'loop', 'yt_comments.jsonl'), encoding='utf-8') if l.strip()}             if os.path.exists(os.path.join(R, 'longform', 'loop', 'yt_comments.jsonl')) else set()
+        vid = {r['ep']: r['videoId'] for r in FB.uploads()}
+        for f in sorted(__import__('glob').glob(os.path.join(HERE, 'yt', 'out', '*', 'first_comment.txt'))):
+            ep = os.path.basename(os.path.dirname(f)); v = vid.get(ep)
+            if not v or v in done: continue
+            g = load(os.path.join(os.path.dirname(f), 'meta_gen.json'), {}) or {}
+            if (g.get('checks') or {}).get('first_comment_bad_numbers'):
+                self.lines.append(f'첫 댓글 {ep}: 숫자 대조 실패라 안 담 — {g["checks"]["first_comment_bad_numbers"]}'); continue
+            if not LIVE: self.lines.append(f'첫 댓글 {ep}({v}) 달 차례(시험이라 안 담)'); continue
+            c, o = run([os.path.join(WORK, 'ytcomment.py'), 'post', v, f], 300)
+            if c == 0: self.lines.append(f'첫 댓글 {ep} 달림 — 고정은 Studio에서(API 없음)')
+            elif '공개 전' in o: self.lines.append(f'첫 댓글 {ep}: 아직 공개 전')
+            else: self.lines.append(f'첫 댓글 {ep} 실패: {o.strip()[-100:]}'); self.bad(f'첫 댓글 실패 {ep}')
+
+    # B29 옛 copywriter 공개 뒤 제목 교체 — gen/yt/swap.py(E-19 72시간·thumbpair 심사·E-20 7일 판정)
+    def swap(self):
+        from yt import swap as SW
+        self.lines += ['제목 교체: ' + l for l in SW.main(LIVE)] or ['제목 교체: 후보 없음']
+
+    # A21·A25·B39·A22·B38·D20 옛 report·meeting·youtube-loop·audit·write의 숫자 보고 몫 — gen/legacy/ops.py
+    def legacy_ops(self):
+        from legacy import ops
+        pc = ops.postcheck()
+        if not pc: self.lines.append('발행 뒤 재검: 오늘 올라간 묶음 없음')
+        for name, bad in pc:
+            self.lines.append(f'발행 뒤 재검 {name}: ' + ('; '.join(bad) if bad else '통과'))
+            if bad: self.bad(f'발행 뒤 재검 {name}')
+        rv = ops.revenue()
+        self.lines.append(f"수익 {rv['month']}: 목표 {rv['target'] or '?'}원 · 일할 {rv['prorata'] or '?'}원({rv['day']}/{rv['days']}일) · 실적 "
+                          + (f"{rv['actual']:,}원({rv['actual_src']})" if rv['actual'] is not None else '확인 안 함(로드맵에 실적 줄 없음)'))
+        try:
+            y = ops.ypp(); self.lines.append(f"YPP 진행: 구독 {y['subs']:,}/{ops.YPP_SUBS:,} · 시청 {y['hours']:,}/{ops.YPP_HOURS:,}시간({y['hours_kind']})"); self.data['ypp'] = y
+        except Exception as e: self.lines.append(f'YPP 진행: 못 잼 {type(e).__name__}')
+        a = ops.audit()
+        self.lines.append(f'근거 없는·자체 기준 {len(a)}개 아직 씀(registry): ' + ', '.join(x[0] for x in a[:8]) + (' …' if len(a) > 8 else ''))
+        try:
+            c = ops.cafeops(); self.lines.append(f"카페: 답 안 한 회원 글·댓글 {len(c['todo'])}건(처음 본 것 {c['unseen']}) · 멤버 {c['members'] if c['members'] is not None else '못 잼'}명")
+        except Exception as e: self.lines.append(f'카페 운영: 못 잼 {type(e).__name__}')
+
+    # optimize 고정 갈래(cafe_form·cafe_title_end·yt_motion) 성과 모으기 — OPRO cycle이 없어서 여기서 부른다
+    def opt_collect(self):
+        import optimize as O
+        got = []
+        for t in O.FIXED:
+            try: r = O.collect(t); got.append(f'{t} {r if isinstance(r, (int, str)) else len(r or [])}')
+            except Exception as e: got.append(f'{t} 실패 {type(e).__name__}')
+        self.lines.append('갈래 성과 모음: ' + ' · '.join(got))
+
     def report(self):
         head = f"[파이어맵 {self.now.month}/{self.now.day} 기계 보고 {self.now:%H:%M}]"
         body = [head] + ['· ' + l for l in self.lines]
@@ -308,7 +370,8 @@ class Watch:
         self.data['report'] = os.path.relpath(fp, REPO).replace(os.sep, '/')
 
     def main(self):
-        for step in (self.stages, self.login, self.youtube, self.naver, self.pending, self.members, self.measure, self.brake, self.verify):
+        for step in (self.stages, self.login, self.youtube, self.naver, self.fill, self.pending, self.members, self.measure, self.brake, self.verify,
+                     self.comment, self.swap, self.legacy_ops, self.opt_collect):
             try: step()
             except Exception as e:
                 self.lines.append(f'{step.__name__}: 오류 {type(e).__name__}: {str(e)[:100]}'); self.bad(f'감시 {step.__name__} 오류')

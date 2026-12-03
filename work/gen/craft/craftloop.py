@@ -39,6 +39,9 @@ def seed():
     for c in R.get('candidates', []):
         if c.get('source') != 'gen/craft/outlier.py' or c.get('arm') or c['id'] in rejected or c.get('stale'): continue
         task = TASK_FOR[c.get('format', 'long')]
+        if str(c.get('tag', '')).startswith('title_'):   # 12/3 legacy B4: 제목 꼴 후보는 제목 갈래로(점수 = 노출 클릭률). 쇼츠 제목 갈래는 없다 → 넣지 않음
+            if c.get('format', 'long') != 'long': continue
+            task = 'yt_title'
         S = O.load(task)
         a = O.add_arm(S, c['text'], S['step'], f"rules.json 후보 {c['id']} (gen/craft/outlier.py 경쟁 통계)")
         S.setdefault('reserve', [])

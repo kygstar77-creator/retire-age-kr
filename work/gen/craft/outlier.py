@@ -230,7 +230,7 @@ def stats(fmt):
 
 
 # ───────── 4. rules.json candidates ─────────
-BINARY = {'first_question', 'greet_15s'}
+BINARY = {'first_question', 'greet_15s', 'title_question'}
 
 
 def rule_text(r, fmt):
@@ -239,6 +239,7 @@ def rule_text(r, fmt):
     if f == 'first_question': return f'{where} 첫 문장을 ' + ('시청자에게 묻는 물음으로 시작한다' if up else '물음이 아닌 문장으로 시작한다')
     if f == 'greet_15s': return f'{where} 첫 15초 안에 ' + ('인사를 한다' if up else '인사(안녕하세요)를 하지 않는다')
     if f == 't_first_number': return f'{where} 첫 숫자를 ' + (f'{v:.0f}초 뒤에 꺼낸다' if up else f'{v:.0f}초 안에 말한다')
+    if f == 'title_question': return f'{where} 제목을 ' + ('물음으로 끝낸다' if up else '물음이 아닌 꼴로 끝낸다')
     if f == 'topic_5s': return f'{where} 첫 5초 안에 제목의 낱말을 ' + ('말한다' if up else '꺼내지 않는다') + f'(잘된 영상 중앙 {v:.0%})'
     return f"{where} {r['what']}: 잘된 영상 쪽({'더 많이/길게' if up else '더 적게/짧게'}, 중앙 {v})으로 쓴다"
 

@@ -26,6 +26,10 @@ FEATURES = {
     'cuts_per_min':     ('구간 안 분당 화면 전환(Gemini가 1fps로 본 것)', 'B7(Kim 2014 피크 61%가 화면 전환) · 2512.21402 표 5'),
     'dur_min':          ('영상 길이(분)', 'B6(Guo 2014 6분) · B7(Kim 2014 길이↑ 이탈↑)'),
     'chapters':         ('설명란 챕터 수(0:00부터 3개 이상일 때만 셈, 아니면 0)', 'A2(유튜브 챕터 공식 조건)'),
+    # 12/3 legacy 이식(CUTOVER B4 '첫 90초만 본다'): 옛 copywriter 제목 실측(titlestudy) 자리 — 구간과 상관없는 제목 꼴. 규칙 여부는 통계가 정한다.
+    'title_question':   ('제목이 물음으로 끝남', 'registry C-29(유튜브 770편 물음표 32%, rel 1.02 vs 0.98 — 규칙 없음)'),
+    'title_numbers':    ('제목 속 숫자 개수', 'registry C-28(유튜브 770편 숫자 64.5%, 0개 0.92·1개 1.05·2개 1.06)'),
+    'title_chars':      ('제목 글자 수(공백 뺌)', 'registry C-27(770편 중앙 51자, 길이별 rel 0.90~1.09)'),
 }
 
 
@@ -48,6 +52,11 @@ def compute(lines, window, title='', meta=None, cuts=None):
     meta = meta or {}
     L = [(t, s.strip()) for t, s in lines if s and s.strip() and t < window]
     out = {}
+    if title:   # 제목 꼴은 자막 구간과 상관없이 잰다
+        t = re.sub(r'#[^\s#]+', '', title).strip()
+        out['title_question'] = 1.0 if is_question(t) else 0.0
+        out['title_numbers'] = len(NUM.findall(t))
+        out['title_chars'] = len(re.sub(r'\s', '', t))
     if not L: return out
     span = max(1.0, min(window, (meta.get('dur') or window)))
     mins = span / 60

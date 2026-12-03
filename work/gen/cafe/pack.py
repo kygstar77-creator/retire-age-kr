@@ -109,7 +109,7 @@ def images(pkg, official, name):
             q4m = q4 and re.search(r'배당기준일 [\d-]+\((\d+월 \d+일)\).*?이사회결의일 [\d-]+\((\d+월 \d+일)\)', ' '.join(q4['snippets']))
             _B.card(os.path.join(pkg, 'img', '02.png'), (f'{add[-1][0]}분기 {pay[1]} 지급 · 100주 기준' if add and pay else '100주 기준 · 세금 15.4%'),
                     f'{name} 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
-                    parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'세금 {m[3]}원')],
+                    parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'{m[3]}원')],   # 12/3 v16: 칸 이름이 앞에 붙어 그림에 '세금 세금 70,855원'
                     sub=(f'작년 4분기: {q4m[1]} 기준 · {q4m[2]} 결정' if q4m else f'세전 {m[2]}원'),
                     src='DART 배당결정 공시 · 소득세법 제129조 · 지방세법 제103조의13', scene='wallet_coins')
             done = ['01.png', '02.png']; return done

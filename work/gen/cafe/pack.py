@@ -595,9 +595,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     # 12/3 b19: 첫 문단(lead)은 목록으로 못 빼 '…4,601원이며, 9월 30일까지 누적액은 5,347원이다'가 세 번 잇달아 숫자과다에 걸렸다
     #    → lead는 '이며, ·이고, '에서 두 문장으로만 나눈다(낱말·숫자 그대로, 맺음은 그 글 말투: 블로그 '-이다', 카페 '-이에요/예요')
     D = _doc(pkg)
-    for di, li, si, s, _ in list(_sents(D)):
+    for di, li, si, s, _ in list(_sents(D, body_only=False)):   # b22: 한눈에 정리(summ)도 목록으로 못 빼니 같은 방법
         mm = re.search(r'\d[\d,.]*\s*(원|만원|억원|배|명|건|년|월|일|%p?)(이며|이고),? ', s)   # 숫자+단위 바로 뒤 '이며'만(b20: 쉼표 없는 '5,347원이며 연간…'도)
-        if D[di]['lead'] and len(UNIT.findall(s)) >= 5 and mm:
+        if (D[di]['lead'] or D[di]['summ']) and len(UNIT.findall(s)) >= 5 and mm:
             j = (ord(mm[1][-1]) - 0xAC00) % 28 if '가' <= mm[1][-1] <= '힣' else 0   # '%'(퍼센트)는 받침 없음
             end = '이다.' if medium == 'blog' else ('이에요.' if j else '예요.')
             D[di]['lines'][li][si] = s[:mm.start(2)] + end + ' ' + s[mm.end():]
@@ -689,7 +689,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     # ⑯ 블로그: 사실표 계산 줄 '같은 계산으로 보유 주식 수별 세후'(storm.official_for)가 본문에 없으면 100주 세후 값이 든 줄 바로 뒤에 목록 한 줄로.
     #    12/3 b19~b21: checklist '해당하는 보유 주식 수별 계산'이 100주 하나로는 8회 중 7회 아니오 — 말로 시키면 숫자 줄을 늘려 밀도·되풀이에 걸린다
     if medium == 'blog' and official is not None:
-        hl = next((l for x in official.docs if x.get('kind') == '계산' for l in x['snippets'] if l.startswith('같은 계산으로 보유 주식 수별')), None)
+        hl = next((l for x in official.docs if x.get('kind') == '계산' for l in '\n'.join(x['snippets']).split('\n') if l.startswith('같은 계산으로 보유 주식 수별')), None)
         if hl and not (EL.nums(hl) <= EL.nums(EL.load(pkg)['body'])):
             row = '· ' + re.sub(r'\(파이어맵 계산\)$', '', hl)
             D = _doc(pkg); tax = next((x for x in official.docs if x.get('kind') == '계산' and '세후' in ' '.join(x['snippets'])), None)

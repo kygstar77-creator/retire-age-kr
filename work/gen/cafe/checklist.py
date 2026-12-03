@@ -47,7 +47,12 @@ SPLIT = ('아래 평가 기준 다섯 개를 각각, 응답만 보고 "예" 또�
          '"예"가 좋은 글 쪽이 되게 하세요. 기준 설명에 있는 요구만 쓰고 새 요구를 더하지 마세요.\n'
          '형식(JSON만): [{{"criterion": "기준 name", "q": "점검 질문"}}, ...]\n\n** 질의 **\n{query}\n\n** 기준 **\n{criteria}')
 ANSWER = ('아래 응답을 읽고 점검 질문마다 "예" 또는 "아니오"로 답하세요. 엄격하게 보고, "아니오"면 문제가 되는 응답 문구를 그대로 quote에 옮기세요. '
-          '"예"면 quote는 빈 칸으로 두세요.\n형식(JSON만): [{{"id": 번호, "answer": "예" 또는 "아니오", "quote": "..."}}, ...]\n\n'
+          '"예"면 quote는 빈 칸으로 두세요.\n'
+          # 12/4 사장님 승인: readcheck 365와 충돌 해소 — 본문 맨 주소는 링크 카드가 끼어 발행이 실패한다(readcheck 365~366, 9/27). 출처는 이름으로 판정
+          '판정 규칙: ① 출처를 "연결"·"밝히는지" 묻는 질문은 URL이 없어도, 출처 줄이 구체적인 공식 문서 이름과 기관을 함께 적었으면(예: "DART 분기보고서(삼성전자, 2026.11)") "예"입니다. '
+          '"언론 보도"처럼 막연하거나 기관 이름만 적었으면 "아니오"입니다. '
+          '② 배당락·기준일·매수 기한을 묻는 질문은, 그해 기준일이 아직 공시되지 않았을 때 "기준일 공시 전 — 한국거래소 공시로 확인"처럼 밝혔으면 "예"입니다. 확인되지 않은 날짜를 적었으면 "아니오"입니다.\n'
+          '형식(JSON만): [{{"id": 번호, "answer": "예" 또는 "아니오", "quote": "..."}}, ...]\n\n'
           '** 질의 **\n{query}\n\n** 점검 질문 **\n{items}\n\n** 응답 **\n{response}')
 
 CAUSAL = re.compile(r'때문|이유(는|로|가|를)|덕분|덕에|영향(으로|을 받|이 컸|이 크)|탓|(으)?로 인(해|한)|그 결과|결과(로|적으로)|따라서|그래서|원인|(되|하)면서\s|이어져|비롯(해|된)')
@@ -156,6 +161,18 @@ def grounded(x, official):
     return all(n in have or (n.lstrip('0') or '0') in have for n in nums)
 
 
+# 12/4 사장님 승인: readcheck 365와 충돌 해소 — '공식 출처를 연결하는가'는 URL이 아니라 출처 줄의 문서 이름+기관으로 본다(readcheck가 본문 URL을 막는다).
+#    LLM이 '아니오'라 해도 출처 줄에 공식 문서(보고서·공시·법·고시)와 기관이 함께 있고 막연한 출처(언론 보도·기사)가 없으면 코드가 '예'로 본다. 막연하면 그대로 '아니오'.
+SRC_Q = re.compile(r'출처')
+SRC_DOC = re.compile(r'보고서|공시|법\b|법 |시행령|고시|규정|안내|통계')
+SRC_ORG = re.compile(r'DART|금융감독원|한국거래소|KRX|국세청|국가법령정보센터|법제처|한국은행|통계청|국토교통부|한국부동산원|기획재정부')
+SRC_VAGUE = re.compile(r'언론|보도|기사|커뮤니티|블로그|카더라|일부 자료')
+def sourced(x, body):
+    if not SRC_Q.search(x.get('q', '')): return False
+    ls = [l.strip().lstrip('-· ').strip() for l in body.splitlines() if re.match(r'\s*[-·]?\s*출처', l)]
+    return any(SRC_DOC.search(l) and SRC_ORG.search(l) and not SRC_VAGUE.search(l) for l in ls)
+
+
 def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json', scored=True):
     """scored=False: WritingBench 1~10점 채점(기준 5개 = LLM 5번)은 건너뛰고 지난 점수를 둔다 — 통과·실패는 점검 항목·인과·코드로만 정해지고,
     점수는 되먹임(optimize extra)용이라 고치기 회차마다 다시 낼 까닭이 없다(12/3 daily 시험: 한 편 3,870초 중 채점 505초)."""
@@ -173,6 +190,8 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
     for i, x in enumerate(items):
         a = ans.get(i + 1, {}); x['answer'] = a.get('answer', '답 없음'); x['quote'] = a.get('quote', '')
         if x['answer'] != '예' and not x.get('fixed') and grounded(x, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙) — LLM 판정보다 앞선다
+            x['llm_answer'], x['answer'] = x['answer'], '예'
+        elif x['answer'] != '예' and not x.get('fixed') and sourced(x, P['body']):   # 12/4 사장님 승인: readcheck 365와 충돌 해소
             x['llm_answer'], x['answer'] = x['answer'], '예'
     cz = causal(P['body'], official)
     code = EL.check(pkg)

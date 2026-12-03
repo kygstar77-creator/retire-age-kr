@@ -572,7 +572,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
             import difflib   # 12/3 v8: 한눈에 정리 줄은 '개인의 금융소득'→'개인 금융소득'처럼 한 글자만 달라 안 맞았다 → 20자 넘게 이어서 같으면 같은 주장
             lcs = lambda a, b: difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b)).size
             hit = lambda s: next((x for x in quoted if s.strip().rstrip('.') in x or x.rstrip('.') in s or lcs(x, s) >= min(20, len(x) - 2)), None)
-            for di, li, si, s, _ in list(_sents(D)):
+            for di, li, si, s, _ in list(_sents(D, body_only=False)):   # 12/3 b21: 블로그 한눈에 정리는 문장 줄이라 body_only로 빠져 "지속 가능성은 … 살펴야 한다"가 3회 남았다
                 x = hit(s)
                 if not x: continue
                 lead_ok = not D[di]['lead'] or sum(1 for t in D[di]['lines'][li] if t) > 1

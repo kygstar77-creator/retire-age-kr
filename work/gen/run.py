@@ -20,7 +20,7 @@
 #   ③ 한도·이어 하기: Gemini 하루 한도(429 PerDay)는 gen/gemini.py가 기록하고, 다 막히면 gemini.Exhausted — 그 단계에서 멈추고 state/run.json에
 #      다음 단계를 적어 다음 실행이 거기서 이어 간다. 받은 LLM 응답은 단계마다 파일로 남아 있어 다시 부르지 않는다(plan.cached·screen 판 파일).
 #      learn·optimize는 하루 한 번(같은 날 다시 돌면 건너뜀), 카페 STORM 조사가 같은 주제로 이미 있으면 사실표를 그대로 가져온다(STORM 호출 40번 안팎 아낌).
-import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
+import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.dirname(HERE); REPO = os.path.dirname(WORK)
 sys.path.insert(0, WORK); sys.path.insert(0, HERE)   # gen 먼저 — work/selfcheck.py(다른 파일)와 이름이 같다
@@ -270,7 +270,7 @@ def write_props(ep, P):
     pp = lfrender.props_path(ep_dir(ep))
     if os.path.exists(pp) and 'gen_from' not in (jload(pp, {}) or {}):
         raise Stop(f'{os.path.relpath(pp, REPO)}가 이미 있고 생성기가 만든 게 아님 — 덮지 않는다')
-    json.dump(P, open(pp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if (jload(pp) if os.path.exists(pp) else None) != P: json.dump(P, open(pp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)   # 같으면 안 씀(렌더본보다 새것으로 안 보이게)
     return pp
 
 
@@ -457,6 +457,13 @@ def s_render(ctx):
     pp = lfrender.props_path(E)
     P = jload(pp)
     if not P or 'gen_from' not in P: raise Stop(f'props {os.path.relpath(pp, REPO)} 없음(또는 생성기 것이 아님) — screen 단계가 안 끝났다')
+    # 이어 하기: 지난 실행이 렌더본 같은 화면으로 거부돼 멈췄고 그 뒤 props가 그대로면, 같은 렌더를 또 하지 않고 처방(걸린 장면 다시 화면)부터
+    mp4 = os.path.join(VID, 'out', lfrender.comp_id(E).lower() + '.mp4'); sj = jload(mp4[:-4] + '.screen.json', {}) or {}
+    rec = jload(os.path.join(E, 'check', 'render_props.json'), {}) or {}   # 렌더할 때 props sha·렌더본 mtime(아래 루프가 적는다)
+    same = os.path.exists(mp4) and rec.get('sha') == hashlib.sha256(open(pp, 'rb').read()).hexdigest() and abs(rec.get('mtime', 0) - os.path.getmtime(mp4)) < 2
+    if same and not sj.get('ok') and sj.get('still_over') and abs(sj.get('mtime', 0) - os.path.getmtime(mp4)) < 2:
+        print(f"  지난 렌더본 같은 화면 {sj['still_over']} → 화면 장면 {rescreen_still(ctx, sj['still_over'])} 다시(렌더 전)", flush=True)
+        s_screen(ctx); P = jload(pp)
     write_props(ep, retime(P, os.path.join(E, 'voice.json')))
     register_comp(ep, P['gen_from']['comp'])
     # ytlong gate 처방을 렌더 앞뒤에서 기계가 적용(관문 기준은 그대로, 같은 도구·같은 잣대):
@@ -473,8 +480,9 @@ def s_render(ctx):
         fixed = f' · 치직 {clicks}곳 clickscan fix'
     mp4 = os.path.join(VID, 'out', lfrender.comp_id(E).lower() + '.mp4'); ds = mp4[:-4] + '_ds.mp4'
     for k in range(4):
-        code, tail = sh([os.path.join(WORK, 'lfrender.py'), 'render', E], ok=(0, 1, 75))
+        t0 = time.time(); code, tail = sh([os.path.join(WORK, 'lfrender.py'), 'render', E], ok=(0, 1, 75))
         if code == 75: raise Stop('렌더 줄이 바쁨(renderlock 75) — 다음 실행에서 이어 감')
+        if os.path.exists(mp4) and os.path.getmtime(mp4) >= t0: jsave(os.path.join(E, 'check', 'render_props.json'), {'sha': hashlib.sha256(open(pp, 'rb').read()).hexdigest(), 'mtime': os.path.getmtime(mp4), 'at': now()})
         if not code: break
         # lfrender 처방 '같은 화면 최장 N초 … 위 구간에 장면을 나누거나 판 절반 이상을 바꾼 뒤 다시'(렌더본 화면 관문 U5) → 걸린 구간의 화면 장면만 다시
         sj = jload(mp4[:-4] + '.screen.json', {}) or {}

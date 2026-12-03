@@ -528,7 +528,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     if os.path.exists(cj):
         try: fails = json.load(open(cj, encoding='utf-8')).get('fail', [])
         except Exception: fails = []
-        qs = [q for f in fails if f.startswith('[점검]') and '사실' in f.split('→')[0] for q in re.findall(r'"([^"]{8,})"', f)]
+        # 12/3 v13: checklist.json fail 줄은 인용이 길면 잘려서 닫는 따옴표가 없다("… 배당의 지속 가") → 끝까지 열린 인용도 받는다(잘린 끝 조각은 hit의 'x in s'로 맞는다)
+        qs = [q for f in fails if f.startswith('[점검]') and '사실' in f.split('→')[0] for q in re.findall(r'"([^"]{8,})(?:"|$)', f)]
         # 12/3 v6: 인용이 ' / '로 이어지고, 같은 회차 Self-Refine이 말끝을 바꿔(-습니다→-어요) 글자 그대로는 3회 내내 안 맞았다 → ' / '로 나누고 앞 20자로 맞춘다
         quoted = [x.strip().strip('…').strip() for q in qs for y in q.split(' / ') for x in SENT.split(y) if len(x.strip()) >= 8]
         if quoted:

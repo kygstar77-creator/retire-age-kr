@@ -334,6 +334,26 @@ def _lfv(args):
     return r.returncode, (r.stdout or '') + (r.stderr or '')
 
 
+def say_commas(d, recs):
+    """받아쓰기 합의오독 줄 → say.json [원문 조각, 쉼표 넣은 조각] 쌍(lfvoice.speak가 녹음할 말에만 적용, 대본·화면 글자는 그대로).
+    선례: ep/H-3·C-1 say.json(사람 PD) — 쉼표·띄어쓰기만 바꾼다. 쉼표·띄어쓰기를 지운 글이 원문 조각과 같지 않으면 버린다(말을 바꾸지 않음)."""
+    import lfpack
+    sp = os.path.join(d, 'say.json'); pairs = jload(sp, []) or []
+    ask = '\n'.join(['한국어 TTS가 아래 문장을 읽었더니 두 받아쓰기 모델이 모두 같은 자리를 다르게 들었습니다. 그 자리를 또렷하게 읽히도록',
+                     '쉼표(,)나 띄어쓰기만 넣은 조각을 만드세요. 낱말·글자는 하나도 바꾸지 마세요. 조각은 원문에 그대로 있는 4~20자.',
+                     *[f"- 원문: {r['text']}\n  들린 것: {' / '.join(r.get('heard') or [])}\n  표시: {r.get('flag')}" for r in recs],
+                     'JSON 배열만: [["원문 조각", "쉼표 넣은 조각"], ...]'])
+    got, _ = lfpack.ask_json(ask, 'say-commas', '[')
+    norm = lambda x: re.sub(r'[\s,]', '', x)
+    body = open(os.path.join(d, 'script.md'), encoding='utf-8').read()   # 다른 줄 녹음 이름(hash)이 바뀌지 않게 — 걸린 줄에만 있는 조각만
+    only = lambda a: body.count(a) == sum(r['text'].count(a) for r in recs)
+    add = [[a, b] for a, b in (g for g in got if isinstance(g, list) and len(g) == 2)
+           if isinstance(a, str) and isinstance(b, str) and a != b and norm(a) == norm(b) and any(a in r['text'] for r in recs) and only(a) and [a, b] not in pairs]
+    if add: jsave(sp, pairs + add)
+    print(f'  say.json 쉼표 쌍 {add}', flush=True)
+    return len(add)
+
+
 def s_voice(ctx):
     """기존 부품: lfvoice.py make <ep폴더>(편집 서명 script.md.edit.json 없으면 녹음 안 함 — 관문 그대로) → lfvoice.py check(말 속도·음높이)."""
     need(ctx['ep'], 'script.md', 'tts.json')
@@ -385,6 +405,9 @@ def s_voice(ctx):
         if k == 3 or not flagged: raise Stop('받아쓰기 대조 안 됨' + (' (3바퀴 다시 받기 뒤)' if flagged else '') + ' — ' + ' · '.join(rb)[:400])
         print(f'  받아쓰기 걸림 {k + 1}바퀴 — 다시 받기 {flagged}', flush=True)
         log.append(f'{k + 1}바퀴 readback 다시 받기 {flagged}')
+        if k >= 1:   # 같은 말로 다시 받아도 같은 자리가 또 걸리면(12/3 G-1203 4:3·4:5 두 바퀴) 사람 PD가 하던 say.json 쉼표 끊어 읽기(H-3·C-1 선례)를 기계가 한다
+            n_say = say_commas(d, [rbj[a] for a in flagged])
+            if n_say: log.append(f'say.json 쉼표 {n_say}쌍')
         sh([LV, 'retake', d, ','.join(sorted(flagged, key=lambda a: tuple(map(int, a.split(':'))))), '--takes', '3'])
     made += ' · check·readback 통과' + (f" ({' / '.join(log)})" if log else '')
     return made
@@ -416,10 +439,26 @@ def s_render(ctx):
     if not P or 'gen_from' not in P: raise Stop(f'props {os.path.relpath(pp, REPO)} 없음(또는 생성기 것이 아님) — screen 단계가 안 끝났다')
     write_props(ep, retime(P, os.path.join(E, 'voice.json')))
     register_comp(ep, P['gen_from']['comp'])
+    # ytlong gate 처방을 렌더 앞뒤에서 기계가 적용(관문 기준은 그대로, 같은 도구·같은 잣대):
+    #   ① '문장 wav 치직 N곳 — clickscan.py fix <audio 폴더> 뒤 다시 렌더' → 렌더 전에 같은 검사(clickscan.bursts)·같은 fix
+    #   ② '쉿소리 > -12dB — deess.py <영상>'·loudnorm(B-42) → 렌더 뒤 deess.py --chirp(Chirp 편 필터, 음량 맞춤 포함) → <편>_ds.mp4(meta 단계가 _ds를 먼저 집는다)
+    sys.path.insert(0, VID); import clickscan
+    ad = os.path.join(VID, 'public', 'audio', os.path.basename(os.path.normpath(E)).lower())
+    clicks = sum(len(clickscan.bursts(*clickscan.load(f))) for f in glob.glob(os.path.join(ad, '*.wav')))
+    fixed = ''
+    if clicks:
+        sh([os.path.join(VID, 'clickscan.py'), 'fix', ad])
+        left = sum(len(clickscan.bursts(*clickscan.load(f))) for f in glob.glob(os.path.join(ad, '*.wav')))
+        if left: raise Stop(f'문장 wav 치직 {clicks}곳 → clickscan fix 뒤에도 {left}곳 — 멈춤')
+        fixed = f' · 치직 {clicks}곳 clickscan fix'
     code, tail = sh([os.path.join(WORK, 'lfrender.py'), 'render', E], ok=(0, 1, 75))
     if code == 75: raise Stop('렌더 줄이 바쁨(renderlock 75) — 다음 실행에서 이어 감')
     if code: raise Stop('lfrender 관문/렌더 거부 — ' + tail.replace('\n', ' | ')[-500:])
-    return f"렌더·화면 관문 통과 → work/video/out/{lfrender.comp_id(E).lower()}.mp4"
+    mp4 = os.path.join(VID, 'out', lfrender.comp_id(E).lower() + '.mp4'); ds = mp4[:-4] + '_ds.mp4'
+    cfg = jload(os.path.join(E, 'tts.json'), {}) or {}
+    code, tail = sh([os.path.join(VID, 'deess.py'), mp4, ds] + (['--chirp'] if 'chirp' in str(cfg.get('model', '')) else []), ok=(0, 1))
+    if code: raise Stop('deess 뒤에도 쉿소리 기준(-12dB) 못 넘음 — ' + tail.replace('\n', ' | ')[-300:])
+    return f"렌더·화면 관문 통과{fixed} → work/video/out/{os.path.basename(mp4)} · deess·음량 맞춤 → {os.path.basename(ds)}"
 
 
 def s_viewer(ctx):

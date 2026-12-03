@@ -583,6 +583,17 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     # ⑩ 한 문장 숫자 5개 이상(readcheck '숫자과다'와 같은 셈) → 목록 줄로 뺀다(readcheck "표로 빼거나 문장을 나눈다").
     #    12/3 v5: 짧은 문장 셋으로 나누게 했더니 '숫자가 많은 문장이 네 줄 연달아'에 걸렸다 → 목록(readcheck sents는 '- ' 줄을 건너뛴다). 숫자는 코드가 원문과 맞춰 본다
     UNIT = re.compile(r'\d[\d,.]*\s*(?:%|원|만원|억원|배|명|건|년|월|일|%p)')
+    # 12/3 b19: 첫 문단(lead)은 목록으로 못 빼 '…4,601원이며, 9월 30일까지 누적액은 5,347원이다'가 세 번 잇달아 숫자과다에 걸렸다
+    #    → lead는 '이며, ·이고, '에서 두 문장으로만 나눈다(낱말·숫자 그대로, 맺음은 그 글 말투: 블로그 '-이다', 카페 '-이에요/예요')
+    D = _doc(pkg)
+    for di, li, si, s, _ in list(_sents(D)):
+        mm = re.search(r'([가-힣])(이며|이고), ', s)
+        if D[di]['lead'] and len(UNIT.findall(s)) >= 5 and mm:
+            j = (ord(mm[1]) - 0xAC00) % 28
+            end = '이다.' if medium == 'blog' else ('이에요.' if j else '예요.')
+            D[di]['lines'][li][si] = s[:mm.start(2)] + end + ' ' + s[mm.end():]
+            log.append('첫 문단 숫자 많은 문장 둘로: ' + s[:40])
+    _save(pkg, D)
     while True:
         D = _doc(pkg); hit = None
         for di, li, si, s, _ in _sents(D):

@@ -325,7 +325,8 @@ def same_claim(a, b):
     """같은 주장: (12자 조각 겹침(cross_dup·self_dup과 같은 자) 또는 원·% 값 모음이 같음) 그리고 한쪽 숫자가 다른 쪽 숫자에 다 들어 있음.
     해마다 목록 줄('2021년 1주당 1,444원, 연결 배당성향 …')은 조각이 겹쳐도 숫자가 달라 다른 주장, '4,601원 … 지급 예정일 11월 27일'은 날짜를 더 말해 다른 주장."""
     ta, tb, na, nb = fact_tokens(a), fact_tokens(b), _alln(a), _alln(b)
-    return ((ta and ta == tb) or bool(_sh(a) & _sh(b))) and (na <= nb or nb <= na)
+    # 12/3 v24: '이번 배당은 직전 분기보다 계산하면 약 12.3배예요. 계산하면 이번 배당은 직전 분기의 약 12.3배예요.' — 어순이 달라 12자 조각이 안 겹쳤다 → 숫자 모음이 똑같으면 같은 주장
+    return bool(na and na == nb and any(len(n.replace('.', '')) >= 2 for n in na)) or (((ta and ta == tb) or bool(_sh(a) & _sh(b))) and (na <= nb or nb <= na))
 def claim_groups(units):
     """union-find로 같은 주장끼리 묶는다 → [[단위 번호…]]"""
     par = list(range(len(units)))

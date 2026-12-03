@@ -373,6 +373,24 @@ def generic(P):
 def is_generic(s, fn, pn): return not (nums(s) & fn) and not any(p in s for p in pn)
 
 
+def row_backed(s, facts):
+    """12/4 순돌이: 사실표 규칙 줄이 받친 문장 — pack.code_fix ⑳ 정리 단계만 쓴다(관문 generic은 그대로).
+    사실표 줄 '| <기관> 원문 | … | … | S14 …|'과 같은 출처 번호(S14)의 '| 위 원문을 옮긴 것 | <규칙> |' 줄이 있을 때,
+    문장이 그 기관 이름(한국거래소)을 쓰고 규칙 줄의 숫자 낱말(예: '2영업일', 'T+2') 하나 이상을 함께 쓰면 받쳐진 것. 사실표에 없는 줄·낱말 예외는 없다."""
+    if not facts: return False
+    rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in facts.splitlines() if l.lstrip().startswith('|')]
+    sid = lambda r: next((m.group(0) for c in r[2:] for m in [re.match(r'S\d+', c)] if m), None)
+    orgs = {}
+    for r in rows:
+        m = len(r) >= 2 and re.fullmatch(r'([가-힣]{2,}) 원문', r[0])
+        if m and sid(r): orgs.setdefault(sid(r), set()).add(m.group(1))
+    tok = lambda t: set(re.findall(r'T\+\d|\d+[가-힣]+', t))
+    for r in rows:
+        if len(r) < 2 or not r[0].startswith('위 원문을 옮긴') or sid(r) not in orgs: continue
+        if any(o in s for o in orgs[sid(r)]) and tok(s) & tok(r[1]): return True
+    return False
+
+
 def closing_key(s):
     """맺음꼴 — aitell '같은 문장 꼬리 두 어절'에서 앞 어절은 끝 음절만 남긴다('확인해 보세요'·'비교해 보세요' → '해 보세요')."""
     w = re.sub(r'[.!?…"\')\]]+$', '', s.strip()).split()

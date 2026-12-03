@@ -395,7 +395,7 @@ def refine(pkg, feedback, official, medium='cafe'):
         if re.match(r'(## |■ ?)한눈에 정리', t): continue
         # 12/4 순돌이: v34 블로그 '공시된 매수 마감일까지 …'(공시에 없는 말)는 여기서 사실표 줄 없이 지어졌다 → 매수 기한은 사실표 한국거래소 줄만 쓰게
         kr = krx_rule_line(official)
-        buy = (['매수 기한(언제까지 사야 배당을 받나)은 회사 공시에 나오지 않습니다. 쓸 때는 이 사실표 문장만 근거로 쓰세요: ' + kr] if kr
+        buy = (['매수 기한(언제까지 사야 배당을 받나)은 회사 공시에 나오지 않습니다. 쓸 때는 이 사실표 문장만 근거로 쓰고, 출처 기관 "한국거래소"를 문장 안에 밝히세요: ' + kr] if kr
                else ['매수 기한(언제까지 사야 배당을 받나)은 사실표에 없으니 쓰지 마세요.'])
         new = re.sub(r'^```\w*\n?|\n?```$', '', llm('\n'.join([REFINE_BLOG if medium == 'blog' else REFINE, *buy, '', '검사기 지적:', feedback, '', '조각:', t]), 'Self-Refine').strip()).strip()
         keep = [l for l in new.split('\n') if not l.strip() or l.startswith(head) or V._nums(l) <= ok]
@@ -834,7 +834,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
         fn, pn = EL.nums(facts), EL.proper_nouns(facts)
         D = _doc(pkg)
         for u in list(_units(D, EL)):
-            if EL.is_generic(u[4], fn, pn) and _drop_unit(D, u): log.append('일반론 지움: ' + u[4][:50])
+            # 12/4 순돌이: 사실표 규칙 줄(한국거래소 T+2 '옮긴 것')이 받치고 그 기관을 밝힌 문장은 일반론이 아니다(elements.row_backed — 사실표 줄만)
+            if EL.is_generic(u[4], fn, pn) and not EL.row_backed(u[4], facts) and _drop_unit(D, u): log.append('일반론 지움: ' + u[4][:50])
         _orphan_labels(D, EL); _save(pkg, D)
     # ③ 같은 숫자 세 번째 문단부터: 그 문장의 숫자가 글 다른 곳에 다 남아 있으면 지운다
     D = _doc(pkg); seen = {}

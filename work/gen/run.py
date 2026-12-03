@@ -171,9 +171,16 @@ def s_script(ctx):
     if ins:
         base = plan.rules_text
         plan.rules_text = lambda: base() + '\n\n' + ins
-    secs = script.make_script(d)
+    # '다음 실행은 script부터 이어 감'을 말 그대로: 지난번 고치기 루프가 멈춘(gate.json ok False) 뒤 해설이 새로 안 나왔으면
+    #   script.md를 해설 캐시에서 다시 만들지 않고(그러면 고친 것이 다 사라진다) 그 판에서 같은 관문으로 이어 고친다. 관문은 그대로.
+    g = jload(os.path.join(d, 'gate.json'), {}) or {}
+    nar = glob.glob(os.path.join(d, 'raw', 'scene*_animation_narration*.txt'))
+    start = g.get('version', 0) if (g.get('ok') is False and nar and os.path.exists(os.path.join(d, 'script.md'))
+                                     and os.path.getmtime(os.path.join(d, 'script.md')) >= max(map(os.path.getmtime, nar))) else 0
+    secs = [l for l in open(os.path.join(d, 'script.md'), encoding='utf-8').read().split('\n---')[0].splitlines() if l.startswith('## ')] if start else script.make_script(d)
+    if start: print(f'  지난번 v{start}에서 멈춘 대본에서 이어 고침', flush=True)
     fix.PACK.update(ep=ctx['ep'], title=(jload(os.path.join(d, 'plan.json'), {}) or {}).get('topic') or '', item=it)   # 대본 단계 pack 시험(지휘자 12/3 5번)
-    try: v = fix.fix_loop(d, facts)
+    try: v = fix.fix_loop(d, facts, start)
     except gemini.Exhausted: raise
     except RuntimeError as e: raise Stop(str(e))
     return f"script.md {len(secs)}장 · 관문 통과(고친 횟수 {v}) · 지시문 {arm[:8]} · LLM 호출 {len(plan.CALLS)}회{note} → {os.path.relpath(d, REPO)}"

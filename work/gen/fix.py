@@ -201,19 +201,20 @@ def parse_fixed(txt):
     return [s for s in secs if s[1]]
 
 
-def fix_loop(d, facts):
-    """TEA generate_video.py:382-418 그대로: 검사 → 통과면 끝 → curr_version >= MAX_RETRIES면 멈춤 → 고치기 → 다시 검사."""
+def fix_loop(d, facts, start=0):
+    """TEA generate_video.py:382-418 그대로: 검사 → 통과면 끝 → curr_version >= MAX_RETRIES면 멈춤 → 고치기 → 다시 검사.
+    start = 지난번 멈춘 판(gate.json version) — 다시 부르면 그 대본에서 이어 고친다(판 번호도 이어서, 받은 응답 캐시와 안 겹침)."""
     md = os.path.join(d, 'script.md')
     plan = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8'))
     plan_txt = '\n'.join(f"Scene {s['n']}: {s['title']} — {s['purpose']}" for s in plan['scenes'])
     head = [l for l in open(md, encoding='utf-8').read().split('\n## ', 1)[0].splitlines() if l.strip()]
-    ver = 0
+    ver = start
     while True:
         bad = checks(md, facts)
         err = '\n\n'.join(f'[{k}]\n{v}' for k, v in bad)
         P.save(d, f'check_v{ver}.txt', err or '통과')
         if not bad: break
-        if ver >= MAX_RETRIES:
+        if ver >= start + MAX_RETRIES:
             json.dump({'ok': False, 'version': ver, 'error': err}, open(os.path.join(d, 'gate.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             raise RuntimeError(f'대본 관문 {MAX_RETRIES}번 고쳐도 실패 — 이 편은 멈춤(raw/check_v{ver}.txt): ' + ' / '.join(k for k, _ in bad))
         ver += 1

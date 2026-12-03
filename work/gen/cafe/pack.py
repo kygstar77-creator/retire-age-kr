@@ -528,6 +528,9 @@ def _orphan_labels(D, EL):
             if not (isinstance(nxt, str) and (EL.LIST_L.match(nxt) or nxt.lstrip().startswith('|'))): L[li] = None
 
 
+BLOG_HOLD = '· 보유 수량을 바꿔 같은 방식으로 계산한 세후 금액은 '   # ⑯ 블로그 줄 머리(숫자 밀도 keep에서도 씀)
+
+
 def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     import elements as EL
     log = []
@@ -591,13 +594,24 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     # ⑱ 가장 큰 변화의 '왜': 사실표에 직전 분기 대비 배수(storm 계산)와 회사가 공시한 사유 문장(rm.dart_dividend_reason)이 있는데 첫 문단에 없으면
     #    그 두 줄만으로 1~2문장을 쓰게 하고 코드가 숫자(원문에 있는 것만·배수·사유 숫자 하나 이상)와 말끝을 맞춰 본 뒤 첫 문장 바로 뒤에 넣는다.
     #    12/3 사장님: 3분기 4,601원이 1·2분기의 12배인데 이유가 없었다(배당결정 공시엔 사유 없음 → 분기보고서 '배당에 관한 사항' 문장).
-    protect = set()
+    protect = set(); why_ok = lambda x: True
     why = [d for d in (official.docs if official else []) if '배당 사유' in d['title']]
     jump = [d for d in (official.docs if official else []) if '직전 분기 대비' in d['title']]
     if why and jump:
         D = _doc(pkg)
         jl = '\n'.join(jump[-1]['snippets']).split('\n')[0]; wl = [x for x in '\n'.join(why[-1]['snippets']).split('\n')[1:] if x.strip()]
         ratio = re.search(r'약 ([\d.]+)배', jl).group(1)
+        # 12/3 블로그 v26: Self-Refine이 첫 문장을 '2023년 … 사업보고서에서 확인한다'로 바꿔, '이번 배당은 … 12.3배'가 무엇을 가리키는지 앞에 없었다
+        #   → 첫 문단 첫 문장은 이번 배당 값(사실표 배수 줄의 '1주 …원')이 든 문장. 첫 문단에 있으면 맨 앞으로 옮기고, 없으면 그 값으로 한 문장을 만든다
+        vm = re.search(r'(\d)분기 1주 ([\d,]+원)', jl)
+        if vm:
+            D = _doc(pkg); LL = D[0]['lines']
+            pos = [(i, j) for i, l in enumerate(LL) if isinstance(l, list) for j, x in enumerate(l) if x]
+            if pos and vm[2] not in LL[pos[0][0]][pos[0][1]]:
+                hit_ = next(((i, j) for i, j in pos if vm[2] in LL[i][j]), None)
+                if hit_: s0 = LL[hit_[0]][hit_[1]]; LL[hit_[0]][hit_[1]] = None
+                else: s0 = f"{why[-1]['title'].split()[0]} {vm[1]}분기 배당금은 1주당 {vm[2]}" + ('이다.' if medium == 'blog' else '이에요.')
+                i0, j0 = pos[0]; LL[i0][j0:j0] = [s0]; _save(pkg, D); log.append('첫 문장을 이번 배당 값 문장으로: ' + s0[:60])
         rn = {n for n in (m.group(1).replace(',', '') for m in re.finditer(r'(\d[\d,.]*\d|\d)(?!\d)(?!\s*(?:년|월|일))', ' '.join(wl))) if len(n.replace('.', '')) >= 2}
         lead = ' '.join(s for l in D[0]['lines'] if isinstance(l, list) for s in l if s)
         CAUSE = r'(때문|에 따라|에 따른|해서|라서|므로|위해|돼 |되어 )'
@@ -613,6 +627,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         # 12/3 v19: Self-Refine이 첫 문단을 고쳐 '12.3배'·'30조원'은 남았지만 '왜'(근거)와 '계산' 표시가 빠졌다 — 숫자만 보면 건너뛴다 → 문장 꼴까지 본다
         lead_ss = [s for l in D[0]['lines'] if isinstance(l, list) for s in l if s]
         protect.update(s.strip() for s in lead_ss if calc_ok([s]) or cause_ok([s]))
+        why_ok = lambda x: calc_ok([x]) if ratio in V._nums(x) else (cause_ok([x]) and '보고서' in x)   # ⑤가 다시 쓸 때도 이 꼴을 지킨다(12/3 블로그 v26: '정규'→'정례', '밝혔다'→'전했다'로 바뀌어 '왜' 문항 아니오)
         if not (calc_ok(lead_ss) and cause_ok(lead_ss)):
             m = re.search(r'\((\S*보고서)', why[-1]['title']); rep = why[-1]['title'].split()[0] + ' ' + (m.group(1) if m else '정기보고서')   # 날짜는 빼고 이름만(숫자 줄임)
             src = [jl.replace('(파이어맵 계산)', '')] + wl
@@ -823,13 +838,14 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
                     new = None
                     for _ in range(3):
                         c = llm('\n'.join(['아래 블로그 문장을 같은 뜻·같은 숫자로 평어체("-다") 한 문장으로 다시 쓰세요. 같은 카페 글과 12글자 넘게 이어서 겹치는 말이 없도록 낱말과 순서를 바꾸세요. '
-                                           '새 사실·새 숫자 금지. 다시 쓴 문장만 내놓으세요.' if not head else
+                                           '새 사실·새 숫자 금지. ' + ('"계산하면"·"밝혔다"·"정규 분기배당"처럼 원문이 쓴 말과 "~에 따라/~돼" 이유 꼴은 그대로 두고, 띄어쓰기 빼고 80자 안으로. ' if s.strip() in protect else '') + '다시 쓴 문장만 내놓으세요.' if not head else
                                            '아래 블로그 소제목을 같은 뜻으로 다시 쓰세요. 같은 카페 글 소제목과 12글자 넘게 이어서 겹치지 않게. "■ "로 시작하는 한 줄만 내놓으세요.',
                                            '', '문장: ' + s]), 'cross-dup').strip().strip('"').split('\n')[0].strip()
-                        if c and V._nums(c) == V._nums(s) and not (EL.shingles(c) & cs) and (not head or c.startswith('■')): new = c; break
+                        if c and V._nums(c) == V._nums(s) and not (EL.shingles(c) & cs) and (not head or c.startswith('■')) and (s.strip() not in protect or why_ok(c)): new = c; break
                     if new:
                         if si is None: d['lines'][li] = new
                         else: l[si] = new
+                        if s.strip() in protect: protect.add(new.strip())
                         log.append(f'카페와 겹친 문장 다시 씀: {s[:30]} → {new[:30]}')
                     elif not head and not d['lead'] and si is not None and V._nums(s) <= V._nums(_text(D, (D.index(d), li, si))):
                         l[si] = None; log.append('카페와 겹친 문장(못 바꿈) 지움: ' + s[:50])
@@ -867,6 +883,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         hl = next((l for x in official.docs if x.get('kind') == '계산' for l in '\n'.join(x['snippets']).split('\n') if l.startswith('같은 계산으로 보유 주식 수별')), None)
         if hl and not (EL.nums(hl) <= EL.nums(EL.load(pkg)['body'])):
             row = ('· ' if medium == 'blog' else '- ') + re.sub(r'\(파이어맵 계산\)$', '', hl)
+            # 12/3 블로그 v26: 카페와 같은 줄이라 blog↔cafe 12자 조각 겹침 0.035 — 블로그는 값(수량) 꼴로 다르게 적는다(숫자는 같은 사실표 값)
+            qv = re.findall(r'([\d,]+주) ([\d,]+원)', hl)
+            if medium == 'blog' and qv: row = BLOG_HOLD + ', '.join(f'{v}({q})' for q, v in qv) + '이다.'
             D = _doc(pkg); tax = next((x for x in official.docs if x.get('kind') == '계산' and '세후' in ' '.join(x['snippets'])), None)
             m = tax and re.search(r'세금 합계 [\d,]+원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
             flat = lambda l: ' '.join(x for x in l if x) if isinstance(l, list) else (l or '')
@@ -892,8 +911,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
         if not seq: break
         D = _doc(pkg); locs = []
         for x in seq:
-            loc = next(((di, li, si) for di, li, si, t, _ in _sents(D, body_only=False) if (x.strip() in t or t.strip() in x) and (di, li, si) not in locs), None)
-            if loc: locs.append(loc)
+            loc = next(((di, li, si, t) for di, li, si, t, _ in _sents(D, body_only=False) if (x.strip() in t or t.strip() in x) and (di, li, si) not in locs), None)
+            # ⑱ 이유 문장은 첫 문단 문장으로 남긴다(12/3 블로그 tfix: 목록 줄이 되자 다음 회차 ⑱이 '없다'며 또 넣었다) — 나머지를 목록으로 빼면 연달음이 끊긴다
+            if loc and loc[3].strip() not in protect: locs.append(loc[:3])
         if not locs: break
         for di, li in sorted({(a, b) for a, b, _ in locs}, reverse=True):
             row, out, cur = D[di]['lines'][li], [], []
@@ -975,7 +995,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
     if tb: _save(pkg, D); log.append(f'마크다운 표 {tb}개 → 목록 줄')
     UNUM = r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)'
     keep = set().union(*[EL.nums(t) for t in EL.load(pkg)['img_text']] or [set()]) \
-        | set().union(set(), *[EL.nums(l) for l in RC.body_of(pkg).split('\n') if l.startswith(('· 같은 계산으로 보유 주식 수별', '- 같은 계산으로 보유 주식 수별'))])   # ⑯ 줄은 빼면 다음 회차에 또 넣는다
+        | set().union(set(), *[EL.nums(l) for l in RC.body_of(pkg).split('\n') if l.startswith(('· 같은 계산으로 보유 주식 수별', '- 같은 계산으로 보유 주식 수별', BLOG_HOLD))])   # ⑯ 줄은 빼면 다음 회차에 또 넣는다
     # 그림에 쓴 숫자는 본문에 남아야 한다(elements.img_text) — 12/3 v14 '세후 389,245원' 마디를 뺐다
     for _ in range(40):
         txt = RC.body_of(pkg)

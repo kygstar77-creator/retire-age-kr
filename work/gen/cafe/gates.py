@@ -39,6 +39,12 @@ def run(pkg):
     add('editgate.sise_source_check', editgate.sise_source_check(pkg))
     add('editgate.compare_check', editgate.compare_check(pkg))
     add('editgate.premise_check', editgate.premise_check(pkg))
+    # 옛 담당 장점(CUTOVER D5·B42, legacy 이식 af2401e): 구어 아닌 말·가상 인물. 검사가 예외로 못 돌면 통과가 아니라 걸림(관문을 약하게 하지 않음)
+    try:
+        (os.path.dirname(HERE) in sys.path or sys.path.append(os.path.dirname(HERE)))
+        add('legacy.cafecheck(구어·가상 인물)', __import__('legacy.cafecheck', fromlist=['x']).check(pkg))
+    except Exception as e:
+        print('  legacy.cafecheck 예외:', repr(e)[:200]); add('legacy.cafecheck(구어·가상 인물)', [f'검사 실패 {type(e).__name__}: {str(e)[:80]}'])
     return out
 
 

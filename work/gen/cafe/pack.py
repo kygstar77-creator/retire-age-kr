@@ -574,8 +574,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None):
                 if re.search(r'수익률|시가배당률', s): want.add(2)
         if at is None:   # 첫머리만 해를 말했으면 첫 본문 절 끝에 둔다
             di = next(i for i, d in enumerate(D) if not d['lead'] and not d['summ']); at = (di, len(D[di]['lines']), 0)
+        # 12/3 블로그 v28: 줄마다 '1주당'(readcheck는 '1주'도 숫자로 셈)이라 1,000자당 숫자 38 — 이름표 줄에 이미 '1주당'이 있어 값만(카페 '- ' 줄과는 글머리표가 달라 12자 겹침 0)
         if medium == 'blog':
-            rows = ['사업보고서 기준 해마다 보통주 1주당 배당금'] + [f'· {y}년 1주당 {r[0]}원' + (f', 연결 배당성향 {r[1]}%' if 1 in want and r[1] else '') +
+            rows = ['사업보고서 기준 해마다 보통주 1주당 배당금'] + [f'· {y}년 {r[0]}원' + (f', 연결 배당성향 {r[1]}%' if 1 in want and r[1] else '') +
                                                        (f', 현금배당수익률 {r[2]}%' if 2 in want and r[2] else '') for y, r in sorted(Y.items())]
         else:
             rows = ['연도별 보통주 1주당 현금배당금(DART 사업보고서 기준)'] + [f'- {y}년 {r[0]}원' + (f' · 배당성향 {r[1]}%' if 1 in want and r[1] else '') +

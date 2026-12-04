@@ -460,3 +460,4 @@
 - 착수: firemap-video-producer 정기 10:1x 10:17 — MD-1 [지시] 실사 9곳·판 장면 준비(녹음은 editor v1.6 서명 뒤) · NDX-1 11:30 공개 확인·첫 댓글
 - 착수: firemap-youtube-loop 10:43 — MD-1 올리기 전 확인 미리 살핌(토허·6단지)
   완료: firemap-youtube-loop MD-1 미리 살핌 10:46 — 토허 서울 25개 구 12/31까지 그대로·재지정 고시 못 찾음, 6단지 인가 고시 없음('내년 초 예상' 2차) → 대본 말·자막 바꿀 것 없음 · 정식 올리기 전 확인은 12/7 11:30 뒤 · 근거 longform/ep/MD-1/research.md '미리 살핌'
+  완료: firemap-video-producer 정기 10:1x 11:32 — MD-1 실사 9곳 확정(public/bg/md1/stock, shot_plan '# 실사 확정', 얼굴·간판·번호판 0, NDX-1·SN-1과 겹침 0) · NDX-1 11:32 공개 확인·첫 댓글 Ugwf93WwbnO6lSwWcIR4AaABAg(12/2 종가 −12.4%, 카페 짝 글은 로그인 만료로 아직 — 나오면 답글로 주소) · 고정 대기: 7jpGepPUpEU · 녹음은 editor v1.6 서명 뒤

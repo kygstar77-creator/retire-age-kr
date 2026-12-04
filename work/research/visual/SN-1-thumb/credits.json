@@ -1,0 +1,51 @@
+{
+ "photo": "https://www.pexels.com/photo/7567522/",
+ "license": "https://www.pexels.com/license/",
+ "chart": "10년 배수 시작 달 371번(assert 344·27)",
+ "items": [
+  {
+   "file": "sn1_a.png",
+   "top": "미국 지수 S&P500·나스닥100",
+   "big": [
+    "아무 달에 사서 10년",
+    "누가 더 남았을까?"
+   ],
+   "hot": null,
+   "gamma": 0.55,
+   "luma": 49.0
+  },
+  {
+   "file": "sn1_b.png",
+   "top": "미국 지수 S&P500·나스닥100",
+   "big": [
+    "내가 산 달에 10년 묻었다면",
+    "누가 더 남았을까?"
+   ],
+   "hot": null,
+   "gamma": 0.55,
+   "luma": 50.0
+  },
+  {
+   "file": "sn1_a2.png",
+   "top": "미국 지수 S&P500·나스닥100",
+   "big": [
+    "아무 달에 사서 10년",
+    "어느 쪽이 더 남았을까?"
+   ],
+   "hot": null,
+   "gamma": 0.55,
+   "luma": 50.0
+  },
+  {
+   "file": "sn1_c.png",
+   "top": "미국 지수 S&P500·나스닥100",
+   "big": [
+    "내가 산 달에 10년 묻었다면",
+    "누가 더 남았을까?"
+   ],
+   "hot": "내가 산 달",
+   "gamma": 0.55,
+   "luma": 50.0
+  }
+ ]
+}

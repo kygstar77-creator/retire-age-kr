@@ -182,3 +182,10 @@
 - 종이 결 위 기준 한 줄 · 장 질문 · 단서 칸 2~3개('?') · 식 한 줄. 알약·장 번호 없음. props {seed, q, top?, cells?, mark?, foot?, layout?: 'row'|'col', end}.
 - 편 스크립트가 글자를 script.md와 assert(예: ep/CC-1/motion_preview/askprops.py). data.n('N장')은 띠링 감지용으로 두되 그리지 않는다.
 - 반복 방지: seed가 들어오기(써지듯/찍기)를 바꾼다. 편마다 칸 수·식·세로 쌓기를 다르게.
+
+## TileMap · StageLadder · RiseOver — 번호 칸 지도·단계 계단·선 넘는 점(2026-12-04, MD-1)
+- **TileMap**: 번호만 있는 손그림 칸 세 줄(엇갈림, 실제 지형·남의 배치도 아님). props `seed·ids·unit·drawAt·steps[{at,ids,seq?,fill?('accent'|'gray'|'none'),arrow?('up'|'down'|'flat'),q?,tag?}]·big[{at,text,pre?,accent?}]`. steps는 차례로 덮어씀(seq=칸마다 늦게, 프레임). big이 있으면 지도는 왼쪽·큰 글은 오른쪽, 없으면 가운데. 화살표가 오면 번호가 왼쪽으로 비켜 남.
+- **StageLadder**: 왼쪽 아래→오른쪽 위 먹선 계단. props `seed·steps[이름]·drawAt·under[{step,at}]·marks[{step,text,at,accent?}]·hi{from,to,at}`. 밑줄·표시·테두리가 올 때마다 카메라가 그 칸으로 1.10배 다가감(밑줄만이면 U5 11.5초였음).
+- **RiseOver**: 칸마다 옛 값 점 → 기준선 → 가장 높던 점 동그라미 → 모두 새 값으로 올라감(옛 자리 빈 동그라미) → 선 넘은 점만 주황. props `seed·ids·unit·a·b·ymin·ymax·yticks·yname·dropAt·line{v,text,at}·top{i,text,at}·riseAt·over[{i,text}]·overAt`. 축이 0부터 아니면 물결 끊김 자동.
+- 예: research/longform/ep/MD-1/motion_preview/md1motion.py(calc_out·script assert) → md1_motion.json · md1_render.py(Preview `MD1Part`). 본편은 MD1.tsx Mo에 part 'tiles'·'ladder'·'rise'로 붙임.
+- 반복 방지: seed가 칸 크기·기울기·엇갈림·계단 흔들림을 바꾼다. 다른 편에선 줄 수(rows)·색 켜는 순서를 바꾼다.

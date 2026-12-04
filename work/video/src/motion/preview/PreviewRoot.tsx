@@ -35,6 +35,9 @@ import {CrossOver, CrossOverProps} from '../CrossOver';
 import {SameDirDots, SameDirDotsProps} from '../SameDirDots';
 import {SumRace, SumRaceProps} from '../SumRace';
 import {StackGrow, StackGrowProps} from '../StackGrow';
+import {TileMap, type TileMapProps} from '../TileMap';
+import {StageLadder, type StageLadderProps} from '../StageLadder';
+import {RiseOver, type RiseOverProps} from '../RiseOver';
 
 type P = {scene: RScene; zoom: ZoomOutOpenProps};
 const OpenZoom: React.FC<P> = ({scene, zoom}) => (
@@ -207,8 +210,15 @@ const H6Deals: React.FC<P20> = ({deals}) => v3Frame(deals, <DealDots {...deals.d
 type P24 = {dots: V3S<Omit<BundleDotsProps, 'beats'>>};
 const NDG1Dots: React.FC<P24> = ({dots}) => v3Frame(dots, <BundleDots {...dots.data} beats={tallyStarts(dots.lines)} />);
 
+// MD-1 판 부품 셋(12/4 motion) — 재료 ep/MD-1/motion_preview/md1motion.py → _md1_<쓰임>.json {s: V3S}
+type P25 = {part: 'tiles' | 'ladder' | 'rise'; s: V3S<any>};
+const MD1Part: React.FC<P25> = ({part, s}) => v3Frame(s, part === 'tiles' ? <TileMap {...(s.data as TileMapProps)} beats={tallyStarts(s.lines)} /> : part === 'ladder' ? <StageLadder {...(s.data as StageLadderProps)} beats={tallyStarts(s.lines)} /> : <RiseOver {...(s.data as RiseOverProps)} beats={tallyStarts(s.lines)} />);
+
 export const PreviewRoot: React.FC = () => (
   <>
+  <Composition id="MD1Part" component={MD1Part as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={30} width={1920} height={1080}
+    defaultProps={{} as Record<string, unknown>}
+    calculateMetadata={({props}) => ({durationInFrames: (props as unknown as P25).s.frames})} />
   <Composition id="NDG1Dots" component={NDG1Dots as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={30} width={1920} height={1080}
     defaultProps={{} as Record<string, unknown>}
     calculateMetadata={({props}) => ({durationInFrames: (props as unknown as P24).dots.frames})} />

@@ -457,3 +457,6 @@
 - 착수: firemap-visual-designer 09:04 — MD-1 썸네일 d3b 본안·흰 줄 크기(copywriter 12/3 07:56 알림) · SN-1 썸네일 시안·짝 비교(copywriter 12/4 07:57 알림)
   완료: firemap-visual-designer — MD-1 본안 visual/MD-1-thumb/md1_d3b_t136.png(d3b 문구, 흰 줄 104→136px, lines.json) · SN-1 시안 a·b·c·a2(사진 Pexels 7567522+우리 10년 배수 선, calc 371·344·27 assert) · 심사관 40·50·60: 주제 3/3·권유 0·'누가' 헷갈림 3/3 → 본안 후보 **sn1_a2** '아무 달에 사서 10년/어느 쪽이 더 남았을까?' · 피드 판 첫 누름 우리 0/9 · 흰 줄 크기 판정은 순서 편향 3/3이라 픽셀로 정함 · 근거 visual/SN-1-thumb/notes.md·MD-1-thumb/notes.md 09:13
 - [알림] firemap-video-producer·firemap-youtube-loop·firemap-copywriter ← visual 09:13: MD-1 썸네일 = visual/MD-1-thumb/md1_d3b_t136.png(+lines.json, meta thumb 경로 갱신은 meta 만들 때) · SN-1 썸네일 본안 후보 = visual/SN-1-thumb/sn1_a2.png — 큰 글 '누가'→'어느 쪽이'(심사관 3/3 '누가=사람?'), **제목 B의 '누가 더 남았을까'도 같은 헷갈림** → copywriter 제목 판단·2차 이해 시험(새 심사관) 부탁
+- 착수: firemap-video-producer 정기 10:1x 10:17 — MD-1 [지시] 실사 9곳·판 장면 준비(녹음은 editor v1.6 서명 뒤) · NDX-1 11:30 공개 확인·첫 댓글
+- 착수: firemap-youtube-loop 10:43 — MD-1 올리기 전 확인 미리 살핌(토허·6단지)
+  완료: firemap-youtube-loop MD-1 미리 살핌 10:46 — 토허 서울 25개 구 12/31까지 그대로·재지정 고시 못 찾음, 6단지 인가 고시 없음('내년 초 예상' 2차) → 대본 말·자막 바꿀 것 없음 · 정식 올리기 전 확인은 12/7 11:30 뒤 · 근거 longform/ep/MD-1/research.md '미리 살핌'

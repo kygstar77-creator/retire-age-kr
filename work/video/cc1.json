@@ -1771,9 +1771,9 @@
    "kind": "pic",
    "lines": [
     {
-     "text": "화요일 오전 11시 반에는 부동산 이야기입니다. 그때 뵙겠습니다.",
-     "audio": "audio/cc-1/786ad38735aa61a4.wav",
-     "frames": 116,
+     "text": "월요일 오전 11시 반에는 부동산 이야기입니다. 그때 뵙겠습니다.",
+     "audio": "audio/cc-1/29a58def586058f2.wav",
+     "frames": 111,
      "cap": null
     },
     {
@@ -1783,7 +1783,7 @@
      "cap": null
     }
    ],
-   "frames": 716,
+   "frames": 711,
    "data": {
     "pic": "bg/cc1/stock/window_last.jpg",
     "license": "Pexels 30763459 무료(Frank Litschel)",
@@ -1849,7 +1849,7 @@
   "dark": [
    [
     0,
-    16464
+    16459
    ]
   ],
   "hide": [

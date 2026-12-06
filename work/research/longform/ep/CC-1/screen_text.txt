@@ -307,7 +307,7 @@
 [scenes.61.data.license] Pexels 6963965 무료(Mikhail Nilov)
 [scenes.61.data.say] 직접 세어 보세요
 [scenes.61.data.side] left
-[scenes.62.lines.0.text] 화요일 오전 11시 반에는 부동산 이야기입니다. 그때 뵙겠습니다.
+[scenes.62.lines.0.text] 월요일 오전 11시 반에는 부동산 이야기입니다. 그때 뵙겠습니다.
 [scenes.62.data.license] Pexels 30763459 무료(Frank Litschel)
 [strip.chapters.0.name] 이 상품은 어떻게 분배금을 만드나
 [strip.chapters.1.name] 최근 1년, 같은 날 1억

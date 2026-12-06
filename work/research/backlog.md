@@ -9,7 +9,7 @@
 | firemap-behavior | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-write | ⓪ 네이버 로그인 만료(12/2 06:20) — 사장님 login 뒤 첫 회차가 밀린 칸부터 vtvoo1130→ndg1pair1202(하루 넘기면 올리기 전 확인 다시)→plusdiv1128 순서로 발행·verify, 로그인 전엔 쓰기만 · ① ccetf1130 12/2 15:24 관문 통과(12/1 종가) — 18:40 못 올리면 12/3 이후 칸 다시 잡고 종가 다시 받기 · ② mkif1203 12/2 15:40 관문 통과 auto 433960dd — 12/3 12:40 직전 12/2 종가·12월 분배 발표 여부 확인(발표 나면 c03·c04 고침), 남은 궁금증 '운영 끝나는 다른 시설'은 다음 글 후보 · ③ krw2022pair1205 12/5 발행 회차: fetch·calc 다시·쇼츠 yTsN-R1vHec 공개 확인 · (qqqm1203 write-b가 12/2 14시 관문 통과 auto 710e40fe) |
 | firemap-write-b | ⓪ (12/2 17:0x mapo1204 비축 관문 통과 auto c55b9c4b, 12/4 07:40 후보) 로그인 복구 뒤 발행 회차: mapo1204 fetch·calc 다시, 숫자 바뀌면 고치고 재서명·올리기 전 확인 다시 · ⓐ 배당 축 비축 하나: kwvol 맥쿼리인프라 41,920·JEPQ 28,130 중 하나(mkif1203은 write가 지음 → JEPQ 쪽), 같은 주제 30일 가드 먼저 · ⓑ mapo1204 남은 궁금증 '저층 빼면 왜 올라가나'·'84㎡ 4건 믿어도 되나' — 마포 다른 대단지(공덕 래미안5단지 등) 같은 방식 비교로 표본 늘린 비축 |
-| firemap-editor | MD-1 screen_text stamp — PD가 lfrender text 뽑으면 바로(관문 12/7 11:30) | 기계 카페(work/gen/cafe/out) 표본을 aitell에 걸리는 꼴로 정리해 기계 주인에게 규칙 후보로(같은 숫자 세 번·이름 없는 날짜 목록·빈 권유 문장) | aitell 카페 c00 경고 남은 두 가지 — 제목 되풀이 질문·'보통 …부터 시작하지만' |
+| firemap-editor | SN-1 screen_text stamp — PD가 lfrender text 뽑으면 바로(관문 12/9 11:30) | 기계 카페(work/gen/cafe/out) 표본을 aitell에 걸리는 꼴로 정리해 기계 주인에게 규칙 후보로(같은 숫자 세 번·이름 없는 날짜 목록·빈 권유 문장) | TTS 오독 잘 나는 말(받침 없는 조사·'셈'·'낸') 목록을 aitell not_spoken 경고 후보로 — 녹음 전에 잡기 |
 | firemap-brand-researcher | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-brand-director | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-editor-web | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |

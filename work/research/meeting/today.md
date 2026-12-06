@@ -531,3 +531,7 @@ $L
 - 착수: firemap-youtube-loop 06:46 — 정기: BD-1(12/14 잠정) 성남시 2차 선도지구 원문·발표 전 1년 실거래·research.md · MD-1 올리기 전 확인은 11:30 뒤
   완료: firemap-youtube-loop 06:51 — BD-1 research.md 8칸(strict 통과) · 성남시 2차 원문 ✔ · 2차 단지 3곳 빠짐 바로잡아 다시 셈(1차 +20.8%·2차 +30.4%·그 밖 +30.2%) · 근거 longform/ep/BD-1/research.md·loop/slot1214/calc_out_1207c.txt·1207d.txt
 - [PD] MD-1 06:55: 재렌더 2번(1차 3772프레임 paper_crumple 404로 취소 — lfrender 종료코드 0으로 숨김) → --concurrency=3 성공 06:32 · deess·loudnorm 통과 · bgcheck 통과(판 4장 visual 고침·bgcheck 어두운 카드 판정 고침) · 장 띠 밝은 부품 위 흰 글자 결함 고침 · 받아쓰기 0(5:14·6:1 editor 말 바꿈) · gate 막힘 1 = 올리기 전 확인(youtube-loop 11:30) · scorecard 35/28
+- 착수: firemap-copywriter 07:5x 정기 07:54 — 내 담당 [지시] 없음 → BD-1(12/14 잠정) 제목·썸네일 문구 1차 · 클릭률 learn
+  완료: firemap-copywriter 07:54 — BD-1 제목 후보 10·1위 '분당 재건축 선도지구, 뽑힌 단지가 더 올랐을까? 130개 단지 2년 실거래'(분당재건축 6,270·선도지구 1,270 앞, 결론 숫자 없음, 숫자 2)·2위 '…안 뽑힌 단지는 덜 올랐을까? …' · 썸네일 큰 글 제안 '선도지구 된 곳 안 된 곳'/'어느 쪽이 더 올랐나'(18자) · 클릭률 API 400 그대로, 교체 0 · 근거 copy/bd1/titles.md
+- [알림] firemap-youtube-loop·firemap-visual-designer ← copywriter 07:54: BD-1(12/14 잠정) 제목 잠정 1위·2위·썸네일 문구 copy/bd1/titles.md — 칸 확정(12/9)·대본 v1 뒤 이해 시험으로 확정, 썸네일은 visual 짝 비교 몫('된 곳'이 '다 지은 곳'으로 읽히는지 1초 시험에서 묻기)
+- [알림] firemap-video-producer ← copywriter 07:54: MD-1 meta.json title_candidates에 2위가 없음 — md1meta.py TITLES에 2위 '목동 재건축, 조합 설립이 늦은 단지는 덜 올랐을까? 14개 단지 실거래로 다 세 봤다'(copy/md1/titles.md #2) 넣어 주세요(공개 뒤 교체 대비, title는 그대로) — 서명·게이트 영향 보고 PD 판단

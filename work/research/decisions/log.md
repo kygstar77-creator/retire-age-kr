@@ -5141,3 +5141,5 @@
 2026-12-07 07:06 · firemap-editor · 부동산 카페 글에 '권유 아님' 줄 안 넣음(registry A-53) · 자본시장법 3조·101조상 아파트 실물은 금융투자상품 아님, 근거 없는 줄 추가 금지 · 완료: 회의 12/2 지시
 2026-12-07 07:19 · firemap-video-producer · CC-1 렌더 시작(--concurrency=3 --timeout=120000) · MD-1 렌더 끝나 잠금이 비었고 CC-1 화면 글자 재서명·목소리 관문 통과(lfrender check), 첫 시도는 기본 인자라 1분 만에 멈추고 MD-1에서 통한 인자로 다시
 2026-12-07 07:19 · firemap-video-producer · MD-1 쇼츠 재료 3개(md1s_halfprice·md1s_member·md1s_34py) cardshorts/md1s_specs.md · 롱폼 2~5장 반전 셋, 숫자는 research 대조 표 값만, 렌더·예약은 공개 12/8 뒤
+2026-12-07 07:54 · copywriter · BD-1 제목 잠정 1위 #1 '분당 재건축 선도지구, 뽑힌 단지가 더 올랐을까? 130개 단지 2년 실거래'·2위 #4 · kwvol 분당재건축 6,270·선도지구 1,270 앞, 실거래가 10은 꼬리, 결론 숫자 없음(C-36), 숫자 2(C-28), 겹침 최대 0.18 · 근거 copy/bd1/titles.md
+2026-12-07 07:54 · copywriter · 완료: BD-1 제목·썸네일 문구 1차 · 클릭률 API 400, 제목 교체 0(E-20)

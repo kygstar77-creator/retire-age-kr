@@ -1,0 +1,2415 @@
+{
+ "fps": 30,
+ "scenes": [
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "목동 재건축 단지들에서 지난 1년 동안 집을 사고판 건수가 거의 반으로 줄었습니다.",
+     "audio": "audio/md-1/becf04297285feb4.wav",
+     "frames": 146,
+     "cap": null
+    }
+   ],
+   "frames": 146,
+   "data": {
+    "src": "bg/md1/stock/30975009.mp4",
+    "license": "Pexels 30975009 무료(Stephen Leonardi)",
+    "say": "거래가 거의 반으로",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "거래가 이렇게 줄면 보통은 값도 빠졌겠다고 생각하죠.",
+     "audio": "audio/md-1/6fe757baa62b0f10.wav",
+     "frames": 112,
+     "cap": null
+    }
+   ],
+   "frames": 112,
+   "data": {
+    "pic": "bg/md1/board/bars_q.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "mo",
+   "lines": [
+    {
+     "text": "그럼 이 단지들 가격은 실제로 어떻게 됐을까요?",
+     "audio": "audio/md-1/ff643cfd1ff09662.wav",
+     "frames": 75,
+     "cap": null
+    },
+    {
+     "text": "이번 편은 이 단지들에서 신고된 매매를 1년씩 두 해로 나눠 전부 셌습니다.",
+     "audio": "audio/md-1/a1ff3778eb0baccb.wav",
+     "frames": 129,
+     "cap": null
+    }
+   ],
+   "frames": 204,
+   "data": {
+    "part": "tiles",
+    "p": {
+     "seed": "md1q",
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "unit": "단지",
+     "drawAt": 0,
+     "steps": [
+      {
+       "at": 0.3,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "seq": 3,
+       "q": true
+      }
+     ],
+     "big": [],
+     "end": 204
+    },
+    "title": "목동 1~14단지",
+    "sub": null,
+    "source": "국토교통부 아파트 매매 실거래 2024-12~2026-11 · 자체 계산",
+    "chapter": ""
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "단지마다 재건축이 어디까지 왔는지도 서울시 자료로 맞춰 봤고요.",
+     "audio": "audio/md-1/94088b72c071a927.wav",
+     "frames": 110,
+     "cap": null
+    },
+    {
+     "text": "그리고 지금 사면 새 아파트를 받을 수 있는지, 법에 적힌 한 줄도 같이 봅니다.",
+     "audio": "audio/md-1/d3c2bbdb1e836c5c.wav",
+     "frames": 120,
+     "cap": null
+    },
+    {
+     "text": "끝에는 내 단지 값과 단계를 직접 찾아보는 방법도 짚어 드릴게요.",
+     "audio": "audio/md-1/2199085b59a51bd8.wav",
+     "frames": 113,
+     "cap": null
+    }
+   ],
+   "frames": 343,
+   "data": {
+    "src": "bg/md1/stock/6185254.mp4",
+    "license": "Pexels 6185254 무료(KATRIN  BOLOVTSOVA)",
+    "say": "단계와 값을 같이",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "ask",
+   "lines": [
+    {
+     "text": "",
+     "audio": null,
+     "frames": 75,
+     "cap": null
+    }
+   ],
+   "frames": 75,
+   "data": {
+    "q": "14개 단지는 어디까지 왔나",
+    "top": "서울시 정비몽땅 사업장 목록 · 2026-12-01 확인",
+    "cells": [
+     "조합설립인가 ?곳",
+     "추진위원회 ?곳"
+    ],
+    "mark": 0,
+    "seed": "md1ask1",
+    "n": "1장",
+    "head": "14개 단지는 어디까지 왔나",
+    "end": 75
+   }
+  },
+  {
+   "kind": "mo",
+   "lines": [
+    {
+     "text": "서울시 정비사업 정보 사이트에서 단지를 하나씩 찾아봤습니다.",
+     "audio": "audio/md-1/a8aa114ffd1985a3.wav",
+     "frames": 107,
+     "cap": null
+    },
+    {
+     "text": "이 중 13곳이 '조합설립인가' 단계로 올라 있었어요.",
+     "audio": "audio/md-1/0cdb37d110a0936b.wav",
+     "frames": 102,
+     "cap": null
+    },
+    {
+     "text": "남은 한 곳은 3단지인데, 그 앞 단계인 추진위원회 단계입니다.",
+     "audio": "audio/md-1/0434aadecc798379.wav",
+     "frames": 117,
+     "cap": null
+    }
+   ],
+   "frames": 326,
+   "data": {
+    "part": "tiles",
+    "p": {
+     "seed": "md1l",
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "unit": "단지",
+     "drawAt": -1,
+     "steps": [
+      {
+       "at": 1,
+       "ids": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "seq": 5,
+       "fill": "accent"
+      },
+      {
+       "at": 2,
+       "ids": [
+        3
+       ],
+       "fill": "gray"
+      }
+     ],
+     "big": [
+      {
+       "at": 1.4,
+       "text": "13곳",
+       "pre": "조합설립인가",
+       "accent": true
+      },
+      {
+       "at": 2,
+       "text": "3단지",
+       "pre": "추진위원회"
+      }
+     ],
+     "end": 326
+    },
+    "title": "목동 1~14단지 재건축 단계",
+    "sub": null,
+    "source": "서울시 정비몽땅 사업장 목록 · 2026-12-01 확인",
+    "chapter": ""
+   }
+  },
+  {
+   "kind": "mo",
+   "lines": [
+    {
+     "text": "재건축은 대략 이런 계단을 밟아 올라갑니다.",
+     "audio": "audio/md-1/42bf349bb1743d70.wav",
+     "frames": 77,
+     "cap": null
+    },
+    {
+     "text": "정비구역 지정은 서울시가 이 땅을 다시 지어도 된다고 선을 긋는 단계예요.",
+     "audio": "audio/md-1/dfcaedf12a935419.wav",
+     "frames": 123,
+     "cap": null
+    },
+    {
+     "text": "추진위원회는 집주인들이 조합을 만들려고 모이는 준비 모임이고요.",
+     "audio": "audio/md-1/409a9e8fda7ecdac.wav",
+     "frames": 112,
+     "cap": null
+    },
+    {
+     "text": "조합설립인가는 집주인 동의를 법이 정한 만큼 모아서, 조합이 정식으로 서는 단계입니다.",
+     "audio": "audio/md-1/8fe56aed29afc96a.wav",
+     "frames": 159,
+     "cap": null
+    }
+   ],
+   "frames": 471,
+   "data": {
+    "part": "ladder",
+    "p": {
+     "seed": "md1a",
+     "steps": [
+      "정비구역 지정",
+      "추진위",
+      "조합설립인가",
+      "사업시행인가",
+      "관리처분인가",
+      "이주·철거",
+      "착공",
+      "입주"
+     ],
+     "drawAt": 0,
+     "under": [
+      {
+       "step": 0,
+       "at": 1
+      },
+      {
+       "step": 1,
+       "at": 2
+      },
+      {
+       "step": 2,
+       "at": 3
+      }
+     ],
+     "marks": [
+      {
+       "step": 1,
+       "text": "3단지",
+       "at": 2.3
+      },
+      {
+       "step": 2,
+       "text": "13곳",
+       "at": 3.3,
+       "accent": true
+      }
+     ],
+     "end": 471
+    },
+    "title": "재건축 단계",
+    "sub": null,
+    "source": "서울시 정비몽땅 사업장 목록 · 2026-12-01 확인",
+    "chapter": ""
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "이 동의 기준은 법이 고쳐지면서 예전 75%보다 낮은 70%가 됐어요.",
+     "audio": "audio/md-1/838b59d4d2730a31.wav",
+     "frames": 157,
+     "cap": null
+    }
+   ],
+   "frames": 157,
+   "data": {
+    "pic": "bg/md1/board/consent70.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "그다음 사업시행인가에서 몇 층, 몇 세대로 지을지가 정해지고,",
+     "audio": "audio/md-1/1ba3531c8769001b.wav",
+     "frames": 98,
+     "cap": null
+    },
+    {
+     "text": "관리처분인가에서 누가 어떤 집을 받고 돈을 얼마나 더 내는지가 정해집니다.",
+     "audio": "audio/md-1/31571d8d0a51bf66.wav",
+     "frames": 125,
+     "cap": null
+    },
+    {
+     "text": "이 세 칸, 조합설립인가와 사업시행인가, 관리처분인가만 기억해 두시면 됩니다.",
+     "audio": "audio/md-1/a69180494de690de.wav",
+     "frames": 129,
+     "cap": null
+    }
+   ],
+   "frames": 352,
+   "data": {
+    "pic": "bg/md1/board/ladder_three.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "목동은 대부분 조합설립인가 계단에 서 있는 거예요.",
+     "audio": "audio/md-1/0355b1fd0014d52f.wav",
+     "frames": 95,
+     "cap": null
+    },
+    {
+     "text": "그 위 사업시행인가까지 간 단지는 아직 한 곳도 없습니다.",
+     "audio": "audio/md-1/f99b30965a3099e7.wav",
+     "frames": 97,
+     "cap": null
+    },
+    {
+     "text": "가장 앞선 6단지는 사업시행계획 인가를 신청해서, 구청이 주민 공람까지 했어요.",
+     "audio": "audio/md-1/561f75d8a3154eb6.wav",
+     "frames": 165,
+     "cap": null
+    },
+    {
+     "text": "인가가 나면 목동에서 처음으로 다음 계단에 오르는 단지가 됩니다.",
+     "audio": "audio/md-1/a764bf753586caad.wav",
+     "frames": 120,
+     "cap": null
+    }
+   ],
+   "frames": 477,
+   "data": {
+    "pic": "bg/md1/board/six_first.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "그럼 계단 첫 칸, 정비구역 지정은 언제들 받았을까요?",
+     "audio": "audio/md-1/921bdf44ae8e0c51.wav",
+     "frames": 96,
+     "cap": null
+    }
+   ],
+   "frames": 96,
+   "data": {
+    "src": "bg/md1/stock/34836711.mp4",
+    "license": "Pexels 34836711 무료(JINISH RAJAGOPAL)",
+    "say": "계단 첫 칸은 언제",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "서울시 고시를 열어 보면, 처음 지정된 건 6단지였습니다. 2024년 여름이에요.",
+     "audio": "audio/md-1/13ef695b9afc670b.wav",
+     "frames": 165,
+     "cap": null
+    },
+    {
+     "text": "맨 끝은 1·2·3단지로, 2025년 12월에 함께 고시됐고요.",
+     "audio": "audio/md-1/8a3bf7ca6f0ef3b7.wav",
+     "frames": 119,
+     "cap": null
+    },
+    {
+     "text": "그중 3단지만 아직 추진위원회 단계입니다.",
+     "audio": "audio/md-1/49d2f370fadf39a6.wav",
+     "frames": 78,
+     "cap": null
+    },
+    {
+     "text": "첫 지정부터 마지막까지 1년 반이 조금 안 걸렸어요.",
+     "audio": "audio/md-1/12c16b134ab73dcc.wav",
+     "frames": 104,
+     "cap": null
+    }
+   ],
+   "frames": 466,
+   "data": {
+    "pic": "bg/md1/board/timeline.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "같은 주제 영상 댓글에는 14개 단지가 벌써 다 조합을 세웠다는 말도 있었는데요,",
+     "audio": "audio/md-1/172c17a449ed6177.wav",
+     "frames": 147,
+     "cap": null
+    },
+    {
+     "text": "서울시 자료로는 13곳이고, 3단지는 아직 추진위 단계였어요.",
+     "audio": "audio/md-1/539aeb5698717e51.wav",
+     "frames": 126,
+     "cap": null
+    }
+   ],
+   "frames": 273,
+   "data": {
+    "pic": "bg/md1/board/timeline_dash.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "그리고 이 중 여덟 곳은 조합이 아니라 신탁회사가 사업을 맡는 방식이에요.",
+     "audio": "audio/md-1/93f15f7d28f1dace.wav",
+     "frames": 139,
+     "cap": null
+    },
+    {
+     "text": "서울시 자료엔 이런 단지도 같은 단계로 적혀 있어서, 이 편도 그대로 따랐습니다.",
+     "audio": "audio/md-1/e930c139cc9a7f88.wav",
+     "frames": 153,
+     "cap": null
+    }
+   ],
+   "frames": 292,
+   "data": {
+    "pic": "bg/md1/board/trust8.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "ask",
+   "lines": [
+    {
+     "text": "",
+     "audio": null,
+     "frames": 75,
+     "cap": null
+    }
+   ],
+   "frames": 75,
+   "data": {
+    "q": "1년 거래는 얼마나 줄었나",
+    "top": "국토교통부 아파트 매매 실거래 · 계약 해제된 거래 뺌",
+    "cells": [
+     "그 전 1년 ?건",
+     "최근 1년 ?건"
+    ],
+    "mark": 1,
+    "seed": "md1ask2",
+    "n": "2장",
+    "head": "1년 거래는 얼마나 줄었나",
+    "end": 75
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "기준은 국토교통부 실거래 신고예요. 호가나 매물이 아니라 실제로 계약하고 신고한 매매만입니다.",
+     "audio": "audio/md-1/e2f996030ae4f18a.wav",
+     "frames": 164,
+     "cap": null
+    }
+   ],
+   "frames": 164,
+   "data": {
+    "src": "bg/md1/stock/5914825.mp4",
+    "license": "Pexels 5914825 무료(George Morina)",
+    "say": "실제로 신고한 매매",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "그 전 한 해 동안 거래는 800건이 조금 넘었습니다.",
+     "audio": "audio/md-1/7bbd4b68d85a5f8b.wav",
+     "frames": 101,
+     "cap": null
+    }
+   ],
+   "frames": 101,
+   "data": {
+    "pic": "bg/md1/board/bars_805.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "그다음 한 해, 그러니까 지난달까지는 415건이었어요.",
+     "audio": "audio/md-1/6deffc5af72a0636.wav",
+     "frames": 135,
+     "cap": null
+    },
+    {
+     "text": "거의 절반으로 줄었습니다.",
+     "audio": "audio/md-1/881f913bbc543704.wav",
+     "frames": 44,
+     "cap": null
+    }
+   ],
+   "frames": 179,
+   "data": {
+    "pic": "bg/md1/board/bars_415.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "달마다 보면 작년 봄에는 한 달에 100건을 넘긴 달도 있었어요.",
+     "audio": "audio/md-1/d4a1495c723c566c.wav",
+     "frames": 116,
+     "cap": null
+    },
+    {
+     "text": "올해 들어 여름 전까지는 한 달 40건 안팎이었어요.",
+     "audio": "audio/md-1/04fe70b849713670.wav",
+     "frames": 102,
+     "cap": null
+    },
+    {
+     "text": "가을엔 더 적어서, 가장 적은 달은 일곱 건뿐이었고요.",
+     "audio": "audio/md-1/5fe68827b11294af.wav",
+     "frames": 112,
+     "cap": null
+    },
+    {
+     "text": "지난달 숫자는 신고 기한이 한 달이라 아직 덜 들어온 숫자이고요.",
+     "audio": "audio/md-1/86a887e3bff83370.wav",
+     "frames": 128,
+     "cap": null
+    }
+   ],
+   "frames": 458,
+   "data": {
+    "pic": "bg/md1/board/monthly.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "단지별로 보면 거의 모든 단지가 줄었습니다.",
+     "audio": "audio/md-1/daae6a5fdad485e3.wav",
+     "frames": 75,
+     "cap": null
+    },
+    {
+     "text": "비율로 가장 많이 줄어든 곳은 5단지였어요.",
+     "audio": "audio/md-1/a2920f985f70b729.wav",
+     "frames": 79,
+     "cap": null
+    },
+    {
+     "text": "54건에서 7건으로 줄었어요.",
+     "audio": "audio/md-1/57c88e48f7d18168.wav",
+     "frames": 56,
+     "cap": null
+    }
+   ],
+   "frames": 210,
+   "data": {
+    "pic": "bg/md1/board/table14.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "그런데 두 단지는 반대였습니다.",
+     "audio": "audio/md-1/b733399218fa70c2.wav",
+     "frames": 68,
+     "cap": null
+    }
+   ],
+   "frames": 68,
+   "data": {
+    "src": "bg/md1/stock/5914825.mp4",
+    "license": "Pexels 5914825 무료(George Morina)",
+    "say": "두 단지는 반대",
+    "side": "left",
+    "from": 90
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "7단지는 75건에서 78건으로 거의 그대로였고,",
+     "audio": "audio/md-1/1c35b82944afdad6.wav",
+     "frames": 95,
+     "cap": null
+    },
+    {
+     "text": "3단지는 23건에서 57건으로, 오히려 두 배 넘게 늘었어요.",
+     "audio": "audio/md-1/d8b659e95a21aecd.wav",
+     "frames": 137,
+     "cap": null
+    },
+    {
+     "text": "3단지는 앞에서 본 그 한 곳, 아직 조합설립인가 전인 단지입니다.",
+     "audio": "audio/md-1/b9e482efe5b321a3.wav",
+     "frames": 111,
+     "cap": null
+    }
+   ],
+   "frames": 343,
+   "data": {
+    "pic": "bg/md1/board/table14_37.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "이 이야기는 조금 뒤에 법 이야기와 같이 다시 볼게요.",
+     "audio": "audio/md-1/2635609483740109.wav",
+     "frames": 93,
+     "cap": null
+    }
+   ],
+   "frames": 93,
+   "data": {
+    "src": "bg/md1/stock/34836711.mp4",
+    "license": "Pexels 34836711 무료(JINISH RAJAGOPAL)",
+    "say": "조금 뒤에 다시",
+    "side": "left",
+    "from": 90
+   }
+  },
+  {
+   "kind": "ask",
+   "lines": [
+    {
+     "text": "거래가 반으로 줄었으니 값은 어땠을까요.",
+     "audio": "audio/md-1/749424d032da3a16.wav",
+     "frames": 72,
+     "cap": null
+    }
+   ],
+   "frames": 72,
+   "data": {
+    "q": "값은 어떻게 됐나",
+    "top": "㎡당 가운데 값 · 그 전 1년 → 최근 1년",
+    "cells": [
+     "한가운데 값 ?%"
+    ],
+    "mark": 0,
+    "foot": "거래값 ÷ 전용면적",
+    "seed": "md1ask3",
+    "n": "3장",
+    "head": "값은 어떻게 됐나",
+    "end": 72
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "집 크기가 단지마다 달라서, 1㎡당 가격으로 맞춰 봤습니다.",
+     "audio": "audio/md-1/746444c792bc962a.wav",
+     "frames": 108,
+     "cap": null
+    }
+   ],
+   "frames": 108,
+   "data": {
+    "src": "bg/md1/stock/6185254.mp4",
+    "license": "Pexels 6185254 무료(KATRIN  BOLOVTSOVA)",
+    "say": "크기를 맞춰서",
+    "side": "left",
+    "from": 90
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "단지마다 거래를 가격 순서로 세워 한가운데 값을 골랐어요. 비싼 거래 한 건에 끌려가지 않게요.",
+     "audio": "audio/md-1/7ccf0db83e46bea3.wav",
+     "frames": 158,
+     "cap": null
+    }
+   ],
+   "frames": 158,
+   "data": {
+    "pic": "bg/md1/board/formula.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "mo",
+   "lines": [
+    {
+     "text": "결과는 모든 단지가 올랐습니다.",
+     "audio": "audio/md-1/3b05e620908bb3fe.wav",
+     "frames": 58,
+     "cap": null
+    },
+    {
+     "text": "한 곳도 내린 단지가 없었어요.",
+     "audio": "audio/md-1/829a925391c1c41c.wav",
+     "frames": 48,
+     "cap": null
+    }
+   ],
+   "frames": 106,
+   "data": {
+    "part": "tiles",
+    "p": {
+     "seed": "md1u",
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "unit": "단지",
+     "drawAt": -1,
+     "steps": [
+      {
+       "at": 0,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "seq": 4,
+       "fill": "accent",
+       "arrow": "up"
+      }
+     ],
+     "big": [
+      {
+       "at": 0.6,
+       "text": "14곳 모두",
+       "accent": true
+      }
+     ],
+     "end": 106
+    },
+    "title": "㎡당 가운데 값 · 그 전 1년 → 최근 1년",
+    "sub": null,
+    "source": "국토교통부 아파트 매매 실거래 2024-12~2026-11 · 자체 계산",
+    "chapter": ""
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "단지들을 오른 순서로 세우면, 한가운데가 18% 정도예요.",
+     "audio": "audio/md-1/4426a084039da46a.wav",
+     "frames": 109,
+     "cap": null
+    }
+   ],
+   "frames": 109,
+   "data": {
+    "pic": "bg/md1/board/rise_bars.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "mo",
+   "lines": [
+    {
+     "text": "금액으로 보면 이렇습니다.",
+     "audio": "audio/md-1/745cb9112c9f881c.wav",
+     "frames": 48,
+     "cap": null
+    },
+    {
+     "text": "그 전 해에는 ㎡당 4천만 원을 넘는 단지가 하나도 없었어요.",
+     "audio": "audio/md-1/6b0b9f73c358456d.wav",
+     "frames": 111,
+     "cap": null
+    },
+    {
+     "text": "가장 높은 7단지도 ㎡당 3,300만 원 정도였죠.",
+     "audio": "audio/md-1/358ceec18a37b012.wav",
+     "frames": 114,
+     "cap": null
+    },
+    {
+     "text": "올해는 4단지와 6단지, 두 곳이 그 선을 살짝 넘었습니다.",
+     "audio": "audio/md-1/8e6710c2434e670d.wav",
+     "frames": 121,
+     "cap": null
+    }
+   ],
+   "frames": 394,
+   "data": {
+    "part": "rise",
+    "p": {
+     "seed": "md1r",
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "unit": "단지",
+     "a": [
+      2794,
+      2591,
+      2755,
+      2978,
+      2985,
+      3160,
+      3303,
+      2867,
+      2438,
+      2538,
+      2467,
+      2804,
+      2404,
+      2434
+     ],
+     "b": [
+      3312,
+      2899,
+      3424,
+      4011,
+      3098,
+      4009,
+      3860,
+      3354,
+      2693,
+      3475,
+      3088,
+      3171,
+      2667,
+      3075
+     ],
+     "ymin": 2000,
+     "ymax": 4400,
+     "yticks": [
+      2000,
+      3000,
+      4000
+     ],
+     "yname": "㎡당 가운데 값(만원)",
+     "dropAt": 0,
+     "line": {
+      "v": 4000,
+      "text": "㎡당 4천만 원",
+      "at": 1
+     },
+     "top": {
+      "i": 6,
+      "text": "7단지 3,303",
+      "at": 2
+     },
+     "riseAt": 3,
+     "over": [
+      {
+       "i": 3,
+       "text": "4단지 4,011"
+      },
+      {
+       "i": 5,
+       "text": "6단지 4,009"
+      }
+     ],
+     "overAt": 3.3,
+     "end": 394
+    },
+    "title": "㎡당 가운데 값 · 그 전 1년 → 최근 1년",
+    "sub": null,
+    "source": "국토교통부 아파트 매매 실거래 2024-12~2026-11 · 자체 계산",
+    "chapter": ""
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "다만 오른 폭은 단지마다 크게 달랐어요.",
+     "audio": "audio/md-1/1016f6a85d4be190.wav",
+     "frames": 79,
+     "cap": null
+    },
+    {
+     "text": "가장 많이 오른 10단지는 37% 정도였고,",
+     "audio": "audio/md-1/a4ef1608f2201aad.wav",
+     "frames": 84,
+     "cap": null
+    },
+    {
+     "text": "가장 적게 오른 5단지는 4% 정도였습니다.",
+     "audio": "audio/md-1/2d4022a90fc766bf.wav",
+     "frames": 86,
+     "cap": null
+    }
+   ],
+   "frames": 249,
+   "data": {
+    "pic": "bg/md1/board/rise_bars_ends.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "5단지는 아까 거래가 7건만 남았던 곳이에요.",
+     "audio": "audio/md-1/8faf00c59e76a89d.wav",
+     "frames": 72,
+     "cap": null
+    },
+    {
+     "text": "거래가 몇 건 안 되니, 한두 건만 달라도 이 숫자가 흔들립니다.",
+     "audio": "audio/md-1/4d0dcc3842e40126.wav",
+     "frames": 116,
+     "cap": null
+    }
+   ],
+   "frames": 188,
+   "data": {
+    "pic": "bg/md1/board/dots5.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "그러니까 거래는 반으로 줄었는데, 팔린 값은 그 전 해보다 높았던 거예요.",
+     "audio": "audio/md-1/69a4fc0f80824492.wav",
+     "frames": 145,
+     "cap": null
+    },
+    {
+     "text": "왜 그랬는지는 국토부 자료에 적혀 있지 않아서, 짐작으로 채우지 않겠습니다.",
+     "audio": "audio/md-1/2a945a15fc68f8ad.wav",
+     "frames": 123,
+     "cap": null
+    }
+   ],
+   "frames": 268,
+   "data": {
+    "src": "bg/md1/stock/34465237.mp4",
+    "license": "Pexels 34465237 무료(++ LiN)",
+    "say": "짐작으로 채우지 않기",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "ask",
+   "lines": [
+    {
+     "text": "그럼 재건축이 빨리 진행된 단지가 더 올랐을까요.",
+     "audio": "audio/md-1/f2ae47631b9b32fc.wav",
+     "frames": 90,
+     "cap": null
+    }
+   ],
+   "frames": 90,
+   "data": {
+    "q": "단계가 앞선 단지가 더 올랐나",
+    "top": "정비구역 지정 순서(빠른 → 늦은)",
+    "cells": [
+     "가장 먼저 지정된 6단지 ?%",
+     "맨 끝에 지정된 2단지 ?%"
+    ],
+    "mark": -1,
+    "layout": "col",
+    "seed": "md1ask4",
+    "n": "4장",
+    "head": "단계가 앞선 단지가 더 올랐나",
+    "end": 90
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "가장 먼저 지정된 6단지는 27% 정도 올랐어요.",
+     "audio": "audio/md-1/ebe26defc817dfc2.wav",
+     "frames": 102,
+     "cap": null
+    },
+    {
+     "text": "맨 끝에 지정된 2단지는 12% 정도였고요.",
+     "audio": "audio/md-1/1b6a296955b42292.wav",
+     "frames": 92,
+     "cap": null
+    },
+    {
+     "text": "그런데 2단지와 같은 날 지정된 3단지는 24% 정도 올랐습니다.",
+     "audio": "audio/md-1/e8deef423cbb6c6c.wav",
+     "frames": 126,
+     "cap": null
+    },
+    {
+     "text": "순서대로 줄이 서지 않는 거죠.",
+     "audio": "audio/md-1/4b1a786c90a1d642.wav",
+     "frames": 53,
+     "cap": null
+    },
+    {
+     "text": "빨리 지정됐다고 더 오른 것도, 늦었다고 덜 오른 것도 아니었습니다.",
+     "audio": "audio/md-1/a1cacfd28108189c.wav",
+     "frames": 120,
+     "cap": null
+    }
+   ],
+   "frames": 493,
+   "data": {
+    "pic": "bg/md1/board/two_rows.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "이번엔 앞에서 미뤄 둔 3단지 거래를 볼게요.",
+     "audio": "audio/md-1/b68750db2e1b3eca.wav",
+     "frames": 76,
+     "cap": null
+    },
+    {
+     "text": "법에 이런 조항이 있습니다.",
+     "audio": "audio/md-1/c7934e2c61064bb7.wav",
+     "frames": 46,
+     "cap": null
+    }
+   ],
+   "frames": 122,
+   "data": {
+    "src": "bg/md1/stock/7710596.mp4",
+    "license": "Pexels 7710596 무료(kaboompics)",
+    "say": "법에 이런 조항이",
+    "side": "left",
+    "blur": true,
+    "from": 0
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "투기과열지구에서는 재건축 조합설립인가가 난 뒤에 집을 산 사람은 원칙적으로 조합원이 될 수 없어요.",
+     "audio": "audio/md-1/3bd8c5dfa5f7c8f2.wav",
+     "frames": 193,
+     "cap": null
+    },
+    {
+     "text": "조합원이 못 되면 새 아파트 대신 돈으로 보상을 받게 됩니다.",
+     "audio": "audio/md-1/145648b2981c34eb.wav",
+     "frames": 109,
+     "cap": null
+    },
+    {
+     "text": "이 조항은 투기과열지구로 지정된 곳에서만 걸립니다.",
+     "audio": "audio/md-1/9cf701594dbf0593.wav",
+     "frames": 98,
+     "cap": null
+    },
+    {
+     "text": "서울 밖 재건축 단지라면, 그 지역이 지금 지정돼 있는지부터 보셔야 해요.",
+     "audio": "audio/md-1/6e1313d400068649.wav",
+     "frames": 143,
+     "cap": null
+    }
+   ],
+   "frames": 543,
+   "data": {
+    "pic": "bg/md1/board/law39.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "그리고 지금 서울은 25개 구 전부가 투기과열지구예요.",
+     "audio": "audio/md-1/793963018b16bc27.wav",
+     "frames": 120,
+     "cap": null
+    }
+   ],
+   "frames": 120,
+   "data": {
+    "pic": "bg/md1/board/seoul25.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "mo",
+   "lines": [
+    {
+     "text": "정리하면, 13개 단지는 지금 사면 원칙적으로 조합원 자격이 따라오지 않는 단계입니다.",
+     "audio": "audio/md-1/cc264e1966994bfa.wav",
+     "frames": 155,
+     "cap": null
+    },
+    {
+     "text": "3단지 한 곳만 아직 그 단계 전이고요.",
+     "audio": "audio/md-1/ac22f8f75a5f81ea.wav",
+     "frames": 93,
+     "cap": null
+    },
+    {
+     "text": "그 3단지 거래가 두 배 넘게 늘었습니다.",
+     "audio": "audio/md-1/e756f19f71c69247.wav",
+     "frames": 70,
+     "cap": null
+    }
+   ],
+   "frames": 318,
+   "data": {
+    "part": "tiles",
+    "p": {
+     "seed": "md1s",
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "unit": "단지",
+     "drawAt": -1,
+     "steps": [
+      {
+       "at": 0,
+       "ids": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "seq": 2,
+       "fill": "gray"
+      },
+      {
+       "at": 1,
+       "ids": [
+        3
+       ],
+       "fill": "accent"
+      },
+      {
+       "at": 2.0,
+       "ids": [
+        1
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.012,
+       "ids": [
+        2
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.024,
+       "ids": [
+        3
+       ],
+       "arrow": "up"
+      },
+      {
+       "at": 2.036,
+       "ids": [
+        4
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.048,
+       "ids": [
+        5
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.06,
+       "ids": [
+        6
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.072,
+       "ids": [
+        7
+       ],
+       "arrow": "flat"
+      },
+      {
+       "at": 2.084,
+       "ids": [
+        8
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.096,
+       "ids": [
+        9
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.108,
+       "ids": [
+        10
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.12,
+       "ids": [
+        11
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.132,
+       "ids": [
+        12
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.144,
+       "ids": [
+        13
+       ],
+       "arrow": "down"
+      },
+      {
+       "at": 2.156,
+       "ids": [
+        14
+       ],
+       "arrow": "down"
+      }
+     ],
+     "big": [
+      {
+       "at": 0.3,
+       "text": "13곳",
+       "pre": "조합설립인가 뒤"
+      },
+      {
+       "at": 1,
+       "text": "3단지 하나",
+       "pre": "인가 전",
+       "accent": true
+      },
+      {
+       "at": 2,
+       "text": "23→57건",
+       "pre": "3단지 1년 거래",
+       "accent": true
+      }
+     ],
+     "end": 318
+    },
+    "title": "재건축 단계와 1년 거래",
+    "sub": null,
+    "source": "서울시 정비몽땅 사업장 목록 · 2026-12-01 확인 · 국토교통부 아파트 매매 실거래 2024-12~2026-11 · 자체 계산",
+    "chapter": ""
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "다만 거래가 늘어난 이유가 이 조항 때문이라고 적힌 자료는 없어요.",
+     "audio": "audio/md-1/97eef1c7bf01be1f.wav",
+     "frames": 113,
+     "cap": null
+    },
+    {
+     "text": "7단지처럼 조합설립인가가 났는데도 거래가 그대로인 단지도 있고요.",
+     "audio": "audio/md-1/0a080c4c1381dd4d.wav",
+     "frames": 117,
+     "cap": null
+    },
+    {
+     "text": "그래서 이 둘을 원인과 결과로 묶지는 않겠습니다.",
+     "audio": "audio/md-1/a14f71b84da1dbd9.wav",
+     "frames": 96,
+     "cap": null
+    }
+   ],
+   "frames": 326,
+   "data": {
+    "src": "bg/md1/stock/30975009.mp4",
+    "license": "Pexels 30975009 무료(Stephen Leonardi)",
+    "say": "원인으로 묶지 않기",
+    "side": "left",
+    "from": 90
+   }
+  },
+  {
+   "kind": "ask",
+   "lines": [
+    {
+     "text": "숫자를 내 집 크기로 바꿔 볼게요.",
+     "audio": "audio/md-1/97b9b3663afe33ed.wav",
+     "frames": 69,
+     "cap": null
+    }
+   ],
+   "frames": 69,
+   "data": {
+    "q": "84㎡ 한 채는 실제 얼마에",
+    "top": "전용 84㎡대 최근 1년(2025-12~2026-11)",
+    "cells": [
+     "거래가 잡힌 단지 ?곳",
+     "한가운데 값 ?억"
+    ],
+    "mark": 1,
+    "seed": "md1ask5",
+    "n": "5장",
+    "head": "84㎡ 한 채는 실제 얼마에",
+    "end": 69
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "흔히 34평이라 부르는 크기만 따로 골랐습니다.",
+     "audio": "audio/md-1/b0d9ff339a2612ca.wav",
+     "frames": 91,
+     "cap": null
+    }
+   ],
+   "frames": 91,
+   "data": {
+    "src": "bg/md1/stock/39969575.mp4",
+    "license": "Pexels 39969575 무료(Cá Bảo)",
+    "say": "흔히 부르는 크기",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "올해 이 크기 거래가 잡힌 단지는 네 곳뿐이었어요.",
+     "audio": "audio/md-1/81bfba33723a421d.wav",
+     "frames": 89,
+     "cap": null
+    },
+    {
+     "text": "1단지와 2단지, 7단지와 14단지요.",
+     "audio": "audio/md-1/1983db4bd657e8ed.wav",
+     "frames": 78,
+     "cap": null
+    }
+   ],
+   "frames": 167,
+   "data": {
+    "pic": "bg/md1/board/cards84.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "가장 높은 7단지가 29억 원 정도였고,",
+     "audio": "audio/md-1/5ee1ed4095b3feb7.wav",
+     "frames": 66,
+     "cap": null
+    },
+    {
+     "text": "나머지 세 곳은 모두 25억 원 안팎이었어요.",
+     "audio": "audio/md-1/629d121cd6d13f7f.wav",
+     "frames": 80,
+     "cap": null
+    }
+   ],
+   "frames": 146,
+   "data": {
+    "pic": "bg/md1/board/cards84_dots.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "그 전 해와 비교할 만큼 거래가 있던 곳은 14단지 하나였어요.",
+     "audio": "audio/md-1/a07c09f9e5b29437.wav",
+     "frames": 117,
+     "cap": null
+    },
+    {
+     "text": "그 전 해에는 이 크기가 11건 팔렸고,",
+     "audio": "audio/md-1/a63645c36003ffb4.wav",
+     "frames": 65,
+     "cap": null
+    },
+    {
+     "text": "한가운데 값이 20억 원을 조금 넘었습니다.",
+     "audio": "audio/md-1/a81ff7b09b8899ac.wav",
+     "frames": 73,
+     "cap": null
+    },
+    {
+     "text": "올해는 3건이었고,",
+     "audio": "audio/md-1/16b5d43a0523c504.wav",
+     "frames": 44,
+     "cap": null
+    },
+    {
+     "text": "한가운데 값은 25억 원에 조금 못 미쳤어요.",
+     "audio": "audio/md-1/b8f99c234fe59a24.wav",
+     "frames": 74,
+     "cap": null
+    },
+    {
+     "text": "팔린 값이 4억 원 넘게 높았던 거죠.",
+     "audio": "audio/md-1/193020e8f3fc255a.wav",
+     "frames": 57,
+     "cap": null
+    }
+   ],
+   "frames": 430,
+   "data": {
+    "pic": "bg/md1/board/md14_84.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "다만 이 값은 단지마다 한 건에서 세 건뿐입니다.",
+     "audio": "audio/md-1/e757702316188bb1.wav",
+     "frames": 92,
+     "cap": null
+    },
+    {
+     "text": "같은 주제 영상 댓글에는 이 가격이면 새 아파트 분양가가 아주 높아야 수지가 맞는다는 이야기도 있었는데요,",
+     "audio": "audio/md-1/24675433c8875e40.wav",
+     "frames": 213,
+     "cap": null
+    },
+    {
+     "text": "분양가나 분담금은 조합이 낸 공식 숫자를 찾지 못해서, 이 편에서 셈하지 않았습니다.",
+     "audio": "audio/md-1/14b20002a943c6da.wav",
+     "frames": 141,
+     "cap": null
+    }
+   ],
+   "frames": 446,
+   "data": {
+    "src": "bg/md1/stock/34465237.mp4",
+    "license": "Pexels 34465237 무료(++ LiN)",
+    "say": "공식 숫자를 못 찾음",
+    "side": "left",
+    "from": 90
+   }
+  },
+  {
+   "kind": "ask",
+   "lines": [
+    {
+     "text": "같은 숫자도 처지에 따라 볼 곳이 다릅니다.",
+     "audio": "audio/md-1/65fddc898358fb2a.wav",
+     "frames": 70,
+     "cap": null
+    }
+   ],
+   "frames": 70,
+   "data": {
+    "q": "처지별로 보면",
+    "cells": [
+     "이미 가진 사람",
+     "사려는 사람",
+     "전세로 사는 사람"
+    ],
+    "mark": -1,
+    "layout": "col",
+    "seed": "md1ask6",
+    "n": "6장",
+    "head": "처지별로 보면",
+    "end": 70
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "이미 이 단지에 집을 가진 분이라면, 1년 오름폭보다 앞으로 나올 분담금 숫자가 더 큰 일이에요.",
+     "audio": "audio/md-1/e520b0d94a892624.wav",
+     "frames": 158,
+     "cap": null
+    },
+    {
+     "text": "그 숫자는 사업시행인가와 관리처분인가를 거치며 정해지는데, 모든 단지가 아직 그 전입니다.",
+     "audio": "audio/md-1/e6cfdbc5ed9b2df2.wav",
+     "frames": 168,
+     "cap": null
+    },
+    {
+     "text": "법에는 사업시행인가가 고시되면 90일 안에 집주인마다 분담금 추산액을 알려야 한다고 적혀 있어요.",
+     "audio": "audio/md-1/7ff9743af4a66d1e.wav",
+     "frames": 192,
+     "cap": null
+    },
+    {
+     "text": "그러니 법에 따라 내 분담금을 통지받는 건 사업시행인가 뒤예요.",
+     "audio": "audio/md-1/d4ba7d8fdcb95bb2.wav",
+     "frames": 123,
+     "cap": null
+    }
+   ],
+   "frames": 641,
+   "data": {
+    "pic": "bg/md1/board/three_ways.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "사려는 분이라면 세 가지를 먼저 보셔야 해요.",
+     "audio": "audio/md-1/0ca1012c03c7972e.wav",
+     "frames": 81,
+     "cap": null
+    },
+    {
+     "text": "그 단지가 조합설립인가 뒤인지,",
+     "audio": "audio/md-1/0703a67e0b8d0486.wav",
+     "frames": 70,
+     "cap": null
+    },
+    {
+     "text": "파는 쪽이 법의 예외에 드는지,",
+     "audio": "audio/md-1/c6f83eb5cd558341.wav",
+     "frames": 54,
+     "cap": null
+    },
+    {
+     "text": "그리고 그 값이 몇 건으로 센 값인지요.",
+     "audio": "audio/md-1/63382c423822ba10.wav",
+     "frames": 86,
+     "cap": null
+    }
+   ],
+   "frames": 291,
+   "data": {
+    "src": "bg/md1/stock/6787193.mp4",
+    "license": "Pexels 6787193 무료(Artem Podrez)",
+    "say": "세 가지를 먼저",
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "예외는 법에 일곱 가지가 있는데, 몇 개만 들면 이래요.",
+     "audio": "audio/md-1/25687a69a28efacb.wav",
+     "frames": 121,
+     "cap": null
+    },
+    {
+     "text": "오래 갖고 살았던 집 한 채만 가진 사람이 파는 경우, 일이나 1년 넘는 치료 때문에 세대 전체가 서울 밖으로 옮기는 경우, 상속받은 집, 해외 이주 같은 거요.",
+     "audio": "audio/md-1/d5eea78101388f14.wav",
+     "frames": 248,
+     "cap": null
+    },
+    {
+     "text": "목동은 토지거래허가구역이기도 해서, 살 때 구청 허가와 실거주 조건도 따라붙습니다.",
+     "audio": "audio/md-1/a32b138c149a7426.wav",
+     "frames": 158,
+     "cap": null
+    }
+   ],
+   "frames": 527,
+   "data": {
+    "pic": "bg/md1/board/exceptions.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "전세로 사는 분이라면, 언제 이사를 나가야 하느냐가 걸리죠.",
+     "audio": "audio/md-1/46aa55e823fa4d4c.wav",
+     "frames": 108,
+     "cap": null
+    }
+   ],
+   "frames": 108,
+   "data": {
+    "pic": "bg/md1/board/three_ways_rent.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "mo",
+   "lines": [
+    {
+     "text": "이주는 관리처분인가 뒤의 일이라, 지금 공식 날짜가 나온 단지는 없습니다.",
+     "audio": "audio/md-1/96b57bf4c8c687ee.wav",
+     "frames": 122,
+     "cap": null
+    },
+    {
+     "text": "계단으로 보면 이주까지 사업시행인가, 관리처분인가 두 계단이 더 남아 있어요.",
+     "audio": "audio/md-1/02a2dc77356ae5db.wav",
+     "frames": 162,
+     "cap": null
+    }
+   ],
+   "frames": 284,
+   "data": {
+    "part": "ladder",
+    "p": {
+     "seed": "md1b",
+     "steps": [
+      "정비구역 지정",
+      "추진위",
+      "조합설립인가",
+      "사업시행인가",
+      "관리처분인가",
+      "이주·철거",
+      "착공",
+      "입주"
+     ],
+     "drawAt": -1,
+     "under": [
+      {
+       "step": 3,
+       "at": 1.2
+      },
+      {
+       "step": 4,
+       "at": 1.5
+      }
+     ],
+     "marks": [
+      {
+       "step": 2,
+       "text": "13곳",
+       "at": -1
+      }
+     ],
+     "hi": {
+      "at": 0.3,
+      "from": 4,
+      "to": 5
+     },
+     "end": 284
+    },
+    "title": "재건축 단계",
+    "sub": null,
+    "source": "서울시 정비몽땅 사업장 목록 · 2026-12-01 확인",
+    "chapter": ""
+   }
+  },
+  {
+   "kind": "ask",
+   "lines": [
+    {
+     "text": "",
+     "audio": null,
+     "frames": 75,
+     "cap": null
+    }
+   ],
+   "frames": 75,
+   "data": {
+    "q": "함정 세 가지",
+    "cells": [
+     "조합원 지위",
+     "거래가 적은 단지의 값",
+     "호가와 실거래"
+    ],
+    "mark": -1,
+    "layout": "col",
+    "num": true,
+    "seed": "md1ask7",
+    "n": "7장",
+    "head": "함정 세 가지",
+    "end": 75
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "사기 전에 가장 먼저 걸리는 건 앞에서 본 조합원 지위예요.",
+     "audio": "audio/md-1/a2b91cabd037c128.wav",
+     "frames": 101,
+     "cap": null
+    },
+    {
+     "text": "법에 예외가 있으니, 사기 전에 파는 쪽이 예외에 드는지 조합과 구청에 먼저 확인하셔야 해요.",
+     "audio": "audio/md-1/5e4997aa5f69ed54.wav",
+     "frames": 170,
+     "cap": null
+    }
+   ],
+   "frames": 271,
+   "data": {
+    "pic": "bg/md1/board/trap1.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "가격을 볼 때 걸리는 건 거래 건수고요.",
+     "audio": "audio/md-1/5b1ecf65c7c5c214.wav",
+     "frames": 63,
+     "cap": null
+    },
+    {
+     "text": "5단지처럼 한 해 거래가 몇 건 안 되면, 한 건만 비싸도 가운데 값이 크게 움직입니다.",
+     "audio": "audio/md-1/64de4df413a26bc2.wav",
+     "frames": 140,
+     "cap": null
+    },
+    {
+     "text": "단지 값을 볼 때는 오른 퍼센트보다 몇 건으로 센 값인지 먼저 보세요.",
+     "audio": "audio/md-1/6500504c134ea3f4.wav",
+     "frames": 101,
+     "cap": null
+    }
+   ],
+   "frames": 304,
+   "data": {
+    "pic": "bg/md1/board/trap2.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "그리고 귀에 들리는 값, 호가가 있어요.",
+     "audio": "audio/md-1/660e5256df9e4d31.wav",
+     "frames": 75,
+     "cap": null
+    },
+    {
+     "text": "기사나 영상에서 들리는 값이 실제로 신고된 값인지는 따로 봐야 합니다.",
+     "audio": "audio/md-1/a437f5e67d345de5.wav",
+     "frames": 128,
+     "cap": null
+    }
+   ],
+   "frames": 203,
+   "data": {
+    "pic": "bg/md1/board/trap3.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "실제로 팔린 값은 국토부 실거래가 공개시스템에 단지, 면적, 계약 달로 나와요.",
+     "audio": "audio/md-1/5ed2d0ebea4805ab.wav",
+     "frames": 135,
+     "cap": null
+    }
+   ],
+   "frames": 135,
+   "data": {
+    "src": "bg/md1/stock/6185254.mp4",
+    "license": "Pexels 6185254 무료(KATRIN  BOLOVTSOVA)",
+    "say": "실제로 팔린 값",
+    "side": "left",
+    "from": 180
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "내 단지를 직접 보시려면 단지와 면적을 고르고, 기간을 1년씩 두 번 나눠 보세요.",
+     "audio": "audio/md-1/b648fc4850d67873.wav",
+     "frames": 153,
+     "cap": null
+    },
+    {
+     "text": "계약했다 취소된 거래는 '해제'라고 적혀 있으니 빼시고요.",
+     "audio": "audio/md-1/aedb24ff490e4d8f.wav",
+     "frames": 99,
+     "cap": null
+    },
+    {
+     "text": "내 단지 재건축 단계는 서울시 정비사업 정보 사이트, 정비몽땅에서 단지 이름으로 찾으면 나옵니다.",
+     "audio": "audio/md-1/5db46932d2dc7c9e.wav",
+     "frames": 174,
+     "cap": null
+    }
+   ],
+   "frames": 426,
+   "data": {
+    "pic": "bg/md1/board/rt_steps.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "목동 재건축 단지들은 거래가 거의 반으로 줄었지만, 팔린 값은 모든 단지가 그 전 해보다 높았습니다.",
+     "audio": "audio/md-1/97fa6233e2222703.wav",
+     "frames": 174,
+     "cap": null
+    },
+    {
+     "text": "재건축 단계는 13곳이 조합설립인가에 서 있고, 다음 계단인 사업시행인가는 아직 한 곳도 없어요.",
+     "audio": "audio/md-1/9b5c5e0f1d1eda13.wav",
+     "frames": 171,
+     "cap": null
+    }
+   ],
+   "frames": 345,
+   "data": {
+    "pic": "bg/md1/board/summary.png",
+    "license": "파이어맵 자체 제작 판(출처는 판 안)",
+    "baked": true,
+    "inset": 0.8,
+    "dark": true,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "다음에 지켜볼 건 단지마다 사업시행인가가 언제 나오느냐입니다.",
+     "audio": "audio/md-1/a8ad7ce2ff329782.wav",
+     "frames": 112,
+     "cap": null
+    },
+    {
+     "text": "설명란에 링크한 파이어맵 카페 글에 단지별 전체 표를 올려 뒀으니, 내 단지 줄부터 찾아보세요.",
+     "audio": "audio/md-1/5b1338e98f9ca7e3.wav",
+     "frames": 186,
+     "cap": null
+    }
+   ],
+   "frames": 298,
+   "data": {
+    "src": "bg/md1/stock/30975009.mp4",
+    "license": "Pexels 30975009 무료(Stephen Leonardi)",
+    "say": "다음에 지켜볼 것",
+    "side": "left",
+    "from": 180
+   }
+  },
+  {
+   "kind": "broll",
+   "lines": [
+    {
+     "text": "",
+     "audio": null,
+     "frames": 150,
+     "cap": null
+    }
+   ],
+   "frames": 150,
+   "data": {
+    "src": "bg/md1/stock/8064155.mp4",
+    "license": "Pexels 8064155 무료(Antoni Shkraba)",
+    "say": null,
+    "side": "left",
+    "from": 0
+   }
+  },
+  {
+   "kind": "pic",
+   "lines": [
+    {
+     "text": "목요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다.",
+     "audio": "audio/md-1/3d660aadbddf740b.wav",
+     "frames": 118,
+     "cap": null
+    },
+    {
+     "text": "",
+     "audio": null,
+     "frames": 525,
+     "cap": null
+    }
+   ],
+   "frames": 718,
+   "data": {
+    "pic": "bg/md1/stock/dusk_end.jpg",
+    "license": "Pexels 8064155 무료(Antoni Shkraba)",
+    "baked": true,
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "cx": 50,
+    "cy": 50
+   }
+  }
+ ],
+ "badge": "",
+ "strip": {
+  "chapters": [
+   {
+    "n": 1,
+    "name": "14개 단지는 어디까지 왔나"
+   },
+   {
+    "n": 2,
+    "name": "1년 거래는 얼마나 줄었나"
+   },
+   {
+    "n": 3,
+    "name": "값은 어떻게 됐나"
+   },
+   {
+    "n": 4,
+    "name": "단계가 앞선 단지가 더 올랐나"
+   },
+   {
+    "n": 5,
+    "name": "84㎡ 한 채는 실제 얼마에"
+   },
+   {
+    "n": 6,
+    "name": "처지별로 보면"
+   },
+   {
+    "n": 7,
+    "name": "함정 세 가지"
+   },
+   {
+    "n": 8,
+    "name": "정리"
+   }
+  ],
+  "starts": [
+   805,
+   3790,
+   5481,
+   7133,
+   9145,
+   10494,
+   12415,
+   13829
+  ],
+  "total": 8,
+  "topic": null,
+  "side": "right",
+  "dark": [
+   [
+    0,
+    16339
+   ]
+  ],
+  "hide": [
+   [
+    790,
+    880
+   ],
+   [
+    3775,
+    3865
+   ],
+   [
+    5466,
+    5553
+   ],
+   [
+    7118,
+    7223
+   ],
+   [
+    9130,
+    9214
+   ],
+   [
+    10479,
+    10564
+   ],
+   [
+    12400,
+    12490
+   ]
+  ],
+  "top": 3,
+  "fs": 20
+ }
+}

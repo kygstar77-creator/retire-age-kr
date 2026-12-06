@@ -342,4 +342,20 @@ def main():
     sys.exit(0 if ok_n else 1)
 
 
-if __name__ == '__main__': slot_main() if '--slot' in sys.argv else main()
+def cleanup_after():
+    """12/6 사장님 "응": 디스크 정리(cleanup.py --live)를 칸 발행 뒤에 붙인다 — 05:00 정리 작업이 12/3에 꺼진 뒤 멈춰 있었다.
+    발행이 끝난 뒤에만, 실패해도 발행 결과(종료 코드)는 바꾸지 않는다. 지우는 규칙은 cleanup.py 그대로(다시 만들 수 있는 것만)."""
+    if not LIVE: return
+    try:
+        p = subprocess.run(PY + [os.path.join(GEN, 'cleanup.py'), '--live'], cwd=REPO, capture_output=True, text=True,
+                           encoding='utf-8', errors='replace', timeout=900)
+        print('정리:', ((p.stdout or '').strip().splitlines() or ['출력 없음'])[-1])
+    except Exception as e:
+        print('정리 실패(발행과 무관):', repr(e)[:200])
+
+
+if __name__ == '__main__':
+    if '--slot' in sys.argv:
+        try: slot_main()
+        finally: cleanup_after()
+    else: main()

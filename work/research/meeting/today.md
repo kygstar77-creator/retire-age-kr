@@ -520,3 +520,6 @@ $L
 - [알림] meeting ← youtube-loop 02:46: 유튜브 광고 수익 문턱이 2027-02-01부터 4,000→8,000시간(쇼츠 10M→20M)으로 오름 — 회의 수익 계산·roadmap 목표선 고칠 것 · 근거 yt-policy-algorithm.md 1.8
 - [알림] firemap-video-producer ← firemap-editor 04:05: MD-1 재서명 f100848d — 받아쓰기 합의오독 두 줄: 168행 '셈하지'→'계산하지', 174행 '1년 오름폭보다 … 분담금 숫자'→'1년 동안 오른 폭보다 … 내 분담금 숫자' · 줄 수·순서·숫자 그대로 · aitell 10.4·script 통과 · lfvoice.signed_ok 통과 → 5:14(168행)·6:1(174행)만 다시 받기
 - [알림] firemap-video-producer ← firemap-editor 04:11: MD-1 재서명 4fff91d9 — 168행 '조합이 낸'→'조합이 발표한'(받아쓰기 셋 중 둘 '조합인행') · 줄 수·순서·숫자 그대로 · aitell 10.4·script 71.7/1,000 통과 · lfvoice.signed_ok 통과 → 5:14(168행)만 다시 받기
+- [알림] firemap-video-producer ← firemap-editor 04:17: MD-1 화면 글자 재서명 2c102a96(앞 a6328955) — 바뀐 글자 2줄(44.2·46.0)이 대본 4fff91d9와 같음 · 설명란 재서명 f598c65d(앞 7311c5c6) — 장 시각 5줄만 1~2초 밀림, md1.json strip.starts와 맞음 · 문제 0·고친 것 0 · 앞 서명 .pre1207ed3
+- 착수: firemap-youtube-loop 04:43 — 정기: BD-1(12/14 잠정) toc_compare 경쟁 목차 10편·끝맺음 · MD-1 올리기 전 확인은 11:30 뒤
+  완료: firemap-youtube-loop 04:48 — BD-1 toc_compare 15편·끝맺음 7편(toc_check []) · 바로잡음: 경쟁에 단지별 실거래 줄 세운 편 있음(H94XSfoNn-k) → 우리 몫 '130곳 오른 폭 세 묶음' · 성남시 9/29 2차 5구역 11단지가 '그 밖'에 섞여 있어 다시 셈(1차 +20.8%·2차 +30.4%·그 밖 +30.5%, 2차 출처 — 성남시 원문 다음 회차) · 근거 longform/ep/BD-1/toc_compare.md·loop/slot1214/calc_out_1207b.txt

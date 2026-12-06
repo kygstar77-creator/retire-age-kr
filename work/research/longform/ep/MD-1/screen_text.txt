@@ -3,9 +3,11 @@
 
 ## props: video/md1.json
 [scenes.0.lines.0.text] 목동 재건축 단지들에서 지난 1년 동안 집을 사고판 건수가 거의 반으로 줄었습니다.
-[scenes.0.data.license] Pexels 30975009 무료(Stephen Leonardi)
+[scenes.0.data.license] Pexels 37873585 무료(Jueon Kim 김주언)
 [scenes.0.data.say] 거래가 거의 반으로
 [scenes.0.data.side] left
+[scenes.0.data.hi] 반으로
+[scenes.0.data.tag] 자료화면
 [scenes.1.lines.0.text] 거래가 이렇게 줄면 보통은 값도 빠졌겠다고 생각하죠.
 [scenes.1.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.2.lines.0.text] 그럼 이 단지들 가격은 실제로 어떻게 됐을까요?
@@ -21,6 +23,7 @@
 [scenes.3.data.license] Pexels 6185254 무료(KATRIN BOLOVTSOVA)
 [scenes.3.data.say] 단계와 값을 같이
 [scenes.3.data.side] left
+[scenes.3.data.tag] 자료화면
 [scenes.4.data.q] 14개 단지는 어디까지 왔나
 [scenes.4.data.top] 서울시 정비몽땅 사업장 목록 · 2026-12-01 확인
 [scenes.4.data.cells.0] 조합설립인가 ?곳
@@ -75,6 +78,7 @@
 [scenes.10.data.license] Pexels 34836711 무료(JINISH RAJAGOPAL)
 [scenes.10.data.say] 계단 첫 칸은 언제
 [scenes.10.data.side] left
+[scenes.10.data.tag] 자료화면
 [scenes.11.lines.0.text] 서울시 고시를 열어 보면, 처음 지정된 건 6단지였습니다. 2024년 여름이에요.
 [scenes.11.lines.1.text] 맨 끝은 1·2·3단지로, 2025년 12월에 함께 고시됐고요.
 [scenes.11.lines.2.text] 그중 3단지만 아직 추진위원회 단계입니다.
@@ -97,6 +101,7 @@
 [scenes.15.data.license] Pexels 5914825 무료(George Morina)
 [scenes.15.data.say] 실제로 신고한 매매
 [scenes.15.data.side] left
+[scenes.15.data.tag] 자료화면
 [scenes.16.lines.0.text] 그 전 한 해 동안 거래는 800건이 조금 넘었습니다.
 [scenes.16.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.17.lines.0.text] 그다음 한 해, 그러니까 지난달까지는 415건이었어요.
@@ -115,6 +120,7 @@
 [scenes.20.data.license] Pexels 5914825 무료(George Morina)
 [scenes.20.data.say] 두 단지는 반대
 [scenes.20.data.side] left
+[scenes.20.data.tag] 자료화면
 [scenes.21.lines.0.text] 7단지는 75건에서 78건으로 거의 그대로였고,
 [scenes.21.lines.1.text] 3단지는 23건에서 57건으로, 오히려 두 배 넘게 늘었어요.
 [scenes.21.lines.2.text] 3단지는 앞에서 본 그 한 곳, 아직 조합설립인가 전인 단지입니다.
@@ -123,6 +129,7 @@
 [scenes.22.data.license] Pexels 34836711 무료(JINISH RAJAGOPAL)
 [scenes.22.data.say] 조금 뒤에 다시
 [scenes.22.data.side] left
+[scenes.22.data.tag] 자료화면
 [scenes.23.lines.0.text] 거래가 반으로 줄었으니 값은 어땠을까요.
 [scenes.23.data.q] 값은 어떻게 됐나
 [scenes.23.data.top] ㎡당 가운데 값 · 그 전 1년 → 최근 1년
@@ -135,6 +142,7 @@
 [scenes.24.data.license] Pexels 6185254 무료(KATRIN BOLOVTSOVA)
 [scenes.24.data.say] 크기를 맞춰서
 [scenes.24.data.side] left
+[scenes.24.data.tag] 자료화면
 [scenes.25.lines.0.text] 단지마다 거래를 가격 순서로 세워 한가운데 값을 골랐어요. 비싼 거래 한 건에 끌려가지 않게요.
 [scenes.25.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.26.lines.0.text] 결과는 모든 단지가 올랐습니다.
@@ -175,6 +183,7 @@
 [scenes.31.data.license] Pexels 34465237 무료(++ LiN)
 [scenes.31.data.say] 짐작으로 채우지 않기
 [scenes.31.data.side] left
+[scenes.31.data.tag] 자료화면
 [scenes.32.lines.0.text] 그럼 재건축이 빨리 진행된 단지가 더 올랐을까요.
 [scenes.32.data.q] 단계가 앞선 단지가 더 올랐나
 [scenes.32.data.top] 정비구역 지정 순서(빠른 → 늦은)
@@ -195,6 +204,7 @@
 [scenes.34.data.license] Pexels 7710596 무료(kaboompics)
 [scenes.34.data.say] 법에 이런 조항이
 [scenes.34.data.side] left
+[scenes.34.data.tag] 자료화면
 [scenes.35.lines.0.text] 투기과열지구에서는 재건축 조합설립인가가 난 뒤에 집을 산 사람은 원칙적으로 조합원이 될 수 없어요.
 [scenes.35.lines.1.text] 조합원이 못 되면 새 아파트 대신 돈으로 보상을 받게 됩니다.
 [scenes.35.lines.2.text] 이 조항은 투기과열지구로 지정된 곳에서만 걸립니다.
@@ -235,9 +245,10 @@
 [scenes.38.lines.0.text] 다만 거래가 늘어난 이유가 이 조항 때문이라고 적힌 자료는 없어요.
 [scenes.38.lines.1.text] 7단지처럼 조합설립인가가 났는데도 거래가 그대로인 단지도 있고요.
 [scenes.38.lines.2.text] 그래서 이 둘을 원인과 결과로 묶지는 않겠습니다.
-[scenes.38.data.license] Pexels 30975009 무료(Stephen Leonardi)
+[scenes.38.data.license] Pexels 38259259 무료(vignesh srivatsav)
 [scenes.38.data.say] 원인으로 묶지 않기
 [scenes.38.data.side] left
+[scenes.38.data.tag] 자료화면
 [scenes.39.lines.0.text] 숫자를 내 집 크기로 바꿔 볼게요.
 [scenes.39.data.q] 84㎡ 한 채는 실제 얼마에
 [scenes.39.data.top] 전용 84㎡대 최근 1년(2025-12~2026-11)
@@ -250,6 +261,7 @@
 [scenes.40.data.license] Pexels 39969575 무료(Cá Bảo)
 [scenes.40.data.say] 흔히 부르는 크기
 [scenes.40.data.side] left
+[scenes.40.data.tag] 자료화면
 [scenes.41.lines.0.text] 올해 이 크기 거래가 잡힌 단지는 네 곳뿐이었어요.
 [scenes.41.lines.1.text] 1단지와 2단지, 7단지와 14단지요.
 [scenes.41.data.license] 파이어맵 자체 제작 판(출처는 판 안)
@@ -265,10 +277,11 @@
 [scenes.43.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.44.lines.0.text] 다만 이 값은 단지마다 한 건에서 세 건뿐입니다.
 [scenes.44.lines.1.text] 같은 주제 영상 댓글에는 이 가격이면 새 아파트 분양가가 아주 높아야 수지가 맞는다는 이야기도 있었는데요,
-[scenes.44.lines.2.text] 분양가나 분담금은 조합이 낸 공식 숫자를 찾지 못해서, 이 편에서 셈하지 않았습니다.
+[scenes.44.lines.2.text] 분양가나 분담금은 조합이 발표한 공식 숫자를 찾지 못해서, 이 편에서 계산하지 않았습니다.
 [scenes.44.data.license] Pexels 34465237 무료(++ LiN)
 [scenes.44.data.say] 공식 숫자를 못 찾음
 [scenes.44.data.side] left
+[scenes.44.data.tag] 자료화면
 [scenes.45.lines.0.text] 같은 숫자도 처지에 따라 볼 곳이 다릅니다.
 [scenes.45.data.q] 처지별로 보면
 [scenes.45.data.cells.0] 이미 가진 사람
@@ -278,7 +291,7 @@
 [scenes.45.data.seed] md1ask6
 [scenes.45.data.n] 6장
 [scenes.45.data.head] 처지별로 보면
-[scenes.46.lines.0.text] 이미 이 단지에 집을 가진 분이라면, 1년 오름폭보다 앞으로 나올 분담금 숫자가 더 큰 일이에요.
+[scenes.46.lines.0.text] 이미 이 단지에 집을 가진 분이라면, 1년 동안 오른 폭보다 앞으로 나올 내 분담금 숫자가 더 큰 일이에요.
 [scenes.46.lines.1.text] 그 숫자는 사업시행인가와 관리처분인가를 거치며 정해지는데, 모든 단지가 아직 그 전입니다.
 [scenes.46.lines.2.text] 법에는 사업시행인가가 고시되면 90일 안에 집주인마다 분담금 추산액을 알려야 한다고 적혀 있어요.
 [scenes.46.lines.3.text] 그러니 법에 따라 내 분담금을 통지받는 건 사업시행인가 뒤예요.
@@ -290,6 +303,7 @@
 [scenes.47.data.license] Pexels 6787193 무료(Artem Podrez)
 [scenes.47.data.say] 세 가지를 먼저
 [scenes.47.data.side] left
+[scenes.47.data.tag] 자료화면
 [scenes.48.lines.0.text] 예외는 법에 일곱 가지가 있는데, 몇 개만 들면 이래요.
 [scenes.48.lines.1.text] 오래 갖고 살았던 집 한 채만 가진 사람이 파는 경우, 일이나 1년 넘는 치료 때문에 세대 전체가 서울 밖으로 옮기는 경우, 상속받은 집, 해외 이주 같은 거요.
 [scenes.48.lines.2.text] 목동은 토지거래허가구역이기도 해서, 살 때 구청 허가와 실거주 조건도 따라붙습니다.
@@ -333,6 +347,7 @@
 [scenes.55.data.license] Pexels 6185254 무료(KATRIN BOLOVTSOVA)
 [scenes.55.data.say] 실제로 팔린 값
 [scenes.55.data.side] left
+[scenes.55.data.tag] 자료화면
 [scenes.56.lines.0.text] 내 단지를 직접 보시려면 단지와 면적을 고르고, 기간을 1년씩 두 번 나눠 보세요.
 [scenes.56.lines.1.text] 계약했다 취소된 거래는 '해제'라고 적혀 있으니 빼시고요.
 [scenes.56.lines.2.text] 내 단지 재건축 단계는 서울시 정비사업 정보 사이트, 정비몽땅에서 단지 이름으로 찾으면 나옵니다.
@@ -342,13 +357,15 @@
 [scenes.57.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.58.lines.0.text] 다음에 지켜볼 건 단지마다 사업시행인가가 언제 나오느냐입니다.
 [scenes.58.lines.1.text] 설명란에 링크한 파이어맵 카페 글에 단지별 전체 표를 올려 뒀으니, 내 단지 줄부터 찾아보세요.
-[scenes.58.data.license] Pexels 30975009 무료(Stephen Leonardi)
+[scenes.58.data.license] Pexels 38259259 무료(vignesh srivatsav)
 [scenes.58.data.say] 다음에 지켜볼 것
 [scenes.58.data.side] left
-[scenes.59.data.license] Pexels 8064155 무료(Antoni Shkraba)
+[scenes.58.data.tag] 자료화면
+[scenes.59.data.license] Pexels 37873585 무료(Jueon Kim 김주언)
 [scenes.59.data.side] left
+[scenes.59.data.tag] 자료화면
 [scenes.60.lines.0.text] 목요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다.
-[scenes.60.data.license] Pexels 8064155 무료(Antoni Shkraba)
+[scenes.60.data.license] Pexels 37873585 무료(Jueon Kim 김주언)
 [strip.chapters.0.name] 14개 단지는 어디까지 왔나
 [strip.chapters.1.name] 1년 거래는 얼마나 줄었나
 [strip.chapters.2.name] 값은 어떻게 됐나

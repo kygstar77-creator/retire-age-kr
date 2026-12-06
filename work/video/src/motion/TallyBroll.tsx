@@ -24,6 +24,10 @@ export type TallyBrollProps = {
   x?: number;             // objectPosition 가로 %(기본 50)
   dim?: number;           // 10/27 visual: 큰 글 쪽 그라데이션 진하기(기본 0.55) — 밝은 실사 위 흰 글 대비
   flip?: boolean;         // 10/27 visual: 좌우 뒤집기(동전 탑이 오른쪽으로 높아지게 등)
+  sayScale?: number;      // 12/7 PD 심사관4: 여는 큰 글 키우기(1.5 = 150px)
+  hi?: string;            // 12/7 PD: say 안에서 주황으로 칠할 한 토막(예 '반으로')
+  tag?: string;           // 12/7 PD: 오른쪽 위 작은 표기('자료화면') — 실제 그곳 영상이 아닌 스톡임을 밝힌다
+  soft?: number;          // 12/6 PD: 화면 전체 얕은 흐림(px) — 움직이는 드론 원경의 작은 동 번호·브랜드 문양을 못 읽게(사각형 blur로 못 따라갈 때만)
 };
 
 const out = Easing.out(Easing.cubic);
@@ -38,7 +42,7 @@ export const TallyBroll: React.FC<TallyBrollProps> = (p) => {
   const gT = interpolate(f, [6, 24], [0, 1], {...CL, easing: out});
   const left = (p.side ?? 'left') === 'left';
   const vid = /\.(mp4|webm|mov)$/i.test(p.src);
-  const st: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${p.x ?? 50}% 50%`, transform: p.flip ? 'scaleX(-1)' : undefined};
+  const st: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${p.x ?? 50}% 50%`, transform: p.flip ? 'scaleX(-1)' : undefined, filter: p.soft ? `blur(${p.soft}px)` : undefined};
   return (
     <AbsoluteFill style={{background: T.dbg, overflow: 'hidden'}}>
       <style>{FONT_CSS}</style>
@@ -55,11 +59,12 @@ export const TallyBroll: React.FC<TallyBrollProps> = (p) => {
         {p.chapter ? <div style={{...F, fontWeight: 700, fontSize: 22, color: '#fff', marginLeft: 10, textShadow: '0 1px 8px rgba(0,0,0,0.6)'}}>{p.chapter}</div> : null}
       </div>
       {p.say ? (
-        <div style={{position: 'absolute', top: 330, [left ? 'left' : 'right']: 140, width: 1100, textAlign: left ? 'left' : 'right', opacity: gT,
+        <div style={{position: 'absolute', top: 330, [left ? 'left' : 'right']: 140, width: 1100 * Math.max(1, Math.min(p.sayScale ?? 1, 1.5)), textAlign: left ? 'left' : 'right', opacity: gT,
           transform: `translateY(${(1 - gT) * 24}px)`}}>
-          <div style={{...F, color: '#fff', fontWeight: 700, fontSize: 100, lineHeight: 1.15, letterSpacing: -2, wordBreak: 'keep-all', textShadow: '0 2px 28px rgba(0,0,0,0.55)'}}>{p.say}</div>
+          <div style={{...F, color: '#fff', fontWeight: 800, fontSize: 100 * (p.sayScale ?? 1), lineHeight: 1.15, letterSpacing: -2 * (p.sayScale ?? 1), wordBreak: 'keep-all', textShadow: p.sayScale ? '0 3px 6px rgba(0,0,0,0.55), 0 2px 36px rgba(0,0,0,0.7)' : '0 2px 28px rgba(0,0,0,0.55)'}}>{p.hi && p.say.includes(p.hi) ? <>{p.say.split(p.hi)[0]}<span style={{color: T.daccent}}>{p.hi}</span>{p.say.split(p.hi).slice(1).join(p.hi)}</> : p.say}</div>
         </div>
       ) : null}
+      {p.tag ? <div style={{position: 'absolute', right: SAFE.left, top: 18, ...F, fontWeight: 600, fontSize: 20, color: 'rgba(255,255,255,0.85)', textShadow: '0 1px 8px rgba(0,0,0,0.6)'}}>{p.tag}</div> : null}
       <TallyCaption lines={p.lines} />
     </AbsoluteFill>
   );

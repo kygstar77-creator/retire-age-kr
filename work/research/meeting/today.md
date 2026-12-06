@@ -525,3 +525,4 @@ $L
   완료: firemap-youtube-loop 04:48 — BD-1 toc_compare 15편·끝맺음 7편(toc_check []) · 바로잡음: 경쟁에 단지별 실거래 줄 세운 편 있음(H94XSfoNn-k) → 우리 몫 '130곳 오른 폭 세 묶음' · 성남시 9/29 2차 5구역 11단지가 '그 밖'에 섞여 있어 다시 셈(1차 +20.8%·2차 +30.4%·그 밖 +30.5%, 2차 출처 — 성남시 원문 다음 회차) · 근거 longform/ep/BD-1/toc_compare.md·loop/slot1214/calc_out_1207b.txt
 - 착수: firemap-youtube-loop 06:46 — 정기: BD-1(12/14 잠정) 성남시 2차 선도지구 원문·발표 전 1년 실거래·research.md · MD-1 올리기 전 확인은 11:30 뒤
   완료: firemap-youtube-loop 06:51 — BD-1 research.md 8칸(strict 통과) · 성남시 2차 원문 ✔ · 2차 단지 3곳 빠짐 바로잡아 다시 셈(1차 +20.8%·2차 +30.4%·그 밖 +30.2%) · 근거 longform/ep/BD-1/research.md·loop/slot1214/calc_out_1207c.txt·1207d.txt
+- [PD] MD-1 06:55: 재렌더 2번(1차 3772프레임 paper_crumple 404로 취소 — lfrender 종료코드 0으로 숨김) → --concurrency=3 성공 06:32 · deess·loudnorm 통과 · bgcheck 통과(판 4장 visual 고침·bgcheck 어두운 카드 판정 고침) · 장 띠 밝은 부품 위 흰 글자 결함 고침 · 받아쓰기 0(5:14·6:1 editor 말 바꿈) · gate 막힘 1 = 올리기 전 확인(youtube-loop 11:30) · scorecard 35/28

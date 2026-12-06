@@ -23,6 +23,7 @@ CO, GO, RS, SC, BL, L39, L72 = (rd(f) for f in ('calc_out_1202.txt', 'gosi_1201.
                                                  os.path.join('raw', 'law39_1202.txt'), os.path.join('raw', 'law72_1204.txt')))
 DZ = RS[RS.index('# 대조'):RS.index('# 미리 살핌')]
 BIG = 100            # 큰 글자 = 화면 높이 9%(97px) 이상
+TBIG = 126           # 12/7 관문: 판은 영상에서 약 0.82배 카드라 100px 제목이 7.5~7.9% — 1.26배로 영상 안 9% 넘김(OCR 상자 흔들림 여유)
 
 
 def S(s, src=None):
@@ -170,7 +171,7 @@ assert LADDER == ['정비구역 지정', '추진위', '조합설립인가', '사
 
 @board
 def ladder_three(im):
-    d = ImageDraw.Draw(im); TF(d, (W // 2, 105), '재건축 단계', BIG, INK, F_X)
+    d = ImageDraw.Draw(im); TF(d, (W // 2, 105), '재건축 단계', TBIG, INK, F_X)   # 12/7 관문: 영상 안 9% 넘게
     hi = {'조합설립인가', '사업시행인가', '관리처분인가'}; assert S('이 세 칸, 조합설립인가와 사업시행인가, 관리처분인가만')
     x0, tw, rise, y0 = 170, 200, 86, 930
     for i, lab in enumerate(LADDER):
@@ -178,7 +179,7 @@ def ladder_three(im):
         c, w = (INK, 12) if lab in hi else (GREY, 5)
         d.line([(x, y + rise), (x, y)], fill=GREY, width=5); d.line([(x, y), (x + tw, y)], fill=c, width=w)
         if lab in hi: T(d, (x + 14, y + 46), lab, 58, INK, F_X, 'lm')
-        else: T(d, (x + 14, y + 42), lab, 42, GREY, F_B, 'lm')
+        elif lab in (LADDER[0], LADDER[-1]): T(d, (x + 14, y + 42), lab, 42, GREY, F_B, 'lm')   # 12/7: 사다리 전체는 앞 장면에서 봤다 — 끝점만, 계단 선은 남김
     d.line([(x0 - 60, y0), (x0, y0)], fill=GREY, width=5)
     a = x0 + 2 * tw; hand_under(d, a + 10, a + 3 * tw + 120, y0 - 3 * rise + 100, color=OR, seed=33)
     source(d, S('도시 및 주거환경정비법상 순서를 줄인 것') + ' · ' + S('단지·방식(조합·신탁)에 따라 이름과 순서가 조금 다를 수 있음'))
@@ -261,7 +262,7 @@ def trust8(im):
 # ── 2. 거래 ───────────────────────────────────────────────────────────
 @board
 def monthly(im):
-    d = ImageDraw.Draw(im); TF(d, (W // 2, 105), S('월별 거래') + ' · 14개 단지', BIG, INK, F_X)
+    d = ImageDraw.Draw(im); TF(d, (W // 2, 105), S('월별 거래') + ' · 14개 단지', TBIG, INK, F_X)
     x0, x1, base, top = 200, 1720, 820, 320; slot = (x1 - x0) / 24; bw = slot * 0.6; vmax = max(v for _, v in MON)
     Y = lambda v: base - (base - top) * v / vmax
     dashed(d, (x0 - 20, Y(100)), (x1 + 20, Y(100)), GREY, 3); T(d, (x0 - 30, Y(100)), '100건', 40, INK, F_X, 'rm')
@@ -476,36 +477,41 @@ def md14_84(im):
 
 
 # ── 6. 처지별 ─────────────────────────────────────────────────────────
+# 12/6 23시 심사 '못함' → 세 칸 모두 큰 말 한 줄 + 받침 줄(대본 6장 173~191행 말 그대로), 조문은 아래 출처 줄로.
 WAYS = (S('이미 가진 사람'), S('사려는 사람'), S('전세로 사는 사람'))
-def ways(im, hot, under, bottom):
+WAY_BIG = (S('분담금'), S('세 가지'), S('이주'))                                  # 174 · 180 · 189행
+WAY_SUB = ((S('통지받는 건'), S('사업시행인가 뒤')),                                # 177행
+           ('1 ' + S('조합설립인가 뒤인지'), '2 ' + S('법의 예외에 드는지'), '3 ' + S('몇 건으로 센 값인지')),  # 181~183행
+           (S('관리처분인가 뒤'), S('두 계단이 더 남아')))                          # 189 · 191행
+S('통지받는 건 사업시행인가 뒤'); S('이주는 관리처분인가 뒤'); S('두 계단이 더 남아 있어요')   # 끊은 두 줄이 대본 한 문장
+def ways(im, hot):
     d = ImageDraw.Draw(im); TF(d, (W // 2, 110), S('같은 숫자도 처지에 따라'), BIG, INK, F_X)
-    for i, (s, x) in enumerate(zip(WAYS, (360, 960, 1560))):
-        h = i == hot; T(d, (x, 370), s, 80 if h else 64, INK if h else GREY, F_X)
+    for i, (s, big, sub, x) in enumerate(zip(WAYS, WAY_BIG, WAY_SUB, (340, 960, 1580))):
+        h = i == hot; T(d, (x, 300), s, 64, INK, F_X)
         if h:
-            w = font(F_X, 80).getlength(s); hand_under(d, x - w / 2, x + w / 2, 430, color=OR, seed=131 + i)
-            for j, ln in enumerate(under): T(d, (x, 560 + j * 80), ln, 56, INK, F_X)
-        if i < 2: d.line([(x + 300, 300), (x + 306, 700)], fill=LINE, width=3)
-    for j, ln in enumerate(bottom): TF(d, (W // 2, 840 + j * 70), ln, 50, INK, F_B, maxw=1760)
+            w = font(F_X, 64).getlength(s); hand_under(d, x - w / 2, x + w / 2, 350, color=OR, seed=131 + i)
+        T(d, (x, 490), big, 130, OR if h else INK, F_X)
+        for j, ln in enumerate(sub): TF(d, (x, 660 + j * 84), ln, 56, INK, F_X, maxw=540)
+        if i < 2: d.line([(x + (310 if i == 0 else 320), 260), (x + (316 if i == 0 else 326), 900)], fill=LINE, width=3)
 
 
 @board
 def three_ways(im):
     for s in ('사업시행계획인가의 고시가 있은 날', '90일', '분양대상자별 분담금의 추산액'): assert s in L72, s
-    ways(im, 0, (S('분담금 추산액'), '통지는 ' + S('사업시행인가 뒤')),
-         (S('도시 및 주거환경정비법 제72조 제1항 · 사업시행계획인가 고시일부터 90일 안(한 번 30일 연장 가능)'),
-          S('분양대상자별 분담금 추산액·분양신청기간 통지')))
-    source(ImageDraw.Draw(im), '법제처 국가법령정보센터 · 도시 및 주거환경정비법 제72조(시행 2026. 7. 1.) · ' + S('2026-12-04 확인'))
+    ways(im, 0)
+    source(ImageDraw.Draw(im), S('도시 및 주거환경정비법 제72조 제1항 · 사업시행계획인가 고시일부터 90일 안(한 번 30일 연장 가능)')
+           + ' · ' + S('분양대상자별 분담금 추산액·분양신청기간 통지') + ' · 법제처 · ' + S('2026-12-04 확인'))
 
 
 @board
 def three_ways_rent(im):
-    ways(im, 2, (S('이주는 관리처분인가 뒤'),), (S('지금 공식 날짜가 나온 단지는 없습니다'),))
-    source(ImageDraw.Draw(im), '도시 및 주거환경정비법상 순서: 사업시행인가 → 관리처분인가 → 이주·철거')
+    ways(im, 2)
+    source(ImageDraw.Draw(im), S('지금 공식 날짜가 나온 단지는 없습니다') + ' · 도시 및 주거환경정비법상 순서: 사업시행인가 → 관리처분인가 → 이주·철거')
 
 
 @board
 def exceptions(im):
-    d = ImageDraw.Draw(im); TF(d, (W // 2, 105), S('예외는 법에 일곱 가지'), BIG, INK, F_X)
+    d = ImageDraw.Draw(im); TF(d, (W // 2, 105), S('예외는 법에 일곱 가지'), TBIG, INK, F_X)
     for n in ('1. ', '2. ', '3. ', '4. ', '7. '): assert '\n' + n in L39
     items = ((S('오래 갖고 살았던 집 한 채만 가진 사람이 파는 경우'),), (S('일이나 1년 넘는 치료 때문에'), S('세대 전체가 서울 밖으로 옮기는 경우')),
              (S('상속받은 집'),), (S('해외 이주'),))
@@ -574,16 +580,16 @@ def rt_steps(im):
 # ── 8. 정리 ───────────────────────────────────────────────────────────
 @board
 def summary(im):
-    d = ImageDraw.Draw(im); TF(d, (W // 2, 110), S('목동신시가지 1~14단지'), BIG, INK, F_X)
+    d = ImageDraw.Draw(im); TF(d, (W // 2, 110), S('목동신시가지 1~14단지'), TBIG, INK, F_X)
     rows = (('단계', (S('13곳 조합설립인가·사업시행인가 0곳'),)), ('거래', (S('1년 새 절반 가까이'),)),
             ('값', (S('14곳 모두 ㎡당 올라 가운데 18%쯤'), S('단지마다 4~37%'))))
     ys = (320, 530, 760)
     for i, ((k, vals), y) in enumerate(zip(rows, ys)):
-        T(d, (520, y), k, 80, GREY, F_X, 'rm')
+        # 12/7 관문: 이름(회색)과 값이 한 줄로 읽히게 붙임 — 세로 칸선을 빼고 틈을 줄여 글자 줄 상자 3개를 덜어냄(문구·숫자 그대로)
+        T(d, (530, y), k, 80, GREY, F_X, 'rm')
         for j, v in enumerate(vals):
-            TF(d, (600, y + j * 100), v, 84 if j == 0 else 64, OR if i == 2 and j == 0 else INK, F_X, 'lm', maxw=1250)
+            TF(d, (562, y + j * 100), v, 84 if j == 0 else 64, OR if i == 2 and j == 0 else INK, F_X, 'lm', maxw=1250)
         if i < 2: d.line([(200, (y + ys[i + 1]) / 2 - 10), (1720, (y + ys[i + 1]) / 2 - 10)], fill=LINE, width=2)
-    d.line([(560, 250), (560, 900)], fill=LINE, width=3)
     source(d, S('국토교통부 실거래·서울시·법제처') + ' · ' + S('계산·비교 자료이며 매수·매도 권유가 아닙니다'))
 
 

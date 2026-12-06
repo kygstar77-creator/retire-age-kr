@@ -51,7 +51,7 @@ for c in CR.values():
     if not c['file'].startswith('bg/'): c['file'] = 'bg/md1/stock/' + c['file']
 # shot_plan '# 실사 확정'(PD 12/4 10:27, 15·50·85% 프레임 눈 검사 — 얼굴·간판·번호판 0)
 ROLE = {
-    'winter': 30975009,    # 0장 아파트 숲 원경(겨울빛으로) · 8장 정리 뒤
+    'winter': 38259259,    # 0장 평지 고층 단지 원경(흐린 빛, 19초 뒤만 — 앞쪽은 경기장 보임) · 4장 · 8장 정리 뒤 (12/6 23시 30975009 산·빌라촌 → 교체)
     'walk': 34836711,      # 1장 단지 사이 산책로·낙엽 벤치, 사람 없음
     'street': 5914825,     # 2장 저녁 상가 거리, 불 켜진 창, 간판 글자 0
     'calc': 6185254,       # 3장 계산기·색연필, 손가락 하나 · 7장 실거래 찾기
@@ -59,9 +59,15 @@ ROLE = {
     'papers': 7710596,     # 4장 서류철 넘기는 손(영어 글자 → blur)
     'living': 39969575,    # 5장 해 드는 거실 창가·빈 의자
     'mail': 6787193,       # 6장 식탁 우편물·봉투 여는 손
-    'dusk': 8064155,       # 8장 해 질 녘 아파트 숲, 불 켜짐(숨 쉴 3초+·끝 그림)
+    'dusk': 37873585,      # 8장 해 질 녘 한국 중층 단지(고정 타임랩스, 노을→푸른 저녁, 숨 쉴 3초+·끝 그림) (12/6 23시 8064155 외국 도시 → 교체)
+    'open': 37873585,      # 0장 여는 원경 — 같은 중층 구축 단지의 밝은 앞 구간(0~5초), 끝과 같은 단지로 여닫음 (12/7 PD: 38259259 새 고층·전체 흐림 → 심사관3 못함3)
 }
-BLUR = {'papers'}
+BLUR = {'dusk': [{'x': 1617, 'y': 407, 'w': 40, 'h': 48}, {'x': 1580, 'y': 528, 'w': 22, 'h': 22}, {'x': 1590, 'y': 708, 'w': 22, 'h': 24}],   # 12/6 23시: 37873585 오른쪽 동 옆벽 동 번호 '17'·뒤 동 '1x' 둘(고정 카메라, 1920x1080 그대로) — 끝 그림 dusk_end.jpg에도 같은 칸 구워 넣음
+        'papers': [{'x': 0, 'y': 520, 'w': 1020, 'h': 560}, {'x': 960, 'y': 420, 'w': 960, 'h': 660}]}   # 12/6 PD: TallyBroll blur는 사각형 목록(True면 ovcheck .map 오류) — 1366x720 cover 1.5배, 아래 펼친 책·오른쪽 검은 쪽 영어 글자
+BLUR['open'] = BLUR['dusk']   # 같은 고정 카메라 — 동 번호 칸 같음
+DIM = {'open': 0.72}
+BIG = {'open': (1.5, '반으로')}   # 12/7 PD 심사관4 못함1: 큰 글 1.5배·'반으로'만 주황(경쟁 '심의 통과' 노랑 외곽선 크기 대비)   # 12/7 PD: 밝은 하늘 위 흰 큰 글 대비(심사관3 '바탕 없이 떠 있음')
+SOFT = {'winter': 3}   # 12/6 PD: 38259259 드론이 움직여 동 번호(202·141 등)·브랜드 문양을 사각형으로 못 따라감 → 화면 전체 3px 흐림(TallyBroll soft)
 HAVE = {}
 
 
@@ -136,7 +142,11 @@ def broll(role, idx, say=None, frm=None, quiet=0):
     cid = str(ROLE[role])
     s = S('broll', idx, src=CR[cid]['file'] if cid in CR else f'bg/md1/stock/{cid}.mp4',
           license=f"Pexels {cid} 무료({CR[cid]['author'].strip()})" if cid in CR else '', say=say, side='left', _role=role)
-    if role in BLUR: s['data']['blur'] = True
+    if role in BLUR: s['data']['blur'] = BLUR[role]
+    if role in SOFT: s['data']['soft'] = SOFT[role]
+    if role in DIM: s['data']['dim'] = DIM[role]
+    if role in BIG: s['data']['sayScale'], s['data']['hi'] = BIG[role]
+    s['data']['tag'] = '자료화면'   # 12/7 PD 심사관4 사실: 실제 목동인지 확인 안 되는 스톡 — 모든 실사 오른쪽 위에 작게
     if quiet: s['lines'].append(silent(quiet)); s['frames'] += quiet
     h = have(cid)
     if h is None or cid not in CR: MISSING.append(f'실사 {role}(Pexels {cid} 파일·credits used)'); return s
@@ -149,7 +159,7 @@ def broll(role, idx, say=None, frm=None, quiet=0):
 
 scenes = []
 # 0 여는 질문 (0~6) — 첫 줄 인사 없이 거래 반(C-37), 답 숫자는 3장에서
-scenes += [broll('winter', [0], '거래가 거의 반으로'), board('bars_q', [1]), mo('tiles_q', [2, 3]), broll('calc', [4, 5, 6], '단계와 값을 같이')]
+scenes += [broll('open', [0], '거래가 거의 반으로', frm=0), board('bars_q', [1]), mo('tiles_q', [2, 3]), broll('calc', [4, 5, 6], '단계와 값을 같이')]
 # 1 14개 단지는 어디까지 (7~30)
 scenes += [ask(1, []), mo('tiles_lit', [7, 8, 9]), mo('ladder_intro', [10, 11, 12, 13]), board('consent70', [14]),
            board('ladder_three', [15, 16, 17]), board('six_first', [18, 19, 20, 21]), broll('walk', [22], '계단 첫 칸은 언제'),
@@ -163,7 +173,7 @@ scenes += [ask(3, [47]), broll('calc', [48], '크기를 맞춰서'), board('form
            mo('rise_over', [53, 54, 55, 56]), board('rise_bars_ends', [57, 58, 59]), board('dots5', [60, 61]), broll('ginkgo', [62, 63], '짐작으로 채우지 않기')]
 # 4 단계 vs 오름폭 (64~82)
 scenes += [ask(4, [64]), board('two_rows', [65, 66, 67, 68, 69]), broll('papers', [70, 71], '법에 이런 조항이'),
-           board('law39', [72, 73, 74, 75]), board('seoul25', [76]), mo('tiles_stage', [77, 78, 79]), broll('winter', [80, 81, 82], '원인으로 묶지 않기')]
+           board('law39', [72, 73, 74, 75]), board('seoul25', [76]), mo('tiles_stage', [77, 78, 79]), broll('winter', [80, 81, 82], '원인으로 묶지 않기', frm=19)]
 # 5 84㎡ 한 채 (83~97)
 scenes += [ask(5, [83]), broll('living', [84], '흔히 부르는 크기'), board('cards84', [85, 86]), board('cards84_dots', [87, 88]),
            board('md14_84', [89, 90, 91, 92, 93, 94]), broll('ginkgo', [95, 96, 97], '공식 숫자를 못 찾음')]
@@ -174,7 +184,7 @@ scenes += [ask(6, [98]), board('three_ways', [99, 100, 101, 102]), broll('mail',
 scenes += [ask(7, []), board('trap1', [113, 114]), board('trap2', [115, 116, 117]), board('trap3', [118, 119]),
            broll('calc', [120], '실제로 팔린 값'), board('rt_steps', [121, 122, 123])]
 # 8 정리 (124~128) — 장 카드 없음, 정리 표가 8장 시작 · 숨 쉴 실사 3초+(말 없음) → 다음 편 안내 + 최종 화면 20초
-scenes += [board('summary', [124, 125]), broll('winter', [126, 127], '다음에 지켜볼 것'), broll('dusk', [], None, quiet=150)]
+scenes += [board('summary', [124, 125]), broll('winter', [126, 127], '다음에 지켜볼 것', frm=26), broll('dusk', [], None, frm=11, quiet=150)]
 dc = str(ROLE['dusk'])
 END_PIC = 'bg/md1/stock/dusk_end.jpg'
 scenes += [S('pic', [128], pic=END_PIC, license=f"Pexels {dc} 무료({CR[dc]['author'].strip()})" if dc in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
@@ -217,7 +227,7 @@ scenes[-1]['frames'] += TAIL
 for s in scenes:
     for l in s['lines']: l.pop('i')
 
-SKIP = {'audio', 'src', 'license', 'kind', 'from', 'side', 'pic', 'inset', 'zoom', 'cx', 'cy', 'baked', 'dark', 'badge', 'blur', 'x', 'part', 'seed', 'p'}
+SKIP = {'audio', 'src', 'license', 'kind', 'from', 'side', 'pic', 'inset', 'zoom', 'cx', 'cy', 'baked', 'dark', 'badge', 'blur', 'soft', 'hi', 'sayScale', 'x', 'part', 'seed', 'p'}
 
 
 def strings(x):
@@ -246,7 +256,15 @@ for s in scenes:
 assert len(_st) == 7, _st
 _st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['data'].get('pic') == 'bg/md1/board/summary.png')])
 _hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x['kind'] == 'ask'])]
-strip = {'chapters': [{'n': c, 'name': HEADS[c]} for c in range(1, 9)], 'starts': _st + [_st8], 'total': 8, 'topic': None, 'side': 'right', 'dark': [[0, _a + 999]], 'hide': _hd, 'top': 3, 'fs': 20}
+# 12/7 PD 눈 확인: 움직이는 판(mo: tiles·ladder·rise)은 밝은 종이 바탕(오른쪽 위 밝기 239)인데 dark가 편 전체라 장 띠가 흰 글자로 안 보였다(50초 프레임) → mo 구간만 빼고 dark
+_dk, _b = [], 0
+for s in scenes:
+    if s['kind'] != 'mo':
+        if _dk and _dk[-1][1] == _b: _dk[-1][1] = _b + s['frames']
+        else: _dk.append([_b, _b + s['frames']])
+    _b += s['frames']
+_dk[-1][1] += 999
+strip = {'chapters': [{'n': c, 'name': HEADS[c]} for c in range(1, 9)], 'starts': _st + [_st8], 'total': 8, 'topic': None, 'side': 'right', 'dark': _dk, 'hide': _hd, 'top': 3, 'fs': 20}
 json.dump({'fps': FPS, 'scenes': scenes, 'badge': '', 'strip': strip}, open(os.path.join(VID, 'md1.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump([{'id': n, 'file': CR[n]['file'], 'used': USEDBG[n], 'desc_line': CR[n].get('desc_line', '')} for n in sorted(USEDBG)],
           open(os.path.join(EP, 'bg_used.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

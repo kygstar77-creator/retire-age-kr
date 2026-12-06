@@ -47,14 +47,15 @@
 # 우리 목차
 | 장 | 근거 |
 |---|---|
-| 0 여는 질문: 거래는 절반 가까이 줄었는데 값은? (첫 30초 약속 — 14개 단지 1년 실거래 전부) | https://www.youtube.com/watch?v=c4W4O5SoEyk (호가 vs 실거래로 묻기) · 국토부 rtmolit calc_out_1201 |
+| 0 여는 말 — 여는 질문: 거래는 절반 가까이 줄었는데 값은? (첫 30초 약속 — 14개 단지 1년 실거래 전부) | https://www.youtube.com/watch?v=c4W4O5SoEyk (호가 vs 실거래로 묻기) · 국토부 rtmolit calc_out_1201 |
 | 1 14개 단지는 어디까지 왔나 — 정비구역 지정 순서(토지이음 고시 12곳)·정비몽땅 단계(13곳 조합설립인가·3단지 추진위·사업시행인가 0) | https://www.youtube.com/watch?v=TPD-zw4TvG4 · https://www.youtube.com/watch?v=s1af8eTGAtY · https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=594017 |
-| 2 1년 거래: 805건 → 415건, 단지별 | https://www.youtube.com/watch?v=3UtC7RW20U0 · https://www.youtube.com/watch?v=hJ-ldLCylKI (거래량 언급) |
-| 3 값: 14곳 모두 ㎡당 올랐다, 가운데 +17.8%, 3.8~36.9% | https://www.youtube.com/watch?v=c4W4O5SoEyk |
+| 2 1년 거래는 얼마나 줄었나 — 805건 → 415건, 단지별 | https://www.youtube.com/watch?v=3UtC7RW20U0 · https://www.youtube.com/watch?v=hJ-ldLCylKI (거래량 언급) |
+| 3 값은 어떻게 됐나 — 14곳 모두 ㎡당 올랐다, 가운데 +17.8%, 3.8~36.9% | https://www.youtube.com/watch?v=c4W4O5SoEyk |
 | 4 단계가 앞선 단지가 더 올랐나 — 3단지(추진위) +24.3% vs 조합설립 13곳, 지정 순서와도 줄 안 섬 (우리 몫 빈칸 — 수요는 kwvol 목동재건축 20,670) | https://www.youtube.com/watch?v=IpsSUx6JkYk&lc=Ugxp1nw2M-1xWU8-wCV4AaABAg (조합설립 7~8년? 댓글 좋아요 10) |
 | 5 84㎡ 한 채는 실제 얼마에 — 1·2·7·14단지 최근 1년 거래 | https://www.youtube.com/watch?v=cG_G7fctimA (84㎡ 조합원 분양가 장) |
-| 6 함정 — 조합설립인가 뒤 사면 조합원 지위(도시정비법 39조, 원문 확인 뒤)·5단지 7건처럼 표본 작은 값·호가와 실거래 | https://www.youtube.com/watch?v=TPD-zw4TvG4 · https://www.youtube.com/watch?v=qJbq-CtDPQE |
-| 7 끝: 숫자 셋 + 다음 공식 단계 하나 + 고정 댓글 질문 | https://www.youtube.com/watch?v=c4W4O5SoEyk&t=631 |
+| 6 처지별로 보면 — 이미 가진 사람·사려는 사람·전세로 사는 사람 (12/7 PD: 대본 v1.4에서 장 추가, 표 갱신) | https://www.youtube.com/watch?v=c4W4O5SoEyk&t=549 (09:09 처지별 체크) |
+| 7 함정 세 가지 — 조합설립인가 뒤 사면 조합원 지위(도시정비법 39조, 원문 확인 뒤)·5단지 7건처럼 표본 작은 값·호가와 실거래 | https://www.youtube.com/watch?v=TPD-zw4TvG4 · https://www.youtube.com/watch?v=qJbq-CtDPQE |
+| 8 끝(정리): 숫자 셋 + 다음 공식 단계 하나 + 고정 댓글 질문 | https://www.youtube.com/watch?v=c4W4O5SoEyk&t=631 |
 
 # 끝맺음
 (공개 자막 마지막 30초, 확인 2026-12-01)

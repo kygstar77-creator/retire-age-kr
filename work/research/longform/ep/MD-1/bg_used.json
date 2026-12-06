@@ -1,11 +1,5 @@
 [
  {
-  "id": "30975009",
-  "file": "bg/md1/stock/30975009.mp4",
-  "used": 3,
-  "desc_line": "영상 일부: Stephen Leonardi / Pexels (https://www.pexels.com/ko-kr/video/30975009/)"
- },
- {
   "id": "34465237",
   "file": "bg/md1/stock/34465237.mp4",
   "used": 2,
@@ -16,6 +10,18 @@
   "file": "bg/md1/stock/34836711.mp4",
   "used": 2,
   "desc_line": "영상 일부: JINISH RAJAGOPAL / Pexels (https://www.pexels.com/video/serene-autumn-park-with-empty-benches-34836711/)"
+ },
+ {
+  "id": "37873585",
+  "file": "bg/md1/stock/37873585.mp4",
+  "used": 2,
+  "desc_line": "영상 일부: Jueon Kim 김주언 / Pexels (https://www.pexels.com/ko-kr/video/37873585/)"
+ },
+ {
+  "id": "38259259",
+  "file": "bg/md1/stock/38259259.mp4",
+  "used": 2,
+  "desc_line": "영상 일부: vignesh srivatsav / Pexels (https://www.pexels.com/video/aerial-view-of-dense-urban-landscape-at-dusk-38259259/)"
  },
  {
   "id": "39969575",
@@ -46,11 +52,5 @@
   "file": "bg/md1/stock/7710596.mp4",
   "used": 1,
   "desc_line": "영상 일부: kaboompics / Pexels (https://www.pexels.com/video/a-woman-checking-the-papers-7710596/)"
- },
- {
-  "id": "8064155",
-  "file": "bg/md1/stock/8064155.mp4",
-  "used": 1,
-  "desc_line": "영상 일부: Antoni Shkraba / Pexels (https://www.pexels.com/video/video-of-buildings-with-lights-opening-8064155/)"
  }
 ]

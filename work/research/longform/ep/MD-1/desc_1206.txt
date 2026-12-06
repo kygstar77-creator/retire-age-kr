@@ -11,11 +11,11 @@
 0:26 14개 단지는 어디까지 왔나
 2:06 1년 거래는 얼마나 줄었나
 3:02 값은 어떻게 됐나
-3:57 단계가 앞선 단지가 더 올랐나
-5:04 84㎡ 한 채는 실제 얼마에
-5:49 처지별로 보면
-6:53 함정 세 가지
-7:40 정리
+3:58 단계가 앞선 단지가 더 올랐나
+5:05 84㎡ 한 채는 실제 얼마에
+5:50 처지별로 보면
+6:55 함정 세 가지
+7:42 정리
 
 출처
 · 아파트 매매 실거래(양천구, 계약 2024-12~2026-11, 해제 거래 뺌): 국토교통부 실거래가 공개(공공데이터포털) https://rt.molit.go.kr/
@@ -23,15 +23,15 @@
 · 정비구역 지정 고시: 토지이음 고시정보 https://www.eum.go.kr/
 · 도시 및 주거환경정비법 제35조·제39조·제72조: 국가법령정보센터 https://www.law.go.kr/
 · 투기과열지구 지정 공고·토지거래허가구역: 국토교통부·법제처 공고, 2025-10-15 주택시장 안정화 대책
-영상 일부: Stephen Leonardi / Pexels (https://www.pexels.com/ko-kr/video/30975009/)
 영상 일부: ++ LiN / Pexels (https://www.pexels.com/video/serene-ginkgo-branch-against-clear-sky-34465237/)
 영상 일부: JINISH RAJAGOPAL / Pexels (https://www.pexels.com/video/serene-autumn-park-with-empty-benches-34836711/)
+영상 일부: Jueon Kim 김주언 / Pexels (https://www.pexels.com/ko-kr/video/37873585/)
+영상 일부: vignesh srivatsav / Pexels (https://www.pexels.com/video/aerial-view-of-dense-urban-landscape-at-dusk-38259259/)
 영상 일부: Cá Bảo / Pexels (https://www.pexels.com/video/minimalist-indoor-seating-area-with-plants-39969575/)
 영상 일부: George Morina / Pexels (https://www.pexels.com/video/two-guys-walking-along-the-street-5914825/)
 영상 일부: KATRIN  BOLOVTSOVA / Pexels (https://www.pexels.com/video/flat-lay-office-supplies-6185254/)
 영상 일부: Artem Podrez / Pexels (https://www.pexels.com/video/a-person-getting-a-note-from-the-envelope-6787193/)
 영상 일부: kaboompics / Pexels (https://www.pexels.com/video/a-woman-checking-the-papers-7710596/)
-영상 일부: Antoni Shkraba / Pexels (https://www.pexels.com/video/video-of-buildings-with-lights-opening-8064155/)
 계산 가정: ㎡당 값 = 거래값 ÷ 전용면적, 단지마다 줄 세운 가운데 값 · 그 전 1년 = 2024-12~2025-11 계약, 최근 1년 = 2025-12~2026-11 계약 · 11월 계약은 신고 기한(30일)이 남아 덜 쌓였을 수 있음
 
 내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요. 숫자는 모두 위 원문에서 가져와 파이어맵이 계산했습니다.

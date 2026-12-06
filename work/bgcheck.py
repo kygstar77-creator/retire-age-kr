@@ -33,7 +33,7 @@
 import os, sys, json, datetime
 import numpy as np
 
-VERSION = 'shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203 | shorts⑥ ref-only 1203'
+VERSION = 'shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203 | shorts⑥ ref-only 1203 | long dark-frame card 1207'
 NC_ENFORCE = '2026-10-21'; NC_FRAC = 0.30
 CAP_BAND = (1100, 1240); CAP_MIN_H = 56; CAP_FRAC = 0.70
 # B-13(기준 리뉴얼 10/19, criteria/B-screen-1019.md): 자막 가운데 x 범위 — 옛 250~690은 글자 가운데 468 기준(근거 없음).
@@ -151,7 +151,12 @@ def paper_like(img):
     import cv2
     s = cv2.resize(img, (426, 240), interpolation=cv2.INTER_AREA)[:192]
     hsv = cv2.cvtColor(s, cv2.COLOR_RGB2HSV)
-    return bool(cv2.cvtColor(s, cv2.COLOR_RGB2GRAY).mean() > 205 and np.percentile(hsv[:, :, 1], 90) < 45)
+    if cv2.cvtColor(s, cv2.COLOR_RGB2GRAY).mean() > 205 and np.percentile(hsv[:, :, 1], 90) < 45: return True
+    # 12/7 PD: 어두운 테두리 위 종이 판(Pic — 판 PNG를 어두운 바탕 가운데 카드로)은 위 80% 평균이 183 안팎·채도 57(테두리·장 이름표)이라 '실사'로 셌다
+    #   → MD-1 실사 82%로 찍힘(실제 24.7%), 판 PNG가 글자 줄 수에서 빠짐. 가운데 카드 칸(x 12~88%·y 8~78%)만 같은 법으로 한 번 더 본다.
+    #   실측 md1.mp4: 판 6장 카드 평균 214~232·채도90 3~4 / 실사 9장 63~161·채도90 34~228 — 겹침 없음
+    c = s[19:187, 51:375]; hc = cv2.cvtColor(c, cv2.COLOR_RGB2HSV)
+    return bool(cv2.cvtColor(c, cv2.COLOR_RGB2GRAY).mean() > 205 and np.percentile(hc[:, :, 1], 90) < 45)
 
 
 def text_lines(img):

@@ -25,6 +25,7 @@ assert len(re.findall(r'^\d+\|조합설립인가\|', CO, re.M)) == 13
 TITLES = ['목동 재건축 단지, 거래는 절반 가까이 줄었는데 값은 어떻게 됐을까? 14개 단지 1년 실거래']
 THUMB = os.path.join(ROOT, 'work', 'research', 'visual', 'MD-1-thumb', 'md1_d3b_t136.png')
 THUMB_TOP, THUMB_TEXT = '1단지~14단지 국토부 실거래', '거래 줄어든 목동 재건축 / 값은 내렸을까?'
+THUMB_PILL = '1년 새 거래 805→415건'   # 12/7 PD: 그림 lines.json pill과 맞춤(ytlong 썸네일 글자 대조)
 SC = open(os.path.join(EP, 'script.md'), encoding='utf-8').read()
 HEADS = [re.sub(r'^\[?\d+\.\s*|\]$', '', h).strip() for h in re.findall(r'^## (.+)$', SC, re.M)]
 HEADS[0] = '여는 말'; HEADS[-1] = '정리'          # [0. 여는 질문]·[8. 끝] — 끝은 정리 판부터라 '정리'(NDX-1과 같게)
@@ -70,7 +71,7 @@ desc = tpl.replace('{CAFE}', cafe).replace('{CHAPTERS}', CH or '(챕터 — md1.
 m.update({
     'ep': 'MD-1', 'series': '부동산 — 재건축',
     'title': TITLES[0], 'title_by': "copywriter copy/md1/titles.md 1위 #1(짝 비교 2쌍 2/2) · 결론 숫자 없음 C-36", 'title_candidates': TITLES,
-    'thumb_text_top': THUMB_TOP, 'thumb_text': THUMB_TEXT, 'thumb': THUMB,
+    'thumb_text_top': THUMB_TOP, 'thumb_text': THUMB_TEXT, 'thumb_pill': THUMB_PILL, 'thumb': THUMB,
     'thumb_status': "visual 12/4 09:13 본안 md1_d3b_t136(흰 줄 136px, copywriter 1위 문구 d3b) · 근거 visual/MD-1-thumb/lines.json",
     'desc_first2': FIRST2, 'desc_first2_src': "calc_out_1202.txt(415·805·+17.8%·14/14·10단지 +36.9%·5단지 +3.8%·조합설립인가 13) assert · research.md S1·S2·S5 · 12/7 올리기 전 확인에서 바뀌면 고침",
     'tags': ['목동 재건축', '목동신시가지', '목동 아파트 실거래가', '재건축 조합원 지위 양도', '양천구 아파트'],

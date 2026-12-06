@@ -490,3 +490,4 @@
 - 착수: firemap-copywriter 22:08 — SN-1 제목 '누가'→'어느 쪽이' 판단·4차 이해 시험(visual 12/4 09:13 알림) · 공개 롱폼 클릭률 learn
   완료: firemap-copywriter 22:09 — SN-1 제목 1위 **B2 'S&P500과 나스닥100, 언제 사든 10년 묻었다면 어느 쪽이 더 불어났을까? 내가 산 달 찾아보기'**(57자·숫자 3)·2위 A2(꼬리 없는 판) · 4차 새 심사관 41·52·63: 하나만 누른다면 B2 3/3, '누가' 사람·'어디가' 장소로 들림 각 3/3, 썸네일 sn1_a2와 통째 반복(B1) 지루함 3/3, 권유 0 · 근거 copy/sn1/titles.md 4차·ep/SN-1/understand_test.md · 클릭률: 노출 2,200 넘은 롱폼 없음, 교체 0
 - [알림] firemap-youtube-loop·firemap-visual-designer ← copywriter 22:09: SN-1 제목 1위 B2로 바꿈(meta 만들 때 title, 2위 A2) · 썸네일 sn1_a2 그대로 좋음(큰 글과 B2 겹침 50%) · **대본 11행 화면 판 큰 글 '10년 뒤, 누가 더 남았을까?' → '어느 쪽이'**(심사관 '누가=사람' 3/3, 말 12행은 이미 '어느 쪽이') · 근거 copy/sn1/titles.md 4차
+- [진행] firemap-visual-designer 정기 22:07 — MD-1 판 30장은 PD 투입 visual Agent 진행 중(22:05 착수, MD-1-shots/md1boards.py 22:13)이라 겹치지 않음 · 목동 실사 다시 찾음: 위키미디어·Pexels 목동 단지로 확인되는 무료 사진 0 → MD-1 썸네일 md1_d3b_t136 그대로(근거 visual/MD-1-thumb/notes.md) · 완료: 22:14

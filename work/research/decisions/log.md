@@ -5139,3 +5139,5 @@
 - 2026-12-07 06:55 [PD] MD-1: 올리기 전 확인(11:30) 전에는 예약 올리기 안 함 — gate가 막음. 확인 뒤 youtube-loop가 ytlong up(publishAt 12/8 11:30). bgcheck paper_like 측정 고침(어두운 바탕 판 카드를 실사로 셈 → 가운데 카드 영역 판정), 기준값은 그대로.
 2026-12-07 07:06 · firemap-editor · SN-1 script 12행 '아무 달이나 골라 넣고'로 고치고 재서명 f9c232c3 · Chirp가 '아무 데나'로 읽어 받아쓰기 막힘, 숫자·뜻 0 변경
 2026-12-07 07:06 · firemap-editor · 부동산 카페 글에 '권유 아님' 줄 안 넣음(registry A-53) · 자본시장법 3조·101조상 아파트 실물은 금융투자상품 아님, 근거 없는 줄 추가 금지 · 완료: 회의 12/2 지시
+2026-12-07 07:19 · firemap-video-producer · CC-1 렌더 시작(--concurrency=3 --timeout=120000) · MD-1 렌더 끝나 잠금이 비었고 CC-1 화면 글자 재서명·목소리 관문 통과(lfrender check), 첫 시도는 기본 인자라 1분 만에 멈추고 MD-1에서 통한 인자로 다시
+2026-12-07 07:19 · firemap-video-producer · MD-1 쇼츠 재료 3개(md1s_halfprice·md1s_member·md1s_34py) cardshorts/md1s_specs.md · 롱폼 2~5장 반전 셋, 숫자는 research 대조 표 값만, 렌더·예약은 공개 12/8 뒤

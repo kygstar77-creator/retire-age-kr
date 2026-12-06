@@ -64,13 +64,15 @@ uses = {
   # 6장: 이주까지 남은 두 계단
   'ladder_move': ('ladder', '재건축 단계', src_stage, ln('이주는 관리처분인가 뒤의 일이라', 2),
               dict(seed='md1b', steps=steps, drawAt=-1, under=[dict(step=3, at=1.2), dict(step=4, at=1.5)],
-                   marks=[dict(step=2, text='13곳', at=-1)], hi=dict(at=0.3, **{'from': 3, 'to': 4}))),
+                   marks=[dict(step=2, text='13곳', at=-1)], hi=dict(at=0.3, **{'from': 4, 'to': 5}))),   # 12/6 motion: youtube-loop 12/4 12:46 — 화면 지시 '관리처분인가 → 이주' 칸(옛 3→4는 한 칸 아래)
   # 3장: ㎡당 4천만 원 선
   'rise_over': ('rise', '㎡당 가운데 값 · 그 전 1년 → 최근 1년', src_tx, ln('금액으로 보면 이렇습니다', 4),
               dict(seed='md1r', ids=ids, unit='단지', a=[rows[k]['a'] for k in ids], b=[rows[k]['b'] for k in ids], ymin=2000, ymax=4400, yticks=[2000, 3000, 4000],
                    yname='㎡당 가운데 값(만원)', dropAt=0, line=dict(v=4000, text='㎡당 4천만 원', at=1), top=dict(i=top - 1, text=f"{top}단지 {rows[top]['a']:,}", at=2),
                    riseAt=3, over=[dict(i=k - 1, text=f"{k}단지 {rows[k]['b']:,}") for k in over], overAt=3.3)),
 }
+_h = uses['ladder_move'][4]['hi']
+assert (steps[_h['from']], steps[_h['to']]) == ('관리처분인가', '이주·철거'), _h
 out = {}
 for u, (part, title, src, lines, data) in uses.items():
     fr = sum(l['frames'] for l in lines) + 20

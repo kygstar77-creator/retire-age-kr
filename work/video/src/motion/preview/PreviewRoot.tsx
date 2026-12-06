@@ -36,6 +36,7 @@ import {SameDirDots, SameDirDotsProps} from '../SameDirDots';
 import {SumRace, SumRaceProps} from '../SumRace';
 import {StackGrow, StackGrowProps} from '../StackGrow';
 import {TileMap, type TileMapProps} from '../TileMap';
+import {MonthGrid, type MonthGridProps} from '../MonthGrid';
 import {StageLadder, type StageLadderProps} from '../StageLadder';
 import {RiseOver, type RiseOverProps} from '../RiseOver';
 
@@ -214,8 +215,15 @@ const NDG1Dots: React.FC<P24> = ({dots}) => v3Frame(dots, <BundleDots {...dots.d
 type P25 = {part: 'tiles' | 'ladder' | 'rise'; s: V3S<any>};
 const MD1Part: React.FC<P25> = ({part, s}) => v3Frame(s, part === 'tiles' ? <TileMap {...(s.data as TileMapProps)} beats={tallyStarts(s.lines)} /> : part === 'ladder' ? <StageLadder {...(s.data as StageLadderProps)} beats={tallyStarts(s.lines)} /> : <RiseOver {...(s.data as RiseOverProps)} beats={tallyStarts(s.lines)} />);
 
+// SN-1 371칸 격자(12/6 motion) — 재료 ep/SN-1/motion_preview/sn1grid.py → _sn1_<쓰임>.json {s: V3S}
+type P26 = {s: V3S<Omit<MonthGridProps, 'beats'>>};
+const SN1Grid: React.FC<P26> = ({s}) => v3Frame(s, <MonthGrid {...s.data} beats={tallyStarts(s.lines)} />);
+
 export const PreviewRoot: React.FC = () => (
   <>
+  <Composition id="SN1Grid" component={SN1Grid as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={30} width={1920} height={1080}
+    defaultProps={{} as Record<string, unknown>}
+    calculateMetadata={({props}) => ({durationInFrames: (props as unknown as P26).s.frames})} />
   <Composition id="MD1Part" component={MD1Part as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={30} width={1920} height={1080}
     defaultProps={{} as Record<string, unknown>}
     calculateMetadata={({props}) => ({durationInFrames: (props as unknown as P25).s.frames})} />

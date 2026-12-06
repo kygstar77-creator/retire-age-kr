@@ -1,0 +1,105 @@
+// 시작 달 격자(MonthGrid) — SN-1 '371칸'(2026-12-06 motion). TallyFrame 자식.
+// 경쟁: shot_plan #4·#7(표·격자에서 강조가 칸을 옮겨 가며 짚기) · 경쟁은 평균·한 구간 표뿐, 시작 달 전부를 한 그림에 놓은 편 0 → 우리만의 한 장.
+// 칸 = 시작 달 하나(가로 1~12월, 세로 해). 칸 값 'N'(앞 지수 더 남음)·'S'(뒤 지수 더 남음)는 props(cells 문자열) — 부품 안에 숫자 없음.
+// 박자(steps, 줄 번호 at): draw(칸이 왼쪽 위부터 켜짐) · fill(해마다 한 줄씩 'N' 칸 주황) · find(화살표+물음 한 줄) · only(그 값 칸만 밝게, 나머지 흐리게+덩어리 동그라미) · pair(두 칸 확대 나란히).
+// 오른쪽 빈자리 큰 글(big) — 줄마다 하나, count가 있으면 fill 박자에 맞춰 굴러 올라감.
+// 반복 방지: seed가 칸 간격·기울기·동그라미 모양을 바꾼다. 5초 넘는 판도 천천히 다가가기(1.00→1.03).
+import React from 'react';
+import {interpolate, useCurrentFrame, Easing, random} from 'remotion';
+import {T, F, CL, HandCircle} from '../parts/fm';
+
+export type GridStep = {at: number; mode: 'draw' | 'light' | 'fill' | 'find' | 'only' | 'pair'; dur?: number; text?: string; val?: 'N' | 'S'; pair?: [number, number]; pairText?: [string, string]};
+export type MonthGridProps = {
+  seed: string;
+  y0: number;                  // 첫 해
+  cells: string;               // 'N'|'S' 차례(첫 해 1월부터), 길이 = 칸 수
+  monthLabel: string;          // '월' — 위 머리글 1·2·…·12 뒤
+  yearEvery: number;           // 왼쪽 해 이름 간격
+  blank?: boolean;             // 아직 안 센 칸: 칠 없이 옅은 테두리만(12/6 심사 C: 회색이 두 뜻)
+  steps: GridStep[];
+  big?: {at: number; text: string; pre?: string | null; accent?: boolean; gray?: boolean; count?: {to: number; from: 'N' | 'S'}}[];
+  beats: number[];
+};
+
+const io = Easing.inOut(Easing.cubic), out = Easing.out(Easing.cubic);
+const g = (f: number, a: number, d = 14, e = out) => interpolate(f, [a, a + d], [0, 1], {...CL, easing: e});
+
+export const MonthGrid: React.FC<MonthGridProps> = (p) => {
+  const f = useCurrentFrame();
+  const r = (k: string) => random(p.seed + k);
+  const B = p.beats; const at = (x: number | undefined) => { if (x === undefined) return 1e9; if (x < 0) return -1e9; const i = Math.floor(x); const a = B[i] ?? 1e9; const n = (B[i + 1] ?? a + 150) - a; return a + n * (x - i); };
+  const n = p.cells.length, rows = Math.ceil(n / 12);
+  const hasBig = (p.big ?? []).length > 0 || p.steps.some((s) => s.mode === 'pair');
+  // 자리: 세로 31줄을 화면 높이 안에(제목 아래 ~ 자막 위), 큰 글이 있으면 왼쪽
+  const top = 236, bot = 836, ch = (bot - top) / rows, cw = Math.min(62, ch * 2.6);
+  const gx = hasBig ? 250 + r('gx') * 40 : (1920 - cw * 12) / 2, gw = cw * 12;
+  const gap = 3 + r('gap') * 2, tilt = (r('tilt') - 0.5) * 1.6;
+  const cell = (k: number) => { const row = Math.floor(k / 12), c = k % 12; return {x: gx + c * cw, y: top + row * ch, row, c}; };
+  const st = (m: GridStep['mode']) => p.steps.find((s) => s.mode === m);
+  const sDraw = st('draw'), sLight = st('light'), sFill = st('fill'), sFind = st('find'), sOnly = st('only'), sPair = st('pair');
+  const dA = sDraw ? at(sDraw.at) : -1e9, dD = sDraw?.dur ?? 70;
+  const lA = sLight ? at(sLight.at) : 1e9, lD = sLight?.dur ?? 90;
+  const fA = sFill ? at(sFill.at) : 1e9, fD = sFill?.dur ?? 90;
+  const rowFill = (row: number) => g(f, fA + (row / rows) * fD, 8, io);
+  const oA = sOnly ? at(sOnly.at) : 1e9, oT = g(f, oA, 16, io);
+  const pA = sPair ? at(sPair.at) : 1e9, pT = g(f, pA, 18, io);
+  const hideAt = Math.min(sFind ? at(sFind.at) : 1e9, pA);   // 화살표·확대가 오면 큰 글은 비킨다
+  const endF = (B[B.length - 1] ?? 0) + 160;
+  // 줄마다 카메라 한 걸음(U5 '같은 화면 8초' 막기, 12/6 첫 미리보기 s27 19초): 다가가기 + 좌우 번갈아 조금
+  const stepT = B.map((b) => g(f, b, 24, io));
+  const push = interpolate(f, [0, endF], [1, 1.02], CL) + 0.012 * stepT.reduce((a, t) => a + t, 0) / Math.max(1, B.length) * 3;
+  const drift = stepT.reduce((a, t, i) => a + t * (i % 2 ? -1 : 1) * (10 + r('d' + i) * 8), 0);
+  // 'only' 덩어리 동그라미: 그 값 칸들의 테두리 상자
+  const only = sOnly?.val ? [...p.cells].map((v, k) => v === sOnly.val ? k : -1).filter((k) => k >= 0) : [];
+  const ob = only.length ? only.map(cell).reduce((a, c) => ({x0: Math.min(a.x0, c.x), x1: Math.max(a.x1, c.x + cw), y0: Math.min(a.y0, c.y), y1: Math.max(a.y1, c.y + ch)}), {x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9}) : null;
+  // fill 중 지금까지 칠해진 칸 수(값별) — 큰 글 count가 따라감
+  const filled = (v: 'N' | 'S') => { let s = 0; for (let k = 0; k < n; k++) if (p.cells[k] === v) s += rowFill(cell(k).row) >= 0.5 ? 1 : 0; return s; };
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateX(${drift}px) scale(${push})`, transformOrigin: hasBig ? '30% 50%' : '50% 50%'}}>
+      <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}>
+        <g transform={`rotate(${tilt} ${gx + gw / 2} ${(top + bot) / 2})`}>
+          {[...p.cells].map((v, k) => {
+            const c = cell(k); const on = g(f, dA + (k / n) * dD, 6); const li = sLight ? g(f, lA + (k / n) * lD, 6) : 0;
+            const fl = v === 'N' ? rowFill(c.row) : 0;
+            const isPair = sPair?.pair?.includes(k) ?? false;
+            const dim = only.length ? (v === sOnly!.val ? 1 : 1 - 0.82 * oT) : 1;
+            const hi = only.length && v === sOnly!.val ? oT : 0;
+            const cnt = p.blank && v === 'S' ? rowFill(c.row) : 0;   // 12/6 3차 심사 C: 센 S 칸은 짙은 회색(안 센 테두리 칸과 구분)
+            const fill = fl > 0 ? T.accent : hi > 0 || cnt > 0 ? T.ink2 : T.ink3;
+            const op = (fl > 0 ? 0.35 + 0.6 * fl : cnt > 0 ? 0.3 + 0.45 * cnt : 0.3 + 0.25 * li * (1 - hi) + 0.45 * hi) * on * dim * (isPair ? 1 + pT : 1);
+            if (p.blank && rowFill(c.row) < 0.5) return <rect key={k} x={c.x + gap / 2} y={c.y + gap / 2} width={cw - gap} height={ch - gap} rx={2} fill={hi > 0 ? T.ink2 : li > 0 ? T.ink3 : 'none'} fillOpacity={hi > 0 ? 0.9 * hi : 0.3 * li} stroke={T.ink2} strokeWidth={1.4} opacity={on * (0.55 + 0.45 * Math.max(li, hi)) * (hi > 0 || !only.length ? 1 : 1 - 0.6 * oT)} />;
+            return <rect key={k} x={c.x + gap / 2} y={c.y + gap / 2} width={cw - gap} height={ch - gap} rx={2} fill={fill} opacity={Math.min(1, op)}
+              stroke={isPair ? T.ink : li > 0 && fl === 0 && !hi ? T.ink2 : 'none'} strokeWidth={isPair ? 3 * pT : 1.5 * li} />;
+          })}
+          {ob ? <HandCircle cx={(ob.x0 + ob.x1) / 2} cy={(ob.y0 + ob.y1) / 2} rx={Math.min((ob.x1 - ob.x0) / 2 + 34 + r('cr') * 10, (ob.x0 + ob.x1) / 2 - gx + 8)} ry={(ob.y1 - ob.y0) / 2 + 26} p={g(f, oA + 20, 22, io)} color={T.ink} /> : null}
+        </g>
+      </svg>
+      {/* 머리글: 위 1~12월, 왼쪽 해(yearEvery마다) */}
+      {Array.from({length: 12}, (_, c) => <div key={'m' + c} style={{position: 'absolute', ...F, left: gx + c * cw, top: top - 44, width: cw, textAlign: 'center', fontWeight: 700, fontSize: 26, color: T.ink2, opacity: g(f, dA, 12)}}>{c + 1}{c === 0 ? <span style={{fontSize: 18}}>{p.monthLabel}</span> : null}</div>)}
+      {Array.from({length: rows}, (_, row) => (row % p.yearEvery === 0 || row === rows - 1) ? <div key={'y' + row} style={{position: 'absolute', ...F, left: gx - 104, top: top + row * ch + ch / 2 - 15, width: 92, textAlign: 'right', fontWeight: 700, fontSize: 26, lineHeight: 1.1, color: T.ink2, opacity: g(f, dA + (row / rows) * dD, 10)}}>{p.y0 + row}</div> : null)}
+      {/* find: 격자 오른쪽에서 화살표 + 물음(주황 글자) */}
+      {sFind ? (() => { const a = at(sFind.at), o = g(f, a + 4, 12), ar = g(f, a + 10, 16, io); const ty = top + (bot - top) * (0.05 + r('fy') * 0.06), x0 = gx + gw + 40;
+        return <>
+          <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}>
+            <path d={`M${x0 + 180} ${ty + 70}Q${x0 + 60} ${ty + 90} ${x0 + 6} ${ty + 30}M${x0 + 6} ${ty + 30}L${x0 + 36} ${ty + 36}M${x0 + 6} ${ty + 30}L${x0 + 14} ${ty + 60}`} fill="none" stroke={T.accent} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ar} />
+          </svg>
+          <div style={{position: 'absolute', ...F, left: x0 + 60, top: ty + 96, width: 1920 - x0 - 120, fontWeight: 800, fontSize: 64, lineHeight: 1.15, color: T.accent, opacity: o, letterSpacing: -2, wordBreak: 'keep-all'}}>{sFind.text}</div>
+        </>; })() : null}
+      {/* pair: 두 칸을 오른쪽에 크게 나란히(왼쪽 회색·오른쪽 주황 등 칸 값 그대로) */}
+      {sPair?.pair ? sPair.pair.map((k, i) => { const c = cell(k); const v = p.cells[k]; const W = 300, X = gx + gw + 150 + i * (W + 60) + (i ? r('px') * 20 : 0), Y = 400;
+        const x = interpolate(pT, [0, 1], [c.x, X]), y = interpolate(pT, [0, 1], [c.y, Y]), w = interpolate(pT, [0, 1], [cw, W]), h = interpolate(pT, [0, 1], [ch, W * 0.62]);
+        return <React.Fragment key={'p' + i}>
+          <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 4, background: v === 'N' ? T.accent : T.ink2, opacity: pT > 0 ? (v === 'N' ? 0.95 : 0.66) : 0}} />
+          <div style={{position: 'absolute', ...F, left: X - 40, top: Y + W * 0.62 + 18, width: W + 80, textAlign: 'center', fontWeight: 800, fontSize: 52, color: v === 'N' ? T.accent : T.ink, opacity: g(f, pA + 14 + i * 10, 12)}}>{sPair.pairText?.[i]}</div>
+        </React.Fragment>; }) : null}
+      {/* 큰 글 — 오른쪽 빈자리, 줄마다 하나 */}
+      {(p.big ?? []).map((b, k, all) => { const a0 = at(b.at), a1 = k + 1 < all.length ? at(all[k + 1].at) : 1e9; const o = g(f, a0 + 6, 10) * (1 - g(f, Math.min(a1, hideAt), 8)); if (o <= 0) return null; const sc = 0.88 + 0.12 * g(f, a0 + 6, 10, Easing.out(Easing.back(2.2)));
+        const txt = b.count ? `${Math.min(b.count.to, filled(b.count.from)).toLocaleString('en-US')}${b.text}` : b.text;
+        const L = gx + gw + 120, Wd = 1920 - L - 90;
+        return <div key={k} style={{position: 'absolute', ...F, left: L, top: 360 + (r('by' + k) - 0.5) * 40, width: Wd, textAlign: 'center', opacity: o, transform: `scale(${sc})`, transformOrigin: '50% 80%', wordBreak: 'keep-all'}}>
+          {b.pre ? <div style={{fontWeight: 800, fontSize: 56, color: T.ink, lineHeight: 1.15}}>{b.pre}</div> : null}
+          <div style={{fontWeight: 800, fontSize: Math.min(176, Math.max(96, Math.floor((Wd - 20) / [...b.text].reduce((a, c) => a + (/[ㄱ-힝]/.test(c) ? 1 : /\s/.test(c) ? 0.3 : 0.62), b.count ? 1.9 : 0)))), color: b.accent ? T.accent : b.gray ? T.ink2 : T.ink, lineHeight: 1.08, letterSpacing: -3}}>{txt}</div>
+        </div>; })}
+    </div>
+  );
+};

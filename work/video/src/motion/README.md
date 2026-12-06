@@ -189,3 +189,9 @@
 - **RiseOver**: 칸마다 옛 값 점 → 기준선 → 가장 높던 점 동그라미 → 모두 새 값으로 올라감(옛 자리 빈 동그라미) → 선 넘은 점만 주황. props `seed·ids·unit·a·b·ymin·ymax·yticks·yname·dropAt·line{v,text,at}·top{i,text,at}·riseAt·over[{i,text}]·overAt`. 축이 0부터 아니면 물결 끊김 자동.
 - 예: research/longform/ep/MD-1/motion_preview/md1motion.py(calc_out·script assert) → md1_motion.json · md1_render.py(Preview `MD1Part`). 본편은 MD1.tsx Mo에 part 'tiles'·'ladder'·'rise'로 붙임.
 - 반복 방지: seed가 칸 크기·기울기·엇갈림·계단 흔들림을 바꾼다. 다른 편에선 줄 수(rows)·색 켜는 순서를 바꾼다.
+
+## 시작 달 격자(MonthGrid) 쓰는 법 — '언제 샀든' 주제(시작 달 전부 세기, 2026-12-06 SN-1)
+1. 재료: `seed·y0·cells('N'|'S' 문자열, 첫 해 1월부터)·monthLabel·yearEvery·steps[{at, mode: draw|light|fill|find|only|pair, dur?, text?, val?, pair?, pairText?}]·big[{at,text,pre,accent,count{to,from}}]`. 예: `research/longform/ep/SN-1/motion_preview/sn1grid.py`(calc.py res[10] 다시 돌려 calc_out·대본 assert).
+2. 미리보기: `py -3.12 research/longform/ep/SN-1/motion_preview/sn1_render.py [open fill s27]`(renderlock 줄 섬, 0.5배·무음, 줄별 스틸·board·U5).
+3. 규칙: 주황 = 대본이 정한 한 값('N')만 · 큰 글 count는 칠해진 칸 수를 따라 굴러 목표에 섬 · find·pair가 오면 큰 글은 비킨다 · 줄마다 카메라 한 걸음(다가가기+좌우 번갈아)으로 U5 8초 안.
+4. 편마다 바뀜: seed로 칸 간격·기울기·동그라미·큰 글 높이. 칸 차례(해×월)는 바꾸지 않는다.

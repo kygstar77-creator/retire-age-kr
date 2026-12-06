@@ -1,0 +1,313 @@
+{
+ "title": "SN-1 371칸 격자",
+ "source": "FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산",
+ "cells": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+ "uses": {
+  "open": {
+   "key": "open",
+   "kind": "mo",
+   "title": "S&P500 vs 나스닥100 · 10년 묻은 시작 달 1986-01 ~ 2016-11",
+   "sub": null,
+   "chapter": "",
+   "source": "FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산",
+   "data": {
+    "y0": 1986,
+    "cells": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+    "monthLabel": "월",
+    "yearEvery": 5,
+    "seed": "sn1o",
+    "blank": true,
+    "steps": [
+     {
+      "at": 0.9,
+      "mode": "draw",
+      "dur": 260
+     },
+     {
+      "at": 4,
+      "mode": "light",
+      "dur": 150
+     },
+     {
+      "at": 5,
+      "mode": "only",
+      "val": "S"
+     }
+    ],
+    "big": [
+     {
+      "at": 0,
+      "text": "10년 뒤, 어느 쪽이 더 남았을까?"
+     },
+     {
+      "at": 4,
+      "text": "371번",
+      "pre": "시작 달"
+     },
+     {
+      "at": 5,
+      "text": "27번",
+      "pre": "S&P500이 이긴 달"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "text": "S&P500과 나스닥100, 아무 달에나 넣고 10년을 그냥 뒀다면 어느 쪽이 더 남았을까요?",
+     "audio": null,
+     "frames": 224,
+     "cap": null
+    },
+    {
+     "text": "같은 돈이라도 산 달에 따라, 10년 뒤 절반도 안 남은 때도 스무 배 넘게 불어난 때도 있었어요.",
+     "audio": null,
+     "frames": 237,
+     "cap": null
+    },
+    {
+     "text": "흔히 보는 답은 평균 수익률 하나예요.",
+     "audio": null,
+     "frames": 97,
+     "cap": null
+    },
+    {
+     "text": "그런데 평균은 내가 산 달을 알려 주지 않습니다.",
+     "audio": null,
+     "frames": 121,
+     "cap": null
+    },
+    {
+     "text": "그래서 시작할 수 있었던 371개 달을 하나도 빼지 않고 다 셌어요.",
+     "audio": null,
+     "frames": 167,
+     "cap": null
+    },
+    {
+     "text": "그중 S&P500이 이긴 달은 27번뿐이었고, 한 덩어리로 몰려 있었어요.",
+     "audio": null,
+     "frames": 179,
+     "cap": null
+    },
+    {
+     "text": "내가 산 달이 그 안인지, 원화로 세면 뒤집히는지까지 같이 찾아보죠.",
+     "audio": null,
+     "frames": 167,
+     "cap": null
+    }
+   ],
+   "frames": 1204
+  },
+  "fill": {
+   "key": "fill",
+   "kind": "mo",
+   "title": "10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음",
+   "sub": null,
+   "chapter": "",
+   "source": "FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산",
+   "data": {
+    "y0": 1986,
+    "cells": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+    "monthLabel": "월",
+    "yearEvery": 5,
+    "seed": "sn1f",
+    "blank": true,
+    "steps": [
+     {
+      "at": -1,
+      "mode": "draw",
+      "dur": 1
+     },
+     {
+      "at": 2.1,
+      "mode": "fill",
+      "dur": 150
+     },
+     {
+      "at": 7,
+      "mode": "find",
+      "text": "내가 처음 산 달은 몇 번 칸?"
+     }
+    ],
+    "big": [
+     {
+      "at": 3,
+      "text": "번",
+      "pre": "나스닥100",
+      "accent": true,
+      "count": {
+       "to": 344,
+       "from": "N"
+      }
+     },
+     {
+      "at": 4,
+      "text": "27번",
+      "pre": "S&P500",
+      "gray": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "text": "그 달 하나하나에서 똑같이 묻어 봤습니다.",
+     "audio": null,
+     "frames": 105,
+     "cap": null
+    },
+    {
+     "text": "칸 하나가 시작 달 하나예요.",
+     "audio": null,
+     "frames": 76,
+     "cap": null
+    },
+    {
+     "text": "10년 뒤 나스닥100이 더 남았으면 주황, S&P500이 더 남았으면 회색 그대로 둡니다.",
+     "audio": null,
+     "frames": 220,
+     "cap": null
+    },
+    {
+     "text": "나스닥100이 더 남긴 건 344번이었어요.",
+     "audio": null,
+     "frames": 109,
+     "cap": null
+    },
+    {
+     "text": "S&P500이 더 남긴 건 27번입니다.",
+     "audio": null,
+     "frames": 101,
+     "cap": null
+    },
+    {
+     "text": "열 번 중 아홉 번 넘게 나스닥100 쪽이었던 거죠.",
+     "audio": null,
+     "frames": 130,
+     "cap": null
+    },
+    {
+     "text": "다만 옆 달끼리는 기간이 거의 겹쳐서, 371번이 따로 일어난 일은 아니에요.",
+     "audio": null,
+     "frames": 187,
+     "cap": null
+    },
+    {
+     "text": "처음 미국 지수에 돈을 넣은 달이 있다면, 이 격자에서 그 칸을 찾아보세요.",
+     "audio": null,
+     "frames": 183,
+     "cap": null
+    },
+    {
+     "text": "그 칸이 주황인지 회색인지가, 그 달에 산 10년의 승자예요.",
+     "audio": null,
+     "frames": 150,
+     "cap": null
+    },
+    {
+     "text": "2016년 12월부터 샀다면, 아직 칸이 없어요.",
+     "audio": null,
+     "frames": 121,
+     "cap": null
+    }
+   ],
+   "frames": 1394
+  },
+  "s27": {
+   "key": "s27",
+   "kind": "mo",
+   "title": "S&P500이 더 남긴 27번",
+   "sub": null,
+   "chapter": "",
+   "source": "FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산",
+   "data": {
+    "y0": 1986,
+    "cells": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+    "monthLabel": "월",
+    "yearEvery": 5,
+    "seed": "sn1s",
+    "steps": [
+     {
+      "at": -1,
+      "mode": "fill",
+      "dur": 1
+     },
+     {
+      "at": 0.4,
+      "mode": "only",
+      "val": "S"
+     },
+     {
+      "at": 5,
+      "mode": "pair",
+      "pair": [
+       180,
+       181
+      ],
+      "pairText": [
+       "2001년 1월",
+       "2월"
+      ]
+     }
+    ],
+    "big": [
+     {
+      "at": 1,
+      "text": "27번",
+      "pre": "1998-11 ~ 2001-01",
+      "gray": true
+     }
+    ]
+   },
+   "lines": [
+    {
+     "text": "격자를 다시 보면, 회색 칸이 흩어져 있지 않습니다.",
+     "audio": null,
+     "frames": 130,
+     "cap": null
+    },
+    {
+     "text": "27번이 한 덩어리로 붙어 있어요.",
+     "audio": null,
+     "frames": 89,
+     "cap": null
+    },
+    {
+     "text": "2000년을 사이에 두고, 2년 조금 넘게 이어진 달들이에요.",
+     "audio": null,
+     "frames": 150,
+     "cap": null
+    },
+    {
+     "text": "그 앞에서 시작한 10년 중엔 S&P500이 이긴 때가 한 번도 없었어요.",
+     "audio": null,
+     "frames": 179,
+     "cap": null
+    },
+    {
+     "text": "그 뒤에서 시작한 190번도 전부 나스닥100이 더 남겼어요.",
+     "audio": null,
+     "frames": 150,
+     "cap": null
+    },
+    {
+     "text": "한 달 차이로 승자가 갈린 곳도 바로 여기예요.",
+     "audio": null,
+     "frames": 117,
+     "cap": null
+    },
+    {
+     "text": "2001년 1월에 시작한 쪽은 S&P500이 조금 더 남겼습니다.",
+     "audio": null,
+     "frames": 158,
+     "cap": null
+    },
+    {
+     "text": "한 달 뒤부터는 나스닥100이 다시 앞섰고요.",
+     "audio": null,
+     "frames": 113,
+     "cap": null
+    }
+   ],
+   "frames": 1098
+  }
+ }
+}

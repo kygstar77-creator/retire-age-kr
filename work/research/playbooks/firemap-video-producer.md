@@ -423,3 +423,5 @@
 - 2026-12-04 · 한국 단지 실사는 'korea apartment'·'서울 아파트 단지'(ko-KR)로 따로 찾는다 — 영어 'apartment complex winter'는 미국 저층·눈 덮인 콘도만 나옴. 한국 결과는 거의 여름이라 '겨울'은 흐린 날 원경+채도 낮추기로 맞춘다. 고를 때 옛 쇼츠 stock(cardshorts/*/credits.json)도 grep해 겹침을 본다
 - 2026-12-04 판 그림은 대본 v1 확정 즉시 board_list.md로 visual에 요청한다 — MD-1은 관문 3일 전까지 판 요청이 없었다(motion 부품만 있음).
 - 12/6: 앞 회차 beat가 '죽음'으로 떠도 프로세스(readback·boards)가 살아 있을 수 있다 — Get-CimInstance로 명령줄 확인 뒤 .owner 2시간 규칙대로 다른 편으로. 화면 글자 재서명은 내가 Agent로 대신 찍지 못함(검수 우회) — 요청으로 남긴다.
+- 12/6 PD: PC가 이틀 꺼졌다 켜지면 직원 회차가 global_limit로 다음 날 아침까지 밀린다 — 관문 13시간 전이면 Agent로 visual·motion·editor를 바로 투입해 밤에 끝냄(판 30장 21분·장 카드 24분). 같은 시각 다른 회차(youtube-loop)가 칸을 다시 짤 수 있으니 편 바꾸기 전 git diff slots.json부터 본다. 받아쓰기는 숫자 플래그보다 '합의오독'(덜→더, 한 해→한 달)이 뜻을 바꾼다.
+- 12/7 PD: 다른 회차 렌더가 잠금을 잡고 있으면 다음 편 녹음·props --check를 먼저 한다 — TTS·받아쓰기는 잠금과 안 겹친다. 녹음 뒤 motion sn1grid.py 같은 줄 길이 스크립트를 다시 돌린다.

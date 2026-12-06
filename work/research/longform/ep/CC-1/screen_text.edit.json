@@ -1,1 +1,1 @@
-{"by": "firemap-editor", "at": "2026-12-02 15:11", "sha": "57163def3fdc9f644da9316180784a2bf24385078cfb23301bdae8bf21744390", "sha_of": "screen_text.txt bytes", "note": "12/2 15시 재서명: 07:07 서명본 대비 바뀐 곳 164행 하나(실사 출처 Pexels 7310973 kaboompics → 4818259 Gustavo Fring, 5장 62행 실사 교체) git diff f478266 f175b30 확인 · 말·숫자 0 변경"}
+{"by": "firemap-editor", "at": "2026-12-07 04:17", "sha": "d52b99ea3052fa7c8c10c971f7b2222a3759f1215081afe48724bdb71be10021", "sha_of": "screen_text.txt bytes", "note": "12/7 재서명: 12/2 서명본 대비 바뀐 곳 scenes.62 끝 자막 요일 화요일→월요일 1줄 (git diff f175b30) · 말·숫자 0 변경"}

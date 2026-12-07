@@ -1,0 +1,2 @@
+TQQQ 실제 최대낙폭 -81.7% (datetime.date(2021, 11, 19), datetime.date(2022, 12, 28))
+QLD 실제 최대낙폭 -83.1% (datetime.date(2007, 10, 31), datetime.date(2009, 3, 9))

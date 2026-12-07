@@ -1,6 +1,7 @@
 # LEV-1 자료조사 (youtube-loop 2026-12-08 · 06시 2판: 8칸 채움, S4·S5 1차 = 금융위 2026-01-30 보도자료)
 # 원문
-- S1 나스닥100 일봉 1985-10-01~2026-11-27(Yahoo ^NDX https://finance.yahoo.com/quote/%5ENDX/history/ , **2차** — 녹음 전 Nasdaq 지수 원 자료로 대조 필요, stooq는 브라우저 검사로 막혀 못 받음 12/8) · loop/slot1216/yh_NDX_1208.json
+- S1 나스닥100 일봉 1985-10-01~2026-11-27(Yahoo ^NDX https://finance.yahoo.com/quote/%5ENDX/history/ , **2차**) · loop/slot1216/yh_NDX_1208.json
+- S9 나스닥100 일봉 1986-01-02~2026-12-04 FRED NASDAQ100(원 자료 NASDAQ OMX Group, **2차 둘째 출처**) https://fred.stlouisfed.org/series/NASDAQ100 · loop/slot1216/fred_NASDAQ100_1208.json(API 받음 2026-12-08) — Yahoo와 같은 날 10,305일 중 0.1% 넘게 다른 날 433일(대부분 1986~1990, 최대 2.44%) · 같은 기간으로 다시 센 값 loop/slot1216/fred_xcheck_out_1208.txt
 - S2 TQQQ·QLD·QQQ 일봉(Yahoo https://finance.yahoo.com/quote/TQQQ/history/ , 2차) — 운용사 ProShares 기준가 원문 대조 필요 · yh_TQQQ/QLD/QQQ_1208.json
 - S8 Nasdaq 공식 시세 https://www.nasdaq.com/market-activity/etf/tqqq/historical · https://www.nasdaq.com/market-activity/etf/qld/historical — 2016-12-05~2026-11-27 2,509일 Yahoo 종가와 차 최대 0.014%(loop/slot1216/nasdaq_xcheck_out_1208.txt, 확인 2026-12-08), 2016-12 앞은 없음
 - S3 보유 기간별 비율 계산 loop/slot1216/hold_win.py → hold_win_out_1208.txt(확인 2026-12-08)
@@ -12,7 +13,7 @@
 - 2010년 앞 3배·2배는 실제 상품이 없어 다시 만든 값(비용은 2010~2026 평균 연 2.42%·1.22%로 맞춤 — 금리 높던 때 더 컸을 것, 확인 안 함).
 - 보유 기간별 비율의 시작일들은 서로 겹침 → '확률' 아님, '시작한 날 가운데 몇 %'.
 - 환율·세금 빼고 달러 기준.
-- 둘째 출처: TQQQ·QLD는 2016-12 뒤만 Nasdaq 공식과 맞춤(S8), ^NDX 1985~ 지수와 2010-02~2016-11 구간은 Yahoo 하나뿐 → S3 줄 6개 research strict 불통과(12/8 06시) — 녹음 전 Nasdaq Global Indexes NDX 이력(또는 FRED NASDAQ100) 받아 맞출 것.
+- 둘째 출처: ^NDX는 Yahoo(S1)·FRED(S9) 두 곳(12/8 08시대 맞춤) — 1986~1990 종가가 하루 0.1~2.4% 갈리는 날이 있어, 3배로 키우면 '20년 들고 원금 밑' 비율이 24%↔29%로 갈림 → 대본은 두 값 모두 맞는 '넷에 하나 넘게'로만. 나머지 비율은 두 출처 차 2%p 안. TQQQ·QLD 2010-02~2016-11은 Yahoo 하나뿐(실제 배수 238·87은 끝값 비율이라 S8 2016-12 뒤 구간과 이어 맞음).
 
 # 질문
 - 3배를 그냥 매일 만원씩 사서 잊고 살면? (좋아요 8) https://www.youtube.com/watch?v=UQMywPrAb9c&lc=UgzCZBe2E2j-Z6DgDQt4AaABAg → 뺌(적립은 이번 편 밖, toc '기대하는 장' 적립식 줄) — 끝 장에 '다음 편 후보'로만
@@ -47,15 +48,39 @@
 |---|---|---|---|
 | S2 TQQQ 2010-02-11~2026-11-27 배수(2차, 2016-12 뒤는 S8와 맞음) | 238.1 | 238배쯤 | S2 S8 Yahoo yh_TQQQ_1208.json · https://finance.yahoo.com/quote/TQQQ/history/ |
 | S2 QLD 같은 기간 배수(2차, 2016-12 뒤는 S8와 맞음) | 87.4 | 87배쯤 | S2 S8 · https://finance.yahoo.com/quote/QLD/history/ |
-| S3(S1 2차로 셈) 1985~ 10년 3배<1배 | 37.4% | 열에 네 번쯤 | S3 hold_win_out_1208.txt (S1 계산) |
-| S3(S1 2차로 셈) 1985~ 20년 3배<1배 | 73.6% | 넷에 셋쯤 | S3 |
-| S3(S1·S2 2차로 셈) 2010~ 10년 3배<1배 | 0.0% | 한 번도 없음 | S3 |
-| S3(S1 2차로 셈) 20년 3배 원금 밑 | 23.9% | 넷에 하나쯤 | S3 |
-| S3(2차로 셈) 2000-03-10 시작 3배 지금 배수 | 0.29 | 3분의 1도 안 됨 | S3 calib_out_1208.txt 10행 |
-| S3(2차로 셈) 2021-11-19 시작 1배·2배·3배 | 1.61·1.84·1.58 | 1.6배·1.8배·1.6배 | S3 calib_out 14~16행 |
+| S3(S1 2차로 셈) 1985~ 10년 3배<1배 | 37.4% (S9로 39.6%) | 열에 네 번쯤 | S3 hold_win_out_1208.txt (S1 계산) · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 1985~ 20년 3배<1배 | 73.6% (S9로 73.8%) | 넷에 셋쯤 | S3 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |
+| S3(S1·S2 2차로 셈) 2010~ 10년 3배<1배 | 0.0% (S9도 0.0%) | 한 번도 없음 | S3 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |
+| S3(S1 2차로 셈) 20년 3배 원금 밑 | 23.9% (S9로 29.4% — 두 출처가 갈림) | 넷에 하나 넘게 | S3 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |
+| S3(S1 2차로 셈) 2000-03-10 시작 3배 지금 배수 | 0.29 (S9 12/4까지 0.26) | 3분의 1도 안 됨 · 30%도 안 됨 | S3 calib_out_1208.txt 10행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |
+| S3(S1 2차로 셈) 2021-11-19 시작 1배·2배·3배 | 1.61·1.84·1.58 (S9 12/4까지 1.62·1.86·1.60) | 1.6배·1.8배·1.6배 | S3 calib_out 14~16행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |
 | S4 해외 레버리지 사전교육 | 1시간('25.12 시행) | 1시간 | https://www.fsc.go.kr/no010101/86178 |
 | S5 해외상장 레버리지 기본예탁금 | 1천만원(신규 투자자부터) | 1천만원, 처음 사는 사람 | https://www.fsc.go.kr/no010101/86178 |
+| S1 2010-02-11~2026-11-27 나스닥100 지수 배수(배당 뺌) | 15.1 (S9 15.1) | 15배쯤 | S1 pre_calc_out_1208.txt 3행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 맞춘 연 추가 비용 3배·2배 | 2.42%·1.22% | 2.4%쯤·1.2%쯤 | S3 calib_out_1208.txt 3·4행 · S2 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 2000-03-10 시작 1배 최저·본전·지금 | 17.5%·2015-07-16·5.83 (S9 17.5%·2015-07-16·5.86) | 18%쯤·15년 뒤·6배쯤 | S3 calib_out 8행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 2000-03-10 시작 2배 본전·지금 | 2020-08-24·3.5 (S9 2020-08-26·3.36) | 20년 넘게·3.5배쯤 | S3 calib_out 9행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 2000-03-10 시작 3배 최저 | 0.0%(2009-03-09) (S9 같음) | 거의 0 | S3 calib_out 10행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 2021-11-19 시작 최저 1배·3배 | 64.4%·18.6% (S9 같음) | 64%쯤·19%쯤 | S3 calib_out 14·16행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 2007-10-31 시작 지금 1배·3배 | 11.94·49.98 (S9 12.01·50.72) | 12배쯤·50배쯤 | S3 calib_out 11·13행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 1985~ 1년·5년 3배<1배 | 30.2%·33.4% | 열에 셋쯤·셋에 하나쯤 | S3 hold_win_out 1·3행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1·S2 2차로 셈) 2010~ 1년·5년 3배<1배 | 23.0%·2.1% (S9 23.1%·2.1%) | 넷에 하나쯤·백에 둘쯤 | S3 hold_win_out · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S1 1985~ 최대 낙폭 1배·2배·3배 | -82.9%·-98.6%·-100.0% (S9 -82.9%·-98.7%·-100.0%) | 83%쯤·99%쯤·사실상 전부 | S1 pre_calc_out 7~9행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 10년·20년 3배<2배 | 52.2%·78.9% (S9 52.6%·79.6%) | 절반쯤·다섯에 넷쯤 | S3 hold_win_out 10년·20년 줄 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 20년 1배 원금 밑 | 0.0% (S9 0.0%) | 한 번도 없음 | S3 hold_win_out 20년 줄 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 1999-03-10 시작 지금 1배·2배·3배, 3배 본전 | 13.11·15.39·2.21, 2021-07-02 (S9 13.19·14.81·1.94, 2021-08-30) | 13배쯤·15배쯤·2배쯤, 22년쯤 | S3 calib_out 5~7행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1 2차로 셈) 2021-11-19 시작 3배 본전 | 2024-06-17 (S9 같음) | 2024년 6월 | S3 calib_out 16행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S2 QLD 87.4배 → TQQQ 238.1배 사이 | 2.72배 | 2.7배쯤 | S2 S8 (238.1÷87.4) · https://www.nasdaq.com/market-activity/etf/tqqq/historical |
+| S3(S1 2차로 셈) 1985~ 15년 3배<1배 | 58.5% | 절반을 넘음 | S3 hold_win_out 15년 줄 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S3(S1·S2 2차로 셈) 2010~ 3년 3배<1배 | 11.8% (S9 11.8%) | 열에 하나쯤 | S3 hold_win_out · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S1 최대 낙폭 1배 −82.9%를 1억원에 대입 | 1억×0.171=1,710만원 | 1,700만원쯤 | S1 pre_calc_out 7행 · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
+| S2 실제 TQQQ 최대 낙폭(2021-11-19 → 2022-12-28) | −81.7% | 82%쯤 | S2 loop/slot1216/tqqq_mdd_out_1208.txt · S8 https://www.nasdaq.com/market-activity/etf/tqqq/historical (2016-12 뒤 종가 차 최대 0.014%) |
+| S7 단일종목 레버리지 신규 매수 기본예탁금(현금) | 3,000만원(2026-07-31 조기 시행) | 3천만원 | https://www.fsc.go.kr/no010101/87403 |
 
 # 수요(③-1, kwvol 2026-12-08 06시) — 각도 낱말
 - QLD 69,500 · TQQQ 55,700 · 레버리지ETF 4,250 · **TQQQ장기투자 890** · 나스닥레버리지 320 · 나스닥3배 200 · 레버리지장기투자 15 · TQQQ음의복리 10
 - 판단: '장기투자' 각도 낱말(890)은 머리 낱말(TQQQ 55,700·QLD 69,500)의 1/10 아래 → 제목·썸네일 앞은 **TQQQ·QLD 이름**, '오래 들고 있으면'은 뒤로. 음의 복리(10)는 1장 설명으로만, 제목에 안 씀.
+
+# 산수 예(대본 1장 — 식 그대로, 출처 필요 없음)
+- 하루 +10%·−10%: 1배 1.1×0.9=0.99(−1%) · 3배 1.3×0.7=0.91(−9%)
+- 사흘 내리 +10%: 1배 1.1³=1.331(+33.1%) · 3배 1.3³=2.197(+119.7%, 120%쯤) · 1배의 세 배 99% < 120%

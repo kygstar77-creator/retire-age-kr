@@ -50,6 +50,7 @@
 | 2 선도지구가 뭔가 — 1차 2024-11 3구역 10,948호, 2차 2026-09 5구역 13,429가구 | https://www.youtube.com/watch?v=Y5v2h4EicmE · https://www.youtube.com/watch?v=ltPXCbXT8H8 · https://www.korea.kr/briefing/pressReleaseView.do?newsId=156662680 |
 | 3 뽑힌 단지가 더 올랐나 — 발표 앞뒤 네 해: 1차 +7.5→+28.0→+20.8% · 그 밖 +6.3→+8.8→+28.6% (우리 몫, calc_out_1207e) | https://www.youtube.com/watch?v=WUFf5MSotuA&t=600 · https://www.youtube.com/watch?v=H94XSfoNn-k&t=270 |
 | 4 가장 많이 오른 단지 — 한솔마을 주공 4·5·6단지 3년 +74~81%(해마다 20건↑만) · 준공 1996 이전 +49.7% vs 이후 +26.4% | https://www.youtube.com/watch?v=EO3C6cjxujI&t=942 |
+| 4-1 집 크기에 따라 (v1.1 12/7 14시) — 60㎡ 이하 +60.7% vs 85㎡ 넘음 +29.1%, 1996 이전만 +62.0% vs +32.4%, 같은 단지 8곳 모두 작은 쪽 더(calc_out_1207h) · 각도·제목에 안 씀(kwvol 분당소형아파트 110 · 분당20평대 10 vs 분당선도지구 1,230 — 수요 약함) — 8장 '내 단지 숫자는 같은 크기끼리' 방법의 근거로만, 경쟁 상위 목차엔 면적별 비교 없음(우리 몫) | https://rt.molit.go.kr (면적 골라 보기) |
 | 5 발표 뒤 석 달 — 호가 3억 이야기와 실제 거래(단지당 2~18건) | https://www.youtube.com/watch?v=ltPXCbXT8H8 |
 | 6 누구라면 — 뽑힌 단지 가진 사람·안 뽑힌 단지 가진 사람·사려는 사람이 확인할 것 | https://www.youtube.com/watch?v=dY2fyC0ET28&t=1406 (2차 탈락 단지 질문) |
 | 7 함정 셋 — 어디서 자르나에 따라 답이 뒤집힘(최근 1년 1차 덜, 3년 1차 더) · 호가≠실거래(발표 뒤 단지당 2~29건) · 구역 이름≠단지 이름 | https://www.youtube.com/watch?v=oIi5rOLkPes&t=2245 |

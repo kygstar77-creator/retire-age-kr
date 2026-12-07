@@ -1,0 +1,370 @@
+# 화면 글자 — SN-1 (lfrender.py text가 만듦. 여기를 고치지 말고 대본·props·tsx를 고친 뒤 다시 뽑는다)
+# 그래프 제목·부제·출처·자막(lines.text)·막대 이름·코드에 박힌 글자. 썸네일 문구는 그림이라 안 들어간다.
+
+## props: video/sn1.json
+[scenes.0.lines.0.text] S&P500과 나스닥100, 아무 달이나 골라 넣고 10년을 그냥 뒀다면 어느 쪽이 더 남았을까요?
+[scenes.0.lines.1.text] 같은 돈이라도 산 달에 따라, 10년 뒤 절반도 안 남은 때도 스무 배 넘게 불어난 때도 있었어요.
+[scenes.0.lines.2.text] 흔히 보는 답은 평균 수익률 하나예요.
+[scenes.0.lines.3.text] 그런데 평균은 내가 산 달을 알려 주지 않습니다.
+[scenes.0.lines.4.text] 그래서 시작할 수 있었던 371개 달을 하나도 빼지 않고 다 셌어요.
+[scenes.0.lines.5.text] 그중 S&P500이 이긴 달은 27번뿐이었고, 한 덩어리로 몰려 있었어요.
+[scenes.0.lines.6.text] 내가 산 달이 그 안인지, 원화로 세면 뒤집히는지까지 같이 찾아보죠.
+[scenes.0.data.part] grid
+[scenes.0.data.p.cells] NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.0.data.p.monthLabel] 월
+[scenes.0.data.p.seed] sn1o
+[scenes.0.data.p.steps.0.mode] draw
+[scenes.0.data.p.steps.1.mode] light
+[scenes.0.data.p.steps.2.mode] only
+[scenes.0.data.p.steps.2.val] S
+[scenes.0.data.p.big.0.text] 10년 뒤, 어느 쪽이 더 남았을까?
+[scenes.0.data.p.big.1.text] 371번
+[scenes.0.data.p.big.1.pre] 시작 달
+[scenes.0.data.p.big.2.text] 27번
+[scenes.0.data.p.big.2.pre] S&P500이 이긴 달
+[scenes.0.data.title] S&P500 vs 나스닥100 · 10년 묻은 시작 달 1986-01 ~ 2016-11
+[scenes.0.data.source] FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산
+[scenes.1.data.q] 두 지수
+[scenes.1.data.top] 1986 → 2026
+[scenes.1.data.cells.0] 미국 큰 회사 500곳
+[scenes.1.data.cells.1] 나스닥 시장의 큰 회사 100곳
+[scenes.1.data.cells.2] 나스닥100 선이 크게 꺾인 자리 ?
+[scenes.1.data.layout] col
+[scenes.1.data.seed] sn1ask1
+[scenes.1.data.n] 1장
+[scenes.1.data.head] 두 지수
+[scenes.2.lines.0.text] 먼저 두 지수가 무엇인지부터요.
+[scenes.2.data.license] Pexels 27956814 무료(Furkan Elveren)
+[scenes.2.data.say] 먼저 두 지수부터
+[scenes.2.data.side] left
+[scenes.3.lines.0.text] S&P500은 미국 큰 회사 500곳을 담은 지수예요.
+[scenes.3.lines.1.text] 나스닥100은 나스닥 시장의 큰 회사 100곳을 담는데, 은행 같은 금융 회사는 뺍니다.
+[scenes.3.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.4.lines.0.text] 자료가 있는 첫해부터 둘에 같은 돈을 넣었다고 놓고 선을 그려 보면,
+[scenes.4.lines.1.text] 중간에 나스닥100 선이 크게 꺾인 자리가 보여요.
+[scenes.4.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.5.lines.0.text] 바로 2000년 무렵입니다.
+[scenes.5.lines.1.text] S&P500이 이긴 때는 모두 이 꺾인 자리를 지난 10년이었어요.
+[scenes.5.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.6.lines.0.text] 오늘 숫자는 주가만 센 거예요.
+[scenes.6.lines.1.text] 회사가 해마다 나눠 주는 배당금은 넣지 않았어요.
+[scenes.6.lines.2.text] 배당까지 넣으면 달라지는지는 뒤에서 따로 봅니다.
+[scenes.6.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.7.data.q] 371번 전부
+[scenes.7.data.cells.0] 나스닥100 더 남음 ?번
+[scenes.7.data.cells.1] S&P500 더 남음 ?번
+[scenes.7.data.seed] sn1ask2
+[scenes.7.data.n] 2장
+[scenes.7.data.head] 371번 전부
+[scenes.8.lines.0.text] 그 달 하나하나에서 똑같이 묻어 봤습니다.
+[scenes.8.lines.1.text] 칸 하나가 시작 달 하나예요.
+[scenes.8.lines.2.text] 10년 뒤 나스닥100이 더 남았으면 주황, S&P500이 더 남았으면 회색 그대로 둡니다.
+[scenes.8.lines.3.text] 나스닥100이 더 남긴 건 344번이었어요.
+[scenes.8.lines.4.text] S&P500이 더 남긴 건 27번입니다.
+[scenes.8.lines.5.text] 열 번 중 아홉 번 넘게 나스닥100 쪽이었던 거죠.
+[scenes.8.lines.6.text] 다만 옆 달끼리는 기간이 거의 겹쳐서, 371번이 따로 일어난 일은 아니에요.
+[scenes.8.lines.7.text] 처음 미국 지수에 돈을 넣은 달이 있다면, 이 격자에서 그 칸을 찾아보세요.
+[scenes.8.lines.8.text] 그 칸이 주황인지 회색인지가, 그 달에 산 10년의 승자예요.
+[scenes.8.lines.9.text] 2016년 12월부터 샀다면, 아직 칸이 없어요.
+[scenes.8.data.part] grid
+[scenes.8.data.p.cells] NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.8.data.p.monthLabel] 월
+[scenes.8.data.p.seed] sn1f
+[scenes.8.data.p.steps.0.mode] draw
+[scenes.8.data.p.steps.1.mode] fill
+[scenes.8.data.p.steps.2.mode] find
+[scenes.8.data.p.steps.2.text] 내가 처음 산 달은 몇 번 칸?
+[scenes.8.data.p.big.0.text] 번
+[scenes.8.data.p.big.0.pre] 나스닥100
+[scenes.8.data.p.big.0.count.from] N
+[scenes.8.data.p.big.1.text] 27번
+[scenes.8.data.p.big.1.pre] S&P500
+[scenes.8.data.title] 10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음
+[scenes.8.data.source] FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산
+[scenes.9.lines.0.text] 371번을 줄 세워 딱 중간에 선 경우를 보면요.
+[scenes.9.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.10.lines.0.text] 나스닥100은 1억이 네 배 가까이 됐습니다.
+[scenes.10.lines.1.text] S&P500은 두 배 반이 조금 안 됐고요.
+[scenes.10.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.11.lines.0.text] 가운데 말고 양 끝을 보면 얘기가 달라요.
+[scenes.11.data.license] Pexels 34263260 무료(Just For Music And Film)
+[scenes.11.data.say] 양 끝을 보면
+[scenes.11.data.side] left
+[scenes.12.lines.0.text] 가장 좋았던 시작 달에선, 나스닥100이 스물한 배였어요.
+[scenes.12.lines.1.text] 같은 달 S&P500은 다섯 배에 못 미쳤죠.
+[scenes.12.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.13.lines.0.text] 반대쪽 끝은 어땠을까요.
+[scenes.13.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.14.lines.0.text] 가장 나빴던 달엔, 나스닥100에 넣은 돈이 원금의 절반도 안 남았습니다.
+[scenes.14.lines.1.text] 같은 달 S&P500에 넣었다면 8천만원쯤 남았어요.
+[scenes.14.lines.2.text] 둘 다 원금보다 줄었는데, 덜 줄어든 쪽은 S&P500이었죠.
+[scenes.14.lines.3.text] 그럼 S&P500이 이긴 27번은 어디에 있었을까요.
+[scenes.14.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.15.data.q] S&P500이 이긴 27번
+[scenes.15.data.top] S&P500 이긴 수
+[scenes.15.data.cells.0] 1986-01~1998-10 ?번
+[scenes.15.data.cells.1] 2001-02~2016-11 ?번
+[scenes.15.data.layout] col
+[scenes.15.data.seed] sn1ask3
+[scenes.15.data.n] 3장
+[scenes.15.data.head] S&P500이 이긴 27번
+[scenes.16.lines.0.text] 격자를 다시 보면, 회색 칸이 흩어져 있지 않습니다.
+[scenes.16.lines.1.text] 27번이 한 덩어리로 붙어 있어요.
+[scenes.16.lines.2.text] 2000년을 사이에 두고, 2년 조금 넘게 이어진 달들이에요.
+[scenes.16.lines.3.text] 그 앞에서 시작한 10년 중엔 S&P500이 이긴 때가 한 번도 없었어요.
+[scenes.16.lines.4.text] 그 뒤에서 시작한 190번도 전부 나스닥100이 더 남겼어요.
+[scenes.16.lines.5.text] 한 달 차이로 승자가 갈린 곳도 바로 여기예요.
+[scenes.16.lines.6.text] 2001년 1월에 시작한 쪽은 S&P500이 조금 더 남겼습니다.
+[scenes.16.lines.7.text] 한 달 뒤부터는 나스닥100이 다시 앞섰고요.
+[scenes.16.data.part] grid
+[scenes.16.data.p.cells] NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.16.data.p.monthLabel] 월
+[scenes.16.data.p.seed] sn1s
+[scenes.16.data.p.steps.0.mode] fill
+[scenes.16.data.p.steps.1.mode] only
+[scenes.16.data.p.steps.1.val] S
+[scenes.16.data.p.steps.2.mode] pair
+[scenes.16.data.p.steps.2.pairText.0] 2001년 1월
+[scenes.16.data.p.steps.2.pairText.1] 2월
+[scenes.16.data.p.big.0.text] 27번
+[scenes.16.data.p.big.0.pre] 1998-11 ~ 2001-01
+[scenes.16.data.title] S&P500이 더 남긴 27번
+[scenes.16.data.source] FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산
+[scenes.17.lines.0.text] 이 무렵 시작한 돈은 모두 2000년 골짜기를 지났어요.
+[scenes.17.lines.1.text] 끝난 때는 2000년대 끝 무렵부터 2년 조금 넘는 사이였어요.
+[scenes.17.lines.2.text] 나스닥100은 그 골짜기에서, 고점부터 바닥까지 80% 넘게 빠졌습니다.
+[scenes.17.lines.3.text] S&P500은 같은 때 절반 가까이 빠졌고요.
+[scenes.17.lines.4.text] 나스닥100 고점에 넣은 1억이라면, 바닥에선 2천만원도 안 남았던 거예요.
+[scenes.17.lines.5.text] 이 27번에선 덜 빠진 쪽이 끝에 더 많이 남았습니다.
+[scenes.17.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.18.lines.0.text] 같은 골짜기를 지났어도 1997년에 시작한 쪽은 나스닥100이 더 남겼고요.
+[scenes.18.lines.1.text] 왜 그렇게 갈렸는지까지는 이 지수 숫자가 말해 주지 않아요.
+[scenes.18.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.19.lines.0.text] 다른 영상 댓글에 이런 질문이 있었어요.
+[scenes.19.lines.1.text] 지수가 떨어져 있을 땐 나스닥100, 많이 올랐을 땐 S&P500을 사면 어떠냐고요.
+[scenes.19.data.license] Pexels 5197762 무료(Aleks BM)
+[scenes.19.data.say] 댓글에 있던 질문
+[scenes.19.data.side] left
+[scenes.20.lines.0.text] 산 달에 나스닥100이 그때까지 가장 비쌌던 때만 따로 골랐어요.
+[scenes.20.lines.1.text] 그런 달이 78번 있었습니다.
+[scenes.20.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.21.lines.0.text] 그중에 S&P500이 이긴 건 열 번 중 두 번이 안 됐어요.
+[scenes.21.lines.1.text] 30% 넘게 빠진 뒤 시작했을 땐 쉰 번에 한 번꼴이었고요.
+[scenes.21.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.22.lines.0.text] 거꾸로, 이미 크게 빠진 뒤에 시작했는데도 S&P500이 이긴 때가 있었습니다.
+[scenes.22.lines.1.text] 앞에서 본 2001년 1월이 그중 하나예요.
+[scenes.22.lines.2.text] 그달 나스닥100은 이미 고점에서 40% 넘게 빠져 있었습니다.
+[scenes.22.lines.3.text] 빠진 뒤 시작하면 거의 늘 나스닥100이었지만, 고점에서 시작했다고 S&P500이 이긴 것도 아니었어요.
+[scenes.22.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.23.data.q] 들고 있는 길이
+[scenes.23.data.top] S&P500이 이긴 몫
+[scenes.23.data.cells.0] 5년 ?%
+[scenes.23.data.cells.1] 10년 ?%
+[scenes.23.data.cells.2] 15년 ?%
+[scenes.23.data.seed] sn1ask4
+[scenes.23.data.n] 4장
+[scenes.23.data.head] 들고 있는 길이
+[scenes.24.lines.0.text] 10년이 아니라 더 짧게, 또는 더 길게 들고 있었다면 어땠을까요.
+[scenes.24.data.license] Pexels 7744341 무료(MART PRODUCTION)
+[scenes.24.data.say] 더 짧게, 더 길게
+[scenes.24.data.side] left
+[scenes.25.lines.0.text] 같은 방법으로 더 짧게, 더 길게도 셌습니다.
+[scenes.25.lines.1.text] 막대는 S&P500이 이긴 몫이에요.
+[scenes.25.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.26.lines.0.text] 5년만 들고 있었다면, S&P500이 이긴 때가 열 번에 한 번쯤이었어요.
+[scenes.26.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.27.lines.0.text] 10년에서는 앞에서 본 대로, 열 번에 한 번이 안 됐고요.
+[scenes.27.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.28.lines.0.text] 15년이 되면 스무 번에 한 번도 안 됩니다.
+[scenes.28.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.29.lines.0.text] 20년이면 이긴 건 딱 한 번이에요.
+[scenes.29.lines.1.text] 오래 들고 있을수록, 이 자료에선 S&P500이 이긴 몫이 줄었어요.
+[scenes.29.lines.2.text] 2000년 무렵 골짜기도, 길게 세면 그 뒤에 오른 기간이 함께 들어왔어요.
+[scenes.29.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.30.lines.0.text] 승패 말고, 원금보다 줄어든 때도 따로 셌습니다.
+[scenes.30.lines.1.text] 5년 들고 있을 때는 S&P500 쪽이 원금 아래로 끝난 적이 더 많았어요.
+[scenes.30.lines.2.text] 나스닥100은 53번, S&P500은 그보다 많은 83번이었습니다.
+[scenes.30.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.31.lines.0.text] 대신 줄어든 깊이는 나스닥100이 더 깊었어요.
+[scenes.31.lines.1.text] 가장 나빴던 달에 나스닥100은 3분의 1쯤만 남았는데, 같은 달 S&P500은 그보다 훨씬 많이 남았거든요.
+[scenes.31.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.32.lines.0.text] 10년에서는 둘 다 스물여덟 번으로 같아졌고요.
+[scenes.32.lines.1.text] 다만 줄어든 달은 서로 달랐어요.
+[scenes.32.lines.2.text] 15년이 되면 원금보다 줄어든 건 나스닥100의 한 번뿐이었습니다.
+[scenes.32.lines.3.text] 그것도 원금에서 1% 모자란 정도였어요.
+[scenes.32.lines.4.text] 짧게 들고 있을수록, 어느 쪽이 더 남았느냐보다 원금 아래로 끝났느냐가 더 자주 문제가 됐던 거죠.
+[scenes.32.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.33.data.q] 원화로 세면
+[scenes.33.data.top] 10년 원금보다 줄어든 시작 달 · 달러 → 원화
+[scenes.33.data.cells.0] 나스닥100 28 → ?번
+[scenes.33.data.cells.1] S&P500 28 → ?번
+[scenes.33.data.layout] col
+[scenes.33.data.seed] sn1ask5
+[scenes.33.data.n] 5장
+[scenes.33.data.head] 원화로 세면
+[scenes.34.lines.0.text] 여기까지는 전부 달러로 센 숫자예요.
+[scenes.34.lines.1.text] 그런데 우리는 원화로 사고, 원화로 팝니다.
+[scenes.34.data.license] Pexels 5466779 무료(olia danilevich)
+[scenes.34.data.say] 우리는 원화로 산다
+[scenes.34.data.side] left
+[scenes.35.lines.0.text] 원화로 바꾸면, 달러로 몇 배가 됐는지에 환율이 몇 배가 됐는지를 곱하면 됩니다.
+[scenes.35.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.36.lines.0.text] 최근 10년으로 해 볼게요.
+[scenes.36.lines.1.text] 10년 전 11월 말에 나스닥100에 넣은 돈은, 올해 11월 말 다섯 배 반쯤이 됐어요.
+[scenes.36.lines.2.text] S&P500은 세 배를 조금 넘었고요.
+[scenes.36.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.37.lines.0.text] 그사이 원/달러 환율도 올랐습니다.
+[scenes.37.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.38.lines.0.text] 그래서 원화로 세면 둘 다 7분의 1쯤씩 더 불어났어요.
+[scenes.38.lines.1.text] 둘 다 같은 비율로 늘어서, 순서는 그대로죠.
+[scenes.38.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.39.lines.0.text] 371번 전부를 원화로 다시 세어 봤습니다.
+[scenes.39.lines.1.text] 승자가 바뀐 시작 달은 한 번도 없었어요.
+[scenes.39.lines.2.text] 같은 달에 사서 같은 달에 팔면, 두 지수에 똑같은 환율 숫자가 곱해지니까요.
+[scenes.39.data.part] grid
+[scenes.39.data.p.cells] NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.39.data.p.monthLabel] 월
+[scenes.39.data.p.seed] sn1t
+[scenes.39.data.p.twin.labels.0] 달러
+[scenes.39.data.p.twin.labels.1] 원화
+[scenes.39.data.p.twin.cells] NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.39.data.title] 10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음
+[scenes.39.data.source] FRED NASDAQ100 · DEXKOUS · Yahoo ^GSPC 월말 종가 · 자체 계산
+[scenes.40.lines.0.text] 바뀌는 건 승패가 아니라, 원금보다 줄어든 때예요.
+[scenes.40.lines.1.text] 10년 들고 있다 원금보다 줄어든 때가, 원화로는 나스닥100 29번이었습니다.
+[scenes.40.lines.2.text] S&P500은 48번으로 늘었어요.
+[scenes.40.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.41.lines.0.text] 환율이 높던 때 사서, 환율이 내려간 때 판 10년이 그랬어요.
+[scenes.41.lines.1.text] 1998년 무렵 시작한 돈이 여럿이에요.
+[scenes.41.lines.2.text] 원화로 산 사람에게 환율은 승자를 바꾸진 않았지만, 원금을 되찾느냐는 바꿨던 겁니다.
+[scenes.41.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.42.data.q] 하나만, 아니면 반반
+[scenes.42.data.top] 1억 · 10년 배수 가운데 값
+[scenes.42.data.cells.0] 나스닥100만 ?배
+[scenes.42.data.cells.1] 반반 ?배
+[scenes.42.data.cells.2] S&P500만 ?배
+[scenes.42.data.layout] col
+[scenes.42.data.seed] sn1ask6
+[scenes.42.data.n] 6장
+[scenes.42.data.head] 하나만, 아니면 반반
+[scenes.43.lines.0.text] 댓글에서 가장 많이 보인 질문은 이거였어요.
+[scenes.43.lines.1.text] 둘 중 하나만 들면 되느냐, 반씩 나누면 어떠냐는 질문입니다.
+[scenes.43.data.license] Pexels 8431825 무료(cottonbro studio)
+[scenes.43.data.say] 하나만, 아니면 반반
+[scenes.43.data.side] left
+[scenes.44.lines.0.text] 어느 쪽을 고르라고는 말씀드리지 않을게요.
+[scenes.44.lines.1.text] 지난 371번에서 각각 어땠는지만 보여 드립니다.
+[scenes.44.lines.2.text] 처음에 1억을 반씩 나눠 넣고 그대로 뒀다고 놓고 셌습니다.
+[scenes.44.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.45.lines.0.text] 10년 뒤 결과를 줄 세워 딱 가운데에 선 경우, 반반은 세 배 조금 넘게 불었어요.
+[scenes.45.lines.1.text] 나스닥100만 들었을 때와 S&P500만 들었을 때의 사이입니다.
+[scenes.45.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.46.lines.0.text] 원금보다 줄어든 때는 반반도 스물여덟 번이었어요.
+[scenes.46.lines.1.text] 10년을 들고 있었을 땐 원금 아래로 끝난 횟수가 셋 다 같았습니다.
+[scenes.46.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.47.lines.0.text] 횟수는 같아도 깊이는 달랐어요.
+[scenes.47.lines.1.text] 나스닥100이 가장 나빴던 2000년 2월 시작이면, 반반은 두 지수의 중간이었습니다.
+[scenes.47.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.48.lines.0.text] 하나에 몰아야 복리가 더 크지 않으냐는 질문도 있었어요.
+[scenes.48.lines.1.text] 복리는 몇 개를 담든 배수가 곱해지는 거라, 하나에 몰았다고 저절로 커지지는 않아요.
+[scenes.48.lines.2.text] 반반은 가장 나쁜 쪽 끝에 서지 않는 대신, 가장 좋은 쪽 끝에도 서지 않습니다.
+[scenes.48.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.49.lines.0.text] 그래서 이 숫자들을 볼 때 먼저 정할 건, 이 돈을 몇 년 뒤에 쓰느냐예요.
+[scenes.49.lines.1.text] 5년 안에 쓸 돈이라면, 5년에선 원금 아래로 끝난 때가 10년보다 잦았다는 것도 같이 보세요.
+[scenes.49.lines.2.text] 오래 둘 돈이라도, 이 숫자들은 지난 40년 한 번의 역사에서 나온 거예요.
+[scenes.49.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.50.data.q] 함정
+[scenes.50.data.cells.0] 지수 ≠ 내 계좌
+[scenes.50.data.cells.1] 가운데 값도 한 칸일 뿐
+[scenes.50.data.cells.2] 아직 10년이 안 됨
+[scenes.50.data.layout] col
+[scenes.50.data.seed] sn1ask7
+[scenes.50.data.n] 7장
+[scenes.50.data.head] 함정
+[scenes.51.lines.0.text] 이 숫자들을 볼 때 걸리기 쉬운 곳이 세 군데 있어요.
+[scenes.51.data.license] Pexels 5466763 무료(olia danilevich)
+[scenes.51.data.say] 걸리기 쉬운 세 곳
+[scenes.51.data.side] left
+[scenes.52.lines.0.text] 먼저, 오늘 숫자는 배당을 뺀 지수 값입니다.
+[scenes.52.lines.1.text] 배당을 넣으면 차이가 달라질 수 있어요.
+[scenes.52.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.53.lines.0.text] 그래서 배당을 다시 넣어 굴린 값으로도 셌습니다.
+[scenes.53.lines.1.text] 두 지수를 따라가는 ETF 값으로요.
+[scenes.53.lines.2.text] 나스닥100 쪽 ETF 자료가 1999년 4월부터라, 그 뒤에 시작한 달만 셀 수 있었어요.
+[scenes.53.lines.3.text] 그래서 이번엔 시작 달이 212번으로 줄었습니다.
+[scenes.53.lines.4.text] ETF 값으로 10년을 다시 셌더니, 승자가 달라진 건 한 번이었습니다.
+[scenes.53.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.54.lines.0.text] 국내 증권사에서 파는 ETF로 샀다면, 해마다 떼는 수수료가 또 붙어요.
+[scenes.54.lines.1.text] 세금과 환전 수수료도 빼지 않은 숫자예요.
+[scenes.54.lines.2.text] 환헤지 상품이라면 5장의 환율 셈도 맞지 않습니다.
+[scenes.54.lines.3.text] 그리고 오늘 숫자는 전부 한 번에 넣고 그대로 둔 경우예요.
+[scenes.54.lines.4.text] 매달 나눠 넣은 경우는 이번에 세지 않았어요.
+[scenes.54.lines.5.text] 그래서 내 돈이 몇 배가 됐는지는 증권 앱의 내 수익률로 따로 봐야 해요.
+[scenes.54.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.55.lines.0.text] 또 하나, 평균이나 가운데 값 하나만 보면 이런 덩어리가 안 보입니다.
+[scenes.55.lines.1.text] 같은 10년인데도 시작 달 하나 차이로 승자가 바뀌었죠.
+[scenes.55.lines.2.text] 숫자 하나는 371칸을 한 칸으로 뭉갠 셈이에요.
+[scenes.55.data.part] grid
+[scenes.55.data.p.cells] NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.55.data.p.monthLabel] 월
+[scenes.55.data.p.seed] sn1b
+[scenes.55.data.p.sorted.win] SSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.55.data.p.sorted.ends.0] 0.43배
+[scenes.55.data.p.sorted.ends.1] 21.06배
+[scenes.55.data.p.sorted.midText] 3.78배
+[scenes.55.data.p.sorted.note] 가운데 값도 한 칸일 뿐
+[scenes.55.data.p.sorted.base] 원금
+[scenes.55.data.title] 줄 세운 371개 배수 막대 · 나스닥100 · 짙은 회색 = S&P500 더 남음
+[scenes.55.data.source] FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산
+[scenes.56.lines.0.text] 마지막으로, 그 뒤 190번 연속 나스닥100이었다는 건 지난 이야기예요.
+[scenes.56.lines.1.text] 그런 덩어리가 또 올지, 온다면 언제일지는 이 자료가 말해 주지 않습니다.
+[scenes.56.lines.2.text] 최근 10년 안에 시작한 몫은 아직 끝나지도 않았고요.
+[scenes.56.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.57.lines.0.text] 아무 달에나 넣고 10년 묻어 뒀을 때, S&P500이 나스닥100보다 더 남긴 시작 달은 27번이었어요.
+[scenes.57.lines.1.text] 원화로 세도 승자는 안 바뀌었고, 원금을 되찾느냐만 바뀌었습니다.
+[scenes.57.lines.2.text] 여기 나온 숫자는 지난 자료를 센 비교 자료이고, 사고팔라는 권유가 아닙니다.
+[scenes.57.lines.3.text] 처음 미국 지수를 산 달과, 이 돈을 몇 년 뒤에 쓸지 댓글로 남겨 주세요.
+[scenes.57.data.license] 파이어맵 자체 제작 판(출처는 판 안)
+[scenes.58.data.license] Pexels 8890683 무료(Yaroslav Shuraev)
+[scenes.58.data.side] left
+[scenes.59.lines.0.text] 언제 샀는지는 지나고 나서야 보이지만, 이 돈을 언제 쓸지는 지금 적어 둘 수 있습니다.
+[scenes.59.lines.1.text] 토요일 오전 11시 반에는 배당 이야기입니다. 그때 뵙겠습니다.
+[scenes.59.data.license] Pexels 8890683 무료(Yaroslav Shuraev)
+[strip.chapters.0.name] 두 지수
+[strip.chapters.1.name] 371번 전부
+[strip.chapters.2.name] S&P500이 이긴 27번
+[strip.chapters.3.name] 들고 있는 길이
+[strip.chapters.4.name] 원화로 세면
+[strip.chapters.5.name] 하나만, 아니면 반반
+[strip.chapters.6.name] 함정
+[strip.chapters.7.name] 정리
+[strip.side] right
+
+## 화면 코드: video/src/SN1.tsx
+[SN1.tsx] 달러로
+[SN1.tsx] 1달러 값
+[SN1.tsx] 원화로
+[SN1.tsx] live: license 칸 비었음
+[SN1.tsx] live: say에 숫자 금지
+[SN1.tsx] 파이어맵
+[SN1.tsx] 파이어맵
+[SN1.tsx] 파이어맵
+[SN1.tsx] pic: license 칸 비었음
+[SN1.tsx] 파이어맵
+[SN1.tsx] PD 글꼴
+
+## 화면 코드: video/src/parts/human.tsx
+
+## 화면 코드: video/src/parts/fm.tsx
+[fm.tsx] ${e}억 ${r.toLocaleString()}만원
+[fm.tsx] ${e}억원
+[fm.tsx] ${r.toLocaleString()}만원
+[fm.tsx] 1년 뒤 남은 돈
+[fm.tsx] 원금
+[fm.tsx] 떨어진 해
+[fm.tsx] 세금·건보료
+[fm.tsx] 월 100만원 원금
+[fm.tsx] 파이어맵
+[fm.tsx] 파이어맵
+
+## 화면 코드: video/src/parts/t1kit.tsx

@@ -307,6 +307,7 @@ def valley9812(im):
     X = lambda m: x0 + (x1 - x0) * idx[m] / (len(ms) - 1)
     pkN, trN, pkS, trS = (2000, 3), (2002, 9), (2000, 8), (2002, 9)
     Y = lambda v: y1 - (y1 - y0) * v / 1.05          # 각 지수 제 고점 = 1(위 끝), 세로 0부터
+    d.rectangle((X(pkN), y0 - 20, X(trN), y1), fill=(236, 230, 220))  # 12/7 PD: 2000~2002 골짜기만 칠함 — 2009 S&P500 더 낮은 바닥과 헷갈리지 않게(새 심사관 지적)
     for ser, pk, c, w in ((SP, pkS, DG, 7), (NX, pkN, OR, 8)):
         d.line([(X(m), Y(ser[m] / ser[pk])) for m in ms], fill=c, width=w, joint='curve')
     for ser, pk, tr, c in ((NX, pkN, trN, OR), (SP, pkS, trS, DG)):
@@ -320,7 +321,7 @@ def valley9812(im):
         f = 1 - ser[tr] / ser[pk]
         hatch_bar(im, (x - 80, top, x + 80, top + depth * f), c, seed=41 if c == OR else 43, step=12, width=5); d = ImageDraw.Draw(im)
         T(d, (x, top - 60), name, 52, c, F_X); T(d, (x, top + depth * f + 70), lab, 100, c, F_X)
-    d.line([(1230, top), (1770, top)], fill=GREY, width=4); T(d, (1500, top - 130), '고점에서 바닥까지', 44, INK, F_B)
+    d.line([(1230, top), (1770, top)], fill=GREY, width=4); T(d, (1500, top - 130), '2000년 고점 → 2002년 9월', 44, INK, F_B)
     S('고점부터 바닥까지')
     source(d, S('월말 종가 기준 · 나스닥100 2000-03 4,397.84 → 2002-09 832.52(−81.1%) · S&P500 2000-08 1,517.68 → 2002-09 815.28(−46.3%)') + ' · 왼쪽 선은 각 지수 고점 = 위 끝')
 
@@ -400,7 +401,8 @@ def hold_20(im): hold(im, 4)
 
 def ltable(im, title, rows, hi, colw=(560, 1060, 1460), ys=None, size=96):
     d = ImageDraw.Draw(im); ttl(d, title, 105)
-    T(d, (colw[1], 280), '나스닥100', 60, OR, F_X); T(d, (colw[2], 280), 'S&P500', 60, DG, F_X)
+    hc = INK if any(j == 1 for _, j in hi) else OR  # 12/7 PD: 주황 칸이 S&P500 열에 있으면 머리글 주황을 빼서 '나스닥 숫자'로 안 읽히게(새 심사관)
+    T(d, (colw[1], 280), '나스닥100', 60, hc, F_X); T(d, (colw[2], 280), 'S&P500', 60, DG, F_X)
     d.line([(260, 335), (1680, 335)], fill=LINE, width=3)
     ys = ys or [430 + i * 140 for i in range(len(rows))]
     for (lab, a, b), y in zip(rows, ys):
@@ -534,7 +536,7 @@ def fx_flip(im):
     for m in (1, 6, 12): T(d, (x0 + (m - 0.5) * cw, y0 - 30), f'{m}월', 32, GREY, F_B)
     assert all((1997, 1) <= m <= (2002, 12) for m in FLIP), FLIP
     ya = y0 + len(yrs) * ch + 60
-    TF(d, (W // 2, ya), S('1997-12 ~ 1998-09 시작 9개') + ' · ' + S('2001-02 ~ 2001-04 시작 3개'), 54, INK, F_X)
+    TF(d, (W // 2, ya), S('그중 1997-12 ~ 1998-09 시작 9개') + ' · ' + S('2001-02 ~ 2001-04 시작 3개 등'), 54, INK, F_X)  # 12/7 PD: 대본 자막 '그중 … 등' 그대로(9+3≠20 오독, editor 지적)
     source(d, SRC_IX + ' · 원화 = DEXKOUS 월말 환율 · 주황 칸 = 원금 위·아래가 달러와 원화에서 갈린 10년 시작 달')
 
 

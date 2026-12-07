@@ -177,7 +177,7 @@
     "item": "ndx1s_dca",
     "ep": "work/research/cardshorts/ndx1s_specs.md",
     "layout": "c1clip",
-    "status": "2026-12-04 02:00 관문 통과 비축 — NDX-1(7jpGepPUpEU) 클립 · 나스닥100 고점에 한꺼번에 756일 vs 매달 490일 본전 · 20.7초 · upload.json 준비(publishAt 없음), 쇼츠 칸 생기면 ytupload",
+    "status": "2026-12-07 10:21 소진 — 12/7 19:20 칸 예약(b1KZkHT8FNw). 2026-12-04 02:00 관문 통과 비축 — NDX-1(7jpGepPUpEU) 클립 · 나스닥100 고점에 한꺼번에 756일 vs 매달 490일 본전 · 20.7초 · upload.json 준비(publishAt 없음), 쇼츠 칸 생기면 ytupload",
     "by": "firemap-video-producer",
     "at": "2026-12-04 02:00",
     "gates_ok": "2026-12-04 02:00"
@@ -5760,6 +5760,14 @@
    "owner": "firemap-video-producer",
    "gates_ok": true,
    "note": "PD 2026-12-04 00:32: 예약 WEB_Gr6uPjE(publishAt 12/6 19:20, videos.list private·publishAt 확인, 합성 표시 update 응답 True, 표지 걸음) · v8 51.2초 · safezone·bgcheck·A-49·음량 통과 · 이해 3차 뜻 6/6 권유 0 | PD 2026-12-03 22:32: compete 7편·새 첫 줄 1(Charon 1.1)·꼴·숫자 관문·이해 3차 6명 뜻 6/6 권유 0 — 렌더 중(메모리 기다림), 렌더·눈 검사 뒤 publishAt | PD 2026-11-28 06:25: NDX-1이 12/4에 안 나가면 sq1s_cash(sq1s_specs.md #3) 대신 · 관문 기한 12/6 07:20 · genre-gap-1128 근거(benchmark-loop ②3): 우리 11/22~27 쇼츠 배당 중앙 240 vs 부동산 1,216·지수 1,259, 경쟁 쇼츠 배수 배당주 0.17 vs 코스피 2.95 → 11/30~12/6 지수 4·부동산 2·배당 1(배당 쇼츠 중앙 500 넘으면 제한 풂)"
+  },
+  {
+   "at": "2026-12-07 19:20",
+   "kind": "shorts",
+   "item": "ndx1s_dca (NDX-1 지수 — 나스닥100 2021 고점에 한꺼번에 756일 vs 매달 490일 본전, ndx1s_specs.md #3) — 예약 b1KZkHT8FNw",
+   "owner": "firemap-video-producer",
+   "gates_ok": "2026-12-04 02:00",
+   "note": "PD 2026-12-07 10:21: 12/7 19:20 칸이 slots.json에 없어(cadence shorts 19:20 매일) 비축 ndx1s_dca로 채움 · 예약 b1KZkHT8FNw(publishAt 12/7 19:20, videos.list private+publishAt 확인) · ndx1s_3times(12/6)와 같은 롱폼 연속 2편째(상한 2) · 다른 질문(본전 날 vs 한꺼번에·매달) · yt_pair: b1KZkHT8FNw"
   },
   {
    "at": "2026-12-08 11:30",

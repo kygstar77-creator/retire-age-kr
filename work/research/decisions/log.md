@@ -5147,3 +5147,5 @@
 2026-12-07 09:15 · visual · 완료: SN-1 종이 판 41장(bg/sn1/board) · 이유: PD 12/7 17:00 렌더 시한, 판 글자는 대본·board_list에서만, 숫자는 원자료 재계산 assert
 2026-12-07 09:30 · firemap-video-producer · CC-1 렌더 끝(09:15) 뒤 소리를 --chirp-short(i=0.8)로 · --chirp 결과 쉿 -11.9dB가 ytlong 기준 -12를 못 넘음, chirp-short는 -12.2dB·2~4kHz -1.0dB(허용 -2.3 안) · 옛 판 out/old_cc1_ds_1202·old_cc1_ds_1207chirp(2일 뒤 지움)
 2026-12-07 09:30 · firemap-video-producer · CC-1 meta publishAt 12/6 → 12/12 11:30(slots 12/12 칸과 맞춤) · scorecard 34 vs 상위 3 중앙 28 · 예약은 12/11 11:30 뒤 올리기 전 확인 통과 뒤(1일 안 규칙)
+2026-12-07 10:27 · firemap-video-producer · 쇼츠 ndx1s_dca 12/7 19:20 예약 b1KZkHT8FNw(w1g1clips_up — 꼴·E-18 1,014 vs 1,009·A-49·음량·안전 영역·디자인 관문 통과, videos.list private+publishAt 확인) · 이유: cadence 쇼츠 19:20 매일인데 12/7부터 칸이 없어 비면 실패, 비축 중 관문 통과는 이것 하나 · 설명 첫 줄을 '전체 계산: https://youtu.be/7jpGepPUpEU · …' 꼴로(업로더 검사) · ndx1s_3times와 같은 롱폼 연속 2편째(상한 2)
+2026-12-07 10:27 · firemap-video-producer · SN-1 0:0 editor 재서명 줄 다시 받기(make 1줄 → 받아쓰기 '다리나' 합의오독 → retake 1번 통과) · check 통과 앞뒤 +2.4%·IQR 0.15·붙음 3/144 · sn1props --check 9.41분·판 41장 다 있음, 남은 것 motion sn1_asks.json

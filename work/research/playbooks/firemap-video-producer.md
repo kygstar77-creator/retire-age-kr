@@ -430,3 +430,4 @@
 - 12/7 PD MD-1: **lfrender render는 remotion이 실패해도 종료코드 0** — 렌더 뒤 out/*.mp4 시각과 로그 'Encoded N/N'을 꼭 본다. 1차 재렌더가 3772프레임에서 public/human/paper_crumple.jpg 404(파일은 있음, 개발 서버 과부하)로 취소됐고 --concurrency=3으로 끝까지 감(약 1시간 25분). loudnorm.py는 '<mp4> --fix' 순서(반대면 ValueError).
 - 12/7 PD CC-1: 렌더는 처음부터 `lfrender render <ep> --concurrency=3 --timeout=120000`로 건다 — 기본 인자로 걸었다가 교본 끝 줄(MD-1 delayRender 타임아웃)을 보고 1분 만에 다시 걸었다. 렌더 전에 교본 tail 3줄부터 본다
 - 12/7 PD CC-1: 렌더 43프레임에서 'No frame found at position N'(실사 mp4)으로 죽어도 파일부터 의심하지 않는다 — remotion ffprobe로 프레임 수 정상 확인 뒤 같은 인자로 다시 돌리면 끝까지 감(약 1시간 40분, 516초 편). · Chirp 편 deess --chirp가 -11.9dB로 기준에 0.1dB 모자라면 --chirp-short(i=0.8)를 전체 편에 써도 2~4kHz -1.0dB라 허용 안
+- 2026-12-07 쇼츠 칸이 slots.json에 없으면(cadence에만 있음) 비축 관문 통과분으로 PD가 칸을 만들어 채운다 — 12/4엔 '편성 몫'이라 미뤄 12/7 칸이 빌 뻔함 · w1g1clips_up은 설명 첫 줄이 정확히 '전체 계산: https://youtu.be/<롱폼>'으로 시작해야 올림(괄호 넣으면 막힘)

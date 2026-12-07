@@ -1,0 +1,77 @@
+{
+ "sources": "photo/sources.json",
+ "items": [
+  {
+   "file": "bd1_a.png",
+   "photo": "bundang_central_park_wm.jpg",
+   "top": "분당 재건축 단지 · 국토부 실거래",
+   "big": [
+    "선도지구 된 곳 안 된 곳",
+    "어느 쪽이 더 올랐나"
+   ],
+   "chars": 17,
+   "gamma": 1.0,
+   "luma": 116.0
+  },
+  {
+   "file": "bd1_b.png",
+   "photo": "bundang_central_park_wm.jpg",
+   "top": "분당 재건축 단지 · 국토부 실거래",
+   "big": [
+    "선도지구 뽑힌 곳·안 뽑힌 곳",
+    "어느 쪽이 더 올랐나"
+   ],
+   "chars": 19,
+   "gamma": 1.0,
+   "luma": 115.0
+  },
+  {
+   "file": "bd1_c.png",
+   "photo": "bundang_central_park_wm.jpg",
+   "top": "분당 재건축 단지 · 국토부 실거래",
+   "big": [
+    "선도지구 뽑힌 곳·안 뽑힌 곳",
+    "어느 쪽이 더 올랐나"
+   ],
+   "chars": 19,
+   "gamma": 1.0,
+   "luma": 127.0
+  },
+  {
+   "file": "bd1_d.png",
+   "photo": "scp_pond9.jpg",
+   "top": "분당 재건축 단지 · 국토부 실거래",
+   "big": [
+    "선도지구 뽑힌 곳·안 뽑힌 곳",
+    "어느 쪽이 더 올랐나"
+   ],
+   "chars": 19,
+   "gamma": 1.0,
+   "luma": 96.0
+  },
+  {
+   "file": "bd1_e.png",
+   "photo": "scp_pond14.jpg",
+   "top": "분당 재건축 단지 · 국토부 실거래",
+   "big": [
+    "선도지구 뽑힌 곳·안 뽑힌 곳",
+    "어느 쪽이 더 올랐나"
+   ],
+   "chars": 19,
+   "gamma": 1.0,
+   "luma": 102.0
+  },
+  {
+   "file": "bd1_f.png",
+   "photo": "scp_pond9.jpg",
+   "top": "분당 재건축 단지 · 국토부 실거래",
+   "big": [
+    "선도지구 된 곳 안 된 곳",
+    "어느 쪽이 더 올랐나"
+   ],
+   "chars": 17,
+   "gamma": 1.0,
+   "luma": 97.0
+  }
+ ]
+}

@@ -116,6 +116,8 @@ def gate(ep):
     new_ = (m.get('publishAt') or '9') >= research_gate.RENEW_FROM   # 기준 리뉴얼 10/19(A-01·A-02·A-04·A-10·A-12·A-14·A-23) — 10/23 공개분부터(소급 없음)
     bad += research_gate.research_check(os.path.join(ep, 'research.md'), strict=new_)
     bad += research_gate.prepublish_check(os.path.join(ep, 'research.md'), strict=new_)   # 10/19 사장님 '한 편 한 편 올리기 전에 자료조사 새로 — 최신성' (모든 편, 지금부터)
+    if (m.get('publishAt') or '9') >= research_gate.GROUP_FROM:   # 12/8 lessons 12/7 — 공식 묶음 분류는 지번 대조 표
+        bad += research_gate.group_check(os.path.join(ep, 'research.md'))
     if (m.get('publishAt') or '9') >= research_gate.TOC_FROM:   # 10/19 사장님 '아무거나 넣어서 이상하게 만들지 못하게' — 목차 맞대기
         bad += research_gate.toc_check(ep, [c[1] for c in m.get('chapters') or []])
     if (m.get('publishAt') or '9') >= research_gate.SHOT_FROM:   # 10/19 사장님 — 장면은 경쟁 장면을 따라 구상하고 도구로 만든 것만

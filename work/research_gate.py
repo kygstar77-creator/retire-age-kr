@@ -72,6 +72,36 @@ def research_check(path, strict=False):
     if not re.findall(r'(20\d\d-\d\d-\d\d)', t): bad.append('research.md 확인 날짜 없음')
     return bad
 
+# 12/8 youtube-loop(lessons 12/7 두 건): BD-1 선도지구 1차 분류를 단지 '이름 글자'로 맞춰 두 번 틀렸다 —
+#   '청구2'를 못 찾아 3곳을 빼먹고(17시 레드팀), '장안타운' 글자만 보고 다른 단지(분당동 66)를 넣었다(21시 지번 대조).
+#   그래서 공식 지정·선정 묶음(선도지구·정비구역 등)으로 단지를 나누는 편은 '# 묶음 대조' 표가 있어야 나간다.
+#   표 줄마다: 실거래 이름 · 지번(○○동 123) · 판정(지정 있음/지정 없음/표본 밖/고시 전) · 출처(주소나 원문 칸 S번호).
+#   근거: lessons.md 2026-12-07 youtube-loop 두 줄 · ep/BD-1/research.md 바로잡음(12/7 17시·21시) · 지번 조회 = 토지이음 토지이용계획(1차).
+GROUP_FROM = '2026-12-09'   # publishAt 이 날 이상(MD-1 12/8은 이미 예약 — 소급 없음)
+GROUP_TRIG = r'선도지구|특별정비구역|정비구역 지정|지정 고시|재건축 구역|재개발 구역|선정 단지|신속통합기획'
+GROUP_VERD = r'지정 있음|지정 없음|표본 밖|고시 전|일치|불일치'
+LOT_RE = r'[가-힣]+[동리가]\s*\d+(?:-\d+)?'
+
+def group_check(path):
+    """공식 묶음 분류(선도지구·정비구역 등)를 쓰는 research.md면 '# 묶음 대조' 표를 본다. 안 쓰면 []."""
+    import os, re
+    if not os.path.exists(path): return []
+    t = open(path, encoding='utf-8').read()
+    if not re.search(GROUP_TRIG, t): return []
+    sec = _sec(t, '묶음 대조')
+    if sec is None:
+        return ["'# 묶음 대조' 칸 없음 — 공식 묶음(선도지구·정비구역 등)으로 나눈 단지마다 | 실거래 이름 | 지번 | 판정 | 출처 | (이름 글자 맞춤만으로는 12/7 두 번 틀림)"]
+    lab = set(re.findall(r'\b(S\d{1,2})\b', _sec(t, '원문') or ''))
+    rows = _table_rows(sec); bad = []
+    if not rows: return ["'# 묶음 대조' 표 줄 없음"]
+    for r in rows:
+        why = []
+        if not re.search(LOT_RE, r): why.append('지번')
+        if not re.search(GROUP_VERD, r): why.append('판정')
+        if not (re.search(URL_RE, r) or (set(re.findall(r'\b(S\d{1,2})\b', r)) & lab)): why.append('출처')
+        if why: bad.append(r.strip('| ')[:24] + '(' + '·'.join(why) + ')')
+    return [f'묶음 대조 줄 {len(bad)}개 모자람: ' + ' / '.join(bad[:4])] if bad else []
+
 # 10/19 사장님 "이 단계를 넣어. 아무거나 넣어서 이상하게 만들지 못하게 해" — 대본 목차는 경쟁 상위 10편 이상(A-05, 처음 8편)과 맞댄 근거가 있어야 녹음·업로드된다.
 # ep/<편>/toc_compare.md 꼴(제목 줄 이름 그대로):
 #   # 경쟁 목차      — 같은 주제 상위 영상 10편 이상 + "포화:" 줄(A-05), 줄마다 유튜브 주소·조회·확인 날짜·그 영상의 장 목록

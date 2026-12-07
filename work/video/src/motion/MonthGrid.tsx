@@ -22,7 +22,7 @@ export type MonthGridProps = {
   // 12/7 SN-1 5장 two_grids: 격자 두 장 나란히(왼쪽 지금 칸 그대로, 오른쪽은 twin.cells로 새로 칠해짐). 이름 두 개는 위 큰 글.
   twin?: {labels: [string, string]; cells: string; at: number; dur?: number};
   // 12/7 SN-1 7장 trap2: 시작 달 칸을 배수 막대로 줄 세움(작은 → 큰), 가운데 하나만 주황 + 값·말. vals는 이미 정렬된 배수, 막대 높이는 로그.
-  sorted?: {vals: number[]; mid: number; midText: string; note: string; base: string; atMid: number; atNote: number};
+  sorted?: {vals: number[]; win?: string; mid: number; midText: string; note: string; base: string; atMid: number; atNote: number; ends?: [string, string]};   // win: 막대마다 'S'면 짙은 회색(뒤 지수가 더 남음)
 };
 
 const io = Easing.inOut(Easing.cubic), out = Easing.out(Easing.cubic);
@@ -37,17 +37,18 @@ export const MonthGrid: React.FC<MonthGridProps> = (p) => {
     const yOne = y1(1); const grow = g(f, 6, 70, io); const dim = g(f, aM, 16, io); const nt = g(f, aN, 14);
     const mx = L + so.mid * w + w / 2, my = y1(so.vals[so.mid]);
     // U5: 처음 1.00→1.03, 가운데 막대가 켜지면 그 막대 쪽으로 1.12까지 다가감
-    const zoom = interpolate(f, [0, (B[B.length - 1] ?? 0) + 160], [1, 1.03], CL) + 0.09 * g(f, aM + 10, 90, io);
+    const zoom = interpolate(f, [0, (B[B.length - 1] ?? 0) + 160], [1, 1.03], CL) + 0.12 * g(f, aM, 120, io);
     return <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: `${mx}px ${base - 120}px`}}>
       <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}>
         {so.vals.map((v, k) => { const on = g(f, 6 + (k / n) * 70, 8); const y = base - (base - y1(v)) * on; const isM = k === so.mid;
-          return <rect key={k} x={L + k * w + 0.5} y={y} width={Math.max(1, w - 1)} height={base - y} fill={isM ? T.accent : T.ink2} opacity={isM ? 1 : 0.85 * (1 - 0.55 * dim)} />; })}
+          return <rect key={k} x={L + k * w + 0.5} y={y} width={Math.max(1, w - 1)} height={base - y} fill={isM ? T.accent : so.win?.[k] === 'S' ? T.ink : T.ink3} opacity={isM ? 1 : (so.win?.[k] === 'S' ? 0.9 : 0.75) * (1 - 0.45 * dim)} />; })}
         <line x1={L - 10} x2={R + 10} y1={base} y2={base} stroke={T.ink} strokeWidth={3} />
         <line x1={L - 10} x2={R + 10} y1={yOne} y2={yOne} stroke={T.ink} strokeWidth={2} strokeDasharray="10 8" opacity={0.7 * grow} />
         {dim > 0 ? <path d={`M${mx} ${my - 14}L${mx} ${my - 14 - 170 * dim}`} stroke={T.accent} strokeWidth={6} strokeLinecap="round" /> : null}
       </svg>
       <div style={{position: 'absolute', ...F, left: L - 160, top: yOne - 20, width: 140, textAlign: 'right', fontWeight: 700, fontSize: 30, color: T.ink2, opacity: grow}}>{so.base}</div>
       <div style={{position: 'absolute', ...F, left: mx + 24, top: my - 14 - 170 - 70, width: 600, fontWeight: 800, fontSize: 96, color: T.accent, letterSpacing: -3, opacity: dim, transform: `scale(${0.9 + 0.1 * dim})`, transformOrigin: '0% 50%'}}>{so.midText}</div>
+      {so.ends ? so.ends.map((t, i) => <div key={'e' + i} style={{position: 'absolute', ...F, left: i ? R - 260 : L - 20, top: i ? y1(so.vals[n - 1]) - 62 : yOne - 96, width: 280, textAlign: i ? 'right' : 'left', fontWeight: 800, fontSize: 44, color: T.ink, opacity: grow}}>{t}</div>) : null}
       <div style={{position: 'absolute', ...F, left: L, top: 330, width: 760, fontWeight: 800, fontSize: 60, color: T.ink, letterSpacing: -2, opacity: nt, wordBreak: 'keep-all'}}>{so.note}</div>
     </div>;
   }
@@ -57,7 +58,7 @@ export const MonthGrid: React.FC<MonthGridProps> = (p) => {
     const half = (i: 0 | 1) => {
       const o = i === 0 ? 1 : g(f, a, 16);
       const sub: MonthGridProps = i === 0 ? {...p, twin: undefined, big: [], blank: true, steps: [{at: -1, mode: 'draw', dur: 1}, {at: -1, mode: 'fill', dur: 1}]}
-        : {...p, twin: undefined, big: [], seed: p.seed + 'R', cells: tw.cells, blank: true, steps: [{at: tw.at, mode: 'draw', dur: 40}, {at: tw.at + 0.3, mode: 'fill', dur: tw.dur ?? 110}]};
+        : {...p, twin: undefined, big: [], seed: p.seed + 'R', cells: tw.cells, blank: true, steps: [{at: tw.at, mode: 'draw', dur: 20}, {at: tw.at + 0.1, mode: 'fill', dur: tw.dur ?? 110}]};
       return <div key={i} style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateX(${i ? 470 : -470}px) translateY(40px) scale(${sc})`, transformOrigin: '50% 50%', opacity: o}}>
         <MonthGrid {...sub} />
       </div>;

@@ -43,7 +43,8 @@ assert "왼쪽 '달러', 오른쪽 '원화' · 칸 색이 똑같음" in S and '[
 for t in ('371번 전부를 원화로 다시 세어 봤습니다.', '승자가 바뀐 시작 달은 한 번도 없었어요.'): assert t in SAY, t
 
 
-srt = sorted(round(r[1], 4) for r in rows)
+so_ = sorted(rows, key=lambda r: r[1]); srt = [round(r[1], 4) for r in so_]; win = ''.join('S' if r[2] > r[1] else 'N' for r in so_)
+assert win.count('S') == 27 and f'{srt[0]:.2f}' == '0.43' and f'{srt[-1]:.2f}' == '21.06' and '0.43배' in S and '21.06배' in S
 assert len(srt) == 371 and f'{srt[185]:.2f}' == '3.78' and '배수 가운데 나스닥100 3.78' in C
 assert "줄 세운 371개 배수 막대 · 가운데 막대 하나만 주황 '가운데 값도 한 칸일 뿐'" in S and '[자막: 10년 배수 가운데 값 · 나스닥100 3.78배' in S and '원금' in S
 
@@ -69,10 +70,10 @@ uses = {
                big=[dict(at=1, text='27번', pre='1998-11 ~ 2001-01', gray=True)])),
   # 5장(12/7): 격자 두 장 '달러'·'원화' — 원화 칸은 calc.py res[10]의 원화 배수(r[3]·r[4])로 새로 칠함, 달러 칸과 같음을 assert(뒤집힘 0)
   'two_grids': ('10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음', ln('371번 전부를 원화로', 3),
-          dict(seed='sn1t', twin=dict(labels=['달러', '원화'], cells=krw, at=0.5, dur=110))),
+          dict(seed='sn1t', twin=dict(labels=['달러', '원화'], cells=krw, at=0.15, dur=60))),
   # 7장 trap2(12/7): 나스닥100 10년 배수 371개를 줄 세움, 가운데(186번째) 3.78배만 주황
-  'trap2': ('10년 배수 가운데 값 · 나스닥100', ln('또 하나, 평균이나', 3),
-          dict(seed='sn1b', sorted=dict(vals=srt, mid=185, midText='3.78배', note='가운데 값도 한 칸일 뿐', base='원금', atMid=0, atNote=2))),
+  'trap2': ('줄 세운 371개 배수 막대 · 나스닥100 · 짙은 회색 = S&P500 더 남음', ln('또 하나, 평균이나', 3),
+          dict(seed='sn1b', sorted=dict(vals=srt, win=win, ends=['0.43배', '21.06배'], mid=185, midText='3.78배', note='가운데 값도 한 칸일 뿐', base='원금', atMid=0, atNote=2))),
 }
 # count.from_ → from(파이썬 예약어 피함)
 for u in uses.values():

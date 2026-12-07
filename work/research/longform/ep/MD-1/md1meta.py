@@ -22,7 +22,7 @@ assert '단지 가운데 변화 +17.8% · 오른 곳 14 / 14 · 최대 10 · 최
 assert re.search(r'^10\|.*\|\+36\.9%$', CO, re.M) and re.search(r'^5\|.*\|\+3\.8%$', CO, re.M)
 assert len(re.findall(r'^\d+\|조합설립인가\|', CO, re.M)) == 13
 
-TITLES = ['목동 재건축 단지, 거래는 절반 가까이 줄었는데 값은 어떻게 됐을까? 14개 단지 1년 실거래']
+TITLES = ['목동 재건축 단지, 거래는 절반 가까이 줄었는데 값은 어떻게 됐을까? 14개 단지 1년 실거래', '목동 재건축, 조합 설립이 늦은 단지는 덜 올랐을까? 14개 단지 실거래로 다 세 봤다']   # 2위: copywriter 12/7 07:54 (copy/md1/titles.md #2, 공개 뒤 교체 대비)
 THUMB = os.path.join(ROOT, 'work', 'research', 'visual', 'MD-1-thumb', 'md1_d3b_t136.png')
 THUMB_TOP, THUMB_TEXT = '1단지~14단지 국토부 실거래', '거래 줄어든 목동 재건축 / 값은 내렸을까?'
 THUMB_PILL = '1년 새 거래 805→415건'   # 12/7 PD: 그림 lines.json pill과 맞춤(ytlong 썸네일 글자 대조)

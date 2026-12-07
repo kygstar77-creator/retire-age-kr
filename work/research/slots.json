@@ -5779,6 +5779,14 @@
    "note": "youtube-loop 2026-12-04 04:4x: G-1203에서 MD-1로 바꿈 — G-1203은 gen/state/run.json 12/3 20:21 '대본 관문 5번 고쳐도 실패 — 이 편은 멈춤'(대본 52줄·이해 시험·5문항·첫 60초 없음, 12/3 밤 유튜브 옛 방식 복귀로 기계 롱폼 회차 없음) · MD-1은 심사 7.13 통과·editor 서명 12/3 07:07(해시 일치)·이해 시험 있음, 녹음·렌더·shot_plan 파일은 PD · 관문 기한 12/7 11:30 | 옛 줄: gen/lfpack.slot 2026-12-03 18:01: 옛 칸 규칙(long_every_days 2·long_anchor 2026-11-02·cadence long 11:30·lead 24시간·앞뒤 하루 롱폼 없음 ytlong C1)으로 기계가 고름 · 관문 통과 전(gates_ok None)"
   },
   {
+   "at": "2026-12-08 19:20",
+   "kind": "shorts",
+   "item": "md1s_halfprice (MD-1 부동산 — 목동 재건축 14개 단지 1년 거래 805→415건, ㎡당 가운데 값 14곳 모두 올라 +17.8%, md1s_specs.md #1) — 예약 1CWAZnnN0eQ",
+   "owner": "firemap-video-producer",
+   "gates_ok": "2026-12-07 17:45",
+   "note": "PD 2026-12-07 17:45: 12/8 19:20 칸이 비어(cadence shorts 19:20 매일) NDX-1 연속 2편 뒤 MD-1 클립으로 · 예약 1CWAZnnN0eQ(publishAt 12/8 19:20, videos.list private+publishAt 확인, 합성 표시 insert·update True) · 카페 짝 [요청] firemap-write 12/8 22:40"
+  },
+  {
    "at": "2026-12-10 11:30",
    "kind": "long",
    "item": "SN-1(지수 — S&P500 vs 나스닥100, 아무 달에 사서 10년 묻었다면 · 1986년부터 371번(FRED 1차, 12/3 research), ep/SN-1)",

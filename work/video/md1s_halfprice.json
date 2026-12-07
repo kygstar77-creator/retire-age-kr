@@ -1,0 +1,255 @@
+{
+ "fps": 30,
+ "name": "md1s_halfprice",
+ "v": 4,
+ "look": "live",
+ "question": [
+  "목동 재건축, 거래 반으로",
+  "값은 14곳 모두 올랐다"
+ ],
+ "hot": "14곳 모두 올랐다",
+ "answer": {
+  "label": "목동 14개 단지 · ㎡당 가운데 값 · 최근 1년 vs 그 전 1년",
+  "items": [
+   "14곳 모두 올랐다 · 가운데 단지 +17.8%"
+  ],
+  "arrow": false
+ },
+ "base": "이유는 자료에 없음 · 국토교통부 실거래가(2024-12~2026-11, 12/1 신고분) · 파이어맵 계산",
+ "long": "0cvGtrfgQbw",
+ "scenes": [
+  {
+   "kind": "bars",
+   "label": "1년 거래 건수",
+   "source": null,
+   "data": {
+    "head": "목동 14개 단지 거래 · 2024-12 ~ 2026-11",
+    "bars": [
+     [
+      "~25년 11월",
+      805,
+      "805건",
+      0,
+      "ink"
+     ],
+     [
+      "~26년 11월",
+      415,
+      "415건",
+      0,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "목동 재건축 14개 단지, 거래는 반으로 줄었는데 값은?",
+     "audio": "audio/md1s/301d8c39198b72e3.wav",
+     "frames": 129
+    },
+    {
+     "n": 2,
+     "text": "그 전 한 해 동안 거래는 800건이 조금 넘었습니다.",
+     "audio": "audio/md-1/7bbd4b68d85a5f8b.wav",
+     "frames": 104
+    },
+    {
+     "n": 3,
+     "text": "그다음 한 해, 그러니까 지난달까지는 415건이었어요.",
+     "audio": "audio/md-1/6deffc5af72a0636.wav",
+     "frames": 138
+    },
+    {
+     "n": 4,
+     "text": "거의 절반으로 줄었습니다.",
+     "audio": "audio/md-1/881f913bbc543704.wav",
+     "frames": 47
+    }
+   ],
+   "frames": 418
+  },
+  {
+   "kind": "vs",
+   "label": "맞춰 본 값",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "비교한 값",
+      "㎡당 가운데 값",
+      "",
+      11,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "집 크기가 단지마다 달라서, 1㎡당 가격으로 맞춰 봤습니다.",
+     "audio": "audio/md-1/746444c792bc962a.wav",
+     "frames": 111
+    },
+    {
+     "n": 6,
+     "text": "단지마다 거래를 가격 순서로 세워 한가운데 값을 골랐어요. 비싼 거래 한 건에 끌려가지 않게요.",
+     "audio": "audio/md-1/7ccf0db83e46bea3.wav",
+     "frames": 161
+    }
+   ],
+   "frames": 272
+  },
+  {
+   "kind": "vs",
+   "label": "결과",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "값이 오른 단지",
+      "14곳 중 14곳",
+      "",
+      18,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "결과는 모든 단지가 올랐습니다.",
+     "audio": "audio/md-1/3b05e620908bb3fe.wav",
+     "frames": 61
+    },
+    {
+     "n": 8,
+     "text": "한 곳도 내린 단지가 없었어요.",
+     "audio": "audio/md-1/829a925391c1c41c.wav",
+     "frames": 51
+    }
+   ],
+   "frames": 112
+  },
+  {
+   "kind": "vs",
+   "label": "오른 폭",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "14곳 중 가운데 단지",
+      "+17.8%",
+      "",
+      33,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "단지들을 오른 순서로 세우면, 한가운데가 18% 정도예요.",
+     "audio": "audio/md-1/4426a084039da46a.wav",
+     "frames": 112
+    }
+   ],
+   "frames": 112
+  },
+  {
+   "kind": "vs",
+   "label": "정리",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "1년 거래",
+      "805 → 415건",
+      "",
+      14,
+      "ink"
+     ],
+     [
+      "㎡당 값",
+      "14곳 모두 올랐다",
+      "",
+      74,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 10,
+     "text": "그러니까 거래는 반으로 줄었는데, 팔린 값은 그 전 해보다 높았던 거예요.",
+     "audio": "audio/md-1/69a4fc0f80824492.wav",
+     "frames": 148
+    }
+   ],
+   "frames": 184
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/md1/cut/38259259_0_r129.mp4",
+   "from": 0,
+   "frames": 129,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_0_r104.mp4",
+   "from": 129,
+   "frames": 104,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_5_r138.mp4",
+   "from": 233,
+   "frames": 138,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_10_r47.mp4",
+   "from": 371,
+   "frames": 47,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/39969575_0_r111.mp4",
+   "from": 418,
+   "frames": 111,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/7710596_0_r161.mp4",
+   "from": 529,
+   "frames": 161,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_16_r61.mp4",
+   "from": 690,
+   "frames": 61,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_20_r51.mp4",
+   "from": 751,
+   "frames": 51,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34465237_0_r112.mp4",
+   "from": 802,
+   "frames": 112,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_12_r184.mp4",
+   "from": 914,
+   "frames": 184,
+   "start": 0
+  }
+ ],
+ "credits": "++ LiN · Cá Bảo · Jueon Kim 김주언 · kaboompics · vignesh srivatsav (Pexels License)"
+}

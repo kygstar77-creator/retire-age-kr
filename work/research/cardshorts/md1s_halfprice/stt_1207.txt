@@ -1,0 +1,2 @@
+gemini-3.8-flash ERR HTTP Error 429: Too Many Requests
+gemini-3.5-flash-lite | 목동 재건축 14개 단지 거래는 반으로 줄었는데 값은 어땠을까요?

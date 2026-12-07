@@ -67,7 +67,7 @@ m.update({
     'chapters_note': f'video/cc1.json 장 카드 시작 프레임(11/28 PD cc1meta.py) — props 길이 {round(a / fps, 1)}초',
     'voice': f"Chirp 3 HD Charon {V.get('speakingRate')} · {V.get('done')}줄 · {V.get('seconds')}초",
     'missing': V.get('missing', 0),
-    'publishAt': '2026-12-06T11:30:00+09:00', 'privacy': 'private', 'privacy_note': '예약 공개(private+publishAt) — 정해진 시각에 공개로 바뀜',
+    'publishAt': '2026-12-12T11:30:00+09:00', 'privacy': 'private', 'privacy_note': '예약 공개(private+publishAt) — 정해진 시각에 공개로 바뀜',
     'paid': False, 'coupang': None, 'synthetic': True, 'veo': False,
     'synthetic_note': 'AI 음성 내레이션 → containsSyntheticMedia True. AI 생성 그림 없음(판은 calc 값으로 그림, 실사는 Pexels)',
     'answers': {

@@ -46,7 +46,7 @@ export const MonthGrid: React.FC<MonthGridProps> = (p) => {
         <line x1={L - 10} x2={R + 10} y1={yOne} y2={yOne} stroke={T.ink} strokeWidth={2} strokeDasharray="10 8" opacity={0.7 * grow} />
         {dim > 0 ? <path d={`M${mx} ${my - 14}L${mx} ${my - 14 - 170 * dim}`} stroke={T.accent} strokeWidth={6} strokeLinecap="round" /> : null}
       </svg>
-      <div style={{position: 'absolute', ...F, left: L - 160, top: yOne - 20, width: 140, textAlign: 'right', fontWeight: 700, fontSize: 30, color: T.ink2, opacity: grow}}>{so.base}</div>
+      <div style={{position: 'absolute', ...F, left: R - 200, top: yOne - 46, width: 200, textAlign: 'right', fontWeight: 700, fontSize: 32, color: T.ink2, opacity: grow}}>{so.base}</div>
       <div style={{position: 'absolute', ...F, left: mx + 24, top: my - 14 - 170 - 70, width: 600, fontWeight: 800, fontSize: 96, color: T.accent, letterSpacing: -3, opacity: dim, transform: `scale(${0.9 + 0.1 * dim})`, transformOrigin: '0% 50%'}}>{so.midText}</div>
       {so.ends ? so.ends.map((t, i) => <div key={'e' + i} style={{position: 'absolute', ...F, left: i ? R - 260 : L - 20, top: i ? y1(so.vals[n - 1]) - 62 : yOne - 96, width: 280, textAlign: i ? 'right' : 'left', fontWeight: 800, fontSize: 44, color: T.ink, opacity: grow}}>{t}</div>) : null}
       <div style={{position: 'absolute', ...F, left: L, top: 330, width: 760, fontWeight: 800, fontSize: 60, color: T.ink, letterSpacing: -2, opacity: nt, wordBreak: 'keep-all'}}>{so.note}</div>

@@ -21,6 +21,8 @@ export type MonthGridProps = {
   beats: number[];
   // 12/7 SN-1 5장 two_grids: 격자 두 장 나란히(왼쪽 지금 칸 그대로, 오른쪽은 twin.cells로 새로 칠해짐). 이름 두 개는 위 큰 글.
   twin?: {labels: [string, string]; cells: string; at: number; dur?: number};
+  // 12/7 SN-1 7장 trap2: 시작 달 칸을 배수 막대로 줄 세움(작은 → 큰), 가운데 하나만 주황 + 값·말. vals는 이미 정렬된 배수, 막대 높이는 로그.
+  sorted?: {vals: number[]; mid: number; midText: string; note: string; base: string; atMid: number; atNote: number};
 };
 
 const io = Easing.inOut(Easing.cubic), out = Easing.out(Easing.cubic);
@@ -28,6 +30,27 @@ const g = (f: number, a: number, d = 14, e = out) => interpolate(f, [a, a + d], 
 
 export const MonthGrid: React.FC<MonthGridProps> = (p) => {
   const f = useCurrentFrame();
+  if (p.sorted) {
+    const so = p.sorted, B = p.beats, n = so.vals.length; const aM = (B[so.atMid] ?? 1e9) + 50, aN = B[so.atNote] ?? 1e9;
+    const L = 170, R = 1750, base = 800, top = 300, w = (R - L) / n, hi = Math.max(...so.vals);
+    const y1 = (v: number) => base - v / hi * (base - top);   // 12/7 눈금은 그대로(로그면 21배 꼬리가 눌려 '한 칸' 뜻이 약함)
+    const yOne = y1(1); const grow = g(f, 6, 70, io); const dim = g(f, aM, 16, io); const nt = g(f, aN, 14);
+    const mx = L + so.mid * w + w / 2, my = y1(so.vals[so.mid]);
+    // U5: 처음 1.00→1.03, 가운데 막대가 켜지면 그 막대 쪽으로 1.12까지 다가감
+    const zoom = interpolate(f, [0, (B[B.length - 1] ?? 0) + 160], [1, 1.03], CL) + 0.09 * g(f, aM + 10, 90, io);
+    return <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: `${mx}px ${base - 120}px`}}>
+      <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}>
+        {so.vals.map((v, k) => { const on = g(f, 6 + (k / n) * 70, 8); const y = base - (base - y1(v)) * on; const isM = k === so.mid;
+          return <rect key={k} x={L + k * w + 0.5} y={y} width={Math.max(1, w - 1)} height={base - y} fill={isM ? T.accent : T.ink2} opacity={isM ? 1 : 0.85 * (1 - 0.55 * dim)} />; })}
+        <line x1={L - 10} x2={R + 10} y1={base} y2={base} stroke={T.ink} strokeWidth={3} />
+        <line x1={L - 10} x2={R + 10} y1={yOne} y2={yOne} stroke={T.ink} strokeWidth={2} strokeDasharray="10 8" opacity={0.7 * grow} />
+        {dim > 0 ? <path d={`M${mx} ${my - 14}L${mx} ${my - 14 - 170 * dim}`} stroke={T.accent} strokeWidth={6} strokeLinecap="round" /> : null}
+      </svg>
+      <div style={{position: 'absolute', ...F, left: L - 160, top: yOne - 20, width: 140, textAlign: 'right', fontWeight: 700, fontSize: 30, color: T.ink2, opacity: grow}}>{so.base}</div>
+      <div style={{position: 'absolute', ...F, left: mx + 24, top: my - 14 - 170 - 70, width: 600, fontWeight: 800, fontSize: 96, color: T.accent, letterSpacing: -3, opacity: dim, transform: `scale(${0.9 + 0.1 * dim})`, transformOrigin: '0% 50%'}}>{so.midText}</div>
+      <div style={{position: 'absolute', ...F, left: L, top: 330, width: 760, fontWeight: 800, fontSize: 60, color: T.ink, letterSpacing: -2, opacity: nt, wordBreak: 'keep-all'}}>{so.note}</div>
+    </div>;
+  }
   if (p.twin) {
     const tw = p.twin, B = p.beats; const a = B[Math.floor(tw.at)] ?? 0; const sc = 0.82;
     const push = interpolate(f, [0, (B[B.length - 1] ?? 0) + 160], [1, 1.03], CL);
@@ -41,7 +64,7 @@ export const MonthGrid: React.FC<MonthGridProps> = (p) => {
     };
     return <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${push})`, transformOrigin: '50% 55%'}}>
       {half(0)}{half(1)}
-      {tw.labels.map((t, i) => <div key={'l' + i} style={{position: 'absolute', ...F, left: i ? 1180 : 240, top: 176, width: 520, textAlign: 'center', fontWeight: 800, fontSize: 60, color: T.ink, letterSpacing: -2, opacity: i ? g(f, a, 14) : 1}}>{t}</div>)}
+      {tw.labels.map((t, i) => <div key={'l' + i} style={{position: 'absolute', ...F, left: i ? 1180 : 240, top: 196, width: 520, textAlign: 'center', fontWeight: 800, fontSize: 54, color: T.ink, letterSpacing: -2, opacity: i ? g(f, a, 14) : 1}}>{t}</div>)}
     </div>;
   }
   const r = (k: string) => random(p.seed + k);

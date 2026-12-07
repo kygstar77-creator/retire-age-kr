@@ -1,7 +1,7 @@
 # SN-1 371칸 격자(MonthGrid) 재료 — 2026-12-06 motion
 # 칸 값: calc.py res[10]를 그대로 다시 돌려 얻고 calc_out_1203.txt·script.md 숫자와 assert(새 숫자 0)
 # 글자: script.md 화면 지시·말에서 assert · 줄 길이: voice.json 있으면 그 frames, 없으면 어림
-# 12/7: two_grids(5장 격자 두 장, MonthGrid twin) 더함
+# 12/7: two_grids(5장 격자 두 장, MonthGrid twin)·trap2(7장 배수 막대 줄, MonthGrid sorted) 더함
 # 출력: sn1_grid.json {cells, uses:{…}} (PD SN1.tsx에 part 'grid'로) + _sn1_<쓰임>.json(미리보기 SN1Grid)
 import json, os, re, sys, io, contextlib, importlib.util
 sys.stdout.reconfigure(encoding='utf-8')
@@ -43,6 +43,11 @@ assert "왼쪽 '달러', 오른쪽 '원화' · 칸 색이 똑같음" in S and '[
 for t in ('371번 전부를 원화로 다시 세어 봤습니다.', '승자가 바뀐 시작 달은 한 번도 없었어요.'): assert t in SAY, t
 
 
+srt = sorted(round(r[1], 4) for r in rows)
+assert len(srt) == 371 and f'{srt[185]:.2f}' == '3.78' and '배수 가운데 나스닥100 3.78' in C
+assert "줄 세운 371개 배수 막대 · 가운데 막대 하나만 주황 '가운데 값도 한 칸일 뿐'" in S and '[자막: 10년 배수 가운데 값 · 나스닥100 3.78배' in S and '원금' in S
+
+
 def ln(start, n):
     i = next(j for j, t in enumerate(SAY) if t.startswith(start)); out = []
     for t in SAY[i:i + n]:
@@ -63,8 +68,11 @@ uses = {
           dict(seed='sn1s', steps=[dict(at=-1, mode='fill', dur=1), dict(at=0.4, mode='only', val='S'), dict(at=5, mode='pair', pair=[j, j + 1], pairText=['2001년 1월', '2월'])],
                big=[dict(at=1, text='27번', pre='1998-11 ~ 2001-01', gray=True)])),
   # 5장(12/7): 격자 두 장 '달러'·'원화' — 원화 칸은 calc.py res[10]의 원화 배수(r[3]·r[4])로 새로 칠함, 달러 칸과 같음을 assert(뒤집힘 0)
-  'two_grids': ('원화로 다시 센 승패 · 10년 371번', ln('371번 전부를 원화로', 3),
+  'two_grids': ('10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음', ln('371번 전부를 원화로', 3),
           dict(seed='sn1t', twin=dict(labels=['달러', '원화'], cells=krw, at=0.5, dur=110))),
+  # 7장 trap2(12/7): 나스닥100 10년 배수 371개를 줄 세움, 가운데(186번째) 3.78배만 주황
+  'trap2': ('10년 배수 가운데 값 · 나스닥100', ln('또 하나, 평균이나', 3),
+          dict(seed='sn1b', sorted=dict(vals=srt, mid=185, midText='3.78배', note='가운데 값도 한 칸일 뿐', base='원금', atMid=0, atNote=2))),
 }
 # count.from_ → from(파이썬 예약어 피함)
 for u in uses.values():
@@ -73,6 +81,8 @@ for u in uses.values():
 out = {'title': 'SN-1 371칸 격자', 'source': src, 'cells': cells, 'uses': {}}
 for k, (title, lines, d) in uses.items():
     data = {**base, **d}; fr = sum(l['frames'] for l in lines) + 12
+    if k == 'two_grids': src = 'FRED NASDAQ100 · DEXKOUS · Yahoo ^GSPC 월말 종가 · 자체 계산'
+    else: src = 'FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산'
     s = {'key': k, 'kind': 'mo', 'title': title, 'sub': None, 'chapter': '', 'source': src, 'data': data, 'lines': lines, 'frames': fr}
     out['uses'][k] = s
     json.dump({'s': s}, open(os.path.join(H, f'_sn1_{k}.json'), 'w', encoding='utf-8'), ensure_ascii=False)

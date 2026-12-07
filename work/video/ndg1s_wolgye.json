@@ -1,0 +1,299 @@
+{
+ "fps": 30,
+ "name": "ndg1s_wolgye",
+ "v": 4,
+ "look": "live",
+ "question": [
+  "노도강 신고가, 어느 동네?",
+  "상위 8개 모두 월계동"
+ ],
+ "hot": "월계동",
+ "answer": {
+  "label": "같은 단지·같은 면적 묶음 · 2021~25년 최고 넘은 2026년 거래",
+  "items": [
+   "상위 8개 모두 월계동 · 월계동 97개 중 43개"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 실거래가(아파트 매매, 2021-01~2026-11 신고분, 12/1 받음) · 파이어맵 계산",
+ "long": "CYkdTnSjvFA",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "어느 동네",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "월계동 단지·면적 97개",
+      "43개 신고가",
+      "",
+      119,
+      "accent"
+     ],
+     [
+      "노도강 전체",
+      "셋 중 하나",
+      "",
+      247,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "노원, 도봉, 강북 신고가 상위 8개, 전부 한 동네예요.",
+     "audio": "audio/ndg1s/f3ef3acfe540b8b6.wav",
+     "frames": 93
+    },
+    {
+     "n": 2,
+     "text": "월계동은 2026년 거래가 있는 묶음 중 절반 가까이가 신고가였어요.",
+     "audio": "audio/ndg-1/e99e79842b8ccacc.wav",
+     "frames": 134
+    },
+    {
+     "n": 3,
+     "text": "노도강 전체로는 셋 중 하나였으니까, 훨씬 높은 편이죠.",
+     "audio": "audio/ndg-1/008836efd43afff6.wav",
+     "frames": 101
+    }
+   ],
+   "frames": 328
+  },
+  {
+   "kind": "bars",
+   "label": "상위 8",
+   "source": null,
+   "data": {
+    "head": "그전 최고 넘은 거래 수 · 단지·면적별 · 8개 모두 월계동",
+    "bars": [
+     [
+      "미성 50㎡",
+      51,
+      "51건",
+      6,
+      "accent"
+     ],
+     [
+      "미륭 51㎡",
+      39,
+      "39건",
+      14,
+      "accent"
+     ],
+     [
+      "그랑빌 85㎡",
+      36,
+      "36건",
+      22,
+      "accent"
+     ],
+     [
+      "삼호3 59㎡",
+      36,
+      "36건",
+      30,
+      "accent"
+     ],
+     [
+      "동신 72㎡",
+      30,
+      "30건",
+      38,
+      "accent"
+     ],
+     [
+      "동신 71㎡",
+      27,
+      "27건",
+      46,
+      "accent"
+     ],
+     [
+      "그랑빌 60㎡",
+      20,
+      "20건",
+      54,
+      "accent"
+     ],
+     [
+      "동신 92㎡",
+      20,
+      "20건",
+      62,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 4,
+     "text": "신고가 거래가 많이 나온 순서로 여덟 묶음을 세어 보면, 여덟 개 모두 월계동입니다.",
+     "audio": "audio/ndg-1/38dfc51fbdffe761.wav",
+     "frames": 141
+    }
+   ],
+   "frames": 141
+  },
+  {
+   "kind": "vs",
+   "label": "그랑빌",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "그랑빌 85㎡ 그전 최고",
+      "10억 5천만원",
+      "",
+      100,
+      "ink"
+     ],
+     [
+      "2026년 최고",
+      "12억 5천만원",
+      "",
+      220,
+      "accent"
+     ],
+     [
+      "10억 5천 넘은 거래",
+      "36건",
+      "",
+      325,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "예를 들어 월계동 한진한화그랑빌 중간 평형은, 그전까지 가장 비싼 거래가 10억을 조금 넘었는데요,",
+     "audio": "audio/ndg-1/4d01b68297a23eeb.wav",
+     "frames": 201
+    },
+    {
+     "n": 6,
+     "text": "2026년에는 12억이 넘는 거래까지 나왔습니다.",
+     "audio": "audio/ndg-1/b3eda9a1f0ddd6b7.wav",
+     "frames": 95
+    },
+    {
+     "n": 7,
+     "text": "그 값을 넘은 거래도 서른 건이 넘어요. 한 건짜리 신고가가 아니라는 뜻이죠.",
+     "audio": "audio/ndg-1/82a2665345bbc5f8.wav",
+     "frames": 146
+    }
+   ],
+   "frames": 442
+  },
+  {
+   "kind": "vs",
+   "label": "볼 것",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "한 건만 넘어도",
+      "신고가 묶음",
+      "",
+      161,
+      "ink"
+     ],
+     [
+      "신고가 뉴스엔",
+      "몇 건인지 같이",
+      "",
+      291,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "다만 신고가가 났다고 그 단지 값이 다 올랐다는 뜻은 아니에요.",
+     "audio": "audio/ndg-1/cc4e1bb2e34b9e56.wav",
+     "frames": 136
+    },
+    {
+     "n": 9,
+     "text": "그전 최고가를 넘은 거래가 한 번만 있어도 신고가 묶음에 들어가거든요.",
+     "audio": "audio/ndg-1/bee07dd5ceb5c722.wav",
+     "frames": 128
+    },
+    {
+     "n": 10,
+     "text": "그래서 신고가 뉴스를 보시면, 그 값에 몇 건이 팔렸는지 같이 보세요.",
+     "audio": "audio/ndg-1/be75f6332bcc09f1.wav",
+     "frames": 136
+    }
+   ],
+   "frames": 436
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/ndg1/cut/30975009_0_r93.mp4",
+   "from": 0,
+   "frames": 93,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_0_r134.mp4",
+   "from": 93,
+   "frames": 134,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/35286690_0_r101.mp4",
+   "from": 227,
+   "frames": 101,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_6_r141.mp4",
+   "from": 328,
+   "frames": 141,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/14134326_4_r201.mp4",
+   "from": 469,
+   "frames": 201,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_6_r95.mp4",
+   "from": 670,
+   "frames": 95,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/14134326_13_r146.mp4",
+   "from": 765,
+   "frames": 146,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_0_r136.mp4",
+   "from": 911,
+   "frames": 136,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/35286690_6_r128.mp4",
+   "from": 1047,
+   "frames": 128,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_14_r172.mp4",
+   "from": 1175,
+   "frames": 172,
+   "start": 0
+  }
+ ],
+ "credits": "Aleksandr Morozov · Anh Nguyen · Stephen Leonardi · utopia 36 · vignesh srivatsav (Pexels License)"
+}

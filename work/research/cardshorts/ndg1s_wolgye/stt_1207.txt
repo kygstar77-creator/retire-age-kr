@@ -1,0 +1,3 @@
+gemini-3-flash-preview | 노원 도봉 강북 신고가 상위 8개 전부 1 동네예요.
+gemini-3.5-flash | 노원 도봉 강북 신고가 상위 8개 전부 한 동네예요.
+gemini-3.5-flash-lite | 노원, 도봉, 강북, 신고가 상위 여덟 개 전부 한동네예요.

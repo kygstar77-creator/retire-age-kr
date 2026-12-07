@@ -5787,6 +5787,16 @@
    "note": "PD 2026-12-07 17:45: 12/8 19:20 칸이 비어(cadence shorts 19:20 매일) NDX-1 연속 2편 뒤 MD-1 클립으로 · 예약 1CWAZnnN0eQ(publishAt 12/8 19:20, videos.list private+publishAt 확인, 합성 표시 insert·update True) · 카페 짝 [요청] firemap-write 12/8 22:40"
   },
   {
+   "at": "2026-12-09 19:20",
+   "time": null,
+   "kind": "shorts",
+   "ep": null,
+   "owner": "firemap-video-producer",
+   "gates_ok": "2026-12-07 20:05",
+   "note": "PD 2026-12-07 20:05: 12/9 19:20 칸이 비어(cadence shorts 19:20 매일) MD-1 클립 #2 md1s_member로 · 예약 W6GyigM3RPs(publishAt 12/9 19:20, videos.list private+publishAt 확인) · md1s_halfprice(12/8)에 이은 MD-1 연속 2번째, 질문 다름(값 vs 지금 사면 조합원?) · yt_pair: W6GyigM3RPs",
+   "status": null
+  },
+  {
    "at": "2026-12-10 11:30",
    "kind": "long",
    "item": "SN-1(지수 — S&P500 vs 나스닥100, 아무 달에 사서 10년 묻었다면 · 1986년부터 371번(FRED 1차, 12/3 research), ep/SN-1)",

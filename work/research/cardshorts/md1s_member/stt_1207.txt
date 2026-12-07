@@ -1,0 +1,7 @@
+gemini-3.8-flash ERR The read operation timed out
+gemini-3.5-flash-lite | 목동 재건축 아파트 지금 사면 조화분이 될까요?
+gemini-3.8-flash ERR HTTP Error 503: Service Unavailable
+gemini-3-flash-preview | 목동 재건축 아파트 지금 사면 조합원이 될까요?
+gemini-3-flash-preview | 목동 재건축 14개 단지, 지금 사면 조합원이 될까요?
+gemini-3.5-flash-lite | 목동
+gemini-3-flash-preview | 3단지도 조합설립인가가 나면 같은 조항에 걸려요.

@@ -1,0 +1,345 @@
+{
+ "fps": 30,
+ "name": "md1s_member",
+ "v": 3,
+ "look": "live",
+ "question": [
+  "목동 재건축, 지금 사면 조합원?",
+  "13개 단지는 원칙상 못 됨"
+ ],
+ "hot": "원칙적으로 못 됨",
+ "answer": {
+  "label": "투기과열지구 재건축 · 조합설립인가 뒤 산 집",
+  "items": [
+   "원칙적으로 조합원 못 됨 · 목동 13곳이 인가 뒤"
+  ],
+  "arrow": false
+ },
+ "base": "예외 7가지는 도시정비법 39조 · 서울시 정비몽땅(12/1) · 국토교통부 실거래가(12/1 신고분)",
+ "long": "0cvGtrfgQbw",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "조합원 될까",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "인가 뒤 산 사람은",
+      "원칙적으로 못 됨",
+      "",
+      164,
+      "accent"
+     ],
+     [
+      "조합원 못 되면",
+      "돈으로 보상",
+      "",
+      324,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "목동 재건축 14개 단지, 지금 사면 조합원이 될까?",
+     "audio": "audio/md1s/d566143292bd723c.wav",
+     "frames": 106
+    },
+    {
+     "n": 2,
+     "text": "투기과열지구에서는 재건축 조합설립인가가 난 뒤에 집을 산 사람은 원칙적으로 조합원이 될 수 없어요.",
+     "audio": "audio/md-1/3bd8c5dfa5f7c8f2.wav",
+     "frames": 196
+    },
+    {
+     "n": 3,
+     "text": "조합원이 못 되면 새 아파트 대신 돈으로 보상을 받게 됩니다.",
+     "audio": "audio/md-1/145648b2981c34eb.wav",
+     "frames": 112
+    }
+   ],
+   "frames": 414
+  },
+  {
+   "kind": "vs",
+   "label": "어디서 걸리나",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "이 조항이 걸리는 곳",
+      "투기과열지구",
+      "",
+      6,
+      "ink"
+     ],
+     [
+      "지금 서울은",
+      "25개 구 전부",
+      "",
+      61,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 4,
+     "text": "그리고 지금 서울은 25개 구 전부가 투기과열지구예요.",
+     "audio": "audio/md-1/793963018b16bc27.wav",
+     "frames": 123
+    }
+   ],
+   "frames": 123
+  },
+  {
+   "kind": "vs",
+   "label": "목동 14곳",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "조합설립인가 뒤",
+      "14곳 중 13곳",
+      "",
+      47,
+      "accent"
+     ],
+     [
+      "아직 그 전",
+      "3단지 한 곳",
+      "",
+      177,
+      "ink"
+     ],
+     [
+      "3단지도 인가 나면",
+      "같은 조항",
+      "",
+      280,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "정리하면, 13개 단지는 지금 사면 원칙적으로 조합원 자격이 따라오지 않는 단계입니다.",
+     "audio": "audio/md-1/cc264e1966994bfa.wav",
+     "frames": 158
+    },
+    {
+     "n": 6,
+     "text": "3단지 한 곳만 아직 그 단계 전이고요.",
+     "audio": "audio/md-1/ac22f8f75a5f81ea.wav",
+     "frames": 96
+    },
+    {
+     "n": 7,
+     "text": "3단지도 조합설립인가가 나면 같은 조항이 걸려요.",
+     "audio": "audio/md1s/18e0f914a2d7758c.wav",
+     "frames": 88
+    }
+   ],
+   "frames": 342
+  },
+  {
+   "kind": "bars",
+   "label": "3단지 거래",
+   "source": null,
+   "data": {
+    "head": "목동 3단지 1년 거래 · 2024-12 ~ 2026-11",
+    "bars": [
+     [
+      "~25년 11월",
+      23,
+      "23건",
+      0,
+      "ink"
+     ],
+     [
+      "~26년 11월",
+      57,
+      "57건",
+      0,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "그 3단지 거래가 두 배 넘게 늘었습니다.",
+     "audio": "audio/md-1/e756f19f71c69247.wav",
+     "frames": 73
+    }
+   ],
+   "frames": 73
+  },
+  {
+   "kind": "vs",
+   "label": "이유는",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "거래 늘어난 이유",
+      "적힌 자료 없음",
+      "",
+      34,
+      "accent"
+     ],
+     [
+      "7단지 · 같은 두 해",
+      "75 → 78건",
+      "",
+      152,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "다만 거래가 늘어난 이유가 이 조항 때문이라고 적힌 자료는 없어요.",
+     "audio": "audio/md-1/97eef1c7bf01be1f.wav",
+     "frames": 116
+    },
+    {
+     "n": 10,
+     "text": "7단지처럼 조합설립인가가 났는데도 거래가 그대로인 단지도 있고요.",
+     "audio": "audio/md-1/0a080c4c1381dd4d.wav",
+     "frames": 120
+    },
+    {
+     "n": 11,
+     "text": "그래서 이 둘을 원인과 결과로 묶지는 않겠습니다.",
+     "audio": "audio/md-1/a14f71b84da1dbd9.wav",
+     "frames": 99
+    }
+   ],
+   "frames": 335
+  },
+  {
+   "kind": "vs",
+   "label": "예외",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "파는 쪽 예외",
+      "법에 7가지",
+      "",
+      37,
+      "accent"
+     ],
+     [
+      "예를 들면",
+      "1주택 오래 산 집 · 상속",
+      "",
+      199,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 12,
+     "text": "예외는 법에 일곱 가지가 있는데, 몇 개만 들면 이래요.",
+     "audio": "audio/md-1/25687a69a28efacb.wav",
+     "frames": 124
+    },
+    {
+     "n": 13,
+     "text": "오래 갖고 살았던 집 한 채만 가진 사람이 파는 경우, 일이나 1년 넘는 치료 때문에 세대 전체가 서울 밖으로 옮기는 경우, 상속받은 집, 해외 이주 같은 거요.",
+     "audio": "audio/md-1/d5eea78101388f14.wav",
+     "frames": 251
+    }
+   ],
+   "frames": 411
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/md1/cut/38259259_0_r106.mp4",
+   "from": 0,
+   "frames": 106,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/7710596_0_r196.mp4",
+   "from": 106,
+   "frames": 196,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/39969575_0_r112.mp4",
+   "from": 302,
+   "frames": 112,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_8_r123.mp4",
+   "from": 414,
+   "frames": 123,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_5_r158.mp4",
+   "from": 537,
+   "frames": 158,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34836711_0_r96.mp4",
+   "from": 695,
+   "frames": 96,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34465237_5_r88.mp4",
+   "from": 791,
+   "frames": 88,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_16_r73.mp4",
+   "from": 879,
+   "frames": 73,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/39969575_4_r116.mp4",
+   "from": 952,
+   "frames": 116,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_12_r120.mp4",
+   "from": 1068,
+   "frames": 120,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34465237_12_r99.mp4",
+   "from": 1188,
+   "frames": 99,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_0_r124.mp4",
+   "from": 1287,
+   "frames": 124,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_22_r287.mp4",
+   "from": 1411,
+   "frames": 287,
+   "start": 0
+  }
+ ],
+ "credits": "++ LiN · Cá Bảo · JINISH RAJAGOPAL · Jueon Kim 김주언 · kaboompics · vignesh srivatsav (Pexels License)"
+}

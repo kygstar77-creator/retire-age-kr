@@ -19,6 +19,8 @@ export type MonthGridProps = {
   steps: GridStep[];
   big?: {at: number; text: string; pre?: string | null; accent?: boolean; gray?: boolean; count?: {to: number; from: 'N' | 'S'}}[];
   beats: number[];
+  // 12/7 SN-1 5장 two_grids: 격자 두 장 나란히(왼쪽 지금 칸 그대로, 오른쪽은 twin.cells로 새로 칠해짐). 이름 두 개는 위 큰 글.
+  twin?: {labels: [string, string]; cells: string; at: number; dur?: number};
 };
 
 const io = Easing.inOut(Easing.cubic), out = Easing.out(Easing.cubic);
@@ -26,6 +28,22 @@ const g = (f: number, a: number, d = 14, e = out) => interpolate(f, [a, a + d], 
 
 export const MonthGrid: React.FC<MonthGridProps> = (p) => {
   const f = useCurrentFrame();
+  if (p.twin) {
+    const tw = p.twin, B = p.beats; const a = B[Math.floor(tw.at)] ?? 0; const sc = 0.82;
+    const push = interpolate(f, [0, (B[B.length - 1] ?? 0) + 160], [1, 1.03], CL);
+    const half = (i: 0 | 1) => {
+      const o = i === 0 ? 1 : g(f, a, 16);
+      const sub: MonthGridProps = i === 0 ? {...p, twin: undefined, big: [], blank: true, steps: [{at: -1, mode: 'draw', dur: 1}, {at: -1, mode: 'fill', dur: 1}]}
+        : {...p, twin: undefined, big: [], seed: p.seed + 'R', cells: tw.cells, blank: true, steps: [{at: tw.at, mode: 'draw', dur: 40}, {at: tw.at + 0.3, mode: 'fill', dur: tw.dur ?? 110}]};
+      return <div key={i} style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateX(${i ? 470 : -470}px) translateY(40px) scale(${sc})`, transformOrigin: '50% 50%', opacity: o}}>
+        <MonthGrid {...sub} />
+      </div>;
+    };
+    return <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${push})`, transformOrigin: '50% 55%'}}>
+      {half(0)}{half(1)}
+      {tw.labels.map((t, i) => <div key={'l' + i} style={{position: 'absolute', ...F, left: i ? 1180 : 240, top: 176, width: 520, textAlign: 'center', fontWeight: 800, fontSize: 60, color: T.ink, letterSpacing: -2, opacity: i ? g(f, a, 14) : 1}}>{t}</div>)}
+    </div>;
+  }
   const r = (k: string) => random(p.seed + k);
   const B = p.beats; const at = (x: number | undefined) => { if (x === undefined) return 1e9; if (x < 0) return -1e9; const i = Math.floor(x); const a = B[i] ?? 1e9; const n = (B[i + 1] ?? a + 150) - a; return a + n * (x - i); };
   const n = p.cells.length, rows = Math.ceil(n / 12);

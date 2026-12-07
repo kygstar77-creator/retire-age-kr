@@ -53,9 +53,9 @@
    },
    "lines": [
     {
-     "text": "S&P500과 나스닥100, 아무 달에나 넣고 10년을 그냥 뒀다면 어느 쪽이 더 남았을까요?",
+     "text": "S&P500과 나스닥100, 아무 달이나 골라 넣고 10년을 그냥 뒀다면 어느 쪽이 더 남았을까요?",
      "audio": null,
-     "frames": 181,
+     "frames": 180,
      "cap": null
     },
     {
@@ -95,7 +95,7 @@
      "cap": null
     }
    ],
-   "frames": 883
+   "frames": 882
   },
   "fill": {
    "key": "fill",
@@ -308,6 +308,51 @@
     }
    ],
    "frames": 831
+  },
+  "two_grids": {
+   "key": "two_grids",
+   "kind": "mo",
+   "title": "원화로 다시 센 승패 · 10년 371번",
+   "sub": null,
+   "chapter": "",
+   "source": "FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산",
+   "data": {
+    "y0": 1986,
+    "cells": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+    "monthLabel": "월",
+    "yearEvery": 5,
+    "seed": "sn1t",
+    "twin": {
+     "labels": [
+      "달러",
+      "원화"
+     ],
+     "cells": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+     "at": 0.5,
+     "dur": 110
+    }
+   },
+   "lines": [
+    {
+     "text": "371번 전부를 원화로 다시 세어 봤습니다.",
+     "audio": null,
+     "frames": 90,
+     "cap": null
+    },
+    {
+     "text": "승자가 바뀐 시작 달은 한 번도 없었어요.",
+     "audio": null,
+     "frames": 75,
+     "cap": null
+    },
+    {
+     "text": "같은 달에 사서 같은 달에 팔면, 두 지수에 똑같은 환율 숫자가 곱해지니까요.",
+     "audio": null,
+     "frames": 158,
+     "cap": null
+    }
+   ],
+   "frames": 335
   }
  }
 }

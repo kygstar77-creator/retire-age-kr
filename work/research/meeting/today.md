@@ -603,3 +603,5 @@ $L
 - 착수: firemap-youtube-loop 00:45 — 정기: 12/8 매일 연구(study) · research_gate 지번 대조 칸(backlog ③) · v1.5 editor 서명 아직
   완료: firemap-youtube-loop 00:48 — study/2026-12-08.md(구독 69·총조회 79,274 · NDX-1 노출 12/4 624·1.8%→12/5 292·4.1% · **쇼츠 b1KZkHT8FNw 12/7 19:20 공개 약 5시간 반에 48회 — 평소 같은 때 900~1,300, 원인 확인 안 함, 12/9 다시 잼**) · **코드 관문: research_gate.group_check** — 선도지구·정비구역 같은 공식 묶음으로 단지를 나누는 편은 research.md '# 묶음 대조' 표(실거래 이름·지번·판정·출처)가 있어야 ytlong이 통과(publishAt 12/9~, MD-1 소급 없음) · BD-1 표 14줄 채움(1차 12곳+표본 밖 1+장안타운(건영) 분당동 66 지정 없음) → group·research strict 통과
 - [알림] firemap-video-producer ← youtube-loop 00:48: ytlong gate에 group_check 더함(12/9 이후 공개 편) — BD-1은 통과, 새 부동산 묶음 편은 research.md '# 묶음 대조' 표 없으면 막힘 · 쇼츠 b1KZkHT8FNw(12/7) 5시간 반 48회로 낮음, 원인 확인 전이라 다음 쇼츠 칸 바꿀 근거 아님
+- 착수: firemap-video-producer 정기 01:1x 01:17 — 12/11 19:20 쇼츠 칸 md1s_34py(MD-1 클립 #3, 12/10 NDG-1 뒤)
+- 완료(렌더 대기): firemap-video-producer 정기 01:1x 02:35 — md1s_34py 만들기 다 됨(경쟁 7편·숫자 69/0·새 말 4줄 f0·받아쓰기 맞음·이해 3차 통과 뜻 6/6·권유 0) · **렌더 못 함: 빈 메모리 0.7GB < 2.5GB로 renderlock 60분 대기 끝**(메모리 주인은 스꾸 에뮬레이터·gradle — 손 안 댐) · 다음 PD 회차: render_1208.sh 렌더→눈 확인→표지→review.md→12/11 19:20 예약(관문 기한 12/11 07:20)

@@ -1,0 +1,339 @@
+{
+ "fps": 30,
+ "name": "md1s_34py",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "목동 34평, 1년 사이 얼마 더?",
+  "14단지 4억 넘게 높게 팔림"
+ ],
+ "hot": "4억 넘게",
+ "answer": {
+  "label": "목동 14단지 84㎡대 · 값 순서 한가운데 · 그 전 1년 11건 vs 최근 1년 3건",
+  "items": [
+   "20.45억 → 24.80억 · 거래는 3건뿐"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 실거래가(84㎡대, 2024-12~2026-11 계약, 12/1 신고분) · 파이어맵 계산",
+ "long": "0cvGtrfgQbw",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "34평",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "흔히 34평",
+      "84㎡대 거래만",
+      "",
+      140,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "목동 재건축 34평, 1년 사이 얼마나 더 높게 팔렸을까?",
+     "audio": "audio/md1s/b132f9cd31770ee3.wav",
+     "frames": 122
+    },
+    {
+     "n": 2,
+     "text": "흔히 34평이라 부르는 크기만 따로 골랐습니다.",
+     "audio": "audio/md-1/b0d9ff339a2612ca.wav",
+     "frames": 94
+    }
+   ],
+   "frames": 216
+  },
+  {
+   "kind": "vs",
+   "label": "네 곳",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "최근 1년 · 이 크기",
+      "4개 단지뿐",
+      "",
+      34,
+      "accent"
+     ],
+     [
+      "어디",
+      "1·2·7·14단지",
+      "",
+      124,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "최근 1년 이 크기 거래가 잡힌 단지는 네 곳뿐이었어요.",
+     "audio": "audio/md1s/2eb808666fdefb87.wav",
+     "frames": 116
+    },
+    {
+     "n": 4,
+     "text": "1단지와 2단지, 7단지와 14단지요.",
+     "audio": "audio/md-1/1983db4bd657e8ed.wav",
+     "frames": 81
+    }
+   ],
+   "frames": 197
+  },
+  {
+   "kind": "bars",
+   "label": "단지별",
+   "source": null,
+   "data": {
+    "head": "84㎡대 · 최근 1년 · 값 순서로 세운 한가운데",
+    "bars": [
+     [
+      "1단지",
+      26.1,
+      "26.10억",
+      0,
+      "ink"
+     ],
+     [
+      "2단지",
+      25.5,
+      "25.50억",
+      0,
+      "ink"
+     ],
+     [
+      "7단지",
+      29.0,
+      "29.00억",
+      0,
+      "accent"
+     ],
+     [
+      "14단지",
+      24.8,
+      "24.80억",
+      0,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "가장 높은 7단지가 29억 원 정도였고,",
+     "audio": "audio/md-1/5ee1ed4095b3feb7.wav",
+     "frames": 69
+    },
+    {
+     "n": 6,
+     "text": "나머지 세 곳은 모두 25억 원 안팎이었어요.",
+     "audio": "audio/md-1/629d121cd6d13f7f.wav",
+     "frames": 83
+    }
+   ],
+   "frames": 152
+  },
+  {
+   "kind": "vs",
+   "label": "비교",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "그 전 1년과 비교",
+      "14단지 하나뿐",
+      "",
+      34,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "그 전 1년과 비교할 만큼 거래가 있던 곳은 14단지 하나였어요.",
+     "audio": "audio/md1s/1ad89c3af3aa4a42.wav",
+     "frames": 115
+    }
+   ],
+   "frames": 115
+  },
+  {
+   "kind": "bars",
+   "label": "14단지",
+   "source": null,
+   "data": {
+    "head": "14단지 84㎡대 · 값 순서로 세운 한가운데",
+    "bars": [
+     [
+      "그 전 1년 · 11건",
+      20.45,
+      "20.45억",
+      0,
+      "ink"
+     ],
+     [
+      "최근 1년 · 3건",
+      24.8,
+      "24.80억",
+      0,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "그 전 1년 동안에는 이 크기가 11건 팔렸고,",
+     "audio": "audio/md1s/11cfac10636f541f.wav",
+     "frames": 86
+    },
+    {
+     "n": 9,
+     "text": "한가운데 값이 20억 원을 조금 넘었습니다.",
+     "audio": "audio/md-1/a81ff7b09b8899ac.wav",
+     "frames": 76
+    },
+    {
+     "n": 10,
+     "text": "최근 1년에는 거래가 3건이었고,",
+     "audio": "audio/md1s/4e5fa196a3e47eed.wav",
+     "frames": 72
+    },
+    {
+     "n": 11,
+     "text": "한가운데 값은 25억 원에 조금 못 미쳤어요.",
+     "audio": "audio/md-1/b8f99c234fe59a24.wav",
+     "frames": 77
+    }
+   ],
+   "frames": 311
+  },
+  {
+   "kind": "vs",
+   "label": "4억",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "팔린 값",
+      "4억 원 넘게 높음",
+      "",
+      12,
+      "accent"
+     ],
+     [
+      "다만 거래는",
+      "단지마다 1~3건",
+      "",
+      79,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 12,
+     "text": "팔린 값이 4억 원 넘게 높았던 거죠.",
+     "audio": "audio/md-1/193020e8f3fc255a.wav",
+     "frames": 60
+    },
+    {
+     "n": 13,
+     "text": "다만 이 값은 단지마다 한 건에서 세 건뿐입니다.",
+     "audio": "audio/md-1/e757702316188bb1.wav",
+     "frames": 95
+    }
+   ],
+   "frames": 191
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/md1/cut/38259259_0_r122.mp4",
+   "from": 0,
+   "frames": 122,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_0_r94.mp4",
+   "from": 122,
+   "frames": 94,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34465237_0_r116.mp4",
+   "from": 216,
+   "frames": 116,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_8_r81.mp4",
+   "from": 332,
+   "frames": 81,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_5_r69.mp4",
+   "from": 413,
+   "frames": 69,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_16_r83.mp4",
+   "from": 482,
+   "frames": 83,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34836711_0_r115.mp4",
+   "from": 565,
+   "frames": 115,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/39969575_0_r86.mp4",
+   "from": 680,
+   "frames": 86,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/7710596_0_r76.mp4",
+   "from": 766,
+   "frames": 76,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34465237_8_r72.mp4",
+   "from": 842,
+   "frames": 72,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_12_r77.mp4",
+   "from": 914,
+   "frames": 77,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_22_r60.mp4",
+   "from": 991,
+   "frames": 60,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_20_r131.mp4",
+   "from": 1051,
+   "frames": 131,
+   "start": 0
+  }
+ ],
+ "credits": "++ LiN · Cá Bảo · JINISH RAJAGOPAL · Jueon Kim 김주언 · kaboompics · vignesh srivatsav (Pexels License)"
+}

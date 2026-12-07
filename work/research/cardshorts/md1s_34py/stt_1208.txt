@@ -1,0 +1,20 @@
+gemini-3.8-flash ERR HTTP Error 503: Service Unavailable
+gemini-3-flash-preview ERR HTTP Error 503: Service Unavailable
+gemini-3.5-flash-lite | 목동
+gemini-3.1-flash-lite ERR HTTP Error 503: Service Unavailable
+gemini-flash-latest ERR HTTP Error 503: Service Unavailable
+gemini-3-flash-preview ERR HTTP Error 503: Service Unavailable
+gemini-3.8-flash ERR HTTP Error 503: Service Unavailable
+gemini-3.8-flash ERR HTTP Error 503: Service Unavailable
+gemini-3-flash-preview ERR HTTP Error 503: Service Unavailable
+gemini-3.1-flash-lite ERR HTTP Error 503: Service Unavailable
+gemini-3.5-flash-lite | 목동 재건축 아파트 34평 1년 사이 얼마나 더 높게 팔렸을까요?
+gemini-3.8-flash ERR HTTP Error 503: Service Unavailable
+a gemini-3.5-flash-lite | 최근 1년 이 크기 거래가 잡힌 단지는 내 곳뿐이었어요. || 대본: 최근 1년 이 크기 거래가 잡힌 단지는 네 곳뿐이었어요.
+b gemini-3.5-flash-lite | 그 전 1년과 비교할 만큼 거래가 있던 곳은 14단지 하나였어요. || 대본: 그 전 1년과 비교할 만큼 거래가 있던 곳은 14단지 하나였어요.
+c gemini-3.5-flash-lite | 그 전 1년 동안에는 이 크기가 열한 건 팔렸고 || 대본: 그 전 1년 동안에는 이 크기가 11건 팔렸고,
+d gemini-3.5-flash-lite | 최근 1년은 색관이었고 || 대본: 최근 1년은 3건이었고,
+d* dcfc1833d2266b43.wav gemini-3.5-flash-lite | 책은 1년에는 세 건 팔렸고
+d* dcfc1833d2266b43.wav gemini-3.5-flash-lite | 책은 1년에는 3권 팔렸고
+d* 4e5fa196a3e47eed.wav gemini-3.5-flash-lite | 최근 1년에는 거래가 3건이었고
+d* 4e5fa196a3e47eed.wav gemini-3.5-flash-lite | 최근 1년에는 거래가 3건이었고

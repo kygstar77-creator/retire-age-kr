@@ -5149,3 +5149,5 @@
 2026-12-07 09:30 · firemap-video-producer · CC-1 meta publishAt 12/6 → 12/12 11:30(slots 12/12 칸과 맞춤) · scorecard 34 vs 상위 3 중앙 28 · 예약은 12/11 11:30 뒤 올리기 전 확인 통과 뒤(1일 안 규칙)
 2026-12-07 10:27 · firemap-video-producer · 쇼츠 ndx1s_dca 12/7 19:20 예약 b1KZkHT8FNw(w1g1clips_up — 꼴·E-18 1,014 vs 1,009·A-49·음량·안전 영역·디자인 관문 통과, videos.list private+publishAt 확인) · 이유: cadence 쇼츠 19:20 매일인데 12/7부터 칸이 없어 비면 실패, 비축 중 관문 통과는 이것 하나 · 설명 첫 줄을 '전체 계산: https://youtu.be/7jpGepPUpEU · …' 꼴로(업로더 검사) · ndx1s_3times와 같은 롱폼 연속 2편째(상한 2)
 2026-12-07 10:27 · firemap-video-producer · SN-1 0:0 editor 재서명 줄 다시 받기(make 1줄 → 받아쓰기 '다리나' 합의오독 → retake 1번 통과) · check 통과 앞뒤 +2.4%·IQR 0.15·붙음 3/144 · sn1props --check 9.41분·판 41장 다 있음, 남은 것 motion sn1_asks.json
+2026-12-07 10:51 · youtube-loop · MD-1 올리기 전 확인: 실거래 12/7 다시 받아 3단지 57→58·8단지 30→29·가운데 +17.7%, 화면·말은 12/1 신고분 기준값으로 두고 재녹음·렌더 안 함, 설명란 계산 가정 줄에 기준일 더함(editor 재서명) · 이유: 말 '24% 정도·18% 정도·두 배 넘게' 뜻 같고 합계·최대·최소 그대로, 렌더 2시간보다 기준일 명시가 맞음
+2026-12-07 10:51 · youtube-loop · BD-1 대본 표본 145곳·네 해 하나로(130곳 두 해 버림), analysis.md 첫 판 · 이유: 두 표본 섞으면 숫자가 장마다 달라 시청자·우리 모두 헷갈림(12/7 첫 판 함정)

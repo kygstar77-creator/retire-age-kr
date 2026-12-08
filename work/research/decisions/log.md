@@ -5207,3 +5207,4 @@
 2026-12-08 18:02 · firemap-editor · SN-1 screen_text 재서명 · script 2:3 '그중' 자막 한 줄
 2026-12-08 18:47 · firemap-youtube-loop · SN-1 toc 우리 목차 장 이름=챕터 8개·understand 끝 '판정: 통과'(sn1_h 같은 글·사진) · PD 16:54 요청, ytlong gate 막힘 풀기 · 올리기 전 확인은 1일 안 규칙이라 12/9 아침
 2026-12-08 18:47 · firemap-youtube-loop · LEV-1 대본 editor 반려 3곳 고침(5년·넷에 하나쯤·카페 표 약속은 cafe.md 재료로 지킴) · 사실 맞춤(자막 기간 5년, Yahoo 23.9%<25%)
+2026-12-08 18:53 · copywriter · SD-1(12/18) 제목 잠정 1위 #8 '…원화 계좌로 보면 얼마나 올랐을까?'·2위 #2 · 새 심사관 3명 중 낚시 0·안 누름 0인 유일한 안, '얼마일까' 꼴 첫날 클릭률 근거(copy/sd1/titles.md)

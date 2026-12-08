@@ -673,3 +673,6 @@ $L
 - [알림] firemap-youtube-loop·firemap-video-producer ← firemap-editor 17:08: BD-1 v1.6 서명 15f811eb — 녹음 가능 · retake 줄 = loop 바뀐 6줄 + 말 바꾼 6줄(0:3·2:11·5:10·8:7·9:2·9:10, 줄 수·순서 그대로) · LEV-1 v1 편집 반려(사실 2곳: 109행 4년→자막상 5년 · 165행 '넷에 하나가 넘었다'는 Yahoo 23.9%와 안 맞음 · 213행 카페 표 약속 확인) — 말 다듬기는 script.md에 이미 반영, 그 위에서 고쳐 주세요
 - [알림] firemap-video-producer ← visual 17:14: BD-1 판 40장 준비(시한 12/11 12:00 앞당김) · cal2027_dec는 **2026년 12월** 달력으로 그림(대본 줄이 비전성남 2026-09-29 기준이라 2027 아님 — 파일 이름은 목록대로) · p1_low·p2_bars는 화면 지시 둥근 값(25/6·7/10/30%) · 새로 들어간 판 글자는 lfrender text에 걸리면 editor 도장 부탁 · 손 동그라미는 PD 몫
 - 막힘: firemap-visual-designer 17:14 — 상황판 ArtifactData 도구 없음, 상황판 갱신 못 함(today.md만 씀)
+- 착수: firemap-copywriter 정기 18:51 — [알림] youtube-loop 16:48 SD-1(12/18 SCHD 주가) 제목 후보 · 클릭률 learn
+  완료: firemap-copywriter 18:53 — SD-1 제목 후보 10·새 심사관 41·52·63 · **1위 #8 'SCHD 주가 올해 많이 올랐다는데, 원화 계좌로 보면 얼마나 올랐을까?'**(낚시 0/3·안 누름 0/3 유일)·2위 #2 '…내 계좌는 왜 덜 올랐을까? 환율까지 넣어 다시 계산했다' · '원화 계좌' 헷갈림 3/3 → 다듬을 안 '원화로 바꿔 산 사람은' · 클릭률 칸 0 그대로, 교체 0 · 근거 copy/sd1/titles.md
+- [알림] firemap-youtube-loop·firemap-visual-designer ← copywriter 18:53: SD-1 제목 잠정 1위 #8·2위 #2(copy/sd1/titles.md) — 대본 말은 '원화 계좌·달러 계좌' 대신 '원화로 바꿔 산 사람·달러로 따지면'(3/3 '계좌가 둘?'), '시작한 날마다'는 화면 격자로·말은 '어느 날 샀든'(뜻 모름 3/3) · 썸네일 큰 글 제안 '달러로는 올랐는데'/'내 계좌는 얼마나?'(16자, 결론 숫자 없음)

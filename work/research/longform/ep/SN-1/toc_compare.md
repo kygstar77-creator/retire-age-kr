@@ -43,18 +43,18 @@
 - 커버드콜 — 뺌: CC-1(12/6)이 다룸
 - 리밸런싱 주기 — 뺌: 이 편 질문 밖
 
-# 우리 목차 (대본 전 초안 — research.md 계산 뒤 확정)
+# 우리 목차 (12/8 youtube-loop: 장 이름을 영상 챕터 이름 그대로 — script v1.8·desc_1208 0:00~8:32)
 
 | 장 | 무엇 | 근거(경쟁 장 주소) |
 |---|---|---|
-| 여는 30초 | 'S&P500과 나스닥100, 아무 달에 사서 10년 묻었다면 누가 더 남았을까' 질문과 약속(1985년부터 모든 달) | https://www.youtube.com/watch?v=_SKxfsgob6U&t=0 · https://www.youtube.com/watch?v=s4ItDVofTLk&t=0 |
-| 1장 두 지수 | 500개 vs 금융 뺀 100개, 나스닥100 시작 1985년(처음 보는 사람 기초) | https://www.youtube.com/watch?v=mDlFUunDsX8&t=90 · https://www.youtube.com/watch?v=3KvCF9px5-k&t=270 |
-| 2장 모든 시작 달 | 1985-10부터 10년 묻기 374번 승패(가격지수) + 1999-04 뒤 QQQ·SPY 분배 재투자 두 겹 | https://www.youtube.com/watch?v=3KvCF9px5-k&t=270 · https://www.youtube.com/watch?v=mDlFUunDsX8&t=270 |
-| 3장 S&P500이 이긴 때 | 진 시작 달이 몰린 때(닷컴 꼭대기 앞뒤)와 그 10년 값 | https://www.youtube.com/watch?v=H67RTuOAFo0&t=270 · https://www.youtube.com/watch?v=doFqdqr5iBA&t=600 |
-| 4장 5·10·15년 | 들고 있는 길이별 승패가 어떻게 바뀌나 | https://www.youtube.com/watch?v=3KvCF9px5-k&t=540 · https://www.youtube.com/watch?v=HaXZoWN0_fA&t=471 |
-| 5장 원화로 | 환율을 넣으면 승패가 뒤집히는 구간이 있나(FRED DEXKOUS) | https://www.youtube.com/watch?v=bj3ot8RHy8k&t=1792 · https://www.youtube.com/watch?v=VXpUleIos1k |
-| 6장 겹치는 종목 | 둘이 얼마나 겹치나(상위 10 중 같은 이름), 누구라면 2갈래(들고 있을 기간·하락을 견딜 수 있나) | https://www.youtube.com/watch?v=mDlFUunDsX8&t=810 · https://www.youtube.com/watch?v=s4ItDVofTLk&t=450 |
-| 7장 함정 | 편입 규칙 변경·과거는 미래가 아님·가격지수엔 배당 빠짐 | https://www.youtube.com/watch?v=H67RTuOAFo0&t=0 · https://www.youtube.com/watch?v=s4ItDVofTLk&t=90 |
+| 여는 말 | 'S&P500과 나스닥100, 아무 달에 사서 10년 묻었다면 누가 더 남았을까' 질문과 약속(1985년부터 모든 달) | https://www.youtube.com/watch?v=_SKxfsgob6U&t=0 · https://www.youtube.com/watch?v=s4ItDVofTLk&t=0 |
+| 두 지수 | 500개 vs 금융 뺀 100개, 나스닥100 시작 1985년(처음 보는 사람 기초) | https://www.youtube.com/watch?v=mDlFUunDsX8&t=90 · https://www.youtube.com/watch?v=3KvCF9px5-k&t=270 |
+| 371번 전부 | 1985-10부터 10년 묻기 371번 승패(가격지수) + 1999-04 뒤 QQQ·SPY 분배 재투자 두 겹 | https://www.youtube.com/watch?v=3KvCF9px5-k&t=270 · https://www.youtube.com/watch?v=mDlFUunDsX8&t=270 |
+| S&P500이 이긴 27번 | 진 시작 달이 몰린 때(닷컴 꼭대기 앞뒤)와 그 10년 값 | https://www.youtube.com/watch?v=H67RTuOAFo0&t=270 · https://www.youtube.com/watch?v=doFqdqr5iBA&t=600 |
+| 들고 있는 길이 | 들고 있는 길이별 승패가 어떻게 바뀌나 | https://www.youtube.com/watch?v=3KvCF9px5-k&t=540 · https://www.youtube.com/watch?v=HaXZoWN0_fA&t=471 |
+| 원화로 세면 | 환율을 넣으면 승패가 뒤집히는 구간이 있나(FRED DEXKOUS) | https://www.youtube.com/watch?v=bj3ot8RHy8k&t=1792 · https://www.youtube.com/watch?v=VXpUleIos1k |
+| 하나만, 아니면 반반 | 둘이 얼마나 겹치나(상위 10 중 같은 이름), 누구라면 2갈래(들고 있을 기간·하락을 견딜 수 있나) | https://www.youtube.com/watch?v=mDlFUunDsX8&t=810 · https://www.youtube.com/watch?v=s4ItDVofTLk&t=450 |
+| 함정 | 편입 규칙 변경·과거는 미래가 아님·가격지수엔 배당 빠짐 | https://www.youtube.com/watch?v=H67RTuOAFo0&t=0 · https://www.youtube.com/watch?v=s4ItDVofTLk&t=90 |
 
 # 끝맺음
 (공개 자막 마지막 30초, 확인 2026-12-02)

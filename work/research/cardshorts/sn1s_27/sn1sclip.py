@@ -18,9 +18,13 @@ TAIL = 36
 n = 0
 
 
+NEW = json.load(open(os.path.join(HERE, 'newline_c.json'), encoding='utf-8'))   # v5(12/9 PD): 꼴 ⓐ 첫 줄 35자 — 0:0(55자) 대신 새 첫 줄 34자(SN-1 tts.json 그대로, 받아쓰기 3/3 stt_1209.txt)
+
+
 def L(key):
     global n
     n += 1
+    if key == 'new': return {'n': n, 'text': NEW['text'], 'audio': NEW['audio'], 'frames': NEW['frames']}
     si, li = map(int, key.split(':'))
     l = V['sections'][si]['lines'][li]
     assert l.get('audio') and os.path.exists(os.path.join(VID, 'public', l['audio'])), key
@@ -43,7 +47,7 @@ scenes = [
     # v4(눈 검사 0.5·17·22초): 값 첫 숫자를 27·0·190으로, 머리말 12자 이하, 첫 칸을 장면 머리에
     # v3(이해 2차 45·58세 '190번 어디서'·'적립인지' 2/2·1/2 → 화면 글자 '2001년 2월~ 190번'·'한 번 넣고', 말 그대로)
     # v2(이해 1차 40·50·60세 3/3 '371번이 무엇을 센 건지' 끝 화면 전까지 모름) → 롱폼 0:0 질문 줄로 설정부터 연다(첫 고정 인사 아님, 그 편 질문 줄·녹음 그대로)
-    sc('vs', '27번', ['0:0', '2:4'],
+    sc('vs', '27번', ['new', '2:4'],
        {'tiles': [['한 번에 넣고 10년', '어느 쪽이 더 남았나?', '', 0, 'ink'], ['시작 달 371번 중', '27번 S&P500 승', '', 0, 'accent']]}),
     sc('vs', '덩어리', ['3:1', '3:2'],
        {'tiles': [['흩어지지 않고', '한 덩어리', '', 0, 'ink'], ['시작 달', '1998년 11월부터', '', 0, 'ink'], ['', '2001년 1월까지', '', 0, 'accent']]}),
@@ -75,21 +79,24 @@ months = lambda a, b: (b[0] - a[0]) * 12 + b[1] - a[1] + 1
 assert months((1998, 11), (2001, 1)) == 27 and months((2001, 2), (2016, 11)) == 190 and months((1986, 1), (1998, 10)) + 27 + 190 == 371
 scenes[-1]['frames'] += TAIL
 # 배경: SN-1 롱폼 실사(shot_plan '# 실사 확정' — 얼굴·상표 없는 컷으로 PD 12/4 고름) · 렌더 뒤 eye/로 다시 눈 검사
-BG = [('5197762', 20), ('8431825', 0),      # 질문 — 비 오는 창 · 27번 — 저울 위 말
-      ('7744341', 0), ('7744341', 3),       # 덩어리·시작 달 — 달력 찢기
+# v6(12/9 PD): 안전 영역 관문이 배경 속 글자(달력 요일·계산기 버튼·지폐·빗방울 2곳)를 잡아 22초 걸림 → bgocr.py로 세로 자르기 OCR 0인 구간만
+#   · 달력 7744341·계산기 5466763·지폐 5466779·비 5197762_20/_10 뺌 → NDX-1 실사(창가 뒷모습 15671645·공책 손 6326847·언덕 36657225, 얼굴 없음, NDX-1 shot_plan 12/1 확정)
+BG = [('ndx1:6975456', 14), ('8431825', 0),      # 질문 — 공책 (12/9 v7: 15671645 앞부분은 검은 커튼이라 bgcheck 실패) · 27번 — 저울 위 말
+      ('ndx1:36657225', 3), ('ndx1:15671645', 18),       # 덩어리·시작 달 — 언덕·창가(18초~ 밝은 구간)
       ('5197762', 0), ('5197762', 5),       # 앞·뒤 — 비 오는 창
-      ('5466763', 0), ('5466763', 3), ('5466763', 8),   # 한 달 차이 — 계산기
-      ('5197762', 10), ('5466779', 0), ('5466779', 5),  # 골짜기 — 창·돈 세기
+      ('ndx1:6326847', 4), ('ndx1:6326847', 7), ('ndx1:36657225', 7),   # 한 달 차이 — 공책에 쓰는 손 · 언덕
+      ('ndx1:15671645', 12), ('8890683', 5), ('8890683', 10),  # 골짜기 — 창가
       ('8431825', 3), ('8890683', 0)]       # 덜 빠진 쪽 — 저울 · 끝 — 창가
-CR = {str(c['id']): c for c in json.load(open(os.path.join(VID, 'public', 'bg', 'sn1', 'stock', 'credits.json'), encoding='utf-8'))}
+CR = {(('' if d == 'sn1' else d + ':') + str(c['id'])): c for d in ('sn1', 'ndx1') for c in json.load(open(os.path.join(VID, 'public', 'bg', d, 'stock', 'credits.json'), encoding='utf-8'))}
+DIR = lambda cid: ('ndx1', cid.split(':')[1]) if ':' in cid else ('sn1', cid)
 allines = [l for s in scenes for l in s['lines']]
 assert len(allines) == len(BG), (len(allines), len(BG))
 bg = []; at = 0
 for k, ((cid, st), l) in enumerate(zip(BG, allines), 1):
     fr = l['frames'] + (TAIL if k == len(BG) else 0)
-    src = os.path.join(VID, 'public', 'bg', 'sn1', 'stock', cid + '.mp4'); assert os.path.exists(src), cid
+    dd, ci = DIR(cid); src = os.path.join(VID, 'public', 'bg', dd, 'stock', ci + '.mp4'); assert os.path.exists(src), cid
     assert CR[cid]['sec'] - st >= fr / 30 + 0.3, (cid, CR[cid]['sec'], st, fr / 30)
-    cut = f'bg/sn1/cut/{cid}_{st}_r{fr}.mp4'; cp = os.path.join(VID, 'public', cut)
+    cut = f'bg/sn1/cut/{dd}_{ci}_{st}_r{fr}.mp4'; cp = os.path.join(VID, 'public', cut)
     if not os.path.exists(cp):
         os.makedirs(os.path.dirname(cp), exist_ok=True)
         subprocess.run([FF, '-y', '-v', 'error', '-ss', str(st), '-i', src, '-t', f'{fr / 30 + 0.5:.2f}', '-an', '-r', '30', '-c:v', 'libx264', '-g', '10', '-bf', '0', '-crf', '18', '-pix_fmt', 'yuv420p', cp], check=True)
@@ -97,7 +104,7 @@ for k, ((cid, st), l) in enumerate(zip(BG, allines), 1):
 credits = ' · '.join(sorted({CR[c]['author'] for c, _ in BG})) + ' (Pexels License)'
 p = {'fps': 30, 'name': 'sn1s_27', 'v': 1, 'look': 'live', 'question': ['S&P500이 이긴 27번', '언제 산 돈이었나?'], 'hot': '27번',
      'answer': {'label': 'S&P500 vs 나스닥100 · 10년 묻은 시작 달 371번', 'items': ['S&P500이 이긴 27번 · 1998년 11월~2001년 1월 시작'], 'arrow': False},
-     'base': 'FRED NASDAQ100(1986-01~) · Yahoo ^GSPC · 월말 종가, 가격지수 · 파이어맵 계산', 'long': None,   # long: SN-1 예약 뒤 videoId
+     'base': 'FRED NASDAQ100(1986-01~) · Yahoo ^GSPC · 월말 종가, 가격지수 · 파이어맵 계산', 'long': 'D28H1ooOl6w',   # SN-1 12/10 11:30 예약(12/9 PD)
      'scenes': scenes, 'bg': bg, 'credits': credits}
 json.dump(p, open(os.path.join(VID, 'sn1s_27.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 fr = sum(s['frames'] for s in scenes)

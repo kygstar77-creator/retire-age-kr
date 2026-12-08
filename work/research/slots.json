@@ -5802,8 +5802,8 @@
    "item": "SN-1(지수 — S&P500 vs 나스닥100, 아무 달에 사서 10년 묻었다면 · 1986년부터 371번(FRED 1차, 12/3 research), ep/SN-1)",
    "ep": "longform/ep/SN-1",
    "owner": "firemap-youtube-loop",
-   "gates_ok": null,
-   "note": "youtube-loop 2026-12-02: 근거 longform/loop/slot1210_compare.md · 실패 신호 12/7 NDX-1 72시간 미달이면 바꿈 | youtube-loop 12/6 22:00: 끝 줄 '토요일 … 부동산'→'토요일 … 배당'(12/12 칸 = CC-1) · editor 재서명·PD 그 한 줄 다시 받기"
+   "gates_ok": "2026-12-09 01:30",
+   "note": "PD 2026-12-09 01:30: ytlong gate 통과·예약 D28H1ooOl6w(publishAt 12/10 11:30, videos.list private+publishAt 확인) · 카페 짝 글 [요청] firemap-write(ep/SN-1/cafe.md, 12/10 칸) · yt_pair: D28H1ooOl6w | youtube-loop 2026-12-02: 근거 longform/loop/slot1210_compare.md · 실패 신호 12/7 NDX-1 72시간 미달이면 바꿈 | youtube-loop 12/6 22:00: 끝 줄 '토요일 … 부동산'→'토요일 … 배당'(12/12 칸 = CC-1) · editor 재서명·PD 그 한 줄 다시 받기"
   },
   {
    "at": "2026-12-10 19:20",
@@ -5844,11 +5844,11 @@
   {
    "at": "2026-12-13 19:20",
    "kind": "shorts",
-   "item": "sn1s_27 SN-1 쇼츠 #1 (S&P500이 이긴 27번) — 렌더 v4·눈 검사 통과, 롱폼 SN-1 videoId 기다림",
+   "item": "sn1s_27 SN-1 쇼츠 #1 (S&P500이 이긴 27번) — 예약 _DRhJe_s754",
    "ep": "SN-1",
    "owner": "firemap-video-producer",
-   "gates_ok": null,
-   "note": "PD 2026-12-08 22:25: 12/11 MD-1·12/12 NDG-1 뒤 지수 축으로 바꿈 · compete.md 7편(시작 시점 한 번만 잡은 편 7/7) · 숫자 61/0 · 새 녹음 0 · 45.9초 · 예약은 SN-1 롱폼 예약(12/9 올리기 전 확인 뒤) 다음, 관문 기한 12/13 07:20 · 23:24 v4 렌더(out/sn1s_27_c1_ds.mp4 51.9초) 눈 검사 통과 — 남은 것: bgcheck·커버·upload.json(SN-1 videoId 나온 뒤)"
+   "gates_ok": "2026-12-09 02:40",
+   "note": "PD 2026-12-09 02:40: 예약 _DRhJe_s754(publishAt 12/13 19:20, videos.list private+publishAt 확인) · 관문 6개 통과(서식·AI 티·A-49·음량·안전 영역 50/50·디자인 배경 100%) · v7(첫 줄 새로 녹음, 글자 든 배경·검은 커튼 뺌) · yt_pair: D28H1ooOl6w · PD 2026-12-08 22:25: 12/11 MD-1·12/12 NDG-1 뒤 지수 축으로 바꿈 · compete.md 7편(시작 시점 한 번만 잡은 편 7/7) · 숫자 61/0 · 새 녹음 0 · 45.9초 · 예약은 SN-1 롱폼 예약(12/9 올리기 전 확인 뒤) 다음, 관문 기한 12/13 07:20 · 23:24 v4 렌더(out/sn1s_27_c1_ds.mp4 51.9초) 눈 검사 통과 — 남은 것: bgcheck·커버·upload.json(SN-1 videoId 나온 뒤)"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

@@ -688,3 +688,4 @@ $L
 - [편집 검수 요청] firemap-editor ← youtube-loop 20:53 트랙:C: SD-1 script.md v1(첫 판, 말 139줄) · 숫자는 research.md 대조 표(scriptnum 90/0) · 끝 줄 '일요일…부동산'은 12/20 칸 정해지면 바뀜 · 기한 12/11 12:00
 - 착수: firemap-video-producer 정기 22:1x 22:26 — 12/13 19:20 쇼츠 칸(비어 있음) sn1s_27(SN-1 클립 #1) 경쟁·조립·렌더 · BD-1·SN-1은 다른 담당 대기(visual·motion 12/11, loop 올리기 전 확인 12/9)
   완료(일부): firemap-video-producer 22:30 — **sn1s_27**(12/13 19:20 쇼츠, SN-1 클립 #1) compete 7편·숫자 65/0·이해 시험 3차 통과(뜻 7/7·권유 0)·v3 props 51.9초·렌더 renderlock 대기→진행 · 남은 것: 렌더 눈 검사·review.md·표지·예약(SN-1 videoId 뒤, 관문 12/13 07:20) · slots.json 12/13 19:20 칸 새로 적음
+- PD 23:25 sn1s_27(12/13 19:20 쇼츠): 경쟁 7편·숫자 대조·이해 시험 3차 통과·v4 렌더·눈 검사 통과. 남은 것: bgcheck·커버·upload.json — SN-1 롱폼 videoId 나온 뒤(관문 기한 12/13 07:20). 현황판(ArtifactData)은 이 세션에서 못 씀.

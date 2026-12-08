@@ -26,9 +26,8 @@
 [scenes.0.data.source] FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산
 [scenes.1.data.q] 두 지수
 [scenes.1.data.top] 1986 → 2026
-[scenes.1.data.cells.0] 미국 큰 회사 500곳
-[scenes.1.data.cells.1] 나스닥 시장의 큰 회사 100곳
-[scenes.1.data.cells.2] 나스닥100 선이 크게 꺾인 자리 ?
+[scenes.1.data.cells.0] 미국 대형주 500
+[scenes.1.data.cells.1] 나스닥 상장 비금융 대형주 100
 [scenes.1.data.layout] col
 [scenes.1.data.seed] sn1ask1
 [scenes.1.data.n] 1장
@@ -53,13 +52,14 @@
 [scenes.7.data.q] 371번 전부
 [scenes.7.data.cells.0] 나스닥100 더 남음 ?번
 [scenes.7.data.cells.1] S&P500 더 남음 ?번
+[scenes.7.data.layout] col
 [scenes.7.data.seed] sn1ask2
 [scenes.7.data.n] 2장
 [scenes.7.data.head] 371번 전부
 [scenes.8.lines.0.text] 그 달 하나하나에서 똑같이 묻어 봤습니다.
 [scenes.8.lines.1.text] 칸 하나가 시작 달 하나예요.
 [scenes.8.lines.2.text] 10년 뒤 나스닥100이 더 남았으면 주황, S&P500이 더 남았으면 회색 그대로 둡니다.
-[scenes.8.lines.3.text] 나스닥100이 더 남긴 건 344번이었어요.
+[scenes.8.lines.3.text] 그중 나스닥100이 더 남긴 건 344번이었어요.
 [scenes.8.lines.4.text] S&P500이 더 남긴 건 27번입니다.
 [scenes.8.lines.5.text] 열 번 중 아홉 번 넘게 나스닥100 쪽이었던 거죠.
 [scenes.8.lines.6.text] 다만 옆 달끼리는 기간이 거의 겹쳐서, 371번이 따로 일어난 일은 아니에요.
@@ -101,7 +101,6 @@
 [scenes.14.lines.3.text] 그럼 S&P500이 이긴 27번은 어디에 있었을까요.
 [scenes.14.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.15.data.q] S&P500이 이긴 27번
-[scenes.15.data.top] S&P500 이긴 수
 [scenes.15.data.cells.0] 1986-01~1998-10 ?번
 [scenes.15.data.cells.1] 2001-02~2016-11 ?번
 [scenes.15.data.layout] col
@@ -195,7 +194,7 @@
 [scenes.32.lines.4.text] 짧게 들고 있을수록, 어느 쪽이 더 남았느냐보다 원금 아래로 끝났느냐가 더 자주 문제가 됐던 거죠.
 [scenes.32.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.33.data.q] 원화로 세면
-[scenes.33.data.top] 10년 원금보다 줄어든 시작 달 · 달러 → 원화
+[scenes.33.data.top] 원금보다 줄어든 시작 달
 [scenes.33.data.cells.0] 나스닥100 28 → ?번
 [scenes.33.data.cells.1] S&P500 28 → ?번
 [scenes.33.data.layout] col
@@ -228,6 +227,8 @@
 [scenes.39.data.p.twin.labels.0] 달러
 [scenes.39.data.p.twin.labels.1] 원화
 [scenes.39.data.p.twin.cells] NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+[scenes.39.data.p.twin.mid.pre] 뒤집힌 시작 달
+[scenes.39.data.p.twin.mid.text] 0번
 [scenes.39.data.title] 10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음
 [scenes.39.data.source] FRED NASDAQ100 · DEXKOUS · Yahoo ^GSPC 월말 종가 · 자체 계산
 [scenes.40.lines.0.text] 바뀌는 건 승패가 아니라, 원금보다 줄어든 때예요.
@@ -243,7 +244,6 @@
 [scenes.42.data.cells.0] 나스닥100만 ?배
 [scenes.42.data.cells.1] 반반 ?배
 [scenes.42.data.cells.2] S&P500만 ?배
-[scenes.42.data.layout] col
 [scenes.42.data.seed] sn1ask6
 [scenes.42.data.n] 6장
 [scenes.42.data.head] 하나만, 아니면 반반

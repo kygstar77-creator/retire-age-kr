@@ -1,0 +1,8 @@
+{
+ "id": "SN1",
+ "props": "sn1.json",
+ "every_frames": 30,
+ "checked_frames": 567,
+ "errors": 0,
+ "hits": []
+}

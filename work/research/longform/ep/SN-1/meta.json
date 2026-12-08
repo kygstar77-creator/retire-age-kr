@@ -1,0 +1,104 @@
+{
+  "ep": "SN-1",
+  "series": "지수 — S&P500·나스닥100",
+  "title": "S&P500과 나스닥100, 언제 사든 10년 묻었다면 어느 쪽이 더 불어났을까? 내가 산 달 찾아보기",
+  "title_by": "copywriter copy/sn1/titles.md 12/6 1위 B2(새 심사관 하나만 누른다면 3/3) · 결론 숫자 없음 C-36",
+  "title_candidates": [
+    "S&P500과 나스닥100, 언제 사든 10년 묻었다면 어느 쪽이 더 불어났을까? 내가 산 달 찾아보기",
+    "S&P500과 나스닥100, 언제 사든 10년 묻었다면 어느 쪽이 더 불어났을까?"
+  ],
+  "thumb_text_top": "미국 지수 S&P500·나스닥100",
+  "thumb_text": "아무 달에 사서 10년 / 어느 쪽이 더 남았을까?",
+  "thumb": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\SN-1-thumb\\sn1_h.png",
+  "thumb_status": "visual 12/8 09:07 본안 sn1_h(밝은 판, 짝 비교 a2 대비 2/2) · 근거 visual/SN-1-thumb/notes.md·judge/pair_thumb_1208.md",
+  "desc_first2": [
+    "S&P500과 나스닥100에 1986년 1월부터 2016년 11월까지 아무 달에나 넣고 꼭 10년 뒤에 뺐다고 치고, 시작 달 371번을 모두 셌어요.",
+    "나스닥100이 더 남은 시작 달이 344번, S&P500이 더 남은 시작 달은 27번(1998년 11월~2001년 1월 한 덩어리)이었습니다. 원화로 다시 세도 승패가 뒤집힌 달은 없었고, 원금 아래로 끝난 달 수만 달라졌어요."
+  ],
+  "desc_first2_src": "calc_out_1203.txt(371·344·27·1998-11~2001-01·뒤집힘 0·28/28→29/48) assert · research.md S1·S2·S4 · 12/9 올리기 전 확인에서 바뀌면 고침",
+  "tags": [
+    "S&P500",
+    "나스닥100",
+    "S&P500 나스닥100 비교",
+    "미국 지수 장기투자",
+    "QQQ SPY"
+  ],
+  "desc_tpl": "S&P500과 나스닥100에 1986년 1월부터 2016년 11월까지 아무 달에나 넣고 꼭 10년 뒤에 뺐다고 치고, 시작 달 371번을 모두 셌어요.\n나스닥100이 더 남은 시작 달이 344번, S&P500이 더 남은 시작 달은 27번(1998년 11월~2001년 1월 한 덩어리)이었습니다. 원화로 다시 세도 승패가 뒤집힌 달은 없었고, 원금 아래로 끝난 달 수만 달라졌어요.\n특정 지수나 상품을 사거나 팔라는 뜻이 아닙니다. 지난 가격을 센 비교 자료이고, 가격지수라 배당은 빠져 있습니다.\n\n카페에 올린 5·10·15·20년 전체 표와 시작 연도별 표: {CAFE}\n파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=sn-1\n\n{CHAPTERS}\n\n출처(지수 2026.11 말 종가까지)\n· 나스닥100 일별 종가(NASDAQ OMX Group): FRED NASDAQ100 https://fred.stlouisfed.org/series/NASDAQ100\n· 나스닥100 지수 설명(비금융 대형 100곳): Nasdaq https://indexes.nasdaqomx.com/Index/Overview/NDX\n· S&P500 월봉 종가(2차): Yahoo Finance ^GSPC https://finance.yahoo.com/quote/%5EGSPC/history/\n· S&P500 월평균(2차 대조): Robert Shiller U.S. Stock Markets 1871-Present http://www.econ.yale.edu/~shiller/data.htm\n· 원/달러 환율(연준 H.10): FRED DEXKOUS https://fred.stlouisfed.org/series/DEXKOUS\n· 분배금 재투자 대조(2차): Yahoo Finance QQQ·SPY 수정 종가\n{STOCK}\n계산 가정: 어느 달 말 종가에 넣고 꼭 10년 뒤 같은 달 말 종가에 뺌 · 두 지수 다 값이 있는 1986-01부터, 10년이면 2016-11 시작까지 371번 · 가격지수(배당 빠짐) · 원화 = 넣을 때와 뺄 때 그달 말 원/달러 환율로 바꿈 · 지수 2026-11 말 종가까지\n\n내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요. 숫자는 모두 위 원문에서 가져와 파이어맵이 계산했습니다.",
+  "desc": "S&P500과 나스닥100에 1986년 1월부터 2016년 11월까지 아무 달에나 넣고 꼭 10년 뒤에 뺐다고 치고, 시작 달 371번을 모두 셌어요.\n나스닥100이 더 남은 시작 달이 344번, S&P500이 더 남은 시작 달은 27번(1998년 11월~2001년 1월 한 덩어리)이었습니다. 원화로 다시 세도 승패가 뒤집힌 달은 없었고, 원금 아래로 끝난 달 수만 달라졌어요.\n특정 지수나 상품을 사거나 팔라는 뜻이 아닙니다. 지난 가격을 센 비교 자료이고, 가격지수라 배당은 빠져 있습니다.\n\n카페에 올린 5·10·15·20년 전체 표와 시작 연도별 표: https://cafe.naver.com/firemap\n파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=sn-1\n\n0:00 여는 말\n0:28 두 지수\n1:02 371번 전부\n2:14 S&P500이 이긴 27번\n3:51 들고 있는 길이\n5:05 원화로 세면\n6:08 하나만, 아니면 반반\n7:18 함정\n8:32 정리\n\n출처(지수 2026.11 말 종가까지)\n· 나스닥100 일별 종가(NASDAQ OMX Group): FRED NASDAQ100 https://fred.stlouisfed.org/series/NASDAQ100\n· 나스닥100 지수 설명(비금융 대형 100곳): Nasdaq https://indexes.nasdaqomx.com/Index/Overview/NDX\n· S&P500 월봉 종가(2차): Yahoo Finance ^GSPC https://finance.yahoo.com/quote/%5EGSPC/history/\n· S&P500 월평균(2차 대조): Robert Shiller U.S. Stock Markets 1871-Present http://www.econ.yale.edu/~shiller/data.htm\n· 원/달러 환율(연준 H.10): FRED DEXKOUS https://fred.stlouisfed.org/series/DEXKOUS\n· 분배금 재투자 대조(2차): Yahoo Finance QQQ·SPY 수정 종가\n영상 일부: Furkan Elveren / Pexels (https://www.pexels.com/video/a-person-pouring-coffee-into-a-cup-on-top-of-a-newspaper-27956814/)\n영상 일부: Just For Music And Film / Pexels (https://www.pexels.com/video/falling-euro-coins-into-glass-jar-for-savings-34263260/)\n영상 일부: Aleks BM / Pexels (https://www.pexels.com/video/rain-water-sliding-down-the-glass-window-surface-5197762/)\n영상 일부: olia danilevich / Pexels (https://www.pexels.com/video/using-a-calculator-5466763/)\n영상 일부: olia danilevich / Pexels (https://www.pexels.com/video/a-person-counting-money-5466779/)\n영상 일부: MART  PRODUCTION / Pexels (https://www.pexels.com/video/a-person-tearing-a-piace-of-weekly-planner-from-a-surface-7744341/)\n영상 일부: cottonbro studio / Pexels (https://www.pexels.com/video/chess-pieces-on-the-weighing-scale-8431825/)\n영상 일부: Yaroslav Shuraev / Pexels (https://www.pexels.com/video/woman-looking-through-a-glass-window-8890683/)\n계산 가정: 어느 달 말 종가에 넣고 꼭 10년 뒤 같은 달 말 종가에 뺌 · 두 지수 다 값이 있는 1986-01부터, 10년이면 2016-11 시작까지 371번 · 가격지수(배당 빠짐) · 원화 = 넣을 때와 뺄 때 그달 말 원/달러 환율로 바꿈 · 지수 2026-11 말 종가까지\n\n내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요. 숫자는 모두 위 원문에서 가져와 파이어맵이 계산했습니다.",
+  "chapter_titles": [
+    "여는 말",
+    "두 지수",
+    "371번 전부",
+    "S&P500이 이긴 27번",
+    "들고 있는 길이",
+    "원화로 세면",
+    "하나만, 아니면 반반",
+    "함정",
+    "정리"
+  ],
+  "chapters": [
+    [
+      0,
+      "여는 말"
+    ],
+    [
+      28,
+      "두 지수"
+    ],
+    [
+      62,
+      "371번 전부"
+    ],
+    [
+      135,
+      "S&P500이 이긴 27번"
+    ],
+    [
+      231,
+      "들고 있는 길이"
+    ],
+    [
+      306,
+      "원화로 세면"
+    ],
+    [
+      369,
+      "하나만, 아니면 반반"
+    ],
+    [
+      438,
+      "함정"
+    ],
+    [
+      513,
+      "정리"
+    ]
+  ],
+  "chapters_note": "video/sn1.json strip.starts(sn1props.py) — props 길이 566.1초",
+  "voice": "Chirp 3 HD Charon 1.1 · 144줄 · 543.4초",
+  "missing": 0,
+  "publishAt": "2026-12-10T11:30:00+09:00",
+  "privacy": "private",
+  "privacy_note": "예약 공개(private+publishAt) — 정해진 시각에 공개로 바뀜",
+  "paid": false,
+  "coupang": null,
+  "synthetic": true,
+  "veo": false,
+  "synthetic_note": "AI 음성 내레이션 → containsSyntheticMedia True. AI 생성 그림 없음(판·격자는 calc 값으로 그림, 실사는 Pexels)",
+  "answers": {
+    "q1_바꿔끼우기": "아니오 — FRED 나스닥100 1차 일별 종가로 1986년부터 시작 달 371번(5·10·15·20년 모두)을 직접 세고 원/달러(DEXKOUS)로 다시 셈. 경쟁 13편은 기간 수익률 한두 개 비교(toc_compare).",
+    "q2_연달아보기": "예 — 앞 편 12/8 MD-1(부동산 재건축)과 축이 다르고, 지수 축 앞 편 NDX-1(12/4, 고점 뒤 본전 기간)과 질문(두 지수 시작 달별 승패)이 다름.",
+    "q3_약속이행": "예 — 제목·썸네일의 '어느 쪽이 더'는 2장(371번 중 344·27)이 답하고, '내가 산 달 찾아보기'는 2장 격자(해·달 칸)가 답한다.",
+    "q4_조언으로들리나": "아니오 — 금지 말 0, 6장 반반은 지난 셈만, 끝·설명에 '권유 아님' 줄.",
+    "q5_사람의몫": "예 — 'S&P500이 이긴 27번은 1998-11~2001-01 한 덩어리'·'원화로 세면 승자는 안 바뀌고 원금 되찾기만 바뀐다'는 원자료로 갈라 낸 우리 판단."
+  },
+  "endscreen": {
+    "how": "Studio 최종 화면 — 업로드 뒤",
+    "status": "미정 — 채팅 세션 몫"
+  },
+  "made_by": "firemap-video-producer",
+  "made_at": "2026-12-08",
+  "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/sn1_ds.mp4",
+  "click_ok": [],
+  "todo": "12/8 16시 PD 첫 판 — 남은 것: 렌더(16:19~) → screen·bgcheck·deess·눈 검사·scorecard → editor 설명란 서명(desc_1208.txt) → 12/9 올리기 전 확인(youtube-loop) → cafe_url → gate·예약 12/10 11:30"
+}

@@ -6,3 +6,8 @@
 2026-12-07 10:27 | firemap-video-producer 정기 10:1x | 끝 — 0:0 다시 받기·check·받아쓰기 통과, 남은 것 motion 장 카드(sn1_asks.json)
 2026-12-07 13:18 | firemap-video-producer 정기 13:1x | sn1props 다시(장 카드 옴)·lfrender text·editor stamp·렌더
 2026-12-07 13:29 | firemap-video-producer 정기 13:1x | 끝 — 화면 글자 서명·판 3장 고침·motion 5장면 요청, 렌더는 그 뒤
+2026-12-08 16:17 | firemap-video-producer 정기 16:1x | sn1props 다시(motion 12/8 고침 받음)·lfrender text·stamp·렌더
+2026-12-08 16:53 | firemap-video-producer 정기 16:1x | 렌더 2 진행 중(받아쓰기 9→2줄), 남은 것 readback 2:3·3:18·렌더 뒤 검사·관문 칸
+17:49 렌더 2 멈춤(ovcheck 단계) → 2:3 대본 '그중'(editor 17:47) → 받아쓰기 144/0 → 렌더 3 시작. 남은 것: 렌더 뒤 검사·bench 통과 줄·루프 3칸
+18:02 렌더 3 거부(자막 '그중' 한 줄, editor 18:02 재서명) → 렌더 4 시작
+19:16 끝(PD 12/8) — 렌더 4·검사·bench·scorecard·cafe.md·sn1s_specs 끝, 다음 PD: 올리기 전 확인 뒤 cafe_url·설명란 서명·up

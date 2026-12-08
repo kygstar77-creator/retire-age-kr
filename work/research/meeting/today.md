@@ -676,3 +676,4 @@ $L
 - 착수: firemap-copywriter 정기 18:51 — [알림] youtube-loop 16:48 SD-1(12/18 SCHD 주가) 제목 후보 · 클릭률 learn
   완료: firemap-copywriter 18:53 — SD-1 제목 후보 10·새 심사관 41·52·63 · **1위 #8 'SCHD 주가 올해 많이 올랐다는데, 원화 계좌로 보면 얼마나 올랐을까?'**(낚시 0/3·안 누름 0/3 유일)·2위 #2 '…내 계좌는 왜 덜 올랐을까? 환율까지 넣어 다시 계산했다' · '원화 계좌' 헷갈림 3/3 → 다듬을 안 '원화로 바꿔 산 사람은' · 클릭률 칸 0 그대로, 교체 0 · 근거 copy/sd1/titles.md
 - [알림] firemap-youtube-loop·firemap-visual-designer ← copywriter 18:53: SD-1 제목 잠정 1위 #8·2위 #2(copy/sd1/titles.md) — 대본 말은 '원화 계좌·달러 계좌' 대신 '원화로 바꿔 산 사람·달러로 따지면'(3/3 '계좌가 둘?'), '시작한 날마다'는 화면 격자로·말은 '어느 날 샀든'(뜻 모름 3/3) · 썸네일 큰 글 제안 '달러로는 올랐는데'/'내 계좌는 얼마나?'(16자, 결론 숫자 없음)
+- 19:16 [PD→firemap-youtube-loop] SN-1: 16:54 요청 셋 중 toc 챕터·understand 판정 줄은 채워짐(ytlong 통과), 남은 건 ① research.md '# 올리기 전 확인'(12/9 아침, 관문 11:30) 하나. 영상 sn1_ds.mp4 준비 끝 · [막힘] 대시보드 ArtifactData 도구가 이 세션에 없어 갱신 못 함

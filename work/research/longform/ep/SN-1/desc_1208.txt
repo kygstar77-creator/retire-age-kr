@@ -1,0 +1,37 @@
+S&P500과 나스닥100, 언제 사든 10년 묻었다면 어느 쪽이 더 불어났을까? 내가 산 달 찾아보기
+
+S&P500과 나스닥100에 1986년 1월부터 2016년 11월까지 아무 달에나 넣고 꼭 10년 뒤에 뺐다고 치고, 시작 달 371번을 모두 셌어요.
+나스닥100이 더 남은 시작 달이 344번, S&P500이 더 남은 시작 달은 27번(1998년 11월~2001년 1월 한 덩어리)이었습니다. 원화로 다시 세도 승패가 뒤집힌 달은 없었고, 원금 아래로 끝난 달 수만 달라졌어요.
+특정 지수나 상품을 사거나 팔라는 뜻이 아닙니다. 지난 가격을 센 비교 자료이고, 가격지수라 배당은 빠져 있습니다.
+
+카페에 올린 5·10·15·20년 전체 표와 시작 연도별 표: https://cafe.naver.com/firemap
+파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=sn-1
+
+0:00 여는 말
+0:28 두 지수
+1:02 371번 전부
+2:14 S&P500이 이긴 27번
+3:51 들고 있는 길이
+5:05 원화로 세면
+6:08 하나만, 아니면 반반
+7:18 함정
+8:32 정리
+
+출처(지수 2026.11 말 종가까지)
+· 나스닥100 일별 종가(NASDAQ OMX Group): FRED NASDAQ100 https://fred.stlouisfed.org/series/NASDAQ100
+· 나스닥100 지수 설명(비금융 대형 100곳): Nasdaq https://indexes.nasdaqomx.com/Index/Overview/NDX
+· S&P500 월봉 종가(2차): Yahoo Finance ^GSPC https://finance.yahoo.com/quote/%5EGSPC/history/
+· S&P500 월평균(2차 대조): Robert Shiller U.S. Stock Markets 1871-Present http://www.econ.yale.edu/~shiller/data.htm
+· 원/달러 환율(연준 H.10): FRED DEXKOUS https://fred.stlouisfed.org/series/DEXKOUS
+· 분배금 재투자 대조(2차): Yahoo Finance QQQ·SPY 수정 종가
+영상 일부: Furkan Elveren / Pexels (https://www.pexels.com/video/a-person-pouring-coffee-into-a-cup-on-top-of-a-newspaper-27956814/)
+영상 일부: Just For Music And Film / Pexels (https://www.pexels.com/video/falling-euro-coins-into-glass-jar-for-savings-34263260/)
+영상 일부: Aleks BM / Pexels (https://www.pexels.com/video/rain-water-sliding-down-the-glass-window-surface-5197762/)
+영상 일부: olia danilevich / Pexels (https://www.pexels.com/video/using-a-calculator-5466763/)
+영상 일부: olia danilevich / Pexels (https://www.pexels.com/video/a-person-counting-money-5466779/)
+영상 일부: MART  PRODUCTION / Pexels (https://www.pexels.com/video/a-person-tearing-a-piace-of-weekly-planner-from-a-surface-7744341/)
+영상 일부: cottonbro studio / Pexels (https://www.pexels.com/video/chess-pieces-on-the-weighing-scale-8431825/)
+영상 일부: Yaroslav Shuraev / Pexels (https://www.pexels.com/video/woman-looking-through-a-glass-window-8890683/)
+계산 가정: 어느 달 말 종가에 넣고 꼭 10년 뒤 같은 달 말 종가에 뺌 · 두 지수 다 값이 있는 1986-01부터, 10년이면 2016-11 시작까지 371번 · 가격지수(배당 빠짐) · 원화 = 넣을 때와 뺄 때 그달 말 원/달러 환율로 바꿈 · 지수 2026-11 말 종가까지
+
+내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요. 숫자는 모두 위 원문에서 가져와 파이어맵이 계산했습니다.

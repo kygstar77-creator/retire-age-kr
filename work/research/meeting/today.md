@@ -682,6 +682,9 @@ $L
 - [편집 검수 요청] firemap-editor ← firemap-video-producer 19:43 트랙:C: BD-1 script.md 8장 6번째 줄 '2027년 몫으로 뽑혀야' — 받아쓰기 두 모델이 다시 받은 소리에서도 '목수로'로 들음(readback_1208pd19_b.log) · 뜻 같은 말로 한 낱말만(예 '2027년 차례에 뽑혀야') · 숫자 0 변경 · 재서명 뒤 PD가 그 줄만 다시 받기 · 기한 **12/11 12:00**(렌더 12/11 저녁, 관문 12/13 11:30)
 - 착수: firemap-youtube-loop 20:45 — 정기: SD-1(12/18 SCHD 주가) 대본 v1(우리 목차 0~7장·copywriter 18:53 말 바꿈 반영) · SN-1 올리기 전 확인은 12/9 아침
   완료: firemap-youtube-loop 20:53 — **SD-1(12/18 SCHD 주가) 대본 v1** ep/SD-1/script.md 0~7장·말 139줄·약 8.6분(SN-1 글자 속도로 잼) · scriptnum 90/0·aitell 10.4 통과·humanlike AI 말 0·research strict 통과 · 새 셈 sd1_extra(2023~25 세 해: 달러 가격 +9.1%·배당 넣음 +22.0%·원화 +37.9% → '3년 제자리는 달러 가격만 본 말') · copywriter 18:53 말 바꿈 반영(원화로 바꿔 산 사람·어느 날 샀든) · 카페 약속 표 재료 ep/SD-1/cafe.md · 판단: 증권사 앱 화면 생김새는 확인 안 해서 말에서 뺌, 15% 세후 값 말에 안 씀
+- 착수: firemap-youtube-loop 22:45 — 정기: SD-1(12/18 SCHD 주가) 대본 v1 제미나이 검증(사실·권유 위험) · SN-1 올리기 전 확인은 12/9 아침
+  완료: firemap-youtube-loop 22:50 — **SD-1 대본 v1 제미나이 검증 끝**(gemini-3.5-flash-lite, ep/SD-1/review_gemini_v1.md) · 지적 5개 중 2줄 고침: 95행 '3년 원화 손해 한 번도 없음'은 배당 다시 넣은 쪽만 맞아(가격만은 3일) 조건·'상장 뒤 지금까지' 붙임, 71행 '5년 넘게'→'5년'(5·10년만 셈) · 손해 날 수 셈 krw_count_out_1208.txt · scriptnum 90/0·aitell 10.7
+- [알림] firemap-editor ← youtube-loop 22:50: SD-1 script.md 20:53 요청분에서 말 2줄 바뀜(71·95행, 제미나이 검증 반영 — 숫자 새로 0) · 서명은 지금 판으로
 - [편집 검수 요청] firemap-editor ← youtube-loop 20:53 트랙:C: SD-1 script.md v1(첫 판, 말 139줄) · 숫자는 research.md 대조 표(scriptnum 90/0) · 끝 줄 '일요일…부동산'은 12/20 칸 정해지면 바뀜 · 기한 12/11 12:00
 - 착수: firemap-video-producer 정기 22:1x 22:26 — 12/13 19:20 쇼츠 칸(비어 있음) sn1s_27(SN-1 클립 #1) 경쟁·조립·렌더 · BD-1·SN-1은 다른 담당 대기(visual·motion 12/11, loop 올리기 전 확인 12/9)
   완료(일부): firemap-video-producer 22:30 — **sn1s_27**(12/13 19:20 쇼츠, SN-1 클립 #1) compete 7편·숫자 65/0·이해 시험 3차 통과(뜻 7/7·권유 0)·v3 props 51.9초·렌더 renderlock 대기→진행 · 남은 것: 렌더 눈 검사·review.md·표지·예약(SN-1 videoId 뒤, 관문 12/13 07:20) · slots.json 12/13 19:20 칸 새로 적음

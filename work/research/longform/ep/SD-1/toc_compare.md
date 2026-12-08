@@ -44,7 +44,7 @@ youtube-loop 2026-12-08 · 표본: compete_1208.py('SCHD 주가'·'SCHD 장기�
 | 0 | 여는 질문: 올해 SCHD 주가 달러로 +31%(배당 넣음), 그런데 원화 계좌는 +20% — 같은 걸 샀는데 왜 다를까 | 내 계좌는 왜 덜 올랐나 | https://www.youtube.com/watch?v=ZYatUkqCZ8M |
 | 1 | SCHD 주가 해마다: 2023~25 가격 +9% 제자리 → 2026 +28%, 종가 최고 11/4 | SCHD 왜 3년 안 올랐나 | https://www.youtube.com/watch?v=-HgmZvx5G40 |
 | 2 | 상장 뒤 아무 날 샀다면(달러): 1년 손해 12.7%·3년 0.1%·5년 0% — 다른 채널 셈과 같은 값 | 아무 때나 사도 되나 | https://www.youtube.com/watch?v=-HgmZvx5G40 |
-| 3 | 같은 셈을 원화로: 1년 손해 3.9% — 그 15년 원화가 약해진 몫(1,156→1,315원) **(우리 빈칸)** | 한국 사람은 결과가 다른가 | https://www.youtube.com/watch?v=AKV7ZfGORDg |
+| 3 | 같은 셈을 원화로: 1년 손해 3.9% — 그 15년 원화가 약해진 몫(상장일 1,137.7 → 1,315.2원, ECOS) **(우리 빈칸)** | 한국 사람은 결과가 다른가 | https://www.youtube.com/watch?v=AKV7ZfGORDg |
 | 4 | 해마다 환율 덕·탓: 2024년 환율 +14% 덕(달러 +10.8% → 원화 +26.4%), 2026년 -8.2% 탓 | 환율 때문에 얼마나 | https://www.youtube.com/watch?v=ZYatUkqCZ8M |
 | 5 | 환율 꼭대기(7/2, 1,554원)에 샀다면: 달러 +10.4%, 원화 -6.5% | 환율 높을 때 사면 | https://www.youtube.com/watch?v=AKV7ZfGORDg |
 | 6 | 배당 다시 넣음 vs 받아 쓰기(15% 원천징수 뗀 근사) | 배당 재투자하면 얼마나 | https://www.youtube.com/watch?v=_G3C_oVh2SU |

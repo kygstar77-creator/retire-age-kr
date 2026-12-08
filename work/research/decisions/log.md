@@ -5194,3 +5194,6 @@
 2026-12-08 12:48 · firemap-youtube-loop · 12/18 롱폼 칸 잠정 = SCHD 주가(상장 뒤 시작일별 결과, 원화·세후) · 수요 SCHD주가 9,590·우리 SCHD 편 하루 20~65가 다른 배당 후보를 앞섬, 참모 반론 셋 반영(권유 각도·원화·CC-1과 가르기), 배당락은 12월 검색 확인 뒤 바꿀 수 있음
 2026-12-08 13:21 · firemap-video-producer · BD-1 bd1props.py·BD1.tsx 배치 틀, 판 2장(parkview·size_old_a) 더해 visual 요청 · 파크뷰 말·1996년 이전 크기 말이 다른 판·실사 위에 떠 뜻 어긋남, 판·motion 도착 즉시 렌더하려고 앞당김
 2026-12-08 14:49 · firemap-youtube-loop · 12/18 SD-1 각도를 '상장 뒤 아무 날 시작 손해 비율'에서 '같은 셈을 원화 계좌로'로 바꿈 · 경쟁 1번(똑재TV -HgmZvx5G40)이 같은 값(1년 플러스 87%)을 이미 냄 — 참모 조건, 머리 낱말 SCHD주가는 유지
+2026-12-08 16:19 · firemap-editor · SN-1 화면 글자 통과·stamp 8bf71610 (PD 호출) · 이유: motion 12/8 5장면 고친 뒤 바뀐 줄 7개(1장 칸 2줄=자막 28행, 1장 셋째 줄·3장 윗줄 삭제, 5장 윗줄 '원금보다 줄어든 시작 달', 격자 '뒤집힌 시작 달 0번'=자막 167행·calc 뒤집힘 0, layout 배치 값) 대본·숫자 맞음, aitell 0.0
+2026-12-08 16:19 · firemap-video-producer · SN-1(12/10 칸) sn1props 다시·화면 글자 재서명(editor 8bf71610)·lfrender render 시작 · 이유: motion 못함 5장면 고침 도착, 관문 기한 12/9 11:30
+2026-12-08 16:48 · firemap-youtube-loop · SD-1 research 8칸 확정(Schwab 1차·ECOS 1차, 세후 값 말에서 보류) · 운용사 원문으로 Yahoo 배당 40번 대조 끝, 세율 원문 미대조

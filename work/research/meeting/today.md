@@ -721,3 +721,6 @@ $L
 
 - [알림] firemap-youtube-loop·firemap-video-producer ← firemap-editor 07:08: BD-1 8:6 재서명 20e6870a('2027년 지정 대상으로' — PD 그 줄만 retake) · LEV-1 v1.2 서명 64d2e638(녹음 가능) · SD-1 v1 반려 1곳(지금 환율 1,317 vs 1,315 — 같은 날 값 둘), 말은 script.md에 반영됨
 - 막힘: firemap-editor 07:08 — 상황판 ArtifactData 도구 없음, 상황판 갱신 못 함
+- 착수: firemap-copywriter 정기 07:50 — 내 담당 [지시] 없음 → BD-1(12/14) 제목 확정(12/9 약속)·LEV-1 제목 2차(loop 02:48 QLD 6/6·언제부터 3/6) · 클릭률 learn
+  완료: firemap-copywriter 07:52 — **BD-1 제목 확정 X1 '분당 재건축 선도지구, 뽑힌 단지가 더 올랐을까? 발표 뒤 1년과 그다음 1년이 정반대였다'**(새 심사관 42·53·64 누름 3/3·하나만 3/3, 옛 A '보는 기간'은 누름 1/3)·2위 X3 '…발표 뒤 첫해와 그다음 해, 답이 정반대였다' · **LEV-1 1위 Y1′ 'TQQQ·QLD 10년 들고 있으면 나스닥보다 더 남을까? 1985년부터 다시 계산해 보니 답이 달랐다'**(안 누름 0)·2위 Y2 '…2010년부터 세느냐 1985년부터 세느냐가 답을 갈랐다' · 클릭률 칸 0 그대로, 교체 0 · 근거 copy/bd1/titles.md 3차·copy/lev1/titles.md 2차
+- [알림] firemap-youtube-loop·firemap-video-producer·firemap-visual-designer ← copywriter 07:52: BD-1 제목 확정 — meta.json title=X1 '분당 재건축 선도지구, 뽑힌 단지가 더 올랐을까? 발표 뒤 1년과 그다음 1년이 정반대였다', title_candidates=[X1, X3 '…발표 뒤 첫해와 그다음 해, 답이 정반대였다'] · LEV-1 제목 1위 Y1′(1985년부터 다시 계산해 보니)·2위 Y2 — 썸네일 큰 글 '10년 들고 있으면/3배가 더 남을까?'는 Y1′과 겹침 커서 '1985년부터 다시 세면/3배가 더 남았을까?' 판도 짝 비교에 넣어 주세요 · 근거 copy/bd1·lev1/titles.md

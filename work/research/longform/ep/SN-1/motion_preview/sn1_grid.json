@@ -37,7 +37,8 @@
     "big": [
      {
       "at": 0,
-      "text": "10년 뒤, 어느 쪽이 더 남았을까?"
+      "text": "10년 뒤, 어느 쪽이 더 남았을까?",
+      "hero": true
      },
      {
       "at": 4,
@@ -233,7 +234,8 @@
      {
       "at": 0.4,
       "mode": "only",
-      "val": "S"
+      "val": "S",
+      "zoom": 1.85
      },
      {
       "at": 5,
@@ -253,7 +255,8 @@
       "at": 1,
       "text": "27번",
       "pre": "1998-11 ~ 2001-01",
-      "gray": true
+      "gray": true,
+      "preZ": 84
      }
     ]
    },
@@ -322,6 +325,8 @@
     "monthLabel": "월",
     "yearEvery": 5,
     "seed": "sn1t",
+    "yz": 36,
+    "soft": true,
     "twin": {
      "labels": [
       "달러",
@@ -329,7 +334,12 @@
      ],
      "cells": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
      "at": 0.15,
-     "dur": 60
+     "dur": 60,
+     "mid": {
+      "pre": "뒤집힌 시작 달",
+      "text": "0번",
+      "at": 1
+     }
     }
    },
    "lines": [
@@ -751,7 +761,8 @@
      "note": "가운데 값도 한 칸일 뿐",
      "base": "원금",
      "atMid": 0,
-     "atNote": 2
+     "atNote": 2,
+     "cap": 8
     }
    },
    "lines": [

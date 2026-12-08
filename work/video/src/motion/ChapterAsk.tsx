@@ -22,12 +22,15 @@ export type ChapterAskProps = {
   foot?: string;             // 식 한 줄(선택)
   layout?: 'row' | 'col';
   num?: boolean;             // 세로 칸 앞에 1·2·3(손 동그라미, 먹색) — 11/27 심사 C '함정은 번호 붙인 목록으로'
+  bare?: boolean;            // 12/8 SN-1 심사 '작은 줄+밑줄 빈칸 반복' — 밑줄 없음, 칸 글자 ≥ 질문의 0.68배, 기준 줄 64
   end: number;               // 장면 길이(프레임)
 };
 
 const out = Easing.out(Easing.cubic);
 const g = (f: number, a: number, d = 14, e = out) => interpolate(f, [a, a + d], [0, 1], {...CL, easing: e});
-const units = (t: string) => [...t].reduce((a, c) => a + (/[ㄱ-힝]/.test(c) ? 1 : /\s/.test(c) ? 0.32 : 0.58), 0);
+// 12/8 2차(judge_1208mo c_asks 편집자 못함): bare면 '?'를 주황·1.2배로 — 카드마다 강조 하나(값 자리)
+const qMark = (c: string, bare?: boolean) => !bare || !c.includes('?') ? c : c.split('?').flatMap((s, i) => i ? [<span key={i} style={{color: T.accent, fontSize: '1.2em'}}>?</span>, s] : [s]);
+const units = (t: string) => [...t].reduce((a, c) => a + (/[ㄱ-힝㎡]/.test(c) ? 1 : /\s/.test(c) ? 0.32 : 0.58), 0);
 const fit = (t: string, room: number, max: number, min = 54) => Math.max(min, Math.min(max, Math.floor(room / Math.max(1, units(t)))));
 
 export const ChapterAsk: React.FC<ChapterAskProps> = (p) => {
@@ -36,12 +39,14 @@ export const ChapterAsk: React.FC<ChapterAskProps> = (p) => {
   const stamp = r('m') > 0.5;
   const cells = p.cells ?? []; const col = p.layout === 'col';
   const has = cells.length > 0 || !!p.foot;  // eslint-disable-line
-  const qz = fit(p.q, 1500, has ? 118 : 136);
-  const cz = col ? fit(cells.reduce((a, b) => units(a) > units(b) ? a : b, ''), 1300, 80, 58) : fit(cells.reduce((a, b) => units(a) > units(b) ? a : b, ''), 1500 / Math.max(1, cells.length) - 120, 92, 50);
-  const rowH = cz * (col ? 1.95 : 1.55);
+  const qz = Math.min(fit(p.q, 1500, has ? 118 : 136), p.bare && has ? 108 : 999);
+  const cz0 = col ? fit(cells.reduce((a, b) => units(a) > units(b) ? a : b, ''), 1300, 80, 58) : fit(cells.reduce((a, b) => units(a) > units(b) ? a : b, ''), 1500 / Math.max(1, cells.length) - 120, 92, 50);
+  const longest = Math.max(1, ...cells.map((c) => units(c)));
+  const cz = p.bare ? Math.max(cz0, Math.min(Math.round(qz * 0.68), Math.floor((col ? 1500 : 1560 / Math.max(1, cells.length) - 40) / longest))) : cz0;
+  const rowH = cz * (col ? (p.bare ? 1.6 : 1.95) : 1.55);
   const fz = cells.length ? 66 : 120;
   // 블록 전체 높이를 재서 자막 위 영역(90~880)의 가운데에 둔다 — 11/27 첫 미리보기: 위에 몰려 아래 절반이 빔
-  const tz = p.topZ ?? 58; const hTop = p.top ? Math.round(tz * 1.8) : 0, hQ = qz * 1.2, hC = cells.length ? 90 + (col ? cells.length * rowH : rowH) : 0, hF = p.foot ? (cells.length ? 30 : 90) + fz * 1.2 : 0;
+  const tz = p.topZ ?? (p.bare ? 64 : 58); const hTop = p.top ? Math.round(tz * 1.8) : 0, hQ = qz * 1.2, hC = cells.length ? 90 + (col ? cells.length * rowH : rowH) : 0, hF = p.foot ? (cells.length ? 30 : 90) + fz * 1.2 : 0;
   const y0 = Math.round(90 + (790 - (hTop + hQ + hC + hF)) / 2);
   const yTop = y0, yq = y0 + hTop, yC = yq + hQ + 90, yF = yq + hQ + hC + (cells.length ? 30 : 90);
   // 질문 들어오기
@@ -53,7 +58,7 @@ export const ChapterAsk: React.FC<ChapterAskProps> = (p) => {
   const cA = (i: number) => 18 + i * 9;
   const z = interpolate(f, [0, Math.max(1, p.end)], [1, 1.03], CL);
   const mk = p.mark ?? -1;
-  const cw = col ? 1200 : 1500 / Math.max(1, cells.length);
+  const cw = col ? 1200 : (p.bare ? 1560 : 1500) / Math.max(1, cells.length);
   const cx0 = 960 - (cw * cells.length) / 2;
   const colW = Math.max(0, ...cells.map((c) => units(c))) * cz; const colL = 960 - colW / 2 + (p.num ? 60 : 0);
   return (
@@ -72,12 +77,14 @@ export const ChapterAsk: React.FC<ChapterAskProps> = (p) => {
           const w = units(c) * cz;
           return <React.Fragment key={i}>
             <div style={{position: 'absolute', left: x, width: col ? colW + 40 : cw, top: y, textAlign: col ? 'left' : 'center', ...F, fontWeight: 800, fontSize: cz, color: T.ink, opacity: o,
-              transform: `translateX(${(1 - o) * (col ? -30 : 24)}px)`, whiteSpace: 'nowrap'}}>{c}</div>
+              transform: `translateX(${(1 - o) * (col ? -30 : 24)}px)`, whiteSpace: 'nowrap'}}>{qMark(c, p.bare)}</div>
             {/* 12/2 motion: 세로 목록 밑줄은 그 글자 왼쪽 끝에서 시작해 그 글자 길이만(심사 '밑줄이 왼쪽으로 삐져나옴') */}
-            {i !== mk ? <HandUnderline x={col ? x + 2 : x + cw / 2 - Math.min(cw - 40, w + 60) / 2} y={y + cz * 1.28} w={col ? w + 10 : Math.min(cw - 40, w + 60)} p={g(f, cA(i) + 6, 12)} color={col ? T.ink : T.ink2} seed={i + 2} stroke={col ? 9 : 7} /> : null}
+            {i !== mk && !p.bare ? <HandUnderline x={col ? x + 2 : x + cw / 2 - Math.min(cw - 40, w + 60) / 2} y={y + cz * 1.28} w={col ? w + 10 : Math.min(cw - 40, w + 60)} p={g(f, cA(i) + 6, 12)} color={col ? T.ink : T.ink2} seed={i + 2} stroke={col ? 9 : 7} /> : null}
             {col && p.num ? <><div style={{position: 'absolute', left: colL - 130, width: 80, top: y, textAlign: col ? 'left' : 'center', ...F, fontWeight: 800, fontSize: cz, color: T.ink2, opacity: o}}>{i + 1}</div>
               <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}><HandCircle cx={colL - 90} cy={y + cz * 0.62} rx={cz * 0.62} ry={cz * 0.62} p={g(f, cA(i) + 4, 12)} color={T.ink3} /></svg></> : null}
-            {!col && i > 0 ? <HandDivider x={x} y={y - 6} h={cz * 1.4} p={g(f, cA(i) - 4, 10)} color={T.ink2} /> : null}
+            {!col && i > 0 && !p.bare ? <HandDivider x={x} y={y - 6} h={cz * 1.4} p={g(f, cA(i) - 4, 10)} color={T.ink2} /> : null}
+            {/* 12/8 2차: bare 가로 칸 사이는 곧은 2px 세로선(심사 '휜 가는 구분선이 흠집처럼') */}
+            {!col && i > 0 && p.bare ? <div style={{position: 'absolute', left: x - 1, top: y - 6, width: 2, height: cz * 1.4 * g(f, cA(i) - 4, 10), background: T.ink3}} /> : null}
             {i === mk ? <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}>
               <HandCircle cx={col ? x + w / 2 : x + cw / 2} cy={y + cz * 0.62} rx={w / 2 + (col ? 26 : 70)} ry={cz * (col ? 0.75 : 0.9)} p={g(f, cA(cells.length) + 8, 18)} /></svg> : null}
           </React.Fragment>;

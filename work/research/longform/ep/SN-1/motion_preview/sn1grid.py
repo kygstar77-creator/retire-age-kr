@@ -1,6 +1,7 @@
 # SN-1 371칸 격자(MonthGrid) 재료 — 2026-12-06 motion
 # 칸 값: calc.py res[10]를 그대로 다시 돌려 얻고 calc_out_1203.txt·script.md 숫자와 assert(새 숫자 0)
 # 글자: script.md 화면 지시·말에서 assert · 줄 길이: voice.json 있으면 그 frames, 없으면 어림
+# 12/8: 새 심사관 못함 고침 — open 첫 프레임 큰 물음(hero) · s27 덩어리 확대(zoom 1.85)·날짜 큰 글 · two_grids 사이 '뒤집힌 시작 달 0번'·연도 글자 36·주황 옅게 · trap2 8배 위 잘림(물결)·끝값 64
 # 12/7: two_grids(5장 격자 두 장, MonthGrid twin)·trap2(7장 배수 막대 줄, MonthGrid sorted) 더함
 # 출력: sn1_grid.json {cells, uses:{…}} (PD SN1.tsx에 part 'grid'로) + _sn1_<쓰임>.json(미리보기 SN1Grid)
 import json, os, re, sys, io, contextlib, importlib.util
@@ -40,6 +41,8 @@ for t in ('나스닥100이 더 남긴 건 344번이었어요.', 'S&P500이 더 �
 krw = ''.join('N' if r[3] > r[4] else 'S' for r in rows)
 assert all(r[3] is not None for r in rows) and krw == cells and '원화(DEXKOUS) 371번: 손해 나스닥100 29 · S&P500 48 · 승패 뒤집힘 0' in C
 assert "왼쪽 '달러', 오른쪽 '원화' · 칸 색이 똑같음" in S and '[자막: 원화로 다시 센 승패 · 5·10·15·20년 모두 뒤집힌 시작 달 0번]' in S
+assert '뒤집힌 시작 달 0번' in S   # 12/8 두 격자 사이 큰 답 = 자막 167행 글자
+assert sum(v > 8 for v in [r[1] for r in rows]) == 28   # 12/8 trap2 cap 8배: 잘리는 막대 28개(물결)
 for t in ('371번 전부를 원화로 다시 세어 봤습니다.', '승자가 바뀐 시작 달은 한 번도 없었어요.'): assert t in SAY, t
 
 
@@ -59,21 +62,21 @@ src = 'FRED NASDAQ100 · Yahoo ^GSPC 월말 종가 · 자체 계산'
 uses = {
   # 0장 끝 4줄 앞: 빈 격자가 왼쪽 위부터 켜짐 + 큰 물음
   'open': ('S&P500 vs 나스닥100 · 10년 묻은 시작 달 1986-01 ~ 2016-11', ln('S&P500과 나스닥100, 아무 달', 7),
-           dict(seed='sn1o', blank=True, steps=[dict(at=0.9, mode='draw', dur=260), dict(at=4, mode='light', dur=150), dict(at=5, mode='only', val='S')], big=[dict(at=0, text=Q), dict(at=4, text='371번', pre='시작 달'), dict(at=5, text='27번', pre='S&P500이 이긴 달')])),
+           dict(seed='sn1o', blank=True, steps=[dict(at=0.9, mode='draw', dur=260), dict(at=4, mode='light', dur=150), dict(at=5, mode='only', val='S')], big=[dict(at=0, text=Q, hero=True), dict(at=4, text='371번', pre='시작 달'), dict(at=5, text='27번', pre='S&P500이 이긴 달')])),
   # 2장: 회색 격자 → 해마다 한 줄씩 주황 → 344·27 → 화살표 물음
   'fill': ('10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음', ln('그 달 하나하나에서', 10),
            dict(seed='sn1f', blank=True, steps=[dict(at=-1, mode='draw', dur=1), dict(at=2.1, mode='fill', dur=150), dict(at=7, mode='find', text='내가 처음 산 달은 몇 번 칸?')],
                 big=[dict(at=3, text='번', pre='나스닥100', accent=True, count=dict(to=nN, from_='N')), dict(at=4, text='27번', pre='S&P500', gray=True)])),
   # 3장: 회색 27칸만 밝게 + 덩어리 동그라미 → 2001년 1월·2월 칸 확대
   's27': ('S&P500이 더 남긴 27번', ln('격자를 다시 보면', 8),
-          dict(seed='sn1s', steps=[dict(at=-1, mode='fill', dur=1), dict(at=0.4, mode='only', val='S'), dict(at=5, mode='pair', pair=[j, j + 1], pairText=['2001년 1월', '2월'])],
-               big=[dict(at=1, text='27번', pre='1998-11 ~ 2001-01', gray=True)])),
+          dict(seed='sn1s', steps=[dict(at=-1, mode='fill', dur=1), dict(at=0.4, mode='only', val='S', zoom=1.85), dict(at=5, mode='pair', pair=[j, j + 1], pairText=['2001년 1월', '2월'])],
+               big=[dict(at=1, text='27번', pre='1998-11 ~ 2001-01', gray=True, preZ=84)])),
   # 5장(12/7): 격자 두 장 '달러'·'원화' — 원화 칸은 calc.py res[10]의 원화 배수(r[3]·r[4])로 새로 칠함, 달러 칸과 같음을 assert(뒤집힘 0)
   'two_grids': ('10년 묻기 371번 · 주황 = 나스닥100 더 남음 · 회색 = S&P500 더 남음', ln('371번 전부를 원화로', 3),
-          dict(seed='sn1t', twin=dict(labels=['달러', '원화'], cells=krw, at=0.15, dur=60))),
+          dict(seed='sn1t', yz=36, soft=True, twin=dict(labels=['달러', '원화'], cells=krw, at=0.15, dur=60, mid=dict(pre='뒤집힌 시작 달', text='0번', at=1)))),
   # 7장 trap2(12/7): 나스닥100 10년 배수 371개를 줄 세움, 가운데(186번째) 3.78배만 주황
   'trap2': ('줄 세운 371개 배수 막대 · 나스닥100 · 짙은 회색 = S&P500 더 남음', ln('또 하나, 평균이나', 3),
-          dict(seed='sn1b', sorted=dict(vals=srt, win=win, ends=['0.43배', '21.06배'], mid=185, midText='3.78배', note='가운데 값도 한 칸일 뿐', base='원금', atMid=0, atNote=2))),
+          dict(seed='sn1b', sorted=dict(vals=srt, win=win, ends=['0.43배', '21.06배'], mid=185, midText='3.78배', note='가운데 값도 한 칸일 뿐', base='원금', atMid=0, atNote=2, cap=8))),
 }
 # count.from_ → from(파이썬 예약어 피함)
 for u in uses.values():

@@ -1,0 +1,342 @@
+{
+ "asks": {
+  "1": {
+   "q": "분당, 얼마나 올랐나",
+   "top": "2023-12~2024-11 → 2025-12~2026-11",
+   "cells": [
+    "145곳의 가운데 ?%",
+    "내린 단지 ?곳"
+   ],
+   "layout": "col",
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask1",
+   "n": "1장"
+  },
+  "2": {
+   "q": "선도지구가 뭔가",
+   "top": "노후계획도시 정비 및 지원에 관한 특별법",
+   "cells": [
+    "분당 선도지구 ?구역",
+    "2026년 분당 특별정비구역 ?개 구역"
+   ],
+   "layout": "col",
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask2",
+   "n": "2장"
+  },
+  "3": {
+   "q": "뽑힌 단지가 더 올랐나",
+   "top": "발표 뒤 첫해",
+   "cells": [
+    "먼저 뽑힌 단지 ?%",
+    "안 뽑힌 단지 ?%"
+   ],
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask3",
+   "n": "3장"
+  },
+  "3-1": {
+   "q": "먼저 뽑힌 단지끼리도",
+   "top": "발표 전 1년→최근 1년",
+   "cells": [
+    "시범현대 ?%",
+    "가장 덜 오른 곳 ?%"
+   ],
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask3-1",
+   "n": "3-1장"
+  },
+  "4": {
+   "q": "어디가 더 올랐나",
+   "top": "발표 전 1년→최근 1년",
+   "cells": [
+    "1996년 이전 준공 ?%",
+    "1997년 이후 ?%"
+   ],
+   "layout": "col",
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask4",
+   "n": "4장"
+  },
+  "4-1": {
+   "q": "집 크기에 따라",
+   "cells": [
+    "60㎡ 이하 ?%",
+    "60~85㎡ ?%",
+    "85㎡ 넘음 ?%"
+   ],
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask4-1",
+   "n": "4-1장"
+  },
+  "5": {
+   "q": "발표 뒤 몇 달, 거래는 몇 건",
+   "top": "해제 뺀 매매 건수 · 발표 뒤 첫해",
+   "cells": [
+    "1차 12곳 373 → ?건",
+    "그 밖 119곳 3,167 → ?건"
+   ],
+   "layout": "col",
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask5",
+   "n": "5장"
+  },
+  "6": {
+   "q": "누구라면",
+   "cells": [
+    "먼저 뽑힌 단지를 가지고 있다면 ?",
+    "안 뽑힌 단지를 가지고 있다면 ?"
+   ],
+   "layout": "col",
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask6",
+   "n": "6장"
+  },
+  "7": {
+   "q": "놓치기 쉬운 것",
+   "top": "같은 자료, 다른 창",
+   "cells": [
+    "최근 1년 ?",
+    "발표 전 1년→최근 1년 ?"
+   ],
+   "layout": "col",
+   "mark": -1,
+   "bare": true,
+   "seed": "bd1ask7",
+   "n": "7장"
+  }
+ },
+ "preview": {
+  "cards": [
+   {
+    "data": {
+     "q": "분당, 얼마나 올랐나",
+     "top": "2023-12~2024-11 → 2025-12~2026-11",
+     "cells": [
+      "145곳의 가운데 ?%",
+      "내린 단지 ?곳"
+     ],
+     "layout": "col",
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask1",
+     "n": "1장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "선도지구가 뭔가",
+     "top": "노후계획도시 정비 및 지원에 관한 특별법",
+     "cells": [
+      "분당 선도지구 ?구역",
+      "2026년 분당 특별정비구역 ?개 구역"
+     ],
+     "layout": "col",
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask2",
+     "n": "2장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "뽑힌 단지가 더 올랐나",
+     "top": "발표 뒤 첫해",
+     "cells": [
+      "먼저 뽑힌 단지 ?%",
+      "안 뽑힌 단지 ?%"
+     ],
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask3",
+     "n": "3장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "먼저 뽑힌 단지끼리도",
+     "top": "발표 전 1년→최근 1년",
+     "cells": [
+      "시범현대 ?%",
+      "가장 덜 오른 곳 ?%"
+     ],
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask3-1",
+     "n": "3-1장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "어디가 더 올랐나",
+     "top": "발표 전 1년→최근 1년",
+     "cells": [
+      "1996년 이전 준공 ?%",
+      "1997년 이후 ?%"
+     ],
+     "layout": "col",
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask4",
+     "n": "4장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "집 크기에 따라",
+     "cells": [
+      "60㎡ 이하 ?%",
+      "60~85㎡ ?%",
+      "85㎡ 넘음 ?%"
+     ],
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask4-1",
+     "n": "4-1장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "발표 뒤 몇 달, 거래는 몇 건",
+     "top": "해제 뺀 매매 건수 · 발표 뒤 첫해",
+     "cells": [
+      "1차 12곳 373 → ?건",
+      "그 밖 119곳 3,167 → ?건"
+     ],
+     "layout": "col",
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask5",
+     "n": "5장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "누구라면",
+     "cells": [
+      "먼저 뽑힌 단지를 가지고 있다면 ?",
+      "안 뽑힌 단지를 가지고 있다면 ?"
+     ],
+     "layout": "col",
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask6",
+     "n": "6장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   },
+   {
+    "data": {
+     "q": "놓치기 쉬운 것",
+     "top": "같은 자료, 다른 창",
+     "cells": [
+      "최근 1년 ?",
+      "발표 전 1년→최근 1년 ?"
+     ],
+     "layout": "col",
+     "mark": -1,
+     "bare": true,
+     "seed": "bd1ask7",
+     "n": "7장",
+     "end": 75
+    },
+    "frames": 75,
+    "lines": [
+     {
+      "text": "",
+      "cap": null,
+      "frames": 75,
+      "audio": null
+     }
+    ]
+   }
+  ]
+ }
+}

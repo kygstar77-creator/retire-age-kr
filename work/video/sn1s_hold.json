@@ -1,0 +1,366 @@
+{
+ "fps": 30,
+ "name": "sn1s_hold",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "S&P500이 더 남긴 때",
+  "5년 열에 하나→20년 1번"
+ ],
+ "hot": "20년 1번",
+ "answer": {
+  "label": "S&P500 vs 나스닥100 · 1986년부터 시작 달 전부",
+  "items": [
+   "S&P500이 더 남긴 때 5년 10.2% · 10년 7.3% · 15년 3.9% · 20년 251번 중 1번",
+   "가장 나쁜 달 5년 뒤 나스닥100 34%만 · S&P500 79% 남음"
+  ],
+  "arrow": false
+ },
+ "base": "FRED NASDAQ100(1986-01~) · Yahoo ^GSPC · 월말 종가, 가격지수 · 파이어맵 계산",
+ "long": "D28H1ooOl6w",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "질문",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "아무 달에 한 번 넣고",
+      "누가 더 남았나?",
+      "",
+      0,
+      "ink"
+     ],
+     [
+      "5년 들고 있으면",
+      "10.2% S&P500 승",
+      "",
+      140,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "S&P500과 나스닥100, 오래 둘수록 누가 더 남았을까요?",
+     "audio": "audio/sn1s/8ecfd7bf4d0b66e4.wav",
+     "frames": 98
+    },
+    {
+     "n": 2,
+     "text": "5년만 들고 있었다면, S&P500이 이긴 때가 열 번에 한 번쯤이었어요.",
+     "audio": "audio/sn-1/275d17b67a21d32d.wav",
+     "frames": 142
+    }
+   ],
+   "frames": 240
+  },
+  {
+   "kind": "vs",
+   "label": "길게",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "10년 들고 있으면",
+      "7.3% S&P500 승",
+      "",
+      24,
+      "ink"
+     ],
+     [
+      "15년",
+      "3.9% S&P500 승",
+      "",
+      100,
+      "ink"
+     ],
+     [
+      "20년",
+      "251번 중 딱 1번(0.4%)",
+      "",
+      180,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "10년 들고 있으면, 열 번에 한 번이 안 됐고요.",
+     "audio": "audio/sn1s/11a0edaac9166276.wav",
+     "frames": 83
+    },
+    {
+     "n": 4,
+     "text": "15년이 되면 스무 번에 한 번도 안 됩니다.",
+     "audio": "audio/sn-1/04407ea07a397695.wav",
+     "frames": 87
+    },
+    {
+     "n": 5,
+     "text": "20년이면 이긴 건 딱 한 번이에요.",
+     "audio": "audio/sn-1/4c5bc5f9ff5523d7.wav",
+     "frames": 71
+    }
+   ],
+   "frames": 241
+  },
+  {
+   "kind": "vs",
+   "label": "줄었다",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "오래 둘수록",
+      "S&P500 승 줄어듦",
+      "",
+      6,
+      "accent"
+     ],
+     [
+      "이 자료에선",
+      "1986년~ 배당 뺀 지수",
+      "",
+      74,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "오래 들고 있을수록, 이 자료에선 S&P500이 이긴 몫이 줄었어요.",
+     "audio": "audio/sn-1/a798d39b334bd7dc.wav",
+     "frames": 135
+    }
+   ],
+   "frames": 135
+  },
+  {
+   "kind": "vs",
+   "label": "원금 아래",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "승패 말고",
+      "원금 아래로 끝난 때",
+      "",
+      4,
+      "ink"
+     ],
+     [
+      "5년 · 431번 중",
+      "53번 나스닥100",
+      "",
+      269,
+      "ink"
+     ],
+     [
+      "5년 · 431번 중",
+      "83번 S&P500",
+      "",
+      328,
+      "accent"
+     ],
+     [
+      "가장 나쁜 달 5년 뒤",
+      "34%만 남은 나스닥100",
+      "",
+      513,
+      "accent"
+     ],
+     [
+      "같은 달 S&P500",
+      "79% 남음",
+      "",
+      608,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "승패 말고, 원금보다 줄어든 때도 따로 셌습니다.",
+     "audio": "audio/sn-1/1e9abc6b07280f14.wav",
+     "frames": 89
+    },
+    {
+     "n": 8,
+     "text": "5년 들고 있을 때는 S&P500 쪽이 원금 아래로 끝난 적이 더 많았어요.",
+     "audio": "audio/sn-1/29c5d9338705ba95.wav",
+     "frames": 167
+    },
+    {
+     "n": 9,
+     "text": "나스닥100은 53번, S&P500은 그보다 많은 83번이었습니다.",
+     "audio": "audio/sn-1/57e37f4e32bed315.wav",
+     "frames": 131
+    },
+    {
+     "n": 10,
+     "text": "대신 줄어든 깊이는 나스닥100이 더 깊었어요.",
+     "audio": "audio/sn-1/470ab26d45774751.wav",
+     "frames": 98
+    },
+    {
+     "n": 11,
+     "text": "가장 나빴던 달에 나스닥100은 3분의 1쯤만 남았는데, 같은 달 S&P500은 그보다 훨씬 많이 남았거든요.",
+     "audio": "audio/sn-1/2b85b19338079e08.wav",
+     "frames": 190
+    }
+   ],
+   "frames": 675
+  },
+  {
+   "kind": "vs",
+   "label": "10·15년",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "10년 원금 아래",
+      "둘 다 28번",
+      "",
+      8,
+      "ink"
+     ],
+     [
+      "15년 원금 아래",
+      "나스닥100만 1번",
+      "",
+      116,
+      "ink"
+     ],
+     [
+      "그 한 번도",
+      "원금보다 1% 모자람",
+      "",
+      220,
+      "accent"
+     ],
+     [
+      "지난 값일 뿐",
+      "앞으로 같다는 뜻 아님",
+      "",
+      270,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 12,
+     "text": "10년에서는 둘 다 스물여덟 번으로 같아졌고요.",
+     "audio": "audio/sn-1/92190527d4097923.wav",
+     "frames": 80
+    },
+    {
+     "n": 13,
+     "text": "15년이 되면 원금보다 줄어든 건 나스닥100의 한 번뿐이었습니다.",
+     "audio": "audio/sn-1/826a758af9225cb3.wav",
+     "frames": 120
+    },
+    {
+     "n": 14,
+     "text": "그것도 원금에서 1% 모자란 정도였어요.",
+     "audio": "audio/sn-1/b7c788d9d708e960.wav",
+     "frames": 101
+    }
+   ],
+   "frames": 337
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/sn1/cut/sn1_8431825_0_r98.mp4",
+   "from": 0,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_36657225_3_r142.mp4",
+   "from": 98,
+   "frames": 142,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8890683_0_r83.mp4",
+   "from": 240,
+   "frames": 83,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8890683_3.5_r87.mp4",
+   "from": 323,
+   "frames": 87,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_15671645_18_r71.mp4",
+   "from": 410,
+   "frames": 71,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_6326847_4_r135.mp4",
+   "from": 481,
+   "frames": 135,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_34263260_0_r89.mp4",
+   "from": 616,
+   "frames": 89,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8431825_3_r167.mp4",
+   "from": 705,
+   "frames": 167,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8890683_9_r131.mp4",
+   "from": 872,
+   "frames": 131,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_6975456_14_r98.mp4",
+   "from": 1003,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_15671645_20_r190.mp4",
+   "from": 1101,
+   "frames": 190,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_6326847_9_r80.mp4",
+   "from": 1291,
+   "frames": 80,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_36657225_6.5_r120.mp4",
+   "from": 1371,
+   "frames": 120,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_6975456_5_r137.mp4",
+   "from": 1491,
+   "frames": 137,
+   "start": 0
+  }
+ ],
+ "credits": "Ammad Rasool · Just For Music And Film · K · T Leish · Yaroslav Shuraev · cottonbro studio · kaboompics (Pexels License)"
+}

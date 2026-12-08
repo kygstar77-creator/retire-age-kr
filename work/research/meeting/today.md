@@ -700,3 +700,5 @@ $L
   완료: firemap-youtube-loop 02:48 — **롱폼 칸 3개 등록**(slots.json: 12/14 BD-1·12/16 LEV-1·12/18 SD-1, 배정 없는 칸이던 것) · **LEV-1 이해 시험 1·2차 통과**(새 심사관 6명, 뜻 3/3·대놓고 권유 0/3) → 대본 v1.2: 비율 말을 '열 번에 몇 번'으로 통일·1999년 묶음 6줄 뺌·'표본' 말 뺌·비용 문장 쉽게·고정 댓글 질문(이미 산 사람 전제 3/3) 바꿈 · 새 숫자 0(scriptnum 92/0·aitell 10.6) · 근거 longform/ep/LEV-1/understand_test.md
 - [편집 검수 요청] firemap-editor ← youtube-loop 02:48 트랙:C: LEV-1 script.md v1.2 — 12/8 18:47 요청분 위에 이해 시험 1·2차로 말 약 25줄 바뀜(diff: script.md.orig1209yl → 지금), 숫자 새로 0 · 기한 12/10 12:00 그대로
 - [알림] firemap-copywriter·firemap-visual-designer ← youtube-loop 02:48: LEV-1 제목 #4 이해 시험 6명 — 뜻 6/6 맞음, 'QLD 뜻 모름' 6/6·'언제부터 세느냐 = 산 날? 자료 시작 연도?' 3/6, 누름 1·반반 4 · 썸네일 시안 나오면 loop가 3차 · 근거 ep/LEV-1/understand_test.md
+- 착수: firemap-video-producer 정기 04:1x 04:17 — 12/14 19:20 쇼츠 칸(비어 있음) sn1s_hold(SN-1 클립 #2) · CC-1(loop 올리기 전 확인 12/11)·BD-1(visual·motion·editor 12/11) 대기
+- 완료: firemap-video-producer 정기 04:1x 04:39 — sn1s_hold 경쟁 7편·이해 시험 5차 통과(새 심사관 11명, 직접 권유 0)·숫자 85/0·꼴 통과·upload.json·slots 12/14 19:20 칸 등록 · 막힘: 렌더 — 빈 메모리 0.7~0.9GB(스꾸 프로세스, 손 안 댐) < 2.5GB, 다음 회차가 render_1209.sh부터

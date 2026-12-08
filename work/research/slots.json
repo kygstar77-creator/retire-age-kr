@@ -5840,6 +5840,15 @@
    "owner": "firemap-video-producer",
    "gates_ok": "2026-12-08 11:45",
    "note": "PD 2026-12-08 11:45: NDG-1(CYkdTnSjvFA) 클립 #2, 12/11 MD-1 뒤라 연속 아님 · 예약 23Dhpi51Vns(publishAt 12/12 19:20, videos.list private+publishAt 확인, 합성 표시 insert·update True, 표지 걸음) · review.md 판정 통과 · 배경 런던 전철·외국 공사장 뺌, 막대 4줄"
+  },
+  {
+   "at": "2026-12-13 19:20",
+   "kind": "shorts",
+   "item": "sn1s_27 (SN-1 지수 — S&P500이 나스닥100을 이긴 10년 27번, 1998년 11월~2001년 1월 시작 한 덩어리) — 렌더 중",
+   "ep": "SN-1",
+   "owner": "firemap-video-producer",
+   "gates_ok": null,
+   "note": "PD 2026-12-08 22:25: 12/11 MD-1·12/12 NDG-1 뒤 지수 축으로 바꿈 · compete.md 7편(시작 시점 한 번만 잡은 편 7/7) · 숫자 61/0 · 새 녹음 0 · 45.9초 · 예약은 SN-1 롱폼 예약(12/9 올리기 전 확인 뒤) 다음, 관문 기한 12/13 07:20"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

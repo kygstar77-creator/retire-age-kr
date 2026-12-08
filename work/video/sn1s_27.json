@@ -1,0 +1,370 @@
+{
+ "fps": 30,
+ "name": "sn1s_27",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "S&P500이 이긴 27번",
+  "언제 산 돈이었나?"
+ ],
+ "hot": "27번",
+ "answer": {
+  "label": "S&P500 vs 나스닥100 · 10년 묻은 시작 달 371번",
+  "items": [
+   "S&P500이 이긴 27번 · 1998년 11월~2001년 1월 시작"
+  ],
+  "arrow": false
+ },
+ "base": "FRED NASDAQ100(1986-01~) · Yahoo ^GSPC · 월말 종가, 가격지수 · 파이어맵 계산",
+ "long": null,
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "27번",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "한 번에 넣고 10년",
+      "어느 쪽이 더 남았나?",
+      "",
+      0,
+      "ink"
+     ],
+     [
+      "시작 달 371번 중",
+      "S&P500 27번",
+      "",
+      198,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "S&P500과 나스닥100, 아무 달이나 골라 넣고 10년을 그냥 뒀다면 어느 쪽이 더 남았을까요?",
+     "audio": "audio/sn-1/6605549fc3f62a0a.wav",
+     "frames": 180
+    },
+    {
+     "n": 2,
+     "text": "S&P500이 더 남긴 건 27번입니다.",
+     "audio": "audio/sn-1/562223a20295c777.wav",
+     "frames": 90
+    }
+   ],
+   "frames": 270
+  },
+  {
+   "kind": "vs",
+   "label": "덩어리",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "흩어지지 않고",
+      "한 덩어리",
+      "",
+      21,
+      "ink"
+     ],
+     [
+      "시작 달",
+      "1998년 11월부터",
+      "",
+      101,
+      "ink"
+     ],
+     [
+      "",
+      "2001년 1월까지",
+      "",
+      143,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "27번이 한 덩어리로 붙어 있어요.",
+     "audio": "audio/sn-1/b174464683d5d9b5.wav",
+     "frames": 71
+    },
+    {
+     "n": 4,
+     "text": "2000년을 사이에 두고, 2년 조금 넘게 이어진 달들이에요.",
+     "audio": "audio/sn-1/fbfc6a0ce8679ec7.wav",
+     "frames": 120
+    }
+   ],
+   "frames": 191
+  },
+  {
+   "kind": "vs",
+   "label": "앞뒤",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "1998년 10월까지 시작",
+      "S&P500 0번",
+      "",
+      39,
+      "ink"
+     ],
+     [
+      "2001년 2월~ 190번",
+      "전부 나스닥100",
+      "",
+      164,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "그 앞에서 시작한 10년 중엔 S&P500이 이긴 때가 한 번도 없었어요.",
+     "audio": "audio/sn-1/610022b124b95626.wav",
+     "frames": 130
+    },
+    {
+     "n": 6,
+     "text": "그 뒤에서 시작한 190번도 전부 나스닥100이 더 남겼어요.",
+     "audio": "audio/sn-1/f3f7974bb0054902.wav",
+     "frames": 116
+    }
+   ],
+   "frames": 246
+  },
+  {
+   "kind": "vs",
+   "label": "한 달 차이",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "한 달 차이로 갈림",
+      "2001년 1월",
+      "",
+      24,
+      "ink"
+     ],
+     [
+      "2001년 1월 시작",
+      "S&P500 조금 더",
+      "",
+      110,
+      "accent"
+     ],
+     [
+      "2001년 2월 시작",
+      "나스닥100 앞섬",
+      "",
+      232,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "한 달 차이로 승자가 갈린 곳도 바로 여기예요.",
+     "audio": "audio/sn-1/a6ccbf65b30ca50d.wav",
+     "frames": 83
+    },
+    {
+     "n": 8,
+     "text": "2001년 1월에 시작한 쪽은 S&P500이 조금 더 남겼습니다.",
+     "audio": "audio/sn-1/0a4168531e4bcf24.wav",
+     "frames": 135
+    },
+    {
+     "n": 9,
+     "text": "한 달 뒤부터는 나스닥100이 다시 앞섰고요.",
+     "audio": "audio/sn-1/0389365d8592a4d4.wav",
+     "frames": 71
+    }
+   ],
+   "frames": 289
+  },
+  {
+   "kind": "vs",
+   "label": "골짜기",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "모두 지난 길",
+      "2000년 골짜기",
+      "",
+      29,
+      "ink"
+     ],
+     [
+      "나스닥100 고점→바닥",
+      "80% 넘게",
+      "",
+      132,
+      "ink"
+     ],
+     [
+      "S&P500 같은 때",
+      "절반 가까이",
+      "",
+      249,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 10,
+     "text": "이 무렵 시작한 돈은 모두 2000년 골짜기를 지났어요.",
+     "audio": "audio/sn-1/aefc142cdad67804.wav",
+     "frames": 98
+    },
+    {
+     "n": 11,
+     "text": "나스닥100은 그 골짜기에서, 고점부터 바닥까지 80% 넘게 빠졌습니다.",
+     "audio": "audio/sn-1/89d76e68d9be0f36.wav",
+     "frames": 136
+    },
+    {
+     "n": 12,
+     "text": "S&P500은 같은 때 절반 가까이 빠졌고요.",
+     "audio": "audio/sn-1/773c1bc2c24b7151.wav",
+     "frames": 77
+    }
+   ],
+   "frames": 311
+  },
+  {
+   "kind": "vs",
+   "label": "끝",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "이 27번에선",
+      "덜 빠진 쪽이 더 남음",
+      "",
+      34,
+      "accent"
+     ],
+     [
+      "왜 갈렸는지는",
+      "지수 숫자로 모름",
+      "",
+      145,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 13,
+     "text": "이 27번에선 덜 빠진 쪽이 끝에 더 많이 남았습니다.",
+     "audio": "audio/sn-1/49e5676d91b56228.wav",
+     "frames": 116
+    },
+    {
+     "n": 14,
+     "text": "왜 그렇게 갈렸는지까지는 이 지수 숫자가 말해 주지 않아요.",
+     "audio": "audio/sn-1/450318c5cb5ecbc5.wav",
+     "frames": 98
+    }
+   ],
+   "frames": 250
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/sn1/cut/5197762_20_r180.mp4",
+   "from": 0,
+   "frames": 180,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/8431825_0_r90.mp4",
+   "from": 180,
+   "frames": 90,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/7744341_0_r71.mp4",
+   "from": 270,
+   "frames": 71,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/7744341_3_r120.mp4",
+   "from": 341,
+   "frames": 120,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5197762_0_r130.mp4",
+   "from": 461,
+   "frames": 130,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5197762_5_r116.mp4",
+   "from": 591,
+   "frames": 116,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5466763_0_r83.mp4",
+   "from": 707,
+   "frames": 83,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5466763_3_r135.mp4",
+   "from": 790,
+   "frames": 135,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5466763_8_r71.mp4",
+   "from": 925,
+   "frames": 71,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5197762_10_r98.mp4",
+   "from": 996,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5466779_0_r136.mp4",
+   "from": 1094,
+   "frames": 136,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/5466779_5_r77.mp4",
+   "from": 1230,
+   "frames": 77,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/8431825_3_r116.mp4",
+   "from": 1307,
+   "frames": 116,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/8890683_0_r134.mp4",
+   "from": 1423,
+   "frames": 134,
+   "start": 0
+  }
+ ],
+ "credits": "Aleks BM · MART  PRODUCTION · Yaroslav Shuraev · cottonbro studio · olia danilevich (Pexels License)"
+}

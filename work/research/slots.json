@@ -5849,6 +5849,33 @@
    "owner": "firemap-video-producer",
    "gates_ok": "2026-12-09 02:40",
    "note": "PD 2026-12-09 02:40: 예약 _DRhJe_s754(publishAt 12/13 19:20, videos.list private+publishAt 확인) · 관문 6개 통과(서식·AI 티·A-49·음량·안전 영역 50/50·디자인 배경 100%) · v7(첫 줄 새로 녹음, 글자 든 배경·검은 커튼 뺌) · yt_pair: D28H1ooOl6w · PD 2026-12-08 22:25: 12/11 MD-1·12/12 NDG-1 뒤 지수 축으로 바꿈 · compete.md 7편(시작 시점 한 번만 잡은 편 7/7) · 숫자 61/0 · 새 녹음 0 · 45.9초 · 예약은 SN-1 롱폼 예약(12/9 올리기 전 확인 뒤) 다음, 관문 기한 12/13 07:20 · 23:24 v4 렌더(out/sn1s_27_c1_ds.mp4 51.9초) 눈 검사 통과 — 남은 것: bgcheck·커버·upload.json(SN-1 videoId 나온 뒤)"
+  },
+  {
+   "at": "2026-12-14 11:30",
+   "kind": "long",
+   "item": "BD-1(부동산 — 분당 재건축 선도지구, 뽑힌 단지가 더 올랐을까? 145곳 실거래, ep/BD-1)",
+   "ep": "longform/ep/BD-1",
+   "owner": "firemap-youtube-loop",
+   "gates_ok": null,
+   "note": "youtube-loop 2026-12-09 02:45: 12/7부터 '12/14 잠정'이던 편을 칸에 올림(배정 없는 칸) — 축 차례 배당 12/12 → 부동산 12/14 · v1.6 editor 서명·이해 시험 3차 통과 · PD 몫 판(visual 12/11 12:00)·motion(12/11 18:00)·렌더 · 관문 기한 12/13 11:30 · 올리기 전 확인(12/13, 1일 안)은 loop"
+  },
+  {
+   "at": "2026-12-16 11:30",
+   "kind": "long",
+   "item": "LEV-1(지수 — TQQQ·QLD 10년 들고 있으면 나스닥보다 더 남을까, 1985년부터 시작한 날마다, ep/LEV-1)",
+   "ep": "longform/ep/LEV-1",
+   "owner": "firemap-youtube-loop",
+   "gates_ok": null,
+   "note": "youtube-loop 2026-12-09 02:45: 축 차례 지수 · editor 재서명 대기(12/10 12:00)·이해 시험 1차 12/9 · 관문 기한 12/15 11:30 · 올리기 전 확인(12/15)에서 사전교육·기본예탁금 시행 상태와 끝값 다시"
+  },
+  {
+   "at": "2026-12-18 11:30",
+   "kind": "long",
+   "item": "SD-1(배당 — SCHD 주가, 같은 날 산 돈을 달러·원화로 세면, ep/SD-1)",
+   "ep": "longform/ep/SD-1",
+   "owner": "firemap-youtube-loop",
+   "gates_ok": null,
+   "note": "youtube-loop 2026-12-09 02:45: 축 차례 배당 · 대본 v1·제미나이 검증 끝, editor 서명 대기(12/11 12:00) · 관문 기한 12/17 11:30 · 12월 분배(올리기 전 확인 12/17)"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

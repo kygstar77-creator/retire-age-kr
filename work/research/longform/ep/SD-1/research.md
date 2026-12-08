@@ -70,6 +70,16 @@
 | S5 2024 해마다 달러·환율·원화 | +10.8%·+14.0%·+26.4% | 11%·14%·26% | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
 | S5 2025-01-02 시작 달러·원화 | +38.5%·+24.2% | 38%·24% | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
 | S4 상장일 2011-10-20 → 2026-12-08 환율 | 1,137.7원 → 1,315.2원 | 1,140원쯤 → 1,315원 | S4 https://ecos.bok.or.kr/ ecos_usdkrw_1208.json |
+| S5 2023-01-03→2025-12-31 달러 가격만·달러 배당 넣음·원화 배당 넣음 | +9.1%·+22.0%·+37.9% | 9%쯤·22%쯤·38% 가까이 | S5 slot1218/sd1_extra_out_1208.txt · S3 https://finance.yahoo.com/quote/SCHD/history/ · S4 https://ecos.bok.or.kr/ |
+| S5 원화 가격만 1년 손해 | 10.1% | 열에 하나쯤 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
+| S4·S5 2012~2026 환율 오른 해·내린 해 | 9·6 | 아홉 번·여섯 번 | S5 sd1_extra_out_1208.txt · S4 https://ecos.bok.or.kr/ |
+| S5 2017 달러·환율·원화 | +20.2%·-11.3%·+6.6% | 20%·7%쯤 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
+| S5 7/2 시작 원화 가격만 | -7.2% | 자막만 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
+| S5 2022 달러·환율·원화 | -3.2%·+6.9%·+3.4% | 3%쯤 손해·7%쯤·3%쯤 남음 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
+| S5 2018 달러·환율·원화 | -5.9%·+4.4%·-1.7% | 6%쯤 잃음·2% 안쪽 손해 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
+| S5 1년 셈 산 날 수 | 3,553일 | 3,500일이 넘게 | S5 krw_calc_out_1208.txt · S3 https://finance.yahoo.com/quote/SCHD/history/ |
+| 다른 분석 '아무 날 샀다면 1년 플러스'(2차, 똑재TV) | 87% | 87%쯤 — 우리 S5 손해 12.7%(=플러스 87.3%)와 같음 | 2차 https://www.youtube.com/watch?v=-HgmZvx5G40&t=455 · S3 https://finance.yahoo.com/quote/SCHD/history/ · S5 krw_calc_out_1208.txt |
+| S5 10년 보유 표본 | 1,292일(2011-10~2016-12 시작) | 자막만 | S5 krw_calc_out_1208.txt · S3 https://finance.yahoo.com/quote/SCHD/history/ |
 
 # 수요(③-1, kwvol 2026-12-08 12시 slot1218/kw_1208.txt) — 각도 낱말
 - 머리: SCHD 43,300 · SCHD주가 9,590 · SCHD배당금 4,920 → 제목 앞 'SCHD 주가'

@@ -2,3 +2,5 @@
 2026-12-08 11:00 | firemap-video-producer 정기 10:1x | 끝 — 녹음·check·받아쓰기 124/131·실사·판 목록, 남은 것 v1.6 재서명 뒤 retake·BD1.tsx/bd1props
 2026-12-08 13:19 | firemap-video-producer 정기 13:1x | bd1props.py·BD1.tsx 틀(녹음 12/8 줄 시각에 판·장면 배치)
 2026-12-08 13:21 | firemap-video-producer 정기 13:1x | 끝 — bd1props.py·BD1.tsx, 남은 것 판·motion·retake 뒤 bd1props 실행·lfrender text·render
+2026-12-08 19:17 | firemap-video-producer 정기 19:1x | BD-1 v1.6 retake(editor 15f811eb)·check·받아쓰기
+2026-12-08 19:43 | firemap-video-producer 정기 19:1x | 끝 — v1.6 11줄+retake 2줄, check·readback 통과(8:6 editor)

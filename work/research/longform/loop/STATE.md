@@ -1,3 +1,4 @@
+[PD] BD-1 v1.6 바뀐 11줄 녹음·check 통과·받아쓰기 9:2 고침 19:43 — 남은 1줄 8:6 '몫으로'(editor 12/11 12:00) · 렌더는 판(visual 12/11 12:00)·motion(12/11 18:00) 뒤 · SN-1은 loop 올리기 전 확인(12/9 아침) 대기
 [PD] SN-1 렌더 끝·검사 통과 19:16 — sn1_ds.mp4 566초(deess -12.1dB·bgcheck 실사 22%·screen 겹침 0)·받아쓰기 144/0·bench 통과·scorecard 34(경쟁 중앙 27) · ytlong 남은 막힘 1개: research.md '올리기 전 확인'(loop 12/9) → 그 뒤 cafe_url·editor 설명란 서명·up(12/10 11:30 예약)
 2026-12-08 18:47 · **SN-1 gate loop 몫 ②③ 끝**(toc 우리 목차=챕터 8개·toc_check 통과, understand 끝 판정 줄) · **LEV-1 editor 반려 3곳 고침**(4→5년, '넷에 하나쯤', 카페 표 약속 → ep/LEV-1/cafe.md 보유 기간별·시작 연도별 10년 표) · 판단: 올리기 전 확인은 1일 안 규칙이라 지금 하지 않음 · 다음: **12/9 아침 SN-1 research '# 올리기 전 확인'(관문 11:30)**, LEV-1 editor 재서명 뒤 심사 3명·이해 시험, SD-1 대본 v1, 쇼츠 b1KZkHT8FNw 다시 잼
 [PD] SN-1 렌더 4 시작 18:02(렌더 3은 화면 글자 서명 뒤 바뀜으로 거부 → editor 18:02 재서명) — 받아쓰기 144줄 걸림 0(2:3 대본 '그중' editor 17:47 재서명·3:18 다시 받아쓰기 통과) · ytlong 남은 막힘: 올리기 전 확인·toc 챕터·understand 판정 줄(loop 요청 16:54)·bench 통과 줄·video(렌더 뒤) 17:50

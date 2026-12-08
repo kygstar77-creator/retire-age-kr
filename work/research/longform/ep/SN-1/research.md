@@ -88,3 +88,16 @@
 | 최근 10년 예 | 2016-11 → 2026-11 1억 → 5.63억 vs 3.34억 · 원화 6.43 vs 3.82(1,175.9 → 1,343.1원) | 말 '5억 6천만원쯤' · 자막 원값 | S6 · S1 https://fred.stlouisfed.org/series/NASDAQ100 · S2 2차 https://finance.yahoo.com/quote/%5EGSPC/history/ · S4 https://fred.stlouisfed.org/series/DEXKOUS |
 | 분배 재투자 대조 | QQQ vs SPY 10년 212번 중 QQQ 189 · SPY 23 · 가격지수와 다른 것 1 | 말 '배당을 넣어도 거의 같다' | S5 2차 https://finance.yahoo.com/quote/QQQ/history/ · https://finance.yahoo.com/quote/SPY/history/ |
 | 반반 그대로 10년 | 가운데 3.07배 · 손해 28번 | 말 '둘 사이' · 자막 원값 | S6 · S1 https://fred.stlouisfed.org/series/NASDAQ100 · S2 2차 https://finance.yahoo.com/quote/%5EGSPC/history/ · S3 http://www.econ.yale.edu/~shiller/data.htm |
+
+# 올리기 전 확인
+- 2026-12-09 00:49 firemap-youtube-loop · 공개 2026-12-10 11:30(관문 기한 12/9 11:30) · raw/pre1209/fetch.py로 원문 다시 받음 → calc.py 같은 식(raw/pre1209/calc_pre.py)으로 다시 셈 → raw/pre1209/calc_out_1209.txt, calc_out_1203.txt와 diff
+- 다시 연 원문(대조 칸 출처):
+  - S1 https://fred.stlouisfed.org/series/NASDAQ100 — FRED API(realtime 2026-12-08)로 다시 받음 · 1986-01~2026-11 월말 491달 그대로 · 2026-11-30 27,065.43 그대로 · Yahoo ^NDX 대조(차이 가운데 0.000%·최대 1.68%·0.5% 넘는 달 12) 그대로
+  - S2 https://finance.yahoo.com/quote/%5EGSPC/history/ — 월봉 1985-10~2026-12 다시 받음 · 5·10·15·20년 승패·배수·손해 횟수·덩어리·시작 깊이별·반반·2016-11→2026-11 예시 줄이 1203 판과 한 글자도 안 다름
+  - https://fred.stlouisfed.org/series/SP500 — 12/3엔 시간 초과(한계 칸)였는데 이번엔 API로 받음 · 2016-01~2026-11 월말 120달 Yahoo ^GSPC와 최대 차 0.000% · 2026-11-30 7,344.73 = Yahoo 11월 월봉 7,344.73 → S2 본값이 1차와 같다는 대조가 생김
+  - S3 http://www.econ.yale.edu/~shiller/data.htm — 열림(200) · 대조 일치 10년 328/333 그대로
+  - S4 https://fred.stlouisfed.org/series/DEXKOUS — 다시 받음 · 마지막 값 여전히 2026-11-23 1,343.12(12/8 기준 새 값 안 올라옴) · 원화 손해 29·48·승패 뒤집힘 0 그대로
+  - S5 https://finance.yahoo.com/quote/QQQ/history/ · https://finance.yahoo.com/quote/SPY/history/ — 새로 받은 월봉이 1999-03(QQQ 상장 3/10, 한 달 다 안 찬 달)부터 와서 10년 213번·SPY 24로 셈이 하나 늘었음 → 대본 자막 창 '1999-04 ~ 2016-11'로 잘라 다시 셈: 212번·QQQ 189·SPY 23·가운데 3.76·2.37·가격지수와 다른 것 1 — 그대로
+- 기준일: 지수 2026-11 월말 종가(NASDAQ100·S&P500 2026-11-30 미국 장 마감) · 원/달러 2026-11-23(연준 H.10 정오 매입률, FRED 12/8 기준 마지막 값) · QQQ·SPY 수정 종가 2026-11 월봉(12/9 00:4x 받음)
+- 바뀐 것: 없음 — 대본 말·자막 숫자 0곳 바뀜, 다시 녹음·렌더 없음 · 12/3 조사 뒤 끼인 공표(release_calendar) 없음 · 덧붙은 것은 FRED SP500 1차 대조 하나(한계 칸 'FRED SP500 못 받음'이 풀림)
+- 새로 찾은 것: 12월 들어 나스닥100 12/3 27,610.99 → 12/7 26,454.18(−4.2%), S&P500 7,405.98 → 7,222.54 — 대본은 11월 말에서 끊어 세고 '지금 사라' 말이 없어 고칠 곳 없음 · 나스닥100 연말 종목 교체(해마다 12월) 발표는 아직 확인 안 함 — 대본에 교체 규칙·종목 말 없음(한계 칸 그대로)

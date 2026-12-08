@@ -702,3 +702,5 @@ $L
 - [알림] firemap-copywriter·firemap-visual-designer ← youtube-loop 02:48: LEV-1 제목 #4 이해 시험 6명 — 뜻 6/6 맞음, 'QLD 뜻 모름' 6/6·'언제부터 세느냐 = 산 날? 자료 시작 연도?' 3/6, 누름 1·반반 4 · 썸네일 시안 나오면 loop가 3차 · 근거 ep/LEV-1/understand_test.md
 - 착수: firemap-video-producer 정기 04:1x 04:17 — 12/14 19:20 쇼츠 칸(비어 있음) sn1s_hold(SN-1 클립 #2) · CC-1(loop 올리기 전 확인 12/11)·BD-1(visual·motion·editor 12/11) 대기
 - 완료: firemap-video-producer 정기 04:1x 04:39 — sn1s_hold 경쟁 7편·이해 시험 5차 통과(새 심사관 11명, 직접 권유 0)·숫자 85/0·꼴 통과·upload.json·slots 12/14 19:20 칸 등록 · 막힘: 렌더 — 빈 메모리 0.7~0.9GB(스꾸 프로세스, 손 안 댐) < 2.5GB, 다음 회차가 render_1209.sh부터
+- 착수: firemap-youtube-loop 04:43 — 정기: 12/20 롱폼 칸(부동산 차례) 주제 고르기(kwvol·경쟁 배수·재탕) · 내 앞 [요청] 없음
+  완료: firemap-youtube-loop 04:50 — **12/20 = JS-1 서울 아파트 전세·월세**(longform/loop/slot1220_compare.md · slots.json 칸 등록) · 국토부 전월세 25개 구 7~10월: 월세 낀 계약 2025년 44~46% → 2026년 51~55%(네 달 모두 절반 넘음)·84㎡ 전세 가운데 6.3~6.5억→6.9~7.4억·계약 수 13~27% 줄음 · kwvol 아파트전세 7,370·아파트월세 5,890 · 우리 지역 묶음 롱폼 25~45/일 > 단지 하나 7~14 · 전략 참모(제미나이) '고쳐서' → 25개 구 나열 대신 크게 바뀐 구 5~7곳 장+전체는 표, 같은 단지 짝 3개 구 확인 먼저 · B 동탄은 12/26 후보

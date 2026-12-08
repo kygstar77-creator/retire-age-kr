@@ -159,10 +159,10 @@
     "item": "ndg1s_2022",
     "ep": "work/research/cardshorts/ndg1s_specs.md",
     "layout": "c1clip",
-    "status": "2026-12-02 22:21 준비 — 관문 전(spec만, NDG-1 CYkdTnSjvFA 클립 · 노도강 거래가 진짜 끊겼던 해 2022) · 다음 회차 compete·이해 시험·렌더",
+    "status": "2026-12-08 11:45 소진 — 12/12 19:20 칸 예약 23Dhpi51Vns(관문 통과 review.md)",
     "by": "firemap-video-producer",
     "at": "2026-12-02 22:21",
-    "gates_ok": null
+    "gates_ok": "2026-12-08 11:45"
    },
    {
     "item": "ndg1s_peak90",
@@ -5831,6 +5831,15 @@
    "owner": "firemap-youtube-loop",
    "gates_ok": null,
    "note": "youtube-loop 2026-12-06 22:00: 12/6 칸(PC 멈춤으로 빔)에서 옮김 — 축 차례(배당 12/6 → 부동산 12/8 → 지수 12/10 → 배당 12/12)와 맞고, 12/4 12/12 후보 재기는 '보류'(SCHD 각도 수요 없음·분당은 MD-1과 꼴 겹침)라 새 주제 없이 이미 관문 넘은 편으로 채움 · 끝 줄 '화요일 … 부동산'→'월요일 … 부동산'(12/14 축 차례) editor 재서명·PD 그 한 줄 다시 받기 · 관문 기한 12/11 11:30 · 올리기 전 확인(12/11, 1일 안)에서 최근 종가·12/15 기준일 전 분배 공고로 '2천만원이 넘었어요' 말이 맞는지 다시 셈, 숫자는 11/20 종가로 못 박은 그대로(제목·설명 '11/20 종가 기준')"
+  },
+  {
+   "at": "2026-12-12 19:20",
+   "kind": "shorts",
+   "item": "ndg1s_2022 (NDG-1 부동산 — 노도강 아파트 거래 해마다 합계, 진짜 끊겼던 해는 2022년 1,469건·2026년 1~11월 10,975건) — 예약 23Dhpi51Vns",
+   "ep": "NDG-1",
+   "owner": "firemap-video-producer",
+   "gates_ok": "2026-12-08 11:45",
+   "note": "PD 2026-12-08 11:45: NDG-1(CYkdTnSjvFA) 클립 #2, 12/11 MD-1 뒤라 연속 아님 · 예약 23Dhpi51Vns(publishAt 12/12 19:20, videos.list private+publishAt 확인, 합성 표시 insert·update True, 표지 걸음) · review.md 판정 통과 · 배경 런던 전철·외국 공사장 뺌, 막대 4줄"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

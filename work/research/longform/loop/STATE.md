@@ -1,3 +1,4 @@
+[PD] ndg1s_2022 예약 https://youtu.be/23Dhpi51Vns (12/12 19:20) 11:46
 [PD] MD-1 공개 확인·첫 댓글 UgymDEr4wPcWGlsdDUJ4AaABAg 11:31 · 고정 대기: 0cvGtrfgQbw 11:32
 [PD] BD-1 녹음 131줄 끝·check 통과·받아쓰기 124/131(걸림 7 — v1.6 재서명 뒤 바뀐 6줄과 같이 retake) · 실사 7·board_list·visual(12/11 12:00)·motion(12/11 18:00) 요청 · MD-1 첫 댓글 11:31 자동 11:00
 [PD] BD-1 녹음 시작 10:18 (editor v1.5 서명 뒤, 3차 심사는 loop — 바뀌면 줄만 retake)

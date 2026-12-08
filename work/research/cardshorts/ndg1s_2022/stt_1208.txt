@@ -1,0 +1,42 @@
+gemini-3-flash-preview | 노원 도봉 강북 아파트 거래 2026년엔 벌써 1만 건을 넘었어요.
+gemini-3.5-flash | 노원 도봉 강북 아파트 거래 2016년엔 벌써 1만 건을 넘었어요.
+gemini-3.5-flash-lite | 노원 도봉 강북 아파트 거래 2026년엔 벌써 1만 건을 넘었어요.
+gemini-3.5-flash | 노원 도봉 강북 아파트 거래 2016년엔 벌써 1만 건을 넘었어요.
+gemini-3.8-flash ERR HTTP Error 503: Service Unavailable
+--- 6d500a97aae0b48e
+gemini-3.5-flash | 노원 도봉 강북 아파트 거래 2016년에는 벌써 1만 건을 넘었어요.
+gemini-3-flash-preview | 노원 도봉 강북 아파트 거래 2026년에는 벌써 1만 건을 넘었어요.
+gemini-3.5-flash-lite | 노원 도봉 강북 아파트 거래 2006년에는 벌써 2만 건을 넘었어요.
+--- 대조군 NDG-1 2:6(롱폼 공개본)
+gemini-3.5-flash | 2026년은 두 달을 남기고 벌써 1만 건을 넘었어요.
+gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+--- dac089e223e1359d
+gemini-3.5-flash | 2026년 노원, 도봉, 강북 아파트 거래는 벌써 1만 건을 넘었어요.
+gemini-3.5-flash-lite | 2026년 5월 도봉 강북 아파트 거래는 벌써 1만 건을 넘었어요.
+gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+gemini-3-flash-preview | 2020년 노원, 도봉, 강북 아파트 거래는 벌써 1만 건을 넘었어요.
+gemini-3.8-flash ERR HTTP Error 503: Service Unavailable
+gemini-flash-latest | 2020년 노원, 도봉, 강북 아파트 거래는 벌써 1만 건을 넘었어요.
+--- e9364f2e1b76f387 (say 한글 '이천이십육')
+gemini-3.5-flash ERR The read operation timed out
+gemini-3.5-flash-lite | 노원구 중계동 강북구 아파트 거래 2026년엔 벌써 2만 건을 넘었어요.
+gemini-flash-latest ERR The read operation timed out
+gemini-3.5-flash ERR HTTP Error 503: Service Unavailable
+gemini-flash-latest ERR HTTP Error 503: Service Unavailable
+gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+--- 8a7c47f4223adaad (v2)
+gemini-3.5-flash ERR The read operation timed out
+gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+--- 85baf097b6f954b1 (v2)
+gemini-3.5-flash | 생각보다 줄어든 건 맞지만 끊긴 건 아니에요.
+gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+--- 8a7c47f4223adaad (v2)
+gemini-3.5-flash | 노원 도봉 강북 거래 2026년에 벌써 1만 건 넘었어요.
+gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+gemini-3.5-flash-lite | 노원 도봉 강북구에 2026년엔 벌써 1만 건 넘었어요.
+--- 38039d520892944a (v2)
+gemini-3.5-flash ERR HTTP Error 503: Service Unavailable
+gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+gemini-3.5-flash-lite | 4월에 비하면 줄어든 건 맞지만 끊긴 건 아니에요.

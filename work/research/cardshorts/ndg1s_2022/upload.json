@@ -1,0 +1,29 @@
+{
+ "name": "ndg1s_2022",
+ "ep": "NDG-1",
+ "from_long": "CYkdTnSjvFA",
+ "mp4": "work/video/out/ndg1s_2022_c1_ds.mp4",
+ "publishAt": "2026-12-12T19:20:00+09:00",
+ "publish_plan": "12/12 19:20 쇼츠(부동산 축) · ndg1s_specs.md #2 · 12/11 MD-1 클립 뒤 다른 롱폼, NDG-1 직전 클립(12/10)과 하루 띄움",
+ "title": "노도강 아파트 거래, 정말 끊겼을까? 해마다 세어 보면 #shorts",
+ "description": "전체 계산: https://youtu.be/CYkdTnSjvFA · 노도강 거래 건수·꼭대기 대비 값·신고가까지\n\n국토부 실거래로 노원·도봉·강북 아파트 매매를 해마다 세어 보면, 2026년은 11월까지 10,975건으로 집값이 한창 오르던 2021년 한 해(6,588건)보다 많아요. 진짜로 거래가 끊겼던 해는 2022년으로, 열두 달을 다 합쳐도 1,469건이었습니다. 그 조짐은 2021년에 이미 보여, 1월 969건이던 한 달 거래가 12월에는 107건까지 줄었어요. 그러니 거래가 끊겼다는 뉴스를 보시면, 어느 달과 비교한 건지 먼저 보세요(2026년 안에서도 4월 1,612건 → 9월 709건처럼 달마다 차이가 큽니다). 최근 “거래 급감” 쇼츠·기사는 대개 전월이나 4월 vs 9월처럼 달끼리 비교해요.\n\n해마다 합계: 2021년 6,588건 · 2022년 1,469건 · 2023년 4,467건 · 2024년 6,348건 · 2025년 8,355건 · 2026년(1~11월) 10,975건 (화면 막대는 2021·2022·2025·2026 네 해)\n\n실거래 신고 건수를 센 것이에요. 거래는 계약 뒤 30일 안에 신고하니 11월 숫자는 더 늘어나고, 거래가 늘거나 준 이유는 실거래 자료에 나오지 않습니다. 사거나 팔라는 뜻이 아닙니다.\n\n자료: 국토교통부 아파트 매매 실거래가(2021-01~2026-11 계약, 2026-12-01에 받은 신고분, 해제 거래 뺌) · 신고가 = 2026년 거래가 같은 단지·같은 면적의 2021~2025년 최고가를 넘은 것 · 파이어맵 계산(NDG-1)\n배경 영상: Aleksandr Morozov · FREE VIDEO HAPPY · Stephen Leonardi · vignesh srivatsav (Pexels License)\nAI 음성 내레이션",
+ "tags": "노도강 아파트,노원구 아파트 거래량,아파트 거래량,노원구 아파트 실거래",
+ "layout": "c1clip",
+ "look": "live",
+ "title_review": {
+  "understand": "understand.md"
+ },
+ "cover": "work/research/cardshorts/ndg1s_2022/cover_1208.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "23Dhpi51Vns",
+ "uploaded_at": "2026-12-08 11:44:45",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-12T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "fps": 30,
+ "name": "ndg1s_2022",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "노도강 거래, 정말 끊겼나?",
+  "2026년 벌써 1만 건 넘음"
+ ],
+ "hot": "1만 건",
+ "answer": {
+  "label": "노원·도봉·강북 아파트 매매 · 해마다 합계",
+  "items": [
+   "진짜 끊겼던 해는 2022년 · 1,469건"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 실거래가(아파트 매매, 2021-01~2026-11 신고분, 12/1 받음) · 파이어맵 계산",
+ "long": "CYkdTnSjvFA",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "1만 건",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "2026년 1~11월",
+      "1만 건 넘음",
+      "",
+      40,
+      "accent"
+     ],
+     [
+      "2021년 열두 달",
+      "6,588건",
+      "",
+      167,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "노원·도봉·강북 거래, 2026년엔 벌써 1만 건 넘었어요.",
+     "audio": "audio/ndg1s/8a7c47f4223adaad.wav",
+     "frames": 134
+    },
+    {
+     "n": 2,
+     "text": "집값이 한창 오르던 2021년 열두 달보다도 많습니다.",
+     "audio": "audio/ndg-1/b96be619929d05c3.wav",
+     "frames": 110
+    }
+   ],
+   "frames": 244
+  },
+  {
+   "kind": "bars",
+   "label": "해마다",
+   "source": null,
+   "data": {
+    "head": "노도강 아파트 매매 건수 · 해마다 합계",
+    "bars": [
+     [
+      "2021",
+      6588,
+      "6,588건",
+      6,
+      "ink"
+     ],
+     [
+      "2022",
+      1469,
+      "1,469건",
+      14,
+      "accent"
+     ],
+     [
+      "2025",
+      8355,
+      "8,355건",
+      22,
+      "ink"
+     ],
+     [
+      "2026 1~11월",
+      10975,
+      "10,975건",
+      30,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "진짜로 거래가 끊겼던 해는 2022년이에요.",
+     "audio": "audio/ndg-1/f974f725eb63a35b.wav",
+     "frames": 82
+    }
+   ],
+   "frames": 82
+  },
+  {
+   "kind": "vs",
+   "label": "2021",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "2021년 합계는 많아도",
+      "연말엔 뚝",
+      "",
+      29,
+      "ink"
+     ],
+     [
+      "2021년 1월",
+      "969건",
+      "",
+      133,
+      "ink"
+     ],
+     [
+      "2021년 12월",
+      "107건",
+      "",
+      217,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 4,
+     "text": "그 조짐은 2021년에 이미 보였습니다.",
+     "audio": "audio/ndg-1/023b6963664f0b14.wav",
+     "frames": 99
+    },
+    {
+     "n": 5,
+     "text": "그해 연초에는 한 달에 1천 건 정도 팔렸는데요,",
+     "audio": "audio/ndg-1/2d51625f4931a1bb.wav",
+     "frames": 86
+    },
+    {
+     "n": 6,
+     "text": "연말에는 100건을 조금 넘는 데까지 떨어졌어요.",
+     "audio": "audio/ndg-1/de8fa14225401474.wav",
+     "frames": 81
+    },
+    {
+     "n": 7,
+     "text": "열 건 팔리던 동네에서 한 건 팔린 셈이죠.",
+     "audio": "audio/ndg-1/94d67c8f62be0a44.wav",
+     "frames": 80
+    }
+   ],
+   "frames": 346
+  },
+  {
+   "kind": "vs",
+   "label": "2022",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "2022년 열두 달 합계",
+      "1,469건",
+      "",
+      59,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "그리고 2022년에는 열두 달을 다 합쳐도 1,500건이 안 됐습니다.",
+     "audio": "audio/ndg-1/d17937d6953a65a8.wav",
+     "frames": 132
+    }
+   ],
+   "frames": 132
+  },
+  {
+   "kind": "vs",
+   "label": "끝",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "거래 끊겼다는 뉴스엔",
+      "어느 달과 비교했나",
+      "",
+      47,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "뉴스에서 거래가 끊겼다는 말을 보시면, 어느 달과 비교한 건지 먼저 보세요.",
+     "audio": "audio/ndg-1/a2825a3ae8a79c35.wav",
+     "frames": 159
+    }
+   ],
+   "frames": 195
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/ndg1/cut/30975009_20_r134.mp4",
+   "from": 0,
+   "frames": 134,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_0_r110.mp4",
+   "from": 134,
+   "frames": 110,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_8_r82.mp4",
+   "from": 244,
+   "frames": 82,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_30_r99.mp4",
+   "from": 326,
+   "frames": 99,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/39618230_0_r86.mp4",
+   "from": 425,
+   "frames": 86,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_0_r81.mp4",
+   "from": 511,
+   "frames": 81,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/39618230_8_r80.mp4",
+   "from": 592,
+   "frames": 80,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_8_r132.mp4",
+   "from": 672,
+   "frames": 132,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_55_r195.mp4",
+   "from": 804,
+   "frames": 195,
+   "start": 0
+  }
+ ],
+ "credits": "Aleksandr Morozov · FREE VIDEO HAPPY · Stephen Leonardi · vignesh srivatsav (Pexels License)"
+}

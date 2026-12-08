@@ -5862,11 +5862,11 @@
   {
    "at": "2026-12-14 19:20",
    "kind": "shorts",
-   "item": "sn1s_hold SN-1 쇼츠 #2 (S&P500·나스닥100, 오래 둘수록 누가 더 남았을까?) — 렌더 대기",
+   "item": "sn1s_hold SN-1 쇼츠 #2 (S&P500·나스닥100, 오래 둘수록 누가 더 남았을까?) — 예약 https://youtu.be/fTn7oZGpNIw",
    "ep": "SN-1",
    "owner": "firemap-video-producer",
-   "gates_ok": null,
-   "note": "PD 2026-12-09 04:38: 경쟁 7편(compete.md, 0/7이 5·10·15·20년 시작 달 전부+원금 아래 셈) · 이해 시험 5차 통과(새 심사관 11명, 직접 권유 0) · 숫자 85/0 · 꼴 관문 통과 · 54.3초 · upload.json(mkup.py) · 남은 것: 렌더(render_1209.sh, renderlock)·눈 검사·bgcheck·safezone·커버·review.md·예약 · 관문 기한 12/14 07:20 · 12/13 sn1s_27 다음이라 같은 롱폼 연속 2편째(한도 2)"
+   "gates_ok": "2026-12-09 07:31",
+   "note": "PD 2026-12-09 04:38: 경쟁 7편(compete.md, 0/7이 5·10·15·20년 시작 달 전부+원금 아래 셈) · 이해 시험 5차 통과(새 심사관 11명, 직접 권유 0) · 숫자 85/0 · 꼴 관문 통과 · 54.3초 · upload.json(mkup.py) · 남은 것: 렌더(render_1209.sh, renderlock)·눈 검사·bgcheck·safezone·커버·review.md·예약 · 관문 기한 12/14 07:20 · 12/13 sn1s_27 다음이라 같은 롱폼 연속 2편째(한도 2) · PD 2026-12-09 07:31: 렌더 07:07~07:25·safezone·bgcheck(실사 96%)·눈 검사 19장·A-49·음량 통과 → 예약 fTn7oZGpNIw(12/14 19:20) · yt_pair: 카페 짝 글 [요청] firemap-write"
   },
   {
    "at": "2026-12-16 11:30",

@@ -13,5 +13,17 @@
  "title_review": {
   "understand": "understand.md"
  },
- "cover": "work/research/cardshorts/sn1s_hold/cover_1209.png"
+ "cover": "work/research/cardshorts/sn1s_hold/cover_1209.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "fTn7oZGpNIw",
+ "uploaded_at": "2026-12-09 07:30:55",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-14T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
 }

@@ -525,3 +525,4 @@
 
 - 2026-11-26 PD: Remotion 'No frame found'가 컷마다 다르게 나면 먼저 C: 남은 칸을 본다 — 끊긴 렌더의 remotion 임시 폴더(%TEMP%·C:/fm_render_tmp, 하나에 public 11.7GB)가 52개 쌓여 97%였음. 지우니 15→50GB. public이 11.7GB라 토막을 잘게 나눌수록 복사 시간(토막당 ~25분)이 렌더보다 길다 → 3토막.
 - (2026-11-26 motion) 회차 첫 묶음에 또 `git status --short`를 넣었다(motion 일곱 번째, 이번엔 끝남). 그리고 남의 props 스크립트(sq1props.py)를 `--help`로 불렀더니 인자를 안 받는 스크립트라 그대로 돌아 sq1.json을 다시 씀(같은 내용, 무해) — 처음 보는 py는 head로 쓰는 법부터 읽는다.
+- 2026-12-09 PD: 렌더를 TaskStop으로 끊으면 bundle_lib의 fm_bundle_done이 안 돌아 <편>/bundle이 남고, 다음 렌더가 그 묵은 bundle(새 wav 없음)을 그대로 써서 404 재시도만 반복했다 → 끊은 뒤 다시 돌리기 전 <편>/bundle을 지우고, 남은 node(remotion render) 프로세스도 명령줄로 확인해 끈다. 눈 검사에서는 칸 색이 '뜻'과 맞는지(남의 숫자에 주황 동그라미) 꼭 본다.

@@ -1,0 +1,29 @@
+{
+ "name": "ndx1s_krw",
+ "ep": "NDX-1",
+ "from_long": "7jpGepPUpEU",
+ "mp4": "work/video/out/ndx1s_krw_c1_ds.mp4",
+ "publishAt": "2026-12-17T19:20:00+09:00",
+ "publish_plan": "12/17 19:20 쇼츠 칸(지수 축) · ndx1s_specs.md #2 · 12/16 SN-1 클립 다음, 다른 롱폼",
+ "title": "나스닥100 하락, 원화 기준 고점은 왜 6월 말이었을까? #shorts",
+ "description": "전체 계산: https://youtu.be/7jpGepPUpEU · 고점에서 10% 넘게 빠진 35번, 되찾기까지 며칠\n\n나스닥100은 2026년 10월 6일 고점에서 11월 20일 바닥까지 달러로 20% 조금 못 미치게 빠졌어요. 지수에 그날그날 원/달러 매매기준율을 곱해 원화로 다시 세면, 가장 비쌌던 날은 10월이 아니라 6월 30일이었습니다. 그날부터 11월 20일까지 원화로는 −28.6%였어요. 그사이 환율이 1,541.5원에서 1,330.8원으로 내려왔기 때문입니다. 달러 고점이던 10월 6일에 넣었다면 원화로도 −21.5%로 달러와 비슷했어요. 원화로 세면 고점 날부터 달라집니다.\n\n이번 하락 한 번을 원화로 다시 센 기록이에요. 환율이 앞으로 어떻게 될지, 원화로 산 사람이 늘 더 잃는다는 뜻도, 특정 상품을 사거나 팔라는 뜻도 아닙니다.\n\n자료: FRED NASDAQ100(나스닥 OMX) 일별 종가 × 한국은행 ECOS 주요국 통화의 대원화환율 원/미국달러 매매기준율(같은 날짜) · 원화 고점 2026-06-30 → 2026-11-20 · 달러 고점 2026-10-06 · 배당 빠진 가격 지수 · 수수료·세금·환전 비용 빠짐 · FRED H.10 환율로 세도 −28.3% · 파이어맵 계산(NDX-1 calc3)\n배경 영상: Gültekin Kaya · Just For Music And Film · K · kaboompics (Pexels License)\nAI 음성 내레이션",
+ "tags": "나스닥100,나스닥 환율,원달러 환율,환차손,QQQ",
+ "layout": "c1clip",
+ "look": "live",
+ "title_review": {
+  "understand": "understand.md"
+ },
+ "cover": "work/research/cardshorts/ndx1s_krw/cover_1209.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "ScU2vFGu9sU",
+ "uploaded_at": "2026-12-09 20:31:19",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-17T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
+}

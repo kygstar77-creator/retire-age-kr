@@ -296,7 +296,7 @@ export const beatsOf = (s: {kind: string; data: any; lines: {frames: number; tex
     for (let i = 0; i < lines.length; i++) { const t = lines[i]; const m = [...t.matchAll(/\d[\d,]*(?:\.\d+)?/g)].find((q) => q[0].replace(/,/g, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '').replace(/\D/g, '') === kk);
       if (m && m.index != null) { x.at = Math.max(0, Math.round(st[i] + (s.lines[i].frames - 8) * (m.index / Math.max(1, t.length))) - 4); return; } } });
   b.sort((x, y) => x.at - y.at);
-  if (b.length && !b.some((x) => x.hot)) b[b.length - 1].hot = true;   // 장면의 답 = 마지막 박자 하나만 주황
+  if (b.length && !b.some((x) => x.hot) && !d.nohot) b[b.length - 1].hot = true;   // 장면의 답 = 마지막 박자 하나만 주황 · 12/9 nohot: 남의 숫자(댓글 인용)만 있는 장면은 동그라미 없음
   return b;
 };
 export const barsOf = (s: {kind: string; data: any}) => {

@@ -1,0 +1,351 @@
+{
+ "fps": 30,
+ "name": "ndx1s_krw",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "나스닥100 달러로 −20%",
+  "원화로는 왜 −30%?"
+ ],
+ "hot": "원화",
+ "answer": {
+  "label": "나스닥100 · 원화 = 지수 × 그날 원/달러 매매기준율",
+  "items": [
+   "원화 고점은 6월 30일 · 그날부터 −28.6%"
+  ],
+  "arrow": false
+ },
+ "base": "2026-11-20 바닥까지 · FRED 나스닥100 종가 × 한국은행 ECOS 원/달러 매매기준율 · 환율 앞날 아님 · 파이어맵 계산",
+ "long": "7jpGepPUpEU",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "답 먼저",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "나스닥100 원화 고점",
+      "6월 30일",
+      "",
+      10,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "원화로 계산하면 나스닥100 고점은 6월 30일이었어요.",
+     "audio": "audio/ndx1s/84b6be0aa82362c2.wav",
+     "frames": 103
+    }
+   ],
+   "frames": 103
+  },
+  {
+   "kind": "vs",
+   "label": "댓글 질문",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "댓글: 달러로",
+      "−20%",
+      "",
+      19,
+      "ink"
+     ],
+     [
+      "댓글: 원화로",
+      "−30%",
+      "",
+      70,
+      "ink"
+     ]
+    ],
+    "nohot": true
+   },
+   "lines": [
+    {
+     "n": 2,
+     "text": "달러로는 20%인데 원화로는 30%가 빠졌다는 댓글이 있었어요.",
+     "audio": "audio/ndx1s/4410ce25ac2ee6c8.wav",
+     "frames": 129
+    },
+    {
+     "n": 3,
+     "text": "그럼 이번이 더 크게 빠진 것 아니냐는 질문이었습니다.",
+     "audio": "audio/ndx-1/fbe31bc7c7dcc7ab.wav",
+     "frames": 110
+    }
+   ],
+   "frames": 239
+  },
+  {
+   "kind": "vs",
+   "label": "다시 센 방법",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "지수 × 그날 환율",
+      "원화 값",
+      "",
+      38,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 4,
+     "text": "그래서 지수에 그날그날 원/달러 환율을 곱해 다시 셌습니다.",
+     "audio": "audio/ndx-1/015c6fc15e5ccd4d.wav",
+     "frames": 128
+    }
+   ],
+   "frames": 128
+  },
+  {
+   "kind": "vs",
+   "label": "원화 고점",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "달러 고점",
+      "10월 6일",
+      "",
+      35,
+      "ink"
+     ],
+     [
+      "원화 고점",
+      "6월 30일",
+      "",
+      84,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "그랬더니 원화로는 가장 비쌌던 날이 10월이 아니라 6월 말이었어요.",
+     "audio": "audio/ndx-1/2fe884323f42a273.wav",
+     "frames": 141
+    }
+   ],
+   "frames": 141
+  },
+  {
+   "kind": "vs",
+   "label": "원화 낙폭",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "11월 20일 바닥까지",
+      "−28.6%",
+      "",
+      38,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "그날부터 지난 바닥까지, 원화로는 30% 가까이 빠졌습니다.",
+     "audio": "audio/ndx-1/d99209bbe92a2f07.wav",
+     "frames": 129
+    }
+   ],
+   "frames": 129
+  },
+  {
+   "kind": "bars",
+   "label": "환율",
+   "source": null,
+   "data": {
+    "head": "원/달러 환율(매매기준율)",
+    "bars": [
+     [
+      "6월 30일",
+      1541.5,
+      "1,541.5원",
+      0,
+      "ink"
+     ],
+     [
+      "11월 20일",
+      1330.8,
+      "1,330.8원",
+      0,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "그사이 원/달러 환율이 200원 넘게 내려왔기 때문이에요.",
+     "audio": "audio/ndx-1/6bcdc7605d52c1f2.wav",
+     "frames": 93
+    },
+    {
+     "n": 8,
+     "text": "달러 값이 내려가면, 같은 지수라도 원화로 바꾼 값은 줄어들거든요.",
+     "audio": "audio/ndx-1/367eef8d1e76dbfa.wav",
+     "frames": 111
+    }
+   ],
+   "frames": 204
+  },
+  {
+   "kind": "vs",
+   "label": "언제 넣었나",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "6월 30일에 넣었다면",
+      "−28.6%",
+      "",
+      106,
+      "ink"
+     ],
+     [
+      "10월 6일에 넣었다면",
+      "−21.5%",
+      "",
+      250,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "그러니까 질문하신 분 말씀이 맞습니다.",
+     "audio": "audio/ndx-1/cf20cd5316d64beb.wav",
+     "frames": 80
+    },
+    {
+     "n": 10,
+     "text": "6월 말 원화 고점 근처에 넣었다면, 이번 하락이 더 깊었어요.",
+     "audio": "audio/ndx-1/9825a646f00cea44.wav",
+     "frames": 131
+    },
+    {
+     "n": 11,
+     "text": "달러로 고점이던 날에 넣었다면, 원화로도 20% 조금 넘게 빠져 달러와 비슷했고요.",
+     "audio": "audio/ndx-1/687ece8c29ed4cc5.wav",
+     "frames": 159
+    }
+   ],
+   "frames": 370
+  },
+  {
+   "kind": "vs",
+   "label": "끝",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "원화로 세면",
+      "고점 날부터 다름",
+      "",
+      19,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 12,
+     "text": "원화로 세면, 고점이 언제였는지부터 달라지는 거예요.",
+     "audio": "audio/ndx-1/d5e8c7785282f43c.wav",
+     "frames": 97
+    }
+   ],
+   "frames": 133
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/ndx1/cut/36657225_6_r103.mp4",
+   "from": 0,
+   "frames": 103,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_0_r129.mp4",
+   "from": 103,
+   "frames": 129,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/6326847_0_r110.mp4",
+   "from": 232,
+   "frames": 110,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/6326847_5_r128.mp4",
+   "from": 342,
+   "frames": 128,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/36657225_0_r141.mp4",
+   "from": 470,
+   "frames": 141,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_12_r129.mp4",
+   "from": 611,
+   "frames": 129,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/34282980_0_r93.mp4",
+   "from": 740,
+   "frames": 93,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/34282980_4_r111.mp4",
+   "from": 833,
+   "frames": 111,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_18_r80.mp4",
+   "from": 944,
+   "frames": 80,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/36657225_5_r131.mp4",
+   "from": 1024,
+   "frames": 131,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_23_r159.mp4",
+   "from": 1155,
+   "frames": 159,
+   "start": 0
+  },
+  {
+   "src": "bg/ndx1/cut/13292544_30_r133.mp4",
+   "from": 1314,
+   "frames": 133,
+   "start": 0
+  }
+ ],
+ "credits": "Gültekin Kaya · Just For Music And Film · K · kaboompics (Pexels License)"
+}

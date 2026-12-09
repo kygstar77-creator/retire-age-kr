@@ -252,7 +252,7 @@ def sameage(im, show):
              ('그 밖', None, PALE, None, PALE, S('1997년 이후')))
     S('1991~1994 준공')
     vbars(im, items, vmax=60, top=330, base=800, bw=260, gap=230, nsize=100)
-    source(d, SRC_RT + ' · ' + S('calc_out_1207m_e'))
+    source(d, SRC_RT)
 
 
 @board
@@ -297,13 +297,14 @@ def p1_dots(im):
     lo_p = min(P1, key=lambda p: p[1]); x, y = lo_p[4]
     T(d, (x, 330), pct(lo_p[1]), 54, INK, F_X); d.line([(x, 366), (x, y - 20)], fill=GREY, width=3)
     T(d, (W // 2, 940), '큰 점 = ' + S('해마다 20건 넘는') + ' 단지', 40, GREY, F_B)
-    source(d, SRC_RT + ' · ' + S('calc_out_1207m_g'))
+    source(d, SRC_RT)
 
 
 def p1_low(im, show):
     d = ImageDraw.Draw(im); ttl(d, S('발표 뒤 첫해'), 105)
-    items = ((S('1차 12곳 가운데'), 25, OR, '25%' if show else '?', OR, None),
-             (S('가장 덜 오른 단지'), 6, OR, '6%' if show else '?', DG, None))
+    lo = min(p[2] for p in P1); assert f'{lo:.1f}' == '5.8' and G1[1] == '24.7'   # 12/9 반올림 섞임 → 앞 판과 같은 소수 한 자리
+    items = ((S('1차 12곳 가운데'), float(G1[1]), OR, pct(G1[1]) if show else '?', OR, None),
+             (S('가장 덜 오른 단지'), lo, OR, pct(f'{lo:.1f}') if show else '?', INK, None))
     assert round(float(G1[1])) == 25 and round(min(p[2] for p in P1)) == 6
     S("'1차 12곳 가운데' 25% · '가장 덜 오른 단지' 6%")
     vbars(im, items, vmax=30, top=330, base=800)
@@ -354,8 +355,9 @@ def p2_bars_a(im): p2(im, True)
 def parktown(im, show):
     d = ImageDraw.Draw(im); ttl(d, S('파크타운') + ' 구역', 105); T(d, (W // 2, 210), S('발표 전 1년 → 최근 1년') + ' · 수내동', 44, GREY, F_B)
     vs = sorted(((k, float(v)) for k, v in PK.items()), key=lambda x: -x[1])
-    lbl = {'서안': pct(PK['서안']), '대림': pct(PK['대림']), '삼익': pct(PK['삼익']), '롯데': None}
-    items = tuple((S('서안') if k == '서안' else '', v, TE, (lbl[k] if show else '?') if (lbl[k] or not show) else '', OR if k == '서안' else TE, None) for k, v in vs)
+    # 12/9 PD: 값 없는 셋째 막대가 빈 막대로 읽힘 → 넷 다 값 열기(이름은 서안만, 33.7%는 자막 범위 30.4~46.2% 안)
+    assert 30.4 <= float(PK['롯데']) <= 46.2
+    items = tuple((S('서안') if k == '서안' else '', v, TE, pct(PK[k]) if show else '?', OR if k == '서안' else TE, None) for k, v in vs)
     Yv, xs = vbars(im, items, vmax=60, top=330, base=800, bw=250, gap=120, nsize=90, lsize=56); d = ImageDraw.Draw(im)
     a, b = xs[1][0], xs[3][1]; hand_under(d, a, b, 900, color=GREY, width=5, seed=71)
     T(d, ((a + b) / 2, 950), S('구역 안 다른 단지'), 56, INK, F_X)
@@ -391,15 +393,16 @@ def hansol456(im):
         cx = 80 + cw * (i + 0.5); s = TF(d, (cx, 440), nm, 130, INK, F_X, maxw=cw - 40)
         T(d, (cx, 600), pct(v), 110, OR if i == 0 else INK, F_X)
         if i: d.line([(80 + cw * i, 330), (80 + cw * i, 680)], fill=LINE, width=3)
-    T(d, (W // 2, 820), "묶음 '그 밖'", 72, DG, F_X); S('그 밖')
-    w = font(F_X, 72).getlength("묶음 '그 밖'"); hand_under(d, W / 2 - w / 2, W / 2 + w / 2, 870, color=DG, seed=91)
+    nt = S('어느 선도지구에도 들지 않') + '은 단지'          # 12/9 PD: "묶음 '그 밖'" 뜻 모름 → 대본 146행 말
+    T(d, (W // 2, 820), nt, 72, DG, F_X)
+    w = font(F_X, 72).getlength(nt); hand_under(d, W / 2 - w / 2, W / 2 + w / 2, 870, color=DG, seed=91)
     source(d, SRC_RT + ' · ' + S('해마다 20건 넘게 거래된 단지 중 발표 전 1년→최근 1년 상위'))
 
 
 @board
 def parkview(im):
     d = ImageDraw.Draw(im); ttl(d, S('해마다 20건 넘게 거래된 37곳 가운데'), 105, 84)
-    items = (('37곳 가운데', float(M37), DG, pct(M37), INK, None), (S('파크뷰(2004년 준공)'), float(PV), DG, pct(PV), OR, "묶음 '그 밖'"))
+    items = (('37곳 가운데', float(M37), DG, pct(M37), INK, None), (S('파크뷰(2004년 준공)'), float(PV), DG, pct(PV), OR, S('선도지구 1차·2차가 아닌') + ' 단지'))
     S('37곳 가운데')
     vbars(im, items, vmax=60, top=330, base=800, lsize=56)
     source(d, SRC_RT + ' · ' + S('발표 전 1년→최근 1년'))
@@ -412,7 +415,7 @@ def size_b(im, show, rows, title):
     top = max(float(v) for _, _, v in rows)
     items = tuple((S(b), float(v), DG, pct(v) if show else '?', (OR if float(v) == top else INK) if show else GREY, f'{n}칸') for b, n, v in rows)
     vbars(im, items, vmax=70, top=330, base=800, bw=280, gap=160, lsize=60)
-    source(d, S('145곳 안 단지×면적대(네 해 모두 5건 이상)') + ' · ㎡당 가운데 · ' + S('calc_out_1207h'))
+    source(d, S('145곳 안 단지×면적대(네 해 모두 5건 이상)') + ' · ㎡당 가운데')
 
 
 @board
@@ -456,8 +459,11 @@ def deals(im, show):
             T(d, (xx + bw / 2, base + 44), ('발표 전 해', '발표 뒤 첫해')[j], 38, GREY, F_X)
         d.line([(cx - bw - 70, base), (cx + bw + 70, base)], fill=GREY, width=4)
         T(d, (cx, base + 120), S(lab), 64, INK, F_X)
-        T(d, (cx, 320), f'+{g}%' if show else '?', 100, col if show else GREY, F_X)
-    source(d, S('2023-12~2024-11 → 2024-12~2025-11') + ' · ' + S('calc_out_1207m_h') + ' · 막대는 발표 전 해를 같은 높이로 맞춤')
+        ans = float(g) == max(float(D1[2]), float(DX[2]))      # 12/9 PD: 답 거꾸로 읽힘 → 큰 값만 주황
+        T(d, (cx, 320), f'+{g}%' if show else '?', 100, (OR if ans else INK) if show else GREY, F_X)
+        if show and ans:
+            w = font(F_X, 100).getlength(f'+{g}%'); hand_under(d, cx - w / 2, cx + w / 2, 385, color=OR, seed=37)
+    source(d, S('2023-12~2024-11 → 2024-12~2025-11') + ' · 막대는 발표 전 해를 같은 높이로 맞춤')
 
 
 @board
@@ -479,11 +485,22 @@ def ask_vs_real(im):
 # ── 6. 누구라면 ──────────────────────────────────────────────────────
 @board
 def three_roads(im):
-    d = ImageDraw.Draw(im); o = (W / 2, 900)
-    for (x, y), s, c in (((360, 330), S('1차 단지'), OR), ((W / 2, 250), S('그 밖 단지'), DG), ((W - 360, 330), S('사려는 쪽'), INK)):
-        hand_arrow(d, o, (x + (o[0] - x) * 0.18, y + 80), c, 9)
-        T(d, (x, y), s, 104, c, F_X)
+    # 12/9 PD: 세 갈래 뜻 모름·숫자 없음 → 갈래 이름 = 대본 188·192·203행 말, 숫자 = 그 갈래 자막 값 하나
+    d = ImageDraw.Draw(im); o = (W / 2, 985)
+    M45 = re.search(r'구미동 14곳 \+([\d.]+)%', CF).group(1), re.search(r'대장동 4곳 \+([\d.]+)%', CF).group(1)
+    S('2027년 9,286호 지정 계획')
+    cols = ((330, ('먼저 뽑힌 단지를', '가지고 있다면'), OR, [('같은 나이끼리', 40)], [(f'{pct(G1[3])} vs {pct(GO[3])}', 76)]),
+            (W / 2, ('안 뽑힌 단지를', '가지고 있다면'), DG, [('성남시 일정', 40)], [('2027년', 64), ('9,286호 지정', 64)]),
+            (W - 330, ('사려는 쪽이라면', ''), INK, [('동에 따라', 40)], [(f'{pct(M45[0])} vs {pct(M45[1])}', 76)]))
+    S('먼저 뽑힌 단지를 가지고 있다면'); S('안 뽑힌 단지를 가지고 있다면'); S('사려는 쪽이라면'); S('같은 나이 단지끼리'); S('동에 따라')
+    for cx, (l1, l2), c, sub, big in cols:
+        T(d, (cx, 150), l1, 64, c, F_X); l2 and T(d, (cx, 232), l2, 64, c, F_X)
+        y = 350
+        for t, z in sub: T(d, (cx, y), t, z, GREY, F_X); y += 70
+        for t, z in big: TF(d, (cx, y + 10), t, z, c, F_X, maxw=560); y += 78
+        hand_arrow(d, o, (cx + (o[0] - cx) * 0.12, y + 40), c, 8)
     d.ellipse((o[0] - 18, o[1] - 18, o[0] + 18, o[1] + 18), fill=INK)
+    source(d, SRC_RT + ' · 발표 전 1년→최근 1년 · ' + S('비전성남 2026-11-25'))
 
 
 def calendar(im, year, dots, title, color=OR, hi=None):
@@ -563,20 +580,22 @@ def unfold_names(im):
 # ── 8. 정리 ───────────────────────────────────────────────────────────
 @board
 def summary(im):
+    # 12/9 PD: 반올림 섞임(25%↔24.7%) → 앞 판과 같은 소수 한 자리 · 주황은 답 칸 하나(그다음 해 그 밖) · 44%가 무엇인지 적기
     d = ImageDraw.Draw(im); ttl(d, '정리', 90, 96)
-    T(d, (1060, 220), '1차', 64, OR, F_X); T(d, (1460, 220), '그 밖', 64, DG, F_X)
+    T(d, (1060, 220), '1차 12곳', 56, INK, F_X); T(d, (1460, 220), '그 밖 119곳', 56, DG, F_X)
     d.line([(200, 270), (1720, 270)], fill=LINE, width=3)
-    rows = ((S('발표 뒤 첫해'), '25%', '8.5%', False), (S('그다음 해'), '21%', '29%', True), (S('발표 전 1년→최근 1년'), '55%', '43%', False),
-            (S('같은 나이끼리'), '55%', '52%', False))
-    S('1차 발표 뒤 첫해 25% vs 그 밖 8.5% · 그다음 해 21% vs 29% · 발표 전 1년→최근 1년 55% vs 43%(같은 나이끼리 55% vs 52%)')
+    rows = ((S('발표 뒤 첫해'), G1[1], GX[1], False), (S('그다음 해'), G1[2], GX[2], True), (S('발표 전 1년→최근 1년'), G1[3], GX[3], False),
+            (S('같은 나이끼리'), G1[3], GO[3], False))
     for i, (k, a, b, hi) in enumerate(rows):
         y = 340 + i * 118
         TF(d, (820, y), k, 54, INK, F_X, 'rm', maxw=640)
-        T(d, (1060, y), a, 76, INK, F_X); T(d, (1460, y), b, 76, OR if hi else INK, F_X)
-    y = 340 + 4 * 118 + 40; d.line([(200, y - 60), (1720, y - 60)], fill=LINE, width=3)
-    S('145곳 발표 전 1년→최근 1년 가운데 44%쯤'); S('60㎡ 이하 61% vs 85㎡ 넘음 29%')
-    TM(d, y + 10, [('145곳 가운데 ', INK), ('44%쯤', INK), ('    ·    60㎡ 이하 ', INK), ('61%', INK), (' vs 85㎡ 넘음 ', INK), ('29%', INK)], 54)
-    source(d, SRC_RT + ' · ' + S('계산·비교 자료이며 매수·매도 권유가 아닙니다'))
+        T(d, (1060, y), pct(a), 72, INK, F_X); T(d, (1460, y), pct(b), 72, OR if hi else INK, F_X)
+        if hi: w = font(F_X, 72).getlength(pct(b)); hand_under(d, 1460 - w / 2, 1460 + w / 2, y + 48, color=OR, seed=93)
+    T(d, (1460, 340 + 3 * 118 + 50), '(1996년 이전 72곳)', 30, GREY, F_B)
+    M145 = re.search(r'145곳 가운데 3년\(Y1→Y3\) \+([\d.]+)%', CF).group(1); assert M145 == '44.0'
+    y = 340 + 4 * 118 + 60; d.line([(200, y - 60), (1720, y - 60)], fill=LINE, width=3)
+    TM(d, y + 10, [('분당 145곳 오른 폭 가운데 값 ', INK), (pct(M145), INK), ('    ·    60㎡ 이하 ', INK), (pct(SZ[0][2]), INK), (' vs 85㎡ 넘음 ', INK), (pct(SZ[2][2]), INK)], 50)
+    source(d, SRC_RT + ' · 발표 전 1년→최근 1년 · ' + S('계산·비교 자료이며 매수·매도 권유가 아닙니다'))
 
 
 def main(names):

@@ -4,3 +4,4 @@
 12/9 06:4x: toc_compare.md 15편 통과 · 짝 비교 끝(loop/slot1220/pairs_out_1209.txt — 전세값 25개 구 모두 오름, 구 평균은 5개 구에서 거꾸로) → 전세값은 짝으로만 말함
 다음: research.md 8칸(법 원문 3개·댓글 질문·한계) → 대본
 12/9 08:49: research.md 8칸 strict 통과(법 원문 7·댓글 물음 6·짝 원 단위 분포) · 다음: 대본 v1 — 서울시 증액 조례·kwvol·서초·은평 단지 구성 먼저
+12/9 12:50: 대본 v1 끝(script.md, 제미나이 review_gemini_v1.md 반영 기록) · 카페 재료 cafe.md · 다음: editor 서명(12/12 12:00) → 이해 시험 40·50·60 → 심사 3명 → shot_plan(PD)

@@ -1,0 +1,263 @@
+{
+ "fps": 30,
+ "name": "ndg1s_peak90",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "노도강 아파트값, 2021년 꼭대기의 몇 %?",
+  "요즘 가운데 값, 꼭대기의 90%쯤"
+ ],
+ "hot": "90%",
+ "answer": {
+  "label": "노원·도봉·강북 같은 단지·같은 면적 460곳",
+  "items": [
+   "요즘 가운데 값 = 2021년 최고가의 90%쯤"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 실거래가(아파트 매매, 2021-01~2026-11 신고분, 12/1 받음) · 파이어맵 계산(2026년 7~11월 거래 3건 이상 묶음)",
+ "long": "CYkdTnSjvFA",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "기준",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "같은 단지·같은 면적",
+      "한 묶음",
+      "",
+      155,
+      "ink"
+     ],
+     [
+      "2021년 최고가 한 건",
+      "꼭대기",
+      "",
+      240,
+      "ink"
+     ],
+     [
+      "2026년 7~11월 거래",
+      "가운데 값",
+      "",
+      316,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "2021년 꼭대기와 견주면, 노도강 아파트값 지금 어디쯤일까요?",
+     "audio": "audio/ndg1s/8d20df4ca6058e6e.wav",
+     "frames": 126
+    },
+    {
+     "n": 2,
+     "text": "같은 단지, 같은 면적 아파트를 한 묶음으로 쳤는데요,",
+     "audio": "audio/ndg-1/165c162726d98b23.wav",
+     "frames": 98
+    },
+    {
+     "n": 3,
+     "text": "묶음마다 2021년에 가장 비싸게 팔린 한 건과, 요즘 거래의 가운데 값을 비교했습니다.",
+     "audio": "audio/ndg-1/03a9d3a36a56e84a.wav",
+     "frames": 168
+    }
+   ],
+   "frames": 392
+  },
+  {
+   "kind": "vs",
+   "label": "90%",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "460묶음 가운데쯤",
+      "꼭대기의 90%",
+      "",
+      66,
+      "accent"
+     ],
+     [
+      "꼭대기에서",
+      "열에 하나 내려옴",
+      "",
+      147,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 4,
+     "text": "460곳을 다 모아 보면, 가운데쯤이 꼭대기의 90% 정도예요.",
+     "audio": "audio/ndg-1/fb07416ab27b2ee9.wav",
+     "frames": 132
+    },
+    {
+     "n": 5,
+     "text": "꼭대기에서 열에 하나 정도 내려온 자리예요.",
+     "audio": "audio/ndg-1/bc082196083e3d80.wav",
+     "frames": 75
+    }
+   ],
+   "frames": 207
+  },
+  {
+   "kind": "vs",
+   "label": "갈림",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "꼭대기와 같거나 넘음",
+      "85곳",
+      "",
+      89,
+      "ink"
+     ],
+     [
+      "꼭대기의 80% 밑",
+      "71곳",
+      "",
+      194,
+      "accent"
+     ],
+     [
+      "나머지 묶음은",
+      "80~100% 사이",
+      "",
+      245,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "그런데 묶음마다 많이 갈립니다.",
+     "audio": "audio/ndg-1/5787d3788f70b895.wav",
+     "frames": 72
+    },
+    {
+     "n": 7,
+     "text": "꼭대기와 같거나 이미 넘은 곳이 85곳이고요,",
+     "audio": "audio/ndg-1/26ab64806d24d4d7.wav",
+     "frames": 89
+    },
+    {
+     "n": 8,
+     "text": "반대로 꼭대기의 열에 여덟도 안 되는 곳은 71곳입니다.",
+     "audio": "audio/ndg-1/d03e425fc82fb9c7.wav",
+     "frames": 113
+    }
+   ],
+   "frames": 274
+  },
+  {
+   "kind": "vs",
+   "label": "끝",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "노도강 전체 한 숫자로는",
+      "다 맞지 않음",
+      "",
+      42,
+      "ink"
+     ],
+     [
+      "내 단지·내 면적으로",
+      "국토부 실거래가 조회",
+      "",
+      179,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "그러니까 뚝뚝 떨어졌다는 말도, 다 회복했다는 말도 노도강 전체에는 안 맞아요.",
+     "audio": "audio/ndg-1/38749ed3cf75e6bd.wav",
+     "frames": 140
+    },
+    {
+     "n": 10,
+     "text": "내 단지가 어느 쪽인지는 내 단지, 내 면적으로 따로 보셔야 합니다.",
+     "audio": "audio/ndg-1/63dcbe43d82c1091.wav",
+     "frames": 130
+    }
+   ],
+   "frames": 306
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/ndg1/cut/30975009_0_r126.mp4",
+   "from": 0,
+   "frames": 126,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_5_r98.mp4",
+   "from": 126,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_0_r168.mp4",
+   "from": 224,
+   "frames": 168,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_6_r132.mp4",
+   "from": 392,
+   "frames": 132,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_16_r75.mp4",
+   "from": 524,
+   "frames": 75,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_9_r72.mp4",
+   "from": 599,
+   "frames": 72,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_8_r89.mp4",
+   "from": 671,
+   "frames": 89,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_14_r113.mp4",
+   "from": 760,
+   "frames": 113,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_5_r140.mp4",
+   "from": 873,
+   "frames": 140,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_11_r166.mp4",
+   "from": 1013,
+   "frames": 166,
+   "start": 0
+  }
+ ],
+ "credits": "Aleksandr Morozov · Stephen Leonardi · vignesh srivatsav (Pexels License)"
+}

@@ -1,0 +1,29 @@
+{
+ "name": "ndg1s_peak90",
+ "ep": "NDG-1",
+ "from_long": "CYkdTnSjvFA",
+ "mp4": "work/video/out/ndg1s_peak90_c1_ds.mp4",
+ "publishAt": "2026-12-15T19:20:00+09:00",
+ "publish_plan": "12/15 19:20 쇼츠(부동산 축) · ndg1s_specs.md #3 · 12/13·14 SN-1 클립 뒤 다른 롱폼, NDG-1 직전 클립(12/12)과 사흘 띄움",
+ "title": "노도강 아파트값, 2021년 꼭대기의 몇 %까지 왔을까 #shorts",
+ "description": "전체 계산: https://youtu.be/CYkdTnSjvFA · 노도강 거래 건수·꼭대기 대비 값·신고가까지\n\n국토부 실거래로 노원·도봉·강북 아파트를 같은 단지·같은 면적끼리 묶어, 2021년에 가장 비싸게 팔린 한 건과 2026년 7~11월 거래의 가운데 값을 비교했어요. 요즘 거래가 세 건 이상인 460곳을 모아 보면 가운데쯤이 2021년 꼭대기의 90% 정도입니다. 꼭대기와 같거나 이미 넘은 곳이 85곳, 꼭대기의 80%도 안 되는 곳이 71곳, 나머지는 80~100% 사이로 묶음마다 크게 갈려요. 그래서 “노도강 다 빠졌다”도 “다 회복했다”도 세 구 전체에는 안 맞고, 내 단지·내 면적으로 따로 봐야 합니다.\n\n구마다 가운데 값(2021년 최고가 대비): 노원구 91.7%(286곳) · 도봉구 85.5%(127곳) · 강북구 92.1%(47곳)\n\n내 단지는 국토교통부 실거래가 공개시스템(rt.molit.go.kr)에서 단지·전용면적으로 찾아볼 수 있어요. 가운데 값은 거래를 싼 것부터 비싼 것까지 줄 세웠을 때 한가운데 값이라 한두 건 튀는 거래에 덜 흔들려요(거래가 3건도 안 된 묶음은 셈에서 뺐어요). 2021년 값은 그해 가장 비싸게 팔린 한 건이라, 요즘 가운데 값과 견주면 가장 깐깐하게 잰 숫자예요. 값이 오르거나 내린 이유는 실거래 자료에 나오지 않습니다. 사거나 팔라는 뜻이 아닙니다.\n\n자료: 국토교통부 아파트 매매 실거래가(2021-01~2026-11 계약, 2026-12-01에 받은 신고분, 해제 거래 뺌) · 묶음 = 같은 단지·같은 전용면적, 2026년 7~11월 거래 3건 이상 · 파이어맵 계산(NDG-1)\n배경 영상: Aleksandr Morozov · Stephen Leonardi · vignesh srivatsav (Pexels License)\nAI 음성 내레이션",
+ "tags": "노도강 아파트,노원구 아파트 가격,도봉구 아파트,아파트 전고점,노원구 아파트 실거래",
+ "layout": "c1clip",
+ "look": "live",
+ "title_review": {
+  "understand": "understand.md"
+ },
+ "cover": "work/research/cardshorts/ndg1s_peak90/cover_1209.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "YnsLemIg6lM",
+ "uploaded_at": "2026-12-09 11:20:50",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-15T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
+}

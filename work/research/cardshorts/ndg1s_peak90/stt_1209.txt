@@ -1,0 +1,12 @@
+gemini-3.8-flash ERR HTTP Error 429: Too Many Requests
+gemini-3.5-flash-lite | 너원도봉 강북 아파트 값, 2021년 꼭대기와 견주면 지금 어디쯤일까요?
+gemini-3.5-flash ERR HTTP Error 429: Too Many Requests
+gemini-3.8-flash ERR HTTP Error 429: Too Many Requests
+gemini-3.5-flash-lite | 너도가 아파트값 2021년 꼭대기와 견주면 지금 어디쯤일까요?
+gemini-flash-lite-latest | 너두가 아파트값 2021년 꼭대기와 견주면 지금 어디쯤일까요?
+gemini-3.5-flash-lite | 서울 로또강 아파트값 2021년 꼭대기와 견주면 어디쯤일까요?
+gemini-flash-lite-latest | 서울 노도강 아파트값 2021년 꼭대기와 견주면 어디쯤일까요?
+gemini-3.5-flash-lite | 그러니까 뚝뚝 떨어졌다는 말도 다 회복됐다는 말도 노도강 전체에는 안 맞아요.
+gemini-flash-lite-latest | 그러니까 뚝뚝 떨어졌다는 말도 다 회복됐다는 말도 노도강 전체에는 안 맞아요.
+gemini-3.5-flash-lite | 2021년 꼭대기와 견주면 노도강 아파트 값 지금 어디쯤일까요?
+gemini-flash-lite-latest | 2021년 꼭대기와 견주면 노도강 아파트값 지금 어디쯤일까요?

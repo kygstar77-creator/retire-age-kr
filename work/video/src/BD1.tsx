@@ -32,6 +32,8 @@ import {TileMap} from './motion/TileMap';
 import {StageLadder} from './motion/StageLadder';
 import {RiseOver} from './motion/RiseOver';
 import {MonthGrid} from './motion/MonthGrid';
+import {DongMap} from './motion/DongMap';
+import {Flow3} from './motion/Flow3';
 import {ChapterStrip, StripChapter} from './motion/ChapterStrip';
 import {ChapterAsk, ChapterAskProps} from './motion/ChapterAsk';
 
@@ -294,11 +296,12 @@ const Pic: React.FC<{s: CScene; badge: string}> = ({s, badge}) => {
 
 // motion 부품 판(10/18 motion): data.part 'loan' → LoanSteps, 'eq' → EqStack · 박자 = 줄 시작(tallyStarts)
 // 11/8 motion: K-1 움직이는 판 셋 'over' DaysOver · 'cross' CrossOver · 'dots' SameDirDots — 재료 ep/K-1/motion_preview/k1_motion.json(voice.json 길이), k1props.py mo()가 붙임
+// 12/9 motion: BD-1 'dongmap' DongMap(자체 동 칸 지도) · 'flow3' Flow3(분기 흐름선·창) — 재료 ep/BD-1/motion_preview/bd1_motion.json
 const Mo: React.FC<{s: CScene}> = ({s}) => {
   const d = s.data; const L = tl(s.lines); const B: number[] = d.beats ?? tallyStarts(L);
   return (
     <TallyFrame title={d.title} sub={d.sub} source={d.source} chapter={d.chapter} lines={L}>
-      {d.part === 'grid' ? <MonthGrid {...d.p} beats={B} /> : d.part === 'tiles' ? <TileMap {...d.p} beats={B} /> : d.part === 'ladder' ? <StageLadder {...d.p} beats={B} /> : d.part === 'rise' ? <RiseOver {...d.p} beats={B} /> : d.part === 'deals' ? <DealDots {...d.p} beats={B} /> : d.part === 'ends' ? <EndFlip {...d.p} beats={B} /> : d.part === 'race' || d.part === 'gap' ? <SumRace {...d.p} beats={B} /> : d.part === 'cap' ? <CapStop {...d.p} beats={B} /> : d.part === 'mean' ? <MeanPull {...d.p} beats={B} /> : d.part === 'blocks' ? <PayBlocks {...d.p} beats={B} /> : d.part === 'stairs' ? <RaiseStairs {...d.p} beats={B} /> : d.part === 'eq' ? <EqStack {...d.p} beats={B} /> : d.part === 'over' ? <DaysOver {...d.p} beats={B} /> : d.part === 'cross' ? <CrossOver {...d.p} beats={B} /> : d.part === 'dots' ? <SameDirDots {...d.p} beats={B} /> : <LoanSteps {...d.p} beats={B} />}
+      {d.part === 'dongmap' ? <DongMap {...d.p} beats={B} /> : d.part === 'flow3' ? <Flow3 {...d.p} beats={B} /> : d.part === 'grid' ? <MonthGrid {...d.p} beats={B} /> : d.part === 'tiles' ? <TileMap {...d.p} beats={B} /> : d.part === 'ladder' ? <StageLadder {...d.p} beats={B} /> : d.part === 'rise' ? <RiseOver {...d.p} beats={B} /> : d.part === 'deals' ? <DealDots {...d.p} beats={B} /> : d.part === 'ends' ? <EndFlip {...d.p} beats={B} /> : d.part === 'race' || d.part === 'gap' ? <SumRace {...d.p} beats={B} /> : d.part === 'cap' ? <CapStop {...d.p} beats={B} /> : d.part === 'mean' ? <MeanPull {...d.p} beats={B} /> : d.part === 'blocks' ? <PayBlocks {...d.p} beats={B} /> : d.part === 'stairs' ? <RaiseStairs {...d.p} beats={B} /> : d.part === 'eq' ? <EqStack {...d.p} beats={B} /> : d.part === 'over' ? <DaysOver {...d.p} beats={B} /> : d.part === 'cross' ? <CrossOver {...d.p} beats={B} /> : d.part === 'dots' ? <SameDirDots {...d.p} beats={B} /> : <LoanSteps {...d.p} beats={B} />}
     </TallyFrame>
   );
 };

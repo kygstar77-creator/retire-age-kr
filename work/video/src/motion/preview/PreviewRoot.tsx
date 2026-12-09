@@ -38,6 +38,8 @@ import {StackGrow, StackGrowProps} from '../StackGrow';
 import {TileMap, type TileMapProps} from '../TileMap';
 import {MonthGrid, type MonthGridProps} from '../MonthGrid';
 import {StageLadder, type StageLadderProps} from '../StageLadder';
+import {DongMap} from '../DongMap';
+import {Flow3} from '../Flow3';
 import {RiseOver, type RiseOverProps} from '../RiseOver';
 
 type P = {scene: RScene; zoom: ZoomOutOpenProps};
@@ -219,8 +221,14 @@ const MD1Part: React.FC<P25> = ({part, s}) => v3Frame(s, part === 'tiles' ? <Til
 type P26 = {s: V3S<Omit<MonthGridProps, 'beats'>>};
 const SN1Grid: React.FC<P26> = ({s}) => v3Frame(s, <MonthGrid {...s.data} beats={tallyStarts(s.lines)} />);
 
+// BD-1 motion M1~M6(12/9 motion) — part 'dongmap' DongMap · 'flow3' Flow3, 재료 ep/BD-1/motion_preview/_bd1_<쓰임>.json
+const BD1Part: React.FC<{s: any}> = ({s}) => v3Frame(s, s.data.part === 'flow3' ? <Flow3 {...s.data} beats={tallyStarts(s.lines)} /> : <DongMap {...s.data} beats={tallyStarts(s.lines)} />);
+
 export const PreviewRoot: React.FC = () => (
   <>
+  <Composition id="BD1Part" component={BD1Part as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={30} width={1920} height={1080}
+    defaultProps={{} as Record<string, unknown>}
+    calculateMetadata={({props}) => ({durationInFrames: (props as unknown as P26).s.frames})} />
   <Composition id="SN1Grid" component={SN1Grid as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={30} width={1920} height={1080}
     defaultProps={{} as Record<string, unknown>}
     calculateMetadata={({props}) => ({durationInFrames: (props as unknown as P26).s.frames})} />

@@ -195,3 +195,9 @@
 2. 미리보기: `py -3.12 research/longform/ep/SN-1/motion_preview/sn1_render.py [open fill s27]`(renderlock 줄 섬, 0.5배·무음, 줄별 스틸·board·U5).
 3. 규칙: 주황 = 대본이 정한 한 값('N')만 · 큰 글 count는 칠해진 칸 수를 따라 굴러 목표에 섬 · find·pair가 오면 큰 글은 비킨다 · 줄마다 카메라 한 걸음(다가가기+좌우 번갈아)으로 U5 8초 안.
 4. 편마다 바뀜: seed로 칸 간격·기울기·동그라미·큰 글 높이. 칸 차례(해×월)는 바꾸지 않는다.
+
+## DongMap · Flow3 — 자체 동 칸 지도·분기 흐름선(2026-12-09, BD-1)
+- **DongMap**: 동 이름만 있는 손그림 칸(자리 = 대략 남북·동서 순서, 실제 지형·남의 지도 아님) + 칸 안 단지 점. props `seed·dongs[{name,c,r,w,h}]·dots[{d,g,k}]·heat{동번호:값}·drawAt·steps[{at,show('k0'|'drop'),seq?,dim?,gray?,fill?('cmp'),mark1?,heat?,hide?,grp?}]·open[{at,dong,text}]·big[{at,text,pre?,accent?,color?('teal')}]`. 점 k: 0 표본 · 1 빠진 중 비교 됨 · 2 빠진 중 내린 곳(파랑+아래 화살표) · 3 비교 안 됨(빈 점). g: 0 그 밖 · 1 1차 주황 · 2 2차 청록(TEAL = visual 판 색). heat는 진하기로 동 칠, open은 칸 안 큰 숫자+손 동그라미+카메라가 그 동 쪽으로 조금.
+- **Flow3**: 세 줄 흐름선(분기 칸, 점은 칸 가운데) + 사건 세로줄 marks. steps `upto·hi(-1=셋 다)·from`(굵은 구간). windows `[{at,x0,x1,label,v[1차,그 밖]}]`이면 창 음영 + 오른쪽 막대 둘이 창 바뀔 때 높이가 넘어간다. 줄 끝 이름은 50px 이상 떼어 놓음.
+- 재료·미리보기: `py -3.12 research/longform/ep/BD-1/motion_preview/bd1motion.py`(calc_1207e·k 다시 계산 → 대본·calc_out assert → bd1_motion.json) · `bd1_render.py [쓰임…]`(renderlock, 0.5배·무음, board_*.png·U5).
+- 편마다 바뀜: seed로 칸 모양·기울기. 다른 지역에 쓰면 LAYOUT(동 자리)만 새로.

@@ -1,0 +1,380 @@
+{
+ "fps": 30,
+ "name": "sn1s_won",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "원화로 다시 세면?",
+  "승자 그대로 · 원금 손해는 늘어"
+ ],
+ "hot": "원금 손해는 늘어",
+ "answer": {
+  "label": "S&P500 vs 나스닥100 · 10년 들고 있던 시작 달 371번",
+  "items": [
+   "원화로 다시 세도 승자가 바뀐 달 0번",
+   "원금 손해로 끝난 횟수: 달러 둘 다 28번 → 원화 나스닥100 29번 · S&P500 48번"
+  ],
+  "arrow": false
+ },
+ "base": "FRED 원/달러 환율(DEXKOUS) · FRED NASDAQ100(1986-01~) · Yahoo ^GSPC · 월말 값, 배당 뺀 가격지수 · 파이어맵 계산",
+ "long": "D28H1ooOl6w",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "질문",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "원화로 세면",
+      "승자가 바뀔까?",
+      "",
+      0,
+      "ink"
+     ],
+     [
+      "우리는",
+      "원화로 사고 원화로 팖",
+      "",
+      146,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "환율까지 넣어 원화로 세면 S&P500 대 나스닥100 승자는?",
+     "audio": "audio/sn1s/9a63737723778266.wav",
+     "frames": 122
+    },
+    {
+     "n": 2,
+     "text": "그런데 우리는 원화로 사고, 원화로 팝니다.",
+     "audio": "audio/sn-1/83818dc739b47f83.wav",
+     "frames": 80
+    }
+   ],
+   "frames": 202
+  },
+  {
+   "kind": "vs",
+   "label": "다시 셈",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "아무 달에 한 번",
+      "10년 들고 있으면",
+      "",
+      13,
+      "ink"
+     ],
+     [
+      "시작한 달 371개",
+      "하나하나 원화로 셈",
+      "",
+      154,
+      "ink"
+     ],
+     [
+      "승자(더 남은 쪽)",
+      "나스닥100 344번 · S&P500 27번",
+      "",
+      203,
+      "ink"
+     ],
+     [
+      "원화로도 승자 바뀐 달",
+      "0번",
+      "",
+      241,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "1986년부터 아무 달에나 한 번 넣고, 10년 들고 있었다고 쳐 볼게요.",
+     "audio": "audio/sn1s/abda77cb5e7a12de.wav",
+     "frames": 136
+    },
+    {
+     "n": 4,
+     "text": "371번 전부를 원화로 다시 세어 봤습니다.",
+     "audio": "audio/sn-1/b8430f8cc45aa3b1.wav",
+     "frames": 90
+    },
+    {
+     "n": 5,
+     "text": "승자가 바뀐 시작 달은 한 번도 없었어요.",
+     "audio": "audio/sn-1/fcecd011fd3c7d3e.wav",
+     "frames": 75
+    }
+   ],
+   "frames": 301
+  },
+  {
+   "kind": "vs",
+   "label": "왜",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "같은 날 사고 팔면",
+      "두 지수에 같은 환율 곱함",
+      "",
+      39,
+      "ink"
+     ],
+     [
+      "둘 다 같은 비율로",
+      "순서는 그대로",
+      "",
+      174,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "같은 달에 사서 같은 달에 팔면, 두 지수에 똑같은 환율 숫자가 곱해지니까요.",
+     "audio": "audio/sn-1/e5d1d75db2c30ea7.wav",
+     "frames": 158
+    },
+    {
+     "n": 7,
+     "text": "둘 다 같은 비율로 늘어서, 순서는 그대로죠.",
+     "audio": "audio/sn-1/97b747fd54960663.wav",
+     "frames": 82
+    }
+   ],
+   "frames": 240
+  },
+  {
+   "kind": "vs",
+   "label": "원금 아래",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "바뀐 건",
+      "원금 손해로 끝난 횟수",
+      "",
+      8,
+      "ink"
+     ],
+     [
+      "10년 · 달러로는",
+      "둘 다 28번",
+      "",
+      96,
+      "ink"
+     ],
+     [
+      "원화로 · 나스닥100",
+      "29번",
+      "",
+      184,
+      "ink"
+     ],
+     [
+      "원화로 · S&P500",
+      "48번(371번 중)",
+      "",
+      263,
+      "accent"
+     ],
+     [
+      "S&P500은",
+      "원금 겨우 넘긴 때 많음",
+      "",
+      343,
+      "ink"
+     ],
+     [
+      "환율이 내리자",
+      "원금 아래로",
+      "",
+      429,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "바뀌는 건 승패가 아니라, 원금보다 줄어든 때예요.",
+     "audio": "audio/sn-1/b614b330ef56833c.wav",
+     "frames": 89
+    },
+    {
+     "n": 9,
+     "text": "10년 들고 있다 원금보다 줄어든 때가, 원화로는 나스닥100 29번이었습니다.",
+     "audio": "audio/sn-1/7ced6c85de98cf7d.wav",
+     "frames": 159
+    },
+    {
+     "n": 10,
+     "text": "S&P500은 48번으로 늘었어요.",
+     "audio": "audio/sn-1/acff8b547c373dd7.wav",
+     "frames": 78
+    },
+    {
+     "n": 11,
+     "text": "S&P500은 달러로 원금을 겨우 넘긴 때가 훨씬 많아서, 환율이 내리자 원금 아래로 밀렸어요.",
+     "audio": "audio/sn1s/f15643acbfbc6a8b.wav",
+     "frames": 173
+    }
+   ],
+   "frames": 499
+  },
+  {
+   "kind": "vs",
+   "label": "언제",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "환율 높을 때 사서",
+      "내려간 때 판 10년",
+      "",
+      25,
+      "ink"
+     ],
+     [
+      "그런 시작 달",
+      "1998년 무렵 여럿",
+      "",
+      137,
+      "ink"
+     ],
+     [
+      "환율이 바꾼 건",
+      "승자 아닌 원금",
+      "",
+      253,
+      "accent"
+     ],
+     [
+      "지난 값일 뿐",
+      "앞으로 같다는 뜻 아님",
+      "",
+      324,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 12,
+     "text": "환율이 높던 때 사서, 환율이 내려간 때 판 10년이 그랬어요.",
+     "audio": "audio/sn-1/a3212d1ba187e73e.wav",
+     "frames": 125
+    },
+    {
+     "n": 13,
+     "text": "1998년 무렵 시작한 돈이 여럿이에요.",
+     "audio": "audio/sn-1/f2757b18f320add0.wav",
+     "frames": 81
+    },
+    {
+     "n": 14,
+     "text": "원화로 산 사람에게 환율은 승자를 바꾸진 않았지만, 원금을 되찾느냐는 바꿨던 겁니다.",
+     "audio": "audio/sn-1/d06dc51ea7d1fca0.wav",
+     "frames": 158
+    }
+   ],
+   "frames": 400
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/sn1/cut/sn1_8431825_0_r122.mp4",
+   "from": 0,
+   "frames": 122,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_34263260_0_r80.mp4",
+   "from": 122,
+   "frames": 80,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_6326847_4_r136.mp4",
+   "from": 202,
+   "frames": 136,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8431825_5.5_r90.mp4",
+   "from": 338,
+   "frames": 90,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8890683_0_r75.mp4",
+   "from": 428,
+   "frames": 75,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_36657225_3_r158.mp4",
+   "from": 503,
+   "frames": 158,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_36657225_6.5_r82.mp4",
+   "from": 661,
+   "frames": 82,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8890683_9_r89.mp4",
+   "from": 743,
+   "frames": 89,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_15671645_18_r159.mp4",
+   "from": 832,
+   "frames": 159,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8431825_3_r78.mp4",
+   "from": 991,
+   "frames": 78,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_34263260_0_r173.mp4",
+   "from": 1069,
+   "frames": 173,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_36657225_0_r125.mp4",
+   "from": 1242,
+   "frames": 125,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/sn1_8890683_3.5_r81.mp4",
+   "from": 1367,
+   "frames": 81,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/ndx1_15671645_20_r194.mp4",
+   "from": 1448,
+   "frames": 194,
+   "start": 0
+  }
+ ],
+ "credits": "Ammad Rasool · Just For Music And Film · K · Yaroslav Shuraev · cottonbro studio · kaboompics (Pexels License)"
+}

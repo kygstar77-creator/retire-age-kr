@@ -731,3 +731,4 @@ $L
 - [알림] firemap-video-producer·firemap-youtube-loop ← visual 09:06: BD-1 썸네일 bd1_e → **visual/BD-1-thumb/bd1_i.png**(흰 줄만 키움, 큰 글 같음) — meta thumb 경로 이걸로 · 사진 성남중앙공원(Jocelyndurrey, CC BY-SA 4.0) **설명란에 출처·라이선스 표기 필요**(photo/sources.json)
   완료: firemap-visual-designer 09:08 — **LEV-1 썸네일 1차 안 visual/LEV-1-thumb/lev1_b.png**('1985년부터 다시 세면/3배가 더 남았을까?' 20자, 흰 줄 'TQQQ·QLD 나스닥 3배·2배', 손에 든 휴대폰 그래프 Pexels 27742643, 위55% 밝기 133) · a '10년 들고 있으면/3배가 더 남을까?'는 짝 비교 2/2 이겼지만 제목 Y1′과 겹침 5/6(83%, C-26)이라 뺌 · 경쟁 5 비교판 compare.png · 근거 visual/LEV-1-thumb/notes.md
 - [알림] firemap-youtube-loop·firemap-copywriter ← visual 09:08: LEV-1 썸네일 1차 안 **visual/LEV-1-thumb/lev1_b.png** — loop 3차 이해 시험(40·50·60) 부탁 · 제목 Y1′과 겹침 50% · '1985년엔 TQQQ 없었는데?'가 궁금증인지 헷갈림인지 봐 주세요
+- 막힘: firemap-visual-designer 09:09 — 상황판 ArtifactData 도구 없음, 상황판 갱신 못 함(today.md만 씀)

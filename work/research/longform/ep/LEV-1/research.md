@@ -48,6 +48,9 @@
 |---|---|---|---|
 | S2 TQQQ 2010-02-11~2026-11-27 배수(2차, 2016-12 뒤는 S8와 맞음) | 238.1 | 238배쯤 | S2 S8 Yahoo yh_TQQQ_1208.json · https://finance.yahoo.com/quote/TQQQ/history/ |
 | S2 QLD 같은 기간 배수(2차, 2016-12 뒤는 S8와 맞음) | 87.4 | 87배쯤 | S2 S8 · https://finance.yahoo.com/quote/QLD/history/ |
+| S2 QQQ 수정 종가(배당 다시 넣음) 2010-02-11~2026-11-27 배수(2차, 12/9 심사 뒤 다시 셈 — 37.82→650.99) · TQQQ÷QQQ | 17.2 · 13.8 | 17배쯤 · 열네 배쯤 | S2 Yahoo yh_QQQ_1208.json · https://finance.yahoo.com/quote/QQQ/history/ |
+| S2 2021-11-19 시작 실제 수정 종가(2차, 12/9 심사 2차 뒤 real2021.py) — 최저 QQQ 64.9%·QLD 36.3%·TQQQ 18.3% · 지금 QQQ 1.66·QLD 1.57·TQQQ 1.16 · 본전 QQQ 2023-12-13·TQQQ 2024-12-04 (다시 만든 3배 1.58과 다름 → 대본은 실제 값) | 64.9 · 36.3 · 18.3 · 1.66 · 1.57 · 1.16 | 셋에 둘·다섯에 하나도 안·1.7배쯤·1.2배쯤·2년 넘게·3년 | S2 Yahoo yh_QQQ/QLD/TQQQ_1208.json · loop/slot1216/real2021_out_1209.txt · https://finance.yahoo.com/quote/TQQQ/history/ |
+| S2 2010-02-11 뒤 시작일 실제 수정 종가(3차, 12/9 심사 3차 뒤 real_hold.py) — 3배<1배 1년 24.1%·3년 15.6%·5년 3.4%·10년 0.0% · 2배<1배 19.5%·8.3%·0.3%·0.0% · 10년 표본 1,711 (다시 만든 값 23.0·11.8·2.1·0.0과 같은 방향) | 24.1 · 15.6 · 3.4 · 0.0 | 열 번에 두세 번 · 1,711 | S2 Yahoo yh_QQQ/QLD/TQQQ_1208.json · loop/slot1216/real_hold_out_1209.txt |
 | S3(S1 2차로 셈) 1985~ 10년 3배<1배 | 37.4% (S9로 39.6%) | 열에 네 번쯤 | S3 hold_win_out_1208.txt (S1 계산) · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
 | S3(S1 2차로 셈) 1985~ 20년 3배<1배 | 73.6% (S9로 73.8%) | 넷에 셋쯤 | S3 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |
 | S3(S1·S2 2차로 셈) 2010~ 10년 3배<1배 | 0.0% (S9도 0.0%) | 한 번도 없음 | S3 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |

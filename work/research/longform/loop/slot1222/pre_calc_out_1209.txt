@@ -1,0 +1,38 @@
+360750 Mirae Asset Maps Management - Mirae Asset Tiger S&P500 ETF 2020-08-07 2026-12-09 1530
+379800 Samsung KODEX S&P500 ETF 2021-04-09 2026-12-09 1366
+360200 Kim Ace S&P 500 ETF 2020-08-07 2026-12-09 1530
+379780 KB Rise S&P 500 Etf 2021-04-09 2026-12-09 1366
+433330 Shinhan Sol S&P 500 Etf 2022-06-21 2026-12-09 1075
+448290 Mirae Asset Tiger S&P500 Total Return ETF (H) 2022-11-25 2026-12-09 967
+449180 KODEX S&P500 Futures(H) 2022-12-02 2026-12-09 962
+368590 KB Asset Management - KB KBSTAR US NASDAQ 100 ETF 2020-11-06 2026-12-09 1470
+453330 KB Rise S&P 500 Etf 2023-03-21 2026-12-09 889
+429760 Hanwha Arirang S&P 500 Etf 2022-05-31 2026-12-09 1088
+== start 2021-08-10
+  360750 Mirae Asset Maps Management  2021-08-10→2026-12-09 adj x1.9463 = 1,946만원 · 가격만 x1.8393
+  379800 Samsung KODEX S&P500 ETF     2021-08-10→2026-12-09 adj x1.9757 = 1,976만원 · 가격만 x1.9102
+  360200 Kim Ace S&P 500 ETF          2021-08-10→2026-12-09 adj x1.9557 = 1,956만원 · 가격만 x1.8477
+  379780 KB Rise S&P 500 Etf          2021-08-10→2026-12-09 adj x1.9504 = 1,950만원 · 가격만 x1.8513
+  368590 KB Asset Management - KB KBS 2021-08-10→2026-12-09 adj x2.0385 = 2,039만원 · 가격만 x1.9849
+== start 2023-11-01
+  360750 Mirae Asset Maps Management  2023-11-01→2026-12-09 adj x1.7197 = 1,720만원 · 가격만 x1.6606
+  379800 Samsung KODEX S&P500 ETF     2023-11-01→2026-12-09 adj x1.7239 = 1,724만원 · 가격만 x1.6667
+  360200 Kim Ace S&P 500 ETF          2023-11-01→2026-12-09 adj x1.7177 = 1,718만원 · 가격만 x1.6604
+  379780 KB Rise S&P 500 Etf          2023-11-01→2026-12-09 adj x1.7223 = 1,722만원 · 가격만 x1.6610
+  433330 Shinhan Sol S&P 500 Etf      2023-11-01→2026-12-09 adj x1.7187 = 1,719만원 · 가격만 x1.6654
+  448290 Mirae Asset Tiger S&P500 Tot 2023-11-01→2026-12-09 adj x1.6561 = 1,656만원 · 가격만 x1.6271
+  449180 KODEX S&P500 Futures(H)      2023-11-01→2026-12-09 adj x1.6558 = 1,656만원 · 가격만 x1.6043
+  368590 KB Asset Management - KB KBS 2023-11-01→2026-12-09 adj x1.8045 = 1,804만원 · 가격만 x1.7714
+  453330 KB Rise S&P 500 Etf          2023-11-01→2026-12-09 adj x1.6691 = 1,669만원 · 가격만 x1.6084
+  429760 Hanwha Arirang S&P 500 Etf   2023-11-01→2026-12-09 adj x1.6935 = 1,693만원 · 가격만 x1.6310
+== start 2025-12-01
+  360750 Mirae Asset Maps Management  2025-12-01→2026-12-09 adj x0.9582 = 958만원 · 가격만 x0.9489
+  379800 Samsung KODEX S&P500 ETF     2025-12-01→2026-12-09 adj x0.9592 = 959만원 · 가격만 x0.9396
+  360200 Kim Ace S&P 500 ETF          2025-12-01→2026-12-09 adj x0.9590 = 959만원 · 가격만 x0.9498
+  379780 KB Rise S&P 500 Etf          2025-12-01→2026-12-09 adj x0.9606 = 961만원 · 가격만 x0.9495
+  433330 Shinhan Sol S&P 500 Etf      2025-12-01→2026-12-09 adj x0.9572 = 957만원 · 가격만 x0.9487
+  448290 Mirae Asset Tiger S&P500 Tot 2025-12-01→2026-12-09 adj x1.0465 = 1,046만원 · 가격만 x1.0365
+  449180 KODEX S&P500 Futures(H)      2025-12-01→2026-12-09 adj x1.0481 = 1,048만원 · 가격만 x1.0375
+  368590 KB Asset Management - KB KBS 2025-12-01→2026-12-09 adj x0.9436 = 944만원 · 가격만 x0.9378
+  453330 KB Rise S&P 500 Etf          2025-12-01→2026-12-09 adj x1.0553 = 1,055만원 · 가격만 x1.0443
+  429760 Hanwha Arirang S&P 500 Etf   2025-12-01→2026-12-09 adj x0.9563 = 956만원 · 가격만 x0.9483

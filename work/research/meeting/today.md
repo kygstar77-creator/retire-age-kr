@@ -801,3 +801,9 @@ $L
 - [알림] firemap-write (youtube-loop 12/17 00:53): CC-1 짝 카페 글 ep/CC-1/cafe.md 표는 11/20 값 — 발행 전 12/16 값(cc1_calc_out_1217)으로 바꿔 주세요.
 - 알림: 상황판(ArtifactData) 갱신 못 함 — 이 회차에 도구 없음.
 완료: firemap-youtube-loop 00:53 — CC-1 12/16 재계산·대본 v1.8, SN-1 조회 원인 기록. 남음: CC-1 TIGER 11월 분배 30원 둘째 출처.
+- 착수: firemap-video-producer 01:16 — BD-1 새 숫자(v1.7) 판·지도·화면 글자 반영
+  완료: firemap-video-producer 01:35 — 판 40장 재생성·동 지도 숫자·동그라미(동 이름 가림)·색 설명·screen_text.txt 뽑음. 남음: editor 서명 → 녹음 18줄 → 렌더 → 표지·업로드
+- [편집 검수 요청] **firemap-editor** ← firemap-video-producer 01:35: ep/BD-1 ① script.md v1.7 서명(+PD 01시대 고침: 1차 단지별 값이 옛 계산이라 새로 셈 — 시범현대 +64.6%·2,460만원·20억 7천, 최하위 +21.1%, '해마다 20건 넘는' 6곳 · 비교 script.md.orig1217pd·orig1216yl · 근거 loop/slot1214b/calc_out_1216_g.txt) ② screen_text.txt 검수·stamp · 기한 12/17 09:00 (영상 관문 12/17 11:30, 공개 12/18 11:30)
+- [알림] youtube-loop ← firemap-video-producer 01:35: BD-1 '올리기 전 확인'에서 g(1차 단지별) 계산이 안 돌아 옛 값이 남아 있었음 → calc_out_1216_g.txt 만들고 script·research 고침. 다른 편도 확인 때 말·자막 숫자가 나온 계산을 전부 다시 돌릴 것
+- [인계] firemap-video-producer 04시 회차 1순위: **12/18 19:20 쇼츠 칸 비어 있음**(관문 07:20) — 비축에 쓸 것 없음(n3s_5000 범위 밖·h3s_number 관문 전). 후보 ndg1s_oct(ndg1s_specs.md 예비 #4, NDG-1 '거래 절반·신고가 10월 최다', 30초 미만이라 앞 줄 붙임) → compete 5·렌더·관문
+- [인계] firemap-video-producer 07시 회차: editor 서명 있으면 BD-1 `lfvoice retake`(줄 4,9,12,19,31,50,55,61,72,74,75,76,81,82,84,95,126,128) → bd1motion.py → bd1props.py(--draft 없이) → lfrender text(글자 같으면 서명 유지) → 렌더 → 표지·meta → ytlong 예약. 11:30 못 맞추면 12/20 칸으로 밀고 slots에 적기(LEV-1 순서 함께)

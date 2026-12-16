@@ -10,7 +10,7 @@
 [scenes.1.lines.1.text] 그럼 뽑힌 단지는 정말 안 뽑힌 단지보다 더 올랐을까요?
 [scenes.1.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.2.lines.0.text] 이번 편은 분당 아파트 매매 신고를 4년 치를 전부 모아서 따져 봤습니다.
-[scenes.2.lines.1.text] 그동안 꾸준히 거래가 이어진 단지만 남기니 145곳이었어요.
+[scenes.2.lines.1.text] 그동안 꾸준히 거래가 이어진 단지만 남기니 146곳이었어요.
 [scenes.2.lines.2.text] 미리 말씀드리면, 답은 어느 기간을 보느냐에 따라 정반대로 나옵니다.
 [scenes.2.lines.3.text] 끝에는 내 단지 숫자를 직접 꺼내 보는 방법도 짚어 드릴게요.
 [scenes.2.data.license] 파이어맵 자체 제작 판(출처는 판 안)
@@ -24,7 +24,7 @@
 [scenes.3.data.head] 분당, 얼마나 올랐나
 [scenes.4.lines.0.text] 먼저 단지마다 가격을 면적당 값으로 바꿔서, 첫 발표 전 1년과 최근 1년을 비교해 봤습니다.
 [scenes.4.lines.1.text] 그사이 가격이 내린 단지는 한 곳도 없었어요.
-[scenes.4.lines.2.text] 오른 순서로 줄 세우면, 딱 한가운데 단지가 44% 정도 올랐습니다.
+[scenes.4.lines.2.text] 오른 순서로 줄 세우면, 딱 한가운데 단지가 45% 정도 올랐습니다.
 [scenes.4.data.part] dongmap
 [scenes.4.data.p.dongs.0.name] 구미동
 [scenes.4.data.p.dongs.1.name] 금곡동
@@ -42,17 +42,17 @@
 [scenes.4.data.p.seed] bd1a
 [scenes.4.data.p.steps.0.show] k0
 [scenes.4.data.p.big.0.pre] 내린 곳 0
-[scenes.4.data.p.big.0.text] 145곳 모두 ↑
+[scenes.4.data.p.big.0.text] 146곳 모두 ↑
 [scenes.4.data.p.big.1.pre] 한가운데 단지
-[scenes.4.data.p.big.1.text] +44%
-[scenes.4.data.title] 분당 145개 단지 · 발표 전 1년 → 최근 1년 ㎡당 값
+[scenes.4.data.p.big.1.text] +45%
+[scenes.4.data.title] 분당 146개 단지 · 발표 전 1년 → 최근 1년 ㎡당 값
 [scenes.4.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
 [scenes.5.lines.0.text] 평균을 안 쓴 건, 몇 건 안 되는 비싼 거래에 숫자가 끌려가지 않게 하려고요.
 [scenes.5.lines.1.text] 다만 이건 거래가 꾸준했던 단지만 본 결과예요.
 [scenes.5.data.license] Pexels 7732805 무료(Mikhail Nilov)
 [scenes.5.data.say] 평균 대신 가운데 값
 [scenes.5.data.side] left
-[scenes.6.lines.0.text] 거래가 드물어서 빠진 단지가 49곳 더 있었습니다.
+[scenes.6.lines.0.text] 거래가 드물어서 빠진 단지가 48곳 더 있었습니다.
 [scenes.6.lines.1.text] 네 해 중 한 해라도 거래가 다섯 건이 안 된 곳들이에요.
 [scenes.6.lines.2.text] 그런 단지들도 대부분 올랐고, 값이 내린 곳은 한 곳이었어요.
 [scenes.6.lines.3.text] 빠진 곳 중 먼저 뽑힌 단지는 한 곳뿐이에요.
@@ -75,19 +75,19 @@
 [scenes.6.data.p.steps.1.show] drop
 [scenes.6.data.p.steps.2.fill] cmp
 [scenes.6.data.p.big.0.pre] 빠진 단지
-[scenes.6.data.p.big.0.text] 49곳
+[scenes.6.data.p.big.0.text] 48곳
 [scenes.6.data.p.big.1.pre] 한 해라도
 [scenes.6.data.p.big.1.text] 5건 미만
 [scenes.6.data.p.big.2.pre] 그중 내린 곳
 [scenes.6.data.p.big.2.text] 1곳
 [scenes.6.data.p.big.3.pre] 그중 먼저 뽑힌 곳
 [scenes.6.data.p.big.3.text] 1곳
-[scenes.6.data.title] 거래가 드물어 빠진 49개 단지
+[scenes.6.data.title] 거래가 드물어 빠진 48개 단지
 [scenes.6.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
 [scenes.7.lines.0.text] 그런데 분당 안에서도 동마다 차이가 컸습니다.
 [scenes.7.lines.1.text] 가장 많이 오른 구미동은 59% 정도,
 [scenes.7.lines.2.text] 가장 덜 오른 대장동은 14% 정도였어요.
-[scenes.7.lines.3.text] 분당 대표 동으로 많이들 꼽는 정자동은 46% 정도로, 딱 중간쯤이었고요.
+[scenes.7.lines.3.text] 분당 대표 동으로 많이들 꼽는 정자동은 45% 정도로, 딱 중간쯤이었고요.
 [scenes.7.lines.4.text] 분당 평균 하나로 내 단지를 짐작하면 이렇게 크게 빗나갈 수 있습니다.
 [scenes.7.data.part] dongmap
 [scenes.7.data.p.dongs.0.name] 구미동
@@ -107,7 +107,7 @@
 [scenes.7.data.p.steps.0.show] k0
 [scenes.7.data.p.open.0.text] 59%
 [scenes.7.data.p.open.1.text] 14%
-[scenes.7.data.p.open.2.text] 46%
+[scenes.7.data.p.open.2.text] 45%
 [scenes.7.data.p.big.0.pre] 같은 분당 안
 [scenes.7.data.p.big.0.text] 14% ~ 59%
 [scenes.7.data.title] 동마다 가운데 값 · 발표 전 1년 → 최근 1년
@@ -133,7 +133,7 @@
 [scenes.11.lines.1.text] 이제부터 2024년에 뽑힌 곳은 '먼저 뽑힌 단지', 2026년에 뽑힌 곳은 '나중에 뽑힌 단지'라고 부를게요.
 [scenes.11.lines.2.text] 나머지는 '안 뽑힌 단지'고요.
 [scenes.11.data.license] 파이어맵 자체 제작 판(출처는 판 안)
-[scenes.12.lines.0.text] 145곳 중에 먼저 뽑힌 단지는 12곳입니다.
+[scenes.12.lines.0.text] 146곳 중에 먼저 뽑힌 단지는 12곳입니다.
 [scenes.12.lines.1.text] 나중에 뽑힌 단지는 14곳이고, 나머지는 안 뽑힌 단지예요.
 [scenes.12.data.part] dongmap
 [scenes.12.data.p.dongs.0.name] 구미동
@@ -156,8 +156,8 @@
 [scenes.12.data.p.big.1.pre] 나중에 뽑힌 단지
 [scenes.12.data.p.big.1.text] 14곳
 [scenes.12.data.p.big.2.pre] 안 뽑힌 단지
-[scenes.12.data.p.big.2.text] 119곳
-[scenes.12.data.title] 145개 단지 중 먼저·나중에 뽑힌 단지
+[scenes.12.data.p.big.2.text] 120곳
+[scenes.12.data.title] 146개 단지 중 먼저·나중에 뽑힌 단지
 [scenes.12.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
 [scenes.13.data.q] 뽑힌 단지가 더 올랐나
 [scenes.13.data.top] 발표 뒤 첫해
@@ -219,7 +219,7 @@
 [scenes.23.lines.0.text] 그런데 먼저 뽑힌 단지는 전부 분당 초창기에 지은 아파트예요.
 [scenes.23.lines.1.text] 안 뽑힌 단지 중에서도 같은 시기에 지은 곳만 골라서 다시 비교해 봤습니다.
 [scenes.23.data.license] 파이어맵 자체 제작 판(출처는 판 안)
-[scenes.24.lines.0.text] 그러면 그 차이는 55% 대 52% 정도로 확 좁혀져요.
+[scenes.24.lines.0.text] 그러면 그 차이는 55% 대 51% 정도로 확 좁혀져요.
 [scenes.24.lines.1.text] 다만 발표 뒤 첫해만큼은 같은 나이끼리도 25% 대 10% 정도로 벌어졌어요.
 [scenes.24.lines.2.text] 어디까지나 이건 발표 뒤에 가격이 이렇게 움직였다는 기록입니다.
 [scenes.24.lines.3.text] 발표 때문에 올랐다고 말할 근거는 이 자료에도, 정부 발표문에도 없어요.
@@ -232,7 +232,7 @@
 [scenes.25.data.n] 3-1장
 [scenes.25.data.head] 먼저 뽑힌 단지끼리도
 [scenes.26.lines.0.text] 먼저 뽑힌 단지라고 다 같은 폭으로 오른 것도 아니었어요.
-[scenes.26.lines.1.text] 서현동 시범현대는 그사이 64% 정도 뛰었습니다.
+[scenes.26.lines.1.text] 서현동 시범현대는 그사이 65% 정도 뛰었습니다.
 [scenes.26.lines.2.text] 반면 먼저 뽑힌 단지 중 가장 덜 오른 곳은 21% 정도였고요.
 [scenes.26.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.27.lines.0.text] 발표 뒤 첫해만 봐도 그렇습니다.
@@ -242,7 +242,7 @@
 [scenes.29.lines.0.text] 퍼센트가 잘 와닿지 않으면, 돈으로 바꿔 보면 됩니다.
 [scenes.29.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.30.lines.0.text] 시범현대를 전용 84㎡ 한 채로 쳐 보면, 첫 발표 전 1년엔 12억 반쯤이었어요.
-[scenes.30.lines.1.text] 최근 1년엔 20억 반쯤이 됩니다.
+[scenes.30.lines.1.text] 최근 1년엔 20억 7천쯤이 됩니다.
 [scenes.30.lines.2.text] 같은 선도지구 안에서도 단지마다 이렇게 다르니, 묶음 숫자는 출발점으로만 보셔야 해요.
 [scenes.30.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.31.data.q] 어디가 더 올랐나
@@ -266,12 +266,12 @@
 [scenes.35.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.36.lines.0.text] 묶음보다 더 크게 갈린 건 아파트 나이였습니다.
 [scenes.36.lines.1.text] 분당이 처음 지어지던 때 들어선 단지들은 50% 정도 올랐어요.
-[scenes.36.lines.2.text] 그 뒤에 지은 단지들은 26% 정도였고요.
+[scenes.36.lines.2.text] 그 뒤에 지은 단지들은 27% 정도였고요.
 [scenes.36.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.37.lines.0.text] 거래가 꾸준히 많았던 단지 중에서는 정자동 한솔마을 주공 4단지가 가장 많이 올랐습니다.
-[scenes.37.lines.1.text] 그사이 81% 정도예요.
-[scenes.37.lines.2.text] 그다음이 바로 옆 5단지로, 77% 정도였어요.
-[scenes.37.lines.3.text] 그런데 이 두 단지는 어느 선도지구에도 들지 않았습니다.
+[scenes.37.lines.1.text] 그사이 80%를 넘겼어요.
+[scenes.37.lines.2.text] 그다음이 바로 옆 5단지와 구미동 무지개 12단지로, 77% 정도였어요.
+[scenes.37.lines.3.text] 그런데 이 단지들은 어느 선도지구에도 들지 않았습니다.
 [scenes.37.lines.4.text] 나중에 뽑힌 한솔마을 구역은 이름만 같고, 한솔 1·2·3단지를 묶은 구역이에요.
 [scenes.37.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.38.lines.0.text] 반대로 거래 많은 단지 중 가장 덜 오른 곳은 정자동 파크뷰였습니다.
@@ -286,14 +286,14 @@
 [scenes.39.data.head] 집 크기에 따라
 [scenes.40.lines.0.text] 이번엔 집 크기별로 나눠 봤습니다.
 [scenes.40.data.license] 파이어맵 자체 제작 판(출처는 판 안)
-[scenes.41.lines.0.text] 전용 60㎡ 이하 작은 집은 그사이 61% 정도 올랐어요.
-[scenes.41.lines.1.text] 85㎡가 넘는 큰 집은 29% 정도였고요.
+[scenes.41.lines.0.text] 전용 60㎡ 이하 작은 집은 그사이 60% 정도 올랐어요.
+[scenes.41.lines.1.text] 85㎡가 넘는 큰 집은 30% 정도였고요.
 [scenes.41.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.42.lines.0.text] 작은 집이 오래된 단지에 많아서 그런 건 아닐까 싶어, 1996년 이전에 지은 단지만 다시 봤습니다.
 [scenes.42.data.license] Pexels 41093332 무료(Cá Bảo)
 [scenes.42.data.say] 오래된 단지만 다시
 [scenes.42.data.side] left
-[scenes.43.lines.0.text] 그래도 작은 집이 62% 정도, 큰 집이 32% 정도로 차이가 그대로였어요.
+[scenes.43.lines.0.text] 그래도 작은 집이 62% 정도, 큰 집이 33% 정도로 차이가 그대로였어요.
 [scenes.43.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.44.lines.0.text] 한 단지 안에 작은 집과 큰 집이 다 있는 곳이 여덟 곳이었는데,
 [scenes.44.lines.1.text] 여덟 곳 모두 작은 집 쪽이 더 많이 올랐습니다.
@@ -316,7 +316,7 @@
 [scenes.47.lines.3.text] 최근 1년은 거래가 다시 줄었지만, 11월 거래는 아직 신고가 덜 들어와서 얼마나 줄었는지는 더 봐야 합니다.
 [scenes.47.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.48.lines.0.text] 가을 발표 뒤에 몇억이 올랐다는 이야기도 많이 들리죠.
-[scenes.48.lines.1.text] 그런데 발표 뒤 실제로 신고된 거래는 단지마다 많아야 스무 건이 안 됐어요.
+[scenes.48.lines.1.text] 그런데 발표 뒤 실제로 신고된 거래는 단지마다 많아야 스무 건이었어요.
 [scenes.48.data.license] Pexels 853985 무료(Coverr)
 [scenes.48.data.say] 몇억 올랐다는 이야기
 [scenes.48.data.side] left
@@ -402,12 +402,12 @@
 [scenes.60.lines.0.text] 내 단지 숫자는 국토교통부 실거래가 공개시스템에서 단지와 면적을 고르고, 1년씩 끊어 보시면 됩니다.
 [scenes.60.lines.1.text] 계약했다 취소된 거래는 '해제'라고 적혀 있으니 빼시고요.
 [scenes.60.lines.2.text] 면적은 내 집과 같은 크기만 골라야, 앞에서 본 것처럼 크기 차이에 숫자가 휘둘리지 않아요.
-[scenes.60.lines.3.text] 분당 145곳 단지별 표는 설명란 카페 글에 올려 뒀습니다.
+[scenes.60.lines.3.text] 분당 146곳 단지별 표는 설명란 카페 글에 올려 뒀습니다.
 [scenes.60.lines.4.text] 선도지구라는 이름보다, 내 단지와 내 집 크기의 숫자가 먼저입니다.
 [scenes.60.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.61.data.license] Pexels 38259259 무료(vignesh srivatsav)
 [scenes.61.data.side] left
-[scenes.62.lines.0.text] 수요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다.
+[scenes.62.lines.0.text] 일요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다.
 [scenes.62.data.license] Pexels 38259259 무료(vignesh srivatsav)
 [strip.chapters.0.name] 분당, 얼마나 올랐나
 [strip.chapters.1.name] 선도지구가 뭔가

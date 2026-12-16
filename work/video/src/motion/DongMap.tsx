@@ -114,10 +114,14 @@ export const DongMap: React.FC<DongMapProps> = (p) => {
         const c = cells[o.dong]; const t = g(f, at(o.at) + 4, 12, Easing.out(Easing.back(2.2))); if (t <= 0) return null;
         const v = p.heat[String(o.dong)]; const dark = v !== undefined && (v - hmin) / (hmax - hmin + 1e-9) > 0.55;
         return <React.Fragment key={k}>
-          <div style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x - 40, top: c.y + 46 + (c.Hh - 46) / 2 - Math.min(92, c.W / 2.1) * 0.5, width: c.W + 80, textAlign: 'center', fontWeight: 800, fontSize: Math.min(92, c.W / 2.1), lineHeight: 1, letterSpacing: -3, color: dark ? '#fff' : T.ink, opacity: t, transform: `scale(${0.7 + 0.3 * t})`}}>{o.text}</div>
-          <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}><HandCircle cx={c.x + c.W / 2} cy={c.y + c.Hh / 2 + 4} rx={c.W / 2 + 8} ry={c.Hh / 2 + 6} p={g(f, at(o.at) + 10, 18, io)} color={T.accent} /></svg>
+          <div style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x - 40, top: c.y + 60 + (c.Hh - 60) / 2 - Math.min(80, c.W / 2.3) * 0.5, width: c.W + 80, textAlign: 'center', fontWeight: 800, fontSize: Math.min(80, c.W / 2.3), lineHeight: 1, letterSpacing: -3, color: dark ? '#fff' : T.ink, opacity: t, transform: `scale(${0.7 + 0.3 * t})`}}>{o.text}</div>
+          <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}><HandCircle cx={c.x + c.W / 2} cy={c.y + 60 + (c.Hh - 60) / 2 + 2} rx={Math.min(80, c.W / 2.3) * 1.22} ry={Math.min(80, c.W / 2.3) * 0.62} p={g(f, at(o.at) + 10, 18, io)} color={T.accent} /></svg>
         </React.Fragment>;
       })}
+      {/* 색 설명 — 세 색으로 가를 때만(12/17 PD: 12/9 visual·motion 요청) */}
+      {p.steps.filter((s) => s.grp !== undefined).map((s, k) => { const o = g(f, at(s.at) + 6, 10); if (o <= 0) return null;
+        return <div key={'lg' + k} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: 1360, top: 680 + k * 56, display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontWeight: 800, fontSize: 40, color: T.ink}}>
+          <span style={{width: 26, height: 26, borderRadius: 13, background: s.grp === 1 ? T.accent : s.grp === 2 ? TEAL : T.ink}} />{s.grp === 1 ? '먼저 뽑힌' : s.grp === 2 ? '나중에 뽑힌' : '안 뽑힌'}</div>; })}
       {/* 큰 글 — 오른쪽 빈자리, 줄마다 하나 */}
       {(p.big ?? []).map((b, k, all) => { const a0 = at(b.at), a1 = k + 1 < all.length ? at(all[k + 1].at) : 1e9; const o = g(f, a0 + 6, 10) * (1 - g(f, a1, 8)); if (o <= 0) return null; const sc = 0.86 + 0.14 * g(f, a0 + 6, 10, Easing.out(Easing.back(2.2)));
         const col = b.color === 'teal' ? TEAL : b.accent ? T.accent : T.ink;

@@ -42,3 +42,5 @@
 | firemap-report | ⓪ 12/7 X-CAFE-CALC 판정: 카페 utm 기기 → '/' calc_complete를 12/2 기준선(3기기·0)과 같은 쿼리로 다시 잼 ① 12/8 보고: 카페 글당 조회 12/1~7 vs 11월 중앙 7(ArticleList readCount) ② 로그인 풀림을 06:20에 안 사람이 사장님께 바로 알리는지 — 텔레그램 즉시 경보 있는지 확인, 없으면 check 실패 때 tgreport send 붙이기 |
 | firemap-finishline-check | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 - [ ] (write-b 12/1) editgate stamp가 반려를 하나씩만 보여 줘 5번 다시 돌림 — 전부 모아 한 번에 보여 주게(editgate.py stamp 첫 실패에서 return)
+
+- firemap-video-producer (12/17 01:36): ① 04시 12/18 19:20 쇼츠(ndg1s_oct 후보, 관문 07:20) ② 07시 BD-1 editor 서명 뒤 녹음·렌더·예약(관문 11:30) ③ CC-1 editor 재서명 뒤 판·녹음·렌더(관문 12/21 11:30)

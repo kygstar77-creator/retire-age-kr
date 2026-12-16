@@ -11,7 +11,7 @@ EP = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.normpath(os.path.join(EP, '..', '..', '..', '..'))
 VID = os.path.join(WORK, 'video')
 PUB = os.path.join(VID, 'public')
-LOOP = os.path.join(WORK, 'research', 'longform', 'loop', 'slot1214')
+LOOP = os.path.join(WORK, 'research', 'longform', 'loop', 'slot1214b')
 FPS, TAIL = 30, 75
 GAP_TRIM = 3
 END_PAD = 20 * 30 - TAIL
@@ -19,7 +19,7 @@ ASK_SILENT = 75
 N = 129
 SCRIPT = open(os.path.join(EP, 'script.md'), encoding='utf-8').read()
 SRCDOC = SCRIPT + open(os.path.join(EP, 'research.md'), encoding='utf-8').read() + ''.join(
-    open(os.path.join(LOOP, f), encoding='utf-8').read() for f in sorted(os.listdir(LOOP)) if f.startswith('calc_out_1207m') and f.endswith('.txt')) \
+    open(os.path.join(LOOP, f), encoding='utf-8').read() for f in sorted(os.listdir(LOOP)) if f.startswith('calc_out_1216') and f.endswith('.txt')) \
     if os.path.isdir(LOOP) else SCRIPT
 V = json.load(open(os.path.join(EP, 'voice.json'), encoding='utf-8'))
 assert abs(V.get('speakingRate', 0) - 1.1) < 1e-9 and V['voice'] == 'ko-KR-Chirp3-HD-Charon'
@@ -213,7 +213,9 @@ stat = (f'{tot / FPS:.1f}초({tot / FPS / 60:.2f}분){" (녹음 없는 줄 어�
         f' · 판·움직임 묶음 최장 {max(runs) / FPS:.1f}초(12/3 사장님: 참고만) · 가장 긴 판 {[(round(a, 1), b.split("/")[-1]) for a, b in _bstat]} · 실사 모자람 {short}')
 if not CHECK: assert not short, stat
 if tot / FPS < 480: MISSING.append(f'롱폼 8분 바닥 미달 {tot / FPS:.1f}초 — 말 {480 - tot / FPS:.0f}초 넘게 더 필요(youtube-loop 대본, 채우려 늘리기 금지)')
-if CHECK or MISSING:
+# --draft: 빠진 것이 '녹음'뿐일 때 화면 글자 뽑기용 bd1.json을 쓴다(12/17 PD — 대본·화면 글자를 editor가 한 번에). 렌더 전에는 --draft 없이 다시 돌릴 것
+DRAFT = '--draft' in sys.argv and all(m.startswith(('녹음', 'voice.json')) for m in MISSING)
+if CHECK or (MISSING and not DRAFT):
     print('BD-1 배치 점검:', stat)
     print('아직 없는 것' if MISSING else '재료 다 있음', *sorted(set(MISSING)), sep='\n  ')
     sys.exit(0 if CHECK else 1)

@@ -1,0 +1,237 @@
+{
+ "fps": 30,
+ "name": "ndg1s_oct",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "노도강 첫 신고가, 언제 가장 많았나?",
+  "답은 10월, 53곳"
+ ],
+ "hot": "10월",
+ "answer": {
+  "label": "노원·도봉·강북 같은 단지·같은 면적",
+  "items": [
+   "처음 신고가를 쓴 곳, 10월이 최다"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 실거래가(아파트 매매, 2021-01~2026-12 계약, 2026년분 12/17 받음) · 파이어맵 계산",
+ "long": "CYkdTnSjvFA",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "거래",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "거래가 가장 많던 달",
+      "4월 1,600건",
+      "",
+      134,
+      "ink"
+     ],
+     [
+      "10월 거래",
+      "4월의 절반쯤",
+      "",
+      300,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "2026년 첫 신고가, 노도강은 몇 월에 가장 많았을까요?",
+     "audio": "audio/ndg1s/a590106f830e0e77.wav",
+     "frames": 126
+    },
+    {
+     "n": 2,
+     "text": "2026년에 가장 많이 팔린 달은 4월이었어요.",
+     "audio": "audio/ndg-1/c96f870c9e5618e0.wav",
+     "frames": 83
+    },
+    {
+     "n": 3,
+     "text": "한 달에 1,600건 정도 신고됐죠.",
+     "audio": "audio/ndg-1/311e795a114f28b0.wav",
+     "frames": 53
+    },
+    {
+     "n": 4,
+     "text": "그런데 10월 거래는 850건 정도로, 4월의 절반쯤이었어요.",
+     "audio": "audio/ndg1s/99ed8ad8e86cde82.wav",
+     "frames": 97
+    }
+   ],
+   "frames": 359
+  },
+  {
+   "kind": "vs",
+   "label": "신고가",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "지난 5년 최고 넘으면",
+      "신고가",
+      "",
+      130,
+      "ink"
+     ],
+     [
+      "올해 노원·도봉·강북",
+      "370곳 가까이",
+      "",
+      270,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "같은 단지, 같은 면적에서 2026년에 팔린 값이 2021년부터 2025년까지 가장 비싼 값보다 높으면 신고가입니다.",
+     "audio": "audio/ndg-1/fe935b1132f5f1ba.wav",
+     "frames": 238
+    },
+    {
+     "n": 6,
+     "text": "단지와 면적으로 나눠 보면, 올해 신고가를 쓴 곳이 370곳 가까이 되는데요,",
+     "audio": "audio/ndg1s/341c075adb696432.wav",
+     "frames": 160
+    }
+   ],
+   "frames": 398
+  },
+  {
+   "kind": "vs",
+   "label": "10월",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "처음 신고가 쓴 달",
+      "10월이 최다",
+      "",
+      59,
+      "ink"
+     ],
+     [
+      "10월 한 달에만",
+      "53곳",
+      "",
+      137,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "처음 신고가를 쓴 달로 나눠 보면, 10월이 가장 많았어요.",
+     "audio": "audio/ndg1s/4f2969409225ecb4.wav",
+     "frames": 99
+    },
+    {
+     "n": 8,
+     "text": "그 한 달에만 53곳이고, 두 번째로 많은 달은 42곳이었어요.",
+     "audio": "audio/ndg1s/3217813608b8b0a7.wav",
+     "frames": 128
+    }
+   ],
+   "frames": 227
+  },
+  {
+   "kind": "vs",
+   "label": "끝",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "10월 거래",
+      "4월의 절반쯤",
+      "",
+      5,
+      "ink"
+     ],
+     [
+      "새로 신고가 쓴 곳",
+      "10월이 최다",
+      "",
+      55,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "거래는 절반인 달에, 새로 신고가를 쓴 곳은 가장 많았던 거죠.",
+     "audio": "audio/ndg1s/7f574db27a679118.wav",
+     "frames": 100
+    }
+   ],
+   "frames": 136
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/ndg1/cut/30975009_0_r126.mp4",
+   "from": 0,
+   "frames": 126,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_0_r83.mp4",
+   "from": 126,
+   "frames": 83,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/38259256_8_r53.mp4",
+   "from": 209,
+   "frames": 53,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_5_r97.mp4",
+   "from": 262,
+   "frames": 97,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_6_r238.mp4",
+   "from": 359,
+   "frames": 238,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_11_r160.mp4",
+   "from": 597,
+   "frames": 160,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_16_r99.mp4",
+   "from": 757,
+   "frames": 99,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/5611884_9_r128.mp4",
+   "from": 856,
+   "frames": 128,
+   "start": 0
+  },
+  {
+   "src": "bg/ndg1/cut/30975009_14_r136.mp4",
+   "from": 984,
+   "frames": 136,
+   "start": 0
+  }
+ ],
+ "credits": "Aleksandr Morozov · Stephen Leonardi · vignesh srivatsav (Pexels License)"
+}

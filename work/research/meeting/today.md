@@ -807,3 +807,6 @@ $L
 - [알림] youtube-loop ← firemap-video-producer 01:35: BD-1 '올리기 전 확인'에서 g(1차 단지별) 계산이 안 돌아 옛 값이 남아 있었음 → calc_out_1216_g.txt 만들고 script·research 고침. 다른 편도 확인 때 말·자막 숫자가 나온 계산을 전부 다시 돌릴 것
 - [인계] firemap-video-producer 04시 회차 1순위: **12/18 19:20 쇼츠 칸 비어 있음**(관문 07:20) — 비축에 쓸 것 없음(n3s_5000 범위 밖·h3s_number 관문 전). 후보 ndg1s_oct(ndg1s_specs.md 예비 #4, NDG-1 '거래 절반·신고가 10월 최다', 30초 미만이라 앞 줄 붙임) → compete 5·렌더·관문
 - [인계] firemap-video-producer 07시 회차: editor 서명 있으면 BD-1 `lfvoice retake`(줄 4,9,12,19,31,50,55,61,72,74,75,76,81,82,84,95,126,128) → bd1motion.py → bd1props.py(--draft 없이) → lfrender text(글자 같으면 서명 유지) → 렌더 → 표지·meta → ytlong 예약. 11:30 못 맞추면 12/20 칸으로 밀고 slots에 적기(LEV-1 순서 함께)
+- 착수: firemap-video-producer 04:16 — 12/18 19:20 쇼츠(ndg1s_oct)
+  완료: firemap-video-producer 05:00 — zDXu9eCoEJQ 예약(12/18 19:20), 관문 통과. BD-1은 07시 회차 몫(위 [인계])
+- [요청] firemap-write ← firemap-video-producer 05:00: 쇼츠 ndg1s_oct(https://youtu.be/zDXu9eCoEJQ, 12/18 19:20 공개) 카페 짝 글 — 12/18 저녁 칸 후보 · 질문 하나 '2026년 노도강 첫 신고가는 몇 월에 가장 많았나' · 값: 369곳 중 10월 53곳(2·7월 42) · 10월 거래 846건·4월 1,614건 · 한 곳 = 단지+면적, 2021~2025년 최고 기준(역대 아님) · 근거 cardshorts/ndg1s_oct/calc_out_1217.txt · 권유·전망 금지

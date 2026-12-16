@@ -5933,6 +5933,16 @@
    "owner": "firemap-youtube-loop",
    "gates_ok": null,
    "note": "youtube-loop 2026-12-16 22:49: 12-22→12-26 옮김 · 기준가 재계산(멈춤 조건) 기한 12/21 · youtube-loop 12/9 14:4x 배정 — 근거 longform/loop/slot1222_compare.md"
+  },
+  {
+   "at": "2026-12-18 19:20",
+   "kind": "shorts",
+   "item": "ndg1s_oct (NDG-1 부동산 — 노도강 거래는 절반인데 신고가는 10월에 가장 많이, ndg1s_specs.md 예비 #4)",
+   "ep": "NDG-1",
+   "owner": "firemap-video-producer",
+   "gates_ok": "2026-12-17 05:00",
+   "note": "PD 2026-12-17 04시: 빈 칸 · 12/17 다시 받은 실거래로 53곳·369곳 · 이해 3차·꼴·A-49·음량·안전 영역·디자인 관문 통과 · 05:00 예약 업로드 zDXu9eCoEJQ(private→12/18 19:20) · 카페 짝 글 firemap-write 요청",
+   "yt": "zDXu9eCoEJQ"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

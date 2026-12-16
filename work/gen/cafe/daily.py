@@ -8,6 +8,7 @@
 #   칸 시각에 다시 내는 코드가 없었다. 발행 대기(jitter 최대 52분 + 잠금 15분 + 간격 25분 = 92분)가 1800초 timeout에 끊겼다.
 #   → 만들기(하루 한 번)와 발행(--slot, 칸 시각마다)을 나눴다. --slot은 칸 시각마다(또는 매시) 기계 밖 예약이 불러야 한다.
 # 주제: work/gen/topicfind/out/cafe_topics.json items[](argv를 run.py에 그대로, item 이름 그대로) — 오늘 날짜 파일일 때.
+#        오늘 파일이 없으면 먼저 topicfind/run.py를 부른다(ensure_topics — 12/17, gen/daily.py를 부르는 예약이 12/3 뒤 없어 주제가 멈췄다).
 #        블로그: blog_topics.json items[] rank 순서 첫 칸(블로그 하루 1편 = naverpost DAY_CAP['blog']).
 #        오늘 파일이 없으면: 칸 장부(work/research/slots.json)의 다가오는 TBD 카페 칸 시각에, 마지막 cafe_topics.json 주제 중 아직 안 만든 것.
 # 사실표 멈춤: run.py·blog.py가 공식 원문 문서가 비면 SystemExit — 그 주제는 '사실표 비어 멈춤'으로 적고 다음 주제.
@@ -49,9 +50,28 @@ NOT_TICKER = {'ETF', 'ETN', 'IRP', 'ISA', 'REIT', 'REITS', 'FIRE', 'KOSPI', 'KOS
               'DSR', 'LTV', 'DTI', 'PER', 'PBR', 'ROE', 'EPS'}   # 상품·제도 이름(기호 아님) — 12/3 '배당금 ETF 파이어족'이 --us ETF로 잡혔다 · 12/17 중급 주제(스트레스 DSR·PER 가치 함정)가 --us로 잡히지 않게
 
 
+def ensure_topics():
+    """오늘 주제 파일이 없으면 topicfind/run.py(=tfbuild.build)를 먼저 부른다. 12/17 실측: tfbuild를 부르던 곳은 gen/daily.py
+    '고르기·주제 키워드' 단계뿐인데, gen/daily.py를 부르는 예약이 12/3 밤(유튜브 루프를 옛 방식으로 되돌림) 뒤 하나도 없어
+    cafe_topics.json이 12/3 04:51에 멈췄고, 칸 발행(--slot)은 12/6부터 '만들 주제도 없음'으로 빈칸이었다.
+    칸 발행(firemap-write·firemap-write-b, 하루 6번)이 이 함수를 지나므로 그날 첫 칸이 주제를 만든다. 같은 날 두 번째부터는 파일만 읽는다.
+    실패해도(예외·시간 초과) 원래 길(지난 주제 중 안 만든 것)로 계속 — 이유는 출력에 남는다."""
+    day = now().strftime('%Y-%m-%d')
+    if (load(os.path.join(TF, 'cafe_topics.json'), {}) or {}).get('date') == day: return None
+    try:
+        p = subprocess.run(PY + [os.path.join(GEN, 'topicfind', 'run.py')], cwd=REPO, capture_output=True, text=True,
+                           encoding='utf-8', errors='replace', timeout=1800)
+        msg = f"topicfind/run.py 종료 코드 {p.returncode}: " + ' | '.join(((p.stdout or '') + (p.stderr or '')).strip().splitlines()[-2:])[:200]
+    except subprocess.TimeoutExpired:
+        msg = 'topicfind/run.py 1800초 넘김'
+    print('오늘 주제 파일 없음 →', msg, flush=True)
+    return msg
+
+
 def topics():
     """(카페 주제 목록, 블로그 주제, 출처 설명)."""
     day = now().strftime('%Y-%m-%d')
+    ensure_topics()
     ct, bt = load(os.path.join(TF, 'cafe_topics.json'), {}), load(os.path.join(TF, 'blog_topics.json'), {})
     blog = next(iter(sorted(bt.get('items') or [], key=lambda x: x.get('rank') or 1e9)), None)
     if ct.get('date') == day and ct.get('items'):

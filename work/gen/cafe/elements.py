@@ -173,6 +173,9 @@ E = [
          sig='checklist 지적 → Self-Refine'),
     dict(k='filler', el='사람인 척하는 추임새·더듬기', m='bc', src=[MID + ' ⑤ (사장님 "똑똑하게 말해야지")', '시장 수요 주제 조사.md 9절 "추임새나 더듬는 말은 없다"'],
          code='elements.py:filler · storm_ko.ADD_MID', auto='자동', copied='문장 첫머리 "음,·어,·아,·흠…" · "뭐랄까·있잖아요·ㅎㅎ·ㅋㅋ·(웃음)" 정규식', sig='checklist 지적 → Self-Refine'),
+    dict(k='source_clutter', el='본문에 출처·방법 말 없음 · 출처는 끝 한 줄', m='bc', src=['사장님 12/17 "쓸데없는 출처 같은 걸 넣어서 지저분하게 쓰지 마"', 'work/research/helio1203/pkg c00·c01·c06(실제 예)'],
+         code='elements.py:source_clutter · pack.footer · pack.code_fix ⑧ · storm_ko.ADD_CLEAN', auto='자동',
+         copied='본문(끝 메타 제외)의 "출처·자료:·자료는·내려받·http·※"(계획된 링크 한 줄 제외) · 끝 메타 2줄 초과 · 끝 줄 "기준일 … · 출처 …" 꼴', sig='checklist 지적 → Self-Refine'),
 ]
 REQ = {x['k']: x['req'] for x in E if x.get('req')}
 
@@ -214,7 +217,32 @@ def published(medium, n=PUB_N):
 
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 def nums(s): return {m.group(0).replace(',', '') for m in NUM.finditer(s) if len(m.group(0).replace(',', '')) >= 2}
-def is_meta_line(l): return l.strip().startswith(('※', '출처', '자료:', '- 출처', '- 자료', '- 확인용', '- 계산', '- 이 글은', 'http'))
+def is_meta_line(l): return l.strip().startswith(('※', '출처', '자료:', '- 출처', '- 자료', '- 확인용', '- 계산', '- 이 글은', 'http', '기준일 ', FOOT_NOTE_HEAD))   # 12/17 끝 두 줄(pack.footer)도 메타
+FOOT_NOTE_HEAD = '투자 권유가 아니며'   # pack.FOOT_NOTE 첫머리(pack이 elements를 부르므로 여기 둔다)
+# 12/17 사장님 "카페에 글 쓸 때 내용에 쓸데없는 출처 같은 걸 넣어서 지저분하게 쓰지 마." — 본문(끝 출처 줄 제외)에 있으면 안 되는 출처·방법 말.
+#   꼴은 조정자 12/17 지시 4의 낱말 그대로: '출처', '자료:', '자료는', '내려받', 'http', '※'.
+SRC_TALK = re.compile(r'출처|자료\s*[:：]|자료는|내려받|https?://|※|\b(?:[a-z0-9-]+\.)+(?:kr|com|org|net)\b')   # 맨 도메인(helio1203 c06 'rt.molit.go.kr')도 주소
+FOOT_L = re.compile(r'^기준일 \S+ · 출처 \S')
+def planned_link(l):
+    """계획된 링크 한 줄(readcheck.PLANNED_LINK — 우리 계산기 utm·우리 영상 youtu.be): 출처가 아니라 editgate.calc_check가 요구하는 줄."""
+    try: import readcheck
+    except ImportError: sys.path.insert(0, WORK); import readcheck
+    return bool(readcheck.PLANNED_LINK.fullmatch(re.sub(r'^\s*[-•·]\s*', '', l.strip())))
+def tail_split(body):
+    """(본문 줄, 끝 메타 줄): 끝에서부터 메타(is_meta_line)인 줄을 끝 묶음으로 본다. 빈 줄은 뺀다."""
+    ls = [l for l in body.split('\n') if l.strip()]
+    k = len(ls)
+    while k and (is_meta_line(ls[k - 1]) or _tail_note(ls[k - 1])) and not planned_link(ls[k - 1]): k -= 1   # 계산기 줄(맨 주소로 시작)은 끝 안내가 아니다
+    return ls[:k], ls[k:]
+def _tail_note(l):   # 끝 안내 줄: 권유 아님(disclaim.PAT 꼴) 또는 AI 고지
+    return bool(re.search(r'(권유|팔라는|라는 뜻)[^\n]{0,30}?(아닙니다|아니|아님)', l) or re.search(r'생성형\s*AI', l))
+def source_clutter(P):
+    body, tail = tail_split(P['body'])
+    out = [f'본문에 출처·방법 말 "{m.group(0)}" — 숫자와 해석만, 출처는 끝 한 줄로: {l.strip()[:60]}'
+           for l in body if (m := SRC_TALK.search(l)) and not planned_link(l)]
+    if len(tail) > 2: out.append(f'끝 출처·안내 줄 {len(tail)}줄(2줄까지) — "기준일 YYYY-MM-DD · 출처 기관" 한 줄 + 권유 아님 한 줄: ' + ' / '.join(t.strip()[:30] for t in tail))
+    if not tail or not FOOT_L.match(tail[0].strip()): out.append('끝 출처 줄 없음 — 글 맨 끝에 "기준일 YYYY-MM-DD · 출처 기관 이름" 한 줄')
+    return out
 def text_lines(body): return [l for l in body.split('\n') if l.strip() and not is_meta_line(l)]
 
 
@@ -383,7 +411,10 @@ def facts_of_pkg(pkg):
 def proper_nouns(facts):
     """이 글의 고유명사: 사실표 '주제:' 첫 낱말(회사·종목 이름) + 사실표에 나온 법 이름(소득세법 등) + DART. 내가 짓는 목록 아님 — 사실표에서만 뽑는다."""
     m = re.search(r'주제:\s*(\S+)', facts)
-    return {x for x in ([m.group(1)] if m else []) + re.findall(r'[가-힣]+법(?=\s*제\d)', facts) + re.findall(r'([가-힣]{3,}) 원문(?::|\s*\|)', facts)   # '한국거래소 원문:'(rm.krx_settlement) · 12/4 사장님 승인: 표 형태 사실행 인식('| 한국거래소 원문 |')
+    # 12/17 짝 글 '주제: S&P500·나스닥100, 원화로…': 첫 낱말이 'S&P500·나스닥100,'(쉼표·가운뎃점 붙음)라 본문 어디에도 그 꼴이 없어
+    #   '나스닥100이 원화 기준에서도 앞섭니다'까지 일반론으로 지워졌다 → 가운뎃점으로 나누고 끝 문장부호를 뗀다(이름 자체는 사실표 첫 낱말 그대로)
+    first = [x for x in (re.sub(r'[,.?!:;]+$', '', y) for y in re.split(r'[·/]', m.group(1))) if x] if m else []
+    return {x for x in first + re.findall(r'[가-힣]+법(?=\s*제\d)', facts) + re.findall(r'([가-힣]{3,}) 원문(?::|\s*\|)', facts)   # '한국거래소 원문:'(rm.krx_settlement) · 12/4 사장님 승인: 표 형태 사실행 인식('| 한국거래소 원문 |')
             + (['DART'] if 'DART' in facts else []) if x}
 def generic(P):
     """사실표 값도 이 글의 고유명사도 없는 문장 = 이 글이 아니어도 되는 정의·훈계(12/3 사장님: '현금 배당은 주주 계좌로 현금이 지급되는 방식이다' 등).
@@ -510,8 +541,8 @@ def img_reuse(P):
     return [f'{os.path.basename(p)} = 지난 그림 {os.path.relpath(seen[h], WORK)}' for h, p in mine.items() if h in seen]
 
 
-def source_line(P):
-    return [] if re.search(r'^(※\s*)?(출처|자료)\s*[:：]|^-\s*(출처|자료)\s*[:：]', P['body'], re.M) else ['출처 줄 없음']
+def source_line(P):   # 12/17 끝 한 줄 꼴('기준일 … · 출처 …', pack.footer)도 출처 줄로 센다
+    return [] if re.search(r'^(※\s*)?(출처|자료)\s*[:：]|^-\s*(출처|자료)\s*[:：]|^기준일 \S+ · 출처 \S', P['body'], re.M) else ['출처 줄 없음']
 
 
 def tags(P):
@@ -646,7 +677,8 @@ CHECKS = [('title_len', title_len), ('title_body', title_in_body), ('title_repea
           ('register', register), ('table_text', table_text), ('img_text', img_text), ('img_reuse', img_reuse), ('source', source_line),
           ('tags', tags), ('cafe_tags', cafe_no_tags), ('template', self_dup), ('links', links), ('affiliate', affiliate),
           ('ai_notice', ai_notice), ('ai_leak', ai_leak), ('wrong', pii),
-          ('term_def', term_def), ('lead_number', lead_number), ('basis_date', basis_date), ('legal_ad', legal_ad), ('filler', filler)]
+          ('term_def', term_def), ('lead_number', lead_number), ('basis_date', basis_date), ('legal_ad', legal_ad), ('filler', filler),
+          ('source_clutter', source_clutter)]
 
 
 def check(pkg, skip=()):

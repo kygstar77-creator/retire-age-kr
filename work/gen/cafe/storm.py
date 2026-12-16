@@ -21,6 +21,9 @@ OFFICIAL = [
     (r'S&P|에스앤피|SPY|VOO', ('fred', 'SP500', 'S&P500 지수')),
     (r'코스피|KOSPI|KODEX\s?200|코덱스\s?200', ('ecos', '802Y001', 'D', '0001000', '코스피 지수', '19800104')),
     (r'코스닥|KOSDAQ', ('ecos', '802Y001', 'D', '0089000', '코스닥 지수', '19960701')),
+    # 12/17 짝 글 'S&P500·나스닥100, 원화로 세면 승자가 바뀔까?': 사실표에 환율이 없어 원화 수익을 못 쓰고 checklist '제목이 본문을 대표' 아니오.
+    #   ECOS 731Y001 항목 0000001 = 원/달러 매매기준율(일) — 12/17 apis.ecos 호출로 2015-12-01~2026-12-16 2,719개 값 받음 확인
+    (r'원화|환율|환헤지|환노출|달러\s?환산', ('ecos', '731Y001', 'D', '0000001', '원/달러 환율(매매기준율)', '20151201')),
 ]
 APT_REGION = {'서울': '200', '수도권': '300', '경기': 'C00', '인천': '700', '부산': '500', '대구': '600', '광주': '800', '대전': '900',
               '울산': 'A00', '세종': 'B00', '지방': '400'}   # ECOS 901Y089 항목 목록(StatisticItemList, 12/3 확인)
@@ -121,7 +124,7 @@ def research(item, out_dir):
         return official, [(p, t) for p, t in c['convs']], c['related']
     topic = item['topic']
     # §3.1 FindRelatedTopic 자리: 위키 관련 문서 대신 네이버 통합검색 1페이지의 블로그 글(KO_WHY)
-    hits = RMmod.naver_search(item.get('query') or topic, 10)
+    hits = RMmod.naver_search_any(item.get('query') or topic, 10)   # 12/17 문장 꼴 검색어(짝 글 영상 제목)는 결과 0 → 줄인 검색어로(rm.search_terms)
     related = [b for b in (RMmod.blog_post(h['url']) for h in hits if 'blog.naver.com' in h['url']) if b and b['paras']][:3]
     ps = K.personas(topic, related)
     convs = K.curate(topic, ps, RMmod.RM(official, K.D['search_top_k']))

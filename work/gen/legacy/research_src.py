@@ -10,6 +10,8 @@ for p in (GEN, WORK):
     if p not in sys.path: sys.path.insert(0, p)
 KST = datetime.timezone(datetime.timedelta(hours=9))
 LOAN = [(r'주담대|주택담보|담보대출|대출\s?금리|코픽스', 'mortgage', '주택담보대출'), (r'전세\s?대출|전세자금', 'rent', '전세자금대출')]
+# 서울 구 묶음 줄임말 → 구 이름(줄임말이 구 이름 첫 글자를 이은 것: 노원·도봉·강북 = 노도강, 금천·관악·구로 = 금관구, 마포·용산·성동 = 마용성).
+GU_ALIAS = {'노도강': '노원구 도봉구 강북구', '금관구': '금천구 관악구 구로구', '마용성': '마포구 용산구 성동구', '강남3구': '강남구 서초구 송파구'}
 FINLIFE_URL = 'https://finlife.fss.or.kr'          # 금융감독원 금융상품통합비교공시
 MOLIT_URL = 'https://rt.molit.go.kr'               # 국토교통부 실거래가 공개시스템(공공데이터포털 RTMSDataSvcAptTradeDev)
 
@@ -52,8 +54,9 @@ def add_sources(o, text, scope=None):
         sgg = json.load(open(os.path.join(WORK, 'research', 'seoul_sgg.json'), encoding='utf-8'))
         now = datetime.datetime.now(KST)
         ym = f'{now.year - (now.month == 1)}{(now.month - 2) % 12 + 1:02d}'   # 지난달(아직 신고가 더 들어올 수 있음 — 둘째 줄에 적는다)
+        al = ' '.join(v for k, v in GU_ALIAS.items() if k in text)   # 12/17 짝 글 '노도강 아파트값…': 구 이름이 없어 국토부 원천이 안 붙고 전국 지수만 붙었다
         for code, gu in sgg.items():
-            if gu in text or gu[:-1] in re.findall(r'[가-힣]{1,3}(?=구)', text):
+            if gu in text or gu in al or gu[:-1] in re.findall(r'[가-힣]{1,3}(?=구)', text):
                 try:
                     ls = trade_lines(code, gu, ym)
                     if ls: o.add(MOLIT_URL, f'{gu} 아파트 매매 실거래({ym})', ls, kind='계산')

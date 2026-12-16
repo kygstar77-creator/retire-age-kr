@@ -89,8 +89,9 @@ def video_line(title, record=True):
         U = {d: x for d, x in U.items() if d >= (datetime.datetime.now(KST) - datetime.timedelta(days=7)).strftime('%Y-%m-%d')}
         U.setdefault(day, {})[v['id']] = U.get(day, {}).get(v['id'], 0) + 1
         os.makedirs(STATE, exist_ok=True); json.dump(U, open(USED, 'w', encoding='utf-8'), ensure_ascii=False)
-    url = f"https://youtu.be/{v['id']}" if v['sec'] > SHORTS_MAX_SEC else f"https://youtube.com/shorts/{v['id']}"
-    return f"관련 영상: {v['title']} {url}"
+    # 12/17 dry(pair1217-VrAdu8): '관련 영상: <긴 제목> https://youtu.be/…'는 앞말이 30자를 넘어 readcheck.PLANNED_LINK(계획된 링크 한 줄)에 안 맞아
+    #   '본문에 URL을 그대로 두면 링크 카드' 걸림 → 제목 줄과 '영상 보기: <주소>' 줄로 나눈다. youtu.be/<id>는 쇼츠도 열린다(PLANNED_LINK가 받는 꼴은 youtu.be뿐).
+    return f"관련 영상: {v['title']}\n영상 보기: https://youtu.be/{v['id']}"
 
 
 def pair_topics(days=1):

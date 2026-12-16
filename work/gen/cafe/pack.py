@@ -19,10 +19,43 @@ DISCLAIM = '※ 지난 기록을 정리한 정보 글이고, 특정 종목을 �
 # 12/3: 생성형 AI 사용 고지 — 네이버 검색 공식 블로그 223367781299 "생성형 AI를 활용했다면 해당 사실을 문서에 명시할 것을 권고"(selfcheck.py 197행).
 #   말은 지난 블로그 고지 줄('자료 수집과 초안 작성에 생성형 AI를 썼다')의 합쇼체. '이 글은'은 selfcheck SELF_TALK라 뺐다.
 AI_NOTE = '※ 자료 수집과 초안 작성에 생성형 AI를 함께 썼습니다.'
+# 12/17 사장님: "카페에 글 쓸 때 내용에 쓸데없는 출처 같은 걸 넣어서 지저분하게 쓰지 마." (카페·블로그 모두)
+#   옛 끝 묶음(helio1203 c06: 링크·권유 아님·※기준일·자료: …로 직접 계산·법률 이름 다섯 줄) → 끝 두 줄로:
+#   ① '기준일 YYYY-MM-DD · 출처 기관 이름'(링크·법률 이름 없음) ② 권유 아님(editgate.disclaim_check·disclaim.PAT)과 AI 고지(elements.ai_notice, 네이버 권고)를 한 줄로.
+FOOT_NOTE = '투자 권유가 아니며, 초안 작성에 생성형 AI를 썼습니다.'
+SRC_HOST = [('fred.stlouisfed', 'FRED(세인트루이스 연준)'), ('ecos.bok', '한국은행 ECOS'), ('rt.molit', '국토교통부 실거래가'), ('dart.fss', '금융감독원 DART'),
+            ('finlife.fss', '금융감독원 금융상품통합비교공시'), ('krx.co.kr', '한국거래소'), ('finance.yahoo', 'Yahoo Finance')]
+
+
+def footer(day, src): return [f'기준일 {day} · 출처 {src}', FOOT_NOTE]
+
+
+def src_names(official):
+    """끝 줄 '출처' 칸: 쓴 공식 원문의 기관 이름만(주소에서), 법령 조문은 넣지 않는다(12/17 사장님 기준 3). 파이어맵 계산이 있으면 끝에 한 낱말."""
+    out = []
+    for d in official.docs:
+        if 'law.go.kr' in d.get('url', '') or '국가법령' in d.get('title', ''): continue
+        n = next((v for k, v in SRC_HOST if k in d.get('url', '')), None) or re.sub(r'\s*\d.*$', '', d['title'].split('(')[-1].rstrip(')')).strip()
+        if n and n != '파이어맵 계산' and n not in out: out.append(n)
+    calc = any('파이어맵 계산' in d.get('title', '') or '파이어맵 계산' in ' '.join(d.get('snippets', [])) for d in official.docs)
+    return ' · '.join(out + (['파이어맵 계산'] if calc else []))
+
+
+def basis_day(official, series=None, dart=False):
+    """끝 줄 '기준일': 숫자의 기준 날짜(조회한 날이 아니다). DART는 마지막 해 결산 기준일, 그 밖은 원문 계열마다 '마지막 값' 날짜 중 가장 이른 날
+    (여러 계열을 같이 쓴 글은 모두가 있는 날까지가 공통 기준). 못 찾으면 오늘 조회일."""
+    if dart and series:
+        y = max(series); return str(series[y][6])
+    ds = []
+    for d in official.docs:
+        m = re.findall(r'마지막 값 (\d{4}-\d\d(?:-\d\d)?|\d{6}(?!\d))', ' '.join(d.get('snippets', [])))
+        m = m or re.findall(r'배당락일 (\d{4}-\d\d-\d\d)', ' '.join(d.get('snippets', [])))   # 미국 분배금(rm.us_dividend): 마지막 배당락일
+        if m: ds.append(max((x if '-' in x else f'{x[:4]}-{x[4:]}') for x in m))
+    return min(ds) if ds else f'{TODAY} 조회'
 
 
 def official_nums(official):
-    return set().union(*[V._nums(' '.join(d['snippets'])) for d in official.docs] or [set()])
+    return set().union(*[V.src_nums(' '.join(d['snippets'])) for d in official.docs] or [set()])   # 12/17 원문 날짜 꼴(202609)의 해·달도(verify.src_nums)
 
 
 def keep_checked(lines, official):
@@ -118,6 +151,25 @@ def images(pkg, official, name):
         _B.table(os.path.join(pkg, 'img', '02.png'), f'{name} 보통주 1주당 현금배당금', ['연도', '1주 배당금', '연결 배당성향'], rows,
                       note='마지막 해는 보고서 기준일까지 누적', src='금융감독원 DART 정기보고서 「배당에 관한 사항」')
         done = ['01.png', '02.png']
+    elif us_yearly(official):
+        # 12/17 dry(tf1217-1 SCHD): rm.us_dividend의 series는 {해: (합계,)}라 위 두 갈래 어디에도 안 맞아 그림이 0장 → aitell '사진 1/3장'(naverpost가 막음).
+        #   01 결론 숫자(마지막 온전한 해 합계, 보조 줄 첫 온전한 해·전해), 02 해마다 합계 선. 값과 꼴은 사실표 계산 줄('2025년 4번 합계 1.0470달러') 그대로.
+        sym, rows, src = us_yearly(official)
+        full = [r for r in rows if r[1] >= max(n for _, n, _ in rows)]
+        if len(full) >= 2:
+            (y1, _, v1), (yp, _, vp), (y0, _, v0) = full[-1], full[-2], full[0]
+            # 12/17 dry 같은 묶음: 흰 바탕 숫자 카드가 경쟁 그림보다 '못함 — 수치만 보여줘 주제와 의미가 한눈에 안 들어옴' → DART 배당 글이 12/3에 '나음'을 받은
+            #   어두운 카드 + 사물 그림 + 칸 막대(card). 막대 칸 = 그 해 배당락일마다 1주 분배금(합이 큰 숫자와 같을 때만, 원문 이력 줄 그대로)
+            raw = next((x for x in official.docs if x['title'].startswith(f'{sym} 분배금 이력')), None)
+            pays = [(dd, float(a)) for dd, a in re.findall(rf'{sym} 배당락일 ({y1}-\d\d-\d\d) 1주 ([\d.]+) 달러', '\n'.join(raw['snippets']))] if raw else []
+            ok = pays and abs(sum(a for _, a in pays) - v1) < 0.00051
+            _B.card(os.path.join(pkg, 'img', '01.png'), f'{y1}년 분배 {len(pays) or ""}번'.replace(' 번', ''), f'{sym} {y1}년 1주 분배금 합계', f'{v1:.4f}달러',
+                    parts=[(f'{int(dd[5:7])}월', int(a * 10000), f'{a:g}달러') for dd, a in pays] if ok else (),
+                    sub=f'{y0}년 {v0:.4f}달러 · {yp}년 {vp:.4f}달러', src=src, scene='coins_chart')
+            def _line(f, title, xs=None, ys=None, **k): return blogimg.line(f, title, xs, ys, **k)
+            _rec(_line, os.path.join(pkg, 'img', '02.png'), f'{sym} 해마다 1주 분배금 합계(달러)', xs=[str(y) for y, _, _ in full], ys=[v for _, _, v in full],
+                 marks=[(len(full) - 1, v1, f'{v1:.4f}달러', 'red'), (0, v0, f'{v0:.4f}달러', 'ink')], src=src)
+            done = ['01.png', '02.png']
     elif s.get('last'):
         # 12/3 daily 시험(tf1203-1): 표 1장뿐이라 사진 2/3장(naverpost), 그 표는 경쟁 그림보다 '못함'(bench.md: "핵심 수치와 상승률이 크게") →
         # 01 결론 숫자(마지막 값·1년 변화), 02 원문 값 선 그래프. 값은 전부 공식 원문 문서(rm.index_series)에서.
@@ -138,19 +190,63 @@ def series_info(official):
     return nm, src, d['snippets'][0].split('\n')[1:] if '\n' in d['snippets'][0] else d['snippets'][1:], pts
 
 
+def us_yearly(official):
+    """rm.us_dividend 계산 문서 → (기호, [(해, 횟수, 합계)], 출처) 또는 None."""
+    d = next((x for x in official.docs if x.get('kind') == '계산' and '해마다 분배금 합계' in x['title']), None)
+    if not d: return None
+    rows = [(int(y), int(n), float(v)) for y, n, v in re.findall(r'(\d{4})년 (\d+)번 합계 ([\d.]+)달러', '\n'.join(d['snippets']))]
+    return (d['title'].split()[0], rows, 'Yahoo Finance 분배금 이력(배당락일 기준)') if rows else None
+
+
+def series_calcs(official):
+    """rm.index_series 계산 문서마다 (통계 이름, 계산 줄들, 출처) — 여러 계열을 함께 쓴 글(짝 비교)용."""
+    out = []
+    for d in official.docs:
+        if d['kind'] == '계산' and '최고·최근' in d['title']:
+            nm = d['title'].split(' 최고·최근')[0]
+            raw = next((x for x in official.docs if x['title'].startswith(nm + ' 원문 값')), None)
+            src = re.search(r'원문 값\((.*)\)$', raw['title']).group(1) if raw else nm
+            out.append((nm, d['snippets'][0].split('\n')[1:] if '\n' in d['snippets'][0] else d['snippets'][1:], src))
+    return out
+
+
 def series_images(pkg, official, rec, names):
     """지수·가격지수 주제 그림: names[0] 결론 숫자(blogimg.bignum), names[1] 원문 값 선 그래프(blogimg.line), names[2:] 계산 줄 표(blogimg.table)."""
     import blogimg
     nm, src, lines, pts = series_info(official)
-    s = official.series; ld, lv = s['last']
+    # 12/17 dry(pair1217-VrAdu8, 나스닥100·S&P500 두 계열): official.series['last']는 마지막에 받은 계열(S&P500) 값이라
+    #   '나스닥100 지수 2026-12-15 6,893.46'(S&P500 값)이 그림에 찍혔다 → 이 계열 자기 계산 줄의 '마지막 값'을 쓴다.
+    ml = re.match(r'마지막 값 (\S+) ([\d,.]+)', next((l for l in lines if l.startswith('마지막 값')), ''))
+    ld, lv = (ml[1], float(ml[2].replace(',', ''))) if ml else official.series['last']
     yoy = next((l for l in lines if l.startswith('1년 전')), '')
     top = next((l for l in lines if l.startswith('기간 최고')), '')
     out = []
-    lab = f'{nm} {ld}'
-    rec(blogimg.bignum, os.path.join(pkg, 'img', names[0]), lab, f'{lv:,.2f}', sub=yoy or top, src=src); out.append(names[0])
-    if len(names) > 1 and len(pts) >= 2:   # 눈금 202509 → 25.09(15개가 겹쳤다, 12/3 그림 확인)
+    cs = series_calcs(official)[:2]
+    ch = [(n, re.search(r'→ 마지막 값 ([+-][\d.]+%)', next((l for l in ls if l.startswith('1년 전')), '')),
+           re.search(r'최고 대비 ([+-][\d.]+%)', next((l for l in ls if l.startswith('기간 최고')), ''))) for n, ls, _ in cs]
+    if len(ch) == 2 and all(y for _, y, _ in ch):
+        # 12/17 같은 dry: 계열 하나 숫자 카드가 경쟁 그림(두 지수 20년 비교)보다 '못함 — 지수 숫자와 1년 변화만 있어 맥락 부족' → 두 계열 1년 변화를 한 카드에
+        #   흰 바탕 숫자 카드는 경쟁 그림에 늘 '못함'(12/3 DART·12/17 SCHD) → 12/3 '나음'을 받은 어두운 카드 + 사물 그림(card)
+        rec(lambda f, *x, **k: card(f, *x, **k, scene='coins_chart'), os.path.join(pkg, 'img', names[0]), f'{ld} 기준 · 최근 1년', '1년 변화 ' + ' · '.join(n.replace(' 지수', '') for n, _, _ in ch),
+            ' · '.join(f'{n.replace(" 지수", "")} {y[1]}' for n, y, _ in ch),
+            sub=('기간 최고 대비 ' + ' · '.join(f'{n.replace(" 지수", "")} {h[1]}' for n, _, h in ch)) if all(h for _, _, h in ch) else None,
+            src=' · '.join(sr for _, _, sr in cs))
+    else:
+        rec(blogimg.bignum, os.path.join(pkg, 'img', names[0]), f'{nm} {ld}', f'{lv:,.2f}', sub=yoy or top, src=src)
+    out.append(names[0])
+    if len(names) > 1 and len(ch) == 2 and all(h for _, _, h in ch):
+        # 12/17 dry(pair1217-VrAdu8): 둘째 그림 '나스닥100 최근 15개 값' 선 그래프가 경쟁 그림(최대낙폭 비교 큰 글씨)보다 '못함 — 핵심 비교 결과를 큰 글씨로 못 줌'
+        #   → 짝 비교 글의 둘째 그림은 두 계열 '기간 최고 대비'를 한 카드에(원문 계산 줄 값). 셋째 계열(환율 등)이 있으면 그 1년 변화를 보조 줄에
+        ex = [(n, re.search(r'→ 마지막 값 ([+-][\d.]+%)', next((l for l in ls if l.startswith('1년 전')), ''))) for n, ls, _ in series_calcs(official)[2:3]]
+        rec(lambda f, *x, **k: card(f, *x, **k, scene='coins_calendar'), os.path.join(pkg, 'img', names[1]), f'{ld} 기준 · 기간 최고 대비', '고점 대비 ' + ' · '.join(n.replace(' 지수', '') for n, _, _ in ch),
+            ' · '.join(f'{n.replace(" 지수", "")} {h[1]}' for n, _, h in ch),
+            sub=' · '.join(f'{re.sub(r"[(].*$", "", n)} 1년 {y[1]}' for n, y in ex if y) or None,
+            src=' · '.join(sr for _, _, sr in series_calcs(official)[:3]))
+        out.append(names[1])
+    elif len(names) > 1 and len(pts) >= 2:   # 눈금 202509 → 25.09(15개가 겹쳤다, 12/3 그림 확인) · 12/17 일 값 '2026-11-24'도 15개가 겹쳤다 → 11.24
         def _line(f, title, xs=None, ys=None, **k): return blogimg.line(f, title, xs, ys, **k)   # 눈금 날짜는 kwargs로 — 그림 글 기록(img_text)엔 제목만
-        rec(_line, os.path.join(pkg, 'img', names[1]), f'{nm} 최근 {len(pts)}개 값', xs=[(p[0][2:4] + '.' + p[0][4:6]) if re.fullmatch(r'\d{6}', p[0]) else p[0] for p in pts], ys=[p[1] for p in pts],
+        rec(_line, os.path.join(pkg, 'img', names[1]), f'{nm} 최근 {len(pts)}개 값', ys=[p[1] for p in pts],
+            xs=[(p[0][2:4] + '.' + p[0][4:6]) if re.fullmatch(r'\d{6}', p[0]) else (p[0][5:7] + '.' + p[0][8:10]) if re.fullmatch(r'\d{4}-\d\d-\d\d', p[0]) else p[0] for p in pts],
             marks=[(len(pts) - 1, lv, f'{lv:,.2f}', 'red')], src=src); out.append(names[1])
     if len(names) > 2:
         rows = []
@@ -160,6 +256,16 @@ def series_images(pkg, official, rec, names):
         if rows:
             rec(blogimg.table, os.path.join(pkg, 'img', names[2]), f'{nm} 원문 값으로 계산', ['항목', '시점', '값', '견줌'], rows, src=src); out.append(names[2])
     return out
+
+
+def cover_num(official):
+    """DART 아닌 글의 표지 숫자 줄 — 그림 01과 같은 원문 계산 값(12/17 dry: 제목에 숫자가 없으면 표지 숫자 줄이 '-'로 비어 경쟁 표지보다 '못함')."""
+    u = us_yearly(official)
+    if u:
+        sym, rows, _ = u; mx = max(n for _, n, _ in rows); full = [r for r in rows if r[1] == mx]
+        return f'{full[-1][0]}년 1주 {full[-1][2]:.4f}달러' if full else ''
+    ys = [(n.replace(' 지수', ''), re.search(r'→ 마지막 값 ([+-][\d.]+%)', next((l for l in ls if l.startswith('1년 전')), ''))) for n, ls, _ in series_calcs(official)[:2]]
+    return ' · '.join(f'{n} {y[1]}' for n, y in ys if y)
 
 
 def last_decision(official):
@@ -213,7 +319,7 @@ def competitors(topic, query, related, n=5):
     # 조사 캐시(storm_research.json)의 관련 글엔 og_image·paras가 없을 수 있다(12/3 재실행에서 사진 비교 3장 모두 '못 받음') → 다시 읽는다
     out = [r if r.get('og_image') and r.get('paras') else (RMmod.blog_post(r['url']) or r) for r in related]
     seen = {r['url'] for r in out}
-    for h in RMmod.naver_search(query or topic, 15):
+    for h in RMmod.naver_search_any(query or topic, 15):   # 12/17 문장 꼴 검색어는 결과 0 → 줄인 검색어로(rm.search_terms)
         if len(out) >= n: break
         if 'blog.naver.com' in h['url'] and h['url'] not in seen:
             b = RMmod.blog_post(h['url'])
@@ -237,6 +343,11 @@ def side_by_side(ours, theirs_url, path):
 
 def bench(d, pkg, comps, title, imgs):
     raw = os.path.join(d, 'bench_raw'); os.makedirs(raw, exist_ok=True)
+    if not comps:   # 12/17 S&P500·나스닥100 짝 글: 경쟁 글 0편에서 comps[k % 0]로 죽었다 → 0편이라고 적고 넘어간다(관문 research_gate는 그대로 본다)
+        open(os.path.join(d, 'bench.md'), 'w', encoding='utf-8').write('\n'.join([
+            f'# 경쟁 글 (네이버 통합검색 1페이지 블로그, {TODAY} 확인)', '', '경쟁 글 0편 찾음 — 비교할 글이 없어 따라 한 것·사진 비교를 쓰지 않았다.', '']))
+        print('   경쟁 글 0편 — bench.md에 그 사실만 적음')
+        return []
     rows = [f"| {i + 1} | {c['title'][:40].replace('|', '/')} | {c['url']} | {c['date'] or '날짜 못 읽음'} · 확인 {TODAY} | {c.get('chars', '?'):,}자 · 사진 {c.get('imgs', '?')}장 |"
             for i, c in enumerate(comps)]
     desc = '\n'.join(f"#{i + 1} 제목: {c['title']} · {c.get('chars', '?')}자 · 사진 {c.get('imgs', '?')}장 · 첫 문단: {(c.get('paras') or [''])[0][:80]} · 끝 문단: {(c.get('paras') or [''])[-1][:80]}"
@@ -277,9 +388,25 @@ def compare(d, comps, art, premise):
         *[f'- {k}: {v}' for k, v in ls.items()], '', f'전제: 가능 — {premise}', '']))
 
 
+# 이해 시험 독자 — 글 범위에 맞춘다. 12/17 노도강(부동산) 시험: 독자가 모두 '이 종목 300주'라 아파트 글을 주식 글로 읽었고,
+#   판정이 '모든 독자가 종목·주식과 연관 지어 해석' → 미달(understand.md). 독자 나이·직업·처음 보는 사람 1명은 배당판과 같게 두고 가진 것만 범위에 맞춘다.
+READERS = {
+    '배당': ['48세 직장인, 이 종목 300주', '57세 자영업자(지역가입자), 이 종목 2,000주', '66세 은퇴자, 주식 처음'],
+    '부동산': ['48세 직장인, 서울 아파트 1채 보유', '57세 자영업자(지역가입자), 무주택·전세 거주', '66세 은퇴자, 부동산 처음'],
+    '지수': ['48세 직장인, 지수 ETF 매달 적립', '57세 자영업자(지역가입자), 지수 ETF 2,000만원 보유', '66세 은퇴자, 투자 처음'],
+}
+
+
+def reader_scope(title, body):
+    t = title + ' ' + body[:1500]
+    if re.search(r'아파트|부동산|실거래|전세|월세|집값|매매가|분양|재건축|청약', t): return '부동산'
+    if re.search(r'S&P|나스닥|코스피|코스닥|지수|인덱스', t) and not re.search(r'배당|분배금', title): return '지수'
+    return '배당'
+
+
 def understand(d, title, body):
     """naverpost.understand_block: 처음 보는 심사관 3명이 다시 말하기 → '판정: 통과'. 사람 대신 LLM 독자 3명 + 판정 1번(STORM 밖)."""
-    readers = ['48세 직장인, 이 종목 300주', '57세 자영업자(지역가입자), 이 종목 2,000주', '66세 은퇴자, 주식 처음']
+    readers = READERS[reader_scope(title, body)]
     say = []
     for r in readers:
         a = llm('\n'.join([f'당신은 {r}입니다. 경제 용어를 잘 모릅니다. 아래 카페 글을 처음 읽었습니다.', f'제목: {title}', body[:4000], '',
@@ -340,10 +467,9 @@ def _status(u):
 def dart_src(name, official):
     """DART 배당 글 출처 줄 — 실제로 쓴 공식 문서 종류를 다 적는다(정기보고서 · 배당결정 공시 · 법령 조문).
        12/3 v15: checklist '공식 공시·법령 출처와 파이어맵 계산값을 구분해 밝혔는가 → 아니오'(출처 줄이 정기보고서 하나뿐인데 본문은 배당결정 공시·세법 값을 씀)."""
-    out = [f'{name} 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)']
-    if any('배당결정' in d['title'] for d in official.docs): out.append(f'{name} 현금ㆍ현물배당결정 공시(금융감독원 DART)')
-    laws = [re.sub(r'\s*\[.*', '', d['title']) for d in official.docs if '국가법령정보센터' in d['title']]
-    if laws: out.append(' · '.join(dict.fromkeys(laws)) + '(국가법령정보센터)')
+    out = [f'금융감독원 DART {name} 정기보고서']   # 12/17 끝 한 줄로 줄임(옛: '… 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)')
+    if any('배당결정' in d['title'] for d in official.docs): out.append('배당결정 공시')
+    # 12/17 사장님 기준 3: 끝 출처 줄에 법률 이름 나열은 쓰지 않는다(옛: '소득세법 · 지방세법(국가법령정보센터)')
     return ' · '.join(out)
 
 
@@ -354,8 +480,10 @@ def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src
     try:   # 옛 담당 장점(CUTOVER D19): 제목과 주제어가 겹치는 우리 공개 영상 한 줄(없으면 ''). 실패는 찍고 넘어감
         (os.path.dirname(HERE) in sys.path or sys.path.append(os.path.dirname(HERE))); vline = __import__('legacy.pairs', fromlist=['x']).video_line(title)
     except Exception as e: print('   legacy.pairs.video_line 예외:', repr(e)[:200]); vline = ''
+    # 12/17 사장님 '출처로 지저분하게 쓰지 마': 끝은 footer 두 줄만. 계산 방법(※ 계산: … 법 조문) 줄은 뺀다(method는 받되 쓰지 않음).
+    #   계산기 줄(editgate.calc_check 필수)·관련 영상 줄은 출처가 아니라 readcheck.PLANNED_LINK 꼴 한 줄로 그 앞에 둔다.
     parts = [lead] + cafe_secs + ['\n'.join(['## 한눈에 정리', '', *[f'- {s}' for s in summary], '', *([vline, ''] if vline else []), *([calc, ''] if calc else []),
-                                              f'※ 기준일: {basis}. {DISCLAIM[2:]}', *([f'※ 계산: {method}'] if method else []), f'출처: {src_line}', AI_NOTE])]
+                                              *footer(basis, src_line)])]
     for f in os.listdir(pkg):
         if re.match(r'c\d\d\.txt$', f): os.remove(os.path.join(pkg, f))
     order = ['카페 발행 순서', '제목: title.txt', f'게시판: {board}', 'img/00.png']
@@ -865,7 +993,21 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
     #    (사실표 밖 주소 · readcheck 'URL을 그대로 두면 링크 카드') → 끝 묶음도 메타로 보고 '- 출처:'도 같은 줄로 센다. 본문 줄의 주소는 [글](주소)→글, 맨 주소는 뺀다.
     D = _doc(pkg); SRC_L = re.compile(r'^\s*(?:[-·※]\s*)?출처\s*[:：]')
     meta = [i for i, d in enumerate(D) if d['summ'] or i == len(D) - 1]
-    if any(isinstance(l, str) and SRC_L.match(l) for i in meta for l in D[i]['lines']):
+    # 12/17 사장님 '출처로 지저분하게 쓰지 마': 출처는 끝 한 줄(footer '기준일 … · 출처 …')에만 → 끝 줄 꼴과 상관없이 본문 출처 줄은 늘 지운다.
+    #   본문 문장 중 자료를 어디서 어떻게 받았는지 말하는 것(EL.SRC_TALK: '자료는 ~', '~에서 내려받아', '출처')도 지우고, 줄 앞 '※'는 떼고 말은 남긴다.
+    for i, d in enumerate(D):
+        if i in meta: continue
+        for li, l in enumerate(d['lines']):
+            if isinstance(l, list):
+                for si, t in enumerate(l):
+                    if t and EL.SRC_TALK.search(t): l[si] = None; log.append('본문 출처·방법 문장 지움: ' + t.strip()[:50])
+            elif isinstance(l, str) and l.lstrip().startswith('※'):
+                rest = l[l.index('※') + 1:]   # SRC_TALK에 '※'가 들어 있어 ※ 뒤 말만 본다
+                if EL.is_meta_line(rest) or EL.SRC_TALK.search(rest) or re.match(r'\s*(기준일|계산|자료|출처)', rest): d['lines'][li] = None; log.append('본문 ※ 안내 줄 지움: ' + l.strip()[:40])
+                else: d['lines'][li] = re.sub(r'^(\s*)※\s*', r'\1', l); log.append('본문 ※ 뗌: ' + l.strip()[:40])
+            elif isinstance(l, str) and l.strip() and EL.SRC_TALK.search(l) and not EL.planned_link(l):
+                d['lines'][li] = None; log.append('본문 출처·방법 줄 지움: ' + l.strip()[:40])
+    if True:
         for i, d in enumerate(D):
             if i in meta: continue
             for li, l in enumerate(d['lines']):
@@ -956,18 +1098,20 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     D[di]['lines'][li][si:si + 1] = new
                     log.append(f'첫 문단 숫자 많은 각각 문장 {len(new)}개로: ' + s[:40])
     _save(pkg, D)
+    tried = set()
     while True:
         D = _doc(pkg); hit = None
         for di, li, si, s, _ in _sents(D):
-            if not D[di]['lead'] and len(UNIT.findall(s)) >= 5: hit = (di, li, si, s); break
+            if not D[di]['lead'] and len(UNIT.findall(s)) >= 5 and s not in tried: hit = (di, li, si, s); break
         if not hit: break
         di, li, si, s = hit; rows = None
         for _ in range(3):
             c = llm('\n'.join(['아래 문장을 숫자 없는 짧은 머리말 한 줄과 "- "로 시작하는 목록 2~4줄로 바꾸세요. 숫자는 하나도 빼거나 더하지 말고, 새 사실은 넣지 마세요. 바꾼 줄만 내놓으세요.', '', '문장: ' + s]), 'num-list').strip()
             ls = [x.strip() for x in c.split('\n') if x.strip()]
             if len(ls) >= 3 and not re.search(r'\d', ls[0]) and all(x.startswith('- ') for x in ls[1:]) and V._nums(c) == V._nums(s): rows = ls; break
-        if not rows: rows = ['- ' + x.strip().rstrip('.') for x in s.split(', ')] if s.count(', ') >= 1 else None
-        if not rows: break
+        # 12/17 dry(pair1217-VrAdu8): 쉼표로 자르는 대체 꼴이 '- 2026년 12월 15일 기준, S&P500은' / '- 2026년 10월 6일 고점보다 11.8% 낮았습니다.'처럼
+        #   문장을 동강 냈다(뜻이 깨진 목록) → LLM이 숫자를 그대로 지킨 목록을 못 주면 문장을 그대로 두고 다음으로(readcheck가 숫자 많은 문장을 따로 본다)
+        if not rows: tried.add(s); log.append('숫자 많은 문장 그대로 둠(목록 못 만듦): ' + s[:40]); continue
         L = D[di]['lines']; row = L[li]
         L[li:li + 1] = [x for x in ([row[:si]] if any(row[:si]) else []) + rows + ([row[si + 1:]] if any(row[si + 1:]) else [])]
         _save(pkg, D); log.append('숫자 많은 문장 목록으로: ' + s[:40])
@@ -1191,6 +1335,25 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             t = open(f, encoding='utf-8').read()
             if DP.search(t):
                 open(f, 'w', encoding='utf-8').write(DP.sub('금융감독원 전자공시(DART)', t, 1)); log.append(f'DART 처음 나온 곳 풀어 씀({os.path.basename(f)})'); break
+    # 12/17 dry(tf1217-1): 첫 문단 결론에 '**…**' — 편집기에서 별표로 찍힌다(readcheck 편집기). 별표만 걷는다(글자는 그대로)
+    for f in glob.glob(os.path.join(pkg, 'c[0-9]*.txt')) + glob.glob(os.path.join(pkg, 'b[0-9]*.txt')):
+        t = open(f, encoding='utf-8').read(); t2 = re.sub(r'\*\*([^*\n]+)\*\*', r'\1', t)
+        if t2 != t: open(f, 'w', encoding='utf-8').write(t2); log.append(f'굵게 별표 걷음({os.path.basename(f)})')
+    # 12/17 dry(tf1217-1): 'SCHD는 슈왑 미국 배당주 ETF예요'·영상 제목 'SCHD QQQ 반반'이 readcheck '설명없음' — 미국 티커는 Yahoo 정식 이름을
+    #   처음 나온 곳 괄호에 붙인다(Yahoo chart meta longName, 지어내지 않음). 못 받으면 그대로 둔다(관문이 잡는다)
+    try:
+        sys.path.insert(0, WORK); import apis
+        for w in dict.fromkeys(w for _, w, _ in RC.acronyms(RC.body_of(pkg)) if w != 'DART'):
+            try: meta = apis._j(f'https://query1.finance.yahoo.com/v8/finance/chart/{w}?range=5d&interval=1d', t=20)['chart']['result'][0]['meta']
+            except Exception: continue
+            nm = meta.get('longName') if meta.get('instrumentType') in ('ETF', 'EQUITY') else None
+            if not nm: continue
+            WP = re.compile(rf'(?<![A-Za-z(]){w}(?![A-Za-z(])')
+            for f in sorted(glob.glob(os.path.join(pkg, 'b[0-9]*.txt'))) or sorted(glob.glob(os.path.join(pkg, 'c[0-9]*.txt'))):
+                t = open(f, encoding='utf-8').read()
+                if WP.search(t):
+                    open(f, 'w', encoding='utf-8').write(WP.sub(f'{w}({nm})', t, 1)); log.append(f'{w} 처음 나온 곳 정식 이름 붙임({os.path.basename(f)}: {nm})'); break
+    except Exception as e: print('   code_fix 티커 이름 예외:', repr(e)[:160])
     for step in (lambda: buy_rule(pkg, medium, official, log), lambda: keep_backed(pkg, official, medium, log, bases)):   # 12/4 순돌이 결함 두 가지
         try: step()
         except Exception as e: print('   code_fix 12/4 단계 예외:', repr(e)[:160])

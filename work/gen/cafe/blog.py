@@ -164,7 +164,7 @@ def write_pkg(pkg, title, lead_t, secs, summary, imgs, cat, tg, src_line, basis,
         return one_per_line('\n'.join(lines))
     summary = [s.lstrip('-•* ').strip() for s in summary if '한눈에 정리' not in s and s.strip('-•* ')]
     parts = [one_per_line(lead_t)] + [sec(s) for s in secs] + ['\n\n'.join(['■ 한눈에 정리', *summary]),
-             '\n'.join([f'- 기준일: {basis}', *([f'- 계산: {method}'] if method else []), f'- 출처: {src_line}', f'- {DISCLAIM_B}', f'- {AI_NOTE_B}'])]
+             '\n'.join(P.footer(basis, src_line))]   # 12/17 사장님 '출처로 지저분하게 쓰지 마'(카페·블로그 모두): 옛 '- 기준일·- 계산·- 출처·- 권유 아님·- AI' 다섯 줄 → 두 줄
     # 12/3 블로그 v28: 끝 묶음(기준일·계산·출처·고지)을 Self-Refine·code_fix가 고쳐 '- (금융감독원 DART) · 삼성전자 · 법 제103조의13'처럼 망가졌다 → 원본을 두고 code_fix가 되돌린다
     try: json.dump({'f': f'b{len(parts) - 1:02d}.txt', 'text': parts[-1].strip() + '\n'}, open(os.path.join(os.path.dirname(os.path.abspath(pkg)), 'raw', 'blog_meta.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as e: print('   blog_meta 저장 예외:', repr(e)[:120])
@@ -234,11 +234,8 @@ def main():
     name = item.get('dart', ('', a.topic))[1]
     imgs = images(pkg, official, name)
     s = getattr(official, 'series', {}) or {}
-    if item.get('dart') and s:
-        y = max(s); basis = f"금융감독원 전자공시(DART) {s[y][3]}(결산 기준일 {s[y][6]}) {P.TODAY} 조회"
-        src_line = P.dart_src(name, official)
-    else:
-        basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({x['title'].split('(')[-1].rstrip(')') for x in official.docs}))
+    basis = P.basis_day(official, s, bool(item.get('dart')))   # 12/17 카페와 같은 끝 한 줄(pack.footer)
+    src_line = P.dart_src(name, official) if item.get('dart') and s else P.src_names(official)
     tg, vol = tags(title, body)
     cat = category(title, a.topic, a.us)
     # 12/3 카페 v10과 같은 이유(checklist '계산 기준 명시') — 사실표 계산 줄의 세율 그대로

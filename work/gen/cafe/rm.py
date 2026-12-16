@@ -57,6 +57,27 @@ def naver_search(q, n=10):
     return out[:n]
 
 
+def search_terms(q):
+    """검색어 후보: 그대로 → 문장부호를 띄어쓰기로 → 끝 낱말을 하나씩 뺀 것(두 낱말까지).
+    12/17 짝 글: 영상 제목 'S&P500·나스닥100, 원화로 세면 승자가 바뀔까?'를 그대로 검색하면 통합검색 결과 0개 → 경쟁 글 0편 → pack.bench가 죽었다.
+    'S&P500 나스닥100 원화'는 12개(같은 날 실측)."""
+    out = [q]
+    w = re.sub(r'[^\w&%.+\-가-힣]+', ' ', q).split()
+    for k in range(len(w), 1, -1): out.append(' '.join(w[:k]))
+    return list(dict.fromkeys(x for x in out if x.strip()))
+
+
+def naver_search_any(q, n=10):
+    """naver_search를 search_terms 순서로 — n개가 찰 때까지 앞 검색어 결과부터 모은다(같은 주소는 한 번).
+    첫 검색어로 n개가 나오면 예전과 같다. 12/17 짝 글: 줄인 검색어 첫 결과는 2개뿐이라 경쟁 글 3편(research_gate.cafe_bench_check)에 못 미쳤다."""
+    out, seen = [], set()
+    for t in search_terms(q):
+        for r in naver_search(t, n):
+            if r['url'] not in seen: seen.add(r['url']); out.append(r)
+        if len(out) >= n: break
+    return out[:n]
+
+
 def bigrams(s):
     s = re.sub(r'\s+', '', s.lower())
     return {s[i:i + 2] for i in range(len(s) - 1)}

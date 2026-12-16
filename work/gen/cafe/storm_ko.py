@@ -97,6 +97,7 @@ ADD_NUM = ('숫자(금액·비율·날짜)는 모은 정보에 적힌 값을 그
 # 12/17 사장님 "카페 글도 이 기준으로 바꿔" — research/longform/loop/RULES.md 5-1 '원론 금지·중급 이상만' ①~⑧,
 #   근거 reports/시장 수요 주제 조사.md 3-1(용어 질문 1,442개 중 18개)·6절(깊은 분석은 첫머리에 결과 숫자, 용어 설명 없음)·9절(기준일·가정·반례·조건, 추임새 없음).
 #   코드 검사는 elements.py term_def·lead_number·basis_date·legal_ad·filler(checklist → Self-Refine)가 한다. 이 줄은 처음부터 그렇게 쓰게 하는 지시.
+ADD_SRC = ('모은 정보 번호 옆 "(공식 원문)" 조각의 숫자만 쓰세요. "(2차 글)" 조각의 숫자(금액·비율·날짜)는 본문에 옮기지 마세요 — 공식 원문에 없는 숫자가 든 문장은 검증에서 통째로 빠집니다.')   # 12/17 노도강 시험(write_sections 주석)
 ADD_MID = ('독자는 이미 투자 중인 사람입니다. 용어·개념을 풀어 설명하는 문단과 "~이란 ~을 말합니다" 같은 정의 문장은 쓰지 마세요. '
            '첫 문단 첫 문장부터 결과 숫자(모은 정보의 값)를 주세요. 숫자가 어느 날짜 기준인지(기준일)와 계산 가정(금액·기간·세율 등)을 문장으로 밝히세요. '
            '결론에는 그 결론에 불리한 숫자나 경우(반례)를 하나 함께 쓰고, "이런 조건이면 이런 결과였다"처럼 조건을 붙여 끝내세요. '
@@ -113,9 +114,15 @@ MID_TOPIC = [
     (r'주식|저평가|가치\s?함정|PER|PBR|종목|삼성전자', '주식이 싸 보이면 왜 싼지 따져 가치 함정인지 점검하세요: 이익이 줄어든 원인이 일시적인지 구조적인지, 일회성 이익, '
      '부채, 지배구조(주주환원). 모은 정보에 있는 값으로만 쓰고, 이 판단이 틀리는 조건을 하나 밝히세요.'),
 ]
+# 12/17 사장님: "카페에 글 쓸 때 내용에 쓸데없는 출처 같은 걸 넣어서 지저분하게 쓰지 마." (카페·블로그 모두)
+#   실제 예 work/research/helio1203/pkg: c00 결과 숫자 뒤 '자료는 국토교통부… 12월 2일에 내려받아… 직거래는 뺐어요', c01 용어·방법 절, c06 끝 출처·안내 다섯 줄.
+#   출처는 pack.footer가 글 맨 끝 한 줄('기준일 … · 출처 …')로 붙이고, elements.source_clutter가 본문에 남은 출처·방법 말을 잡는다.
+ADD_CLEAN = ('본문에는 숫자와 그 해석만 쓰세요. 자료를 어디서 어떻게 받았는지(출처 이름, "자료는 ~", "~에서 내려받아"), 무엇을 뺐는지, 용어 뜻은 쓰지 마세요. '
+             '"출처", "자료:", "※", 인터넷 주소도 본문에 쓰지 마세요 — 출처는 글 맨 끝 한 줄에 코드가 붙입니다. '
+             '결론을 바꿀 수 있는 한계만 한 문장으로 쓰세요(예: "11월 계약은 아직 덜 신고돼 바뀔 수 있습니다", "거래가 2건뿐입니다").')
 def mid(topic):
-    """ADD_MID + 주제에 걸린 주제별 요구 줄 — run.py·blog.py가 지시문(extra) 뒤에 붙인다."""
-    return '\n'.join([ADD_MID] + [t for pat, t in MID_TOPIC if re.search(pat, topic or '')])
+    """ADD_MID + ADD_CLEAN + 주제에 걸린 주제별 요구 줄 — run.py·blog.py가 지시문(extra) 뒤에 붙인다."""
+    return '\n'.join([ADD_MID, ADD_CLEAN] + [t for pat, t in MID_TOPIC if re.search(pat, topic or '')])
 
 
 # dspy.Predict(Signature)(**fields) 대신 프롬프트는 모두 '한국어 docstring + 덧붙인 줄 + 빈 줄 + 필드마다 prefix+값 + 출력 prefix' 꼴로 이어 붙인다.
@@ -294,11 +301,13 @@ def write_sections(topic, outl, tab, extra=''):   # extra: 덧붙일 지시 줄(
         title, subs = sec
         if SKIP_SEC.match(title): return None
         pick = retrieve(tab, [title] + subs, D['retrieve_top_k'])
-        info = ''.join(f'[{n + 1}]\n' + '\n'.join(tab[i]['snippets']) + '\n\n' for n, i in enumerate(pick))
+        # 12/17 노도강 시험: 정보 조각에 출처 종류가 안 보여 2차 글(블로그·카페) 숫자로 절을 썼고, verify가 그 문장을 다 빼서 소제목만 남았다(42문장 중 유지 6).
+        #   검증 기준(verify.py ① 숫자는 공식 원문에만)과 같은 표시를 쓰는 단계에 미리 보여 준다 — 기준은 그대로, 쓰는 쪽을 맞춘다.
+        info = ''.join(f"[{n + 1}] {'(공식 원문)' if tab[i].get('official') else '(2차 글 — 숫자는 쓰지 않음)'}\n" + '\n'.join(tab[i]['snippets']) + '\n\n' for n, i in enumerate(pick))
         info = limit_words(info, S.WORDS['section_info'])
         k = KO['WriteSection']
         sec_outline = '\n'.join(['# ' + title] + ['## ' + s for s in subs])
-        inst = '\n'.join([k['doc'], ADD_READER, ADD_NUM] + ([extra] if extra else []) + ['', k['info'] + info, k['topic'] + topic, k['section'] + sec_outline, k['output']])
+        inst = '\n'.join([k['doc'], ADD_READER, ADD_NUM, ADD_SRC] + ([extra] if extra else []) + ['', k['info'] + info, k['topic'] + topic, k['section'] + sec_outline, k['output']])
         txt = llm(AGENTWRITE.replace('$INST$', inst).replace('$PLAN$', outl).replace('$TEXT$', '\n\n'.join(out) or '(아직 없음)')
                   .replace('$STEP$', f"'{title}' 절"), 'WriteSection+AgentWrite')
         txt = clean_section(txt)

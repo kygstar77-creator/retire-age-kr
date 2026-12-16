@@ -49,6 +49,17 @@ RARR_EDIT = ('증거(E)와 어긋나는 글(Y)을 고칩니다. 먼저 Y에서 �
 
 
 def _nums(s): return {(m.group(0).replace(',', '').lstrip('-').lstrip('0') or '0') for m in NUM.finditer(s)}   # 05 = 5(scriptnum은 Decimal로 같게 본다)
+YM = re.compile(r'(?<!\d)((?:19|20)\d\d)(0[1-9]|1[0-2])((?:0[1-9]|[12]\d|3[01]))?(?!\d)')
+
+
+def src_nums(s):
+    """공식 원문 쪽 숫자 = _nums + 원문 날짜 꼴 '202609'·'20260930'의 해·달·날을 따로(2026·9·30).
+    12/17 노도강 시험: 사실표 'ECOS 202609 101.60'을 글이 '2026년 9월 101.60'으로 옮기자 2026·9가 원문에 없다고 맞는 문장까지 뺐다
+    (verified.json '일치 · 숫자 공식 원문에 없음 → 뺌'). 같은 날짜를 다르게 적은 것뿐이라 원문에 있는 값만 더한다 — 원문에 없는 숫자는 그대로 막힌다."""
+    out = _nums(s)
+    for m in YM.finditer(s):
+        out |= {m.group(1), m.group(2).lstrip('0')} | ({m.group(3).lstrip('0')} if m.group(3) else set())
+    return out
 
 
 def _bracket(t):
@@ -92,7 +103,7 @@ def rate(fact, official, log):
     ns = _nums(fact)
     if ns:
         for d in official.docs:
-            if ns <= _nums(' '.join(d['snippets'])): return EN.SUPPORTED, d['url'], ' '.join(d['snippets'])[:800]
+            if ns <= src_nums(' '.join(d['snippets'])): return EN.SUPPORTED, d['url'], ' '.join(d['snippets'])[:800]
         best = official.forward(fact, 2)
         return EN.NOT_SUPPORTED, '', '\n'.join(' '.join(d['snippets'])[:600] for d in best)
     know, srcs = [], []
@@ -142,12 +153,12 @@ def verify(text, official, out_json=None):
                 if cur is None: act = '이미 뺌'
                 else:
                     new, why = rarr(cur, f, ev)
-                    if new and _nums(new) - set().union(*[_nums(' '.join(d['snippets'])) for d in official.docs] or [set()]): new, why = None, why + ' · 숫자 공식 원문에 없음'
+                    if new and _nums(new) - set().union(*[src_nums(' '.join(d['snippets'])) for d in official.docs] or [set()]): new, why = None, why + ' · 숫자 공식 원문에 없음'
                     fix[s] = new; act = why + (' → 뺌' if new is None else '')
             rows.append({'문장': s, '사실': f, '판정': lab, '출처': src, '조치': act})
     # 숫자가 든 문장인데 쪼개기에서 사실이 하나도 안 나온 경우도 숫자는 코드로 본다
     for i, s in enumerate(sents):
-        if i not in facts and _nums(s) and not any(_nums(s) <= _nums(' '.join(d['snippets'])) for d in official.docs):
+        if i not in facts and _nums(s) and not any(_nums(s) <= src_nums(' '.join(d['snippets'])) for d in official.docs):
             fix[s] = None; rows.append({'문장': s, '사실': '(쪼개기 없음)', '판정': EN.NOT_SUPPORTED, '출처': '', '조치': '숫자 공식 원문에 없음 → 뺌'})
     out = text
     for s, new in fix.items():

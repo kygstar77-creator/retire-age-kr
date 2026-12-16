@@ -37,7 +37,7 @@ ICON_HINT = [
     (r'대출|은행|금리|이자', 'landmark'), (r'예금|적금|저축', 'piggy-bank'), (r'연금|국민연금|IRP|퇴직연금', 'piggy-bank'),
     (r'세금|양도세|취득세|종부세|상속세|증여세|공제|연말정산|부가세', 'receipt'),
     (r'보험|실손|건강보험|장기요양', 'shield-plus'), (r'병원|의료|치료|요양', 'hospital'),
-    (r'주가|주식|코스피|ETF|배당|SCHD|QQQ|증시', 'trending-up'), (r'급락|폭락|하락', 'trending-down'),
+    (r'주가|주식|코스피|코스닥|ETF|배당|분배금|SCHD|QQQ|JEPQ|증시|S&P|나스닥|지수', 'trending-up'), (r'급락|폭락|하락', 'trending-down'),
     (r'금값|금 |골드', 'coins'), (r'퇴직|퇴직금|실업|구직|재취업|월급|연봉', 'briefcase'),
     (r'마감|신청|기한|날짜|달력', 'calendar-days'), (r'육아|출산|아이', 'baby'), (r'자동차|차량', 'car'),
     (r'농지|농업|귀농', 'tractor'), (r'상가|가게|자영업', 'store'), (r'선물|증여', 'gift'), (r'카드|소비|지출|생활비', 'wallet'),

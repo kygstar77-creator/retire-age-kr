@@ -69,16 +69,22 @@ def main():
     import editgate
     other = [pt for pt, ph in editgate.CALC if ph != 'dividend']
     import readcheck   # 12/3 v2: '삼성전자 3분기 배당금 4,601원'(숫자 2개)이 readcheck 제목 규칙에 끝까지 걸렸다 — 후보를 고를 때 같은 함수로 거른다
-    title = next((t.strip('"\' ') for t in title_c if len(t) <= 30 and not any(re.search(pt, t) for pt in other) and not readcheck.title_check(t.strip('"\' '))), a.topic)
+    ok_t = lambda t: len(t) <= 30 and not any(re.search(pt, t) for pt in other) and not readcheck.title_check(t)
+    title = next((t.strip('"\' ') for t in title_c if ok_t(t.strip('"\' '))), None)
+    if not title:   # 12/17 dry(pair1217-VrAdu8): 후보 5개가 다 'S&P500·나스닥100'(이름 속 숫자 2개)이라 주제 그대로로 떨어졌고, 주제도 readcheck '숫자 2개'에 걸렸다 → 걸린 이유를 주고 한 번 더 받는다
+        why = '; '.join(f'{t.strip()} → ' + ', '.join(readcheck.title_check(t.strip('"\' ')) or ['30자 넘음 또는 다른 계산기 주제']) for t in title_c[:5])
+        title_c2, _ = P.ask_lines('\n'.join([f'주제: {a.topic}', '첫 문단:', lead_v[:600], '', '아래 제목 후보가 모두 규칙에 걸렸습니다: ' + why,
+                                             '규칙을 지킨 네이버 카페 정보글 제목 5개를 한 줄에 하나씩. 30자 이내, 숫자는 한 제목에 하나까지(이름 속 "500"·"100"도 숫자로 센다 — 이름은 하나만 쓰거나 숫자 없는 말로), 쉼표 1개까지, "~다"로 끝내지 않기.',
+                                             TITLE_PROMISE + lead_v[:600]]), 'title-retry', official)
+        title = next((t.strip('"\' ') for t in title_c2 if ok_t(t.strip('"\' '))), a.topic)
     summ, sdrop = P.ask_lines('\n'.join(['글:', body, '', '글 끝 "한눈에 정리" 4~6줄. 줄마다 한 가지, 글에 있는 사실만. ' + K.ADD_NUM]), 'summary', official, 6)
     summ = [l for l in summ if not (EL.NO_INFO.search(l) or EL.HEARSAY.search(l))]   # 12/3 v2: '한눈에 정리'는 Self-Refine이 건너뛰어 '모은 정보에 없습니다' 줄이 끝까지 남았다 — 같은 검사로 뺀다
     imgs = P.images(pkg, official, item.get('dart', ('', a.topic))[1])
     s = getattr(official, 'series', {}) or {}
-    if item.get('dart') and s:
-        y = max(s); basis = f"DART {s[y][3]}(결산 기준일 {s[y][6]}) {P.TODAY} 조회"
-        src_line = P.dart_src(item['dart'][1], official)
-    else:
-        basis = f'공식 통계 {P.TODAY} 조회'; src_line = ' · '.join(sorted({d0['title'].split('(')[-1].rstrip(')') for d0 in official.docs}))
+    # 12/17 사장님 '출처로 지저분하게 쓰지 마': 끝 한 줄 '기준일 <숫자의 기준 날짜> · 출처 <기관 이름>'(pack.footer). 옛 '공식 통계 <오늘> 조회'는
+    #   숫자 날짜가 아니라 checklist '사실표 범위' 아니오(12/17 dry pair1217-VrAdu8 '※ 기준일: 공식 통계 2026-12-17 조회')
+    basis = P.basis_day(official, s, bool(item.get('dart')))
+    src_line = P.dart_src(item['dart'][1], official) if item.get('dart') and s else P.src_names(official)
     # 12/3 v10: checklist '공식 출처와 계산 기준을 명시하는가 → 아니오'(출처 줄만 있고 세후 값의 계산 기준이 없음) → 사실표 계산 줄의 세율 그대로 한 줄
     tx = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
     tr = tx and re.search(r'× ([\d,]+주) = 세전 .*?소득세 ([\d.]+%)', ' '.join(tx['snippets']))
@@ -95,7 +101,15 @@ def main():
     # 12/3 v5: 제목 "4분기 배당금과 일정, 공시에서 확인할 내용"의 "4"만 보고 숫자 줄로 썼다(경쟁 표지 비교 못함) → 원·% 값이 든 말일 때만
     # 12/3 v6: 제목 말 "주당 4,601원은?"이 띠 표지에서 경쟁 비교 0/3, 같은 값 "1주 4,601원"은 3/3 나음 → 제목 숫자가 마지막 배당결정 값과 같으면 그대로 둔다
     if EL.fact_tokens(tnum) and V._nums(tnum) <= P.official_nums(official) and not (ld and ld[2] in tnum): num = tnum
-    rc, msg = P.cover(pkg, '/'.join([w[0], ' '.join(w[1:]) or w[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
+    # 12/17: 주석대로 '앞 두 낱말'만 — 주제 전체('노도강/아파트값, 2021년 꼭대기의 몇 %까지 왔을까')를 넣어 cafecover가 '주제어 줄 가로 넘침(1683px)'으로
+    #   거부했고 cover_meta.json이 없어 editgate.cover_check에 걸렸다. 중급 주제(12/17 tfbuild MID_TOPICS)는 모두 길어서 매번 같은 일이 난다
+    if not num: num = P.cover_num(official)   # 12/17 dry: 제목에 숫자 없는 글은 숫자 줄이 비었다 → 그림 01과 같은 원문 계산 값
+    cw = [re.sub(r'[,.?!·:]+$', '', x) for x in w[:2]]
+    rc, msg = P.cover(pkg, '/'.join([cw[0], cw[1] if len(cw) > 1 else cw[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
+    if rc and '숫자 줄 가로 넘침' in msg and num:   # 12/17 dry: 제목 '환율 -9.4%, 두 지수 원화 손익은 어땠을까?' 전체가 숫자 줄로 가서 거부 → 숫자 낱말과 그 앞 낱말만
+        tk = num.split(); i = next((k for k, x in enumerate(tk) if re.search(r'\d(?:%|원|달러|배)$', x)), next((k for k, x in enumerate(tk) if re.search(r'\d', x)), 0))   # 값 낱말('+2.6%')과 그 앞 이름
+        num = re.sub(r'[,.?!]+$', '', ' '.join(tk[max(0, i - 1):i + 1]))
+        rc, msg = P.cover(pkg, '/'.join([cw[0], cw[1] if len(cw) > 1 else cw[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
     print('   표지', rc, msg.strip().splitlines()[-1] if msg.strip() else '')
     if rc == 0: print('   표지 확인', P.cover_review(pkg))
     comps = P.competitors(a.topic, item['query'], related)

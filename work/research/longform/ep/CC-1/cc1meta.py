@@ -45,7 +45,7 @@ tpl = '\n'.join(FIRST2) + '\n' + DIS + '''
 
 출처
 · KODEX 미국배당커버드콜액티브(441640) 분배 이력 51건·종가·총보수 연 0.190%·분배 과세 문구: 삼성자산운용 https://m.samsungfund.com/etf/product/view.do?id=2ETFH4 (2026-12-17 확인)
-· TIGER 미국배당다우존스(458730) 분배금 현황·종가·총보수 연 0.01%: 미래에셋자산운용 https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7458730008 (2026-11-21 확인)
+· TIGER 미국배당다우존스(458730) 분배금 현황·종가·총보수 연 0.01%: 미래에셋자산운용 https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7458730009 (2026-11-21 확인)
 · 일별 종가·분배 기록 대조(2차): 야후 파이낸스 441640.KS·458730.KS, 네이버 금융 일별 시세
 · 국내 상장 해외 ETF 분배금 = 배당소득, 원천징수 14%+지방 1.4%: 소득세법 제17조·제129조, 시행령 제26조의2, 지방세법 제103조의13 https://www.law.go.kr/법령/소득세법/제129조
 · 금융소득 연 2,000만원 넘으면 종합과세: 소득세법 제14조·제62조 https://www.law.go.kr/법령/소득세법/제14조

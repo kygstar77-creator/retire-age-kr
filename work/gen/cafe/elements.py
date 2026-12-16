@@ -177,7 +177,7 @@ E = [
          code='elements.py:source_clutter · pack.footer · pack.code_fix ⑧ · storm_ko.ADD_CLEAN', auto='자동',
          copied='본문(끝 메타 제외)의 "출처·자료:·자료는·내려받·http·※"(계획된 링크 한 줄 제외) · 끝 메타 2줄 초과 · 끝 줄 "기준일 … · 출처 …" 꼴', sig='checklist 지적 → Self-Refine',
          # 12/17 dry: WritingBench 기준이 '원화 계산 방식과 근사 여부를 설명했는가'·'관측 기간과 기준일을 밝혔는가'를 만들어 사장님 규칙(본문에 방법·용어 설명 금지)과 거꾸로 막았다 → 질의에 규칙을 넣는다
-         req='본문에는 숫자와 그 해석만 씁니다. 자료를 어디서·어떻게 받았는지, 계산 방식, 용어 뜻, 뺀 것은 쓰지 않습니다. 결론을 바꿀 수 있는 한계만 한 문장으로 씁니다. 기준일과 출처는 글 끝 "기준일 … · 출처 …" 한 줄로만 밝힙니다.'),
+         req='본문에는 숫자와 그 해석만 씁니다. 자료를 어디서·어떻게 받았는지, 계산 방식, 용어 뜻, 뺀 것은 쓰지 않습니다. 결론을 바꿀 수 있는 한계만 한 문장으로 씁니다. 기준일과 출처는 글 끝 "기준일 … · 출처 …" 한 줄로만 밝히고, 그 아래 투자 권유 아님·생성형 AI 사용 고지 한 줄을 둡니다(법·정책 고지).'),
 ]
 REQ = {x['k']: x['req'] for x in E if x.get('req')}
 
@@ -223,7 +223,7 @@ def is_meta_line(l): return l.strip().startswith(('※', '출처', '자료:', '-
 FOOT_NOTE_HEAD = '투자 권유가 아니며'   # pack.FOOT_NOTE 첫머리(pack이 elements를 부르므로 여기 둔다)
 # 12/17 사장님 "카페에 글 쓸 때 내용에 쓸데없는 출처 같은 걸 넣어서 지저분하게 쓰지 마." — 본문(끝 출처 줄 제외)에 있으면 안 되는 출처·방법 말.
 #   꼴은 조정자 12/17 지시 4의 낱말 그대로: '출처', '자료:', '자료는', '내려받', 'http', '※'.
-SRC_TALK = re.compile(r'출처|자료\s*[:：]|자료는|내려받|https?://|※|\b(?:[a-z0-9-]+\.)+(?:kr|com|org|net)\b')   # 맨 도메인(helio1203 c06 'rt.molit.go.kr')도 주소
+SRC_TALK = re.compile(r'출처|자료\s*[:：]|자료는|내려받|에 따르면|https?://|※|\b(?:[a-z0-9-]+\.)+(?:kr|com|org|net)\b')   # 맨 도메인(helio1203 c06 'rt.molit.go.kr')도 주소 · 12/17 dry(tf1217-3) '한국거래소에 따르면 …'도 어디서 받았는지 말
 FOOT_L = re.compile(r'^기준일 \S+ · 출처 \S')
 def planned_link(l):
     """계획된 링크 한 줄(readcheck.PLANNED_LINK — 우리 계산기 utm·우리 영상 youtu.be): 출처가 아니라 editgate.calc_check가 요구하는 줄."""

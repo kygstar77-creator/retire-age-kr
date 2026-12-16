@@ -167,13 +167,13 @@ def images(pkg, official, name):
                     parts=[(f'{int(dd[5:7])}월', int(a * 10000), f'{a:g}달러') for dd, a in pays] if ok else (),
                     sub=f'{y0}년 {v0:.4f}달러 · {yp}년 {vp:.4f}달러', src=src, scene='coins_chart')
             # 12/17 dry: 02 해마다 합계 선 그래프가 경쟁 그림('월 30만 원 적립 → 세후 월 13.7만 원')보다 3번 중 2번 '못함 — 첫눈에 끌리는 힘이 덜함'.
-            #   해마다 값은 본문 목록(code_fix)에 있으니 02는 보유 수량 기준 값 카드(rm.us_dividend '100주 기준' 계산 줄 그대로)
-            h = next((x for x in official.docs if x['title'].startswith(f'{sym} 100주 기준')), None)
-            hm = h and re.search(rf'{y1}년 100주 분배금 합계 ([\d,.]+)달러', '\n'.join(h['snippets']))
-            h0 = h and re.search(rf'{y0}년 100주 분배금 합계 ([\d,.]+)달러', '\n'.join(h['snippets']))
-            if hm:
-                _B.card(os.path.join(pkg, 'img', '02.png'), '100주 보유 · 세금·환율 반영 전', f'{sym} 100주면 {y1}년 분배금', f'{hm[1]}달러',
-                        sub=f'1주 {v1:.4f}달러 × 100주' + (f' · {y0}년엔 {h0[1]}달러' if h0 else ''), src=src + ' · 파이어맵 계산', scene='wallet_coins')
+            #   해마다 값은 본문 목록(code_fix)에 있으니 02는 넣은 돈 → 받는 돈 카드(rm.us_dividend '1,000만 원어치' 계산 줄 그대로)
+            h = next((x for x in official.docs if x['title'].startswith(f'{sym} 1,000만 원어치')), None)
+            hj = '\n'.join(h['snippets']) if h else ''
+            hm = re.search(r'1,000만 원어치면 (\d{4})년 분배금 기준 연 ([\d.]+)만 원', hj); hr = re.search(r'= 분배율 ([\d.]+)%', hj); hp = re.search(r'종가 ([\d-]+) ([\d.]+)달러', hj)
+            if hm and hr and hp:
+                _B.card(os.path.join(pkg, 'img', '02.png'), '세전 · 환율 그대로', f'{sym} 1,000만 원어치면 {hm[1]}년 분배금 기준', f'연 {hm[2]}만 원',
+                        sub=f'분배율 {hr[1]}% · 종가 {hp[2]}달러({hp[1]})', src=src + ' · 파이어맵 계산', scene='wallet_coins')
             else:
                 def _line(f, title, xs=None, ys=None, **k): return blogimg.line(f, title, xs, ys, **k)
                 _rec(_line, os.path.join(pkg, 'img', '02.png'), f'{sym} 해마다 1주 분배금 합계(달러)', xs=[str(y) for y, _, _ in full], ys=[v for _, _, v in full],
@@ -272,7 +272,10 @@ def cover_num(official):
     u = us_yearly(official)
     if u:
         sym, rows, _ = u; mx = max(n for _, n, _ in rows); full = [r for r in rows if r[1] == mx]
-        return f'100주면 {full[-1][0]}년 {100 * full[-1][2]:,.2f}달러' if full else ''   # 12/17 dry: '1주 1.0570달러' 표지가 경쟁 표지(적립 → 받는 돈)보다 '못함'
+        h = next((x for x in official.docs if x['title'].endswith('1,000만 원어치 분배금(파이어맵 계산)')), None)   # 12/17 dry: '1주 1.0570달러' 표지가 경쟁 표지(적립 → 받는 돈)보다 3번 다 '못함'
+        hm = h and re.search(r'1,000만 원어치면 \d{4}년 분배금 기준 연 ([\d.]+)만 원', '\n'.join(h['snippets']))
+        if hm: return f'1,000만 원이면 연 {hm[1]}만 원'
+        return f'{full[-1][0]}년 1주 {full[-1][2]:.4f}달러' if full else ''
     ys = [(n.replace(' 지수', ''), re.search(r'→ 마지막 값 ([+-][\d.]+%)', next((l for l in ls if l.startswith('1년 전')), ''))) for n, ls, _ in series_calcs(official)[:2]]
     return ' · '.join(f'{n} {y[1]}' for n, y in ys if y)
 
@@ -282,7 +285,9 @@ def cover_sub(official):
     u = us_yearly(official)
     if u:
         _, rows, _ = u; mx = max(n for _, n, _ in rows); full = [r for r in rows if r[1] == mx]
-        return f'1주 {full[-1][2]:.4f}달러 × 100주 · 세금 전' if full else ''
+        h = next((x for x in official.docs if x['title'].endswith('1,000만 원어치 분배금(파이어맵 계산)')), None)
+        if h: return f'{full[-1][0]}년 분배금 기준 · 세전' if full else ''
+        return f'{full[0][0]}년 {full[0][2]:.4f}달러 · {full[-2][0]}년 {full[-2][2]:.4f}달러' if len(full) >= 3 else ''
     hs = [(n.replace(' 지수', ''), re.search(r'최고 대비 ([+-][\d.]+%)', next((l for l in ls if l.startswith('기간 최고')), ''))) for n, ls, _ in series_calcs(official)[:2]]
     return ('고점 대비 ' + ' · '.join(f'{n} {h[1]}' for n, h in hs)) if hs and all(h for _, h in hs) else ''
 
@@ -1018,16 +1023,21 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
     meta = [i for i, d in enumerate(D) if d['summ'] or i == len(D) - 1]
     # 12/17 사장님 '출처로 지저분하게 쓰지 마': 출처는 끝 한 줄(footer '기준일 … · 출처 …')에만 → 끝 줄 꼴과 상관없이 본문 출처 줄은 늘 지운다.
     #   본문 문장 중 자료를 어디서 어떻게 받았는지 말하는 것(EL.SRC_TALK: '자료는 ~', '~에서 내려받아', '출처')도 지우고, 줄 앞 '※'는 떼고 말은 남긴다.
+    #   12/17 dry(tf1217-3): '한국거래소에 따르면 보통거래는 …'처럼 문장 첫머리 'OO에 따르면'은 그 말만 떼고 사실은 남긴다(문장째 지우면 사실이 빠진다)
+    LEAD = re.compile(r'^(\s*(?:[-·]\s*)?)(?:[^\s,.]+\s){0,3}?[^\s,.]+에 따르면,?\s*')
     for i, d in enumerate(D):
         if i in meta: continue
         for li, l in enumerate(d['lines']):
             if isinstance(l, list):
                 for si, t in enumerate(l):
+                    if t and LEAD.search(t): l[si] = LEAD.sub(r'\1', t); log.append('본문 "~에 따르면" 뗌: ' + t.strip()[:50]); t = l[si]
                     if t and EL.SRC_TALK.search(t): l[si] = None; log.append('본문 출처·방법 문장 지움: ' + t.strip()[:50])
             elif isinstance(l, str) and l.lstrip().startswith('※'):
                 rest = l[l.index('※') + 1:]   # SRC_TALK에 '※'가 들어 있어 ※ 뒤 말만 본다
                 if EL.is_meta_line(rest) or EL.SRC_TALK.search(rest) or re.match(r'\s*(기준일|계산|자료|출처)', rest): d['lines'][li] = None; log.append('본문 ※ 안내 줄 지움: ' + l.strip()[:40])
                 else: d['lines'][li] = re.sub(r'^(\s*)※\s*', r'\1', l); log.append('본문 ※ 뗌: ' + l.strip()[:40])
+            elif isinstance(l, str) and l.strip() and LEAD.search(l) and not EL.SRC_TALK.search(LEAD.sub(r'\1', l)):
+                d['lines'][li] = LEAD.sub(r'\1', l); log.append('본문 "~에 따르면" 뗌: ' + l.strip()[:40])
             elif isinstance(l, str) and l.strip() and EL.SRC_TALK.search(l) and not EL.planned_link(l):
                 d['lines'][li] = None; log.append('본문 출처·방법 줄 지움: ' + l.strip()[:40])
     if True:

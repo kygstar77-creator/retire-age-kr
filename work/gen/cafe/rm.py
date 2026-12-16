@@ -270,13 +270,21 @@ class OfficialRM:
         for d, a in rows: by.setdefault(int(d[:4]), []).append(a)
         lines = [f'{symbol} 해마다 1주 분배금 합계(배당락일 기준, 파이어맵 계산):'] + [f'{y}년 {len(v)}번 합계 {sum(v):.4f}달러' for y, v in sorted(by.items())]
         self.add(url, f'{symbol} 해마다 분배금 합계(파이어맵 계산)', lines, kind='계산')
-        # 12/17 dry(tf1217-1): 경쟁 그림('월 30만 원 적립 → 세후 월 13.7만 원')에 1주 값 그림이 '못함 — 독자에게 돌아올 금액이 안 보임' →
-        #   보유 수량 기준 값(100주 × 1주 합계, 세금·환율은 넣지 않음 — 원문에 없는 가정은 짓지 않는다). 지급 횟수가 다 찬 해의 처음·마지막만
+        # 12/17 dry(tf1217-1): 경쟁 대표 그림('월 30만 원 10년 적립 → 세후 월 13.7만 원')에 1주 달러 값 표지가 3번 중 3번 '못함 — 독자가 받을 금액이 안 보임'.
+        #   독자 질문(넣은 돈 → 받는 돈)을 원문 값으로만: 마지막 온전한 해 1주 합계 ÷ 최근 종가(Yahoo chart meta) = 분배율, 1,000만 원어치 × 분배율.
+        #   환율은 사고 받는 때가 같다고 보면 지워진다(원 → 달러 → 원) — 세금·환율 변동은 넣지 않고 '세전·환율 그대로'라고만 적는다
         mx = max(len(v) for v in by.values()); full = [y for y, v in sorted(by.items()) if len(v) == mx]
-        if len(full) >= 2:
-            self.add(url, f'{symbol} 100주 기준 해마다 분배금(파이어맵 계산)',
-                     [f'{symbol} 100주 기준 해마다 분배금(배당락일 기준, 세금·환율 반영 전, 파이어맵 계산):'] +
-                     [f'{y}년 100주 분배금 합계 {100 * sum(by[y]):,.2f}달러 · 1주 {sum(by[y]):.4f}달러 × 100주' for y in (full[0], full[-1])], kind='계산')
+        try:
+            m = apis._j(f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=5d&interval=1d', t=25)['chart']['result'][0]['meta']
+            px = float(m['regularMarketPrice']); pd = datetime.datetime.fromtimestamp(m['regularMarketTime'] + m.get('gmtoffset', 0), datetime.timezone.utc).strftime('%Y-%m-%d')
+        except Exception as e:
+            px = None; print('  종가 못 받음(1,000만 원 계산 뺌):', repr(e)[:120])
+        if full and px:
+            y1 = full[-1]; t1 = sum(by[y1]); r = t1 / px
+            self.add(url, f'{symbol} 1,000만 원어치 분배금(파이어맵 계산)',
+                     [f'{symbol} 종가 {pd} {px:.2f}달러(Yahoo Finance)',
+                      f'{symbol} {y1}년 1주 분배금 합계 {t1:.4f}달러 ÷ 종가 {px:.2f}달러 = 분배율 {r * 100:.2f}%',
+                      f'{symbol} 1,000만 원어치면 {y1}년 분배금 기준 연 {r * 1000:.1f}만 원(세전, 환율이 그대로라고 볼 때, 파이어맵 계산)'], kind='계산')
         self.series = {y: (round(sum(v), 4),) for y, v in by.items()}
         return by
 

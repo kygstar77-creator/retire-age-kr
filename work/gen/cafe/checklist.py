@@ -119,11 +119,19 @@ def items_for(query, crit, cache):
 
 
 def answer(query, items, response):
-    lst = '\n'.join(f'{i + 1}. {x["q"]}' for i, x in enumerate(items))
+    # 12/17 dry(tf1217-1): LLM이 목록 일부만 돌려줘 나머지가 '답 없음'(= 걸림)으로 남았다 — 답 못 받은 번호만 같은 질문으로 다시 묻는다(번호는 원래 번호 그대로)
+    got, want = {}, set(range(1, len(items) + 1))
     for _ in range(3):
+        todo = sorted(want - set(got))
+        if not todo: break
+        lst = '\n'.join(f'{i}. {items[i - 1]["q"]}' for i in todo)
         j = _json(llm(ANSWER.format(query=query, items=lst, response=response), 'CheckEval-answer'))
-        if isinstance(j, list) and j: return {int(x.get('id', 0)): x for x in j if isinstance(x, dict)}
-    return {}
+        if isinstance(j, list):
+            for x in j:
+                try: k = int(x.get('id', 0))
+                except (AttributeError, TypeError, ValueError): continue
+                if k in todo and x.get('answer'): got[k] = x
+    return got
 
 
 def causal(body, official):

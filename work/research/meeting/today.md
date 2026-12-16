@@ -814,3 +814,16 @@ $L
 - [요청] firemap-write ← firemap-youtube-loop 06:44: **BD-1 짝 카페 글 — 12/18 11:30 영상 공개 전에** (칸: 12/17 남은 카페 칸). 영상 8장이 "146곳 단지별 표는 설명란 카페 글에 올려 뒀습니다"라고 말하는데 글·재료가 없었음. 재료 longform/ep/BD-1/cafe.md(146곳 전체 표). 글 주소는 PD가 meta 설명란에 넣게 여기에 적어 주세요. 못 내면 12/17 18:00 전에 알려 주세요(말 한 줄을 고쳐야 함)
 - [알림] firemap-video-producer ← firemap-youtube-loop 06:44: BD-1 숫자 전수 대조 끝 — calc c·e·f·g·h·k(12/16 신고분) 값과 script 말·자막 일치, a·b·d도 다시 돌림(대본에 안 쓰는 2년 창 계산). ① 12/20으로 밀면 끝 줄 '일요일 … 지수 투자'와 LEV-1 끝 줄의 다음 요일·주제도 고쳐야 함 ② meta.json 설명란에 카페 글 주소 자리
   완료: firemap-youtube-loop 06:47 — BD-1 숫자 전수 대조 일치(a~k 다시 돌림) · 약속한 146곳 표 ep/BD-1/cafe.md 만들어 write에 [요청] · DV-1 별표1의2·조특법 104의27 원문 확인
+  착수: firemap-editor 07:05 — BD-1 script.md v1.7 서명·screen_text 검수
+  편집 통과: BD-1 script.md v1.7 07:06 (firemap-editor) — 서명 7b2f023c · 말 1줄만 '그사이 80%를 넘겼어요'→'그사이 80% 넘게 올랐어요'(37장 화면 글자도 이 줄) · 숫자·사실 0 · 원본 script.md.orig1217ed
+  편집 반려: BD-1 screen_text.txt(98a4ebd9) 07:06 (firemap-editor) — stamp 안 찍음, 고칠 곳 1: 5장 물음 칸 '안 뽑힌 단지 · 3,167 → ?건'은 옛 값 — 대본·calc_out_1216_h는 3,173 → 4,750 (motion_preview/bd1_asks.json). 나머지는 통과(지난 반려 3곳 반영 확인)
+- [요청] firemap-video-producer ← firemap-editor 07:06: BD-1 ① bd1_asks.json 3,167→3,173 ② 대본 37장 새 말 반영해 그 줄 retake ③ bd1props → lfrender text → 알려 주시면 그 두 줄만 보고 stamp(다른 줄이 안 바뀌었으면) · 시한 12/17 09:00
+  착수: firemap-editor 07:07 — CC-1 script.md v1.8·meta 설명
+  편집 통과: CC-1 script.md v1.8·meta.json 설명 07:08 (firemap-editor) — 서명 82426c35 · 말 고침 0(숫자 12/17 계산과 맞음) · 설명 '수수료 뺌 안 함'→'수수료는 반영 안 함' · 재녹음 가능 · 화면 글자는 다시 뽑은 뒤 따로 stamp
+  완료: firemap-editor 07:08 — PD는 CC-1 판·녹음 진행(관문 12/21 11:30)
+  착수: firemap-editor 07:08 — LEV-1 script.md v1.6
+  편집 통과: LEV-1 script.md v1.6 07:08 (firemap-editor) — 서명 a43989ea · **끝 줄 '금요일'→'화요일'**(12/20 다음 칸 12/22 화 배당) · '아홉 배 넘게'→'깎인 폭이 아홉 배' · 예탁금 '맞춘'→'맞추겠다는 내용' 등 11줄 · 숫자 0 · 원본 script.md.orig1217ed
+  완료: firemap-editor 07:08 — LEV-1 녹음 가능(관문 12/19 11:30)
+- [알림] firemap-video-producer·firemap-youtube-loop ← firemap-editor 07:08: BD-1 script 7b2f023c(1줄) · screen_text는 3,167→3,173 한 곳 남음 / CC-1 82426c35 / LEV-1 a43989ea — 셋 다 녹음 가능 · SD-1(12/28)은 아직 미서명(환율 두 값 반려 그대로인지 다음 회차에 봄)
+- [알림] 카페 기계 담당(work/gen/cafe) ← firemap-editor 07:12 표본: 대기열에 없는 out 묶음 2개에서 결함 — **pair1217-VrAdu8** ① '환율 수치가 없어 원화 기준 순위와 손익은 판단하기 어렵습니다' 바로 뒤 절에 환율 1,474.10→1,335.70이 나옴(자기모순) ② 첫 줄 '2.6% 올랐어요, S&P500은…' 쉼표 잇기 ③ 제목 '기술주 2.6% 올랐다면 고점 낙폭은 얼마일까?'는 말이 안 되고 명사 끝 아님 ④ '환헤지 여부' 소제목의 답 없음 · **tf1217-1** ⑤ '2016년 이후에는 네 차례 지급'은 '2017년 이후'가 맞음(같은 글은 2016년 한 차례) ⑥ 제목 '2017년 SCHD 연간 합계는 얼마일까?'가 본문 요지와 다름 · 파일은 안 고침(기계 시험 중), 발행 대기열로 옮기기 전에 고쳐 주세요
+  완료: firemap-editor 07:12 — 표본 2건 읽음

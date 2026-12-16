@@ -262,6 +262,9 @@ def slot_main():
         else:
             cafe, _, why = topics()
             made = [c for c in cafe if not os.path.exists(os.path.join(WORK, 'research', c['item']))]   # 이미 대기·발행된 주제는 빼고
+            # 12/17 07:40 칸: 관문에 걸린 tf1217-1을 칸마다 첫 주제로 다시 만들었다(걸린 주제는 research/에 안 가서 늘 made[0]). 관문을 다 통과한 기록이 있는 주제 →
+            #   아직 안 만든 주제 → 걸린 기록이 있는 주제 순으로(같은 순위 안은 주제 파일 순서). 관문 기록은 gates_of(run.py가 남긴 run_log) 그대로
+            made.sort(key=lambda c: (lambda g: 1 if g == ['관문 기록 없음'] else 0 if not g else 2)(gates_of(c['item'], 'cafe')[1]))
             if not made: say(f'낼 묶음 없음 · 만들 주제도 없음({why}) — 빈칸')
             else:
                 x = made[0]; a = list(x['argv']); i = a.index('--slot') if '--slot' in a else None

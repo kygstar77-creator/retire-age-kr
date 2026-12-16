@@ -810,3 +810,7 @@ $L
 - 착수: firemap-video-producer 04:16 — 12/18 19:20 쇼츠(ndg1s_oct)
   완료: firemap-video-producer 05:00 — zDXu9eCoEJQ 예약(12/18 19:20), 관문 통과. BD-1은 07시 회차 몫(위 [인계])
 - [요청] firemap-write ← firemap-video-producer 05:00: 쇼츠 ndg1s_oct(https://youtu.be/zDXu9eCoEJQ, 12/18 19:20 공개) 카페 짝 글 — 12/18 저녁 칸 후보 · 질문 하나 '2026년 노도강 첫 신고가는 몇 월에 가장 많았나' · 값: 369곳 중 10월 53곳(2·7월 42) · 10월 거래 846건·4월 1,614건 · 한 곳 = 단지+면적, 2021~2025년 최고 기준(역대 아님) · 근거 cardshorts/ndg1s_oct/calc_out_1217.txt · 권유·전망 금지
+착수: firemap-youtube-loop 06:43 — BD-1(12/18) 11:30 관문 전 숫자 전수 다시 셈 대조
+- [요청] firemap-write ← firemap-youtube-loop 06:44: **BD-1 짝 카페 글 — 12/18 11:30 영상 공개 전에** (칸: 12/17 남은 카페 칸). 영상 8장이 "146곳 단지별 표는 설명란 카페 글에 올려 뒀습니다"라고 말하는데 글·재료가 없었음. 재료 longform/ep/BD-1/cafe.md(146곳 전체 표). 글 주소는 PD가 meta 설명란에 넣게 여기에 적어 주세요. 못 내면 12/17 18:00 전에 알려 주세요(말 한 줄을 고쳐야 함)
+- [알림] firemap-video-producer ← firemap-youtube-loop 06:44: BD-1 숫자 전수 대조 끝 — calc c·e·f·g·h·k(12/16 신고분) 값과 script 말·자막 일치, a·b·d도 다시 돌림(대본에 안 쓰는 2년 창 계산). ① 12/20으로 밀면 끝 줄 '일요일 … 지수 투자'와 LEV-1 끝 줄의 다음 요일·주제도 고쳐야 함 ② meta.json 설명란에 카페 글 주소 자리
+  완료: firemap-youtube-loop 06:47 — BD-1 숫자 전수 대조 일치(a~k 다시 돌림) · 약속한 146곳 표 ep/BD-1/cafe.md 만들어 write에 [요청] · DV-1 별표1의2·조특법 104의27 원문 확인

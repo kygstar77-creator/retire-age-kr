@@ -1025,12 +1025,17 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
     #   본문 문장 중 자료를 어디서 어떻게 받았는지 말하는 것(EL.SRC_TALK: '자료는 ~', '~에서 내려받아', '출처')도 지우고, 줄 앞 '※'는 떼고 말은 남긴다.
     #   12/17 dry(tf1217-3): '한국거래소에 따르면 보통거래는 …'처럼 문장 첫머리 'OO에 따르면'은 그 말만 떼고 사실은 남긴다(문장째 지우면 사실이 빠진다)
     LEAD = re.compile(r'^(\s*(?:[-·]\s*)?)(?:[^\s,.]+\s){0,3}?[^\s,.]+에 따르면,?\s*')
+    _ff = EL.facts_of_pkg(pkg); _fn_pn = (EL.nums(_ff), EL.proper_nouns(_ff)) if _ff else None
     for i, d in enumerate(D):
         if i in meta: continue
         for li, l in enumerate(d['lines']):
             if isinstance(l, list):
                 for si, t in enumerate(l):
-                    if t and LEAD.search(t): l[si] = LEAD.sub(r'\1', t); log.append('본문 "~에 따르면" 뗌: ' + t.strip()[:50]); t = l[si]
+                    if t and LEAD.search(t):
+                        l[si] = LEAD.sub(r'\1', t); log.append('본문 "~에 따르면" 뗌: ' + t.strip()[:50])
+                        # 12/17 dry(tf1217-3): 기관 이름을 떼자 '보통거래는 매수일을 포함해 3영업일째 결제됩니다'가 일반론(EL.generic)이 됐다 — 그러면 문장째 뺀다
+                        if _fn_pn and EL.is_generic(l[si], *_fn_pn): l[si] = None; log.append('뗀 뒤 일반론이라 지움: ' + t.strip()[:50])
+                        t = l[si]
                     if t and EL.SRC_TALK.search(t): l[si] = None; log.append('본문 출처·방법 문장 지움: ' + t.strip()[:50])
             elif isinstance(l, str) and l.lstrip().startswith('※'):
                 rest = l[l.index('※') + 1:]   # SRC_TALK에 '※'가 들어 있어 ※ 뒤 말만 본다
@@ -1038,6 +1043,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 else: d['lines'][li] = re.sub(r'^(\s*)※\s*', r'\1', l); log.append('본문 ※ 뗌: ' + l.strip()[:40])
             elif isinstance(l, str) and l.strip() and LEAD.search(l) and not EL.SRC_TALK.search(LEAD.sub(r'\1', l)):
                 d['lines'][li] = LEAD.sub(r'\1', l); log.append('본문 "~에 따르면" 뗌: ' + l.strip()[:40])
+                if _fn_pn and EL.is_generic(d['lines'][li], *_fn_pn): d['lines'][li] = None; log.append('뗀 뒤 일반론이라 지움: ' + l.strip()[:40])
             elif isinstance(l, str) and l.strip() and EL.SRC_TALK.search(l) and not EL.planned_link(l):
                 d['lines'][li] = None; log.append('본문 출처·방법 줄 지움: ' + l.strip()[:40])
     if True:
@@ -1413,6 +1419,37 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     open(fp, 'w', encoding='utf-8').write(t + '\n\n' + f'해마다 1주 분배금 합계({mx}번 모두 받은 해)' + '\n' + '\n'.join(rows_t) + '\n')
                     log.append(f'해마다 합계 목록 넣음({parts[1]}: {full[0][0]}~{full[-1][0]}년)')
     except Exception as e: print('   code_fix 해마다 합계 예외:', repr(e)[:160])
+    # 12/17 dry(tf1217-3 '삼성전자 배당 세후 수령액과 분기 배당 변화'): checklist '2025년 4분기 결산배당과 2026년 1~3분기 배당을 시기와 배당구분에 맞게 구분하는가'에
+    #   Self-Refine이 '구분해서 살펴야 합니다'만 써서 네 번 걸렸다(결산 566원이 본문에 없음). 배당결정 공시 문서가 둘 이상인데 그 1주 금액이 본문에 없으면
+    #   그 분기 절(없으면 첫 절) 끝에 공시마다 '연도 분기(구분) 1주 금액' 목록(원문 칸 값 그대로)
+    try:
+        qs = []
+        for d in (official.docs if official is not None else []):
+            m = re.search(r'(\d{4})년 (\d)분기(\(결산\))? 현금ㆍ현물배당결정', d['title'])
+            v = m and re.search(r'1주당 배당금 보통주 ([\d,]+)원', ' '.join(d['snippets']))
+            if m and v and (m[1], m[2]) not in [(a, b) for a, b, _, _ in qs]: qs.append((m[1], m[2], m[3] or '', v[1]))
+        qs.sort()
+        body = EL.load(pkg)['body']
+        if len(qs) >= 2 and any(not re.search(rf'{y}년 {q}분기[^\n]{{0,20}}{re.escape(v)}원', body) for y, q, _, v in qs):
+            order = open(os.path.join(pkg, 'order.txt'), encoding='utf-8').read().splitlines()
+            parts = [l.strip() for l in order if re.match(r'^[bc]\d\d\.txt$', l.strip())]
+            if len(parts) >= 3:
+                tgt = next((f for f in parts[1:-1] if re.search(r'분기', open(os.path.join(pkg, f), encoding='utf-8').read().split('\n')[0])), parts[1])
+                fp = os.path.join(pkg, tgt); t = open(fp, encoding='utf-8').read().rstrip('\n')
+                mk = '· ' if medium == 'blog' else '- '
+                # 12/17 dry(tf1217-3 sam2): 네 줄 다 넣자 readcheck 숫자 밀도 35 → 39 — 금액이 본문 어디에도 없는 공시만 넣는다(한 건이면 한 문장)
+                miss = [(y, q, k, v) for y, q, k, v in qs if not re.search(rf'(?<![\d,]){re.escape(v)}원', body)]
+                if len(miss) == 1:
+                    y, q, k, v = miss[0]
+                    add = f'{y}년 {q}분기{"(결산)" if k else ""} 배당은 1주 {v}원입니다.'
+                elif miss:
+                    add = '공시마다 1주 배당금(보통주)\n' + '\n'.join(f'{mk}{y}년 {q}분기{"(결산)" if k else ""} {v}원' for y, q, k, v in qs)
+                else:
+                    add = ''
+                if add:
+                    open(fp, 'w', encoding='utf-8').write(t + '\n\n' + add + '\n')
+                    log.append(f'배당결정 공시 넣음({tgt}: {len(miss)}건 빠짐)')
+    except Exception as e: print('   code_fix 배당결정 목록 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)
     try:

@@ -105,11 +105,11 @@ def main():
     #   거부했고 cover_meta.json이 없어 editgate.cover_check에 걸렸다. 중급 주제(12/17 tfbuild MID_TOPICS)는 모두 길어서 매번 같은 일이 난다
     if not num: num = P.cover_num(official)   # 12/17 dry: 제목에 숫자 없는 글은 숫자 줄이 비었다 → 그림 01과 같은 원문 계산 값
     cw = [re.sub(r'[,.?!·:]+$', '', x) for x in w[:2]]
-    rc, msg = P.cover(pkg, '/'.join([cw[0], cw[1] if len(cw) > 1 else cw[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
+    rc, msg = P.cover(pkg, '/'.join([cw[0], cw[1] if len(cw) > 1 else cw[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '', '' if item.get('dart') else P.cover_sub(official))
     if rc and '숫자 줄 가로 넘침' in msg and num:   # 12/17 dry: 제목 '환율 -9.4%, 두 지수 원화 손익은 어땠을까?' 전체가 숫자 줄로 가서 거부 → 숫자 낱말과 그 앞 낱말만
         tk = num.split(); i = next((k for k, x in enumerate(tk) if re.search(r'\d(?:%|원|달러|배)$', x)), next((k for k, x in enumerate(tk) if re.search(r'\d', x)), 0))   # 값 낱말('+2.6%')과 그 앞 이름
         num = re.sub(r'[,.?!]+$', '', ' '.join(tk[max(0, i - 1):i + 1]))
-        rc, msg = P.cover(pkg, '/'.join([cw[0], cw[1] if len(cw) > 1 else cw[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '')
+        rc, msg = P.cover(pkg, '/'.join([cw[0], cw[1] if len(cw) > 1 else cw[0]]), num, '금융감독원 DART 원문 그대로' if item.get('dart') else '', 'DART' if item.get('dart') else '', '' if item.get('dart') else P.cover_sub(official))
     print('   표지', rc, msg.strip().splitlines()[-1] if msg.strip() else '')
     if rc == 0: print('   표지 확인', P.cover_review(pkg))
     comps = P.competitors(a.topic, item['query'], related)

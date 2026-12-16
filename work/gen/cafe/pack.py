@@ -166,9 +166,18 @@ def images(pkg, official, name):
             _B.card(os.path.join(pkg, 'img', '01.png'), f'{y1}년 분배 {len(pays) or ""}번'.replace(' 번', ''), f'{sym} {y1}년 1주 분배금 합계', f'{v1:.4f}달러',
                     parts=[(f'{int(dd[5:7])}월', int(a * 10000), f'{a:g}달러') for dd, a in pays] if ok else (),
                     sub=f'{y0}년 {v0:.4f}달러 · {yp}년 {vp:.4f}달러', src=src, scene='coins_chart')
-            def _line(f, title, xs=None, ys=None, **k): return blogimg.line(f, title, xs, ys, **k)
-            _rec(_line, os.path.join(pkg, 'img', '02.png'), f'{sym} 해마다 1주 분배금 합계(달러)', xs=[str(y) for y, _, _ in full], ys=[v for _, _, v in full],
-                 marks=[(len(full) - 1, v1, f'{v1:.4f}달러', 'red'), (0, v0, f'{v0:.4f}달러', 'ink')], src=src)
+            # 12/17 dry: 02 해마다 합계 선 그래프가 경쟁 그림('월 30만 원 적립 → 세후 월 13.7만 원')보다 3번 중 2번 '못함 — 첫눈에 끌리는 힘이 덜함'.
+            #   해마다 값은 본문 목록(code_fix)에 있으니 02는 보유 수량 기준 값 카드(rm.us_dividend '100주 기준' 계산 줄 그대로)
+            h = next((x for x in official.docs if x['title'].startswith(f'{sym} 100주 기준')), None)
+            hm = h and re.search(rf'{y1}년 100주 분배금 합계 ([\d,.]+)달러', '\n'.join(h['snippets']))
+            h0 = h and re.search(rf'{y0}년 100주 분배금 합계 ([\d,.]+)달러', '\n'.join(h['snippets']))
+            if hm:
+                _B.card(os.path.join(pkg, 'img', '02.png'), '100주 보유 · 세금·환율 반영 전', f'{sym} 100주면 {y1}년 분배금', f'{hm[1]}달러',
+                        sub=f'1주 {v1:.4f}달러 × 100주' + (f' · {y0}년엔 {h0[1]}달러' if h0 else ''), src=src + ' · 파이어맵 계산', scene='wallet_coins')
+            else:
+                def _line(f, title, xs=None, ys=None, **k): return blogimg.line(f, title, xs, ys, **k)
+                _rec(_line, os.path.join(pkg, 'img', '02.png'), f'{sym} 해마다 1주 분배금 합계(달러)', xs=[str(y) for y, _, _ in full], ys=[v for _, _, v in full],
+                     marks=[(len(full) - 1, v1, f'{v1:.4f}달러', 'red'), (0, v0, f'{v0:.4f}달러', 'ink')], src=src)
             done = ['01.png', '02.png']
     elif s.get('last'):
         # 12/3 daily 시험(tf1203-1): 표 1장뿐이라 사진 2/3장(naverpost), 그 표는 경쟁 그림보다 '못함'(bench.md: "핵심 수치와 상승률이 크게") →
@@ -263,9 +272,19 @@ def cover_num(official):
     u = us_yearly(official)
     if u:
         sym, rows, _ = u; mx = max(n for _, n, _ in rows); full = [r for r in rows if r[1] == mx]
-        return f'{full[-1][0]}년 1주 {full[-1][2]:.4f}달러' if full else ''
+        return f'100주면 {full[-1][0]}년 {100 * full[-1][2]:,.2f}달러' if full else ''   # 12/17 dry: '1주 1.0570달러' 표지가 경쟁 표지(적립 → 받는 돈)보다 '못함'
     ys = [(n.replace(' 지수', ''), re.search(r'→ 마지막 값 ([+-][\d.]+%)', next((l for l in ls if l.startswith('1년 전')), ''))) for n, ls, _ in series_calcs(official)[:2]]
     return ' · '.join(f'{n} {y[1]}' for n, y in ys if y)
+
+
+def cover_sub(official):
+    """표지 보조 줄 — 그림 01 보조 줄과 같은 원문 계산 값(미국 분배금: 첫 해·작년 합계, 짝 비교: 기간 최고 대비)."""
+    u = us_yearly(official)
+    if u:
+        _, rows, _ = u; mx = max(n for _, n, _ in rows); full = [r for r in rows if r[1] == mx]
+        return f'1주 {full[-1][2]:.4f}달러 × 100주 · 세금 전' if full else ''
+    hs = [(n.replace(' 지수', ''), re.search(r'최고 대비 ([+-][\d.]+%)', next((l for l in ls if l.startswith('기간 최고')), ''))) for n, ls, _ in series_calcs(official)[:2]]
+    return ('고점 대비 ' + ' · '.join(f'{n} {h[1]}' for n, h in hs)) if hs and all(h for _, h in hs) else ''
 
 
 def last_decision(official):
@@ -281,7 +300,7 @@ def cover_icon(pkg, topic, num, sub, src):
     return r.returncode, (r.stdout + r.stderr)[-600:]
 
 
-def cover(pkg, topic, num, sub, src):
+def cover(pkg, topic, num, sub, src, extra=''):   # extra: 표지 보조 줄(cover_sub) — 12/17 dry: 주제어+숫자 한 줄 표지가 경쟁 표지(수치 여러 개)보다 '못함'
     # 12/3: 아이콘 표지가 경쟁 대표 그림보다 '못함'·최근 10장 옆 '구별 안 됨' → 사물 그림(없으면 아이콘 그대로)
     # 12/3 v6: 오른쪽 아래 400px 그림도 '못함 — 여백이 많아 시선이 덜 끌림' → 바탕색과 같은 색 그림(사물은 아래 45%)을 판 전체에 깐다
     sys.path.insert(0, WORK); import cafecover as CC
@@ -290,8 +309,9 @@ def cover(pkg, topic, num, sub, src):
     if not ill: return cover_icon(pkg, topic, num, sub, src)
     # 사물 그림이 크면 보조 줄 자리가 없다(주제어 96px 아래로 줄면 cafecover가 거부) → 보조 줄은 출처 줄로 옮긴다
     # 12/3 v6: 주제어 두 줄('삼성전자/배당금')은 글 칸이 좁아 113px → 한 줄 148px이 경쟁 비교 3/3 나음 → 한 줄부터, 거부되면 두 줄
-    for t in dict.fromkeys([topic.replace('/', ' '), topic]):
-        r = subprocess.run([PY, os.path.join(WORK, 'cafecover.py'), pkg, '--topic', t, '--num', num, '--sub', '', '--src', sub or src, '--photo', ill, '--bleed', '560', '--bg', bg],
+    # 12/17 dry: 숫자 줄 '나스닥100 +2.6% · S&P500 +1.1%'가 그림 표지 폭을 넘어(977px) 아이콘 표지로 떨어졌다 → ' · ' 앞 마디만 쓴 꼴도 해 본다
+    for t, n, x in [(t, n, x) for x in dict.fromkeys([extra, '']) for n in dict.fromkeys([num, num.split(' · ')[0]]) for t in dict.fromkeys([topic.replace('/', ' '), topic])]:   # 보조 줄 있는 꼴부터, 거부되면 없이
+        r = subprocess.run([PY, os.path.join(WORK, 'cafecover.py'), pkg, '--topic', t, '--num', n, '--sub', x, '--src', sub or src, '--photo', ill, '--bleed', '560', '--bg', bg],
                            capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
         if not r.returncode: break
     if r.returncode: return cover_icon(pkg, topic, num, sub, src)   # 그래도 거부하면 아이콘 표지로
@@ -366,10 +386,13 @@ def bench(d, pkg, comps, title, imgs):
         p = os.path.join(raw, f'cmp_{k}.png')
         if not (c.get('og_image') and side_by_side(os.path.join(pkg, 'img', f), c['og_image'], p)):
             ph.append(f'| img/{f} | {k % len(comps) + 1} | (경쟁 그림 못 받음) | 비교 안 함 |'); continue
-        j = llm('왼쪽은 우리 카페 글 그림, 오른쪽은 같은 주제 경쟁 글 대표 그림입니다. 정보 글 독자가 보기에 우리 그림이 오른쪽과 비교해 '
-                '"나음", "같음", "못함" 중 하나로 첫 줄에 쓰고, 둘째 줄에 이유를 한 줄로 쓰세요.', 'bench-photo', [p]).strip().split('\n')
-        v = next((x for x in ('나음', '같음', '못함') if x in j[0]), '못함')
-        ph.append(f"| img/{f} | {k % len(comps) + 1} | bench_raw/cmp_{k}.png | {v} — {(j[1] if len(j) > 1 else '').strip()[:80]} (Gemini 그림 비교) |")
+        # 12/17 dry: 같은 그림(tf1217-1 02.png)이 회차마다 '나음'·'못함'으로 갈렸다 — 표지 확인(cover_review)과 같은 방식으로 세 번 읽고 많은 쪽(Self-Consistency, Wang et al. 2022).
+        #   두 번 이상 나온 판정을 쓰고, 셋이 다 다르면 '못함'(기준을 늦추지 않는다)
+        js = [llm('왼쪽은 우리 카페 글 그림, 오른쪽은 같은 주제 경쟁 글 대표 그림입니다. 정보 글 독자가 보기에 우리 그림이 오른쪽과 비교해 '
+                  '"나음", "같음", "못함" 중 하나로 첫 줄에 쓰고, 둘째 줄에 이유를 한 줄로 쓰세요.', 'bench-photo', [p]).strip().split('\n') for _ in range(3)]
+        vs = [next((x for x in ('나음', '같음', '못함') if x in (j[0] if j else '')), '못함') for j in js]
+        v = next((x for x in ('못함', '나음', '같음') if vs.count(x) >= 2), '못함'); j = js[vs.index(v)] if v in vs else js[0]
+        ph.append(f"| img/{f} | {k % len(comps) + 1} | bench_raw/cmp_{k}.png | {v} — {(j[1] if len(j) > 1 else '').strip()[:80]} (Gemini 그림 비교 3번 중 {vs.count(v)}) |")
     open(os.path.join(d, 'bench.md'), 'w', encoding='utf-8').write('\n'.join([
         f'# 경쟁 글 (네이버 통합검색 1페이지 블로그, {TODAY} 확인 — 본문은 cache·bench_raw에만, 커밋 안 함)',
         '| # | 제목 | 주소 | 날짜 | 분량 |', '|---|---|---|---|---|', *rows, '',
@@ -1111,7 +1134,14 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             if len(ls) >= 3 and not re.search(r'\d', ls[0]) and all(x.startswith('- ') for x in ls[1:]) and V._nums(c) == V._nums(s): rows = ls; break
         # 12/17 dry(pair1217-VrAdu8): 쉼표로 자르는 대체 꼴이 '- 2026년 12월 15일 기준, S&P500은' / '- 2026년 10월 6일 고점보다 11.8% 낮았습니다.'처럼
         #   문장을 동강 냈다(뜻이 깨진 목록) → LLM이 숫자를 그대로 지킨 목록을 못 주면 문장을 그대로 두고 다음으로(readcheck가 숫자 많은 문장을 따로 본다)
-        if not rows: tried.add(s); log.append('숫자 많은 문장 그대로 둠(목록 못 만듦): ' + s[:40]); continue
+        if not rows:   # 'A는 (날짜) X에서 (날짜) Y로 …' 꼴은 '에서'에서 두 문장으로(숫자는 그대로, 말끝만 '이었습니다.') — 12/17 dry readcheck 숫자과다 7개
+            m = re.match(r'(.+?\d[\d,.]*[%원달러배p]*)에서 (.+)$', s)
+            if m and len(UNIT.findall(m[1])) < 5 and len(UNIT.findall(m[2])) < 5 and V._nums(m[1] + ' ' + m[2]) == V._nums(s):
+                rows = [m[1] + ('였습니다.' if re.search(r'[%]$', m[1]) else '이었습니다.'), m[2]]
+                L = D[di]['lines']; row = L[li]
+                if isinstance(row, list): row[si:si + 1] = rows
+                _save(pkg, D); log.append('숫자 많은 문장 두 문장으로(에서): ' + s[:40]); continue
+            tried.add(s); log.append('숫자 많은 문장 그대로 둠(목록 못 만듦): ' + s[:40]); continue
         L = D[di]['lines']; row = L[li]
         L[li:li + 1] = [x for x in ([row[:si]] if any(row[:si]) else []) + rows + ([row[si + 1:]] if any(row[si + 1:]) else [])]
         _save(pkg, D); log.append('숫자 많은 문장 목록으로: ' + s[:40])
@@ -1357,6 +1387,33 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
     for step in (lambda: buy_rule(pkg, medium, official, log), lambda: keep_backed(pkg, official, medium, log, bases)):   # 12/4 순돌이 결함 두 가지
         try: step()
         except Exception as e: print('   code_fix 12/4 단계 예외:', repr(e)[:160])
+    # 12/17 dry(tf1217-1 'SCHD 분배금 10년 추이'): 본문이 2017·2024~2026년만 적어 checklist '연도별 분배금 추이를 빠짐없이 보여 주는가'에 세 번 걸렸다.
+    #   그림 02(해마다 합계 선)의 값은 그림에만 있다 → 본문에 없는 해가 있으면 첫 절 끝에 해마다 합계 목록(원문 계산 문서 값 그대로, 지급 횟수가 다 찬 해만)
+    try:
+        u = official is not None and us_yearly(official)
+        if u:
+            _, rows, _ = u; mx = max(n for _, n, _ in rows); full = [r for r in rows if r[1] == mx]
+            body = EL.load(pkg)['body']
+            if len(full) >= 3 and any(f'{v:.4f}달러' not in body for _, _, v in full):
+                parts = [l.strip() for l in open(os.path.join(pkg, 'order.txt'), encoding='utf-8').read().splitlines() if re.match(r'^[bc]\d\d\.txt$', l.strip())]
+                if len(parts) >= 3:
+                    fp = os.path.join(pkg, parts[1]); t = open(fp, encoding='utf-8').read().rstrip('\n')
+                    mk = '· ' if medium == 'blog' else '- '
+                    rows_t = [f'{mk}{y}년 {v:.4f}달러' for y, _, v in full]
+                    open(fp, 'w', encoding='utf-8').write(t + '\n\n' + f'해마다 1주 분배금 합계({mx}번 모두 받은 해)' + '\n' + '\n'.join(rows_t) + '\n')
+                    log.append(f'해마다 합계 목록 넣음({parts[1]}: {full[0][0]}~{full[-1][0]}년)')
+    except Exception as e: print('   code_fix 해마다 합계 예외:', repr(e)[:160])
+    # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
+    #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)
+    try:
+        odf = os.path.join(pkg, 'order.txt'); order = open(odf, encoding='utf-8').read().splitlines()
+        parts = [l.strip() for l in order if re.match(r'^[bc]\d\d\.txt$', l.strip())]
+        for f in parts[1:-1]:
+            fp = os.path.join(pkg, f); t = open(fp, encoding='utf-8').read() if os.path.exists(fp) else ''
+            if t.strip() and not [l for l in t.splitlines() if l.strip() and not l.lstrip().startswith('#')]:
+                order = [l for l in order if l.strip() != f]; os.remove(fp); log.append(f'소제목만 남은 절 뺌({f}: {t.strip()[:30]})')
+        open(odf, 'w', encoding='utf-8').write('\n'.join(order) + '\n')
+    except Exception as e: print('   code_fix 빈 절 예외:', repr(e)[:160])
     try:   # 12/3 블로그 v30: 회차마다 무엇을 고쳤는지 남지 않아 첫 문장이 어디서 빠졌는지 못 찾았다 — raw/code_fix_<매체>.log에 쌓는다
         with open(os.path.join(os.path.dirname(os.path.abspath(pkg)), 'raw', f'code_fix_{medium}.log'), 'a', encoding='utf-8') as fh:
             fh.write(datetime.datetime.now().strftime('%H:%M:%S') + ' ' + str(len(log)) + '\n' + ''.join(f'  {x}\n' for x in log))

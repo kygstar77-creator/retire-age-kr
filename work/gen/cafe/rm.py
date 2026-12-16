@@ -270,6 +270,13 @@ class OfficialRM:
         for d, a in rows: by.setdefault(int(d[:4]), []).append(a)
         lines = [f'{symbol} 해마다 1주 분배금 합계(배당락일 기준, 파이어맵 계산):'] + [f'{y}년 {len(v)}번 합계 {sum(v):.4f}달러' for y, v in sorted(by.items())]
         self.add(url, f'{symbol} 해마다 분배금 합계(파이어맵 계산)', lines, kind='계산')
+        # 12/17 dry(tf1217-1): 경쟁 그림('월 30만 원 적립 → 세후 월 13.7만 원')에 1주 값 그림이 '못함 — 독자에게 돌아올 금액이 안 보임' →
+        #   보유 수량 기준 값(100주 × 1주 합계, 세금·환율은 넣지 않음 — 원문에 없는 가정은 짓지 않는다). 지급 횟수가 다 찬 해의 처음·마지막만
+        mx = max(len(v) for v in by.values()); full = [y for y, v in sorted(by.items()) if len(v) == mx]
+        if len(full) >= 2:
+            self.add(url, f'{symbol} 100주 기준 해마다 분배금(파이어맵 계산)',
+                     [f'{symbol} 100주 기준 해마다 분배금(배당락일 기준, 세금·환율 반영 전, 파이어맵 계산):'] +
+                     [f'{y}년 100주 분배금 합계 {100 * sum(by[y]):,.2f}달러 · 1주 {sum(by[y]):.4f}달러 × 100주' for y in (full[0], full[-1])], kind='계산')
         self.series = {y: (round(sum(v), 4),) for y, v in by.items()}
         return by
 

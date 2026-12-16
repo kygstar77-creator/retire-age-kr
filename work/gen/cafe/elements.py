@@ -175,7 +175,9 @@ E = [
          code='elements.py:filler · storm_ko.ADD_MID', auto='자동', copied='문장 첫머리 "음,·어,·아,·흠…" · "뭐랄까·있잖아요·ㅎㅎ·ㅋㅋ·(웃음)" 정규식', sig='checklist 지적 → Self-Refine'),
     dict(k='source_clutter', el='본문에 출처·방법 말 없음 · 출처는 끝 한 줄', m='bc', src=['사장님 12/17 "쓸데없는 출처 같은 걸 넣어서 지저분하게 쓰지 마"', 'work/research/helio1203/pkg c00·c01·c06(실제 예)'],
          code='elements.py:source_clutter · pack.footer · pack.code_fix ⑧ · storm_ko.ADD_CLEAN', auto='자동',
-         copied='본문(끝 메타 제외)의 "출처·자료:·자료는·내려받·http·※"(계획된 링크 한 줄 제외) · 끝 메타 2줄 초과 · 끝 줄 "기준일 … · 출처 …" 꼴', sig='checklist 지적 → Self-Refine'),
+         copied='본문(끝 메타 제외)의 "출처·자료:·자료는·내려받·http·※"(계획된 링크 한 줄 제외) · 끝 메타 2줄 초과 · 끝 줄 "기준일 … · 출처 …" 꼴', sig='checklist 지적 → Self-Refine',
+         # 12/17 dry: WritingBench 기준이 '원화 계산 방식과 근사 여부를 설명했는가'·'관측 기간과 기준일을 밝혔는가'를 만들어 사장님 규칙(본문에 방법·용어 설명 금지)과 거꾸로 막았다 → 질의에 규칙을 넣는다
+         req='본문에는 숫자와 그 해석만 씁니다. 자료를 어디서·어떻게 받았는지, 계산 방식, 용어 뜻, 뺀 것은 쓰지 않습니다. 결론을 바꿀 수 있는 한계만 한 문장으로 씁니다. 기준일과 출처는 글 끝 "기준일 … · 출처 …" 한 줄로만 밝힙니다.'),
 ]
 REQ = {x['k']: x['req'] for x in E if x.get('req')}
 

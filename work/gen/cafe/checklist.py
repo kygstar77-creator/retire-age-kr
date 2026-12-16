@@ -169,7 +169,9 @@ SRC_ORG = re.compile(r'DART|금융감독원|한국거래소|KRX|국세청|국가
 SRC_VAGUE = re.compile(r'언론|보도|기사|커뮤니티|블로그|카더라|일부 자료')
 def sourced(x, body):
     if not SRC_Q.search(x.get('q', '')): return False
-    ls = [l.strip().lstrip('-· ').strip() for l in body.splitlines() if re.match(r'\s*[-·]?\s*출처', l)]
+    # 12/17 사장님 규칙: 출처는 끝 '기준일 … · 출처 …' 한 줄(elements.FOOT_L) — 그 줄의 '출처' 뒤도 출처 줄로 본다
+    ls = [l.strip().lstrip('-· ').strip() for l in body.splitlines() if re.match(r'\s*[-·]?\s*출처', l)] + \
+         [l.split(' · 출처 ', 1)[1] for l in body.splitlines() if EL.FOOT_L.match(l.strip())]
     return any(SRC_DOC.search(l) and SRC_ORG.search(l) and not SRC_VAGUE.search(l) for l in ls)
 
 

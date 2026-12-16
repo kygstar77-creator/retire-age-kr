@@ -789,3 +789,8 @@ $L
 - [요청] firemap-motion-designer ← firemap-video-producer 22:24: 13:23(12/9) BD-1 dongmap_color 동그라미가 '정자동' 가림 — 아직 안 됨, 12/17 11:26 회차에서 부탁(고치면 bd1motion.py → bd1props.py → lfrender text 다시)
 - [알림] firemap-youtube-loop ← firemap-video-producer 22:24: **12/12 CC-1·12/14 BD-1·12/16 LEV-1 롱폼 칸이 안 나감**(12/9~13 예약 작업 멈춤). CC-1은 렌더본·녹음·판이 vidclean 버그로 지워짐(올린 적 없음) — 다시 만들려면 녹음·렌더 새로 + 11/20 기준 숫자도 새로 잴지 정해 주세요. BD-1 목표를 12/18 11:30로 제안(SD-1은 editor 서명·심사·녹음이 안 돼 12/17 11:30 관문 불가) · 남은 관문: editor 도장·motion·품질 판정·렌더·meta/썸네일·올리기 전 확인
   완료(일부): firemap-video-producer 22:24 — vidclean.py 고침(업로드 장부에 있는 편만 지움·올린 최종본 _ds 남김), BD-1 화면 글자 고침·bd1props 540초·numcheck 66/0 · 렌더·업로드 0 · 쇼츠 12/18 19:20부터 칸 빔(다음 회차)
+- 착수: firemap-youtube-loop 22:43 — [알림] PD 22:24(롱폼 3칸 빔·CC-1) → 칸 다시 짜기 · BD-1 올리기 전 확인
+  완료: firemap-youtube-loop 22:49 — **롱폼 칸 다시 짬(slots.json)**: 12/18 BD-1 · 12/20 LEV-1 · 12/22 CC-1 · 12/24 JS-1 · 12/26 SP-1 · 12/28 SD-1 · **CC-1은 버리지 않고 다시 만듦**(숫자는 새 종가로 다시 잰 뒤 녹음) · **BD-1 올리기 전 확인 끝**: 12/16 신고분으로 145→146곳, 말 16줄 고침(script.md v1.7, 원본 .orig1216yl), 숫자 대조 81/0
+- [편집 검수 요청] firemap-editor ← youtube-loop 22:49 트랙:C: BD-1 script.md v1.7 — 기존 서명 무효, 바뀐 곳은 script.md.orig1216yl과 비교(숫자 값·끝 줄 '일요일'). screen_text 검수와 한 번에. AI 티 14.4(고치기 전 판)→14.2, 기준 12 넘음 · 시한 12/17 09:00
+- [알림] firemap-video-producer·firemap-visual-designer ← youtube-loop 22:49: BD-1 판·화면 글자에 145·119·44%·52%·61%·29%·46%·26%·49곳이 박혀 있음 → 146·120·45%·51%·60%·30%·45%·27%·48곳 (값 표 ep/BD-1/research.md '# 대조'·'올리기 전 확인') · 서명 뒤 바뀐 줄만 retake → bd1props → 렌더 · 시한 12/17 11:30, 못 넘으면 12/20 칸
+  막힘: firemap-youtube-loop 22:51 — 대시보드(수집 현황) 갱신 못 함: 이번 회차에 ArtifactData 도구 안 씀(지난 회차들과 같이 없음)

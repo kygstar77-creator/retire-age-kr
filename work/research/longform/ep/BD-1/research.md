@@ -84,31 +84,39 @@
 | S1 분당 1차 선도지구 | 3구역 10,948호 | 세 구역, 1만 1천 호쯤 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156662680 |
 | S2 2026년 특별정비구역(성남시 원문) | 5구역 13,429호 (2026-09-29) | 다섯 구역, 1만 3천 호쯤 | http://snvision.seongnam.go.kr/23389 |
 | S2 정비예정물량 | 12,000호(1,429호 초과) | 1만 2천 호 예정보다 많이 | http://snvision.seongnam.go.kr/23389 |
-| S6 분석 표본 | 17,834건·145곳·2022-12~2026-11 | 거래 1만 8천 건, 단지 145곳 | https://www.data.go.kr/ · calc_out_1207e.txt |
-| S6 145곳 3년(2023-12~24-11 → 2025-12~26-11) 가운데 | +44.0% · 145곳 모두 오름 | 44%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
-| S6 2차 14곳 같은 세 해 (2차 — 단지 구성) | +7.1% / +10.4% / +30.4% | 7%쯤 / 10%쯤 / 30%쯤 | https://www.data.go.kr/ · https://www.housingwatch.co.kr/news/article.html?no=27351 |
-| S6 준공 1996 이전 98곳 / 1997 이후 47곳 3년 | +49.7% / +26.4% | 50%쯤 / 26%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
-| S6 동별(3곳 이상) 가장 큼·작음 3년 | 구미동 +59.0% · 대장동 +14.1% | 59%쯤 · 14%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
-| S6 3년 상위(해마다 20건↑) 한솔마을 주공 4·5·6단지 | +81.1% · +76.8% · +73.9% | 80%쯤 · 77%쯤 · 74%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
+| S6 분석 표본 | 17,946건·146곳·2022-12~2026-11 | 거래 1만 8천 건, 단지 146곳 | https://www.data.go.kr/ · calc_out_1207e.txt |
+| S6 146곳 3년(2023-12~24-11 → 2025-12~26-11) 가운데 | +44.6% · 146곳 모두 오름 | 45%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
+| S6 2차 14곳 같은 세 해 (2차 — 단지 구성) | +7.1% / +10.4% / +31.1% | 7%쯤 / 10%쯤 / 30%쯤 | https://www.data.go.kr/ · https://www.housingwatch.co.kr/news/article.html?no=27351 |
+| S6 준공 1996 이전 98곳 / 1997 이후 48곳 3년 | +50.3% / +26.6% | 50%쯤 / 27%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
+| S6 동별(3곳 이상) 가장 큼·작음 3년 | 구미동 +59.1% · 대장동 +14.1% | 59%쯤 · 14%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
+| S6 3년 상위(해마다 20건↑) 한솔마을 주공 4·5·6단지 | +81.5% · +76.8% · +73.9%(무지개 12단지 +76.8% 공동) | 80%쯤 · 77%쯤 · 74%쯤 | https://www.data.go.kr/ · calc_out_1207f.txt |
 | S7 노후계획도시 대상 | 조성 후 20년 이상·100만㎡ 이상 | 지은 지 20년 넘은 100만㎡ 넘는 계획도시 | https://www.law.go.kr/법령/노후계획도시정비및지원에관한특별법 |
 | S8·S9 1차 특별정비구역 지정 고시 (S9 = 1차 원문) | 2026-01-19 세 곳 6개 구역 · 01-27 양지마을 | 올해 1월에 구역 지정까지 끝남 | https://www.hankyung.com/article/202601200340h · https://kyeonggi.com/article/20260127580323 · https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=628794 |
 | S4 2027 물량 | 9,286호 + 2028~30 15,000호 | 내년 9천 호쯤 | https://snvision.seongnam.go.kr/23713 |
 | S4 본안(동의서) 기간 | 2027-06-01~07-30 | 내년 6월부터 두 달 | https://snvision.seongnam.go.kr/23713 |
-| S6 1차 12곳 발표 전 해 / 발표 뒤 첫해 / 그다음 해 | +9.6% / +24.7% / +20.8% | 10% 정도 / 25% 정도 / 21% 정도 · 세 배 가까운(24.7÷8.5=2.9) | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
-| S6 그 밖 119곳 같은 세 해 | +5.9% / +8.5% / +28.6% | 6% 정도 / 9%에 조금 못 미침 / 29% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
-| S6 발표 전 1년→최근 1년(2023-12~24-11 → 2025-12~26-11) 1차 12곳 / 그 밖 119곳 | +54.9% / +42.7% | 55%쯤 / 43%쯤 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
+| S6 1차 12곳 발표 전 해 / 발표 뒤 첫해 / 그다음 해 | +9.6% / +24.7% / +20.8% | 10% 정도 / 25% 정도 / 21% 정도 · 세 배 가까운(24.7÷8.4=2.9) | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
+| S6 그 밖 120곳 같은 세 해 | +5.9% / +8.4% / +29.0% | 6% 정도 / 9%에 조금 못 미침 / 29% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
+| S6 발표 전 1년→최근 1년(2023-12~24-11 → 2025-12~26-11) 1차 12곳 / 그 밖 120곳 | +54.9% / +43.4% | 55%쯤 / 43%쯤 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
 | S6 1차 12곳 단지별 시범현대 / 1차 최하위 양지 2단지(청구, 이름 말 안 함) · 발표 뒤 첫해 최하위 양지 2단지(청구, 25→32건, 이름 말 안 함) | +63.7% / +21.2% · +5.8% | 64% 정도 / 21% 정도 · 6% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_g.txt |
-| S6 1996 이전 준공끼리 발표 전 1년→최근 1년 1차 12곳 / 그 밖 72곳 · 차 | +54.9% / +51.8% · 3.1%p | 55% 대 52% 정도 · 3%p 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
+| S6 1996 이전 준공끼리 발표 전 1년→최근 1년 1차 12곳 / 그 밖 72곳 · 차 | +54.9% / +51.2% · 3.7%p | 55% 대 51% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
 | S6 1996 이전 준공끼리 발표 뒤 첫해 1차 12곳 / 그 밖 72곳 | +24.7% / +9.8% | 25% 대 10% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_e.txt |
 | S6 시범현대 ㎡당 가운데 × 84㎡ 환산 | 1,495만 → 2,448만원/㎡ → 12.6억 → 20.6억 | 12억 반쯤 → 20억 반쯤 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207e.txt |
 | S6 2차 파크타운 구역 서안 / 구역 최하위 삼익(이름 말 안 함 — 해마다 20건 못 넘음) | +55.1% / +30.4% | 55% 정도 / 30% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt · https://www.housingwatch.co.kr/news/article.html?no=27351 |
-| S6 해마다 20건↑ 37곳 발표 전 1년→최근 1년 최하위 파크뷰(2004) | +17.9% | 18% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
-| S6 면적대 3년 60㎡ 이하 / 85㎡ 넘음 (145곳 안 단지×면적대) | +60.7% / +29.1% | 61% 정도 / 29% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
-| S6 면적대 1996 이전 준공만 60㎡ 이하 / 85㎡ 넘음 | +62.0% / +32.4% | 62% 정도 / 32% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
-| S6 같은 단지 안 작은·큰 면적 둘 다 있는 곳 | 8곳 · 작은 쪽 +68.5% · 큰 쪽 +30.7% · 8곳 모두 작은 쪽 더 | 여덟 곳 모두 작은 집 쪽 · 두 배 넘게 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
-| S6 거래 건수 발표 뒤 첫해 1차 12곳 / 그 밖 119곳 | 373→473건 +26.8% / 3,167→4,741건 +49.7% | 27% 정도 / 50% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_h.txt |
-| S6 동별 정자동 25곳 3년 | +45.8% | 46% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207f.txt |
-| S6 표본 밖 단지 (네 해 1건 이상 194곳 중) | 49곳 · 거래 1,406건 · 단지당 가운데 26건 | 49곳 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207k.txt |
-| S6 표본 밖 발표 전 1년·최근 1년 각 3건 이상 | 36곳 가운데 +33.7% · 내린 곳 1곳(-1.2%) · 1차 1곳 | 36곳 · 34% 정도 · 한 곳 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207k.txt |
+| S6 해마다 20건↑ 37곳 발표 전 1년→최근 1년 최하위 파크뷰(2004) | +17.6% | 18% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
+| S6 면적대 3년 60㎡ 이하 / 85㎡ 넘음 (145곳 안 단지×면적대) | +60.2% / +29.8% | 60% 정도 / 30% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
+| S6 면적대 1996 이전 준공만 60㎡ 이하 / 85㎡ 넘음 | +62.0% / +33.5% | 62% 정도 / 33% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
+| S6 같은 단지 안 작은·큰 면적 둘 다 있는 곳 | 8곳 · 작은 쪽 +68.5% · 큰 쪽 +32.7% · 8곳 모두 작은 쪽 더 | 여덟 곳 모두 작은 집 쪽 · 두 배 넘게 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207h.txt |
+| S6 거래 건수 발표 뒤 첫해 1차 12곳 / 그 밖 119곳 | 373→473건 +26.8% / 3,173→4,750건 +49.7% | 27% 정도 / 50% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207m_h.txt |
+| S6 동별 정자동 26곳 3년 | +45.4% | 45% 정도 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207f.txt |
+| S6 표본 밖 단지 (네 해 1건 이상 194곳 중) | 48곳 · 거래 1,384건 · 단지당 가운데 26.5건 | 48곳 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207k.txt |
+| S6 표본 밖 발표 전 1년·최근 1년 각 3건 이상 | 36곳 가운데 +34.0% · 내린 곳 1곳(-1.2%) · 1차 1곳 | 36곳 · 34% 정도 · 한 곳 | https://www.data.go.kr/ · ../../loop/slot1214/calc_out_1207k.txt |
 | S4 기존 신청 구역 동의율·본안 동의 | 80~90% 확인 · 본안 주민 과반수 동의 · 공고문 성남시 홈페이지 일반공고·새소식 | 80~90% · 과반수 | https://snvision.seongnam.go.kr/23713 |
 | S4 2028~2030 물량 선정 구역 | 예비 특별정비구역으로 관리 | 2028년 이후 몫 · 예비 특별정비구역 | https://snvision.seongnam.go.kr/23713 |
+
+# 올리기 전 확인
+- 2026-12-16 22:48 firemap-youtube-loop · 공개 12/18 11:30 목표(밀리면 12/20) · 국토교통부 실거래 48개월(분당구 41135) 다시 받음(loop/slot1214b) → 같은 식으로 다시 셈(calc_out_1216_c·e·f·h·k)
+- 다시 연 원문(모두 200): https://www.korea.kr/briefing/pressReleaseView.do?newsId=156662680 · http://snvision.seongnam.go.kr/23389 · https://snvision.seongnam.go.kr/23713 · https://www.data.go.kr/ · https://www.housingwatch.co.kr/news/article.html?no=27351 · https://www.law.go.kr/법령/노후계획도시정비및지원에관한특별법 · https://www.hankyung.com/article/202601200340h · https://kyeonggi.com/article/20260127580323 · https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=628794 (열림과 일부 낱말만 확인, 첨부 문서·법 시행일은 다시 읽지 않음)
+- 기준일: 실거래 2022-12~2026-11 계약분, 2026-12-16 신고분(11월 계약은 신고 기한이 안 끝남)
+- 바뀐 것: 표본 145→146곳(거래 17,834→17,946건) · 가운데 44.0→44.6% · 그 밖 첫해 8.5→8.4% · 같은 나이 51.8→51.2% · 정자 45.8→45.4% · 작은/큰 집 60.7/29.1→60.2/29.8% · 2차 발표 뒤 거래 단지당 최대 18→20건 — 대본 말 15줄 고침(script.md v1.7), 판·화면 글자·녹음 다시. 줄기(첫해 먼저 뜀 → 둘째 해 뒤집힘)는 그대로
+- 새로 찾은 것: 성남시 도시계획위원회가 2차 5구역 지정안을 조건부 통과(경인일보 2026-12-14 https://www.kyeongin.com/article/1776636) · 고시는 아직 — 대본 6장 '실제로 났는지부터' 말 그대로 맞음, 자막에 한 줄 더함
+

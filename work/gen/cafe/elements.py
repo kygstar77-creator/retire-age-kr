@@ -15,6 +15,7 @@ HC = 'https://help.naver.com/service/5622/contents/'
 HS = 'https://help.naver.com/service/5626/contents/'
 SA = 'https://searchadvisor.naver.com/guide/'
 NB = 'github.com/0x8905/naver-blog-automation nblog/gate.py(MIT)'
+MID = 'research/longform/loop/RULES.md 5-1 원론 금지·중급 이상만(사장님 2026-12-17, 카페도 같은 기준)'
 
 # ───────── 요소표 ─────────
 # m: b=블로그 c=카페 bc=둘 다 · auto: 자동 / 자동(기존) / 수동 / 해당 없음 / 사장님 결정
@@ -151,6 +152,27 @@ E = [
          code='daily.py:main(만들기·대기) · daily.py:slot_main(--slot 칸 발행·빈칸 메우기)', auto='자동', copied='topicfind argv를 run.py에 그대로, 칸 시각은 옛 firemap-write(-b) 지시문에서 옮긴 SLOTS, 발행은 naverpost.py 관문 그대로(강제 인자 없음), 메우기는 work/watchdog.py 순서', sig='시간 예산 = 지난 기록의 한 편 최대 소요'),
     dict(k='blog_views', el='블로그 글별 조회수·검색 유입', m='b', src=['기억 "조회수·유입경로는 공개 안 됨"'], code='—', auto='수동',
          copied='글별 조회·유입은 로그인한 통계 화면에만 있다(공개 API 없음), 로그인 금지', sig='—'),
+    # ── 12/17 사장님 "카페 글도 이 기준으로 바꿔" = research/longform/loop/RULES.md 5-1 '원론 금지·중급 이상만' ①~⑧ (근거 reports/시장 수요 주제 조사.md 3-1·6·9절) ──
+    dict(k='term_def', el='용어 설명·정의 문장 금지', m='bc', src=[MID, '시장 수요 주제 조사.md 3-1(용어 질문 1,442개 중 18개)·6절(깊은 분석 7편 중 5편 용어 설명 없음)'],
+         code='elements.py:term_def · storm_ko.ADD_MID', auto='자동', copied='"~이란 ~을 말합니다"·"~란 무엇"·"~라는 뜻입니다"·"줄임말" 꼴 정규식', sig='checklist 지적 → Self-Refine',
+         ),
+    dict(k='lead_number', el='첫 문단에 결과 숫자', m='bc', src=[MID + ' ⑤', '시장 수요 주제 조사.md 6절 "30초 안에 결과 숫자"'],
+         code='elements.py:lead_number · storm_ko.ADD_MID', auto='자동', copied='첫 문단(meta_lead와 같은 문단)에서 날짜·시점 숫자(해·월·일·분기)를 뺀 뒤 숫자가 남는지',
+         sig='checklist 지적 → Self-Refine'),
+    dict(k='basis_date', el='기준일·가정 밝히기', m='bc', src=[MID + ' ⑤', '시장 수요 주제 조사.md 9절 "기준일과 가정을 말로 밝힌다"'],
+         code='elements.py:basis_date · pack.write_pkg 기준일 줄 · storm_ko.ADD_MID', auto='자동', copied='"기준일" 말과 날짜(YYYY-MM-DD·YYYY년 M월)가 한 줄에 있는지',
+         sig='checklist 지적 → Self-Refine'),
+    dict(k='counter', el='결론에 불리한 반례 1개 + 조건부 결론', m='bc', src=[MID + ' ⑤·⑥', '시장 수요 주제 조사.md 9절 "반례"·"단정 뒤에는 조건"'],
+         code='storm_ko.ADD_MID(지시문만)', auto='지시', copied='생성 지시문 줄 — 관문 아님', sig='—'),
+    # ↑ 12/17 dry(pair1217-YnsLem): 이 넷을 WritingBench 질의 요구 줄(req)로도 넣었더니 LLM 점검이 '반례'·'첫 문단 기준일·가정'을 아니오로 답했다.
+    #   지시 '새 관문이 다 막으면 적용 말고 보고' → 질의 요구 줄은 빼고, 보정(지난 글 625개·오늘 글)에서 오탐 없던 코드 검사(term_def·lead_number·basis_date·legal_ad·filler)만 관문에 둔다.
+    dict(k='legal_ad', el='투자 권유·현재 매물 광고 문구', m='bc',
+         src=[MID + ' ⑦·⑧ 법 경계', '공인중개사법 제18조의2③(개업공인중개사 아닌 자의 중개대상물 표시·광고 금지) — 서울시 news.seoul.go.kr/safe/archives/518733',
+              '금융위 2021 보도자료 fsc.go.kr/po010105/75847'],
+         code='elements.py:legal_ad', auto='자동', copied='"꼭 사세요"·"매수 추천"·"목표가 숫자"·"수익 보장" 꼴(바로 뒤 부정 "않/아니/없"은 뺌) + 호가·현재 매물의 가격·조건 문장(실거래는 뺌)',
+         sig='checklist 지적 → Self-Refine'),
+    dict(k='filler', el='사람인 척하는 추임새·더듬기', m='bc', src=[MID + ' ⑤ (사장님 "똑똑하게 말해야지")', '시장 수요 주제 조사.md 9절 "추임새나 더듬는 말은 없다"'],
+         code='elements.py:filler · storm_ko.ADD_MID', auto='자동', copied='문장 첫머리 "음,·어,·아,·흠…" · "뭐랄까·있잖아요·ㅎㅎ·ㅋㅋ·(웃음)" 정규식', sig='checklist 지적 → Self-Refine'),
 ]
 REQ = {x['k']: x['req'] for x in E if x.get('req')}
 
@@ -564,12 +586,67 @@ PII = [(re.compile(r'\b0\d{1,2}-\d{3,4}-\d{4}\b'), '전화번호'), (re.compile(
 def pii(P): return [f'{n} 꼴: {m.group(0)}' for r, n in PII for m in r.finditer(P['body'])]
 
 
+# ───────── 12/17 사장님 '원론 금지·중급 이상만'(RULES.md 5-1) — 카페·블로그도 같은 기준, 지시문 말고 코드로 ─────────
+def _sents(P):
+    """출처·고지 줄을 뺀 문장들(마침표·줄바꿈으로 나눔)."""
+    return [s.strip() for l in text_lines(P['body']) for s in re.split(r'(?<=[.!?])\s+', l) if s.strip()]
+
+
+# 정의 문장: '배당락이란 … 날을 말합니다' · 'ISA란 무엇일까' · '~의 줄임말입니다'
+#   ('~라는 뜻이에요'는 '연간 확정액이 아니라는 뜻'처럼 숫자 해석에도 쓰여 넣지 않았다)
+TERM_DEF = re.compile(r'[가-힣A-Za-z0-9)]\s?(?:이)?란\s[^.!?\n]{0,80}?(?:말합니다|말해요|말한다|뜻합니다|뜻해요|뜻한다|의미합니다|의미해요|의미한다|'
+                      r'가리킵니다|가리켜요|가리킨다|일컫|이라고\s?(?:합니다|해요|한다|부릅니다|불러요))'
+                      r'|[가-힣A-Za-z0-9)]\s?(?:이)?란\s?(?:무엇|뭘까|뭔가요|뭐예요|뭐죠|어떤\s?(?:것|뜻))'
+                      r'|줄임말(?:입니다|이에요|예요|이다|로)')
+def term_def(P):
+    return [f'용어 정의 문장(원론 금지) — 지우고 결과 숫자로: {s[:80]}' for s in _sents(P) if TERM_DEF.search(s)]
+
+
+# 날짜·시점 숫자(2026년·2026-09·202609·11월·27일·3분기)는 결과 숫자로 안 센다 — 지운 뒤 숫자가 남아야 한다(지수 101.60·39개·4,601원 모두 남음)
+DATEISH = re.compile(r'(?:19|20)\d{2}\s?(?:년|[-./]\s?\d{1,2}(?:\s?[-./]\s?\d{1,2})?)|(?<!\d)(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?!\d)|\d{1,2}\s?(?:월|일|분기|시)(?![가-힣])|\d{1,2}\s?(?:월|분기)')
+def lead_paragraph(P):
+    first = next((t for _, t in P['parts']), '')
+    return next((p for p in re.split(r'\n\s*\n', first) if p.strip() and not p.strip().startswith(('#', '■'))), '')
+def lead_number(P):
+    para = lead_paragraph(P)
+    return [] if re.search(r'\d', DATEISH.sub(' ', para)) else [f'첫 문단에 결과 숫자 없음(날짜만 있거나 숫자 없음) — 첫 문장에 핵심 값부터: {para.strip()[:80]}']
+
+
+BASIS = re.compile(r'기준일[^\n]{0,80}?(?:\d{4}\s?[-.년]\s?\d{1,2})|(?:\d{4}\s?[-.년]\s?\d{1,2}[^\n]{0,60}?기준)')
+def basis_date(P):
+    return [] if BASIS.search(P['body']) else ['기준일 표기 없음 — "기준일: YYYY-MM-DD"처럼 숫자의 기준 날짜를 밝힌다']
+
+
+NEG_AFTER = re.compile(r'^[^.!?\n]{0,12}?(?:않|아니|없|못|금지|말아|마세요)')
+LEGAL = re.compile(r'꼭\s?사(?:세요|야\s?(?:합니다|해요|한다)|라|십시오)|무조건\s?(?:사|매수|잡으)|매수\s?(?:를\s?)?추천|추천\s?(?:종목|매수)|사야\s?할\s?(?:종목|주식|아파트|단지)'
+                   r'|목표\s?주가|목표가(?:는|를|로|은)?\s?[\d,]+|수익\s?(?:을|이)?\s?보장|지금\s?(?:당장\s?)?(?:사세요|사야|매수하세요|잡으세요)')
+PRICE = re.compile(r'\d[\d,.]*\s?(?:억|천만|만\s?원|원)')
+LISTING_NOW = re.compile(r'(?:현재|지금|최근)\s?(?:나와|올라|등록|게시)|급매로\s?나온|매물\s?(?:문의|연락)|연락\s?주세요|중개\s?(?:문의|해\s?드)')
+DONE_DEAL = re.compile(r'실거래|거래된|거래됐|거래되었|계약된|신고된|거래\s?금액|거래가')
+def legal_ad(P):
+    """투자 권유·현재 매물 광고. ① 권유 문구(바로 뒤 12자 안에 '않·아니·없' 같은 부정이 오면 면책 문장이라 뺀다)
+    ② 공인중개사법 제18조의2③: 호가 + 가격, 또는 매물 + (가격·지금 나와 있음·문의) — 이미 거래된 실거래 문장은 뺀다."""
+    out = []
+    for s in _sents(P):
+        for m in LEGAL.finditer(s):
+            if not NEG_AFTER.search(s[m.end():]): out.append(f'투자 권유 문구 "{m.group(0)}" — 지운다(유사투자자문·권유 금지): {s[:80]}'); break
+        if ('호가' in s and PRICE.search(s)) or ('매물' in s and (PRICE.search(s) or LISTING_NOW.search(s)) and not DONE_DEAL.search(s)):
+            out.append(f'현재 매물 호가·조건 소개(공인중개사법 제18조의2③) — 이미 거래된 실거래로 바꾼다: {s[:80]}')
+    return out
+
+
+FILLER = re.compile(r'(?:^|[.!?]\s+|\n)\s*(?:음+|어+|아+|에+|흠+|으음|저기요?|그러니까요)\s?[,…~]|뭐랄까|있잖아요|ㅎㅎ|ㅋㅋ|하하|\(웃음\)|\.\.\.\s?음')
+def filler(P):
+    return [f'사람인 척하는 추임새·더듬기 "{m.group(0).strip(" .!?\n")}" — 지운다' for m in FILLER.finditer(P['body'])]
+
+
 CHECKS = [('title_len', title_len), ('title_body', title_in_body), ('title_repeat', title_repeat), ('title_special', title_special),
           ('title_dup', title_dup), ('kw_stuff', kw_stuff), ('hidden', hidden), ('subhead', subheads), ('meta_lead', meta_lead), ('no_info', no_info), ('hearsay', hearsay),
           ('fact_repeat', fact_repeat), ('claim_repeat', claim_repeat), ('generic', generic), ('closing_repeat', closing_repeat), ('year_gap', year_gap),
           ('register', register), ('table_text', table_text), ('img_text', img_text), ('img_reuse', img_reuse), ('source', source_line),
           ('tags', tags), ('cafe_tags', cafe_no_tags), ('template', self_dup), ('links', links), ('affiliate', affiliate),
-          ('ai_notice', ai_notice), ('ai_leak', ai_leak), ('wrong', pii)]
+          ('ai_notice', ai_notice), ('ai_leak', ai_leak), ('wrong', pii),
+          ('term_def', term_def), ('lead_number', lead_number), ('basis_date', basis_date), ('legal_ad', legal_ad), ('filler', filler)]
 
 
 def check(pkg, skip=()):

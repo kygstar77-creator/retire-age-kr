@@ -40,7 +40,7 @@ def write_sections(topic, outl, tab, inst=''):
         info = K.limit_words(''.join(f'[{n + 1}]\n' + '\n'.join(tab[i]['snippets']) + '\n\n' for n, i in enumerate(pick)), K.S.WORDS['section_info'])
         k = K.KO['WriteSection']
         sec_outline = '\n'.join(['# ' + title] + ['## ' + s for s in subs])
-        ins = '\n'.join([_blog(k['doc']), _blog(K.ADD_READER), K.ADD_NUM, ADD_BLOG] + ([inst] if inst else []) +
+        ins = '\n'.join([_blog(k['doc']), _blog(K.ADD_READER), K.ADD_NUM, ADD_BLOG, K.mid(topic)] + ([inst] if inst else []) +   # 12/17 원론 금지(RULES.md 5-1)
                         ['', k['info'] + info, k['topic'] + topic, k['section'] + sec_outline, k['output']])
         txt = llm(K.AGENTWRITE.replace('$INST$', ins).replace('$PLAN$', outl).replace('$TEXT$', '\n\n'.join(out) or '(아직 없음)')
                   .replace('$STEP$', f"'{title}' 절"), 'blog-WriteSection+AgentWrite')
@@ -53,7 +53,7 @@ def write_sections(topic, outl, tab, inst=''):
 def lead(topic, sections, inst=''):
     """storm_ko.polish의 WriteLeadSection 블로그 판 + 요소표 meta_lead 요구 줄(WritingBench C.6 '소개·개요만 내놓으면 실패')."""
     k = K.KO['WriteLeadSection']
-    t = llm('\n'.join([_blog(k['doc']), _blog(K.ADD_READER), K.ADD_NUM, ADD_BLOG, EL.REQ['meta_lead']] + ([inst] if inst else []) +
+    t = llm('\n'.join([_blog(k['doc']), _blog(K.ADD_READER), K.ADD_NUM, ADD_BLOG, EL.REQ['meta_lead'], K.mid(topic)] + ([inst] if inst else []) +   # 12/17 원론 금지(RULES.md 5-1)
                       ['', k['topic'] + topic, k['draft_page'] + '\n\n'.join(sections), k['lead_section']]), 'blog-WriteLeadSection')
     t = t.split('첫머리:')[-1].split('The lead section:')[-1]
     return '\n'.join(l for l in t.strip().split('\n') if not l.startswith('#')).strip()

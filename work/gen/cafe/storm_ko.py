@@ -94,6 +94,28 @@ ADD_READER = ('독자: 네이버 카페에서 배당·지수·부동산 투자 �
               )  # 근거: naverpost.py understand_block('경제 모르는 58세' 심사관) · aitell.py scope_check('50대 전후 퇴직·노후') · 사장님 11/19 주제 범위
 ADD_NUM = ('숫자(금액·비율·날짜)는 모은 정보에 적힌 값을 그대로만 쓰세요. 직접 계산하거나 반올림해 새 숫자를 만들지 마세요. '
            '모은 정보에 없는 숫자는 쓰지 마세요. 숫자가 든 문장을 세 줄 넘게 잇지 말고, 날짜·금액 나열은 결론 한 줄로 줄이세요.')  # 뒷부분 근거: work/readcheck 지적 '숫자가 많은 문장이 네 줄 연달아 — 표로 빼거나 결론만 남긴다'(12/3 시험)  # 근거: 사장님 12/2 지시 '숫자는 원문 출처 없으면 쓰지 않는다' — pack.verify_numbers가 코드로 다시 본다
+# 12/17 사장님 "카페 글도 이 기준으로 바꿔" — research/longform/loop/RULES.md 5-1 '원론 금지·중급 이상만' ①~⑧,
+#   근거 reports/시장 수요 주제 조사.md 3-1(용어 질문 1,442개 중 18개)·6절(깊은 분석은 첫머리에 결과 숫자, 용어 설명 없음)·9절(기준일·가정·반례·조건, 추임새 없음).
+#   코드 검사는 elements.py term_def·lead_number·basis_date·legal_ad·filler(checklist → Self-Refine)가 한다. 이 줄은 처음부터 그렇게 쓰게 하는 지시.
+ADD_MID = ('독자는 이미 투자 중인 사람입니다. 용어·개념을 풀어 설명하는 문단과 "~이란 ~을 말합니다" 같은 정의 문장은 쓰지 마세요. '
+           '첫 문단 첫 문장부터 결과 숫자(모은 정보의 값)를 주세요. 숫자가 어느 날짜 기준인지(기준일)와 계산 가정(금액·기간·세율 등)을 문장으로 밝히세요. '
+           '결론에는 그 결론에 불리한 숫자나 경우(반례)를 하나 함께 쓰고, "이런 조건이면 이런 결과였다"처럼 조건을 붙여 끝내세요. '
+           '사라·팔라는 권유, 목표가, 수익 약속은 쓰지 마세요. 사람 말투를 흉내 내는 추임새·더듬는 말은 넣지 마세요.')
+ADD_MID_OUTLINE = ('개요에 "~란 무엇인가", "기본 개념", "용어 정리", "초보 가이드" 같은 설명 절을 넣지 마세요. '
+                   '절은 계산 결과·비교·조건별 결과·반례처럼 이미 투자 중인 독자가 다음 결정을 내릴 때 막히는 것으로 짜세요.')
+# 주제별 요구(RULES.md 5-1 ③·④·⑦·⑧). 값은 모은 정보에 있을 때만 — 없으면 그 항목을 쓰지도, '없다'고 말하지도 않는다(elements.no_info와 맞춤)
+MID_TOPIC = [
+    (r'배당|분배금|커버드콜|SCHD|JEPQ|JEPI|월배당', '배당은 수익률 하나로 끝내지 마세요. 모은 정보에 값이 있으면 세후 수령액, 건강보험료·금융소득종합과세(2천만원) 영향, '
+     '분배금을 포함한 총수익, 배당 지속성(배당성향·배당 줄인 이력)까지 쓰세요. 값이 없는 항목은 쓰지 말고 없다고 말하지도 마세요.'),
+    (r'부동산|아파트|실거래|전세|집값|재건축|주담대|DSR|청약|급지|갈아타', '부동산은 모은 정보에 현행 정책(대출 LTV·DSR, 토지거래허가, 취득·보유·양도세, 재건축 규제) 원문이 있으면 '
+     '그 원문 기준으로 쓰고 발표만 된 정책은 "발표안"이라고 구분하세요. 지역은 같은 생활권 2~3곳을 같은 지표(거래량, 전고점 대비 하락률, 전세 차이, 옆 단지와의 가격 차)로 나란히 비교하세요. '
+     '지금 나와 있는 매물의 호가·조건은 쓰지 말고 이미 거래된 실거래만 쓰세요. 단지 순위를 매기거나 사라고 하지 마세요.'),
+    (r'주식|저평가|가치\s?함정|PER|PBR|종목|삼성전자', '주식이 싸 보이면 왜 싼지 따져 가치 함정인지 점검하세요: 이익이 줄어든 원인이 일시적인지 구조적인지, 일회성 이익, '
+     '부채, 지배구조(주주환원). 모은 정보에 있는 값으로만 쓰고, 이 판단이 틀리는 조건을 하나 밝히세요.'),
+]
+def mid(topic):
+    """ADD_MID + 주제에 걸린 주제별 요구 줄 — run.py·blog.py가 지시문(extra) 뒤에 붙인다."""
+    return '\n'.join([ADD_MID] + [t for pat, t in MID_TOPIC if re.search(pat, topic or '')])
 
 
 # dspy.Predict(Signature)(**fields) 대신 프롬프트는 모두 '한국어 docstring + 덧붙인 줄 + 빈 줄 + 필드마다 prefix+값 + 출력 prefix' 꼴로 이어 붙인다.
@@ -193,13 +215,13 @@ def clean_outline(s):
 
 def outline(topic, convs):
     """outline_generation.py WriteOutline.forward: 주제만으로 초안 → 대화로 고친 개요. 둘 다 돌려준다(engine.py는 초안도 저장)."""
-    draft = clean_outline(llm('\n'.join([KO['WritePageOutline']['doc'], ADD_READER, '', KO['WritePageOutline']['topic'] + topic,
+    draft = clean_outline(llm('\n'.join([KO['WritePageOutline']['doc'], ADD_READER, ADD_MID_OUTLINE, '', KO['WritePageOutline']['topic'] + topic,
                                          KO['WritePageOutline']['outline']]), 'WritePageOutline'))
     dlg = [t for _, ts in convs for t in ts if '쓰려는 주제' not in t['q'] and '쓰려는 주제' not in t['a']]   # 원문: 'topic you'가 든 턴은 뺀다
     conv = '\n'.join(f"정보글 필자: {t['q']}\n전문가: {t['a']}" for t in dlg)
     conv = limit_words(remove_citations(conv), S.WORDS['outline_conv'])
     k = KO['WritePageOutlineFromConv']
-    final = clean_outline(llm('\n'.join([k['doc'], ADD_READER, '', k['topic'] + topic, k['conv'] + conv, k['old_outline'] + draft, k['outline']]),
+    final = clean_outline(llm('\n'.join([k['doc'], ADD_READER, ADD_MID_OUTLINE, '', k['topic'] + topic, k['conv'] + conv, k['old_outline'] + draft, k['outline']]),
                               'WritePageOutlineFromConv'))
     return draft, final
 

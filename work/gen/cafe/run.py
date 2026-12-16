@@ -48,8 +48,9 @@ def main():
     tab = K.info_table(convs)
     for doc in official.docs:   # 공식 문서는 대화에 안 나왔어도 정보표에 넣는다(retrieve가 '계산' 문서를 늘 앞에 둔다)
         if not any(x['url'] == doc['url'] and x['title'] == doc['title'] for x in tab): tab.append(doc)
-    print('③ 절 쓰기(§3.4 + AgentWrite 순차)'); secs = cached(d, 'sections.json', lambda: K.write_sections(a.topic, outl, tab, inst))
-    print('④ 다듬기(첫머리)'); lead, _ = cached(d, 'polish.json', lambda: list(K.polish(a.topic, secs, extra='\n'.join(x for x in (EL.REQ['meta_lead'], inst) if x))))
+    mid = K.mid(a.topic)   # 12/17 사장님 '원론 금지·중급 이상만'(RULES.md 5-1): 용어 설명 금지·첫 문단 결과 숫자·기준일·가정·반례·조건부 결론 + 주제별(배당·부동산·주식) 요구
+    print('③ 절 쓰기(§3.4 + AgentWrite 순차)'); secs = cached(d, 'sections.json', lambda: K.write_sections(a.topic, outl, tab, '\n'.join(x for x in (inst, mid) if x)))
+    print('④ 다듬기(첫머리)'); lead, _ = cached(d, 'polish.json', lambda: list(K.polish(a.topic, secs, extra='\n'.join(x for x in (EL.REQ['meta_lead'], inst, mid) if x))))
     print('⑤ 검증(SAFE·RARR)')
     cafe_secs = P.sections_to_cafe(secs)[:4]
     full = K.remove_citations(lead) + '\n\n' + '\n\n'.join(cafe_secs)

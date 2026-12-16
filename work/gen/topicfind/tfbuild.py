@@ -37,6 +37,36 @@ LLM_CHUNK = 100                               # 한 번에 판정할 검색어 �
 APIHUB = r'C:\Users\강영준\Documents\naver_apihub.txt'   # CLIENT_ID=… / CLIENT_SECRET=… (사장님이 NAVER API HUB에서 받아 저장하면 trend·kei 문서 수가 켜진다)
 HUB = 'https://naverapihub.apigw.ntruss.com'
 
+# ───────── 12/17 사장님 "카페 글도 이 기준으로 바꿔" = research/longform/loop/RULES.md 5-1 '원론 금지·중급 이상만' ①~⑧ ─────────
+# ① 원론·용어·길찾기 주제 거르기. 근거: reports/시장 수요 주제 조사.md 3-1(용어를 묻는 댓글 1,442개 중 18개) ·
+#    4절 마지막 줄(사람들은 짧은 공식 용어로 검색하고 자세한 고민은 댓글에 남긴다 → 머리 낱말·조회 사이트 이름은 글 주제가 아니다).
+#    패턴은 12/3 candidates.json 실제 후보(부동산실거래가조회·배당금계산기·배당주·고배당ETF·지수투자 …)에서 뽑았다.
+BASIC = [re.compile(p) for p in (
+    r'(?:이)?란$|뜻|기초|초보|입문|개념|총정리|용어|정의|하는\s?법|방법|무엇|뭐야|쉽게|가이드|101',     # 원론·용어 설명
+    r'조회$|계산기$|사이트|앱$|홈페이지|바로가기',                                                       # 길찾기(도구·사이트 찾는 검색)
+    r'^(?:고?배당(?:주|금|ETF)?|미국\s?배당(?:주|ETF|주\s?ETF)?|(?:미국)?월배당\s?ETF|배당\s?ETF|지수\s?투자|ETF|부동산|아파트|실거래가?|'
+    r'부동산\s?실거래가?|아파트\s?실거래가?|주식|S&P500|나스닥|코스피)$',                                  # 머리 낱말만(무엇을 따질지 없음)
+    r'^[A-Z]{2,5}\s?(?:배당금?|분배금|주가|ETF)?$')]                                                       # 기호만(12/3 후보 'SCHD'·'SCHD 배당금')
+def basic(term):
+    t = re.sub(r'\s+', '', term or '')
+    return any(p.search(t) or p.search(term or '') for p in BASIC)
+
+# ② 중급 이상 주제 — 시장 수요 근거(보고서 5절 10개·차점 + 7~9절)만, 그리고 카페 생성기가 붙일 공식 원문이 있는 것만
+#    (run.py는 공식 사실표가 비면 멈춘다: 미국 기호 → 분배금 이력, DART → 배당·세금 계산, S&P·나스닥 → FRED, 서울 구 → 국토부 실거래·ECOS, 주담대 → 금감원 금리).
+#    ISA·연금저축·IRP, 재건축 분담금, 국민연금 조기·연기, 주식 가치 함정(이익·부채 원문)은 지금 붙일 공식 원문 부품이 없어 넣지 않았다.
+MID_TOPICS = [
+    dict(scope='배당', term='SCHD 분배금 10년 추이와 배당 지속성 점검', why='시장 5절 10위 "SCHD 계속 모아도 되나" 질문 41/18 · 월 검색 SCHD 43,100 · RULES 5-1 ③ 지속성'),
+    dict(scope='배당', term='JEPQ 커버드콜 분배금 월별 변동폭 점검', why='시장 5절 2위 커버드콜 분배금 재원 질문 59/29 · 월 검색 JEPQ 27,220 · 커버드콜 9,230'),
+    dict(scope='배당', term='삼성전자 배당 세후 수령액과 분기 배당 변화', why='시장 5절 1위 배당 세후·건보료 질문 104/40 · 금융소득종합과세 10,460 · RULES 5-1 ③',
+         extra=['--dart', '00126380', '--name', '삼성전자']),
+    dict(scope='지수', term='S&P500 나스닥100 전고점 대비 하락폭과 1년 수익 비교', why='시장 5절 4위 국내상장 vs 직투 질문 38/21 · S&P500ETF 16,190 · 8위 리밸런싱 67/21 · RULES 5-1 ⑥'),
+    dict(scope='부동산', term='서울 강남구 노원구 아파트 실거래 중앙값 급지 간 격차', why='RULES 5-1 ⑦ 급지 간 가격 차 · 시장 5절 9위 같은 생활권 가격 차 63/22 · 아파트실거래가 42,500'),
+    dict(scope='부동산', term='서울 마포구 서대문구 아파트 실거래 같은 생활권 비교', why='시장 5절 9위 같은 생활권 가격 차 질문 63/22 · 아파트실거래가 42,500 · RULES 5-1 ④'),
+    dict(scope='부동산', term='서울 아파트 주담대 금리와 실거래 중앙값으로 본 대출 부담', why='시장 5절 차점 대출·DSR·갈아타기 질문 98/33 · 스트레스DSR 2,130 · RULES 5-1 ⑦ 비용'),
+]
+# 검색광고 연관어 힌트: 씨앗 + 시장 보고서 5절의 검색어(우리 채널 성과 good_terms 대신 — 12/17 '우리 성과 말고 시장 근거로')
+MARKET_HINTS = ['금융소득종합과세', '배당 건강보험료', 'JEPQ', '커버드콜', 'SCHD', 'S&P500ETF', '환헤지', '리밸런싱', '아파트실거래가', '스트레스DSR']
+
 
 def today(): return datetime.datetime.now(KST).date()
 
@@ -255,7 +285,7 @@ def candidates(need, exclude_yt):
         why = storm.period_mismatch(text, scope)
         if why: info['period_drop'].append(f'{term} — {why}')
         return not why
-    good = F.good_terms('yt') + F.good_terms('cafe')
+    good = MARKET_HINTS   # 12/17: 우리 채널 성과(F.good_terms) 대신 시장 수요 보고서 검색어 — RULES.md 5-1 ① '시장 기반'
     rel = searchad([t for _, t in SEEDS] + good)
     info['related_n'] = len(rel); info['hints'] = [t for _, t in SEEDS] + good
 
@@ -324,9 +354,13 @@ def sim(a, b):
     A, B = _grams(a), _grams(b); return len(A & B) / math.sqrt(len(A) * len(B)) if A and B else 0.0   # 글자 2-gram 코사인(0/1 벡터)
 
 
-def allocate(C, n, medium, seed, exclude=(), past=()):
-    """past = 지난 편 제목(B3 재탕 확인) — MMR 겹침 비교에 이미 고른 것과 같은 자리로 넣는다(새 문턱 없음, DIVERSITY 그대로)."""
-    ps, pc, why = F.posteriors(medium)
+def allocate(C, n, medium, seed, exclude=(), past=(), market_only=False):
+    """past = 지난 편 제목(B3 재탕 확인) — MMR 겹침 비교에 이미 고른 것과 같은 자리로 넣는다(새 문턱 없음, DIVERSITY 그대로).
+       market_only = 12/17 카페·블로그: 우리 글 조회수 사후분포를 쓰지 않고 모두 같은 분포 — 신호 안 순서(검색수·KEI·상승률 = 시장 근거)만 남긴다."""
+    if market_only:
+        ps, pc = {k: (0.0, 1.0) for k in F.SIGNALS}, {k: (0.0, 1.0) for k in F.SCOPES}; why = f'{medium}: 시장 근거만(우리 조회수 사후분포 안 씀, 12/17 RULES.md 5-1 ①)'
+    else:
+        ps, pc, why = F.posteriors(medium)
     rnd = random.Random(seed)
     used = set(F.norm(x) for x in exclude); chosen = []
     while len(chosen) < n:
@@ -383,8 +417,15 @@ def build():
     C, info = candidates(max(N_YT, n_cafe), excl)
     seed = int(today().strftime('%Y%m%d'))
     yt, why_yt = allocate(C, N_YT, 'yt', seed, excl, past_yt_titles(topics.DAYS))
-    cafe, why_cafe = allocate(C, n_cafe, 'cafe', seed + 1, used_cafe_items())
-    blog, why_blog = allocate(C, sum(len(v) for v in C.values()), 'blog', seed + 2)    # 블로그 칸은 cadence에 없다 → 전체를 Thompson 순서로 줄 세움, 위에서부터 쓴다
+    # 12/17 원론 금지: 카페·블로그 후보에서 원론·길찾기·머리 낱말을 빼고(유튜브 검색어는 경쟁 영상 찾기용이라 그대로), 중급 주제 목록을 맨 앞에
+    Cm = {s: [c for c in v if not basic(c['term'])] for s, v in C.items()}
+    info['basic_drop'] = sorted({c['term'] for v in C.values() for c in v if basic(c['term'])})
+    used = used_cafe_items()
+    mid = [dict(m, signal='market', vol=None, score=None, thompson={}) for m in MID_TOPICS if F.norm(m['term']) not in used][:n_cafe]
+    cafe, why_cafe = allocate(Cm, n_cafe - len(mid), 'cafe', seed + 1, used | {F.norm(m['term']) for m in mid}, market_only=True)
+    cafe = mid + cafe
+    blog, why_blog = allocate(Cm, sum(len(v) for v in Cm.values()), 'blog', seed + 2, market_only=True)    # 블로그 칸은 cadence에 없다 → 전체를 줄 세움, 위에서부터 쓴다
+    blog = [dict(m, signal='market', vol=None, score=None, thompson={}) for m in MID_TOPICS] + blog
     board = None
     try:
         import naverpost; board = naverpost.board_by_rule
@@ -395,7 +436,7 @@ def build():
         c['board'] = board(c['term'], c['scope']) if board else None   # naverpost 제목 규칙 → 없으면 AXIS_BOARD(axis=범위) 그대로
         c['slot_hint'] = f"{tomorrow.isoformat()} {cad['cafe'][i][:2]}" if i < len(cad.get('cafe') or []) else None
         c['argv'] = ['--topic', c['term'], '--item', c['item'], '--query', c['term']] + (['--board', c['board']] if c['board'] else []) + \
-                    (['--slot', c['slot_hint']] if c['slot_hint'] else [])
+                    (['--slot', c['slot_hint']] if c['slot_hint'] else []) + list(c.pop('extra', None) or [])   # extra = 중급 주제의 공식 원문 지정(--dart 등)
     meta = {'date': d, 'made': datetime.datetime.now(KST).isoformat(timespec='minutes'), 'seeds': SEEDS, 'info': info,
             'llm_calls': CALLS, 'sec': round(time.time() - t0), 'candidates': {s: len(v) for s, v in C.items()}}
     _dump(os.path.join(OUT, 'yt_queries.json'), dict(meta, posterior=why_yt, queries=[dict(scope=c['scope'], term=c['term'], signal=c['signal'], vol=c.get('vol'), why=c['why'], thompson=c['thompson']) for c in yt]))

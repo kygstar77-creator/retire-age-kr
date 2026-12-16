@@ -90,7 +90,7 @@ def to_json(n): return {'category': n.category, 'concept': n.concept, 'info': [{
 def polish_outline(draft, concepts, medium='cafe'):
     """outline_generation.py WriteOutline.forward 둘째 줄: polish_page_outline(draft=outline, concepts=concepts)"""
     m = {'cafe': '카페', 'blog': '블로그'}[medium]
-    return K.clean_outline(llm('\n'.join([POLISH.format(m=m), K.ADD_READER.replace('네이버 카페', f'네이버 {m}'), '',
+    return K.clean_outline(llm('\n'.join([POLISH.format(m=m), K.ADD_READER.replace('네이버 카페', f'네이버 {m}'), K.ADD_MID_OUTLINE, '',   # 12/17 원론 금지(RULES.md 5-1) — 개념 넓히기가 '기본 개념' 절을 붙이지 않게
                                           POLISH_F[0] + draft, POLISH_F[1] + concepts, POLISH_F[2]]), 'OmniThink-PolishPageOutline'))
 
 

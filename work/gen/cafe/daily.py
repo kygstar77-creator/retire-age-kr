@@ -45,7 +45,8 @@ def us_ticker(term):
     return m[0] if m else None
 
 
-NOT_TICKER = {'ETF', 'ETN', 'IRP', 'ISA', 'REIT', 'REITS', 'FIRE', 'KOSPI', 'KOSDAQ', 'DART', 'AI'}   # 상품·제도 이름(기호 아님) — 12/3 '배당금 ETF 파이어족'이 --us ETF로 잡혔다
+NOT_TICKER = {'ETF', 'ETN', 'IRP', 'ISA', 'REIT', 'REITS', 'FIRE', 'KOSPI', 'KOSDAQ', 'DART', 'AI',
+              'DSR', 'LTV', 'DTI', 'PER', 'PBR', 'ROE', 'EPS'}   # 상품·제도 이름(기호 아님) — 12/3 '배당금 ETF 파이어족'이 --us ETF로 잡혔다 · 12/17 중급 주제(스트레스 DSR·PER 가치 함정)가 --us로 잡히지 않게
 
 
 def topics():
@@ -302,7 +303,8 @@ def main():
     # 시간 재기: 지난 기록의 한 편 최대 소요
     past = [d['sec'] for r in log['runs'][:-1] for d in r['done'] if isinstance(d.get('sec'), int)]
     for f in glob.glob(os.path.join(LOGD, '*.json')):
-        if f != logf: past += [d['sec'] for r in (load(f, {}) or {}).get('runs', []) for d in r['done'] if isinstance(d.get('sec'), int)]
+        j = load(f, {}) if f != logf else None   # 12/17: slot_*.json(칸 발행 기록)은 목록이라 .get에서 죽었다(slot_2026-12-03.json이 생긴 뒤 daily.py 생성(main)이 주제 다음 줄에서 멈춤, 12/17 dry 실측) — 생성 기록(사전)만 센다
+        if isinstance(j, dict): past += [d['sec'] for r in j.get('runs', []) for d in r['done'] if isinstance(d.get('sec'), int)]
     longest = max(past) if past else 0
     jobs = [('cafe', x) for x in cafe]
     if blog: jobs.insert(1 if jobs else 0, ('blog', blog))   # 블로그는 첫 카페 다음(하루 1편이라 시간 끝에 밀려 빠지지 않게)

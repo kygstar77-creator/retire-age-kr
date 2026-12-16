@@ -44,3 +44,6 @@ work/research/yt/sb_*.jpg
 work/research/**/*.mp4
 !work/research/criteria/**/*.mp4
 work/.render_lock
+
+# 12/17 지도 부품(parts/map.tsx) OpenFreeMap 타일 디스크 캐시 — 받은 타일 사본, 커밋 안 함(scripts/maptiles.mjs)
+work/video/.maptiles/

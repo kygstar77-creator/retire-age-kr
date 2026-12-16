@@ -24,7 +24,7 @@ export const Flow3: React.FC<Flow3Props> = (p) => {
   const B = p.beats; const at = (x: number) => { if (x < 0) return -1e9; const i = Math.floor(x); const a = B[i] ?? 1e9; const n = (B[i + 1] ?? a + 150) - a; return a + n * (x - i); };
   const COL = [T.accent, TEAL, DG];
   const hasWin = (p.windows ?? []).length > 0;
-  const PX0 = 200, PX1 = hasWin ? 1180 : 1400, PY0 = 290, PY1 = 765;   // 12/9 첫 미리보기: 820이면 해 글자가 출처 줄과 겹침
+  const PX0 = 200, PX1 = hasWin ? 1100 : 1400, PY0 = 290, PY1 = 765;   // 12/9 첫 미리보기: 820이면 해 글자가 출처 줄과 겹침
   const n = p.q.length; const all = p.series.flat(); const vmin = Math.floor(Math.min(...all) / 500) * 500, vmax = Math.ceil(Math.max(...all) / 500) * 500;
   const X = (i: number) => PX0 + (PX1 - PX0) * i / n; const Y = (v: number) => PY1 - (PY1 - PY0) * (v - vmin) / (vmax - vmin);
   // 지금 그려진 끝(칸 번호, 소수) · 굵게 할 줄 · 굵은 구간 시작

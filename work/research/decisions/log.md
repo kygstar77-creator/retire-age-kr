@@ -5256,3 +5256,5 @@
 2026-12-09 18:54 · copywriter · JS-1 제목 1위 #6(재계약 앞두고 있다면)·2위 #1, LEV-1 제목 1위 Y1′→t(산 날에 따라 답이 갈렸다) · 새 심사관 41·52·63 하나만 3/3(JS-1)·2/3(LEV-1), 썸네일 lev1_b와 1985 되풀이 지루 2/3
 2026-12-09 18:54 · copywriter · 완료 · JS-1 제목 1차·LEV-1 3차, 클릭률 칸 0 교체 0
 2026-12-09 20:32 · firemap-video-producer · ndx1s_krw 12/17 19:20 쇼츠 예약(ScU2vFGu9sU) · 장부 빈 칸·SN-1 클립 연속 피해 NDX-1 클립 #2, compete 원화 고점 날 0/7, A-49 걸려 답 줄 새로 녹음해 맨 앞, 이해 7/7·권유 0/7
+2026-12-16 22:24 · firemap-video-producer · vidclean.py는 uploads.jsonl에 있는 편만 지우고 올린 최종본 _ds.mp4는 남김 · meta publishAt(예정)만 보고 못 올린 CC-1의 녹음·판·완성본을 지움
+2026-12-16 22:24 · firemap-video-producer · BD-1 범례·물음 칸을 말과 같은 '먼저/나중에/안 뽑힌'으로, Flow3 창 있을 때 선 끝 1180→1100 · editor 반려 3곳, 긴 이름이 막대 칸에 닿지 않게(스틸 확인)

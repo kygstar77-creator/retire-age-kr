@@ -16,7 +16,7 @@
 [scenes.2.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.3.data.q] 분당, 얼마나 올랐나
 [scenes.3.data.top] 2023-12~2024-11 → 2025-12~2026-11
-[scenes.3.data.cells.0] 145곳의 가운데 ?%
+[scenes.3.data.cells.0] 한가운데 단지 ?%
 [scenes.3.data.cells.1] 내린 단지 ?곳
 [scenes.3.data.layout] col
 [scenes.3.data.seed] bd1ask1
@@ -204,9 +204,9 @@
 [scenes.21.data.p.q.13] 2026Q2
 [scenes.21.data.p.q.14] 2026Q3
 [scenes.21.data.p.q.15] 2026Q4
-[scenes.21.data.p.names.0] 1차
-[scenes.21.data.p.names.1] 2차
-[scenes.21.data.p.names.2] 그 밖
+[scenes.21.data.p.names.0] 먼저 뽑힌
+[scenes.21.data.p.names.1] 나중에 뽑힌
+[scenes.21.data.p.names.2] 안 뽑힌
 [scenes.21.data.p.marks.0.label] 1차 발표 2024-11
 [scenes.21.data.p.marks.1.label] 2차 선정 2026-09
 [scenes.21.data.p.seed] bd1e
@@ -302,8 +302,8 @@
 [scenes.44.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.45.data.q] 발표 뒤 몇 달, 거래는 몇 건
 [scenes.45.data.top] 해제 뺀 매매 건수 · 발표 뒤 첫해
-[scenes.45.data.cells.0] 1차 12곳 373 → ?건
-[scenes.45.data.cells.1] 그 밖 119곳 3,167 → ?건
+[scenes.45.data.cells.0] 먼저 뽑힌 단지 · 373 → ?건
+[scenes.45.data.cells.1] 안 뽑힌 단지 · 3,167 → ?건
 [scenes.45.data.layout] col
 [scenes.45.data.seed] bd1ask5
 [scenes.45.data.n] 5장
@@ -379,9 +379,9 @@
 [scenes.56.data.p.q.13] 2026Q2
 [scenes.56.data.p.q.14] 2026Q3
 [scenes.56.data.p.q.15] 2026Q4
-[scenes.56.data.p.names.0] 1차
-[scenes.56.data.p.names.1] 2차
-[scenes.56.data.p.names.2] 그 밖
+[scenes.56.data.p.names.0] 먼저 뽑힌
+[scenes.56.data.p.names.1] 나중에 뽑힌
+[scenes.56.data.p.names.2] 안 뽑힌
 [scenes.56.data.p.marks.0.label] 1차 발표 2024-11
 [scenes.56.data.p.marks.1.label] 2차 선정 2026-09
 [scenes.56.data.p.seed] bd1f

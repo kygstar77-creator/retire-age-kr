@@ -9,7 +9,8 @@
   - video/out/<편>_*·old_<편>* (중간 렌더·소리만·토막·옛판)
   + 공개 끝난 쇼츠 재료 video/public/bg/<x>s_<이름>/ (DAYS일 지남, 앞으로 칸·비축에 없음)
 남기는 것:
-  - video/out/<편>.mp4 최종본(유튜브 원본과 같은 것 — 보관용)
+  - video/out/<편>.mp4·<편>_ds.mp4 최종본(올린 것은 _ds — 보관용)
+  - 업로드 장부(uploads.jsonl)에 없는 편 전부
   - 앞으로 칸(slots.json 오늘 이후)·남은 비축에 편 이름이 나오는 편 — 쇼츠는 롱폼 재료로 다시 렌더한다(c1clip)
   - 공개 전 편, git 추적 파일, 렌더 중인 편(.render_lock 라벨), bg/_sample·fonts 등 편이 아닌 폴더
 공개 영상은 교체하지 않는 규칙(PD)이라 공개 뒤 롱폼 재렌더는 없다 — 남은 쓰임은 쇼츠 자르기뿐이고 그건 보호 목록이 막는다.
@@ -66,6 +67,16 @@ def main():
         try: at = json.load(open(mp, encoding='utf-8')).get('publishAt')
         except Exception: continue
         if at: pub[os.path.basename(os.path.dirname(mp))] = datetime.datetime.fromisoformat(at)
+    # 12/16: meta publishAt은 '예정'일 뿐이다 — 못 올린 CC-1(12/12 예정)의 녹음·판·완성본이 지워졌다. 업로드 장부에 있는 편만 지운다.
+    try:
+        up = {}
+        for l in open(os.path.join(R, 'longform', 'loop', 'uploads.jsonl'), encoding='utf-8'):
+            if l.strip():
+                u = json.loads(l)
+                if u.get('videoId') and u.get('publishAt'): up[u.get('ep')] = datetime.datetime.fromisoformat(u['publishAt'])
+    except Exception as e:
+        print('vidclean: uploads.jsonl 못 읽음 — 롱폼 재료는 지우지 않음', e); up = {}
+    pub = {ep: up[ep] for ep in pub if ep in up}
     go, keep = [], []
     bgs = os.listdir(os.path.join(V, 'public', 'bg'))
     auds = os.listdir(os.path.join(V, 'public', 'audio'))
@@ -77,7 +88,7 @@ def main():
         paths += [os.path.join(V, 'public', 'audio', a) for a in auds if norm(a.split('_')[0]) == e]
         paths += [os.path.join(V, 'out', o) for o in outs
                   if (re.match(rf'^(old_?)?({"|".join(map(re.escape, names))})([_\-.].*)?$', o.lower())
-                      and o.lower() not in {f'{n}.mp4' for n in names})]
+                      and o.lower() not in {f'{n}{x}.mp4' for n in names for x in ('', '_ds')})]
         paths = [p for p in paths if os.path.exists(p)]
         if not paths: continue
         why = None

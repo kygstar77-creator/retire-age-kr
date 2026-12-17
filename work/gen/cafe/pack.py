@@ -622,7 +622,7 @@ LIM = re.compile(r'(뜻은 아닙니다|뜻은 아니에요|보장하지 않|보
 
 def _ban_fix(t):
     """'…기준으로 계산하면 …'·'계산하면 …' 같은 계산 과정 머리말을 뗀다(값과 뜻은 그대로)."""
-    t = re.sub(r'\s*\((?:DART|금융감독원|전자공시)[^)]*\)', '', t)   # 본문 이름표의 출처 괄호('…(DART 사업보고서 기준)') — 출처는 끝 한 줄
+    t = re.sub(r'\s*\((?:금융감독원 ?)?(?:전자공시\(DART\)|DART|전자공시)[^()]*\)', '', t)   # sam17: 'DART 처음 나온 곳 풀어 씀'이 먼저 '(금융감독원 전자공시(DART) 사업보고서 기준)'으로 바꿔 둔 꼴도   # 본문 이름표의 출처 괄호('…(DART 사업보고서 기준)') — 출처는 끝 한 줄
     t = re.sub(r'(기준으로|으로|로) 계산(?:하면|해 ?보면),?\s*', r'\1 ', t)
     return re.sub(r'(^|- |[.!?] )계산(?:하면|해 ?보면),?\s*', r'\1', t)
 
@@ -1777,6 +1777,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         l1 = f'- {m[1]}{jo} {m[2]}' + ('이에요.' if bat else '예요.')
                     if l1 != l0: L[li0] = l1; _save(pkg, D); log.append('문장 손질(g): ' + l0[:30] + ' → ' + (l1[:40] or '(뺌)'))
             _save(pkg, D); D = _doc(pkg)
+            if any(w == 'DART' for _, w, _ in RC.acronyms(RC.body_of(pkg))):   # sam17·18: 위에서 이름표 출처 괄호를 떼면 풀어 쓴 DART가 사라져 끝 줄 'DART'가 처음이 된다(readcheck 설명없음) → 다시 푼다
+                for f in sorted(glob.glob(os.path.join(pkg, 'c[0-9]*.txt'))):
+                    t = open(f, encoding='utf-8').read(); t2 = re.sub(r'(?:금융감독원\s*)?(?<![(A-Za-z])DART(?![A-Za-z)])', '금융감독원 전자공시(DART)', t, 1)
+                    if t2 != t: open(f, 'w', encoding='utf-8').write(t2); log.append(f'DART 처음 나온 곳 다시 풀어 씀({os.path.basename(f)})'); D = _doc(pkg); break
             for _ in range(6):   # 넣은 뒤 숫자 밀도(㉓와 같은 방법 — 단위 숫자가 모두 다른 곳에 있는 '- ' 줄부터)
                 txt = RC.body_of(pkg)
                 if len(re.findall(UNUM, txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break

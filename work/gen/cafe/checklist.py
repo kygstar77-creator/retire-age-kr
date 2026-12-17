@@ -155,6 +155,17 @@ def causal(body, official):
 FIXED = [{'criterion': '가장 큰 변화의 이유(사장님 12/3)', 'fixed': True,
           'q': '글에 나온 값 가운데 가장 크게 오르거나 내린 변화(급등·급락)가 있으면, 글이 그 변화를 짚고 회사가 공시한 이유로 왜 그렇게 바뀌었는지 답하는가?'
                ' (그런 변화가 없거나, 공시에 이유가 없다고 글이 밝혔으면 예)'}]
+# 12/18 코디네이터: Q18 '키워드를 자연스러운 문장 안에 쓰고 어미를 절마다 고르게 섞었는가?'는 LLM 판정이 같은 글에서도 흔들렸다
+#   (tf1217-3 sam39·40·42·45 — 인용 문장이 판마다 다르고 실제 절마다 -요:-니다 약 2:2). 같은 것을 이미 코드가 잰다:
+#   elements.register(절마다 합쇼·해요 비율이 우리 발행 글 절 범위 안) · elements.kw_stuff(주제어 1,000자당 횟수가 발행 글 최댓값 이하).
+#   → 그 질문은 이 두 측정으로 답한다. 둘 중 하나라도 한도 밖이면 '아니오'(인용 = 측정 결과). 다른 질문은 그대로 LLM.
+CODE_Q = [(re.compile(r'어미.{0,20}(고르게|섞)|키워드.{0,20}자연스러운'), 'register+kw_stuff',
+           '코드 측정(elements.register·kw_stuff) — LLM 판정이 같은 글에서 흔들림(12/18 tf1217-3 sam39·40·42·45, 실제 절 비율 약 2:2)')]
+def code_answer(how, P):
+    out = []
+    if 'register' in how: out += EL.register(P)
+    if 'kw_stuff' in how: out += EL.kw_stuff(P)
+    return out
 ROUNDS = 3   # 12/17 순돌이: 같은 글 판정 횟수(모두 '예'여야 통과)
 FACT_Q = re.compile(r'사실표|원문|근거|값|숫자|금액|일치|정확')
 def grounded(x, official):
@@ -223,13 +234,24 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
             if why: y['excluded'] = why
             QL.append(y)
         json.dump(QL, open(qf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    items = [{'criterion': x.get('criterion', ''), 'q': x['q']} for x in QL if not x.get('excluded')] + [dict(x) for x in FIXED]
+    ch = False
+    for x in QL:   # 12/18 코디네이터: 코드로 잴 수 있는 질문은 LLM 대신 코드가 잰다(느슨하게가 아니라 정확하게 — 기준은 기존 코드 한도 그대로)
+        if x.get('excluded') or x.get('code'): continue
+        for rx, how, why in CODE_Q:
+            if rx.search(x['q']): x['code'], x['code_reason'] = how, why; ch = True; break
+    if ch: json.dump(QL, open(qf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    items = [{'criterion': x.get('criterion', ''), 'q': x['q']} for x in QL if not x.get('excluded') and not x.get('code')] + [dict(x) for x in FIXED]
     for x in items: x['answer'], x['quote'] = '예', ''
     from concurrent.futures import ThreadPoolExecutor
     nr = rounds or ROUNDS
     with ThreadPoolExecutor(nr) as ex: answers = list(ex.map(lambda _: answer(query_r, items, response), range(nr)))
+    for x in QL:
+        if x.get('code') and not x.get('excluded'):
+            bad = code_answer(x['code'], P)
+            items.append({'criterion': x.get('criterion', ''), 'q': x['q'], 'code': x['code'], 'answer': '아니오' if bad else '예', 'quote': ' / '.join(bad)})
     for ans in answers:   # rounds=1: 고치기 회차 중간 판정(빠르게). 통과·실패를 정하는 처음·끝 판정은 ROUNDS
         for i, x in enumerate(items):
+            if x.get('code'): continue
             a = ans.get(i + 1, {}); y = {'q': x['q'], 'answer': a.get('answer', '답 없음'), 'quote': a.get('quote', '')}
             if y['answer'] != '예' and not x.get('fixed') and grounded(y, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙
                 x.setdefault('llm_answer', []).append(y['answer']); continue

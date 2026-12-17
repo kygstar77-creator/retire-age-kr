@@ -574,7 +574,7 @@ def write_pkg(pkg, title, lead, cafe_secs, summary, imgs, board, slot, calc, src
 #   stop = 그 관문 통과, 이전 회차 기록은 붙이지 않음. 되풀이 상한: 원문 §3.1 '최대 4회' 그대로.
 #   고친 뒤 숫자는 다시 코드로 공식 원문과 대조 — 고치다 생긴 새 숫자 줄은 뺀다(SAFE 검증을 되살리는 장치, 원문에 없음).
 REFINE = ('아래 카페 글 조각에서 검사기가 지적한 곳만 고치세요. 지적되지 않은 문장과 숫자는 그대로 두세요. 새 숫자·새 사실을 더하지 마세요. '
-          '같은 사실을 두 번 쓰지 마세요. 말투는 우리 카페 지난 글처럼 "-요"와 "-습니다"를 절 안에서 고르게 섞고(한 절을 한 말투로만 쓰지 않기), 같은 어미가 세 문장 이어지지 않게 하세요. '
+          '같은 사실을 두 번 쓰지 마세요. 다음 분기·앞으로에 대한 단서나 전망 문장("이어지지 않을 수 있습니다", "반복된다는 뜻은 아닙니다")은 쓰지 마세요(한계 문장은 코드가 넣습니다). 말투는 우리 카페 지난 글처럼 "-요"와 "-습니다"를 절 안에서 고르게 섞고(한 절을 한 말투로만 쓰지 않기), 같은 어미가 세 문장 이어지지 않게 하세요. '
           '"## " 소제목 줄은 그대로 두고, 고친 조각 전체만 내놓으세요(설명 금지).')
 # 12/3: 말투 줄을 '"-요"체 하나로' → 위처럼 바꿈. 근거: 최근 발행 카페 15편 88절 실측 — 절마다 합쇼체 0.00~0.60·해요체 0.33~1.00로 섞여 있고
 #   samdivstorm1205는 c00이 '-요'만, c01·c03이 합쇼체만이라 절마다 말투가 바뀌었다(elements.register). '-요' 하나로 맞추라는 이 줄 탓인지는 확인 안 함
@@ -586,7 +586,7 @@ REFINE_BLOG = ('아래 네이버 블로그 글 조각에서 검사기가 지적�
 
 REFINE_ONE = ('아래 번호 붙은 문장만 각 문장 밑 지적에 맞게 고치세요. 문장마다 한 문장으로만(지적이 긴문장이면 두 문장까지) 쓰고, '
               '원래 숫자는 그대로 두며 새 숫자·새 사실·새 문장을 더하지 마세요. 지적을 고치려면 지워야 하는 문장이면 "삭제"라고만 쓰세요. '
-              '"계산하면"·"고려하셔야"·"참고하시면" 같은 말, 출처·자료·계산 방식 설명은 쓰지 마세요(출처와 계산 방식은 글 끝 한 줄에만 있습니다). '
+              '"계산하면"·"고려하셔야"·"참고하시면" 같은 말, 다음 분기·앞으로에 대한 단서나 전망, 출처·자료·계산 방식 설명은 쓰지 마세요(출처와 계산 방식은 글 끝 한 줄에만 있습니다). '
               '말투는 원래 문장 끝(-요/-습니다)을 따르되 지적이 말투면 그에 맞게 바꾸세요. 줄마다 "번호. 고친 문장" 꼴로만 내놓으세요(설명 금지).')
 
 
@@ -654,8 +654,12 @@ def refine(pkg, feedback, official, medium='cafe'):
 #   블로그가 카페와 겹치는 문장은 숫자 없으면 지우고, 숫자 있으면 한 문장만 다시 쓰게 해서(숫자 같고 겹침 0일 때만) 바꾼다.
 #   첫머리(c00·b00)와 '한눈에 정리'는 지우지 않는다(자료 얘기 줄만 예외).
 # 12/17 순돌이(sam16 지적·사장님 규칙 '본문은 숫자와 해석만'): 다시 고치기·생성이 붙이는 군말과 한계 문장 거듭을 코드로 거른다
-BAN_DROP = re.compile(r'(비교해 보실 수 있|비교해 볼 수 있|함께 보실 수 있|고려하셔야|참고하시면 (돼|됩)|살피실 때는|살펴보셔야|보셔야|확인하셔야|유의하셔야|염두에 두|원 단위 처리|1원 미만|(에서|으로|로) 확인할 수 있|((개인별|개인마다|사람마다) (과세 )?(조건|상황)|(과세|세금|세율)( 적용| 조건| 상황)?|적용되는 과세 조건)에 따라 [^.]{0,25}?(달라질|다를))')   # 12/18 sam30: 고치기가 붙인 '개인별 과세 조건에 따라 달라질 수 있어요'가 두 번째 한계 문장('한계만 한 문장' 아니오)   # 군말 · 계산 방식 · 출처 말(사장님 규칙: 끝 한 줄에만)
+BAN_DROP = re.compile(r'(조회 기준일|\d{4}-\d\d-\d\d에 [\d,]+주를 보유했다면|비교해 보실 수 있|비교해 볼 수 있|함께 보실 수 있|고려하셔야|참고하시면 (돼|됩)|살피실 때는|살펴보셔야|보셔야|확인하셔야|유의하셔야|염두에 두|원 단위 처리|1원 미만|(에서|으로|로) 확인할 수 있|((개인별|개인마다|사람마다) (과세 )?(조건|상황)|(과세|세금|세율)( 적용| 조건| 상황)?|적용되는 과세 조건)에 따라 [^.]{0,25}?(달라질|다를))')   # 12/18 sam30: 고치기가 붙인 '개인별 과세 조건에 따라 달라질 수 있어요'가 두 번째 한계 문장('한계만 한 문장' 아니오)   # 군말 · 계산 방식 · 출처 말(사장님 규칙: 끝 한 줄에만)
 FILLER = re.compile(r'(비교해 볼 수 있|참고할 수 있|참고하시|살펴보는 데|살펴보실|비교하실 때|확인하실 때|보실 때|고려하셔야|유의하셔야|염두에 두|계산하면|계산해 보면)')
+# 12/18 코디네이터: 앞날 단서(다음 분기·앞으로 … 이어지지 않을 수 있다/반복된다는 뜻은 아니다) — 한계는 코드가 넣는 '현재 공시 전' 한 줄만
+FWD = re.compile(r'(다음 분기|다음 배당|이후 분기|이후 배당|앞으로|향후|남은 분기|다음 해|내년|매 분기|분기마다|매번|계속)[^.]{0,40}?'
+                 r'(이어지지 않|이어진다고 (?:볼|단정|보장)|이어진다는 뜻|반복되지 않|반복된다는|반복된다고|되풀이|보장(?:되|하)지 않|유지된다고|유지되지 않|유지된다는|'
+                 r'않을 수 있|달라질 수 있|다를 수 있|뜻은 아닙|뜻은 아니|단정할 수 없|알 수 없)')
 LIM = re.compile(r'(뜻은 아닙니다|뜻은 아니에요|보장하지 않|보장되지 않|다를 수 있|공시 전|합산할 수 없|집계 기간이 다르|달라질 수 있|확정된 [^.]*아닙|확정되지 않|공시되지 않|확정할 수 없)')   # 12/18 sam31: '공시되지 않아 … 확정할 수 없어요'가 '공시 전입니다'와 같은 한계인데 안 잡혀 두 번
 
 
@@ -1660,7 +1664,25 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 px = next((re.search(r'종가 (\d{4}-\d\d-\d\d) ([\d,]+원)', l) for l in ls if re.search(r'종가 \d{4}-', l)), None)
                 a = next((re.search(r'1,000만 원어치면 (\d{4}년) 배당 기준 연 ([\d.]+만 원)\(세전', l) for l in ls if '배당 기준 연' in l), None)
                 b = next((re.search(r'1,000만 원어치면 (\d{4}년 \d+월 \d+일까지) 누적 1주 [\d,]+원 기준 ([\d.]+만 원)\(세전', l) for l in ls if '누적 1주' in l), None)
-                if px and a and a[2] not in body:   # 값이 바뀐 옛 1,000만 원 줄(기준판에서 온 다른 날 종가)은 먼저 뺀다 — 같은 뜻 두 값이 나란히 남지 않게
+                # 12/18 코디네이터: '실용 예시' 아니오 — 소수 주 값(연 9.6만 원) 대신 실제로 살 수 있는 주 수·그 주 수의 누적 배당(세전)·100주 예시가 얼마어치인지(rm 계산 줄 그대로)
+                nn = next((re.search(r'1,000만 원이면 종가 ([\d,]+원) 기준 (\d+)주', l) for l in ls if '주(' in l and '를 살 수 있음' in l), None)
+                na = next((re.search(r'(\d+)주 × (\d{4}년 \d+월 \d+일까지) 누적 1주 [\d,]+원 = 세전 ([\d,]+원)', l) for l in ls if ' = 세전 ' in l), None)
+                nh = next((re.search(r'100주는 종가 [\d,]+원 기준 ([\d,]+만 원)어치', l) for l in ls if '100주는 종가' in l), None)
+                if px and nn and na and f'{nn[2]}주를 살 수' not in body:
+                    for di0 in mids:
+                        for li0, l0 in enumerate(D[di0]['lines']):
+                            t0 = l0 if isinstance(l0, str) else ' '.join(x for x in (l0 or []) if x)
+                            if re.search(r'1,000만 원어치를 사면|같은 (돈|투자금)(이면| 기준)|^- 올해 누적 (?:기준이|배당은|배당이) .*배', t0):
+                                D[di0]['lines'][li0] = ''; log.append('소수 주 1,000만 원 줄 뺌: ' + t0[:40])
+                    rows = [f'- {px[1]} 종가 {nn[1]}이면 1,000만 원으로 {nn[2]}주를 살 수 있어요.',
+                            f'- {nn[2]}주면 {na[2]} 누적 배당이 세전 {na[3]}입니다.']
+                    if nh: rows.append(f'- 앞의 100주 예시는 같은 종가로 {nh[1]}어치예요.')
+                    di = next((i for i in mids if re.search(r'1,000만 원|수익률|시가배당률|매수', D[i]['lines'][0] if isinstance(D[i]['lines'][0], str) else '')), mids[-1])
+                    h = 1 if isinstance(D[di]['lines'][0], str) and D[di]['lines'][0].startswith('## ') else 0
+                    D[di]['lines'][h:h] = ['', *rows]
+                    if isinstance(D[di]['lines'][0], str) and re.match(r'## .*(매수|수익률)', D[di]['lines'][0]): D[di]['lines'][0] = '## 1,000만 원어치면 배당은 얼마일까?'
+                    _save(pkg, D); log.append(f'1,000만 원 실제 주 수 예시 둠({D[di]["f"]}): {rows[0][:40]}'); D = _doc(pkg); body = EL.load(pkg)['body']
+                if px and a and a[2] not in body and not (nn and na):   # 값이 바뀐 옛 1,000만 원 줄(기준판에서 온 다른 날 종가)은 먼저 뺀다 — 같은 뜻 두 값이 나란히 남지 않게
                     for di0 in mids:
                         for li0, l0 in enumerate(D[di0]['lines']):
                             if isinstance(l0, str) and re.search(r'1,000만 원어치를 사면|^- 같은 돈이면 .*누적 배당 기준|^- 올해 누적 (?:기준이|배당은) .*배', l0) and px[2] not in l0 and a[2] not in l0:
@@ -1908,18 +1930,29 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             else: D[di]['lines'][li][si] = None
                             log.append('용어 뜻 문장 뺌: ' + t[:50])
             _save(pkg, D); D = _doc(pkg)
-            # 12/18 sam42 끝 판정: 요약의 '…12.3배였지만, 다음 분기에도 반복된다는 뜻은 아닙니다.'가 한계 자리를 차지해 '4분기 공시 전' 줄이 안 붙었고
-            #   '한계만 한 문장' 아니오 → 이런 덧붙인 반복 부정 절은 떼고 값만 남긴다(한계는 아래 '공시 전' 줄 하나로)
-            RPT = re.compile(r'(\S)(였|이었)지만,? [^.]{0,30}?(반복된다는|이어진다는|계속된다는|되풀이된다는) 뜻은 아(?:닙니다|니에요)\.')
+            # 12/18 코디네이터: 한계 문장은 코드가 넣는 '…4분기(결산) 배당은 … 현재 공시 전' 한 줄만(아래 ㉕). 고치기 LLM이 회마다 새로 넣는
+            #   앞날 단서('다음 분기 4,601원으로 이어지지 않을 수 있습니다'·'…12.3배였지만, 다음 분기에도 반복된다는 뜻은 아닙니다' — sam42·44·45 '한계만 한 문장' 아니오)는
+            #   판정 전에 코드가 뗀다: '…였지만/이지만, <앞날 단서>' 꼴은 앞 값만 남기고, 문장 전체가 단서면 문장을 뺀다.
             for d in D:
                 for li, l in enumerate(d['lines']):
-                    parts = [l] if isinstance(l, str) else list(l or [])
+                    if isinstance(l, str) and (not l.strip() or l.startswith('#') or EL.is_meta_line(l)): continue
+                    head = '- ' if isinstance(l, str) and l.startswith('- ') else ''
+                    parts = [x for x in SENT.split(l[len(head):].strip()) if x.strip()] if isinstance(l, str) else list(l or [])
+                    ch = False
                     for si, t in enumerate(parts):
-                        if t and RPT.search(t):
-                            n = RPT.sub(lambda m: m[1] + m[2] + '어요.', t)
-                            if isinstance(l, str): d['lines'][li] = n
-                            else: d['lines'][li][si] = n
-                            log.append('반복 부정 절 뗌: ' + t[:50])
+                        if not t or '현재 공시 전' in t or not FWD.search(t): continue
+                        m = re.match(r'(.+?\d.*?)(였|이었|이)?지만,? (.+)$', t)
+                        if m and FWD.search(m[3]) and not FWD.search(m[1]):
+                            if m[2] in ('였', '이었'): n = m[1] + m[2] + '어요.'
+                            else:
+                                h = re.sub(r'[^가-힣0-9]', '', m[1])[-1:]
+                                n = m[1] + ('이에요.' if (h and '가' <= h <= '힣' and (ord(h) - 0xAC00) % 28) or (h and h in '013678') else '예요.')
+                        else: n = None
+                        parts[si] = n; ch = True; log.append(('앞날 단서 절 뗌: ' if n else '앞날 단서 문장 뺌: ') + t[:50])
+                    if ch:
+                        ps = [x for x in parts if x]
+                        if isinstance(l, str): d['lines'][li] = (head + ' '.join(ps)) if ps else ''
+                        else: d['lines'][li] = ps or ''
             _save(pkg, D); D = _doc(pkg)
             yq = lambda t: tuple(map(int, re.search(r'(\d{4})년 (\d)분기', t).groups()))
             dec = sorted({x['title'] for x in official.docs if re.search(r'(\d{4})년 (\d)분기(?:\(결산\))? 현금ㆍ현물배당결정', x['title'])}, key=yq)
@@ -1947,7 +1980,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     rows.append(f'- {y}년 {q}분기 배당결정 공시의 배당구분 칸은 「{bg[1]}」' + ('이고, 1주 기준 정규·특별 몫은 배당결정 공시에 따로 나오지 않아요.' if nosp else '입니다.'))
                 # 12/18 sam41: 고치기가 넣은 덧말('세금 적용에 따라 달라질 수 있어요')이 LIM에 걸려 이 줄을 안 넣었는데, 덧말은 아래 (g)에서 BAN_DROP으로 빠져
                 #   한계 문장이 하나도 없는 판이 됐다('한계를 한 문장으로' 아니오) → 곧 빠질 덧말(BAN_DROP) 문장은 한계로 치지 않는다
-                if q < 4 and dm and not any(LIM.search(s0) and not BAN_DROP.search(s0) for s0 in re.split(r'(?<=[.?!])\s+|\n', body)):   # sam16: 한계 문장은 글에 하나만
+                if q < 4 and dm and '현재 공시 전' not in body:   # 12/18 코디네이터: 한계 줄은 코드가 갖는 고정 문장 — 다른 한계 말이 있어도 늘 둔다(다른 한계 말은 아래 (g)에서 뺀다)
                     nq = f'{q + 1}분기' if q < 3 else '4분기(결산)'
                     rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전입니다.')   # sam15 시험: '다음 공시로 확인해야'는 근거 없는 주장으로 LLM 고치기에 걸림 → 사실만   # 같은 숫자 세 번째 문단(fact_repeat) 피해 금액은 안 씀
                 if rows and not at:   # 12/18 sam41: 고치기가 절의 '- 3분기 … 4,601원' 줄을 지워 둘 곳이 없어 한계 줄이 빠졌다 → 누적 배당금 문장 뒤(없으면 첫 절 끝)
@@ -1976,8 +2009,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             h = re.sub(r'[^가-힣]', '', mz[1])[-1:]; t1 = mz[1] + ('이에요.' if (h and (ord(h) - 0xAC00) % 28) or mz[1][-1:] in '013678' else '예요.')
                     lone = not (V._nums(t1) - V._nums(allt().replace(t0, '', 1)))
                     if BAN_DROP.search(t1) and lone: log.append('문장 손질(g): 군말·출처·계산 방식 말 뺌 ' + t1[:30]); continue
-                    if LIM.search(t1):
-                        if seen_lim[0] and lone: log.append('문장 손질(g): 한계 거듭 뺌 ' + t1[:30]); continue
+                    if '현재 공시 전' in t1: seen_lim[0] = True   # 12/18: 코드가 넣은 고정 한계 줄은 늘 남긴다
+                    elif LIM.search(t1):
+                        if (seen_lim[0] or '현재 공시 전' in allt()) and lone: log.append('문장 손질(g): 한계 거듭 뺌(고정 한계 줄 하나만) ' + t1[:30]); continue
                         seen_lim[0] = True
                     if t1 != t0: log.append('문장 손질(g): ' + t0[:30] + ' → ' + t1[:30])
                     ns.append(t1)

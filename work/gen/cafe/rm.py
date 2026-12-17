@@ -221,6 +221,13 @@ class OfficialRM:
             lines.append(f'{name} 1,000만 원어치면 {last}년 {_d}까지 누적 1주 {d2:,}원 기준 {g2:.1f}만 원(세전, 파이어맵 계산)')
             # 12/17 checklist 합집합 '숫자가 사실표에 근거' — 본문의 비교 배수(올해 누적 ÷ 지난해)도 사실표에 계산으로 둔다
             if round(g, 1) > 0: lines.append(f'{name} {last}년 {_d}까지 누적 배당은 {y1}년 배당의 약 {round(g2, 1) / round(g, 1):.1f}배(파이어맵 계산)')
+            # 12/18 코디네이터: checklist '50대 독자 맥락의 실용 예시' 아니오(소제목 '1,000만 원어치면…' 인용) — 1,000만 원 × 배당률은 살 수 없는 소수 주(57.47주) 값이라
+            #   실제로 살 수 있는 주 수(내림)와 그 주 수의 누적 배당(세전), 본문 100주 예시가 지금 종가로 얼마어치인지를 계산해 둔다
+            n = int(10_000_000 // px)
+            if n > 0:
+                lines.append(f'{name} 1,000만 원이면 종가 {px:,.0f}원 기준 {n}주({n * px / 10000:,.1f}만 원)를 살 수 있음(파이어맵 계산)')
+                lines.append(f'{name} {n}주 × {last}년 {_d}까지 누적 1주 {d2:,}원 = 세전 {n * d2:,}원(파이어맵 계산)')
+                lines.append(f'{name} 100주는 종가 {px:,.0f}원 기준 {100 * px / 10000:,.0f}만 원어치(파이어맵 계산)')
         self.add(f'https://finance.yahoo.com/quote/{sc}.KS', f'{name} 1,000만 원어치 배당(파이어맵 계산)', lines, kind='계산')
         return lines
 

@@ -1417,7 +1417,19 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
         tail = lambda l: l[list(SEP.finditer(l))[-1].end():] if SEP.search(l) else ''
         ok = lambda l: isinstance(l, str) and l.startswith(('- ', '· ')) and re.fullmatch(r'[^,.!?]{0,20}?\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)', tail(l)) and not EL.nums(tail(l)) & keep
         cand = [(di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines']) if ok(l)]
-        if not cand: break   # 12/17 sam10: 해마다 목록 오래된 해를 빼자 checklist '2018~2026 중간 연도 빠짐없이' 아니오 → 해마다 줄은 빼지 않는다
+        if not cand:   # 12/17 sam10: 해마다 목록 오래된 해를 빼자 checklist '2018~2026 중간 연도 빠짐없이' 아니오 → 해마다 줄은 빼지 않는다
+            # 12/17 sam13: 대신 단위 숫자가 모두 글 다른 곳(첫 문단·다른 줄)에 이미 있는 '- ' 줄(같은 사실 되풀이)을 하나 뺀다. 그림 숫자·첫 문단·요약은 건드리지 않는다
+            full = RC.body_of(pkg); rep = None
+            for di, d in enumerate(D):
+                if d['summ'] or d['lead']: continue
+                for li, l in enumerate(d['lines']):
+                    if not (isinstance(l, str) and l.startswith('- ')): continue
+                    us = re.findall(UNUM, l)
+                    if len(us) >= 2 and not EL.nums(l) & keep and all(full.count(u) >= 2 for u in us) and re.search(r'[요다]\.?$', l.strip()):
+                        rep = (di, li); break
+                if rep: break
+            if not rep: break
+            log.append('숫자 밀도: 다른 곳에 다 있는 값만 말한 줄 뺌: ' + D[rep[0]]['lines'][rep[1]][:50]); D[rep[0]]['lines'][rep[1]] = ''; _save(pkg, D); continue
         di, li = max(cand, key=lambda c: (len(SEP.findall(D[c[0]]['lines'][c[1]])), c))
         L, k = D[di]['lines'], len(SEP.findall(D[di]['lines'][li]))   # 같은 꼴 목록 줄이 이어지면(해마다 표) 같은 칸을 함께 뺀다 — 줄마다 칸 수가 들쭉날쭉하지 않게
         same = lambda j: 0 <= j < len(L) and ok(L[j]) and len(SEP.findall(L[j])) == k
@@ -1555,8 +1567,29 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     qv = re.findall(r'([\d,]+주) ([\d,]+원)', next((l for l in '\n'.join(tx['snippets']).split('\n') if l.startswith('같은 계산으로 보유 주식 수별')), ''))
                     # 12/17 sam11: 원문 줄 그대로는 [코드 generic](사실표 값·고유명사 없음) → 본문 값 하나를 예로 붙인다
                     row = (f'- {qv[0][0]} 세후 {qv[0][1]}처럼 ' if qv else '- ') + '원 단위는 1원 미만을 버린 단순 계산이라 실제 입금액과 몇 원 다를 수 있습니다.'
+                    # 12/17 sam13: understand 독자가 10주 세후를 15.4% 한 번에 곱해 38,924원이라 '틀렸다' 판정, checklist '세금 계산을 확인할 수 있을 만큼' 아니오
+                    #   → 소득세·지방소득세를 따로 1원 미만 버리는 같은 계산을 10주로 풀어 쓴다(문서의 세후 값과 같을 때만)
+                    dm = re.search(r'1주 ([\d,]+)원 × [\d,]+주', '\n'.join(tx['snippets']))
+                    if qv and dm:
+                        q, dps = int(qv[0][0][:-1].replace(',', '')), int(dm.group(1).replace(',', ''))
+                        g = dps * q; it = g * 14 // 100; lt = it // 10
+                        if f'{g - it - lt:,}원' == qv[0][1]:
+                            row = f'- {q:,}주면 소득세 {it:,}원·지방소득세 {lt:,}원을 1원 미만 버리고 빼 세후 {qv[0][1]}이라 입금액과 몇 원 다를 수 있습니다.'
+                            for di2 in mids:   # 같은 값만 말하던 '10주 … 세후 38,925원' 줄은 뺀다(새 줄이 그 값을 품는다)
+                                for li2, l2 in enumerate(D[di2]['lines']):
+                                    if isinstance(l2, str) and l2.startswith('- ') and qv[0][1] in l2 and V._nums(l2) <= V._nums(row) and '1원' not in l2:
+                                        D[di2]['lines'][li2] = ''; log.append('같은 값 줄 뺌: ' + l2[:40])
                     li = _after_block(*at); D[at[0]]['lines'][li + 1:li + 1] = ['', row]; _save(pkg, D); log.append(f'계산 한계 줄 둠({D[at[0]]["f"]}): {row}')
                     D = _doc(pkg)
+                    # 넣은 뒤 1,000자당 숫자 35 넘으면(⑭는 이 앞에 돈다) 단위 숫자가 모두 다른 곳에 있는 '- ' 줄(되풀이)부터 뺀다 — 해마다 목록·그림 숫자·첫 문단·요약은 그대로
+                    for _ in range(6):
+                        txt = RC.body_of(pkg)
+                        if len(re.findall(UNUM, txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break
+                        rep = next(((di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines'])
+                                    if isinstance(l, str) and l.startswith('- ') and '1원 미만' not in l and len(re.findall(UNUM, l)) >= 2
+                                    and all(txt.count(u) >= 2 for u in re.findall(UNUM, l)) and re.search(r'[요다]\.?$', l.strip())), None)
+                        if not rep: break
+                        log.append('숫자 밀도: 다른 곳에 다 있는 값만 말한 줄 뺌: ' + D[rep[0]]['lines'][rep[1]][:50]); D[rep[0]]['lines'][rep[1]] = ''; _save(pkg, D); D = _doc(pkg)
         except Exception as e: print('   code_fix ㉓ 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)

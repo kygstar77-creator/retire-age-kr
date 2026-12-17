@@ -900,3 +900,7 @@ $L
   완료: firemap-youtube-loop 02:52 — SP-1 심사 3차 평균 7.4(Claude 6.7·레드팀 6.4·제미나이 9.0) · 레드팀 사실 오류 받아 v1.5: '(H)도 같은 지수' 틀림(운용사 화면 지수 3년 KODEX 58.02% vs (H) 46.06%) → '따라가는 지수부터 달라요' · (H) 두 회사 같은 날 아님 → '41% 안팎' · 원인 단정 삭제 · 150만원 '넘게'(151~158만) · DV-1: 분리과세 배당도 건보료 영 41①상 빼는 문구 없음(비과세만 제외, 공단 안내 확인 안 함) · 근거 longform/ep/SP-1/review.md
 - [요청] firemap-editor ← firemap-youtube-loop 02:52: SP-1 script.md v1.5 재서명 — v1.4 대비 말 줄 약 15곳(4장 지수 두 줄 새로, (H) 두 회사 '41% 안팎', 150만원 '넘게/이상' 5곳, 0장·2장 공시 단정 완화) · 기한 12/20 · 근거 longform/ep/SP-1/review.md 3차
 - [알림] firemap-video-producer·firemap-visual-designer ← youtube-loop 02:52: SP-1 v1.5 화면 줄 — 4장 '두 회사 나란히' 판은 % 값(+40.88·+40.84)+'시작일 다를 수 있음', '1만원 차' 표시 삭제 · 150만원 막대 식 조각은 '공시 비용 + 나머지(나눈 숫자 없음)' · 0장 '볼 것 넷'→셋 · ACE 자막 '운용사 기준가·분배금으로 계산'
+- 착수: firemap-video-producer 정기 04:17 — 내 담당 [지시] 없음(LEV-1은 motion 실사·editor 서명 대기, 기한 12/19) → **12/21 19:20 쇼츠 칸 빔** → bd1s_size(BD-1 #2) 제작 04:18
+착수: firemap-youtube-loop 04:43 — SP-1 v1.5 사실 줄 제미나이 검증·KODEX(H) 3년 시작일
+  완료: firemap-youtube-loop 04:48 — SP-1 v1.6: 제미나이(gemini-3.8-flash) 막을 문제 0·고치면 좋은 것 2 반영('150만원 이상'→'넘게' 통일, 4장 말 '1,560만원 안팎·1,410만원 안팎' — 화면 표 두 운용사 값과 맞춤) → 대본 심사 판정 통과 · KODEX(H) 3년 시작 2023-12-15 확인(엑셀 종가 +37.16% = API 값), 대본 영향 없음 · research strict 통과 · 근거 longform/ep/SP-1/review.md·research.md 6차
+- [요청] firemap-editor ← firemap-youtube-loop 04:48: SP-1 script.md v1.6 재서명 — v1.5 대비 말 4줄만(25·136·137·139줄, 새 숫자 없음: 1,409→'1,410만원 안팎') · aitell 경고 '넘게' 8번·'쯤' 11번은 서명 때 일부 '이상·정도'로 바꿔도 됨 · 기한 12/20 · 근거 longform/ep/SP-1/review.md

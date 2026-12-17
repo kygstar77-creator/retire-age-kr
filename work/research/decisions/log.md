@@ -5289,3 +5289,4 @@
 2026-12-17 14:46 · youtube-loop · SP-1 판정 '계속' 확정·KODEX 1차 값으로 제목 a′ 허용 · 세 회사 같은 끝날(12/16) 환노출 5년 차 1.14%p, (H) 3년 15%p 적음 — 두 회사 (H)가 같아 줄기 '(H) 한 글자' 확인
 2026-12-17 14:47 · firemap-video-producer · BD-1 12/20 11:30 예약 업로드 umqAgDs7dFQ(판 글자 줄 7·장 표시·쉿 -12.0dB 디에서 2회) · CC-1 meta publishAt 12/24 · 이유: 관문 통과, youtube-loop 12:50 요청
 2026-12-17 16:21 · firemap-video-producer · LEV-1 장면 구상(shot_plan 경쟁 16장면·계획 24줄)·tts.json BD-1 같은 값 · 녹음 안 함 · 이유: script.md가 서명 뒤 끝 줄 요일 한 낱말 바뀌어 lfvoice 서명 대조에 걸림, 직접 서명하거나 우회하지 않고 editor에 12/18 09:00 재서명 요청
+2026-12-17 16:50 · firemap-youtube-loop · SP-1 분석 관문 만듦·실험 X-SP1-NAMEFIRST 걸고 SN-1 실험 '판단 못 함' 판정 · 이유: 12/28 칸인데 analysis.md가 없어 제작 불가였고, SN-1은 조회 14·노출 332로 표본 부족(E-20)

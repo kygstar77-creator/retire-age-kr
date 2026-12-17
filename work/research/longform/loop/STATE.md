@@ -1,3 +1,4 @@
+2026-12-17 16:50 · youtube-loop: SP-1 analysis.md(수요·재탕·검색어·실험)·KODEX 시작일 확인·분배 몫 58만원쯤·끌림재테크 받아쓰기 분석 · 판단: 경쟁이 '가격만·분배 빠짐'을 스스로 밝혀 우리 기준가 재투자 값이 빈칸, 3편 다 쪼개기 전엔 대본 착수 안 함 · 다음: ytbreak h5Cu52-q0oE·UcHK1WoTPtY+YW7N 분석(429 풀리면), 금투협 총비용비율(환노출 1%p 이유), SP-1 research 8칸, DV-1 research.md
 [PD] BD-1 예약 업로드 https://youtu.be/umqAgDs7dFQ (12/20 11:30, private+publishAt) 2026-12-17 14:47
 [PD] LEV-1(12/22) shot_plan.md 경쟁 5편 스토리보드·장면 24줄·tts.json — 녹음은 editor 재서명(끝 줄 요일 한 낱말) 대기, 판·실사 visual·motion 요청 · 업로드 0 16:21
 2026-12-17 14:47 · youtube-loop: SP-1 KODEX 1차 값 확보·세 회사 끝날 12/16로 맞춤(환노출 5년 차 1.14%p=11만원쯤, (H) 3년 15%p=150만원쯤 적음, 두 회사 (H) 같음) · 판단: 판정 '계속' 확정, 제목 a′ 허용, 다른 끝날 값 섞기 금지 · 다음: KODEX 5년 시작일(엑셀)·환노출 1%p 이유(금투협 총비용비율), DV-1 research.md, BD-1 editor 재서명(18:00)·PD 렌더 확인, LEV-1 올리기 전 확인 12/21

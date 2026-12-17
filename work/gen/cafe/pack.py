@@ -1940,7 +1940,11 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     parts = [x for x in SENT.split(l[len(head):].strip()) if x.strip()] if isinstance(l, str) else list(l or [])
                     ch = False
                     for si, t in enumerate(parts):
-                        if not t or '현재 공시 전' in t or not FWD.search(t): continue
+                        if t and '현재 공시 전' in t:   # sam46: 고치기가 고정 줄을 '…현재 공시 전이라 결론이 달라질 수 있어요'로 바꿈 → 고정 문장으로 되돌림
+                            n = re.sub(r'(현재 공시 전)(?:이라|이어서|이므로|이고|이며|이지만)[^.]*\.', r'\1이에요.', t)
+                            if n != t: parts[si] = n; ch = True; log.append('고정 한계 줄 되돌림: ' + t[:50])
+                            continue
+                        if not t or not FWD.search(t): continue
                         m = re.match(r'(.+?\d.*?)(였|이었|이)?지만,? (.+)$', t)
                         if m and FWD.search(m[3]) and not FWD.search(m[1]):
                             if m[2] in ('였', '이었'): n = m[1] + m[2] + '어요.'

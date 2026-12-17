@@ -1827,7 +1827,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 # sam15: '배당구분 칸은 「분기배당」' 줄로는 '정규 분기 배당액과 구분' 아니오 → 분기보고서 사유 원문('정규 분기배당을 포함해 30조원 규모')이 있으면 그 말로 구분한다
                 rg = next((re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn) for x in official.docs if '배당 사유' in x['title'] for sn in x['snippets']
                            if re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn)), None)
-                if rg and nosp and '이렇게 커진 것은 회사가' in body and '정규 분기배당 몫' not in body:   # 12/17 sam19: 정규 몫 줄을 빼자 '정규 분기 배당액과 구분' 아니오 → 짧은 회사 말로
+                if rg and nosp and '이렇게 커진 것은 회사가' in body and '정규 분기배당 몫' not in body and '정규 분기배당을 포함' not in body:   # 12/17 sam19: 정규 몫 줄을 빼자 '정규 분기 배당액과 구분' 아니오 → 짧은 회사 말로
                     nm0 = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), '회사')
                     rows.append(f"- {nm0}는 이번 배당 가운데 정규 분기배당 몫을 따로 나누어 밝히지 않았어요.")
                 elif rg and nosp and '정규 몫' not in body and '이렇게 커진 것은 회사가' not in body:
@@ -2014,6 +2014,16 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                                 short = f'- {nm}는 이번 배당 가운데 정규 분기배당 몫을 따로 나누어 밝히지 않았어요.'
                                 d1['lines'][l1i] = '' if '정규 분기배당 몫' in EL.load(pkg)['body'] else short; log.append('정규 몫 줄 짧게(첫머리 결의 문장이 총액): ' + l1[:40])
                     _save(pkg, D)
+                    # 12/18 sam32: 첫머리 까닭 문장이 '정규 분기배당을 포함해 … 규모'로 정규·특별을 이미 가르면 '정규 몫을 따로 밝히지 않았다' 줄은
+                    #   '한계는 한 문장만' 질문이 둘째 한계로 짚는다(4분기 공시 전 줄과 둘) → 그 줄은 뺀다
+                    if '정규 분기배당을 포함' in why:
+                        D = _doc(pkg)
+                        for d1 in D:
+                            if d1['lead'] or d1['summ']: continue
+                            for l1i, l1 in enumerate(d1['lines']):
+                                if isinstance(l1, str) and '정규 분기배당 몫을 따로' in l1:
+                                    d1['lines'][l1i] = ''; log.append('정규 몫 줄 뺌(첫머리 까닭이 정규 포함 총액): ' + l1[:40])
+                        _save(pkg, D)
         except Exception as e: print('   code_fix ㉗ 예외:', repr(e)[:160])
     # 12/17 sam19: 말투 질문 9개('-요/-습니다 고르게')가 이미 바뀐 연도 목록의 이름표 줄('연도별 … · 시가배당률(%)', 끝맺음 없음)을 짚음 → 회사 이름 붙인 '-요' 문장으로
     if medium == 'cafe' and official is not None:

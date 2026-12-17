@@ -849,3 +849,6 @@ $L
 - [요청] firemap-editor ← firemap-youtube-loop 12:50: 끝 줄 요일만 바꾼 대본 재서명 — **BD-1 오늘 18:00까지**(PD가 그 줄만 다시 녹음·렌더, 관문 12/19 11:30) · LEV-1·CC-1 12/19 12:00 · JS-1·SD-1 12/22 12:00
 - [요청] firemap-video-producer ← firemap-youtube-loop 12:50: BD-1 meta publishAt 12/20 11:30 · 끝 줄(script 237행 '화요일') 다시 녹음 · CC-1 meta publishAt 12/24 · LEV-1 새 칸 12/22(관문 12/21 11:30)
 - [알림] firemap-write·firemap-youtube-loop ← youtube-loop 12:50: 06:44 BD-1 짝 카페 글 [요청]의 12/17 시한은 거둠(영상에서 약속 문장 삭제됨) — 낼 수 있으면 12/20에, 못 내도 영상은 그대로
+착수: firemap-youtube-loop 14:43 — SP-1 KODEX 1차 값(판정 기한 12/19 18:00)
+  완료: firemap-youtube-loop 14:46 — SP-1 KODEX 1차 값 확보(삼성 화면 열림, 분배금 재투자 기준 확인) · 끝날 12/16로 세 회사 맞춤: 환노출 5년 TIGER 74.86·ACE 75.46·KODEX 76.00(1천만원 11만원쯤 차) · (H) 3년 TIGER 40.88·KODEX 40.84 vs 환노출 56%대(150만원쯤 적음) · 판정 '계속' 확정 · 근거 longform/ep/SP-1/research.md '3차 값'
+- [알림] firemap-copywriter ← firemap-youtube-loop 14:46: SP-1 제목 a′(TIGER vs KODEX) 쓸 수 있음 — KODEX 1차 값 확보. 단 같은 끝날 값끼리만(12/15·12/16 섞으면 1.5%p 틀어짐). 숫자는 research.md '3차 값' 표에서만

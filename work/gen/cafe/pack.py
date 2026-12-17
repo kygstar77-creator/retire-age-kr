@@ -866,7 +866,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             rows = ['사업보고서 기준 해마다 보통주 1주당 배당금'] + [f'· {y}년 {r[0]}원' + (f', 연결 배당성향 {r[1]}%' if 1 in want and r[1] else '') +
                                                        (f', 현금배당수익률 {r[2]}%' if 2 in want and r[2] else '') for y, r in sorted(Y.items())]
         else:
-            rows = ['연도별 보통주 1주당 현금배당금(DART 사업보고서 기준)'] + [f'- {y}년 {r[0]}원' + (f' · 배당성향 {r[1]}%' if 1 in want and r[1] else '') +
+            rows = ['연도별 보통주 주당 현금배당금(DART 사업보고서 기준)']   # readcheck는 머리줄 '1주'도 숫자로 센다(12/17)
+            rows = rows + [f'- {y}년 {r[0]}원' + (f' · 배당성향 {r[1]}%' if 1 in want and r[1] else '') +
                                                              (f' · 배당수익률 {r[2]}%' if 2 in want and r[2] else '') for y, r in sorted(Y.items())]
         di, li, si = at; L = D[di]['lines']   # 첫 해마다 문장 자리에 둔다 — 그 줄 앞 문장은 위, 뒤 문장은 아래로
         if li < len(L) and isinstance(L[li], list): L[li:li + 1] = [L[li][:si], '', *rows, '', L[li][si:]]
@@ -966,6 +967,16 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     old_ss = [(i, j) for i, l in enumerate(D[0]['lines']) if isinstance(l, list) for j, s in enumerate(l)
                               if s and (big := {n for n in V._nums(s) if len(n.replace('.', '')) >= 2}) and big <= rn | {ratio}]   # '1주당'의 1은 안 셈(rn과 같은 자). 첫 문장도(12/3 v24: Self-Refine이 배수 문장을 맨 앞으로 옮겨 두 번 됨)
                     for i, j in old_ss: D[0]['lines'][i][j] = None
+                    # 12/17 sam6: 첫 문장 '3분기 주당 배당금 4,601원은 2분기 374원의 약 12.3배였습니다'(결과 숫자라 위에서 안 지움) 뒤에 새 배수 문장이 붙어 12.3배가 두 번 —
+                    #   남은 옛 문장의 배수 마디만 떼어 결과 숫자 문장으로('…배당금은 4,601원입니다')
+                    rx = re.compile(r'^(.*?\S)\s+([\d,.]+\s*(?:원|달러))(?:은|는)\s.*?' + re.escape(ratio) + r'\s*배\S*?[.!]?$')
+                    for i, l in enumerate(D[0]['lines']):
+                        if not isinstance(l, list): continue
+                        for j, x in enumerate(l):
+                            m = x and ratio in V._nums(x) and rx.match(x.strip())
+                            if m:
+                                hd = m.group(1); jo = '은' if '가' <= hd[-1] <= '힣' and (ord(hd[-1]) - 0xAC00) % 28 else '는'
+                                l[j] = f'{hd}{jo} {m.group(2)}입니다.'; log.append(f'첫 문단 배수 두 번 → 옛 문장 배수 마디 뗌: {x.strip()[:50]}')
                     li = next((i for i, l in enumerate(D[0]['lines']) if isinstance(l, list) and any(l)), None)
                     if li is None: D[0]['lines'][0:0] = [[], '']; li = 0
                     L = D[0]['lines'][li]; k = next((j for j, s in enumerate(L) if s), -1) + 1
@@ -1228,6 +1239,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 row = next((a for a in alts if not EL.shingles(a) & cs), row)
             d = next(x for x in D if x['f'] == part)
             li = max(range(len(d['lines'])), key=lambda i: len(V._nums(' '.join(x for x in d['lines'][i] if x) if isinstance(d['lines'][i], list) else (d['lines'][i] or '')) & V._nums(line)))
+            # 12/17 tf1217-3: 목록 머리줄('연도별 … 1주당 현금배당금')이 뽑혀 연도 목록 한가운데 '100주 세금 합계' 줄이 끼었다 → 목록이 이어지면 목록 끝 뒤에 둔다
+            _li = lambda x: isinstance(x, str) and re.match(r'\s*[-·•] ', x or '')
+            while li + 1 < len(d['lines']) and _li(d['lines'][li + 1]): li += 1
             d['lines'][li + 1:li + 1] = ['', row]; have |= EL.nums(row); log.append(f'그림 {img} 숫자 본문에 둠: {row}')
         _save(pkg, D)
     # ⑯ 블로그·카페: 사실표 계산 줄 '같은 계산으로 보유 주식 수별 세후'(storm.official_for)가 본문에 없으면 100주 세후 값이 든 줄 바로 뒤에 목록 한 줄로.
@@ -1306,6 +1320,27 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         c = _yo(d['lines'][i][2:])
                         if c: log.append(f'말투 섞기(한눈에 정리): {d["lines"][i][-10:]} → {c[-8:]}'); d['lines'][i] = '- ' + c
             _save(pkg, D)
+    # ㉒ 절 하나가 말끝 한 가지뿐(문장·목록 줄 두 개 넘게 다 '-요' 또는 다 '-니다') → 둘째 것만 다른 말투로(_hap/_yo 표, 숫자·낱말 그대로).
+    #    12/17 dry tf1217-3 sam1·sam5: 첫머리 세 문장이 다 '-에요'라 checklist '각 절에서 -요와 -습니다를 고르게 섞는가 → 아니오'만 남아 막혔다
+    #    (⑬은 합쇼가 너무 많을 때만 해요체로 바꾸고, ⑪은 끝 두 자가 같을 때만 — '이에요·배예요'는 둘 다 못 잡는다)
+    if medium == 'cafe':
+        D = _doc(pkg); ch = 0
+        for d in D:
+            if d['summ']: continue
+            us = [(li, si, t) for li, l in enumerate(d['lines']) if isinstance(l, list) for si, t in enumerate(l) if t and t.strip()] \
+                + [(li, None, l) for li, l in enumerate(d['lines']) if isinstance(l, str) and l.startswith('- ')]
+            us = sorted([u for u in us if EL.H_END.search(u[2].strip()) or EL.Y_END.search(u[2].strip())], key=lambda u: (u[0], u[1] or 0))
+            if len(us) < 2: continue
+            ys = [u for u in us if EL.Y_END.search(u[2].strip())]
+            if len(ys) not in (0, len(us)): continue
+            f = _hap if ys else _yo
+            for li, si, t in us[1:] + us[:1]:
+                c = f(t)
+                if not c or V._nums(c) != V._nums(t): continue
+                if si is None: d['lines'][li] = c
+                else: d['lines'][li][si] = c
+                log.append(f'말투 한 가지뿐({d["f"]}): {t.strip()[-10:]} → {c[-10:]}'); ch += 1; break
+        if ch: _save(pkg, D)
     # ⑪ 같은 말끝 세 문장 연속(readcheck '어미반복' 셈 그대로: readcheck.sents·끝 한글 두 자) → 세 번째 문장 말끝만 바꾼다.
     #    12/3 v6: Self-Refine에 말로 시키면 문장을 붙여 86자 '긴문장'을 만들거나(3회) 다른 곳에 새로 생겼다(1회 4곳→2회 1곳→3회 긴문장) → 코드가 한 문장씩.
     #    카페 '-니다'는 표로 바꾸고(있습니다→있어요 등), 표에 없거나 블로그('-다')면 그 한 문장만 다시 쓰게 해 숫자가 같고 말끝이 달라졌을 때만 넣는다.
@@ -1361,7 +1396,14 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
         tail = lambda l: l[list(SEP.finditer(l))[-1].end():] if SEP.search(l) else ''
         ok = lambda l: isinstance(l, str) and l.startswith(('- ', '· ')) and re.fullmatch(r'[^,.!?]{0,20}?\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)', tail(l)) and not EL.nums(tail(l)) & keep
         cand = [(di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines']) if ok(l)]
-        if not cand: break
+        if not cand:
+            # 12/17 tf1217-3: 남은 숫자가 다 한 마디 줄(해마다 목록 '- 2018년 1,416원')이라 뺄 칸이 없어 41에서 멈췄다 → 해마다 목록의 가장 오래된 해부터 한 줄씩(최근 5년은 남긴다)
+            yr = re.compile(r"- (\d{4})년 [\d,]+원$")   # 원만: 미국 ETF 해마다 목록(us_yearly)은 checklist 추이 항목용이라 안 뺀다
+            blk = [(di, [li for li, l in enumerate(d['lines']) if isinstance(l, str) and yr.match(l) and not EL.nums(l) & keep])
+                   for di, d in enumerate(D) if not d['summ'] and not d['lead']]
+            blk = [(di, ls) for di, ls in blk if len(ls) > 5]
+            if not blk: break
+            di, ls = blk[0]; old = D[di]['lines'][ls[0]]; D[di]['lines'][ls[0]] = None; _save(pkg, D); log.append(f'숫자 밀도: 해마다 목록 가장 오래된 줄 뺌({old})'); continue
         di, li = max(cand, key=lambda c: (len(SEP.findall(D[c[0]]['lines'][c[1]])), c))
         L, k = D[di]['lines'], len(SEP.findall(D[di]['lines'][li]))   # 같은 꼴 목록 줄이 이어지면(해마다 표) 같은 칸을 함께 뺀다 — 줄마다 칸 수가 들쭉날쭉하지 않게
         same = lambda j: 0 <= j < len(L) and ok(L[j]) and len(SEP.findall(L[j])) == k
@@ -1443,12 +1485,23 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     y, q, k, v = miss[0]
                     add = f'{y}년 {q}분기{"(결산)" if k else ""} 배당은 1주 {v}원입니다.'
                 elif miss:
-                    add = '공시마다 1주 배당금(보통주)\n' + '\n'.join(f'{mk}{y}년 {q}분기{"(결산)" if k else ""} {v}원' for y, q, k, v in qs)
+                    add = '공시마다 주당 배당금(보통주)\n' + '\n'.join(f'{mk}{y}년 {q}분기{"(결산)" if k else ""} {v}원' for y, q, k, v in qs)   # 12/17 sam6: 빠진 두 줄만 두자 checklist '결산·1~3분기 구분' 아니오(목록에 2·3분기가 없음) → 목록이면 공시 전부
                 else:
                     add = ''
                 if add:
                     open(fp, 'w', encoding='utf-8').write(t + '\n\n' + add + '\n')
                     log.append(f'배당결정 공시 넣음({tgt}: {len(miss)}건 빠짐)')
+                    # 넣은 뒤 1,000자당 숫자 35 넘으면(⑭는 이 앞에 돈다) 해마다 목록 가장 오래된 해부터 한 줄씩 — 최근 5년은 남긴다
+                    import readcheck as RC
+                    yr = re.compile(r'- (\d{4})년 [\d,]+원$')
+                    for _ in range(10):
+                        txt = RC.body_of(pkg)
+                        if len(re.findall(r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)', txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break
+                        D = _doc(pkg)
+                        blk = [(di, [li for li, l in enumerate(d['lines']) if isinstance(l, str) and yr.match(l)]) for di, d in enumerate(D) if not d['summ'] and not d['lead']]
+                        blk = [(di, ls) for di, ls in blk if len(ls) > 5]
+                        if not blk: break
+                        di, ls = blk[0]; o = D[di]['lines'][ls[0]]; D[di]['lines'][ls[0]] = None; _save(pkg, D); log.append(f'숫자 밀도: 해마다 목록 가장 오래된 줄 뺌({o})')
     except Exception as e: print('   code_fix 배당결정 목록 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)
@@ -1491,6 +1544,15 @@ def _yo(s):
     if t.endswith('입니다'):
         pre = t[:-3]; ch = pre[-1:] if pre else ''
         if '가' <= ch <= '힣': return pre + ('이에요' if (ord(ch) - 0xAC00) % 28 else '예요') + '.'
+    return None
+
+
+def _hap(s):
+    """'-요.' 한 문장을 '-니다.'로(_yo 거꾸로, 12/17). 표에 없는 꼴이면 None."""
+    t = s.rstrip().rstrip('.!')
+    for a, b in _YO:
+        if t.endswith(b) and b != '나요': return t[:-len(b)] + a + '.'
+    if t.endswith(('이에요', '예요')) and not t.endswith('세요'): return t[:-(3 if t.endswith('이에요') else 2)] + '입니다.'
     return None
 
 

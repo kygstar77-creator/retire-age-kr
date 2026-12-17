@@ -195,13 +195,17 @@ PROMPT = ('아래 8개 문단은 유튜브 경제·부동산 영상에서 말한
 def prep(ep, seed=None):
     seed = seed if seed is not None else int(datetime.datetime.now().strftime('%m%d%H%M'))
     rng = random.Random(seed)
+    rng_c = random.Random(f'{seed}-comp')   # 12/18: 경쟁 문단은 우리 대본과 따로 뽑음(같은 seed면 대본을 고쳐도 같은 경쟁 문단 — 판끼리 비교되게)
     log = []
     np_ = os.path.join(ep, 'check', 'blind_norm.json')
     if os.path.exists(np_):
-        for x in json.load(open(np_, encoding='utf-8')).get('items', []): _CACHE[x['raw']] = x
+        for x in json.load(open(np_, encoding='utf-8')).get('items', []):
+            if x.get('ok'): _CACHE[x['raw']] = x
     a = [('ours', 'script.md ' + h, p) for h, p in ours(ep, rng)]
-    b = [('comp', src, p) for src, p in competitors(ep, rng, log)]
+    b = [('comp', src, p) for src, p in competitors(ep, rng_c, log)]
     os.makedirs(os.path.join(ep, 'check'), exist_ok=True)
+    seen = {x['raw'] for x in log}             # 지난 정리 결과도 남김(다음 판 재사용)
+    log += [x for r, x in _CACHE.items() if r not in seen]
     json.dump({'seed': seed, 'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'items': log},
               open(os.path.join(ep, 'check', 'blind_norm.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if len(a) < N_EACH or len(b) < N_EACH: sys.exit(f'문단 모자람 ours {len(a)} comp {len(b)}')

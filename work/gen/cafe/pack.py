@@ -1722,6 +1722,40 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             L[a] = f"{re.match(r'\s*(?:[-·] )?', L[a])[0]}{hi}년 {ma[1]}이 {ma[2]}년보다 많았던 것은 회사가 잔여 재원 {mb[1]}을 특별 배당금 성격으로 더해 지급했기 때문이에요."
                             L[b] = ''; log.append(f'줄어든 해와 회사 사유 한 줄로({d1["f"]}): ' + L[a][:40])
                 _save(pkg, D)
+                # 12/18 sam37 끝 판정: 요약의 '- 연간 주당 배당금이 2020년 2,994원에서 2021년 1,444원으로 줄어든 사례가 있어요.'(까닭 없음)도 같은 질문에 걸린다
+                #   → 본문에 회사 사유(잔여 재원 X을 특별 배당금 성격으로)가 있으면 요약 줄도 같은 꼴로 짧게
+                D = _doc(pkg); bt = RC.body_of(pkg); mb = re.search(rf'잔여 ?재원 ([\d.]+조 ?원)을 특별 배당금 성격으로', bt)
+                for d1 in D:
+                    if not (d1['summ'] and mb): continue
+                    for i, l in enumerate(d1['lines']):
+                        ma = isinstance(l, str) and re.search(rf'{hi}년 ([\d,]+원)에서 (\d{{4}})년 ([\d,]+원)으로 줄어든', l)
+                        if ma and '때문' not in l:
+                            d1['lines'][i] = f"{re.match(r'\s*(?:[-·] )?', l)[0]}{hi}년 {ma[1]}이 {ma[2]}년보다 많았던 것은 특별 배당금 성격의 잔여 재원 {mb[1]}이 더해졌기 때문이에요."
+                            log.append('요약의 줄어든 해 줄에 사유: ' + d1['lines'][i][:40])
+                _save(pkg, D)
+            # 12/18 sam37 끝 판정: 고치기가 첫 문장에 '세후 수령액 389,245원은 적용 세금에 따라 달라질 수 있어요'를 붙여 한계 문장이 둘·키워드 질문 아니오
+            #   → '…N원은 (숫자 없는 말)에 따라 달라질 수 있어요/습니다' 꼴은 'N원이에요'로(값은 그대로)
+            D = _doc(pkg)
+            for d1 in D:
+                for i, l in enumerate(d1['lines']):
+                    for j, x in (enumerate(l) if isinstance(l, list) else [(None, l)]):
+                        if not isinstance(x, str): continue
+                        y = re.sub(r'(세후 (?:수령액|배당금)) ([\d,]+원)(?:은|는) [^.\d]{0,20}?에 따라 달라질 수 있(?:어요|습니다)\.', r'\1은 \2이에요.', x)
+                        y = re.sub(r'([\d,]+원)(?:은|는) [^.\d]{0,20}?에 따라 달라질 수 있(?:어요|습니다)\.', r'\1이에요.', y)
+                        if y != x:
+                            if j is None: d1['lines'][i] = y
+                            else: d1['lines'][i][j] = y
+                            log.append('값 뒤 덧말 뗌: ' + y[:50])
+            _save(pkg, D)
+            # 12/18 sam37: 굳은 개요의 어색한 소제목 — '분기 배당을 다음 수령액에 반영하면 얼마일까?'(절 내용은 분기 배당 변화·누적·연도 목록),
+            #   '확정 배당과 주주환원 전망의 차이는 무엇일까?'(절 내용은 결의 총액·지급일·잔여 재원 예상치, 차이 설명 없음 → 제목·소제목 질문 아니오) → 절 내용 말로
+            D = _doc(pkg); hd = {r'## 분기 배당을 다음 수령액에 반영하면 얼마일까\?': '## 분기 배당은 얼마나 달라졌을까?',
+                                 r'## 확정 배당과 주주환원 전망의 차이는 무엇일까\?': '## 3분기 배당 총액과 남은 주주환원 재원은 얼마일까?'}
+            for d1 in D:
+                for i, l in enumerate(d1['lines']):
+                    for k, v in hd.items():
+                        if isinstance(l, str) and re.fullmatch(k, l.strip()): d1['lines'][i] = v; log.append(f'소제목 바꿈({d1["f"]}): {l.strip()} → {v}')
+            _save(pkg, D)
             # 12/18 sam33 끝 판정: 고치기가 첫 문단 둘째 문장 머리를 회사 이름으로 바꿔('삼성전자 배당금은 … 삼성전자 배당금은 직전 분기 …') 키워드 질문 아니오
             #   → 첫 문단에서 회사 이름으로 시작하는 문장이 둘 이상이면 둘째부터 '이번'으로
             nm1 = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), None)

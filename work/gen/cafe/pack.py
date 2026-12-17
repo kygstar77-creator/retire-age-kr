@@ -2077,6 +2077,32 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 for li in lone: L[li] = ''
                 ch = True; log.append('누적 문장에 분기 값 붙이고 외톨이 분기 줄 뺌: ' + ns[:50])
             if ch: _save(pkg, D)
+            # 12/18 sam28: 이해 시험 미달 — '조회 기준일인 2026-12-17에 100주를 보유했다고 가정하면'이 11월 27일에 이미 지급된 배당을 받을 수 있는 것처럼 읽혔다
+            #   → 보유 가정은 그 배당의 배당기준일(공식 배당결정 공시)로. 또 쓰기 캐시(전날)의 'YYYY-MM-DD 기준으로·현재'가 사실표 조회일(오늘)과 하루 어긋나
+            #   한 글에 날짜 둘 → 사흘 안쪽 어긋난 조회 날짜는 사실표 조회일로 맞춘다
+            if official is not None:
+                snip = ' '.join(' '.join(x.get('snippets', [])) for x in official.docs)
+                qd = (re.findall(r'조회일 (\d{4}-\d\d-\d\d)', snip) or [None])[-1]
+                bd = next((re.search(r'배당기준일 (\d{4}-\d\d-\d\d)\((\d+월 \d+일)\)', ' '.join(x.get('snippets', [])))
+                           for x in reversed(official.docs) if '배당결정' in x.get('title', '') and re.search(r'배당기준일 \d{4}-\d\d-\d\d\(', ' '.join(x.get('snippets', [])))), None)
+                D = _doc(pkg); ch = False
+                def _fixd(t):
+                    t2 = t
+                    if bd: t2 = re.sub(r'(?:이 배당을 기준으로 )?조회 기준일인 \d{4}-\d\d-\d\d에 (\d[\d,]*주)를 보유했다고 가정하면', rf'배당기준일 {bd[2]}에 \1를 보유했다면', t2)
+                    t2 = re.sub(r',? ?조회 기준일인 \d{4}-\d\d-\d\d 기준 ', ' ', t2)
+                    if qd:
+                        q0 = datetime.date.fromisoformat(qd)
+                        t2 = re.sub(r'(\d{4}-\d\d-\d\d)(?= (?:기준으로|현재))', lambda mm: qd if 0 < (q0 - datetime.date.fromisoformat(mm[1])).days <= 3 else mm[1], t2)
+                    return t2
+                for d in D:
+                    for li, l in enumerate(d['lines']):
+                        if isinstance(l, str) and not l.startswith(('기준일', '#')):
+                            n2 = _fixd(l)
+                            if n2 != l: d['lines'][li] = n2; ch = True; log.append('보유 가정·조회 날짜 맞춤: ' + n2[:50])
+                        elif isinstance(l, list):
+                            for k, x in enumerate(l):
+                                if x and _fixd(x) != x: l[k] = _fixd(x); ch = True; log.append('보유 가정·조회 날짜 맞춤: ' + l[k][:50])
+                if ch: _save(pkg, D)
             # 12/18 sam26: '- 세율은 15.4%(소득세 14%·지방소득세 1.4%)입니다.'가 '자료 취득 경로·계산 방식·용어 뜻은 설명하지 않았는가'(사장님 규칙 12/17 '계산 방식은 끝 한 줄') 아니오 —
             #   세율만 말하는 줄은 뺀다(세금 금액 줄은 그대로 — 숫자와 해석)
             D = _doc(pkg); ch = False

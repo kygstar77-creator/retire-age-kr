@@ -1748,6 +1748,19 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         c = mh[3][-1]; cp = '이에요' if '가' <= c <= '힣' and (ord(c) - 0xAC00) % 28 else '예요'
                         d1['lines'][i] = f'{mh[1]}{mh[2]} {mh[3]}{cp}.'; log.append('결론 흔드는 덧말 뗌: ' + l[:40])
             _save(pkg, D)
+            # 12/18 sam36: '가장 큰 변화의 이유' 질문이 '올해 누적 배당은 2025년 배당의 약 3.2배예요.'(1,000만 원 절)를 짚었다 — 까닭(3분기 결의)은 첫 문단에만 있다
+            #   → 첫 문단 결의 문장('N분기에 정규 분기배당을 포함해 X조원 규모의 현금배당')이 있으면 그 줄에 같은 까닭을 잇는다(숫자는 결의 문장 값 그대로)
+            bt = RC.body_of(pkg); mq = re.search(r'(\d)분기에 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모의 현금배당', bt)
+            if mq:
+                D = _doc(pkg)
+                for d1 in D:
+                    for i, l in enumerate(d1['lines']):
+                        if not isinstance(l, str): continue
+                        mx = re.match(r'(\s*(?:[-·] )?)올해 누적 배당은 (\d{4})년 배당의 약 ([\d.]+)배(?:예요|입니다|였어요|였습니다)\.$', l)
+                        if mx:
+                            d1['lines'][i] = f'{mx[1]}올해 누적 배당이 {mx[2]}년 배당의 약 {mx[3]}배로 커진 것은 {mq[1]}분기 {mq[2]} 규모 현금배당이 더해졌기 때문이에요.'
+                            log.append('누적 배수 줄에 까닭 이음: ' + d1['lines'][i][:50])
+                _save(pkg, D)
             # 12/17 sam10: understand 독자가 10주 세후를 15.4%로 바로 곱해 38,924원이라 '1원 차이'를 짚었고, checklist '결론을 바꿀 수 있는 한계를 한 문장으로' 아니오
             #   → 사실표 세금 계산 문서의 '원 단위 처리는 단순 계산(1원 미만 버림)…' 줄이 본문에 없으면 보유 주식 수별 세후 줄 뒤에 그대로
             tx = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
@@ -2207,6 +2220,13 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if nm and nm not in x1 and re.match(r'\d{4}년 ', x1): x1 = nm + ' ' + x1
                         if x1 != x0 and V._nums(x1) == V._nums(x0): ld['lines'][fs[0]][fs[1]] = x1; _save(pkg, D); log.append('첫 문장에 회사 이름·제목 말: ' + x1[:50])
                 except Exception as e: print('   code_fix 첫 문장 키워드 예외:', repr(e)[:160])
+                # 12/18 sam33~36: 제목이 '100주 세후 배당 수령액은 얼마일까?'처럼 회사 이름 없이 나와 키워드 질문이 계속 아니오(검색 말 '삼성전자 배당'이 제목에 없다)
+                #   → 배당결정 공시 회사 이름이 제목에 없으면 앞에 붙인다(지난 카페 글 제목도 대상 이름으로 시작: 'PLUS 고배당주 …'·'S&P500 배당률 …')
+                try:
+                    tp = os.path.join(pkg, 'title.txt'); tt = open(tp, encoding='utf-8').read().strip() if os.path.exists(tp) else ''
+                    nm = next((x['title'].split()[0] for x in (official.docs if official else []) if '배당결정' in x.get('title', '')), '')
+                    if tt and nm and nm not in tt: open(tp, 'w', encoding='utf-8').write(f'{nm} {tt}\n'); log.append(f'제목에 회사 이름: {nm} {tt}')
+                except Exception as e: print('   code_fix 제목 이름 예외:', repr(e)[:160])
             # 12/17 sam22: '## 1,000만 원어치면 배당은 얼마일까?' 바로 아래 첫 줄이 '- 2025년 배당성향은 25.10%, 시가배당률은 1.50%였어요.'(연도 목록 2025년 줄과 같은 값)라
             #   소제목을 짚은 '50대 독자 활용 정보' 아니오 5개 → 연도 목록에 이미 있는 그 해 성향·시가배당률을 따로 말하는 줄은 뺀다(목록이 처음 만들어질 때만 돌던 규칙을 매번)
             D = _doc(pkg); ch = False

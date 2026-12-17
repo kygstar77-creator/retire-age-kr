@@ -2034,10 +2034,48 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             D = _doc(pkg); ch = False
             for d in D:
                 L = d['lines']; yl = [(li, int(m[1])) for li, l in enumerate(L) for m in [re.match(r'\s*- (\d{4})년 [\d,]+원 · ', l if isinstance(l, str) else '')] if m]
-                for k, (li, y) in enumerate(yl):
-                    if sum(1 for _, y2 in yl if y2 == y) > 1 and k + 1 < len(yl) and yl[k + 1][1] < y:
-                        L[li] = ''; ch = True; log.append(f'연도 목록 같은 해 두 번 → 어긋난 줄 뺌: {y}년')
+                while True:   # 12/17 sam25: 목록 뒤 따로 떨어진 '- 2018년 …'(앞 줄 해 2025가 더 큼)는 다음 줄이 없어 안 걸렸다 → 앞 줄 해가 더 큰 쪽도. 한 번에 하나씩 빼고 다시 센다
+                    yl = [(li, int(m[1])) for li, l in enumerate(L) for m in [re.match(r'\s*- (\d{4})년 [\d,]+원 · ', l if isinstance(l, str) else '')] if m]
+                    hit = next(((li, y) for k, (li, y) in enumerate(yl) if sum(1 for _, y2 in yl if y2 == y) > 1 and
+                                ((k + 1 < len(yl) and yl[k + 1][1] < y) or (k > 0 and yl[k - 1][1] > y))), None)
+                    if not hit: break
+                    L[hit[0]] = ''; ch = True; log.append(f'연도 목록 같은 해 두 번 → 어긋난 줄 뺌: {hit[1]}년')
             if ch: _save(pkg, D)
+            # 12/17 sam25: 값만 든 외톨이 줄 '- 2026년 1분기 372원'(나머지 분기 줄은 되풀이로 빠짐)이 남고, 누적 문장 '9월 30일까지 누적 주당 배당금은 5,347원'은
+            #   어느 분기를 더한 값인지 없었다(점검 '합계·누계를 이루는 기간별 금액을 모두 밝혔는가'). 공식 배당결정 공시의 분기 값 합이 누적과 같을 때만
+            #   누적 문장에 분기 값을 괄호로 붙이고 외톨이 분기 줄은 뺀다(숫자는 공식 원문 그대로, 합이 다르면 손대지 않음)
+            D = _doc(pkg); ch = False
+            for d in D:
+                if d['summ'] or d['lead']: continue
+                L = d['lines']; tx = lambda l: l if isinstance(l, str) else l[0] if isinstance(l, list) and len(l) == 1 and isinstance(l[0], str) else ''   # 한 문장짜리 줄은 [문장] 꼴로도 온다
+                lone = [li for li, l in enumerate(L) if re.match(r'- \d{4}년 \d분기 [\d,]+원\s*$', tx(l).strip())]
+                ci = next((li for li, l in enumerate(L) if re.search(r'(\d{4})년 \d+월 \d+일까지 누적 주당 배당금은 ([\d,]+)원', tx(l)) and '분기' not in tx(l)), None)
+                if not lone or ci is None or not official: continue
+                cs = tx(L[ci]); cm = re.search(r'(\d{4})년 \d+월 \d+일까지 누적 주당 배당금은 ([\d,]+)원', cs); y = cm[1]
+                qv = {}
+                for x in official.docs:
+                    q = re.search(r'(\d)분기', x['title']); v = re.search(r'보통주 ([\d,]+)원', (x.get('snippets') or [''])[0])
+                    if '배당결정' in x['title'] and f'{y}년' in x['title'] and q and v: qv.setdefault(q[1], v[1])
+                qs = sorted(qv.items())
+                if not qs or sum(int(v.replace(',', '')) for _, v in qs) != int(cm[2].replace(',', '')): continue
+                ns = cs.replace(f'누적 주당 배당금은 {cm[2]}원', f"누적 주당 배당금은 {cm[2]}원({'·'.join(f'{q}분기 {v}원' for q, v in qs)})", 1)
+                L[ci] = [ns] if isinstance(L[ci], list) else ns
+                for li in lone: L[li] = ''
+                ch = True; log.append('누적 문장에 분기 값 붙이고 외톨이 분기 줄 뺌: ' + ns[:50])
+            if ch: _save(pkg, D)
+            # 12/17 sam25: ㉖② 말투 번갈아 뒤에 ㉗(첫머리 이유 문장)·끝 손질이 문장을 넣고 빼 첫머리가 '-요·-니다·-요·-니다·-니다'로 끝났다 → 끝에서 한 번 더(같은 규칙·숫자 그대로)
+            if medium == 'cafe':
+                try:
+                    D = _doc(pkg); ch = False
+                    for d in D:
+                        seq = [u for u in sunits(d) if YE.search(u[2].strip()) or HE.search(u[2].strip())]
+                        if len(seq) < 2: continue
+                        for k, (li, si, x) in enumerate(seq):
+                            if bool(YE.search(x.strip())) == (k % 2 == 0): continue
+                            c = (_yo if k % 2 == 0 else _hap)(x)
+                            if c and V._nums(c) == V._nums(x): put(d, li, si, c); ch = True; log.append(f'말투 번갈아·끝({d["f"]}): {x[-10:]} → {c[-8:]}')
+                    if ch: _save(pkg, D)
+                except Exception as e: print('   code_fix 끝 말투 예외:', repr(e)[:160])
             # 12/17 sam22: '## 1,000만 원어치면 배당은 얼마일까?' 바로 아래 첫 줄이 '- 2025년 배당성향은 25.10%, 시가배당률은 1.50%였어요.'(연도 목록 2025년 줄과 같은 값)라
             #   소제목을 짚은 '50대 독자 활용 정보' 아니오 5개 → 연도 목록에 이미 있는 그 해 성향·시가배당률을 따로 말하는 줄은 뺀다(목록이 처음 만들어질 때만 돌던 규칙을 매번)
             D = _doc(pkg); ch = False
@@ -2102,6 +2140,9 @@ def _yo(s):
     for a, b in _YO:
         if s.rstrip().rstrip('.!').endswith(a): return s.rstrip().rstrip('.!')[:-len(a)] + b + '.'
     t = s.rstrip().rstrip('.!')
+    # 12/17 sam25: '밝혔습니다'·'지났습니다'·'예상됐습니다'가 표에 없어 첫머리 목록 두 줄이 '-니다'로 연달아 남았다(말투 질문 아니오) —
+    #   받침 ㅆ(과거) 글자 + 습니다는 언제나 그 글자 + 어요(밝혔어요·지났어요·됐어요)
+    if t.endswith('습니다') and len(t) > 3 and '가' <= t[-4] <= '힣' and (ord(t[-4]) - 0xAC00) % 28 == 20: return t[:-3] + '어요.'
     if t.endswith('입니다'):
         pre = t[:-3]; ch = pre[-1:] if pre else ''
         if '가' <= ch <= '힣': return pre + ('이에요' if (ord(ch) - 0xAC00) % 28 else '예요') + '.'
@@ -2114,6 +2155,7 @@ def _hap(s):
     for a, b in _YO:
         if t.endswith(b) and b != '나요': return t[:-len(b)] + a + '.'
     if t.endswith(('이에요', '예요')) and not t.endswith('세요'): return t[:-(3 if t.endswith('이에요') else 2)] + '입니다.'
+    if t.endswith('어요') and len(t) > 2 and '가' <= t[-3] <= '힣' and (ord(t[-3]) - 0xAC00) % 28 == 20: return t[:-2] + '습니다.'   # _yo 받침 ㅆ 규칙 거꾸로
     return None
 
 

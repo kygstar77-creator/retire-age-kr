@@ -582,7 +582,7 @@ def refine(pkg, feedback, official, medium='cafe'):
             for li_, si, u in units:
                 if not u or not u.strip(): continue
                 if si is None and (u.lstrip().startswith(('#', '■', '|')) or EL.is_meta_line(u)): continue
-                if si is None and u.lstrip().startswith('- ') and not re.search(r'[.!?]$', u.strip()): continue   # 값만 든 목록 줄('- 2026년 1분기 372원')은 한 줄만 문장으로 바뀌면 목록이 어긋난다
+                if not re.search(r'[.!?]$', u.strip()): continue   # 값만 든 목록 줄('- 2026년 1분기 372원')·목록 이름표('공시마다 주당 배당금(보통주)')는 문장이 아니다 — 하나만 바뀌거나 지워지면 목록이 어긋난다(sam17 이름표 지워짐)
                 ws = sorted({w for f, w in pairs if hit(u, f)})
                 if ws: tg.append((li_, si, u, ws))
         if not tg: continue
@@ -1664,7 +1664,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 for di in mids:
                     L = D[di]['lines']
                     hit = [li for li, l in enumerate(L) if isinstance(l, str) and l.startswith('- ') and '시가배당률' in l
-                           and any(int(x) < Y for x in re.findall(r'(\d{4})년', l)) and dy not in l]
+                           and any(int(x) < Y for x in re.findall(r'(\d{4})년', l)) and dy not in l and not re.match(r'- \d{4}년 [\d,]+원 · 배당성향', l)]   # 아래 해마다 목록 줄은 그대로
                     if not hit: continue
                     X = re.findall(r'(\d{4})년', L[hit[0]])[0]
                     near = [li for li in range(hit[0], min(len(L), hit[0] + 3)) if isinstance(L[li], str) and L[li].startswith('- ')
@@ -1674,36 +1674,20 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     log.append(f'시가배당률 해 맞춤({D[di]["f"]}): {X}년 → {Y}년 {po}·{dy}'); _save(pkg, D); D = _doc(pkg); break
                 # sam15 합집합 '연도별 보통주 배당금과 배당성향·시가배당률을 서로 맞게 제시' 아니오(목록은 배당금만, 성향·시가배당률은 다른 절 따로)
                 #   → 목록의 그 해 줄에 원문 값을 붙이고 따로 있던 줄은 뺀다(숫자 수는 그대로)
-                lr = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if isinstance(l, str) and re.fullmatch(rf'- {Y}년 {re.escape(yr[Y][0])}원(\(배당성향 [^)]*\))?', l.strip())), None)
-                if lr:
-                    D[lr[0]]['lines'][lr[1]] = f'- {Y}년 {yr[Y][0]}원(배당성향 {po}·시가배당률 {dy})'
-                    for di in mids:
-                        for li, l in enumerate(D[di]['lines']):
-                            if isinstance(l, str) and l.startswith('- ') and po in l and dy in l and (di, li) != lr: D[di]['lines'][li] = ''
-                    log.append(f'연도 목록에 배당성향·시가배당률 붙임({D[lr[0]]["f"]}): {Y}년'); _save(pkg, D); D = _doc(pkg)
-                # sam16 '연도별 보통주 배당금과 배당성향·시가배당률을 서로 맞게' 아니오 — "배당성향과 시가배당률은 2025년만 기재". 계산해 보고 정함(sam16 본문 46개·1,616자 = 28.5):
-                #   해마다 두 값을 '- ' 줄에 붙이면 +16개 → 35.0(상한 35에 딱 — ⑭가 마디를 깎아 다시 어긋남), 마크다운 표는 elements.table_text 걸림(⑮가 목록으로 되돌림)
-                #   → 값이 없는 해들은 범위 한 줄로 묶는다(+4개 → 약 29.9). 값은 사업보고서 표 그대로의 최솟값~최댓값
-                for di in mids:   # 같은 금액이 이어진 해는 한 줄로('- 2021년·2022년·2023년 각 1,444원') — 값은 그대로, 단위 숫자만 준다
-                    L = D[di]['lines']; k0 = 0
-                    while k0 < len(L):
-                        m0 = isinstance(L[k0], str) and re.fullmatch(r'- (\d{4})년 ([\d,]+원)', L[k0].strip())
-                        if not m0: k0 += 1; continue
-                        k1 = k0 + 1; ys0 = [m0[1]]
-                        while k1 < len(L) and isinstance(L[k1], str) and re.fullmatch(rf'- (\d{{4}})년 {re.escape(m0[2])}', L[k1].strip()): ys0.append(L[k1].strip()[2:6]); k1 += 1
-                        if len(ys0) > 1:
-                            L[k0:k1] = ['- ' + '·'.join(y + '년' for y in ys0) + f' 각 {m0[2]}']; log.append(f'같은 금액 해 한 줄: {ys0[0]}~{ys0[-1]}년 {m0[2]}')
-                        k0 += 1
-                    _save(pkg, D); D = _doc(pkg)
+                # sam16·17 '연도별 보통주 배당금과 배당성향·시가배당률을 서로 맞게 제시' 아니오 — 2025년만 붙인 줄(sam16), 나머지 해를 범위 한 줄로 묶은 줄(sam17 '2018~2024년 배당성향은 17.90~78.00%')
+                #   둘 다 걸렸다. 계산해 보고 정함: 해마다 '배당성향 25.10%·시가배당률 1.50%'로 붙이면 단위 숫자 +16(sam16 1,000자당 28.5 → 35.0, 상한 35).
+                #   → 표처럼 단위를 이름표에 한 번만 적고('배당성향(%)') 줄에는 값만 둔다(⑮ 마크다운 표 → 목록 줄과 같은 꼴). 해마다 세 값이 다 보이고 밀도는 그대로
                 for di in mids:
-                    L = D[di]['lines']; rows = [li for li, l in enumerate(L) if isinstance(l, str) and re.fullmatch(r'- (\d{4}년·?)+( 각)? [\d,]+원', l.strip())]
-                    ys = sorted({int(y) for li in rows for y in re.findall(r'(\d{4})년', L[li]) if int(y) in yr and int(y) != Y})
-                    if len(ys) >= 2 and not re.search(rf'{min(ys)}~{max(ys)}년 배당성향', EL.load(pkg)['body']):
-                        P_ = [float(yr[y][1][:-1]) for y in ys]; Q_ = [float(yr[y][2][:-1]) for y in ys]
-                        at = max(rows)
-                        at = max([at] + [li for li in range(at, min(len(L), at + 3)) if isinstance(L[li], str) and L[li].startswith('- ') and re.match(r'- \d{4}년', L[li])])
-                        L[at + 1:at + 1] = [f'- {min(ys)}~{max(ys)}년 배당성향은 {min(P_):.2f}~{max(P_):.2f}%, 시가배당률은 {min(Q_):.2f}~{max(Q_):.2f}%였어요.']
-                        log.append(f'연도 목록 나머지 해 범위 한 줄({D[di]["f"]}): {min(ys)}~{max(ys)}년'); _save(pkg, D); D = _doc(pkg); break
+                    L = D[di]['lines']; rows = [li for li, l in enumerate(L) if isinstance(l, str) and re.fullmatch(r'- (\d{4})년 ([\d,]+원)(\(배당성향 [^)]*\))?', l.strip()) and int(l.strip()[2:6]) in yr]
+                    if len(rows) < 2: continue
+                    for li in rows:
+                        y0 = int(L[li].strip()[2:6]); L[li] = f'- {y0}년 {yr[y0][0]}원 · 배당성향 {yr[y0][1].rstrip("%")} · 시가배당률 {yr[y0][2].rstrip("%")}'
+                    hd = rows[0] - 1
+                    if hd >= 0 and flat(L[hd]).startswith('연도별'): L[hd] = '연도별 보통주 1주 배당금 · 배당성향(%) · 시가배당률(%)'
+                    for dj in mids:   # 따로 말하던 그 해 성향·시가배당률 줄은 뺀다(목록에 다 있음)
+                        for lj, l in enumerate(D[dj]['lines']):
+                            if isinstance(l, str) and l.startswith('- ') and not re.match(r'- \d{4}년 [\d,]+원 · ', l) and any(yr[y][1] in l and yr[y][2] in l for y in yr): D[dj]['lines'][lj] = ''
+                    log.append(f'연도 목록에 해마다 배당성향·시가배당률(단위는 이름표)({D[di]["f"]}): {len(rows)}줄'); _save(pkg, D); D = _doc(pkg); break
             if '15.4%' in alltxt:
                 done = False
                 for di, d in enumerate(D):

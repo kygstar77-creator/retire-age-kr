@@ -871,7 +871,12 @@ def readback(ep, only=None, resume=False, batch=False, offline=False):
             if h1 is None and m1 in _DEAD and m1 != FIRST[-1]: m1 = FIRST[FIRST.index(m1) + 1]; h1 = tx(fn, m1)
             hf, mf = tx2(fn, at)
             votes = [h1, hf]; models = [m1, mf]
-            miss = lambda h: [x for x in want if x not in num(h, words=True)]          # 대본 숫자가 다 들렸는가(대본의 '열두 달'이 '12달'로 들리는 건 괜찮다)
+            # 12/17 PD 헛표시 둘(BD-1): ① 귀가 숫자 없이 대본 말과 한글이 똑같이 적으면(띄어쓰기만 다름 '주공 사단지'→'주공사 단지', '세'→'새') 들은 것
+            #   ② 단위 '호'는 ㅎ이 약해져 '오'로 들린다 — '만 천 호'를 11,005·11,500으로 적음(2:5). TTS 글에 '오백'이 없으니 want+5·+500만 같은 값으로 본다.
+            def miss(h):
+                if not re.search(r'\d', h) and hg(h) == hg(l['say']): return []
+                got = num(h, words=True); ho = bool(re.search(r'\d\s*[천백만]?\s*호(?![가-힣])|[천백만]\s*호', spoken))
+                return [x for x in want if x not in got and not (ho and str(x).isdigit() and {str(int(x) + 5), str(int(x) + 500)} & {str(g) for g in got})]
             if any(h is not None and miss(h) for h in votes):
                 # 추가 표 중 하나는 받아쓰기 전용 모델(lite 계열은 같이 흔들린다 — ai-lab/bench/2026-10-01-transcribe.md). 429면 lite 표.
                 h2, m2 = tx(fn, 'gemini-3.5-transcribe'), 'gemini-3.5-transcribe'

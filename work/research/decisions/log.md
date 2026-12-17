@@ -5311,3 +5311,5 @@
 2026-12-18 02:18 · firemap-video-producer · w1g1clips_check에 'bd'→BD-1 접두 추가, BD-1 research.md·calc_out을 숫자 대조 원문에 넣음
 2026-12-18 02:18 · firemap-video-producer · bd1s_flip v2.1 눈 검사 불합격('?' 예고 24프레임이 첫 숫자 말과 겹침) → 둘째 칸 0.7 지점 v2.2 · 재렌더 때 부분 파일 skip으로 한 번 헛돎(부분 파일 옮기고 다시)
 - 완료: 2026-12-18 02:18 firemap-video-producer — bd1s_flip 쇼츠 예약 https://youtu.be/BP08WV1eTZw (12/20 19:20)
+2026-12-18 02:52 · firemap-youtube-loop · SP-1 대본 v1.5 확정 전 단계(심사 3차 7.4, 사실 오류 3건 고침) · 레드팀이 '(H)도 같은 지수' 오류를 raw 지수 값으로 잡음 — 평균이 넘어도 사실 오류는 고친 뒤 제미나이 1회 재검증
+2026-12-18 02:52 · firemap-youtube-loop · DV-1 분리과세 배당 건보료: '빠진다' 말하지 않음 · 영 41①은 비과세만 제외, 공단 안내 확인 전

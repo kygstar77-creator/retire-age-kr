@@ -5966,11 +5966,11 @@
   {
    "at": "2026-12-20 19:20",
    "kind": "shorts",
-   "item": "bd1s_flip https://youtu.be/BP08WV1eTZw (분당 선도지구 첫해 24.7% 대 8.4% → 다음 해 20.8% 대 29.0%) · 비축 재료 bd1s_size·bd1s_dong(BD-1 보호)",
-   "ep": "BD-1",
+   "item": "md1s_count https://youtu.be/4eCD3HOcmIQ (MD-1 부동산 — 목동 5단지 1년 4%쯤은 실거래 7건으로 센 값, 그 전 1년 54건 · 국토부에서 직접 세는 법, md1s_specs.md #6)",
+   "ep": "MD-1",
    "owner": "firemap-video-producer",
-   "gates_ok": "2026-12-18 02:18",
-   "note": "PD 2026-12-18 02:18: 예약 private+publishAt 12/20 19:20 · 관문 전부 통과(review.md)"
+   "gates_ok": "2026-12-18 07:48",
+   "note": "PD 2026-12-18 07:48: md1s_count 예약 private+publishAt 12/20 19:20 · 관문 전부 통과(cardshorts/md1s_count/review.md) · 옛 자리 bd1s_flip(BP08WV1eTZw)은 비공개 그대로 | PD 2026-12-18 07:21: 예약 풂(비공개, 삭제 안 함) — 본편 BD-1 06:34 비공개(12/18 숫자 나열 지적) · 칸 빔 → 다른 롱폼 클립으로 다시 | PD 2026-12-18 02:18: 예약 private+publishAt 12/20 19:20 · 관문 전부 통과(review.md)"
   },
   {
    "at": "2026-12-21 19:20",
@@ -5978,8 +5978,8 @@
    "item": "bd1s_size (BD-1 부동산 — 분당 작은 집 vs 큰 집, bd1s_specs.md #2)",
    "ep": "BD-1",
    "owner": "firemap-video-producer",
-   "gates_ok": "2026-12-18 05:15",
-   "note": "PD 2026-12-18 04:18: 빈 칸 → bd1s_size 제작 착수(BD-1 재료 보호) · 예약 완료 05:15",
+   "gates_ok": null,
+   "note": "PD 2026-12-18 07:21: 예약 풂(비공개, 삭제 안 함) — 본편 BD-1 06:34 비공개(12/18 숫자 나열 지적) · 칸 빔 → 다른 롱폼 클립으로 다시 | PD 2026-12-18 04:18: 빈 칸 → bd1s_size 제작 착수(BD-1 재료 보호) · 예약 완료 05:15",
    "link": "https://youtu.be/5pqcr7-goJs"
   }
  ],

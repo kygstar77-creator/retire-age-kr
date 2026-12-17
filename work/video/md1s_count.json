@@ -1,0 +1,282 @@
+{
+ "fps": 30,
+ "name": "md1s_count",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "목동 5단지 값 1년 4%쯤",
+  "실거래 7건으로 센 값"
+ ],
+ "hot": "7건",
+ "answer": {
+  "label": "국토교통부 실거래 신고 · 해제 뺌 · ㎡당 가운데 값",
+  "items": [
+   "그 전 1년 54건 → 최근 1년 7건 · 한두 건에 값이 흔들림"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 실거래가(양천구 매매 2024-12~2026-11, 12/18 다시 받음) · 파이어맵 계산(㎡당 가운데 값)",
+ "long": "0cvGtrfgQbw",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "5단지",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "5단지 1㎡당 값",
+      "1년 사이 4%쯤 올라",
+      "",
+      62,
+      "ink"
+     ],
+     [
+      "센 거래",
+      "실거래 신고 7건",
+      "",
+      143,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "목동 5단지 1년 4% 올랐다는데, 몇 건으로 센 숫자일까?",
+     "audio": "audio/md1s/f7b7cb52a334d20e.wav",
+     "frames": 124
+    },
+    {
+     "n": 2,
+     "text": "답은 최근 1년 거래 7건이에요.",
+     "audio": "audio/md1s/d4c53ae161de0eeb.wav",
+     "frames": 66
+    }
+   ],
+   "frames": 190
+  },
+  {
+   "kind": "vs",
+   "label": "건수",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "그 전 1년 단지 전체",
+      "54건",
+      "",
+      5,
+      "ink"
+     ],
+     [
+      "최근 1년 단지 전체",
+      "7건",
+      "",
+      35,
+      "accent"
+     ],
+     [
+      "한두 건만 달라도",
+      "값이 흔들림",
+      "",
+      106,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "54건에서 7건으로 줄었어요.",
+     "audio": "audio/md-1/57c88e48f7d18168.wav",
+     "frames": 59
+    },
+    {
+     "n": 4,
+     "text": "거래가 몇 건 안 되니, 한두 건만 달라도 이 숫자가 흔들립니다.",
+     "audio": "audio/md-1/4d0dcc3842e40126.wav",
+     "frames": 119
+    }
+   ],
+   "frames": 178
+  },
+  {
+   "kind": "vs",
+   "label": "호가",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "호가",
+      "부르는 값",
+      "",
+      31,
+      "ink"
+     ],
+     [
+      "실거래",
+      "신고된 값",
+      "",
+      143,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "그리고 귀에 들리는 값, 호가가 있어요.",
+     "audio": "audio/md-1/660e5256df9e4d31.wav",
+     "frames": 78
+    },
+    {
+     "n": 6,
+     "text": "기사나 영상에서 들리는 값이 실제로 신고된 값인지는 따로 봐야 합니다.",
+     "audio": "audio/md-1/a437f5e67d345de5.wav",
+     "frames": 131
+    }
+   ],
+   "frames": 209
+  },
+  {
+   "kind": "vs",
+   "label": "확인",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "어디서",
+      "국토부 실거래가 공개시스템",
+      "",
+      69,
+      "accent"
+     ],
+     [
+      "고를 것",
+      "단지 · 면적 · 앞뒤 1년 비교",
+      "",
+      200,
+      "ink"
+     ],
+     [
+      "뺄 것",
+      "해제 거래",
+      "",
+      324,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "실제로 팔린 값은 국토부 실거래가 공개시스템에 단지, 면적, 계약 달로 나와요.",
+     "audio": "audio/md-1/5ed2d0ebea4805ab.wav",
+     "frames": 138
+    },
+    {
+     "n": 8,
+     "text": "내 단지를 직접 보시려면 단지와 면적을 고르고, 기간을 1년씩 두 번 나눠 보세요.",
+     "audio": "audio/md-1/b648fc4850d67873.wav",
+     "frames": 156
+    },
+    {
+     "n": 9,
+     "text": "계약했다 취소된 거래는 '해제'라고 적혀 있으니 빼시고요.",
+     "audio": "audio/md-1/aedb24ff490e4d8f.wav",
+     "frames": 102
+    }
+   ],
+   "frames": 396
+  },
+  {
+   "kind": "vs",
+   "label": "정리",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "먼저 볼 것",
+      "몇 건으로 센 값",
+      "",
+      31,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 10,
+     "text": "단지 값을 볼 때는 오른 퍼센트보다 몇 건으로 센 값인지 먼저 보세요.",
+     "audio": "audio/md-1/6500504c134ea3f4.wav",
+     "frames": 104
+    }
+   ],
+   "frames": 140
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/md1/cut/38259259_34_r124.mp4",
+   "from": 0,
+   "frames": 124,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_26_r66.mp4",
+   "from": 124,
+   "frames": 66,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_8_r59.mp4",
+   "from": 190,
+   "frames": 59,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/7710596_4_r119.mp4",
+   "from": 249,
+   "frames": 119,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34836711_0_r78.mp4",
+   "from": 368,
+   "frames": 78,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/6787193_3_r131.mp4",
+   "from": 446,
+   "frames": 131,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/39969575_0_r138.mp4",
+   "from": 577,
+   "frames": 138,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_2_r156.mp4",
+   "from": 715,
+   "frames": 156,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/6787193_10_r102.mp4",
+   "from": 871,
+   "frames": 102,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34465237_6_r140.mp4",
+   "from": 973,
+   "frames": 140,
+   "start": 0
+  }
+ ],
+ "credits": "++ LiN · Artem Podrez · Cá Bảo · JINISH RAJAGOPAL · Jueon Kim 김주언 · kaboompics · vignesh srivatsav (Pexels License)"
+}

@@ -1704,6 +1704,47 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             else: L[u[1]][u[2]] = new
                             log.append('추론 사유 마디 뗌: ' + u[4][:40]); _save(pkg, D)
                     D = _doc(pkg)
+            # 12/18 sam33 끝 판정: 첫머리 '2020년 2,994원에서 2021년 1,444원으로 줄어든 사례도 있습니다.'와 그다음 '회사는 2020년 배당에 잔여 재원 10.7조원을
+            #   특별 배당금 성격으로 더해 지급한다고 밝혔어요.'가 두 줄로 떨어져 '가장 큰 변화의 이유' 아니오 → 사유 문서 꼴('앞뒤 해보다 컸던 것은 회사가 …')로 한 줄에 잇는다
+            if rs and mids:
+                D = _doc(pkg); hi = re.search(r'(\d{4})년 배당이', rs['title'])[1]
+                for d1 in D:
+                    L = d1['lines']; ix = [i for i, l in enumerate(L) if (isinstance(l, str) and l.strip()) or (isinstance(l, list) and len(l) == 1)]
+                    for i in ix:
+                        if isinstance(L[i], list): L[i] = L[i][0]   # 한 문장짜리 목록은 줄로
+                    for a, b in zip(ix, ix[1:]):
+                        ma = re.search(rf'{hi}년 ([\d,]+원)에서 (\d{{4}})년 ([\d,]+원)으로 줄어든', L[a])
+                        mb = re.search(rf'{hi}년 배당에 잔여 ?재원 ([\d.]+조 ?원)을 특별 배당금 성격으로', L[b])
+                        if ma and mb and '때문' not in L[a] + L[b]:
+                            L[a] = f"{re.match(r'\s*(?:[-·] )?', L[a])[0]}{hi}년 {ma[1]}이 {ma[2]}년 {ma[3]}보다 많았던 것은 회사가 잔여 재원 {mb[1]}을 특별 배당금 성격으로 더해 지급했기 때문이에요."
+                            L[b] = ''; log.append(f'줄어든 해와 회사 사유 한 줄로({d1["f"]}): ' + L[a][:40])
+                _save(pkg, D)
+            # 12/18 sam33 끝 판정: 고치기가 첫 문단 둘째 문장 머리를 회사 이름으로 바꿔('삼성전자 배당금은 … 삼성전자 배당금은 직전 분기 …') 키워드 질문 아니오
+            #   → 첫 문단에서 회사 이름으로 시작하는 문장이 둘 이상이면 둘째부터 '이번'으로
+            nm1 = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), None)
+            if nm1:
+                D = _doc(pkg)
+                for d1 in D:
+                    if not d1['lead']: continue
+                    for i, l in enumerate(d1['lines']):   # 문단은 문장 목록(list)이거나 한 줄(str)
+                        if not l or (isinstance(l, str) and (not l.strip() or l.lstrip().startswith(('-', '#')))): continue
+                        ss = list(l) if isinstance(l, list) else re.split(r'(?<=[.?!]) ', l); ch = False
+                        for k in range(1, len(ss)):
+                            if isinstance(ss[k], str) and nm1 in str(ss[0]) and re.match(rf'{re.escape(nm1)}의? (배당|배당금)(은|는) ', ss[k]):
+                                ss[k] = re.sub(rf'^{re.escape(nm1)}의? ', '이번 ', ss[k]); ch = True
+                        if ch: d1['lines'][i] = ss if isinstance(l, list) else ' '.join(ss); log.append('첫 문단 회사 이름 되풀이 → 이번: ' + str(ss[1])[:40])
+                        break
+                _save(pkg, D)
+            # 12/18 sam33: 고치기가 사실표 배수 문장에 '추가 배당 여부에 따라 … 약 3.2배라는 결론이 달라질 수 있어요'를 붙여 한계 문장이 둘 → 사실표 문장으로 되돌린다
+            D = _doc(pkg)
+            for d1 in D:
+                for i, l in enumerate(d1['lines']):
+                    if not isinstance(l, str): continue
+                    mh = re.match(r'(\s*(?:[-·] )?)(.+?(?:은|는|이|가)) (?:\S+ )*?\S+ (?:여부|결과|규모)에 따라 (.+?\d.*?)(?:이)?라는 결론이 달라질 수 있(?:어요|습니다)\.$', l)
+                    if mh:
+                        c = mh[3][-1]; cp = '이에요' if '가' <= c <= '힣' and (ord(c) - 0xAC00) % 28 else '예요'
+                        d1['lines'][i] = f'{mh[1]}{mh[2]} {mh[3]}{cp}.'; log.append('결론 흔드는 덧말 뗌: ' + l[:40])
+            _save(pkg, D)
             # 12/17 sam10: understand 독자가 10주 세후를 15.4%로 바로 곱해 38,924원이라 '1원 차이'를 짚었고, checklist '결론을 바꿀 수 있는 한계를 한 문장으로' 아니오
             #   → 사실표 세금 계산 문서의 '원 단위 처리는 단순 계산(1원 미만 버림)…' 줄이 본문에 없으면 보유 주식 수별 세후 줄 뒤에 그대로
             tx = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
@@ -1998,7 +2039,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if why in RC.body_of(pkg):   # 12/18 sam29: 고치기가 첫머리 목록에 같은 까닭('- 배당이 크게 늘어난 것은 회사가 … 때문이에요.')을 또 써 claim_repeat → 이유 문장은 하나만
                     D = _doc(pkg); ld = next((d for d in D if d['lead']), None)
                     for li, l in enumerate(ld['lines'] if ld else []):
-                        if isinstance(l, str) and l.startswith('- ') and '것은 회사가' in l and '때문' in l:
+                        if isinstance(l, str) and l.startswith('- ') and '것은 회사가' in l and '때문' in l and '특별 배당금 성격' not in l:   # 12/18: 다른 해(특별 배당) 사유 줄은 남긴다
                             ld['lines'][li] = ''; log.append('첫머리 목록의 같은 까닭 줄 뺌: ' + l[:40])
                     _save(pkg, D)
                 # 2차 시험: ㉓의 '…규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요'가 '자료·용어 설명 금지' 질문에 걸림 —

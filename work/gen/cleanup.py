@@ -9,6 +9,7 @@
 #   ③ Temp dispmerge*: 2일 지났고 HEAD가 원격에 이미 있는 것(병합용 사본, 고친 것 없음 확인 후)
 #   ④ work/video/out 영상: git에 안 올린 것만 — 시험 이름(old_·_dsl·_cNN·test·try)·조각(_part_)은 6시간, 최종본 _ds가 있는 중간본은 12시간, 나머지는 14일
 #   ⑤ work/gen/out·work/research 영상·소리(mp4·webm·mov·wav·m4a): git에 안 올린 것, 21일 지난 것
+#   ⑥ work/video/public/bg 영상(스톡·잘라 쓴 클립): git에 안 올린 것, 파일과 그 폴더가 모두 21일 지난 것
 # 절대 안 지움: git에 올린 파일, 글·설정(json·txt·md·py), 키, _boss_*, ~/Downloads, .claude·.codex·huggingface(사장님 자료·모델).
 import datetime, glob, json, os, re, shutil, subprocess, sys, time
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -54,7 +55,7 @@ def rendering():
 
 
 def tracked():
-    r = subprocess.run(['git', 'ls-files', '-z', 'work/video/out', 'work/gen/out', 'work/research'], cwd=REPO,
+    r = subprocess.run(['git', 'ls-files', '-z', 'work/video/out', 'work/gen/out', 'work/research', 'work/video/public/bg'], cwd=REPO,
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode != 0: raise SystemExit('git ls-files 실패 — 아무것도 안 지움')
     return {os.path.normcase(os.path.join(REPO, p)) for p in r.stdout.split('\0') if p}
@@ -92,6 +93,15 @@ def candidates():
                 p = os.path.join(r, f)
                 if f.lower().endswith(MEDIA) and os.path.normcase(p) not in tr and age(p) > 21 * D:
                     yield '⑤ 옛 영상·소리', p
+    # ⑥ 12/17 사장님 "쓸데없이 저장해놓는 거 주기적으로 지워": 화면 재료 public/bg(스톡·잘라 쓴 클립 6.8GB, 전부 git 밖)
+    #   편마다 폴더에 복사해 쓰므로, 파일과 그 폴더가 모두 21일 넘게 안 쓰인 것만(만드는 중인 편 폴더는 안 건드림)
+    bg = os.path.join(REPO, 'work', 'video', 'public', 'bg')
+    for r, _, fs in os.walk(bg):
+        if not any(f.lower().endswith(MEDIA) for f in fs) or age(r) <= 21 * D: continue
+        for f in fs:
+            p = os.path.join(r, f)
+            if f.lower().endswith(MEDIA) and os.path.normcase(p) not in tr and age(p) > 21 * D:
+                yield '⑥ 옛 화면 재료', p
 
 
 def main():

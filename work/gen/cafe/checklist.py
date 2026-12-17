@@ -193,7 +193,7 @@ def owner_conflict(q):
     """점검 질문이 사장님 규칙과 부딪히면 뺄 이유를, 아니면 None. 금지형('…하지 않는가', '…없이')·'끝 한 줄' 질문은 규칙과 같은 방향이라 둔다."""
     t = q.strip().rstrip('?')
     if re.search(r'(않는가|않았는가|없는가|없이|않고|금지)$', t) or '끝' in t: return None
-    if _DEMAND.search(t) and re.search(r'(설명|보여|풀어|밝히|밝혔|제시|적었|적는|확인할 수 있|알 수 있|담았|담는|포함)', t): return '부딪힘 — ' + OWNER_RULE
+    if _DEMAND.search(t) and re.search(r'(설명|보여|풀어|밝히|밝혔|제시|적었|적는|확인할 수 있|알 수 있|담았|담는|포함|알렸|알리|알려|언급)', t): return '부딪힘 — ' + OWNER_RULE
     return None
 
 

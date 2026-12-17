@@ -61,6 +61,12 @@ import {NDX1, NDX1Props, ndx1Frames} from './NDX1';
 import ndx1 from '../ndx1.json';
 import {MD1, MD1Props, md1Frames} from './MD1';
 import md1 from '../md1.json';
+import {SN1, SN1Props, sn1Frames} from './SN1';
+import sn1 from '../sn1.json';
+import {BD1, BD1Props, bd1Frames} from './BD1';
+import bd1 from '../bd1.json';
+import {LEV1, LEV1Props, lev1Frames} from './LEV1';
+import lev1 from '../lev1.json';
 import {SQ1, SQ1Props, sq1Frames} from './SQ1';
 import sq1 from '../sq1.json';
 import {P1, P1Props, p1Frames} from './P1';
@@ -113,6 +119,9 @@ export const Root: React.FC = () => {
   const ccq = cc1 as unknown as CC1Props;
   const nx1 = ndx1 as unknown as NDX1Props;
   const mm1 = md1 as unknown as MD1Props;
+  const sn1p = sn1 as unknown as SN1Props;
+  const bd1p = bd1 as unknown as BD1Props;
+  const lev1p = lev1 as unknown as LEV1Props;
   const sqq = sq1 as unknown as SQ1Props;
   const pp1 = p1 as unknown as P1Props;
   const tp1 = t1 as unknown as T1Props;
@@ -197,6 +206,15 @@ export const Root: React.FC = () => {
     <Composition id="SQ1" component={SQ1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={sq1Frames(sqq)} fps={sqq.fps}
       width={1920} height={1080} defaultProps={sqq as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: sq1Frames(pp as unknown as SQ1Props)})} />
+    <Composition id="LEV1" component={LEV1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={lev1Frames(lev1p)} fps={lev1p.fps}
+      width={1920} height={1080} defaultProps={lev1p as unknown as Record<string, unknown>}
+      calculateMetadata={({props: pp}) => ({durationInFrames: lev1Frames(pp as unknown as LEV1Props)})} />
+    <Composition id="BD1" component={BD1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={bd1Frames(bd1p)} fps={bd1p.fps}
+      width={1920} height={1080} defaultProps={bd1p as unknown as Record<string, unknown>}
+      calculateMetadata={({props: pp}) => ({durationInFrames: bd1Frames(pp as unknown as BD1Props)})} />
+    <Composition id="SN1" component={SN1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={sn1Frames(sn1p)} fps={sn1p.fps}
+      width={1920} height={1080} defaultProps={sn1p as unknown as Record<string, unknown>}
+      calculateMetadata={({props: pp}) => ({durationInFrames: sn1Frames(pp as unknown as SN1Props)})} />
     <Composition id="MD1" component={MD1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={md1Frames(mm1)} fps={mm1.fps}
       width={1920} height={1080} defaultProps={mm1 as unknown as Record<string, unknown>}
       calculateMetadata={({props: pp}) => ({durationInFrames: md1Frames(pp as unknown as MD1Props)})} />

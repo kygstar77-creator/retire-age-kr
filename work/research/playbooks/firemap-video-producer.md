@@ -464,3 +464,4 @@
 - 12/17 07:29 BD-1: 렌더 전에 shot_plan 품질 판정·챕터 이름·aitell 정밀 숫자를 먼저 돌려 본다(lfrender render는 여기서 막히고 종료 코드만으로는 안 보였다). 장면 비교 그림·동 지도 미리보기는 계산이 바뀌면 옛 숫자로 남는다 → 비교 그림은 판정 직전에 새로 뽑는다. 편 폴더는 lfrender·lfvoice에 전체 경로(work/research/longform/ep/<편>)로 준다.
 
 - 12/17: 렌더가 같은 실사에서 'No frame found'로 죽으면 `npx remotion ffmpeg -i 원본 -an -r 30 -c:v libx264 -crf 17`로 다시 인코딩하면 지나간다(BD-1 7732805, 25fps→30fps).
+- 2026-12-17 14:47 판 글자 줄 관문(중앙 8)은 렌더 전에 글자 많은 판(달력·3갈래·요약 표)을 "한 줄=한 항목"으로 줄여 푼다. deess --chirp-short 뒤 -11.9dB면 기본 deess를 한 번 더(-12.0, 2~4kHz 총 -1.2dB). deess.py는 출력 자리에 옵션을 넣지 말 것(재기는 --measure <파일>).

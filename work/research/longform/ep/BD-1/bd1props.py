@@ -64,8 +64,8 @@ ROLE = {
     'dusk': 38259259,    # 12/9 PD: 8064155(외국 고층) 못함 → 빽빽한 아파트 해 질 녘
     # 'dusk' 옛:     # 8장 236행 해 질 녘 창마다 불 3초+ · 끝 그림
 }
-BLUR = {'paper': 14}
-DIM, BIG, SOFT = {}, {}, {}
+BLUR = {}
+DIM, BIG, SOFT = {}, {}, {'paper': 14}   # 12/17 PD: 전체 흐림은 soft(px) — blur는 사각형 목록
 HAVE = {}
 
 
@@ -181,7 +181,7 @@ scenes += [ask('4-1', []), board('size_q', [80]), board('size_a', [81, 82]), bro
 # 5 발표 뒤 몇 달, 거래는 몇 건 (89~97)
 scenes += [ask('5', []), board('deals_q', [89]), board('deals_a', R(90, 93)), broll('phone', [94, 95], '몇억 올랐다는 이야기'), board('ask_vs_real', [96, 97])]
 # 6 누구라면 (98~111)
-scenes += [ask('6', []), board('three_roads', [98, 99, 100]), board('cal2027', R(101, 107)), board('cal2027_dec', [108]), broll('map', [109, 110, 111], '사려는 쪽이라면')]
+scenes += [ask('6', []), board('three_roads', [98, 99, 100]), board('cal2027', R(101, 107)), board('cal2027_dec', [108]), board('three_roads', [109, 110, 111])]
 # 7 놓치기 쉬운 것 (112~122)
 scenes += [ask('7', []), mo('flow3_window', R(112, 115)), board('two_traps_age', [116, 117]), board('two_traps_price', [118]), board('unfold_names', R(119, 122))]
 # 8 끝 (123~128) — 정리 표 → 숨 쉴 실사 5초(말 없음) → 다음 편 안내 + 최종 화면 20초
@@ -262,8 +262,13 @@ assert len(_st) == len(CHS), _st
 _st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['data'].get('pic') == 'bg/bd1/board/summary.png')])
 _hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x['kind'] == 'ask'])]
 for s in scenes: s.pop('_ch', None)
+# 12/17 PD: 장 띠 흰 글자는 어두운 바깥(판 inset)·실사에서만 — motion 종이 화면(mo)에선 흰 바탕 흰 글자였다
+_dk, _t = [], 0
+for s in scenes:
+    if s['kind'] != 'mo': _dk.append([_t, _t + s['frames']])
+    _t += s['frames']
 strip = {'chapters': [{'n': k + 1, 'name': HEADS[c]} for k, c in enumerate(CHS + ['8'])], 'starts': _st + [_st8], 'total': len(CHS) + 1, 'topic': None,
-         'side': 'right', 'dark': [[0, _a + 999]], 'hide': _hd, 'top': 3, 'fs': 20}
+         'side': 'right', 'dark': _dk, 'hide': _hd, 'top': 3, 'fs': 20}
 json.dump({'fps': FPS, 'scenes': scenes, 'badge': '', 'strip': strip}, open(os.path.join(VID, 'bd1.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump([{'id': n, 'file': CR[n]['file'], 'used': USEDBG[n], 'desc_line': CR[n].get('desc_line', '')} for n in sorted(USEDBG)],
           open(os.path.join(EP, 'bg_used.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

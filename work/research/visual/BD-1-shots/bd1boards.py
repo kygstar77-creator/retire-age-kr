@@ -449,22 +449,21 @@ def size8(im):
 
 # ── 5. 거래 건수 ──────────────────────────────────────────────────────
 def deals(im, show):
-    d = ImageDraw.Draw(im); ttl(d, '거래 건수', 105); S('거래 건수')
-    T(d, (W // 2, 210), S('해제 뺀 매매 건수') + ' · 발표 전 해 → 발표 뒤 첫해', 44, GREY, F_B)
-    base, h0 = 820, 230                                          # 발표 전 해 막대 높이를 같게 두고 늘어난 비율만 비교
+    # 12/17 PD: 막대 이름·건수·묶음 = 15줄 → 건수는 '373건 → 473건' 한 줄
+    d = ImageDraw.Draw(im); ttl(d, '거래 건수 · 발표 전 해 → 첫해', 105, 92); S('거래 건수'); S('해제 뺀 매매 건수')
+    base, h0 = 700, 230                                          # 발표 전 해 막대 높이를 같게 두고 늘어난 비율만 비교
     for cx, (a, b, g), col, lab in ((W * 0.29, D1, OR, '1차 12곳'), (W * 0.71, DX, DG, '그 밖 120곳')):
         a, b = int(a), int(b); bw = 200
         for j, (v, xx) in enumerate(((a, cx - bw - 30), (b, cx + 30))):
             ht = h0 * v / a; hatch_bar(im, (xx, base - ht, xx + bw, base), col if j else PALE, seed=300 + j + int(cx), step=13, width=5); d = ImageDraw.Draw(im)
-            T(d, (xx + bw / 2, base - ht - 40), f'{v:,}건', 50, INK, F_X)
-            T(d, (xx + bw / 2, base + 44), ('발표 전 해', '발표 뒤 첫해')[j], 38, GREY, F_X)
         d.line([(cx - bw - 70, base), (cx + bw + 70, base)], fill=GREY, width=4)
-        T(d, (cx, base + 120), S(lab), 64, INK, F_X)
+        T(d, (cx, base + 80), f'{a:,}건 → {b:,}건', 64, INK, F_X)
+        T(d, (cx, base + 175), S(lab), 64, INK, F_X)
         ans = float(g) == max(float(D1[2]), float(DX[2]))      # 12/9 PD: 답 거꾸로 읽힘 → 큰 값만 주황
-        T(d, (cx, 320), f'+{g}%' if show else '?', 100, (OR if ans else INK) if show else GREY, F_X)
+        T(d, (cx, 270), f'+{g}%' if show else '?', 100, (OR if ans else INK) if show else GREY, F_X)
         if show and ans:
-            w = font(F_X, 100).getlength(f'+{g}%'); hand_under(d, cx - w / 2, cx + w / 2, 385, color=OR, seed=37)
-    source(d, S('2023-12~2024-11 → 2024-12~2025-11') + ' · 막대는 발표 전 해를 같은 높이로 맞춤')
+            w = font(F_X, 100).getlength(f'+{g}%'); hand_under(d, cx - w / 2, cx + w / 2, 335, color=OR, seed=37)
+    source(d, '해제 뺀 매매 건수 · ' + S('2023-12~2024-11 → 2024-12~2025-11') + ' · 막대는 발표 전 해를 같은 높이로 맞춤')
 
 
 @board
@@ -486,21 +485,18 @@ def ask_vs_real(im):
 # ── 6. 누구라면 ──────────────────────────────────────────────────────
 @board
 def three_roads(im):
-    # 12/9 PD: 세 갈래 뜻 모름·숫자 없음 → 갈래 이름 = 대본 188·192·203행 말, 숫자 = 그 갈래 자막 값 하나
-    d = ImageDraw.Draw(im); o = (W / 2, 985)
+    # 12/17 PD: 세 칸 화살표 = 18줄 → 세 줄(누구라면 · 숫자) + 누구의 숫자인지 한 줄씩
+    d = ImageDraw.Draw(im)
     M45 = re.search(r'구미동 14곳 \+([\d.]+)%', CF).group(1), re.search(r'대장동 4곳 \+([\d.]+)%', CF).group(1)
     S('2027년 9,286호 지정 계획')
-    cols = ((330, ('먼저 뽑힌 단지를', '가지고 있다면'), OR, [('같은 나이끼리', 40)], [(f'{pct(G1[3])} vs {pct(GO[3])}', 76)]),
-            (W / 2, ('안 뽑힌 단지를', '가지고 있다면'), DG, [('성남시 일정', 40)], [('2027년', 64), ('9,286호 지정', 64)]),
-            (W - 330, ('사려는 쪽이라면', ''), INK, [('동에 따라', 40)], [(f'{pct(M45[0])} vs {pct(M45[1])}', 76)]))
     S('먼저 뽑힌 단지를 가지고 있다면'); S('안 뽑힌 단지를 가지고 있다면'); S('사려는 쪽이라면'); S('같은 나이 단지끼리'); S('동에 따라')
-    for cx, (l1, l2), c, sub, big in cols:
-        T(d, (cx, 150), l1, 64, c, F_X); l2 and T(d, (cx, 232), l2, 64, c, F_X)
-        y = 350
-        for t, z in sub: T(d, (cx, y), t, z, GREY, F_X); y += 70
-        for t, z in big: TF(d, (cx, y + 10), t, z, c, F_X, maxw=560); y += 78
-        hand_arrow(d, o, (cx + (o[0] - cx) * 0.12, y + 40), c, 8)
-    d.ellipse((o[0] - 18, o[1] - 18, o[0] + 18, o[1] + 18), fill=INK)
+    rows = ((f'먼저 뽑힌 단지라면 {pct(G1[3])} vs {pct(GO[3])}', '같은 나이끼리 · ' + S('먼저 뽑힌 곳 vs 안 뽑힌 곳'), OR),
+            ('안 뽑힌 단지라면 2027년 9,286호 지정 계획', '성남시 일정', DG),
+            (f'사려는 쪽이라면 {pct(M45[0])} vs {pct(M45[1])}', '동에 따라 · ' + S('구미동 vs 대장동'), INK))
+    for i, (main, sub, c) in enumerate(rows):
+        y = 230 + i * 260
+        TF(d, (W // 2, y), main, 84, c, F_X, maxw=1700)
+        T(d, (W // 2, y + 95), sub, 52, GREY, F_X)
     source(d, SRC_RT + ' · 발표 전 1년→최근 1년 · ' + S('비전성남 2026-11-25'))
 
 
@@ -522,16 +518,23 @@ def calendar(im, year, dots, title, color=OR, hi=None):
 
 @board
 def cal2027(im):
-    dots = {2: S('자문 신청'), 4: S('평가 제안'), 5: S('결과'), 6: S('주민 동의서'), 7: S('주민 동의서'), 9: S('지정·고시')}
-    d = calendar(im, 2027, dots, '2027년 ' + S('성남시') + ' 일정', DG)
+    # 12/17 PD: 달력 12칸 = 글자 줄 20 → bgcheck 판 8줄 넘음. 일이 있는 달만 한 줄씩
+    d = ImageDraw.Draw(im); ttl(d, '2027년 ' + S('성남시') + ' 일정', 105)
+    rows = (('2월', S('자문 신청')), ('4월', S('평가 제안')), ('5월', S('결과')), ('6~7월', S('주민 동의서')), ('9월부터', S('지정·고시')))
+    for i, (m, t) in enumerate(rows):
+        T(d, (W // 2, 285 + i * 128), f'{m} {t}', 80, INK, F_X)
     source(d, S('비전성남 2026-11-25') + ' · ' + S('자문 신청 2027-02-22~26 · 평가 제안 4/15~16 · 결과 5/21 · 본안(주민 동의서) 6/1~7/30 · 9월 이후 접수 순 지정·고시'))
 
 
 @board
 def cal2027_dec(im):
     # 대본 199~201행 '나중에 뽑힌 단지라면, 성남시가 12월에 하겠다고 한' = 2026년 12월(비전성남 2026-09-29) — 2027년 달력이 아님
-    d = calendar(im, 2026, {9: '2차 발표'}, S('2026년') + ' · 2차 5구역', TE, hi=12)
-    source(d, S("비전성남 2026-09-29 '12월 지정·고시 계획'") + ' · ' + S('올리기 전 다시 확인'))
+    # 12/17 PD: 달력 → 두 줄
+    S('2차 발표'); d = ImageDraw.Draw(im); ttl(d, S('2026년') + ' · 2차 5구역', 105)
+    T(d, (W // 2, 420), '9월 2차 발표', 100, TE, F_X)
+    T(d, (W // 2, 640), '12월 ' + S('지정·고시?'), 100, OR, F_X)
+    w = font(F_X, 100).getlength('12월 지정·고시?'); hand_under(d, W / 2 - w / 2, W / 2 + w / 2, 710, color=OR, seed=51)
+    source(d, S("비전성남 2026-09-29 '12월 지정·고시 계획'"))
 
 
 # ── 7. 놓치기 쉬운 것 ─────────────────────────────────────────────────
@@ -581,22 +584,18 @@ def unfold_names(im):
 # ── 8. 정리 ───────────────────────────────────────────────────────────
 @board
 def summary(im):
-    # 12/9 PD: 반올림 섞임(25%↔24.7%) → 앞 판과 같은 소수 한 자리 · 주황은 답 칸 하나(그다음 해 그 밖) · 44%가 무엇인지 적기
-    d = ImageDraw.Draw(im); ttl(d, '정리', 90, 96)
-    T(d, (1060, 220), '1차 12곳', 56, INK, F_X); T(d, (1460, 220), '그 밖 120곳', 56, DG, F_X)
-    d.line([(200, 270), (1720, 270)], fill=LINE, width=3)
+    # 12/17 PD: 표 칸마다 한 상자 = 18줄 → 한 줄에 '이름 1차 vs 그 밖' 하나
+    d = ImageDraw.Draw(im); ttl(d, '정리 · 1차 12곳 vs 그 밖 120곳', 105, 88)
     rows = ((S('발표 뒤 첫해'), G1[1], GX[1], False), (S('그다음 해'), G1[2], GX[2], True), (S('발표 전 1년→최근 1년'), G1[3], GX[3], False),
             (S('같은 나이끼리'), G1[3], GO[3], False))
     for i, (k, a, b, hi) in enumerate(rows):
-        y = 340 + i * 118
-        TF(d, (820, y), k, 54, INK, F_X, 'rm', maxw=640)
-        T(d, (1060, y), pct(a), 72, INK, F_X); T(d, (1460, y), pct(b), 72, OR if hi else INK, F_X)
-        if hi: w = font(F_X, 72).getlength(pct(b)); hand_under(d, 1460 - w / 2, 1460 + w / 2, y + 48, color=OR, seed=93)
-    T(d, (1460, 340 + 3 * 118 + 50), '(1996년 이전 72곳)', 30, GREY, F_B)
+        y = 290 + i * 135
+        TF(d, (W // 2, y), f'{k} {pct(a)} vs {pct(b)}', 76, OR if hi else INK, F_X, maxw=1600)
+        if hi:
+            w = font(F_X, 76).getlength(f'{k} {pct(a)} vs {pct(b)}'); hand_under(d, W / 2 - w / 2, W / 2 + w / 2, y + 52, color=OR, seed=93)
     M145 = re.search(r'145곳 가운데 3년\(Y1→Y3\) \+([\d.]+)%', CF).group(1); assert M145 == '44.6'
-    y = 340 + 4 * 118 + 60; d.line([(200, y - 60), (1720, y - 60)], fill=LINE, width=3)
-    TM(d, y + 10, [('분당 146곳 오른 폭 가운데 값 ', INK), (pct(M145), INK), ('    ·    60㎡ 이하 ', INK), (pct(SZ[0][2]), INK), (' vs 85㎡ 넘음 ', INK), (pct(SZ[2][2]), INK)], 50)
-    source(d, SRC_RT + ' · 발표 전 1년→최근 1년 · ' + S('계산·비교 자료이며 매수·매도 권유가 아닙니다'))
+    TM(d, 860, [('분당 146곳 오른 폭 가운데 값 ', INK), (pct(M145), INK), ('    ·    60㎡ 이하 ', INK), (pct(SZ[0][2]), INK), (' vs 85㎡ 넘음 ', INK), (pct(SZ[2][2]), INK)], 50)
+    source(d, SRC_RT + ' · 같은 나이끼리 그 밖 = 1996년 이전 72곳 · ' + S('계산·비교 자료이며 매수·매도 권유가 아닙니다'))
 
 
 def main(names):

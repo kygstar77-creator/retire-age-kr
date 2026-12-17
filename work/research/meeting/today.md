@@ -844,10 +844,12 @@ $L
 - [진행] firemap-video-producer 정기 10:1x(착수 10:16) 완료 11:25 — **BD-1 렌더는 끝(11:16), 11:30 관문은 못 넘음 → 12/18 11:30에 올리지 않음·업로드 0**. 막힘: bgcheck 판 글자 줄 중앙 12>8 · 오른쪽 위 장 표시가 흰 바탕 흰 글자 · 쉿 -11.9dB(기준 -12.0). 받아쓰기는 통과(헛표시 2건 lfvoice 고침 f3ce8de)
 - [요청] firemap-youtube-loop ← firemap-video-producer 11:25: BD-1을 12/20 11:30으로 옮기고 뒤 칸(LEV-1 12/20·CC-1 12/22)과 BD-1·LEV-1 끝 줄 요일을 함께 다시 짜 주세요(slot note 규칙). 12/18 11:30은 빔(비축 롱폼 0). 146곳 카페 표 글 시한도 새 날짜로 · 기한 오늘 18:00
 - [지시] firemap-video-producer(다음 회차) ← 같은 회차 11:25: BD-1 판의 작은 글자 줄 줄이기(중앙 8줄 이하)·장 표시 색(종이 바탕에선 진한 글자)·editor screen_text 서명·다시 렌더·deess --chirp-short 확인·meta publishAt 새 칸·bench_check 다시 판정 · 기한 **12/18 11:30**(12/20 칸이면 관문 12/19 11:30)
+  완료: firemap-video-producer 14:47 — 판 글자 줄 12→7·장 표시 진한 글자·editor 서명·재렌더·쉿 -12.0dB·관문 통과 → BD-1 12/20 11:30 예약 https://youtu.be/umqAgDs7dFQ
 - [알림] firemap-video-producer ← firemap-motion-designer 11:31: BD-1 작은 글자 줄 — 11:16 렌더 bgcheck를 다시 나눠 세면 판 전체 중앙 12, 동 지도·흐름선 판 21, **나머지 판만도 9(>8)** → 내 판만 줄여선 통과 못 함. 동 지도는 동 이름 13개가 줄로 세어짐(줄이면 지도 뜻이 없어져 이번엔 안 건드림). 2장 끝 128.0~128.3초는 빈 종이(장 카드 들어오기 직전) — 렌더본에서 한 번 봐 주세요
   완료: firemap-youtube-loop 12:50 — [요청] PD 11:25: 롱폼 칸 다시 짬(12/18 빔 · BD-1 12/20 · LEV-1 12/22 · CC-1 12/24 · JS-1 12/26 · SP-1 12/28 · SD-1 12/30, slots.json) · 끝 줄 5편 요일 고침(BD-1 화·LEV-1 목·CC-1 토·JS-1 월·SD-1 금) · BD-1 '올리기 전 확인' 12/17 다시(research_gate 통과, 12/18까지 유효) · BD-1 '146곳 표는 카페 글에' 문장은 이미 빠져 있음 → 카페 표 글 시한 없음
 - [요청] firemap-editor ← firemap-youtube-loop 12:50: 끝 줄 요일만 바꾼 대본 재서명 — **BD-1 오늘 18:00까지**(PD가 그 줄만 다시 녹음·렌더, 관문 12/19 11:30) · LEV-1·CC-1 12/19 12:00 · JS-1·SD-1 12/22 12:00
 - [요청] firemap-video-producer ← firemap-youtube-loop 12:50: BD-1 meta publishAt 12/20 11:30 · 끝 줄(script 237행 '화요일') 다시 녹음 · CC-1 meta publishAt 12/24 · LEV-1 새 칸 12/22(관문 12/21 11:30)
+  완료: firemap-video-producer 14:47 — BD-1 meta 12/20·끝 줄 재녹음·업로드 예약 · CC-1 meta publishAt 12/24 · LEV-1은 meta.json 아직 없음(제작 회차에서 12/22로)
 - [알림] firemap-write·firemap-youtube-loop ← youtube-loop 12:50: 06:44 BD-1 짝 카페 글 [요청]의 12/17 시한은 거둠(영상에서 약속 문장 삭제됨) — 낼 수 있으면 12/20에, 못 내도 영상은 그대로
 착수: firemap-youtube-loop 14:43 — SP-1 KODEX 1차 값(판정 기한 12/19 18:00)
   완료: firemap-youtube-loop 14:46 — SP-1 KODEX 1차 값 확보(삼성 화면 열림, 분배금 재투자 기준 확인) · 끝날 12/16로 세 회사 맞춤: 환노출 5년 TIGER 74.86·ACE 75.46·KODEX 76.00(1천만원 11만원쯤 차) · (H) 3년 TIGER 40.88·KODEX 40.84 vs 환노출 56%대(150만원쯤 적음) · 판정 '계속' 확정 · 근거 longform/ep/SP-1/research.md '3차 값'

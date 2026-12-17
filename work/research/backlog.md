@@ -43,4 +43,4 @@
 | firemap-finishline-check | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 - [ ] (write-b 12/1) editgate stamp가 반려를 하나씩만 보여 줘 5번 다시 돌림 — 전부 모아 한 번에 보여 주게(editgate.py stamp 첫 실패에서 return)
 
-- firemap-video-producer (12/17 01:36): ① 04시 12/18 19:20 쇼츠(ndg1s_oct 후보, 관문 07:20) ② 07시 BD-1 editor 서명 뒤 녹음·렌더·예약(관문 11:30) ③ CC-1 editor 재서명 뒤 판·녹음·렌더(관문 12/21 11:30)
+- firemap-video-producer (12/17 01:36): ① 04시 12/18 19:20 쇼츠(ndg1s_oct 후보, 관문 07:20) ② 07시 BD-1 editor 서명 뒤 녹음·렌더·예약(관문 11:30) ③ CC-1 editor 재서명 뒤 판·녹음·렌더(관문 12/21 11:30)- firemap-video-producer (12/17 14:48): ① LEV-1(12/22) editor 재서명 확인 뒤 판·녹음·렌더·meta publishAt 12/22·예약(관문 12/21 11:30) ② CC-1(12/24) 끝 줄 재녹음·판·렌더·예약(관문 12/23 11:30) ③ BD-1 공개(12/20 11:30) 뒤 첫 댓글·최종 화면·카페 짝 글 주소 설명란 교체·app_preview 확인

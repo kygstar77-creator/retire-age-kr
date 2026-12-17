@@ -242,7 +242,7 @@
 [scenes.29.lines.0.text] 퍼센트가 잘 와닿지 않으면, 돈으로 바꿔 보면 됩니다.
 [scenes.29.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.30.lines.0.text] 시범현대를 전용 84㎡ 한 채로 쳐 보면, 첫 발표 전 1년엔 12억 반쯤이었어요.
-[scenes.30.lines.1.text] 최근 1년엔 20억 7천쯤이 됩니다.
+[scenes.30.lines.1.text] 최근 1년엔 21억 가까이 됩니다.
 [scenes.30.lines.2.text] 같은 선도지구 안에서도 단지마다 이렇게 다르니, 묶음 숫자는 출발점으로만 보셔야 해요.
 [scenes.30.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.31.data.q] 어디가 더 올랐나
@@ -269,7 +269,7 @@
 [scenes.36.lines.2.text] 그 뒤에 지은 단지들은 27% 정도였고요.
 [scenes.36.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.37.lines.0.text] 거래가 꾸준히 많았던 단지 중에서는 정자동 한솔마을 주공 4단지가 가장 많이 올랐습니다.
-[scenes.37.lines.1.text] 그사이 80%를 넘겼어요.
+[scenes.37.lines.1.text] 그사이 80% 넘게 올랐어요.
 [scenes.37.lines.2.text] 그다음이 바로 옆 5단지와 구미동 무지개 12단지로, 77% 정도였어요.
 [scenes.37.lines.3.text] 그런데 이 단지들은 어느 선도지구에도 들지 않았습니다.
 [scenes.37.lines.4.text] 나중에 뽑힌 한솔마을 구역은 이름만 같고, 한솔 1·2·3단지를 묶은 구역이에요.
@@ -303,7 +303,7 @@
 [scenes.45.data.q] 발표 뒤 몇 달, 거래는 몇 건
 [scenes.45.data.top] 해제 뺀 매매 건수 · 발표 뒤 첫해
 [scenes.45.data.cells.0] 먼저 뽑힌 단지 · 373 → ?건
-[scenes.45.data.cells.1] 안 뽑힌 단지 · 3,167 → ?건
+[scenes.45.data.cells.1] 안 뽑힌 단지 · 3,173 → ?건
 [scenes.45.data.layout] col
 [scenes.45.data.seed] bd1ask5
 [scenes.45.data.n] 5장
@@ -347,9 +347,7 @@
 [scenes.54.lines.0.text] 사려는 쪽이라면, 같은 분당이라도 동에 따라 오른 폭이 네 배나 차이 났다는 걸 먼저 떠올리셔야 해요.
 [scenes.54.lines.1.text] 지은 해에 따라서도 두 배 가까이 갈렸죠.
 [scenes.54.lines.2.text] 같은 단지 안에서도 작은 집과 큰 집이 두 배 넘게 갈렸고요.
-[scenes.54.data.license] Pexels 38259256 무료(vignesh srivatsav)
-[scenes.54.data.say] 사려는 쪽이라면
-[scenes.54.data.side] left
+[scenes.54.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.55.data.q] 놓치기 쉬운 것
 [scenes.55.data.top] 같은 자료, 다른 창
 [scenes.55.data.cells.0] 최근 1년 ?
@@ -402,12 +400,12 @@
 [scenes.60.lines.0.text] 내 단지 숫자는 국토교통부 실거래가 공개시스템에서 단지와 면적을 고르고, 1년씩 끊어 보시면 됩니다.
 [scenes.60.lines.1.text] 계약했다 취소된 거래는 '해제'라고 적혀 있으니 빼시고요.
 [scenes.60.lines.2.text] 면적은 내 집과 같은 크기만 골라야, 앞에서 본 것처럼 크기 차이에 숫자가 휘둘리지 않아요.
-[scenes.60.lines.3.text] 분당 146곳 단지별 표는 설명란 카페 글에 올려 뒀습니다.
+[scenes.60.lines.3.text] 계산에 쓴 기준과 출처는 설명란에 적어 뒀습니다.
 [scenes.60.lines.4.text] 선도지구라는 이름보다, 내 단지와 내 집 크기의 숫자가 먼저입니다.
 [scenes.60.data.license] 파이어맵 자체 제작 판(출처는 판 안)
 [scenes.61.data.license] Pexels 38259259 무료(vignesh srivatsav)
 [scenes.61.data.side] left
-[scenes.62.lines.0.text] 일요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다.
+[scenes.62.lines.0.text] 화요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다.
 [scenes.62.data.license] Pexels 38259259 무료(vignesh srivatsav)
 [strip.chapters.0.name] 분당, 얼마나 올랐나
 [strip.chapters.1.name] 선도지구가 뭔가

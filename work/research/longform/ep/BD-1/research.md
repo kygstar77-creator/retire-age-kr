@@ -120,3 +120,7 @@
 - 바뀐 것: 표본 145→146곳(거래 17,834→17,946건) · 가운데 44.0→44.6% · 그 밖 첫해 8.5→8.4% · 같은 나이 51.8→51.2% · 정자 45.8→45.4% · 작은/큰 집 60.7/29.1→60.2/29.8% · 2차 발표 뒤 거래 단지당 최대 18→20건 — 대본 말 15줄 고침(script.md v1.7), 판·화면 글자·녹음 다시. 줄기(첫해 먼저 뜀 → 둘째 해 뒤집힘)는 그대로
 - 새로 찾은 것: 성남시 도시계획위원회가 2차 5구역 지정안을 조건부 통과(경인일보 2026-12-14 https://www.kyeongin.com/article/1776636) · 고시는 아직 — 대본 6장 '실제로 났는지부터' 말 그대로 맞음, 자막에 한 줄 더함
 
+- 2026-12-17 12:47 firemap-youtube-loop · 공개 12/20 11:30으로 옮김 · 대조 칸 출처 9곳 다시 열기: http://snvision.seongnam.go.kr/23389 · https://kyeonggi.com/article/20260127580323 · https://www.data.go.kr/ · https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=628794 · https://www.hankyung.com/article/202601200340h · https://www.housingwatch.co.kr/news/article.html?no=27351 · https://www.korea.kr/briefing/pressReleaseView.do?newsId=156662680 · https://www.law.go.kr/법령/노후계획도시정비및지원에관한특별법 (200) · https://snvision.seongnam.go.kr/23713 (https 연결 실패, 같은 글 http 200) — 열림 확인이고 첨부 문서는 다시 읽지 않음
+- 기준일: 실거래 2022-12~2026-11 계약분, 2026-12-16 신고분(어제 받은 것, 다시 받지 않음)
+- 바뀐 것: 없음(끝 줄 요일만 화요일로 — 칸 이동)
+- 새로 찾은 것: '분당 선도지구 특별정비구역 지정 고시 2026년 12월' 검색에서 12월 새 고시 기사 없음(검색 결과는 1·4~5월 고시)

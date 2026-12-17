@@ -980,6 +980,27 @@ def script_numbers(lines):
     return out
 
 
+# 12/18 사장님 "대본이 사람이 이해할 수 없는 숫자 나열" — BD-1 3장에 '먼저 뽑힌 단지 10%, 안 뽑힌 단지 6%' 꼴 퍼센트 짝이
+# 6개 연달아(20줄 안) 나왔다. 줄마다 숫자 수(script_numbers)는 다 통과했는데, 듣는 사람은 짝을 몇 개 넘게 붙잡지 못한다.
+# 잰 값(research/longform/loop/subs 경쟁 자막 14편, 문장=마침표·물음표로 자름, 퍼센트 값 2개 이상 문장, 연속 20문장 창의 최대):
+#   0·0·1·1·1·2·2·3·4·4·5·5·5·6 → 중앙 2.5, 우리 BD-1 v1.7 = 6(경쟁 최대와 같음). 한도 = 중앙을 올림한 3.
+#   (숫자 있는 문장 10문장 창 최대: 경쟁 중앙 6.5·최대 9, BD-1 6 — 이건 문제가 아니었다. 짝이 문제다.)
+PAIR_PCT = re.compile(r'\d[\d,.]*\s*(?:%|퍼센트|프로)')
+PAIR_WIN, PAIR_MAX = 20, 3
+
+
+def pair_runs(lines):
+    """[(시작 줄 번호, 창 안 퍼센트 짝 줄 수, 그 줄들)] — 연속 PAIR_WIN줄 안에 퍼센트 값 2개 이상 줄이 PAIR_MAX를 넘는 창(겹치는 창은 첫 창만)."""
+    f = [len(PAIR_PCT.findall(l)) >= 2 for l in lines]
+    out, i = [], 0
+    while i < len(lines):
+        w = [j for j in range(i, min(i + PAIR_WIN, len(lines))) if f[j]]
+        if len(w) > PAIR_MAX:
+            out.append((i + 1, len(w), [lines[j] for j in w])); i += PAIR_WIN
+        else: i += 1
+    return out
+
+
 NS_FILE = os.path.join(HERE, 'data', 'not_spoken.json')
 
 

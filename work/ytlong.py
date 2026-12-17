@@ -97,6 +97,9 @@ def gate(ep):
         if (m.get('publishAt') or '9') >= '2026-10-23':   # A-23(NPR Training '문장당 숫자 하나'·CDC 명확한 소통 지표 9): 말 한 줄 숫자 3개+ 실패, 2개는 비교 말 있을 때만 — 10/23 공개분부터
             sn = aitell.script_numbers(aitell.script_lines(ep, 'say'))
             if sn: bad.append(f'말 숫자 많은 줄 {len(sn)}개(한 줄 1개 기본, 2개는 비교할 때만, 3개+ 안 됨): ' + ' / '.join(l[:30] for _, l in sn[:3]))
+        if (m.get('publishAt') or '9') >= '2026-12-19':   # 12/18 사장님 '숫자 나열' — 퍼센트 짝 줄이 20줄 안에 3개 넘게(경쟁 14편 중앙 2.5, aitell.pair_runs 위 실측)
+            pr = aitell.pair_runs(aitell.script_lines(ep))
+            if pr: bad.append(f'퍼센트 짝 몰림 {len(pr)}곳(20줄 안 {aitell.PAIR_MAX}개까지, 경쟁 자막 14편 중앙 2.5): ' + ' / '.join(f'{s}줄~ {n}개' for s, n, _ in pr[:3]))
     except Exception as e:
         bad.append(f'대본 aitell script 못 돌림({e})')
     rv = os.path.join(ep, 'review.md')
@@ -112,6 +115,9 @@ def gate(ep):
     #   (P-1 썸네일 7.23 통과 → 사장님이 읽고 이해 못 함). 처음 보는 심사관이 제목·썸네일·대본 각 장을 한 문장으로 다시 말해 뜻이 맞아야 올린다.
     #   ep/<편>/understand_test.md: 항목마다 [보여 준 것 → 심사관 한 문장 → 맞음/틀림·헷갈린 곳 → 고친 것] + 맨 끝 '판정: 통과'.
     bad += readback_check(ep)   # 10/18 C-readback
+    if (m.get('publishAt') or '9') >= '2026-12-19':   # 12/18 사장님 '사람처럼' — 우리 문단 4 + 경쟁 자막 문단 4 눈가림, 새 심사관 3명+ (work/blindtest.py)
+        import blindtest
+        bad += blindtest.check(ep)
     import research_gate
     new_ = (m.get('publishAt') or '9') >= research_gate.RENEW_FROM   # 기준 리뉴얼 10/19(A-01·A-02·A-04·A-10·A-12·A-14·A-23) — 10/23 공개분부터(소급 없음)
     bad += research_gate.research_check(os.path.join(ep, 'research.md'), strict=new_)

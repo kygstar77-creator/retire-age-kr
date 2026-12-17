@@ -146,7 +146,8 @@ def images(pkg, official, name):
                     parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'{m[3]}원')],   # 12/3 v16: 칸 이름이 앞에 붙어 그림에 '세금 세금 70,855원'
                     # 12/3 순돌이: 매수 기한은 한국거래소 T+2 설명(rm.krx_settlement)이 사실표에 있을 때만 — 날짜는 휴장일 확인 못 해 규칙만
                     sub=('매수 기한: 기준일 2영업일 전(T+2)' if krx else f'작년 4분기: {q4m[1]} 기준 · {q4m[2]} 결정' if q4m else f'세전 {m[2]}원'),
-                    src='DART 배당결정 공시 · 소득세법 · 지방세법' + (' · 한국거래소' if krx else ''), scene='wallet_coins')
+                    src='DART 배당결정 공시 · 소득세법 · 지방세법' + (' · 한국거래소' if krx else ''), scene='wallet_coins',
+                    wide=True)   # 12/18 sam32·34: 경쟁 3번째 그림에 3번 중 2번 '못함 — 오른쪽은 강한 대비와 큰 숫자' → 숫자를 폭 전체로(지갑 그림은 숫자 줄 아래)
             done = ['01.png', '02.png']; return done
         _B.table(os.path.join(pkg, 'img', '02.png'), f'{name} 보통주 1주당 현금배당금', ['연도', '1주 배당금', '연결 배당성향'], rows,
                       note='마지막 해는 보고서 기준일까지 누적', src='금융감독원 DART 정기보고서 「배당에 관한 사항」')
@@ -1716,7 +1717,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         ma = re.search(rf'{hi}년 ([\d,]+원)에서 (\d{{4}})년 ([\d,]+원)으로 줄어든', L[a])
                         mb = re.search(rf'{hi}년 배당에 잔여 ?재원 ([\d.]+조 ?원)을 특별 배당금 성격으로', L[b])
                         if ma and mb and '때문' not in L[a] + L[b]:
-                            L[a] = f"{re.match(r'\s*(?:[-·] )?', L[a])[0]}{hi}년 {ma[1]}이 {ma[2]}년 {ma[3]}보다 많았던 것은 회사가 잔여 재원 {mb[1]}을 특별 배당금 성격으로 더해 지급했기 때문이에요."
+                            L[a] = f"{re.match(r'\s*(?:[-·] )?', L[a])[0]}{hi}년 {ma[1]}이 {ma[2]}년보다 많았던 것은 회사가 잔여 재원 {mb[1]}을 특별 배당금 성격으로 더해 지급했기 때문이에요."
                             L[b] = ''; log.append(f'줄어든 해와 회사 사유 한 줄로({d1["f"]}): ' + L[a][:40])
                 _save(pkg, D)
             # 12/18 sam33 끝 판정: 고치기가 첫 문단 둘째 문장 머리를 회사 이름으로 바꿔('삼성전자 배당금은 … 삼성전자 배당금은 직전 분기 …') 키워드 질문 아니오

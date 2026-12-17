@@ -184,7 +184,7 @@ def sourced(x, body):
     return any(SRC_DOC.search(l) and SRC_ORG.search(l) and not SRC_VAGUE.search(l) for l in ls)
 
 
-def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json', scored=True):
+def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json', scored=True, rounds=None):
     """scored=False: WritingBench 1~10점 채점(기준 5개 = LLM 5번)은 건너뛰고 지난 점수를 둔다 — 통과·실패는 점검 항목·인과·코드로만 정해지고,
     점수는 되먹임(optimize extra)용이라 고치기 회차마다 다시 낼 까닭이 없다(12/3 daily 시험: 한 편 3,870초 중 채점 505초)."""
     P = EL.load(pkg); medium = medium or P['medium']
@@ -207,7 +207,7 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
     json.dump(union, open(uf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     items = [dict(x) for x in union] + [dict(x) for x in FIXED]
     for x in items: x['answer'], x['quote'] = '예', ''
-    for _ in range(ROUNDS):
+    for _ in range(rounds or ROUNDS):   # rounds=1: 고치기 회차 중간 판정(빠르게). 통과·실패를 정하는 처음·끝 판정은 ROUNDS
         ans = answer(query_r, items, response)
         for i, x in enumerate(items):
             a = ans.get(i + 1, {}); y = {'q': x['q'], 'answer': a.get('answer', '답 없음'), 'quote': a.get('quote', '')}

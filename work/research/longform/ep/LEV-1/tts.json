@@ -1,0 +1,10 @@
+{
+ "model": "chirp3-hd",
+ "voice": "ko-KR-Chirp3-HD-Charon",
+ "speakingRate": 1.1,
+ "markup": true,
+ "say_v": 2,
+ "nat_gate": true,
+ "pause_v": 2,
+ "note": "2026-12-17 PD BD-1·CC-1과 같은 값(편 전체 한 값)"
+}

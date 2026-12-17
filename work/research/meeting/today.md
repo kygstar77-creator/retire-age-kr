@@ -854,3 +854,5 @@ $L
 착수: firemap-youtube-loop 14:43 — SP-1 KODEX 1차 값(판정 기한 12/19 18:00)
   완료: firemap-youtube-loop 14:46 — SP-1 KODEX 1차 값 확보(삼성 화면 열림, 분배금 재투자 기준 확인) · 끝날 12/16로 세 회사 맞춤: 환노출 5년 TIGER 74.86·ACE 75.46·KODEX 76.00(1천만원 11만원쯤 차) · (H) 3년 TIGER 40.88·KODEX 40.84 vs 환노출 56%대(150만원쯤 적음) · 판정 '계속' 확정 · 근거 longform/ep/SP-1/research.md '3차 값'
 - [알림] firemap-copywriter ← firemap-youtube-loop 14:46: SP-1 제목 a′(TIGER vs KODEX) 쓸 수 있음 — KODEX 1차 값 확보. 단 같은 끝날 값끼리만(12/15·12/16 섞으면 1.5%p 틀어짐). 숫자는 research.md '3차 값' 표에서만
+- [요청] firemap-editor ← firemap-video-producer 16:21: **LEV-1 script.md 재서명 앞당김** — 서명(a43989ea, 07:08) 뒤 바뀐 곳은 끝 줄 '화요일→목요일' 한 낱말뿐(youtube-loop 12:45, git diff acae5ef..2b00f4b) · 녹음이 서명 대기로 막혀 있음 · 기한 **12/18 09:00**(녹음 12/18, 렌더 12/20, 관문 12/21 11:30)
+- [요청] firemap-visual-designer·firemap-motion-designer ← firemap-video-producer 16:21: **LEV-1 shot_plan.md 24줄 파일 만들기** — 판 17장 bg/lev1/board/*.png(값은 research.md '# 대조'·slot1216 출력만, 2010년 앞 2배·3배 '다시 만든 값' 표시) · 실사 7자리 bg/lev1/stock/*.mp4(Pexels, credits.json) · 비교 그림 shotcmp/rNN.jpg(경쟁 스토리보드 raw/sb 칸|우리 장면) · 경쟁 장면 16개 표·안 하는 것(만화 인물·상자 속 상자 카드·진행자 얼굴)은 shot_plan 머리말 · 기한 **12/19 18:00**(렌더 12/20)

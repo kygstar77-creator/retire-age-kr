@@ -1975,9 +1975,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 rz = next((mm for d in official.docs if '배당 사유' in d.get('title', '') for mm in [re.search(
                     r'주주환원 잔여 재원\((\d)년간 총 FCF (\d+)%', ' '.join(d.get('snippets', [])))] if mm), None)
                 why2 = ''
-                if rz:   # sam27: 한 문장 86자(readcheck 긴문장 80자 넘음) → 까닭 한 문장 + 결의 한 문장
-                    why = f'이렇게 커진 것은 회사가 {rz[1]}년간 잉여현금흐름의 {rz[2]}%를 주주에게 돌려주는 정책에서 남은 재원을 배당에 썼기 때문이에요.'
-                    why2 = f'회사는 {m[1]}에 {m[2]}을 하기로 {m[3]} 이사회에서 결의했습니다.'
+                if rz:   # sam28·29: 풀어 쓴 '3년간 잉여현금흐름의 50%를 … 남은 재원을 배당에 썼기 때문'은 두 번 다 '공시한 이유로 답하는가' 아니오 → 공시 낱말 그대로 '주주환원 잔여 재원'
+                    why = f"이렇게 커진 것은 회사가 주주환원 잔여 재원으로 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요."
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):
@@ -1986,11 +1985,18 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if at and why not in RC.body_of(pkg):
                     L = ld['lines'][at[0]]
                     for si in range(len(L)):
-                        if L[si] and si != at[1] and '결의' in L[si] and (V._nums(L[si]) <= V._nums(why) | V._nums(why2) | V._nums(L[at[1]]) | {'90', '110'} or L[si].startswith('이렇게 커진 것은 회사가')):   # 12/18 옛 꼴 이유 문장도 갈음
+                        if L[si] and si != at[1] and (('결의' in L[si] and V._nums(L[si]) <= V._nums(why) | V._nums(why2) | V._nums(L[at[1]]) | {'90', '110'})
+                                                      or L[si].startswith('이렇게 커진 것은 회사가') or (L[si].startswith('회사는') and '이사회에서 결의' in L[si])):   # 12/18 옛 꼴 이유·결의 문장도 갈음
                             log.append('첫머리 결의 문장 갈음: ' + L[si][:40]); L[si] = None
                     L.insert(at[1] + 1, why)
                     if why2: L.insert(at[1] + 2, why2)
                     _save(pkg, D); log.append('가장 큰 변화의 이유(공식 결의 문장): ' + why[:50])
+                if why in RC.body_of(pkg):   # 12/18 sam29: 고치기가 첫머리 목록에 같은 까닭('- 배당이 크게 늘어난 것은 회사가 … 때문이에요.')을 또 써 claim_repeat → 이유 문장은 하나만
+                    D = _doc(pkg); ld = next((d for d in D if d['lead']), None)
+                    for li, l in enumerate(ld['lines'] if ld else []):
+                        if isinstance(l, str) and l.startswith('- ') and '것은 회사가' in l and '때문' in l:
+                            ld['lines'][li] = ''; log.append('첫머리 목록의 같은 까닭 줄 뺌: ' + l[:40])
+                    _save(pkg, D)
                 # 2차 시험: ㉓의 '…규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요'가 '자료·용어 설명 금지' 질문에 걸림 —
                 #   첫머리 결의 문장이 정규 분기배당 포함 총액을 말하므로 그 줄은 뺀다
                 if why in RC.body_of(pkg):

@@ -2013,6 +2013,20 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     if any(f'{y}년' in l and f'{a}%' in l and f'{b}%' in l for y, (a, b) in yv.items()):
                         d['lines'][li] = ''; ch = True; log.append('연도 목록과 같은 성향·시가배당률 줄 뺌: ' + l[:40])
             if ch: _save(pkg, D)
+            # 12/17 sam23: '일반 과세계좌'(사실표 공식 문서에 없는 말, 사실 질문 3개 아니오)·'제시된 계산상'(자료 얘기) 머리 마디 → 뗀다(숫자·뜻 그대로)
+            RXA = re.compile(r'(?:일반 )?과세계좌(?: 기준)?(?:에서는|에서|으로는|으로|로)?,?\s+|제시된 계산상\s+|계산상\s+(?=세후)')
+            D = _doc(pkg); ch = False
+            for d in D:
+                for li, l in enumerate(d['lines']):
+                    if isinstance(l, str) and RXA.search(l) and not l.startswith(('기준일', '#')):
+                        n2 = RXA.sub('', l)
+                        if V._nums(n2) == V._nums(l): d['lines'][li] = n2; ch = True; log.append('과세계좌·계산상 마디 뗌: ' + n2[:40])
+                    elif isinstance(l, list):
+                        for k, x in enumerate(l):
+                            if x and RXA.search(x):
+                                n2 = RXA.sub('', x)
+                                if V._nums(n2) == V._nums(x): l[k] = n2; ch = True; log.append('과세계좌·계산상 마디 뗌: ' + n2[:40])
+            if ch: _save(pkg, D)
         except Exception as e: print('   code_fix 이름표 문장 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)

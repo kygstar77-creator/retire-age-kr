@@ -926,7 +926,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
         rn = {n for n in (m.group(1).replace(',', '') for m in re.finditer(r'(\d[\d,.]*\d|\d)(?!\d)(?!\s*(?:년|월|일))', ' '.join(wl))) if len(n.replace('.', '')) >= 2}
         lead = ' '.join(s for l in D[0]['lines'] if isinstance(l, list) for s in l if s)
         CAUSE = r'(때문|에 따라|에 따른|해서|라서|므로|위해|돼 |되어 )'
-        calc_ok = lambda ss: any(ratio in V._nums(x) for x in ss) and all('계산' in x for x in ss if ratio in V._nums(x))
+        # 12/17 sam15 합집합 '계산 과정 설명 금지'가 '계산하면 …배예요'를 짚음(12/3 v19는 '계산' 표시를 요구했었다) → 배수 문장은 있되 '계산하면/계산해 보면' 과정 말은 없어야
+        calc_ok = lambda ss: any(ratio in V._nums(x) for x in ss) and not any(re.search(r'계산(?:하면|해 ?보면)', x) for x in ss if ratio in V._nums(x))
         # 12/3 v20: '…정책에 따라 현금배당을 확대했어요'는 checklist가 해석이라 했고(공시 사실과 해석 구분 → 아니오), 'FCF'는 readcheck 설명없음
         #   → 이유 문장은 회사가 밝힌 말로('밝혔') 옮기고, 영문 약어는 우리말 뒤 괄호에만(잉여현금흐름(FCF))
         bare = lambda x: re.search(r'(?<![(A-Za-z])[A-Z]{2,}(?![A-Za-z)])', x)
@@ -952,7 +953,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 # 문장마다 숫자 하나: readcheck body_style '숫자 둘 이상 문장 네 줄 연달아'(기존 셈) — 일반론을 지운 첫 문단은 숫자 문장만 남아 ⑫가 목록으로 바꿨다(12/3 tfix)
                 # 12/3 v19 checklist: '약 12.3배예요'는 공시 사실과 계산을 안 가른다 → 배수 문장에 '계산'을 밝힌다.
                 #   '30조원 규모로 결의했어요'는 무엇을 했나일 뿐 왜가 아니다(가장 큰 변화의 이유 → 아니오) → 원문이 밝힌 근거(재원·정책)를 '~해서/~에 따라' 꼴로.
-                c = prev if t == 0 else llm('\n'.join([f'아래 공식 원문 줄만 써서 글 첫 문단에 넣을 짧은 문장 두 개를 쓰세요. 첫 문장은 이번 배당이 직전 분기의 몇 배인지를 쓰되 공시 값이 아니라 계산한 값임을 "계산하면"으로 밝히고, '
+                c = prev if t == 0 else llm('\n'.join([f'아래 공식 원문 줄만 써서 글 첫 문단에 넣을 짧은 문장 두 개를 쓰세요. 첫 문장은 이번 배당이 직전 분기의 몇 배인지를 "계산하면"·"계산해 보면" 같은 계산 과정 말 없이 쓰고, '
                                    f'둘째 문장은 {rep}에 회사가 밝힌 이유 — 왜 이번에 크게 늘었는지, 원문에 나온 근거(재원·정책)를 "~해서"나 "~에 따라" 꼴로 — 를 회사가 밝힌 말로 옮기세요("{rep}에서 회사는 …라고 밝혔어요" 꼴). 원문 근거에 나온 남은 재원 규모와 이번에 결의한 총액을 그대로 함께 넣어 왜 이번 배당이 커졌는지 숫자로 보이게 하고(원문이 그 총액에 정규 분기배당이 포함됐다고 쓰면 그 말도 그대로), 띄어쓰기 빼고 80자 안으로 쓰고, '
                                    '"확대"·"늘렸다"처럼 원문에 없는 해석 말은 쓰지 마세요. 영문 약어는 우리말 뜻 뒤 괄호에만 쓰세요(예: 잉여현금흐름(FCF)). '
                                    '첫 문장은 숫자 하나만, 둘째 문장은 숫자 셋까지 쓰세요(날짜·연도·분기도 숫자로 셉니다 — "3분기" 대신 "이번", "2분기" 대신 "직전 분기"). 원문을 따옴표로 옮기지 말고, '
@@ -1638,6 +1639,15 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     row = f'- {Y}년 사업보고서 기준 배당성향은 {po}, 시가배당률은 {dy}였어요.'
                     for k, li in enumerate(near): L[li] = row if k == 0 else ''
                     log.append(f'시가배당률 해 맞춤({D[di]["f"]}): {X}년 → {Y}년 {po}·{dy}'); _save(pkg, D); D = _doc(pkg); break
+                # sam15 합집합 '연도별 보통주 배당금과 배당성향·시가배당률을 서로 맞게 제시' 아니오(목록은 배당금만, 성향·시가배당률은 다른 절 따로)
+                #   → 목록의 그 해 줄에 원문 값을 붙이고 따로 있던 줄은 뺀다(숫자 수는 그대로)
+                lr = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if isinstance(l, str) and re.fullmatch(rf'- {Y}년 {re.escape(yr[Y][0])}원', l.strip())), None)
+                if lr:
+                    D[lr[0]]['lines'][lr[1]] = f'- {Y}년 {yr[Y][0]}원(배당성향 {po}·시가배당률 {dy})'
+                    for di in mids:
+                        for li, l in enumerate(D[di]['lines']):
+                            if isinstance(l, str) and l.startswith('- ') and po in l and dy in l and (di, li) != lr: D[di]['lines'][li] = ''
+                    log.append(f'연도 목록에 배당성향·시가배당률 붙임({D[lr[0]]["f"]}): {Y}년'); _save(pkg, D); D = _doc(pkg)
             if '15.4%' in alltxt:
                 done = False
                 for di, d in enumerate(D):

@@ -1821,6 +1821,21 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             #   → 첫 문단이 이미 3분기 급증과 회사 사유를 말하므로 이 파생 배수 줄은 뺀다(같은 변화를 두 번 말하지 않는다)
                             d1['lines'][i] = ''; log.append('누적 배수 줄 뺌(첫 문단이 급증·사유를 말함): ' + l[:50])
                 _save(pkg, D)
+                # 12/18 sam46 끝 판정: '가장 큰 변화의 이유'가 c02 '누적 주당 배당금은 5,347원이에요. 이 누적액은 1분기 372원과 2분기 374원에 3분기 배당금을 더한 값'을 짚음
+                #   → 누적 구성 문장에 첫 문단과 같은 공시 사유(잔여 재원 결의)를 붙인다(값은 본문·결의 문장 그대로)
+                q3 = re.search(r'3분기 배당(?:금)?은 1주(?:당)? ([\d,]+원)', bt)
+                D = _doc(pkg)
+                for d1 in D:
+                    for i, l in enumerate(d1['lines']):
+                        if not q3 or not isinstance(l, (str, list)): continue
+                        for si, t in enumerate([l] if isinstance(l, str) else l):
+                            mz = re.search(r'(?:이 )?누적(?:액|분)?은 1분기 ([\d,]+원)과 2분기 ([\d,]+원)에 3분기 배당(?:금)?(?: [\d,]+원)?을 더한 값(?:입니다|이에요)\.', t)
+                            if not mz or '잔여 재원' in t: continue
+                            n = t.replace(mz[0], f'이 누적액은 1분기 {mz[1]}과 2분기 {mz[2]}에, 회사가 주주환원 잔여 재원으로 결의한 3분기 {q3[1]}을 더한 값입니다.')
+                            if isinstance(l, str): d1['lines'][i] = n
+                            else: l[si] = n
+                            log.append('누적 구성 문장에 결의 사유 붙임: ' + t[:50])
+                _save(pkg, D)
             # 12/17 sam10: understand 독자가 10주 세후를 15.4%로 바로 곱해 38,924원이라 '1원 차이'를 짚었고, checklist '결론을 바꿀 수 있는 한계를 한 문장으로' 아니오
             #   → 사실표 세금 계산 문서의 '원 단위 처리는 단순 계산(1원 미만 버림)…' 줄이 본문에 없으면 보유 주식 수별 세후 줄 뒤에 그대로
             tx = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
@@ -1945,6 +1960,11 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             n = re.sub(r'(현재 공시 전)[^.]*\.', (r'\1이라, ' + my[1] + '년 연간 배당 합계는 아직 정해지지 않았어요.') if my else r'\1이에요.', t)
                             if n != t: parts[si] = n; ch = True; log.append('고정 한계 줄 되돌림: ' + t[:50])
                             continue
+                        mc = t and re.match(r'(.+?\d[\d,]*(?:원|%))(?:은|는|이며|이고)?,? [^.\d]{0,30}?(?:에 한정됩니다|에 한정돼요|[과와]는 구분돼요|[과와]는 구분됩니다)\.$', t)
+                        if mc:   # sam46 끝 판정: 고치기가 '…총액은 30,003,…원이며, 실제 지급액과는 구분돼요'·'…566원은 해당 분기 배당액에 한정됩니다'를 넣어 한계가 셋 → 값만
+                            h = re.sub(r'[^가-힣0-9]', '', mc[1])[-1:]
+                            parts[si] = mc[1] + ('이에요.' if (h and '가' <= h <= '힣' and (ord(h) - 0xAC00) % 28) or (h and h in '013678') else '예요.')
+                            ch = True; log.append('덧붙인 구분·한정 말 뗌: ' + t[:50]); continue
                         if not t or not FWD.search(t): continue
                         m = re.match(r'(.+?\d.*?)(였|이었|이)?지만,? (.+)$', t)
                         if m and FWD.search(m[3]) and not FWD.search(m[1]):

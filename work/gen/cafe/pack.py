@@ -1637,17 +1637,37 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     if re.match(r'## .*매수', h0):   # 12/17 sam11 checklist '50대 독자 상황에 맞춘 구성' 아니오 — 소제목 '배당수익률과 매수 판단의 조건은'(권유처럼 읽힘)
                         D[di]['lines'][0] = '## 1,000만 원어치면 배당은 얼마일까?'; _save(pkg, D); log.append(f'소제목 바꿈({D[di]["f"]}): {h0} → 1,000만 원어치면 배당은 얼마일까?')
                     D = _doc(pkg); body = EL.load(pkg)['body']
+            # 12/17 2차 시험: 1,000만 원 줄이 이미 있던 판은 위 가지를 안 타 소제목 '배당수익률과 매수 판단의 조건은'이 남았고 '50대 독자 활용 정보' 5개 아니오
+            for di1 in mids:
+                h1 = D[di1]['lines'][0] if D[di1]['lines'] and isinstance(D[di1]['lines'][0], str) else ''
+                if re.match(r'## .*매수', h1) and '1,000만 원어치' in '\n'.join(flat(l) for l in D[di1]['lines']):
+                    D[di1]['lines'][0] = '## 1,000만 원어치면 배당은 얼마일까?'; _save(pkg, D); log.append(f'소제목 바꿈({D[di1]["f"]}): {h1} → 1,000만 원어치면 배당은 얼마일까?')
+            D = _doc(pkg); body = EL.load(pkg)['body']
             rs = next((x for x in official.docs if '배당이 앞뒤 해보다 컸던 사유' in x['title']), None)
             if rs and mids:
                 hi = re.search(r'(\d{4})년 배당이', rs['title'])[1]; sn = ' '.join(rs['snippets'])
                 m = re.search(r'잔여 ?재원 ([\d.]+조 ?원)을 특별 배당금 성격으로', sn)
-                if m and not re.search(r'특별 ?배당|잔여 ?재원 ' + re.escape(m[1]), re.sub(r'\n.*한눈에 정리.*', '', body)):
-                    row = f'- 회사는 {hi}년 배당에 잔여 재원 {m[1]}을 특별 배당금 성격으로 더해 지급한다고 밝혔습니다.'
+                if m and not re.search(r'특별 배당금 성격|앞뒤 해보다 컸던 것은|잔여 ?재원 ' + re.escape(m[1]), re.sub(r'\n.*한눈에 정리.*', '', body)):   # 2차 시험: LLM 문장의 '특별 배당' 말만으로 사유 줄을 건너뛰어 추론 문장만 남았다 → 회사 말('특별 배당금 성격')이 있을 때만 건너뜀
+                    # 12/17 2차 시험: 고정 질문 '가장 큰 변화의 이유'가 '2021년 … 특별 배당이 반영되지 않아 … 줄었습니다'(우리 추론)를 짚음 → 사유 원문 문서 이름 그대로
+                    #   '{hi}년 배당이 앞뒤 해보다 컸던 것은 …'로 회사가 밝힌 사유와 변화를 한 줄에 잇는다
+                    row = f'- {hi}년 배당이 앞뒤 해보다 컸던 것은 회사가 잔여 재원 {m[1]}을 특별 배당금 성격으로 {hi}년 기말 배당에 더해 지급했기 때문입니다.'
                     # 12/17 sam11: 사유를 연도 목록 뒤(c02)에 두자 checklist가 첫 문단의 '2020년 2,994원에서 2021년 1,444원으로 줄어든' 줄을 짚고 '이유 없음' → 그 변화를 처음 말한 줄 바로 뒤(첫 문단 포함)
-                    at = next(((di, li) for di in ([0] if D[0]['lead'] else []) + mids for li, l in enumerate(D[di]['lines']) if re.search(rf'{hi}년 [\d,]+원', flat(l))), None)
+                    # 2차 시험: 첫머리 줄이 '2021년 … 2,994원에서 1,444원으로'처럼 높았던 해를 'YYYY년 N원' 꼴로 안 써 연도 목록 뒤(c02)로 갔다 → 높았던 해의 값(원문 '2020년 2,994원')이 든 줄도 찾는다
+                    hv = re.search(rf'{hi}년 ([\d,]+원)', sn); hv = hv[1] if hv else None
+                    at = next(((di, li) for di in ([0] if D[0]['lead'] else []) + mids for li, l in enumerate(D[di]['lines']) if re.search(rf'{hi}년 [\d,]+원', flat(l)) or (hv and hv in flat(l) and not re.match(r'\s*[-·] \d{4}년 [\d,]+원 · ', flat(l)))), None)
                     if at:
                         li = _after_block(*at); D[at[0]]['lines'][li + 1:li + 1] = ['', row]; _save(pkg, D); log.append(f'배당 변화 사유 줄 둠({D[at[0]]["f"]})')
                         D = _doc(pkg)
+                # 사유 줄이 있으면 다른 문장의 우리 추론 마디('… 특별 배당이 반영되지 않아')는 떼고 값 변화만 남긴다(사유는 회사 말 한 줄로)
+                if m and re.search(r'앞뒤 해보다 컸던 것은 회사가|특별 배당금 성격으로', body + '\n'.join(flat(l) for d in D for l in d['lines'])):
+                    for u in list(_units(D, EL)):
+                        mm = re.match(r'^(\S.*?(?:은|는)) [^.]*?특별 ?배당[^.]*?(?:반영되지 않아|빠져서?|없어서?|사라져서?) (\S.+)$', u[4])
+                        if mm and V._nums(mm[2]):
+                            new = f'{mm[1]} {mm[2]}'; L = D[u[0]]['lines']
+                            if u[2] is None: L[u[1]] = re.match(r'\s*(?:[-·•]\s*)?', L[u[1]])[0] + new
+                            else: L[u[1]][u[2]] = new
+                            log.append('추론 사유 마디 뗌: ' + u[4][:40]); _save(pkg, D)
+                    D = _doc(pkg)
             # 12/17 sam10: understand 독자가 10주 세후를 15.4%로 바로 곱해 38,924원이라 '1원 차이'를 짚었고, checklist '결론을 바꿀 수 있는 한계를 한 문장으로' 아니오
             #   → 사실표 세금 계산 문서의 '원 단위 처리는 단순 계산(1원 미만 버림)…' 줄이 본문에 없으면 보유 주식 수별 세후 줄 뒤에 그대로
             tx = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
@@ -1769,7 +1789,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 # sam15: '배당구분 칸은 「분기배당」' 줄로는 '정규 분기 배당액과 구분' 아니오 → 분기보고서 사유 원문('정규 분기배당을 포함해 30조원 규모')이 있으면 그 말로 구분한다
                 rg = next((re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn) for x in official.docs if '배당 사유' in x['title'] for sn in x['snippets']
                            if re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn)), None)
-                if rg and nosp and '정규 몫' not in body:
+                if rg and nosp and '정규 몫' not in body and '이렇게 커진 것은 회사가' not in body:
                     for d1 in D:   # sam17: 고치기가 '정규 몫' 말을 뺀 옛 줄이 남아 같은 30조원 줄이 둘이 됐다 → 같은 금액·정규 말이 든 목록 줄은 지우고 새 줄 하나만
                         for l1i, l1 in enumerate(d1['lines']):
                             if isinstance(l1, str) and l1.startswith('- ') and rg[1] in l1 and '정규' in l1: d1['lines'][l1i] = ''
@@ -1862,16 +1882,16 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     if len(EL.claim_repeat(EL.load(pkg))) > before: del sm['lines'][at + 1]; _save(pkg, D); continue
                     log.append('말투 섞기(한눈에 정리 둘째 줄): ' + x2[:40]); break
                 D = _doc(pkg)
+            # 12/17 2차 시험: 비율만 맞추자(Y3·H3) '입니다' 세 줄이 연달아 남아 말투 질문 9개가 그대로 아니오 → 절 안 차례대로 -요·-니다를 번갈아(첫 문장은 -요:
+            #   ⑬ 실측 범위가 합쇼 쪽 상한이라 홀수 개면 -요가 하나 많게). 바꿀 수 없는 문장(표에 없는 말끝)은 그대로 두고 다음 차례로
             for d in D:
-                for _ in range(8):
-                    us = sunits(d); ys = [u for u in us if YE.search(u[2].strip())]; hs = [u for u in us if HE.search(u[2].strip())]
-                    if len(ys) + len(hs) < 2 or (abs(len(ys) - len(hs)) <= 1 and ys and hs): break
-                    many, fn = (hs, _yo) if len(hs) > len(ys) else (ys, _hap)
-                    done = False
-                    for li, si, x in many[1::2] + many[0::2]:
-                        c = fn(x)
-                        if c and V._nums(c) == V._nums(x): put(d, li, si, c); log.append(f'말투 고르게({d["f"]}): {x[-10:]} → {c[-8:]}'); done = True; break
-                    if not done: break
+                seq = [u for u in sunits(d) if YE.search(u[2].strip()) or HE.search(u[2].strip())]
+                if len(seq) < 2: continue
+                for k, (li, si, x) in enumerate(seq):
+                    want_y = k % 2 == 0
+                    if bool(YE.search(x.strip())) == want_y: continue
+                    c = (_yo if want_y else _hap)(x)
+                    if c and V._nums(c) == V._nums(x): put(d, li, si, c); log.append(f'말투 번갈아({d["f"]}): {x[-10:]} → {c[-8:]}')
             _save(pkg, D)
             import aitell
             for f in sorted(glob.glob(os.path.join(pkg, 'c[0-9]*.txt'))):
@@ -1918,6 +1938,16 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if L[si] and si != at[1] and '결의' in L[si] and V._nums(L[si]) <= V._nums(why) | V._nums(L[at[1]]) | {'90', '110'}:
                             log.append('첫머리 결의 문장 갈음: ' + L[si][:40]); L[si] = None
                     L.insert(at[1] + 1, why); _save(pkg, D); log.append('가장 큰 변화의 이유(공식 결의 문장): ' + why[:50])
+                # 2차 시험: ㉓의 '…규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요'가 '자료·용어 설명 금지' 질문에 걸림 —
+                #   첫머리 결의 문장이 정규 분기배당 포함 총액을 말하므로 그 줄은 뺀다
+                if why in RC.body_of(pkg):
+                    D = _doc(pkg)
+                    for d1 in D:
+                        if d1['lead'] or d1['summ']: continue
+                        for l1i, l1 in enumerate(d1['lines']):
+                            if isinstance(l1, str) and l1.startswith('- ') and '정규 몫' in l1 and '따로 나오지 않' in l1:
+                                d1['lines'][l1i] = ''; log.append('정규 몫 줄 뺌(첫머리 결의 문장이 대신): ' + l1[:40])
+                    _save(pkg, D)
         except Exception as e: print('   code_fix ㉗ 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)

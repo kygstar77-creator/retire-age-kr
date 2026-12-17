@@ -34,17 +34,17 @@
 | 0 | QQQ·QLD·TQQQ 이름 셋 | 종이 판 세 줄, 이름 왼쪽·뜻 오른쪽 가운데 선 맞춤, 줄마다 써지듯 | #7 | Remotion TallyFrame | bg/lev1/board/b00_names.png | | |
 | 0 | 238배 · 시작한 날 하루뿐 | 큰 숫자 '238배' 찍기 → 말 '시작한 날' 닿을 때 아래 날짜 2010-02-11 손 밑줄 | #1 | Remotion TallyFrame + HandUnderline | bg/lev1/board/b01_238.png | | |
 | 0 | 1985년부터 하루씩 셌다 | 나스닥100 1985~2026 흐름선이 왼쪽부터 그려짐, 2010년 앞 구간 옅게+'다시 만든 값' 작은 줄 | #16 | Remotion 흐름선(parts) | bg/lev1/board/b02_1985line.png | | |
-| 1 | +10% 다음 날 −10% → 1배 99·3배 91 | 식 조각 두 줄(1배·3배) 쌓고 답 자리 '?', 말 닿을 때 91만 주황으로 열기 | #4 | Remotion TallyFrame | bg/lev1/board/b10_seesaw.png | | |
-| 1 | 사흘 내리 +10% → 1배 +33%·3배 +120% | 같은 꼴 식 조각, 오른 날이 이어지면 배수가 커짐 — 경쟁 11의 '+6.1 +18.4 +19.1' 식을 우리 값으로 | #11 | Remotion TallyFrame | bg/lev1/board/b11_three_up.png | | |
+| 1 | +10% 다음 날 −10% → 1배 99·3배 91 | 식 조각 두 줄(1배·3배) 쌓고 답 자리 '?', 말 닿을 때 91만 주황으로 열기 | #4 | Remotion TallyFrame | bg/lev1/board/b10_seesaw_q.png · b10_seesaw_a.png | | |
+| 1 | 사흘 내리 +10% → 1배 +33%·3배 +120% | 같은 꼴 식 조각, 오른 날이 이어지면 배수가 커짐 — 경쟁 11의 '+6.1 +18.4 +19.1' 식을 우리 값으로 | #11 | Remotion TallyFrame | bg/lev1/board/b11_three_up_q.png · b11_three_up_a.png | | |
 | 1 | 오르내림이 3배를 깎는다(비유) | 바람에 출렁이는 물결 위 작은 배 실사, 얼굴 없음 | #12 | Pexels 영상(TallyBroll) | bg/lev1/stock/boat_wave.mp4 | | |
 | 2 | 2010-02-11 → 지금 QQQ 17·QLD 87·TQQQ 238배 | 막대 셋 아래서 위로, 주황은 TQQQ, 작은 줄 '나스닥100 지수 15배' | #8 · #5 | Remotion 막대(parts) | bg/lev1/board/b20_since2010.png | | |
 | 2 | 그 16년의 나스닥 흐름 | 2010~2026 흐름선, 2022 내림 구간만 옅은 띠 | #6 | Remotion 흐름선 | bg/lev1/board/b21_ndx2010.png | | |
 | 3 | 2000년 3월 꼭대기 | 바랜 색 1990년대 말 사무실·브라운관 뒷면 실사 | #3 | Pexels 영상 + 바랜 색 필터 | bg/lev1/stock/office_1999.mp4 | | |
-| 3 | 2000-03 시작 1배·2배·3배 → 6·3.5·0.29배 | 세 줄 흐름선 같이 그려지고 끝 자리 '?' 셋 → 0.29에만 주황+손 동그라미, '2배·3배 = 다시 만든 값' | #1 · #6 | Remotion 흐름선 + HandCircle | bg/lev1/board/b30_peak2000.png | | |
+| 3 | 2000-03 시작 1배·2배·3배 → 6·3.5·0.29배 | 세 줄 흐름선 같이 그려지고 끝 자리 '?' 셋 → 0.29에만 주황+손 동그라미, '2배·3배 = 다시 만든 값' | #1 · #6 | Remotion 흐름선 + HandCircle | bg/lev1/board/b30_peak2000_q.png · b30_peak2000_a.png | | |
 | 3 | 2021-11 시작 실제 상품, 가장 낮을 때·지금 | 표 3줄(이름·가장 낮을 때·지금), 주황은 TQQQ 1.2 | #6 | Remotion 판 안 표 | bg/lev1/board/b31_peak2021.png | | |
 | 3 | 2007-10 시작이면 1배 12배·3배 50배 | 짝 비교 앞→뒤 박자, 50에만 주황 | #1 | Remotion TallyFrame | bg/lev1/board/b32_2007.png | | |
 | 4 | 시작일을 하루씩 옮김 | 탁상 달력 넘기는 손 실사, 날짜 흐림 | #12 | Pexels 영상(TallyBroll) | bg/lev1/stock/calendar_flip.mp4 | | |
-| 4 | 1·3·5·10·15·20년 3배가 1배보다 적었던 비율 | 가로 막대 여섯, 값 '?' → 하나씩 열림, 20년 74%에만 주황+손 동그라미 — 경쟁 10과 같은 꼴, 기간 여섯·거래일 전부 | #10 · #14 | Remotion 막대(parts) + HandCircle | bg/lev1/board/b40_windows.png | | |
+| 4 | 1·3·5·10·15·20년 3배가 1배보다 적었던 비율 | 가로 막대 여섯, 값 '?' → 하나씩 열림, 20년 74%에만 주황+손 동그라미 — 경쟁 10과 같은 꼴, 기간 여섯·거래일 전부 | #10 · #14 | Remotion 막대(parts) + HandCircle | bg/lev1/board/b40_windows_q.png · b40_windows_a.png | | |
 | 4 | 1985년부터 vs 2010년부터 센 것 | 두 줄 막대, 10년 칸만 크게 | #10 | Remotion 막대 | bg/lev1/board/b41_from1985_vs2010.png | | |
 | 5 | 가장 크게 빠진 폭 1배 −83%·2배 −99%·3배 −100% | 아래로 길어지는 막대 셋(경쟁 15의 세 칸 숫자를 상자 없이 막대로) | #15 · #13 | Remotion 막대 | bg/lev1/board/b50_mdd.png | | |
 | 5 | 내려가는 시간(비유) | 계단 난간 잡고 내려가는 손·뒷모습 실사 | #12 | Pexels 영상(TallyBroll) | bg/lev1/stock/stairs_down.mp4 | | |

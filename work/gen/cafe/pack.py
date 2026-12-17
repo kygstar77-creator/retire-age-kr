@@ -1993,6 +1993,15 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         d['lines'][li] = [new] if isinstance(l, list) else new; ch = True; log.append('세금 줄 값으로(사실표 계산): ' + new[:40])
             if ch: _save(pkg, D)
             if ch: _save(pkg, D)
+            # 12/17 sam21: 숫자 밀도가 연도 목록 끝 줄('- 2025년 …')을 뺀 뒤 기준판 되살림이 그 해 줄을 2018년 바로 뒤에 다시 넣어 같은 해가 두 번('중간 연도를 건너뛰지 않는가' 아니오)
+            #   → 한 절 안 연도 목록 줄에서 같은 해가 둘이면 순서가 어긋난 쪽(다음 줄 해가 더 작은 쪽)을 뺀다
+            D = _doc(pkg); ch = False
+            for d in D:
+                L = d['lines']; yl = [(li, int(m[1])) for li, l in enumerate(L) for m in [re.match(r'\s*- (\d{4})년 [\d,]+원 · ', l if isinstance(l, str) else '')] if m]
+                for k, (li, y) in enumerate(yl):
+                    if sum(1 for _, y2 in yl if y2 == y) > 1 and k + 1 < len(yl) and yl[k + 1][1] < y:
+                        L[li] = ''; ch = True; log.append(f'연도 목록 같은 해 두 번 → 어긋난 줄 뺌: {y}년')
+            if ch: _save(pkg, D)
         except Exception as e: print('   code_fix 이름표 문장 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)

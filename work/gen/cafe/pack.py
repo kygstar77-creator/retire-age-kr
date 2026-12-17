@@ -366,6 +366,38 @@ def side_by_side(ours, theirs_url, path):
     return True
 
 
+BENCH_Q = ('왼쪽은 우리 카페 글 그림, 오른쪽은 같은 주제 경쟁 글 대표 그림입니다. 정보 글 독자가 보기에 우리 그림이 오른쪽과 비교해 '
+           '"나음", "같음", "못함" 중 하나로 첫 줄에 쓰고, 둘째 줄에 이유를 한 줄로 쓰세요.')
+
+
+def _bench_parse(t):
+    """(판정, 이유) 또는 None(빈 답 — 첫 글줄에 나음·같음·못함이 없음)."""
+    ls = [l.strip().strip('*#>-:. ') for l in (t or '').split('\n') if l.strip().strip('*#>-:. ')]
+    if not ls: return None
+    v = next((x for x in ('나음', '같음', '못함') if x in ls[0]), None)
+    return (v, ls[1] if len(ls) > 1 else '') if v else None
+
+
+def _bench_vote(img):
+    """그림 비교 한 번. 빈 답·실패면 두 번까지 다시 묻고, 그래도 비면 Codex 직접. 끝까지 비면 (None, 엔진들)."""
+    import llm as L
+    eng = []
+    for _ in range(3):   # 처음 + 다시 묻기 2번
+        try: t = llm(BENCH_Q, 'bench-photo', [img]); eng.append(L.CALLS[-1][1] if L.CALLS else '?')
+        except Exception as e: t = ''; eng.append(type(e).__name__)
+        r = _bench_parse(t)
+        if r: return r, eng[-1]
+    gen = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if gen not in sys.path: sys.path.append(gen)
+    import codexllm
+    try: t = codexllm.ask(BENCH_Q, [img])
+    except Exception: t = None
+    r = _bench_parse(t)
+    if r: return r, 'codex'
+    print(f'   [bench] {os.path.basename(img)} 측정 못 함 — 빈 답 {len(eng)}번({"/".join(eng)}) + Codex {"실패" if not t else "빈 답"}')
+    return None, '·'.join(eng) + '·codex실패'
+
+
 def bench(d, pkg, comps, title, imgs):
     raw = os.path.join(d, 'bench_raw'); os.makedirs(raw, exist_ok=True)
     if not comps:   # 12/17 S&P500·나스닥100 짝 글: 경쟁 글 0편에서 comps[k % 0]로 죽었다 → 0편이라고 적고 넘어간다(관문 research_gate는 그대로 본다)
@@ -393,11 +425,15 @@ def bench(d, pkg, comps, title, imgs):
             ph.append(f'| img/{f} | {k % len(comps) + 1} | (경쟁 그림 못 받음) | 비교 안 함 |'); continue
         # 12/17 dry: 같은 그림(tf1217-1 02.png)이 회차마다 '나음'·'못함'으로 갈렸다 — 표지 확인(cover_review)과 같은 방식으로 세 번 읽고 많은 쪽(Self-Consistency, Wang et al. 2022).
         #   두 번 이상 나온 판정을 쓰고, 셋이 다 다르면 '못함'(기준을 늦추지 않는다)
-        js = [llm('왼쪽은 우리 카페 글 그림, 오른쪽은 같은 주제 경쟁 글 대표 그림입니다. 정보 글 독자가 보기에 우리 그림이 오른쪽과 비교해 '
-                  '"나음", "같음", "못함" 중 하나로 첫 줄에 쓰고, 둘째 줄에 이유를 한 줄로 쓰세요.', 'bench-photo', [p]).strip().split('\n') for _ in range(3)]
-        vs = [next((x for x in ('나음', '같음', '못함') if x in (j[0] if j else '')), '못함') for j in js]
+        # 12/17 밤: 빈 답(첫 줄에 나음·같음·못함 없음·호출 실패)을 '못함'으로 세던 것 — 측정 실패를 품질 판정으로 바꿔 버렸다(img/02.png 두 번).
+        #   빈 답이면 두 번까지 다시 묻고, 그래도 비면 같은 질문을 Codex(codexllm)에 직접 한다. 그것도 실패하면 '측정 못 함' → 관문 실패(그 칸 발행 안 함).
+        #   측정 안 된 것을 통과로 치지 않는다 — 세 번 중 하나라도 측정 못 함이면 그 그림 줄 전체가 '측정 못 함'.
+        js, es = zip(*[_bench_vote(p) for _ in range(3)])
+        if None in js:
+            ph.append(f"| img/{f} | {k % len(comps) + 1} | bench_raw/cmp_{k}.png | 측정 못 함 — 그림 비교 답이 비었다(다시 묻기 2번·Codex까지 실패, 엔진 {'/'.join(es)}) |"); continue
+        vs = [x[0] for x in js]
         v = next((x for x in ('못함', '나음', '같음') if vs.count(x) >= 2), '못함'); j = js[vs.index(v)] if v in vs else js[0]
-        ph.append(f"| img/{f} | {k % len(comps) + 1} | bench_raw/cmp_{k}.png | {v} — {(j[1] if len(j) > 1 else '').strip()[:80]} (Gemini 그림 비교 3번 중 {vs.count(v)}) |")
+        ph.append(f"| img/{f} | {k % len(comps) + 1} | bench_raw/cmp_{k}.png | {v} — {j[1].strip()[:80]} (그림 비교 3번 중 {vs.count(v)}, 엔진 {'/'.join(es)}) |")
     open(os.path.join(d, 'bench.md'), 'w', encoding='utf-8').write('\n'.join([
         f'# 경쟁 글 (네이버 통합검색 1페이지 블로그, {TODAY} 확인 — 본문은 cache·bench_raw에만, 커밋 안 함)',
         '| # | 제목 | 주소 | 날짜 | 분량 |', '|---|---|---|---|---|', *rows, '',

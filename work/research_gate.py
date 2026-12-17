@@ -233,7 +233,7 @@ def cafe_bench_check(path):
     else:
         prs = rows(ph); base = os.path.dirname(path)
         if not prs: bad.append('사진 비교 줄 없음')
-        weak = [r[0][:20] for r in prs if len(r) < 4 or not any(os.path.exists(os.path.join(base, f.strip())) for f in re.split(r'[,·]', r[2]) if f.strip()) or not re.search(r'같음|나음', r[3]) or re.search(r'못함|떨어', r[3])]
+        weak = [r[0][:20] for r in prs if len(r) < 4 or not any(os.path.exists(os.path.join(base, f.strip())) for f in re.split(r'[,·]', r[2]) if f.strip()) or not re.search(r'같음|나음', r[3]) or re.search(r'못함|떨어|측정 못', r[3])]   # 12/17 '측정 못 함'(그림 비교 답이 끝까지 빔)도 실패 — 측정 안 된 것은 통과 아님
         if weak: bad.append(f'경쟁보다 못하거나 비교 안 한 사진 {len(weak)}: ' + ' / '.join(weak[:3]))
     return bad
 

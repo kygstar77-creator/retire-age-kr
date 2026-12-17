@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageStat
 import glob, os
 E = r'C:\Users\강영준\Documents\GitHub\retire-age-kr\work\research\longform\ep'
 cs = sorted(glob.glob('comp/c_*.jpg'))
-ours = [os.path.join(E, 'SQ-1', 'thumb_sq1_b2.png'), os.path.join(E, 'N-3', 'thumb_n3n_c2.png'), os.path.join(E, 'H-6', 'thumb_h6_n3.png')] + ['lev1_a.png', 'lev1_b.png']
+ours = [os.path.join(E, 'SQ-1', 'thumb_sq1_b2.png'), os.path.join(E, 'N-3', 'thumb_n3n_c2.png'), os.path.join(E, 'H-6', 'thumb_h6_n3.png')] + ['lev1_b.png', 'lev1_c.png', 'lev1_d.png']
 F = ImageFont.truetype(r'C:\Windows\Fonts\malgun.ttf', 16)
 c = Image.new('RGB', (412 * 4 + 50, (232 + 26) * 3 + 10), 'white'); d = ImageDraw.Draw(c)
 rows = []

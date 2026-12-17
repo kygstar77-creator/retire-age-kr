@@ -141,8 +141,10 @@ def images(pkg, official, name):
             krx = any('결제일(T+2)' in x['title'] for x in official.docs)
             q4 = next((x for x in official.docs if '배당결정' in x['title'] and f'{y - 1}년 4분기' in x['title']), None)
             q4m = q4 and re.search(r'배당기준일 [\d-]+\((\d+월 \d+일)\).*?이사회결의일 [\d-]+\((\d+월 \d+일)\)', ' '.join(q4['snippets']))
-            _B.card(os.path.join(pkg, 'img', '02.png'), (f'{add[-1][0]}분기 {pay[1]} 지급 · 100주 기준' if add and pay else '100주 기준 · 세금 15.4%'),
-                    f'{name} 1주 {m[1]}원 · 100주 세후', f'{m[4]}원',
+            # 12/18 sam35: wide로도 3번 중 2번 '못함 — 오른쪽은 '삼성전자 배당금'과 '100주'를 크게 내세워 주제가 즉시 읽힘' → 이름 줄을 주제 말('… 100주 세후 배당금')로,
+            #   1주 금액은 꼬리표로
+            _B.card(os.path.join(pkg, 'img', '02.png'), (f'{add[-1][0]}분기 1주 {m[1]}원 · {pay[1]} 지급' if add and pay else f'1주 {m[1]}원 · 세금 15.4%'),
+                    f'{name} 100주 세후 배당금', f'{m[4]}원',
                     parts=[('세후', int(m[4].replace(',', '')), f'{m[4]}원'), ('세금', int(m[3].replace(',', '')), f'{m[3]}원')],   # 12/3 v16: 칸 이름이 앞에 붙어 그림에 '세금 세금 70,855원'
                     # 12/3 순돌이: 매수 기한은 한국거래소 T+2 설명(rm.krx_settlement)이 사실표에 있을 때만 — 날짜는 휴장일 확인 못 해 규칙만
                     sub=('매수 기한: 기준일 2영업일 전(T+2)' if krx else f'작년 4분기: {q4m[1]} 기준 · {q4m[2]} 결정' if q4m else f'세전 {m[2]}원'),
@@ -2371,8 +2373,8 @@ def card(path, tag, label, number, sub=None, parts=(), src=None, scene=None, wid
     d = ImageDraw.Draw(im); y = pad
     tf = blogimg.F(30, True); tw = d.textlength(tag, font=tf)
     d.rounded_rectangle((pad, y, pad + tw + 48, y + 60), radius=30, fill=NUMc if pal == 'navy' else INKc); d.text((pad + 24, y + 11), tag, font=tf, fill=BGc); y += 92
-    lf = blogimg.F(44, True)
-    for ln in blogimg.wrap(label, lf, W - pad * 2): d.text((pad, y), ln, font=lf, fill=INKc); y += 60
+    lf = blogimg.F(58 if wide else 44, True)   # 12/18 sam35: wide 그림은 주제 이름 줄도 크게('삼성전자 배당금'을 크게 내세운 경쟁 그림에 '못함')
+    for ln in blogimg.wrap(label, lf, W - pad * 2): d.text((pad, y), ln, font=lf, fill=INKc); y += 76 if wide else 60
     y += 10
     # 큰 숫자: 경쟁 그림처럼 굵은 제목 글꼴(BlackHanSans — cafecover 표지와 같은 글꼴), 폭 전체
     bh = os.path.join(WORK, 'video', 'public', 'fonts', 'BlackHanSans.ttf')

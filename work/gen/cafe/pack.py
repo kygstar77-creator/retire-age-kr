@@ -1733,7 +1733,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     X = re.findall(r'(\d{4})년', L[hit[0]])[0]
                     near = [li for li in range(hit[0], min(len(L), hit[0] + 3)) if isinstance(L[li], str) and L[li].startswith('- ')
                             and (li in hit or (('같은 보고서' in L[li] or f'{X}년' in L[li]) and '주당 현금배당금' in L[li]))]
-                    row = f'- {Y}년 사업보고서 기준 배당성향은 {po}, 시가배당률은 {dy}였어요.'
+                    row = f'- {Y}년 배당성향은 {po}, 시가배당률은 {dy}였어요.'   # sam20 끝 판정: '사업보고서 기준'이 '자료 취득 방법' 아니오
                     for k, li in enumerate(near): L[li] = row if k == 0 else ''
                     log.append(f'시가배당률 해 맞춤({D[di]["f"]}): {X}년 → {Y}년 {po}·{dy}'); _save(pkg, D); D = _doc(pkg); break
                 # sam15 합집합 '연도별 보통주 배당금과 배당성향·시가배당률을 서로 맞게 제시' 아니오(목록은 배당금만, 성향·시가배당률은 다른 절 따로)
@@ -1971,6 +1971,27 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     if isinstance(l, str) and l.strip() in lab: d['lines'][li] = sent; ch = True
                     elif isinstance(l, list) and len([x for x in l if x]) == 1 and next(x for x in l if x).strip() in lab: d['lines'][li] = [sent]; ch = True
             if ch: log.append('연도 목록 이름표 → 문장')
+            # 12/17 sam20 끝 판정: ① '100주 보유 시 세전·세후 입금액은' 절이 '- 100주 기준 세금 합계는 70,855원이에요.' 한 줄뿐이라 '충분히 설명'·'카페 문체' 아니오
+            #   ② 이해도: 1,000주 세후를 100주×10으로 셈 ③ 한눈에 정리 '제시된 …' — 값은 사실표 계산 문서 그대로, 389,245원(첫머리 값)은 되풀이하지 않는다
+            tx = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
+            sn = ' '.join(tx['snippets']) if tx else ''
+            h = re.search(r'1주 [\d,]+원 × 100주 = 세전 ([\d,]+)원 · 소득세 14% ([\d,]+)원 · 지방소득세 ([\d,]+)원 · 세금 합계 ([\d,]+)원', sn)
+            k = re.search(r'1,000주 계산: 1주 [\d,]+원 × 1,000주 = 세전 ([\d,]+)원 · 소득세 14% ([\d,]+)원 · 지방소득세 ([\d,]+)원 · 세후 ([\d,]+)원', sn)
+            D = _doc(pkg); ch = False
+            for d in D:
+                for li, l in enumerate(d['lines']):
+                    t = (next((x for x in l if x), '') if isinstance(l, list) and len([x for x in l if x]) == 1 else l) if l else ''
+                    if not isinstance(t, str): continue
+                    new = None
+                    if h and re.fullmatch(r'- 100주(?: 기준)?(?:면)? 세금(?: 합계)?(?:은|는) (?:총 )?' + re.escape(h[4]) + r'원(?:이에요|입니다)\.', t.strip()):
+                        new = f'- 100주면 세전 {h[1]}원에서 소득세 {h[2]}원과 지방소득세 {h[3]}원, 합계 {h[4]}원이 빠져요.'
+                    elif k and re.fullmatch(r'- 1,000주(?:를 보유하면|면) 세후 ' + re.escape(k[4]) + r'원(?:이에요|입니다)\.', t.strip()):
+                        new = f'- 1,000주면 세전 {k[1]}원에서 소득세 {k[2]}원과 지방소득세 {k[3]}원이 빠져 세후 {k[4]}원입니다.'
+                    elif d['summ'] and re.match(r'- 제시된 ', t.strip()):
+                        new = '- ' + t.strip()[len('- 제시된 '):]
+                    if new and new != t.strip():
+                        d['lines'][li] = [new] if isinstance(l, list) else new; ch = True; log.append('세금 줄 값으로(사실표 계산): ' + new[:40])
+            if ch: _save(pkg, D)
             if ch: _save(pkg, D)
         except Exception as e: print('   code_fix 이름표 문장 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.

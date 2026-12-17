@@ -1352,15 +1352,20 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 + [(li, None, l) for li, l in enumerate(d['lines']) if isinstance(l, str) and l.startswith('- ')]
             us = sorted([u for u in us if EL.H_END.search(u[2].strip()) or EL.Y_END.search(u[2].strip())], key=lambda u: (u[0], u[1] or 0))
             if len(us) < 2: continue
-            ys = [u for u in us if EL.Y_END.search(u[2].strip())]
-            if len(ys) not in (0, len(us)): continue
-            f = _hap if ys else _yo
-            for li, si, t in us[1:] + us[:1]:
-                c = f(t)
-                if not c or V._nums(c) != V._nums(t): continue
-                if si is None: d['lines'][li] = c
-                else: d['lines'][li][si] = c
-                log.append(f'말투 한 가지뿐({d["f"]}): {t.strip()[-10:]} → {c[-10:]}'); ch += 1; break
+            # 12/17 순돌이: checklist 합집합 '절마다 혼용 비율이 크게 달라지지 않는가'(sam14) — 한 가지뿐일 때만이 아니라 절 안에서 한쪽이 둘 이상 많으면
+            #   많은 쪽 문장을 하나씩(뒤에서부터 한 칸 건너) 다른 말투로, 두 말투 수 차이가 1 이하가 될 때까지(숫자·낱말 그대로, 표에 없는 말끝은 그대로 둠)
+            for _ in range(len(us)):
+                ys = [u for u in us if EL.Y_END.search(u[2].strip())]; hs = [u for u in us if u not in ys]
+                if abs(len(ys) - len(hs)) <= 1: break
+                many, f = (ys, _hap) if len(ys) > len(hs) else (hs, _yo)
+                done = False
+                for u in many[1::2] + many[0::2]:
+                    li, si, t = u; c = f(t)
+                    if not c or V._nums(c) != V._nums(t): continue
+                    if si is None: d['lines'][li] = c
+                    else: d['lines'][li][si] = c
+                    us[us.index(u)] = (li, si, c); log.append(f'말투 비율({d["f"]}): {t.strip()[-10:]} → {c[-10:]}'); ch += 1; done = True; break
+                if not done: break
         if ch: _save(pkg, D)
     # ⑪ 같은 말끝 세 문장 연속(readcheck '어미반복' 셈 그대로: readcheck.sents·끝 한글 두 자) → 세 번째 문장 말끝만 바꾼다.
     #    12/3 v6: Self-Refine에 말로 시키면 문장을 붙여 86자 '긴문장'을 만들거나(3회) 다른 곳에 새로 생겼다(1회 4곳→2회 1곳→3회 긴문장) → 코드가 한 문장씩.
@@ -1538,6 +1543,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if px and a and a[2] not in body:
                     rows = [f'- {px[1]} 종가 {px[2]}으로 1,000만 원어치를 사면 {a[1]} 배당 기준 연 {a[2]}(세전)이에요.']
                     if b: rows.append(f'- 같은 돈이면 {b[1]} 누적 배당 기준으로는 {b[2]}(세전)입니다.')
+                    if b and float(a[2][:-3]) > 0: rows.append(f'- 올해 누적 기준이 {a[1]} 기준의 약 {float(b[2][:-3]) / float(a[2][:-3]):.1f}배예요.')   # 12/17 checklist 합집합 '활용 정보와 비교'
                     di = next((i for i in mids if re.search(r'수익률|시가배당률|매수', D[i]['lines'][0] if isinstance(D[i]['lines'][0], str) else '')), mids[-1])
                     D[di]['lines'] += ['', *rows]; _save(pkg, D); log.append(f'1,000만 원어치 배당 줄 둠({D[di]["f"]}): {rows[0][:40]}')
                     h0 = D[di]['lines'][0] if isinstance(D[di]['lines'][0], str) else ''
@@ -1591,6 +1597,80 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if not rep: break
                         log.append('숫자 밀도: 다른 곳에 다 있는 값만 말한 줄 뺌: ' + D[rep[0]]['lines'][rep[1]][:50]); D[rep[0]]['lines'][rep[1]] = ''; _save(pkg, D); D = _doc(pkg)
         except Exception as e: print('   code_fix ㉓ 예외:', repr(e)[:160])
+    # ㉕ 카페(DART) checklist 합집합(12/17 sam1~14, out/<item>/checklist_union.json)에서 글을 새로 짓지 않고 사실표 값으로 채울 수 있는 것:
+    #   (a) '연도별 배당금과 배당성향·시가배당률을 서로 맞게' — 마지막 사업보고서 해가 아닌 해의 시가배당률 줄(예: 2024년 2.70%·우선주)을 마지막 해 줄로
+    #   (b) '계산 방식·용어 뜻 설명 금지'와 '15.4% 구성 설명'이 함께 — '…를 더한 15.4%를 적용해 계산합니다'(방식) → '세율은 15.4%(소득세 14%·지방소득세 1.4%)'(값)
+    #   (c) '용어 뜻 설명 금지' — '…에서 …를 뺀 잔여 재원에 관한 것이에요'류 정의 문장은 뺀다
+    #   (d) '결론을 바꿀 수 있는 한계 한 문장' — 다음 분기 배당결정이 아직 없으면 그 사실 한 줄
+    #   (e) '3분기 배당을 정규 분기 배당과 구분' — 공시 원문 칸 '배당구분'이 있으면 그 값 한 줄(정규·특별 금액은 공식 원문에 없어 쓰지 않는다)
+    if medium == 'cafe' and official is not None:
+        try:
+            D = _doc(pkg); flat = lambda l: ' '.join(x for x in l if x) if isinstance(l, list) else (l or '')
+            mids = [i for i, d in enumerate(D) if not d['summ'] and not d['lead']]
+            alltxt = '\n'.join('\n'.join(x['snippets']) for x in official.docs)
+            yr = {int(m[0]): m[1:] for m in re.findall(r'(\d{4})년\(사업보고서[^)]*\)\D{0,6}1주 ([\d,]+)원 · 연결 배당성향 ([\d.]+%) · 시가배당률 ([\d.]+%)', alltxt)}
+            if yr:
+                Y = max(yr); _, po, dy = yr[Y]
+                for di in mids:
+                    L = D[di]['lines']
+                    hit = [li for li, l in enumerate(L) if isinstance(l, str) and l.startswith('- ') and '시가배당률' in l
+                           and any(int(x) < Y for x in re.findall(r'(\d{4})년', l)) and dy not in l]
+                    if not hit: continue
+                    X = re.findall(r'(\d{4})년', L[hit[0]])[0]
+                    near = [li for li in range(hit[0], min(len(L), hit[0] + 3)) if isinstance(L[li], str) and L[li].startswith('- ')
+                            and (li in hit or (('같은 보고서' in L[li] or f'{X}년' in L[li]) and '주당 현금배당금' in L[li]))]
+                    row = f'- {Y}년 사업보고서 기준 배당성향은 {po}, 시가배당률은 {dy}였어요.'
+                    for k, li in enumerate(near): L[li] = row if k == 0 else ''
+                    log.append(f'시가배당률 해 맞춤({D[di]["f"]}): {X}년 → {Y}년 {po}·{dy}'); _save(pkg, D); D = _doc(pkg); break
+            if '15.4%' in alltxt:
+                done = False
+                for di, d in enumerate(D):
+                    if d['summ']: continue
+                    for li, l in enumerate(d['lines']):
+                        parts = [l] if isinstance(l, str) else list(l or [])
+                        for si, t in enumerate(parts):
+                            if not t or '소득세 14%' not in t or not re.search(r'적용|계산|더한|10분의 1|10%인|합친', t): continue
+                            new = ('' if done else ('- ' if t.startswith('- ') else '') + '세율은 15.4%(소득세 14%·지방소득세 1.4%)예요.')
+                            if isinstance(l, str): d['lines'][li] = new
+                            else: d['lines'][li][si] = new or None
+                            log.append(('세율 방식 문장 → 값: ' if not done else '세율 방식 문장 되풀이 뺌: ') + t[:40]); done = True
+                if done: _save(pkg, D); D = _doc(pkg)
+            DEF = re.compile(r'(에서|를) .{0,40}(뺀|차감한) .{0,12}(재원|값|금액)(에 관한 것|을 말|를 말|이라는 뜻|을 뜻)')
+            for di in mids:
+                for li, l in enumerate(D[di]['lines']):
+                    parts = [l] if isinstance(l, str) else list(l or [])
+                    for si, t in enumerate(parts):
+                        if t and DEF.search(t):
+                            if isinstance(l, str): D[di]['lines'][li] = ''
+                            else: D[di]['lines'][li][si] = None
+                            log.append('용어 뜻 문장 뺌: ' + t[:50])
+            _save(pkg, D); D = _doc(pkg)
+            yq = lambda t: tuple(map(int, re.search(r'(\d{4})년 (\d)분기', t).groups()))
+            dec = sorted({x['title'] for x in official.docs if re.search(r'(\d{4})년 (\d)분기(?:\(결산\))? 현금ㆍ현물배당결정', x['title'])}, key=yq)
+            if dec:
+                lt = dec[-1]; y, q = yq(lt); last = {'snippets': [sn for x in official.docs if x['title'] == lt for sn in x['snippets']]}
+                dm = re.search(r'1주당 배당금 보통주 ([\d,]+)원', '\n'.join(last['snippets']))
+                body = EL.load(pkg)['body']
+                at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if isinstance(l, str) and l.startswith('- ') and re.search(rf'{q}분기\D{{0,6}}{dm[1] if dm else "x"}원', l)), None) if dm else None
+                rows = []
+                bg = re.search(r'배당구분 ([가-힣]+배당)\(공시 원문 칸\)', '\n'.join(last['snippets']))
+                if bg and '배당구분' not in body: rows.append(f'- {y}년 {q}분기 배당결정 공시의 배당구분 칸은 「{bg[1]}」입니다.')
+                if q < 4 and dm and '공시 전' not in body:
+                    nq = f'{q + 1}분기' if q < 3 else '4분기(결산)'
+                    rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전이라, {q}분기 {dm[1]}원이 이어질지는 다음 공시로 확인해야 해요.')
+                if rows and at:
+                    li = at[1]; L = D[at[0]]['lines']
+                    while li + 1 < len(L) and isinstance(L[li + 1], str) and re.match(r'\s*[-·•] ', L[li + 1] or ''): li += 1
+                    L[li + 1:li + 1] = ['', *rows]; _save(pkg, D); D = _doc(pkg); log.append(f'배당구분·공시 전 한계 줄 둠({D[at[0]]["f"]}): ' + ' / '.join(r[:40] for r in rows))
+            for _ in range(6):   # 넣은 뒤 숫자 밀도(㉓와 같은 방법 — 단위 숫자가 모두 다른 곳에 있는 '- ' 줄부터)
+                txt = RC.body_of(pkg)
+                if len(re.findall(UNUM, txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break
+                rep = next(((di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines'])
+                            if isinstance(l, str) and l.startswith('- ') and '1원 미만' not in l and '공시 전' not in l and len(re.findall(UNUM, l)) >= 2
+                            and all(txt.count(u) >= 2 for u in re.findall(UNUM, l)) and re.search(r'[요다]\.?$', l.strip())), None)
+                if not rep: break
+                log.append('숫자 밀도: 다른 곳에 다 있는 값만 말한 줄 뺌: ' + D[rep[0]]['lines'][rep[1]][:50]); D[rep[0]]['lines'][rep[1]] = ''; _save(pkg, D); D = _doc(pkg)
+        except Exception as e: print('   code_fix ㉕ 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)
     try:

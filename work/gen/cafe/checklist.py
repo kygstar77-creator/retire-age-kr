@@ -154,6 +154,7 @@ def causal(body, official):
 FIXED = [{'criterion': '가장 큰 변화의 이유(사장님 12/3)', 'fixed': True,
           'q': '글에 나온 값 가운데 가장 크게 오르거나 내린 변화(급등·급락)가 있으면, 글이 그 변화를 짚고 회사가 공시한 이유로 왜 그렇게 바뀌었는지 답하는가?'
                ' (그런 변화가 없거나, 공시에 이유가 없다고 글이 밝혔으면 예)'}]
+ROUNDS = 3   # 12/17 순돌이: 같은 글 판정 횟수(모두 '예'여야 통과)
 FACT_Q = re.compile(r'사실표|원문|근거|값|숫자|금액|일치|정확')
 def grounded(x, official):
     """'값이 사실표에 있나'류 점검에서 LLM이 '아니오'라고 한 인용문의 숫자가 전부 공식 원문 문서에 있으면 True.
@@ -195,14 +196,26 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
     query_r = query if facts is not None else build_query(topic, medium, facts_of(official, text=response))   # 채점·답하기는 글에 나온 숫자의 원문부터
     crit = criteria_for(query, cache)
     sc = score(query_r, crit, response) if scored or not cache.get('scores') else cache['scores']
-    items = [x for x in items_for(query, crit, cache) if not x.get('fixed')] + FIXED
-    ans = answer(query_r, items, response)
-    for i, x in enumerate(items):
-        a = ans.get(i + 1, {}); x['answer'] = a.get('answer', '답 없음'); x['quote'] = a.get('quote', '')
-        if x['answer'] != '예' and not x.get('fixed') and grounded(x, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙) — LLM 판정보다 앞선다
-            x['llm_answer'], x['answer'] = x['answer'], '예'
-        elif x['answer'] != '예' and not x.get('fixed') and sourced(x, P['body']):   # 12/4 사장님 승인: readcheck 365와 충돌 해소
-            x['llm_answer'], x['answer'] = x['answer'], '예'
+    items = [x for x in items_for(query, crit, cache) if not x.get('fixed')]
+    # 12/17 순돌이(sam7~14): 같은 글을 다시 잴 때마다 기준·점검 질문이 새로 만들어져(질의의 사실표가 종가 등으로 바뀜) 회마다 다른 항목을 짚었다.
+    #   다수결로 지적을 무시하지 않고 반대로 간다 — ① 이 글(item)에서 한 번이라도 나온 점검 질문은 모두 모아(합집합) 매번 다 묻는다(out/<item>/checklist_union.json)
+    #   ② 같은 글을 ROUNDS번 따로 판정해 한 번이라도 '아니오'면 아니오(운으로 통과한 판을 막는다)
+    uf = os.path.join(os.path.dirname(os.path.abspath(pkg)), 'checklist_union.json')
+    union = json.load(open(uf, encoding='utf-8')) if os.path.exists(uf) else []
+    seen = {x['q'] for x in union}
+    union += [{'criterion': x.get('criterion', ''), 'q': x['q']} for x in items if x['q'] not in seen]
+    json.dump(union, open(uf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    items = [dict(x) for x in union] + [dict(x) for x in FIXED]
+    for x in items: x['answer'], x['quote'] = '예', ''
+    for _ in range(ROUNDS):
+        ans = answer(query_r, items, response)
+        for i, x in enumerate(items):
+            a = ans.get(i + 1, {}); y = {'q': x['q'], 'answer': a.get('answer', '답 없음'), 'quote': a.get('quote', '')}
+            if y['answer'] != '예' and not x.get('fixed') and grounded(y, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙) — LLM 판정보다 앞선다
+                x.setdefault('llm_answer', []).append(y['answer']); continue
+            if y['answer'] != '예' and not x.get('fixed') and sourced(y, P['body']):   # 12/4 사장님 승인: readcheck 365와 충돌 해소
+                x.setdefault('llm_answer', []).append(y['answer']); continue
+            if y['answer'] != '예' and x['answer'] == '예': x['answer'], x['quote'] = y['answer'], y['quote']
     cz = causal(P['body'], official)
     code = EL.check(pkg)
     valid = [s['score'] for s in sc if s['score'] is not None]

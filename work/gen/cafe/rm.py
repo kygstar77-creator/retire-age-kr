@@ -189,11 +189,14 @@ class OfficialRM:
         if not full: return None
         try:
             sc = apis._j(f'https://opendart.fss.or.kr/api/company.json?crtfc_key={apis.key("dart")}&corp_code={corp_code}', t=20).get('stock_code', '').strip()
-            m = None
+            ch = None
             for sfx in ('.KS', '.KQ'):
-                try: m = apis._j(f'https://query1.finance.yahoo.com/v8/finance/chart/{sc}{sfx}?range=5d&interval=1d', t=25)['chart']['result'][0]['meta']; break
+                try: ch = apis._j(f'https://query1.finance.yahoo.com/v8/finance/chart/{sc}{sfx}?range=10d&interval=1d', t=25)['chart']['result'][0]; break
                 except Exception: continue
-            px = float(m['regularMarketPrice']); pd = datetime.datetime.fromtimestamp(m['regularMarketTime'] + m.get('gmtoffset', 0), datetime.timezone.utc).strftime('%Y-%m-%d')
+            # 12/17 순돌이: 장중 값(regularMarketPrice)은 글 만들 때와 checklist 잴 때 달라져(178,400원 vs 그때 값) '본문 숫자가 사실표와 일치' 아니오 → 오늘(KST) 앞의 마지막 일봉 종가(하루 내내 같은 값)
+            off = ch['meta'].get('gmtoffset', 32400); today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=off)).strftime('%Y-%m-%d')
+            bars = [(datetime.datetime.fromtimestamp(t + off, datetime.timezone.utc).strftime('%Y-%m-%d'), c) for t, c in zip(ch['timestamp'], ch['indicators']['quote'][0]['close']) if c]
+            pd, px = [b for b in bars if b[0] < today][-1]; px = float(round(px))
         except Exception as e:
             print('  종가 못 받음(1,000만 원 계산 뺌):', repr(e)[:120]); return None
         y1 = full[-1]; d1 = num(S[y1][0]); r = d1 / px; g = 1000 * r
@@ -251,6 +254,8 @@ class OfficialRM:
                      + (f' · 조회일 {datetime.date.today()} 기준 지급 예정일이 이미 지났음(실제 입금은 각자 계좌 확인)' if pay and pay[:10] < str(datetime.date.today()) else ''),
                      f'{q} 1주 {dps}원 × 100주 = 세전 {int(dps.replace(",", "")) * 100:,}원(파이어맵 계산)']
             if kind_ or yl: lines.append(f'배당구분 {kind_ or "-"}(공시 원문 칸) · 시가배당률 보통주 {yl or "-"}% · 종류주(우선주) {ylp or "-"}%')
+            # 12/17 순돌이: checklist '분기 배당을 정규 분기 배당액과 구분' — 공시 원문 전체에 '특별'·'정규'가 있는지(없으면 1주 기준 정규·특별 몫이 공시에 없다는 사실)
+            vt = _txt(v); lines.append('공시 원문에 정규·특별 배당 구분 ' + ('있음' if re.search(r'특별|정규', vt) else '없음(1주 기준 정규·특별 몫을 나누어 적지 않음)'))
             if tot and re.fullmatch(r'[\d,]+', tot):
                 t = int(tot.replace(',', '')); lines.append(f'배당금총액 {tot}원' + (f'(약 {round(t / 1e12)}조 원, 파이어맵 계산)' if t >= 1e12 else ''))
             self.add(link, f'{name} {(base or str(year))[:4]}년 {q} 현금ㆍ현물배당결정(DART)', lines)

@@ -601,6 +601,7 @@ def refine(pkg, feedback, official, medium='cafe'):
                 if not V._nums(nw) <= V._nums(u): continue   # 새 숫자 금지
                 if (V._nums(u) & ok) - V._nums(nw) - others: continue   # 공식 숫자 잃기 금지
                 if len([x for x in SENT.split(nw.lstrip('- ').strip()) if x.strip()]) > (2 if any('긴문장' in w for w in ws) else 1): continue   # 새 문장 금지
+                if ';' in nw or any(m.group(0) not in u for m in FILLER.finditer(nw)): continue   # sam17: '…입니다; 세후 …'(문장 수 꼼수)·'…살펴보는 데 참고할 수 있어요'(군말 덧붙이기)
             if si is None: d['lines'][li] = nw
             else: d['lines'][li][si] = nw
             _save(pkg, D); n += 1
@@ -615,6 +616,7 @@ def refine(pkg, feedback, official, medium='cafe'):
 #   첫머리(c00·b00)와 '한눈에 정리'는 지우지 않는다(자료 얘기 줄만 예외).
 # 12/17 순돌이(sam16 지적·사장님 규칙 '본문은 숫자와 해석만'): 다시 고치기·생성이 붙이는 군말과 한계 문장 거듭을 코드로 거른다
 BAN_DROP = re.compile(r'(고려하셔야|참고하시면 (돼|됩)|살피실 때는|살펴보셔야|보셔야|확인하셔야|유의하셔야|염두에 두|원 단위 처리|1원 미만|(에서|으로|로) 확인할 수 있)')   # 군말 · 계산 방식 · 출처 말(사장님 규칙: 끝 한 줄에만)
+FILLER = re.compile(r'(참고할 수 있|참고하시|살펴보는 데|살펴보실|비교하실 때|확인하실 때|보실 때|고려하셔야|유의하셔야|염두에 두|계산하면|계산해 보면)')
 LIM = re.compile(r'(뜻은 아닙니다|뜻은 아니에요|보장하지 않|보장되지 않|다를 수 있|공시 전|합산할 수 없|집계 기간이 다르|달라질 수 있|확정된 [^.]*아닙|확정되지 않)')
 
 
@@ -1740,8 +1742,11 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 rg = next((re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn) for x in official.docs if '배당 사유' in x['title'] for sn in x['snippets']
                            if re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn)), None)
                 if rg and nosp and '정규 몫' not in body:
+                    for d1 in D:   # sam17: 고치기가 '정규 몫' 말을 뺀 옛 줄이 남아 같은 30조원 줄이 둘이 됐다 → 같은 금액·정규 말이 든 목록 줄은 지우고 새 줄 하나만
+                        for l1i, l1 in enumerate(d1['lines']):
+                            if isinstance(l1, str) and l1.startswith('- ') and rg[1] in l1 and '정규' in l1: d1['lines'][l1i] = ''
                     rows.append(f'- 회사는 {y}년 {q}분기 배당을 정규 분기배당을 포함한 {rg[1]} 규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요.')
-                elif bg and '배당구분' not in body:
+                elif not (rg and nosp) and bg and '배당구분' not in body:   # sam17: 정규 줄이 이미 있을 때도 배당구분 줄이 붙어 '따로 나오지 않아요'가 두 번
                     rows.append(f'- {y}년 {q}분기 배당결정 공시의 배당구분 칸은 「{bg[1]}」' + ('이고, 1주 기준 정규·특별 몫은 배당결정 공시에 따로 나오지 않아요.' if nosp else '입니다.'))
                 if q < 4 and dm and not LIM.search(body):   # sam16: 한계 문장은 글에 하나만
                     nq = f'{q + 1}분기' if q < 3 else '4분기(결산)'
@@ -1758,8 +1763,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 ns = []
                 for t0 in ss:
                     t1 = _ban_fix(t0)
-                    mc = re.match(r'(.+?)(이며|이고),\s*(.+)$', t1)   # '…70,855원이며, 원 단위 처리 방식에 따라 …' → 뒤 마디(숫자 없음)만 뗀다
-                    if mc and BAN_DROP.search(mc[3]) and not re.search(r'\d', mc[3]):
+                    mc = re.match(r'(.+?\d[\d,.]*\s*(?:원|%|배|주|조원))(이며|이고|으로|이고요),\s*(.+)$', t1)   # '…70,855원이며, 원 단위 처리 방식에 따라 …' → 뒤 마디(숫자 없음)만 뗀다
+                    if mc and (BAN_DROP.search(mc[3]) or FILLER.search(mc[3])) and not re.search(r'\d', mc[3]):
                         h = re.sub(r'[^가-힣]', '', mc[1])[-1:]; t1 = mc[1] + ('이에요.' if (h and (ord(h) - 0xAC00) % 28) or mc[1][-1:] in '013678' else '예요.')
                     lone = not (V._nums(t1) - V._nums(allt().replace(t0, '', 1)))
                     if BAN_DROP.search(t1) and lone: log.append('문장 손질(g): 군말·출처·계산 방식 말 뺌 ' + t1[:30]); continue

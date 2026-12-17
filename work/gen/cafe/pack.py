@@ -1974,7 +1974,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 #   '주주환원 잔여 재원(N년간 총 FCF P% …)'이 회사가 밝힌 까닭이라, 있으면 그 말로(날짜는 빼서 숫자를 줄인다 — 날짜는 본문 다른 절에 있음)
                 rz = next((mm for d in official.docs if '배당 사유' in d.get('title', '') for mm in [re.search(
                     r'주주환원 잔여 재원\((\d)년간 총 FCF (\d+)%', ' '.join(d.get('snippets', [])))] if mm), None)
-                if rz: why = f'이렇게 커진 것은 회사가 {rz[1]}년간 잉여현금흐름의 {rz[2]}%를 주주에게 돌려주는 정책에서 남은 재원으로 {m[1]}에 {m[2]}을 하기로 결의했기 때문이에요.'
+                why2 = ''
+                if rz:   # sam27: 한 문장 86자(readcheck 긴문장 80자 넘음) → 까닭 한 문장 + 결의 한 문장
+                    why = f'이렇게 커진 것은 회사가 {rz[1]}년간 잉여현금흐름의 {rz[2]}%를 주주에게 돌려주는 정책에서 남은 재원을 배당에 썼기 때문이에요.'
+                    why2 = f'회사는 {m[1]}에 {m[2]}을 하기로 {m[3]} 이사회에서 결의했습니다.'
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):
@@ -1983,9 +1986,11 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if at and why not in RC.body_of(pkg):
                     L = ld['lines'][at[0]]
                     for si in range(len(L)):
-                        if L[si] and si != at[1] and '결의' in L[si] and (V._nums(L[si]) <= V._nums(why) | V._nums(L[at[1]]) | {'90', '110'} or L[si].startswith('이렇게 커진 것은 회사가')):   # 12/18 옛 꼴 이유 문장도 갈음
+                        if L[si] and si != at[1] and '결의' in L[si] and (V._nums(L[si]) <= V._nums(why) | V._nums(why2) | V._nums(L[at[1]]) | {'90', '110'} or L[si].startswith('이렇게 커진 것은 회사가')):   # 12/18 옛 꼴 이유 문장도 갈음
                             log.append('첫머리 결의 문장 갈음: ' + L[si][:40]); L[si] = None
-                    L.insert(at[1] + 1, why); _save(pkg, D); log.append('가장 큰 변화의 이유(공식 결의 문장): ' + why[:50])
+                    L.insert(at[1] + 1, why)
+                    if why2: L.insert(at[1] + 2, why2)
+                    _save(pkg, D); log.append('가장 큰 변화의 이유(공식 결의 문장): ' + why[:50])
                 # 2차 시험: ㉓의 '…규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요'가 '자료·용어 설명 금지' 질문에 걸림 —
                 #   첫머리 결의 문장이 정규 분기배당 포함 총액을 말하므로 그 줄은 뺀다
                 if why in RC.body_of(pkg):
@@ -2095,6 +2100,19 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             if c and V._nums(c) == V._nums(x): put(d, li, si, c); ch = True; log.append(f'말투 번갈아·끝({d["f"]}): {x[-10:]} → {c[-8:]}')
                     if ch: _save(pkg, D)
                 except Exception as e: print('   code_fix 끝 말투 예외:', repr(e)[:160])
+                # 12/18 sam27: 점검 '키워드를 자연스러운 문장 안에 사용했는가' 아니오가 첫 문장을 짚었다 — 첫 문장에 회사 이름도, 제목 말('세후 수령액')도 없었다.
+                #   제목에 '세후 수령액'이 있고 첫 문장이 '…N주면 세후 X원'이면 '세후 수령액은'으로, 'YYYY년 …'으로 시작하고 회사 이름이 없으면 이름을 앞에(숫자 그대로)
+                try:
+                    D = _doc(pkg); ld = next((d for d in D if d['lead']), None); tt = EL.load(pkg).get('title', '') or ''
+                    nm = next((x['title'].split()[0] for x in (official.docs if official else []) if '배당결정' in x.get('title', '')), '')
+                    fs = next(((li, si) for li, l in enumerate(ld['lines']) if isinstance(l, list) for si, x in enumerate(l) if x and x.strip()), None) if ld else None
+                    if fs:
+                        x0 = ld['lines'][fs[0]][fs[1]]; x1 = x0
+                        tw = re.search(r'세후 ([가-힣]{2,4}?)(은|는)', tt)   # 제목 '…세후 수령액은'·'…세후 배당금은'의 그 말
+                        if tw and f'세후 {tw[1]}' not in x1: x1 = re.sub(r'(\d[\d,]*주면) 세후 (?=[\d,]+원)', rf'\1 세후 {tw[1]}{tw[2]} ', x1, 1)
+                        if nm and nm not in x1 and re.match(r'\d{4}년 ', x1): x1 = nm + ' ' + x1
+                        if x1 != x0 and V._nums(x1) == V._nums(x0): ld['lines'][fs[0]][fs[1]] = x1; _save(pkg, D); log.append('첫 문장에 회사 이름·제목 말: ' + x1[:50])
+                except Exception as e: print('   code_fix 첫 문장 키워드 예외:', repr(e)[:160])
             # 12/17 sam22: '## 1,000만 원어치면 배당은 얼마일까?' 바로 아래 첫 줄이 '- 2025년 배당성향은 25.10%, 시가배당률은 1.50%였어요.'(연도 목록 2025년 줄과 같은 값)라
             #   소제목을 짚은 '50대 독자 활용 정보' 아니오 5개 → 연도 목록에 이미 있는 그 해 성향·시가배당률을 따로 말하는 줄은 뺀다(목록이 처음 만들어질 때만 돌던 규칙을 매번)
             D = _doc(pkg); ch = False

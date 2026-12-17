@@ -1,0 +1,29 @@
+{
+ "name": "bd1s_size",
+ "ep": "BD-1",
+ "from_long": "umqAgDs7dFQ",
+ "mp4": "work/video/out/bd1s_size_c1_ds.mp4",
+ "publishAt": "2026-12-21T19:20:00+09:00",
+ "publish_plan": "12/21 19:20 쇼츠(부동산 축) · BD-1(12/20 11:30 공개) 둘째 클립 · 질문: 분당 작은 집과 큰 집 중 어디가 더 올랐나",
+ "title": "분당 아파트 작은 집 vs 큰 집, 어디가 더 올랐을까? #shorts",
+ "description": "전체 계산: https://youtu.be/umqAgDs7dFQ · 146곳 4년 실거래, 선도지구로 뽑힌 단지·동마다 오른 폭까지\n\n분당 아파트 중 4년 동안 거래가 꾸준했던 146개 단지의 국토교통부 실거래 신고로, 2024년 11월까지 1년(선도지구 첫 발표 전)과 최근 1년(2026년 11월까지)의 면적당 가격을 비교했어요. 전용 60㎡ 이하 작은 집은 60% 정도, 60~85㎡ 중간 크기는 46% 정도, 85㎡ 넘는 큰 집은 30% 정도 올랐습니다. 1996년 이전에 지은 단지만 봐도 62% 대 33%였고, 한 단지 안에 둘 다 있는 8곳은 8곳 모두 작은 집 쪽이 더 올랐죠. 왜 그런지는 이 자료에도 정부 발표에도 나와 있지 않아요.\n\n값은 단지·면적대마다 면적당 가격의 가운데 값으로 바꿔 계산했고, 기간을 어디서 자르느냐에 따라 답이 달라져요. 특정 단지나 크기를 사거나 팔라는 뜻은 아닙니다.\n\n자료: 국토교통부 아파트 매매 실거래(2022-12~2026-11 계약, 2026-12-16 신고분, 공공데이터포털) · 성남시 선도지구 발표(2024-11, 기간 기준) · 파이어맵 계산(BD-1)\n배경 영상: Oleh Bachynskyi · Stephen Leonardi · vignesh srivatsav (Pexels License)\nAI 음성 내레이션",
+ "tags": "분당 아파트,분당 집값,소형 아파트,평형별 집값",
+ "layout": "c1clip",
+ "look": "live",
+ "title_review": {
+  "understand": "understand.md"
+ },
+ "cover": "work/research/cardshorts/bd1s_size/cover_1218.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "5pqcr7-goJs",
+ "uploaded_at": "2026-12-18 05:15:05",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-21T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
+}

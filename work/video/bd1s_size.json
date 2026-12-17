@@ -1,0 +1,294 @@
+{
+ "fps": 30,
+ "name": "bd1s_size",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "분당 작은 집 vs 큰 집, 더 오른 쪽은?",
+  "60㎡ 이하 60% 대 85㎡ 넘음 30%"
+ ],
+ "hot": "60%",
+ "answer": {
+  "label": "분당 146곳 실거래 · 24년 11월까지 1년 → 최근 1년",
+  "items": [
+   "1996년 이전 단지끼리도 62% 대 33%"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 아파트 매매 실거래(2022-12~2026-11 계약, 2026-12-16 신고분) · 파이어맵 계산(BD-1)",
+ "long": "umqAgDs7dFQ",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "비교 기간",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "분당 146곳",
+      "실거래 신고",
+      "",
+      11,
+      "ink"
+     ],
+     [
+      "비교 기간",
+      "24년 11월까지 1년 → 최근 1년",
+      "",
+      130,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "분당 아파트 146곳, 작은 집과 큰 집 어디가 더 올랐나요?",
+     "audio": "audio/bd1s/02dd8fd05d63b000.wav",
+     "frames": 117
+    },
+    {
+     "n": 2,
+     "text": "2024년 11월까지 1년과 최근 1년, 평당 가격을 견줘 봤습니다.",
+     "audio": "audio/bd1s/76595bdf607a4aca.wav",
+     "frames": 132
+    }
+   ],
+   "frames": 249
+  },
+  {
+   "kind": "vs",
+   "label": "집 크기",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "60㎡ 이하",
+      "작은 집 60%",
+      "",
+      76,
+      "accent"
+     ],
+     [
+      "85㎡ 넘음",
+      "큰 집 30%",
+      "",
+      185,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "이번엔 집 크기별로 나눠 봤습니다.",
+     "audio": "audio/bd-1/44014bc15fbd2ca1.wav",
+     "frames": 65
+    },
+    {
+     "n": 4,
+     "text": "전용 60㎡ 이하 작은 집은 그사이 60% 정도 올랐어요.",
+     "audio": "audio/bd-1/03a93b3fa7fbc3c5.wav",
+     "frames": 111
+    },
+    {
+     "n": 5,
+     "text": "85㎡가 넘는 큰 집은 30% 정도였고요.",
+     "audio": "audio/bd-1/df56b3cf55d6ef26.wav",
+     "frames": 98
+    }
+   ],
+   "frames": 274
+  },
+  {
+   "kind": "vs",
+   "label": "오래된 단지만",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "1996년 이전 단지만",
+      "다시 보면?",
+      "",
+      71,
+      "ink"
+     ],
+     [
+      "작은 집",
+      "62%",
+      "",
+      187,
+      "accent"
+     ],
+     [
+      "큰 집",
+      "33%",
+      "",
+      246,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "작은 집이 오래된 단지에 많아서 그런 건 아닐까 싶어, 1996년 이전에 지은 단지만 다시 봤습니다.",
+     "audio": "audio/bd-1/918310e2e9d9e95e.wav",
+     "frames": 179
+    },
+    {
+     "n": 7,
+     "text": "그래도 작은 집이 62% 정도, 큰 집이 33% 정도로 차이가 그대로였어요.",
+     "audio": "audio/bd-1/a85e53fb2c8cfe08.wav",
+     "frames": 161
+    }
+   ],
+   "frames": 340
+  },
+  {
+   "kind": "vs",
+   "label": "한 단지 안",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "둘 다 있는 단지",
+      "8곳",
+      "",
+      34,
+      "ink"
+     ],
+     [
+      "작은 집이 더",
+      "8곳 모두",
+      "",
+      127,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "한 단지 안에 작은 집과 큰 집이 다 있는 곳이 여덟 곳이었는데,",
+     "audio": "audio/bd-1/e154e3a500990c3f.wav",
+     "frames": 114
+    },
+    {
+     "n": 9,
+     "text": "여덟 곳 모두 작은 집 쪽이 더 많이 올랐습니다.",
+     "audio": "audio/bd-1/019bcc9cedbdfcf4.wav",
+     "frames": 90
+    }
+   ],
+   "frames": 204
+  },
+  {
+   "kind": "vs",
+   "label": "비교할 때",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "왜 그런지",
+      "자료에 없음",
+      "",
+      19,
+      "ink"
+     ],
+     [
+      "내 집 비교는",
+      "같은 크기끼리",
+      "",
+      147,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 10,
+     "text": "왜 그런지는 이 자료에도, 정부 발표에도 나와 있지 않아요.",
+     "audio": "audio/bd-1/0dc6bffe20f38744.wav",
+     "frames": 96
+    },
+    {
+     "n": 11,
+     "text": "다만 내 집이 얼마나 올랐는지 단지 숫자와 비교할 때는, 같은 크기끼리 봐야 한다는 건 분명합니다.",
+     "audio": "audio/bd-1/c898abb2fd7324a4.wav",
+     "frames": 171
+    }
+   ],
+   "frames": 303
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/bd1/cut/30975009_58_r117.mp4",
+   "from": 0,
+   "frames": 117,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_2_r132.mp4",
+   "from": 117,
+   "frames": 132,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259256_11_r65.mp4",
+   "from": 249,
+   "frames": 65,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_10_r111.mp4",
+   "from": 314,
+   "frames": 111,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259259_26_r98.mp4",
+   "from": 425,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_18_r179.mp4",
+   "from": 523,
+   "frames": 179,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/28587785_0_r161.mp4",
+   "from": 702,
+   "frames": 161,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_26_r114.mp4",
+   "from": 863,
+   "frames": 114,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259259_32_r90.mp4",
+   "from": 977,
+   "frames": 90,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/28587785_7_r96.mp4",
+   "from": 1067,
+   "frames": 96,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_34_r207.mp4",
+   "from": 1163,
+   "frames": 207,
+   "start": 0
+  }
+ ],
+ "credits": "Oleh Bachynskyi · Stephen Leonardi · vignesh srivatsav (Pexels License)"
+}

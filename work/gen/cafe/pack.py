@@ -1326,6 +1326,19 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 cs = EL.shingles(EL.load(cafe_pkg)['body']); pre = f'{m[1]} ' if m and m[1] not in ' '.join(segs) else ''
                 alts = [f'· {pre}{" · ".join(p)}' for p in itertools.permutations(segs)] + [f'· {" · ".join(p)}' + (f'({m[1]} 기준)' if pre else '') for p in itertools.permutations(segs)]
                 row = next((a for a in alts if not EL.shingles(a) & cs), row)
+            # 12/17 sam17·18: 카페 '- 100주 기준 세금 합계 70,855원'이 그림 앞 조각(분기 배당 절 c02)에 끼어 이해도 판정이 누적 5,347원과 헷갈렸고,
+            #   끝맺음 없는 값 줄이라 checklist '세후 수령액 … 충분히 설명' 아니오 → 카페는 그 원문 줄 숫자가 가장 많이 든 본문 절(첫머리·요약 빼고)에 두고,
+            #   조각이 'X N원' 하나뿐이면 'X는 N원이에요.' 문장으로 적는다(숫자·낱말은 원문 조각 그대로)
+            if medium == 'cafe':
+                _nl = lambda d: len(V._nums('\n'.join((' '.join(x for x in l if x) if isinstance(l, list) else (l or '')) for l in d['lines'])) & V._nums(line))
+                cand = [x for x in D if not x['summ'] and not x['lead']]
+                if cand:
+                    best = max(cand, key=_nl)
+                    if _nl(best) > _nl(next(x for x in D if x['f'] == part)): part = best['f']
+                mm = len(segs) == 1 and re.fullmatch(r'(\S.*\S) ([\d,]+원)', row[2:].strip())
+                if mm:
+                    hd = mm[1]; jo = '은' if '가' <= hd[-1] <= '힣' and (ord(hd[-1]) - 0xAC00) % 28 else '는'
+                    row = f'- {hd}{jo} {mm[2]}이에요.'
             d = next(x for x in D if x['f'] == part)
             li = max(range(len(d['lines'])), key=lambda i: len(V._nums(' '.join(x for x in d['lines'][i] if x) if isinstance(d['lines'][i], list) else (d['lines'][i] or '')) & V._nums(line)))
             # 12/17 tf1217-3: 목록 머리줄('연도별 … 1주당 현금배당금')이 뽑혀 연도 목록 한가운데 '100주 세금 합계' 줄이 끼었다 → 목록이 이어지면 목록 끝 뒤에 둔다

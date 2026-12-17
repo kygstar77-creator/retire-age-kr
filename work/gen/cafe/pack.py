@@ -1941,7 +1941,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     ch = False
                     for si, t in enumerate(parts):
                         if t and '현재 공시 전' in t:   # sam46: 고치기가 고정 줄을 '…현재 공시 전이라 결론이 달라질 수 있어요'로 바꿈 → 고정 문장으로 되돌림
-                            n = re.sub(r'(현재 공시 전)(?:이라|이어서|이므로|이고|이며|이지만)[^.]*\.', r'\1이에요.', t)
+                            my = re.search(r'(\d{4})년 [1-4]분기', t)
+                            n = re.sub(r'(현재 공시 전)[^.]*\.', (r'\1이라, ' + my[1] + '년 연간 배당 합계는 아직 정해지지 않았어요.') if my else r'\1이에요.', t)
                             if n != t: parts[si] = n; ch = True; log.append('고정 한계 줄 되돌림: ' + t[:50])
                             continue
                         if not t or not FWD.search(t): continue
@@ -1986,7 +1987,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 #   한계 문장이 하나도 없는 판이 됐다('한계를 한 문장으로' 아니오) → 곧 빠질 덧말(BAN_DROP) 문장은 한계로 치지 않는다
                 if q < 4 and dm and '현재 공시 전' not in body:   # 12/18 코디네이터: 한계 줄은 코드가 갖는 고정 문장 — 다른 한계 말이 있어도 늘 둔다(다른 한계 말은 아래 (g)에서 뺀다)
                     nq = f'{q + 1}분기' if q < 3 else '4분기(결산)'
-                    rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전입니다.')   # sam15 시험: '다음 공시로 확인해야'는 근거 없는 주장으로 LLM 고치기에 걸림 → 사실만   # 같은 숫자 세 번째 문단(fact_repeat) 피해 금액은 안 씀
+                    rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전이라, {y}년 연간 배당 합계는 아직 정해지지 않았어요.')   # 12/18 sam46: '…공시 전입니다/이에요'만으로는 '결론을 바꿀 한계' 아니오(첫 문장 인용) — 무엇이 안 정해졌는지(연간 합계)까지 한 문장   # sam15 시험: '다음 공시로 확인해야'는 근거 없는 주장으로 LLM 고치기에 걸림 → 사실만   # 같은 숫자 세 번째 문단(fact_repeat) 피해 금액은 안 씀
                 if rows and not at:   # 12/18 sam41: 고치기가 절의 '- 3분기 … 4,601원' 줄을 지워 둘 곳이 없어 한계 줄이 빠졌다 → 누적 배당금 문장 뒤(없으면 첫 절 끝)
                     at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if '누적 주당 배당금' in (l if isinstance(l, str) else ' '.join(x for x in (l or []) if x))), None) \
                          or ((mids[0], len(D[mids[0]]['lines']) - 1) if mids else None)

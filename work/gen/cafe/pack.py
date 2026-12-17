@@ -1907,6 +1907,19 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             else: D[di]['lines'][li][si] = None
                             log.append('용어 뜻 문장 뺌: ' + t[:50])
             _save(pkg, D); D = _doc(pkg)
+            # 12/18 sam42 끝 판정: 요약의 '…12.3배였지만, 다음 분기에도 반복된다는 뜻은 아닙니다.'가 한계 자리를 차지해 '4분기 공시 전' 줄이 안 붙었고
+            #   '한계만 한 문장' 아니오 → 이런 덧붙인 반복 부정 절은 떼고 값만 남긴다(한계는 아래 '공시 전' 줄 하나로)
+            RPT = re.compile(r'(\S)(였|이었)지만,? [^.]{0,30}?(반복된다는|이어진다는|계속된다는|되풀이된다는) 뜻은 아(?:닙니다|니에요)\.')
+            for d in D:
+                for li, l in enumerate(d['lines']):
+                    parts = [l] if isinstance(l, str) else list(l or [])
+                    for si, t in enumerate(parts):
+                        if t and RPT.search(t):
+                            n = RPT.sub(lambda m: m[1] + m[2] + '어요.', t)
+                            if isinstance(l, str): d['lines'][li] = n
+                            else: d['lines'][li][si] = n
+                            log.append('반복 부정 절 뗌: ' + t[:50])
+            _save(pkg, D); D = _doc(pkg)
             yq = lambda t: tuple(map(int, re.search(r'(\d{4})년 (\d)분기', t).groups()))
             dec = sorted({x['title'] for x in official.docs if re.search(r'(\d{4})년 (\d)분기(?:\(결산\))? 현금ㆍ현물배당결정', x['title'])}, key=yq)
             if dec:

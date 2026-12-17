@@ -653,7 +653,7 @@ def refine(pkg, feedback, official, medium='cafe'):
 # 12/17 순돌이(sam16 지적·사장님 규칙 '본문은 숫자와 해석만'): 다시 고치기·생성이 붙이는 군말과 한계 문장 거듭을 코드로 거른다
 BAN_DROP = re.compile(r'(비교해 보실 수 있|비교해 볼 수 있|함께 보실 수 있|고려하셔야|참고하시면 (돼|됩)|살피실 때는|살펴보셔야|보셔야|확인하셔야|유의하셔야|염두에 두|원 단위 처리|1원 미만|(에서|으로|로) 확인할 수 있|(개인별|개인마다|사람마다) (과세 )?(조건|상황)에 따라 (달라질|다를))')   # 12/18 sam30: 고치기가 붙인 '개인별 과세 조건에 따라 달라질 수 있어요'가 두 번째 한계 문장('한계만 한 문장' 아니오)   # 군말 · 계산 방식 · 출처 말(사장님 규칙: 끝 한 줄에만)
 FILLER = re.compile(r'(비교해 볼 수 있|참고할 수 있|참고하시|살펴보는 데|살펴보실|비교하실 때|확인하실 때|보실 때|고려하셔야|유의하셔야|염두에 두|계산하면|계산해 보면)')
-LIM = re.compile(r'(뜻은 아닙니다|뜻은 아니에요|보장하지 않|보장되지 않|다를 수 있|공시 전|합산할 수 없|집계 기간이 다르|달라질 수 있|확정된 [^.]*아닙|확정되지 않)')
+LIM = re.compile(r'(뜻은 아닙니다|뜻은 아니에요|보장하지 않|보장되지 않|다를 수 있|공시 전|합산할 수 없|집계 기간이 다르|달라질 수 있|확정된 [^.]*아닙|확정되지 않|공시되지 않|확정할 수 없)')   # 12/18 sam31: '공시되지 않아 … 확정할 수 없어요'가 '공시 전입니다'와 같은 한계인데 안 잡혀 두 번
 
 
 def _ban_fix(t):
@@ -2100,6 +2100,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     t2 = t
                     if bd: t2 = re.sub(r'(?:이 배당을 기준으로 )?조회 기준일인 \d{4}-\d\d-\d\d에 (\d[\d,]*주)를 보유했다고 가정하면', rf'배당기준일 {bd[2]}에 \1를 보유했다면', t2)
                     t2 = re.sub(r',? ?조회 기준일인 \d{4}-\d\d-\d\d 기준 ', ' ', t2)
+                    # sam31: 쓰기 캐시 꼴 '조회 기준일인 2026-12-17에 확인한 주당 배당금 4,601원을 기준으로, 일반 과세계좌에서 100주를 보유했다고 가정하면'도 같은 혼동(이해 시험 미달 두 번째)
+                    t2 = re.sub(r'조회 기준일인 \d{4}-\d\d-\d\d에 확인한 ', '', t2)
+                    if bd and '배당기준일' not in t2: t2 = re.sub(r'(?:일반 과세계좌에서 )?(\d[\d,]*주)를 보유했다고 가정하면', rf'배당기준일 {bd[2]}에 \1를 보유했다면', t2)
+                    if re.fullmatch(r'(- )?조회 기준일은 \d{4}-\d\d-\d\d(입니다|이에요|예요)\.', t2.strip()): t2 = ''   # 자료 얘기(사장님 규칙: 기준일은 끝 한 줄)
                     if qd:
                         q0 = datetime.date.fromisoformat(qd)
                         t2 = re.sub(r'(\d{4}-\d\d-\d\d)(?= (?:기준으로|현재))', lambda mm: qd if 0 < (q0 - datetime.date.fromisoformat(mm[1])).days <= 3 else mm[1], t2)
@@ -2108,10 +2112,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     for li, l in enumerate(d['lines']):
                         if isinstance(l, str) and not l.startswith(('기준일', '#')):
                             n2 = _fixd(l)
-                            if n2 != l: d['lines'][li] = n2; ch = True; log.append('보유 가정·조회 날짜 맞춤: ' + n2[:50])
+                            if n2 != l: d['lines'][li] = n2; ch = True; log.append('보유 가정·조회 날짜 맞춤: ' + (n2 or '(줄 뺌) ' + l)[:50])
                         elif isinstance(l, list):
                             for k, x in enumerate(l):
-                                if x and _fixd(x) != x: l[k] = _fixd(x); ch = True; log.append('보유 가정·조회 날짜 맞춤: ' + l[k][:50])
+                                if x and _fixd(x) != x: l[k] = _fixd(x) or None; ch = True; log.append('보유 가정·조회 날짜 맞춤: ' + (l[k] or '(문장 뺌) ' + x)[:50])
                 if ch: _save(pkg, D)
             # 12/18 sam26: '- 세율은 15.4%(소득세 14%·지방소득세 1.4%)입니다.'가 '자료 취득 경로·계산 방식·용어 뜻은 설명하지 않았는가'(사장님 규칙 12/17 '계산 방식은 끝 한 줄') 아니오 —
             #   세율만 말하는 줄은 뺀다(세금 금액 줄은 그대로 — 숫자와 해석)

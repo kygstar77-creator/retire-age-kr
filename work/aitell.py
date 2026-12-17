@@ -585,6 +585,21 @@ BUYBY_EXCEPT = re.compile(r'사라는\s*(?:뜻|말|얘기|이야기)[이은는�
 BUYBY_FROM = '2026-11-27'   # 이 날 칸부터 막음. 그 전(이미 나간 글 포함)은 경고만 — 공개 글 소급 금지
 
 
+# 12/17 editor 표본(work/gen/cafe/out/tf1217-4): 카페 기계 글에 LLM이 받은 입력을 가리키는 말이 그대로 —
+#   '제시된 수치에서는'·'제공된 요약은'·'제시되지 않았습니다'·'시작 값이 없어 … 확인할 수 없습니다만'. 독자에겐 뜻 없는 말.
+LEAK_FROM = '2026-12-18'
+LEAK_RE = re.compile(r'제시된\s*(수치|자료|날짜|값|기간|기록|요약|데이터|범위)|제시되지\s*않|제공된\s*(요약|자료|데이터|수치|정보)|주어진\s*(자료|데이터|수치|요약)|요약에\s*따르면|자료에는\s*없|값이\s*없어[^.]{0,30}확인할\s*수\s*없')
+
+
+def leak_check(text):
+    """생성기 입력이 새어 나온 문장 [(말, 문장)]."""
+    out = []
+    for snt in sentences(text):
+        m = LEAK_RE.search(snt)
+        if m: out.append((m.group(0), snt.strip()[:60]))
+    return out
+
+
 def buyby_check(text):
     """'사 두어야' 꼴 문장 [(말, 문장)]."""
     out = []
@@ -760,6 +775,9 @@ def gate_pkg(pkg):
         msg2 = ["'%s' — %s → '○일까지 갖고 있던 사람이 받아요'처럼 받는 조건으로(RULES 309)" % (w, x) for w, x in bb2]
         if bb2 and day0 >= BUYBY_FROM: return False, '매수 시점으로 읽히는 말 — ' + '; '.join(msg2[:3]), msg2
         for e in msg2: print('[경고·11/27 칸부터 막음]', e)
+        lk = leak_check(text)
+        if lk and day0 >= LEAK_FROM: return False, '생성기 입력이 새어 나온 말 — ' + '; '.join(f'"{w}" {x}' for w, x in lk[:3]) + ' → 독자는 \'제시된 자료\'를 모른다. 원문 이름(DART·FRED)으로 쓰거나 문장을 뺀다', lk
+        for w, x in lk: print(f'[경고·12/18 칸부터 막음] 생성기 입력 말 "{w}": {x}')
         eq = endq_check(pkg)
         if eq and day0 >= ENDQ_FROM: return False, '끝 독자 질문 줄(11/27 지시, 473·478·483·485) — ' + '; '.join(f'"{x}"' for x in eq[:2]) + ' → 지우고 사실·자료 줄로 끝낸다', eq
         for e in eq: print('[경고·11/28 칸부터 막음] 끝 독자 질문 줄:', e)

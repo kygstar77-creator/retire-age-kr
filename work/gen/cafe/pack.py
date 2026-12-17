@@ -1742,6 +1742,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if not isinstance(x, str): continue
                         y = re.sub(r'(세후 (?:수령액|배당금)) ([\d,]+원)(?:은|는) [^.\d]{0,20}?에 따라 달라질 수 있(?:어요|습니다)\.', r'\1은 \2이에요.', x)
                         y = re.sub(r'([\d,]+원)(?:은|는) [^.\d]{0,20}?에 따라 달라질 수 있(?:어요|습니다)\.', r'\1이에요.', y)
+                        # sam39: '…합계 70,855원이 빠지지만 실제 공제액은 적용되는 과세 조건에 따라 달라질 수 있어요.' → '…70,855원이 빠져요.'
+                        y = re.sub(r'([\d,]+원이 )빠지지만,? [^.\d]{0,40}?에 따라 달라질 수 있(?:어요|습니다)\.', r'\1빠져요.', y)
                         if y != x:
                             if j is None: d1['lines'][i] = y
                             else: d1['lines'][i][j] = y

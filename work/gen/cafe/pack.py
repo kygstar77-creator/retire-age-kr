@@ -1931,9 +1931,14 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     rows.append(f'- 회사는 {y}년 {q}분기 배당을 정규 분기배당을 포함한 {rg[1]} 규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요.')
                 elif not (rg and nosp) and bg and '배당구분' not in body:   # sam17: 정규 줄이 이미 있을 때도 배당구분 줄이 붙어 '따로 나오지 않아요'가 두 번
                     rows.append(f'- {y}년 {q}분기 배당결정 공시의 배당구분 칸은 「{bg[1]}」' + ('이고, 1주 기준 정규·특별 몫은 배당결정 공시에 따로 나오지 않아요.' if nosp else '입니다.'))
-                if q < 4 and dm and not LIM.search(body):   # sam16: 한계 문장은 글에 하나만
+                # 12/18 sam41: 고치기가 넣은 덧말('세금 적용에 따라 달라질 수 있어요')이 LIM에 걸려 이 줄을 안 넣었는데, 덧말은 아래 (g)에서 BAN_DROP으로 빠져
+                #   한계 문장이 하나도 없는 판이 됐다('한계를 한 문장으로' 아니오) → 곧 빠질 덧말(BAN_DROP) 문장은 한계로 치지 않는다
+                if q < 4 and dm and not any(LIM.search(s0) and not BAN_DROP.search(s0) for s0 in re.split(r'(?<=[.?!])\s+|\n', body)):   # sam16: 한계 문장은 글에 하나만
                     nq = f'{q + 1}분기' if q < 3 else '4분기(결산)'
                     rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전입니다.')   # sam15 시험: '다음 공시로 확인해야'는 근거 없는 주장으로 LLM 고치기에 걸림 → 사실만   # 같은 숫자 세 번째 문단(fact_repeat) 피해 금액은 안 씀
+                if rows and not at:   # 12/18 sam41: 고치기가 절의 '- 3분기 … 4,601원' 줄을 지워 둘 곳이 없어 한계 줄이 빠졌다 → 누적 배당금 문장 뒤(없으면 첫 절 끝)
+                    at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if '누적 주당 배당금' in (l if isinstance(l, str) else ' '.join(x for x in (l or []) if x))), None) \
+                         or ((mids[0], len(D[mids[0]]['lines']) - 1) if mids else None)
                 if rows and at:
                     li = at[1]; L = D[at[0]]['lines']
                     while li + 1 < len(L) and isinstance(L[li + 1], str) and re.match(r'\s*[-·•] ', L[li + 1] or ''): li += 1

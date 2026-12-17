@@ -1,0 +1,354 @@
+{
+ "fps": 30,
+ "name": "bd1s_flip",
+ "v": 2,
+ "look": "live",
+ "question": [
+  "선도지구 뽑힌 단지, 더 올랐을까?",
+  "첫해 24.7% 대 8.4% → 다음 해 뒤집힘"
+ ],
+ "hot": "뒤집힘",
+ "answer": {
+  "label": "분당 146곳 실거래 · 먼저 뽑힌 12곳 vs 안 뽑힌 120곳",
+  "items": [
+   "그다음 해 20.8% 대 29.0%"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 아파트 매매 실거래(2022-12~2026-11 계약, 2026-12-16 신고분) · 성남시 선도지구 발표 · 파이어맵 계산(BD-1)",
+ "long": "umqAgDs7dFQ",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "선도지구",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "선도지구",
+      "재건축 먼저 할 구역",
+      "",
+      360,
+      "ink"
+     ],
+     [
+      "먼저 뽑힌 12곳",
+      "2024년 11월 발표",
+      "",
+      418,
+      "accent"
+     ],
+     [
+      "안 뽑힌 120곳",
+      "아직 선도지구 아님",
+      "",
+      456,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "분당 146곳 실거래, 선도지구로 뽑힌 단지가 더 올랐을까요?",
+     "audio": "audio/bd1s/61266b057f773f91.wav",
+     "frames": 117
+    },
+    {
+     "n": 2,
+     "text": "분당 같은 1기 신도시는 따로 만든 특별법으로 재건축을 합니다.",
+     "audio": "audio/bd-1/49b8dd2ae410ac5e.wav",
+     "frames": 120
+    },
+    {
+     "n": 3,
+     "text": "다만 한꺼번에 다 할 수는 없으니, 먼저 할 구역을 뽑습니다.",
+     "audio": "audio/bd-1/3e856d17dfb1242a.wav",
+     "frames": 119
+    },
+    {
+     "n": 4,
+     "text": "그게 선도지구예요.",
+     "audio": "audio/bd-1/5cbde9ca8546aacc.wav",
+     "frames": 48
+    },
+    {
+     "n": 5,
+     "text": "146곳 중에 먼저 뽑힌 단지는 12곳입니다.",
+     "audio": "audio/bd-1/b22647356f277429.wav",
+     "frames": 95
+    }
+   ],
+   "frames": 499
+  },
+  {
+   "kind": "vs",
+   "label": "발표 전 해",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "발표 전 해",
+      "먼저 뽑힌 9.6%",
+      "",
+      56,
+      "ink"
+     ],
+     [
+      "24년 11월까지 1년",
+      "안 뽑힌 5.9%",
+      "",
+      136,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "우선 발표 전 해부터요.",
+     "audio": "audio/bd-1/132737d004337396.wav",
+     "frames": 50
+    },
+    {
+     "n": 7,
+     "text": "먼저 뽑힌 단지는 10% 정도, 안 뽑힌 단지는 6% 정도였어요.",
+     "audio": "audio/bd-1/9f4313424ae00e50.wav",
+     "frames": 123
+    },
+    {
+     "n": 8,
+     "text": "이때까지는 차이가 크지 않았습니다.",
+     "audio": "audio/bd-1/a159422c25c81c1b.wav",
+     "frames": 62
+    }
+   ],
+   "frames": 235
+  },
+  {
+   "kind": "vs",
+   "label": "첫해",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "발표 뒤 첫해",
+      "먼저 뽑힌 24.7%",
+      "",
+      70,
+      "accent"
+     ],
+     [
+      "25년 11월까지 1년",
+      "안 뽑힌 8.4%",
+      "",
+      174,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "그럼 발표 뒤 첫해는 어땠을까요?",
+     "audio": "audio/bd-1/23b68ee11a420e11.wav",
+     "frames": 63
+    },
+    {
+     "n": 10,
+     "text": "먼저 뽑힌 단지는 25% 정도, 안 뽑힌 단지는 9%에 조금 못 미쳤습니다.",
+     "audio": "audio/bd-1/fabb5f3bbf18f6c0.wav",
+     "frames": 159
+    },
+    {
+     "n": 11,
+     "text": "오른 폭이 세 배 가까이 됐어요.",
+     "audio": "audio/bd-1/1651e4522fd48b07.wav",
+     "frames": 57
+    },
+    {
+     "n": 12,
+     "text": "여기까지만 보면 '뽑히면 오른다'처럼 보이죠.",
+     "audio": "audio/bd-1/0f7dd9409a0d1cfb.wav",
+     "frames": 84
+    }
+   ],
+   "frames": 363
+  },
+  {
+   "kind": "vs",
+   "label": "그다음 해",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "그다음 해",
+      "먼저 뽑힌 20.8%",
+      "",
+      84,
+      "ink"
+     ],
+     [
+      "26년 11월까지 1년",
+      "안 뽑힌 29.0%",
+      "",
+      180,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 13,
+     "text": "그런데 그다음 해에는 순서가 바뀝니다.",
+     "audio": "audio/bd-1/0286a6faa7032445.wav",
+     "frames": 77
+    },
+    {
+     "n": 14,
+     "text": "먼저 뽑힌 단지는 21% 정도, 안 뽑힌 단지는 29% 정도 올랐어요.",
+     "audio": "audio/bd-1/50eef2b0386a9b1b.wav",
+     "frames": 148
+    }
+   ],
+   "frames": 225
+  },
+  {
+   "kind": "vs",
+   "label": "근거",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "이건 기록",
+      "발표 뒤 값의 움직임",
+      "",
+      36,
+      "ink"
+     ],
+     [
+      "발표 때문?",
+      "근거 없음",
+      "",
+      165,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 15,
+     "text": "어디까지나 이건 발표 뒤에 가격이 이렇게 움직였다는 기록입니다.",
+     "audio": "audio/bd-1/8b142a7bda589b38.wav",
+     "frames": 123
+    },
+    {
+     "n": 16,
+     "text": "발표 때문에 올랐다고 말할 근거는 이 자료에도, 정부 발표문에도 없어요.",
+     "audio": "audio/bd-1/9c5d59ce7e7a4798.wav",
+     "frames": 141
+    }
+   ],
+   "frames": 300
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/bd1/cut/30975009_0_r117.mp4",
+   "from": 0,
+   "frames": 117,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_40_r120.mp4",
+   "from": 117,
+   "frames": 120,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_50_r119.mp4",
+   "from": 237,
+   "frames": 119,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259256_8_r48.mp4",
+   "from": 356,
+   "frames": 48,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_6_r95.mp4",
+   "from": 404,
+   "frames": 95,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259256_0_r50.mp4",
+   "from": 499,
+   "frames": 50,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259256_3_r123.mp4",
+   "from": 549,
+   "frames": 123,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/28587785_0_r62.mp4",
+   "from": 672,
+   "frames": 62,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/28587785_4_r63.mp4",
+   "from": 734,
+   "frames": 63,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_14_r159.mp4",
+   "from": 797,
+   "frames": 159,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_22_r57.mp4",
+   "from": 956,
+   "frames": 57,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/30975009_30_r84.mp4",
+   "from": 1013,
+   "frames": 84,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259259_0_r77.mp4",
+   "from": 1097,
+   "frames": 77,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259259_5_r148.mp4",
+   "from": 1174,
+   "frames": 148,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/41093332_0_r123.mp4",
+   "from": 1322,
+   "frames": 123,
+   "start": 0
+  },
+  {
+   "src": "bg/bd1/cut/38259259_14_r177.mp4",
+   "from": 1445,
+   "frames": 177,
+   "start": 0
+  }
+ ],
+ "credits": "Cá Bảo · Oleh Bachynskyi · Stephen Leonardi · vignesh srivatsav (Pexels License)"
+}

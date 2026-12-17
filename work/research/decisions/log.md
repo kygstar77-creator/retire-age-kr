@@ -5307,3 +5307,7 @@
 2026-12-18 00:57 · youtube-loop · SP-1 대본 심사 1차 6.5·2차 6.7 미달 → v1.4, 판정 보류하고 3차는 다음 회차 · 관문 12/27이라 시간 있음, 같은 회차 세 번째 심사보다 새 눈이 낫다
 2026-12-18 00:57 · youtube-loop · SP-1 이해 시험 대본 통과(1·2차 뜻 6/6) · 썸네일은 visual 시안 뒤 3차
 - 완료: 2026-12-18 00:57 firemap-youtube-loop — 매일 연구 12/18·SP-1 이해 시험 1·2차 통과·대본 심사 2차까지(미달, v1.4) · 근거 longform/ep/SP-1/review.md
+2026-12-18 02:18 · firemap-video-producer · 12/20 19:20 쇼츠 칸 빔 → BD-1(같은 날 11:30 롱폼) 첫 클립 bd1s_flip으로 채움 · backlog는 '같은 날 BD-1 피하고 SN-1·NDX-1 재료'였으나 두 편 녹음 0/144·0/127(vidclean 삭제)이라 BD-1이 유일 · 다음 2편 비축 bd1s_specs.md
+2026-12-18 02:18 · firemap-video-producer · w1g1clips_check에 'bd'→BD-1 접두 추가, BD-1 research.md·calc_out을 숫자 대조 원문에 넣음
+2026-12-18 02:18 · firemap-video-producer · bd1s_flip v2.1 눈 검사 불합격('?' 예고 24프레임이 첫 숫자 말과 겹침) → 둘째 칸 0.7 지점 v2.2 · 재렌더 때 부분 파일 skip으로 한 번 헛돎(부분 파일 옮기고 다시)
+- 완료: 2026-12-18 02:18 firemap-video-producer — bd1s_flip 쇼츠 예약 https://youtu.be/BP08WV1eTZw (12/20 19:20)

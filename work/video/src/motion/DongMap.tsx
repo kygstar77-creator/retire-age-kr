@@ -112,10 +112,12 @@ export const DongMap: React.FC<DongMapProps> = (p) => {
       {/* 동 칸 안 큰 숫자 + 손 동그라미 */}
       {(p.open ?? []).map((o, k) => {
         const c = cells[o.dong]; const t = g(f, at(o.at) + 4, 12, Easing.out(Easing.back(2.2))); if (t <= 0) return null;
+        // 동그라미는 말이 닿는 동 하나만 — 다음 숫자(마지막은 오른쪽 큰 글)가 열리면 지운다(12/9 PD 요청, 12/17)
+        const nextAt = p.open![k + 1]?.at ?? (p.big ?? []).find((x) => x.at > o.at)?.at; const ring = 1 - (nextAt === undefined ? 0 : g(f, at(nextAt), 10, io));
         const v = p.heat[String(o.dong)]; const dark = v !== undefined && (v - hmin) / (hmax - hmin + 1e-9) > 0.55;
         return <React.Fragment key={k}>
           <div style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x - 40, top: c.y + 60 + (c.Hh - 60) / 2 - Math.min(80, c.W / 2.3) * 0.5, width: c.W + 80, textAlign: 'center', fontWeight: 800, fontSize: Math.min(80, c.W / 2.3), lineHeight: 1, letterSpacing: -3, color: dark ? '#fff' : T.ink, opacity: t, transform: `scale(${0.7 + 0.3 * t})`}}>{o.text}</div>
-          <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible'}}><HandCircle cx={c.x + c.W / 2} cy={c.y + 60 + (c.Hh - 60) / 2 + 2} rx={Math.min(80, c.W / 2.3) * 1.22} ry={Math.min(80, c.W / 2.3) * 0.62} p={g(f, at(o.at) + 10, 18, io)} color={T.accent} /></svg>
+          <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible', opacity: ring}}><HandCircle cx={c.x + c.W / 2} cy={c.y + 60 + (c.Hh - 60) / 2 + 2} rx={Math.min(80, c.W / 2.3) * 1.22} ry={Math.min(80, c.W / 2.3) * 0.62} p={g(f, at(o.at) + 10, 18, io)} color={T.accent} /></svg>
         </React.Fragment>;
       })}
       {/* 색 설명 — 세 색으로 가를 때만(12/17 PD: 12/9 visual·motion 요청) */}

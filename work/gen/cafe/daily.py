@@ -23,6 +23,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 KST = datetime.timezone(datetime.timedelta(hours=9))
 PY = [sys.executable, '-u']
 LIVE = '--live' in sys.argv
+if LIVE: os.environ['FIREMAP_LIVE'] = '1'   # 12/18: 자식 run.py가 물려받아 legacy.pairs '같은 영상 하루 3편' 몫을 --live 실행만 센다(dry run은 안 셈)
 TF = os.path.join(GEN, 'topicfind', 'out')
 OUT = os.path.join(HERE, 'out')
 LOGD = os.path.join(OUT, 'daily')

@@ -65,7 +65,8 @@ def best_video(title, vids=None, day=None):
     """제목 주제어가 가장 많이 겹치는 공개 롱폼(없으면 쇼츠). 겹침 0이면 None. 오늘 이미 3편에 건 영상은 뺀다."""
     vids = public_videos() if vids is None else vids
     day = day or datetime.datetime.now(KST).strftime('%Y-%m-%d')
-    used = _load_used().get(day, {})
+    used = _load_used().get(day, {}); pc = published_counts(day)   # 12/18: 실제 발행 기록이 기준, 파일은 --live 실행이 센 것만
+    used = {k: max(used.get(k, 0), pc.get(k, 0)) for k in set(used) | set(pc)}
     me = _words(title); best = None
     for v in vids:
         if used.get(v['id'], 0) >= DAY_CAP: continue
@@ -81,10 +82,34 @@ def _load_used():
     except Exception: return {}
 
 
+RESEARCH = os.path.join(WORK, 'research'); YT_IN = re.compile(r'youtu\.be/([A-Za-z0-9_-]{11})')
+def published_counts(day=None):
+    """그날(KST) 실제로 발행한 묶음(research/*/pkg·*_blog/pkg에 published.txt, 그날 수정)의 글에 건 영상 id → 편수."""
+    import glob
+    day = day or datetime.datetime.now(KST).strftime('%Y-%m-%d'); out = {}
+    for d in glob.glob(os.path.join(RESEARCH, '*', 'pkg')):
+        p = os.path.join(d, 'published.txt')
+        if not os.path.exists(p) or datetime.datetime.fromtimestamp(os.path.getmtime(p), KST).strftime('%Y-%m-%d') != day: continue
+        ids = set()
+        for f in glob.glob(os.path.join(d, '[bc][0-9][0-9].txt')):
+            try: ids |= set(YT_IN.findall(open(f, encoding='utf-8').read()))
+            except Exception: pass
+        for v in ids: out[v] = out.get(v, 0) + 1
+    return out
+
+
+def fix_today(day=None):
+    """12/18: dry run이 오늘 몫을 세어 버린 기록을 실제 발행 기록으로 다시 센 값으로 덮는다(그날 칸만)."""
+    day = day or datetime.datetime.now(KST).strftime('%Y-%m-%d'); U = _load_used(); U[day] = published_counts(day)
+    os.makedirs(STATE, exist_ok=True); json.dump(U, open(USED, 'w', encoding='utf-8'), ensure_ascii=False); return U[day]
+
+
 def video_line(title, record=True):
     """카페 글 끝에 붙일 '관련 영상' 한 줄, 맞는 영상이 없으면 ''. record=True면 오늘 몫(하루 3편)에 센다."""
     v = best_video(title)
     if not v: return ''
+    # 12/18 코디네이터: dry run(시험·대기 묶음 만들기)이 '하루 3편' 몫을 세어 실제 발행 글이 영상을 못 걸었다 → --live로 부른 실행(daily.py가 FIREMAP_LIVE=1)만 센다
+    if record and os.environ.get('FIREMAP_LIVE') != '1': record = False
     if record:
         U = _load_used(); day = datetime.datetime.now(KST).strftime('%Y-%m-%d')
         U = {d: x for d, x in U.items() if d >= (datetime.datetime.now(KST) - datetime.timedelta(days=7)).strftime('%Y-%m-%d')}
@@ -104,5 +129,6 @@ def pair_topics(days=1):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if sys.argv[1:2] == ['--fix-today']: print('오늘 몫(발행 기록으로 다시 셈):', fix_today()); sys.exit(0)
     if len(sys.argv) > 1: print(video_line(sys.argv[1], record=False) or '(맞는 공개 영상 없음 — 넣지 않음)')
     print('짝 글 후보:', pair_topics())

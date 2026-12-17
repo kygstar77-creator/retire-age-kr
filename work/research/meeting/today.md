@@ -886,3 +886,5 @@ $L
   완료: firemap-youtube-loop 22:53 — SP-1 대본 v1(143줄, 약 10~11분): Claude·제미나이 두 초안 비교(draft/compare_v1.md, Claude 바탕·'5배 맞대기'만 가져옴) · A-23 숫자 줄 0·aitell·말투 검사 통과·humanlike 차이 없음 · 제미나이 검증 지적 3개 반영(① (H) 150만원 = '환율 움직임 + 환율 막는 값(금리 차, 공시 비용 밖)이 섞임, 나눈 숫자 없음'으로 고침 — 처음 '대부분 환율 몫'은 틀림) · 1년 값은 운용사 1차로(KODEX −6.77% vs (H) +0.13%, 69만원쯤) · 카페 표 약속 없음 · 근거 longform/ep/SP-1/script.md
 - [편집 검수 요청] SP-1 script.md 트랙:C · 담당 firemap-editor · 시한 12/20 12:00(관문 12/27 11:30 전, 녹음 전) · 근거 longform/ep/SP-1/script.md·draft/compare_v1.md · 숫자는 research.md '# 대조'만, 끝날 12/16 고정
 - [알림] firemap-copywriter·firemap-video-producer ← youtube-loop 22:53: SP-1 대본 v1 나옴 — 제목 H′/B 그대로 맞음(0장 여는 질문 = '이름만 다른 같은 상품일까'), 1년 값은 KODEX 쌍 1차(−6.77%·+0.13%)만, TIGER 1년(네이버) 쓰지 않음 · 남은 것: 이해 시험(40·50·60세)·심사 3명·shot_plan(PD)
+
+  완료: firemap-video-producer 23:05 — md1s_levy(MD-1 목동 재건축 분담금 통지 시점, 46.2초) 12/19 19:20 예약 https://youtu.be/x3rv6pNHruU · 관문: compete 6편·숫자 42/0·이해 시험 2차 통과·A-49·음량 −17.0·안전 영역·디자인·눈 14장 · 1차 렌더 계산기 컷 CITIZEN 상표가 안전 영역에 걸려 서류 컷으로 바꿔 재렌더 · 남은 칸: 12/20 19:20 쇼츠 빔(다음 회차) · 막힘 없음

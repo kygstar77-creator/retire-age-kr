@@ -1,0 +1,282 @@
+{
+ "fps": 30,
+ "name": "md1s_levy",
+ "v": 2,
+ "look": "live",
+ "question": [
+  "목동 재건축 분담금, 언제 알까?",
+  "사업시행인가 고시 뒤 90일 안"
+ ],
+ "hot": "90일 안",
+ "answer": {
+  "label": "도시정비법 72조 · 분담금 추산액 통지 · 1회 30일 연장 가능",
+  "items": [
+   "목동 14곳 모두 사업시행인가 전 · 6단지 신청·공람"
+  ],
+  "arrow": false
+ },
+ "base": "도시정비법 72조(시행 2026-07-01) · 서울시 정비몽땅(12/2 확인) · 양천구 공고 2026-11-19(보도) · 파이어맵 정리",
+ "long": "0cvGtrfgQbw",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "분담금",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "처음 알리는 숫자",
+      "추산액 · 확정은 더 뒤",
+      "",
+      132,
+      "accent"
+     ],
+     [
+      "목동 14곳",
+      "모두 아직 그 전",
+      "",
+      218,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "목동 재건축 14개 단지, 내 분담금은 언제 알 수 있을까?",
+     "audio": "audio/md1s/97239d1306d4edff.wav",
+     "frames": 90
+    },
+    {
+     "n": 2,
+     "text": "그 숫자는 사업시행인가와 관리처분인가를 거치며 정해지는데, 모든 단지가 아직 그 전입니다.",
+     "audio": "audio/md-1/e6cfdbc5ed9b2df2.wav",
+     "frames": 171
+    }
+   ],
+   "frames": 261
+  },
+  {
+   "kind": "vs",
+   "label": "90일",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "사업시행인가 고시 뒤",
+      "90일 안에 통지",
+      "",
+      68,
+      "accent"
+     ],
+     [
+      "근거",
+      "도시정비법 72조",
+      "",
+      232,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "법에는 사업시행인가가 고시되면 90일 안에 집주인마다 분담금 추산액을 알려야 한다고 적혀 있어요.",
+     "audio": "audio/md-1/7ff9743af4a66d1e.wav",
+     "frames": 195
+    },
+    {
+     "n": 4,
+     "text": "그러니 법에 따라 내 분담금을 통지받는 건 사업시행인가 뒤예요.",
+     "audio": "audio/md-1/d4ba7d8fdcb95bb2.wav",
+     "frames": 126
+    }
+   ],
+   "frames": 321
+  },
+  {
+   "kind": "vs",
+   "label": "목동 단계",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "지금 단계",
+      "조합설립인가 13곳",
+      "",
+      29,
+      "ink"
+     ],
+     [
+      "남은 1곳 3단지",
+      "추진위원회 단계",
+      "",
+      73,
+      "ink"
+     ],
+     [
+      "사업시행인가",
+      "아직 0곳",
+      "",
+      128,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 5,
+     "text": "목동은 대부분 조합설립인가 계단에 서 있는 거예요.",
+     "audio": "audio/md-1/0355b1fd0014d52f.wav",
+     "frames": 98
+    },
+    {
+     "n": 6,
+     "text": "그 위 사업시행인가까지 간 단지는 아직 한 곳도 없습니다.",
+     "audio": "audio/md-1/f99b30965a3099e7.wav",
+     "frames": 100
+    }
+   ],
+   "frames": 198
+  },
+  {
+   "kind": "vs",
+   "label": "6단지",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "가장 앞선 곳",
+      "6단지",
+      "",
+      25,
+      "accent"
+     ],
+     [
+      "신청·공람까지",
+      "인가는 아직",
+      "",
+      100,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "가장 앞선 6단지는 사업시행계획 인가를 신청해서, 구청이 주민 공람까지 했어요.",
+     "audio": "audio/md-1/561f75d8a3154eb6.wav",
+     "frames": 168
+    }
+   ],
+   "frames": 168
+  },
+  {
+   "kind": "vs",
+   "label": "이주",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "이주 날짜",
+      "관리처분인가 뒤",
+      "",
+      148,
+      "accent"
+     ],
+     [
+      "이주까지 남은 단계",
+      "사업시행 → 관리처분",
+      "",
+      302,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "전세로 사는 분이라면, 언제 이사를 나가야 하느냐가 걸리죠.",
+     "audio": "audio/md-1/46aa55e823fa4d4c.wav",
+     "frames": 111
+    },
+    {
+     "n": 9,
+     "text": "이주는 관리처분인가 뒤의 일이라, 지금 공식 날짜가 나온 단지는 없습니다.",
+     "audio": "audio/md-1/96b57bf4c8c687ee.wav",
+     "frames": 125
+    },
+    {
+     "n": 10,
+     "text": "계단으로 보면 이주까지 사업시행인가, 관리처분인가 두 계단이 더 남아 있어요.",
+     "audio": "audio/md-1/02a2dc77356ae5db.wav",
+     "frames": 165
+    }
+   ],
+   "frames": 437
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/md1/cut/38259259_30_r90.mp4",
+   "from": 0,
+   "frames": 90,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/7710596_0_r171.mp4",
+   "from": 90,
+   "frames": 171,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/6787193_0_r195.mp4",
+   "from": 261,
+   "frames": 195,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/6787193_7_r126.mp4",
+   "from": 456,
+   "frames": 126,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/37873585_24_r98.mp4",
+   "from": 582,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_2_r100.mp4",
+   "from": 680,
+   "frames": 100,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34836711_1_r168.mp4",
+   "from": 780,
+   "frames": 168,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/34465237_0_r111.mp4",
+   "from": 948,
+   "frames": 111,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/39969575_0_r125.mp4",
+   "from": 1059,
+   "frames": 125,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/38259259_10_r201.mp4",
+   "from": 1184,
+   "frames": 201,
+   "start": 0
+  }
+ ],
+ "credits": "++ LiN · Artem Podrez · Cá Bảo · JINISH RAJAGOPAL · Jueon Kim 김주언 · kaboompics · vignesh srivatsav (Pexels License)"
+}

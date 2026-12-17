@@ -161,7 +161,7 @@ def stage(item, medium):
     src = os.path.join(OUT, item); dst = os.path.join(WORK, 'research', item if medium == 'cafe' else item + '_blog')
     os.makedirs(dst, exist_ok=True)
     shutil.copytree(os.path.join(src, 'pkg' if medium == 'cafe' else 'pkg_blog'), os.path.join(dst, 'pkg'), dirs_exist_ok=True)
-    for f in ('understand.md', 'facts.txt', 'research.md'):
+    for f in ('understand.md', 'facts.txt', 'research.md', 'checklist_q.json'):   # 12/17: 고정 점검 질문 목록도 함께(발행 칸 판정이 같은 목록으로)
         if os.path.exists(os.path.join(src, f)): shutil.copy2(os.path.join(src, f), os.path.join(dst, f))
     return dst
 

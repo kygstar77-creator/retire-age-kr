@@ -545,47 +545,66 @@ REFINE_BLOG = ('아래 네이버 블로그 글 조각에서 검사기가 지적�
                '"■ " 소제목 줄은 그대로 두고, 고친 조각 전체만 내놓으세요(설명 금지).')   # 블로그 꼴: research/jamwon1001/pkg b*.txt · 평어체는 사장님 결정(기억)
 
 
+REFINE_ONE = ('아래 번호 붙은 문장만 각 문장 밑 지적에 맞게 고치세요. 문장마다 한 문장으로만(지적이 긴문장이면 두 문장까지) 쓰고, '
+              '원래 숫자는 그대로 두며 새 숫자·새 사실·새 문장을 더하지 마세요. 지적을 고치려면 지워야 하는 문장이면 "삭제"라고만 쓰세요. '
+              '"계산하면"·"고려하셔야"·"참고하시면" 같은 말, 출처·자료·계산 방식 설명은 쓰지 마세요(출처와 계산 방식은 글 끝 한 줄에만 있습니다). '
+              '말투는 원래 문장 끝(-요/-습니다)을 따르되 지적이 말투면 그에 맞게 바꾸세요. 줄마다 "번호. 고친 문장" 꼴로만 내놓으세요(설명 금지).')
+
+
+def _fb_pairs(feedback):
+    """관문 지적에서 (가리킨 글, 지적) 짝을 뽑는다 — checklist 인용("…"), 출처 없는 인과 문장, readcheck 문장 머리, aitell 낱말·A97 인용."""
+    pairs = []
+    for m in re.finditer(r'\[점검\] (.+?) → [^\n]*? — "(.*?)"', feedback, re.S): pairs += [(f, m[1].strip()) for f in re.split(r'\n| / ', m[2])]
+    for m in re.finditer(r'\[출처 없는 인과\] (.+?) — 공식 원문', feedback): pairs.append((m[1], '공식 원문에 없는 이유 말은 빼고 사실만'))
+    for m in re.finditer(r"\('([^']+)', \d+, '([^']*?) · ([^']+)'\)", feedback): pairs.append((m[3], f'{m[1]} {m[2]}'))
+    for m in re.finditer(r'(AI 말(?:\(영\))?|설명조) "([^"]+)"', feedback): pairs.append((m[2], f'{m[1]} "{m[2]}" 빼기'))
+    for m in re.finditer(r'A97 꼴[^"\n]*"([^"]+)"', feedback): pairs.append((m[1], '자료에 없는 왜(이유) 문장'))
+    pairs = [(f.strip().lstrip('-·• ').strip().rstrip('"'), w) for f, w in pairs]
+    return [(f, w) for f, w in pairs if len(f) >= 2]
+
+
 def refine(pkg, feedback, official, medium='cafe'):
+    """12/17 순돌이: 지적받은 문장만 고친다. 옛 방식(조각 전체를 LLM이 다시 씀)은 새 문장을 지어내 다음 판정에서 새 지적이 났다
+       (sam16 '생활비에 보탤 금액을 살피실 때는 세후 수령액도 고려하셔야 합니다.', 한계 문장 셋). 지적 인용이 들어 있는 문장·목록 줄만 한 문장씩 다시 쓰게 하고,
+       새 숫자·문장 수 늘리기·글 어디에도 안 남는 공식 숫자 잃기는 받지 않는다. 인용 없는 지적(코드 검사 등)은 code_fix 몫."""
+    import difflib, elements as EL
     ok, n = official_nums(official), 0
-    head = '■' if medium == 'blog' else '## '
-    for f in sorted(os.listdir(pkg)):
-        if not re.match(r'[bc]\d\d\.txt$', f): continue
-        p = os.path.join(pkg, f); t = open(p, encoding='utf-8').read().strip()
-        if re.match(r'(## |■ ?)한눈에 정리', t): continue
-        # 12/4 순돌이: v34 블로그 '공시된 매수 마감일까지 …'(공시에 없는 말)는 여기서 사실표 줄 없이 지어졌다 → 매수 기한은 사실표 한국거래소 줄만 쓰게
-        kr = krx_rule_line(official)
-        buy = (['매수 기한(언제까지 사야 배당을 받나)은 회사 공시에 나오지 않습니다. 쓸 때는 이 사실표 문장만 근거로 쓰고, 출처 기관 "한국거래소"를 문장 안에 밝히세요: ' + kr] if kr
-               else ['매수 기한(언제까지 사야 배당을 받나)은 사실표에 없으니 쓰지 마세요.'])
-        new = re.sub(r'^```\w*\n?|\n?```$', '', llm('\n'.join([REFINE_BLOG if medium == 'blog' else REFINE, *buy, '', '검사기 지적:', feedback, '', '조각:', t]), 'Self-Refine').strip()).strip()
-        keep = [l for l in new.split('\n') if not l.strip() or l.startswith(head) or V._nums(l) <= ok]
-        if not t.startswith(head) and keep and keep[0].startswith(head): keep = keep[1:]   # 첫머리에 소제목을 새로 달지 않는다
-        if t.startswith(head):   # 12/3 v2 블로그: 고친 판 맨 앞에 꾸밈 없는 제목 줄("삼성전자 2026년 배당 흐름")이 붙었다 — 소제목 앞의 문장 아닌 줄은 버리고 원래 소제목을 둔다
-            while keep and not keep[0].startswith(head) and not re.search(r'[.!?다요]$', keep[0].strip()): keep = keep[1:]
-            if not keep or not keep[0].startswith(head): keep = [t.split('\n', 1)[0]] + keep
-        # 12/3 v11: 고치기마다 숫자 없는 새 문장("세후 실수령액은 … 원 단위로 반올림했어요", "배당수익률만 보고 …")을 지어 넣어 checklist '사실 제한'이 4회 내내 새로 걸렸다
-        #   → 원래 조각의 어느 문장과도 12자 넘게 이어서 겹치지 않는 숫자 없는 새 문장은 버린다(고쳐 쓴 문장은 원문과 겹치니 남는다. 12자는 elements.cross_dup 겹침 기준)
-        import difflib
-        olds = [x for l in t.split('\n') for x in SENT.split(l.strip()) if x.strip()]
-        same = lambda a: any(difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b)).size >= 12 for b in olds)
-        def _guard(l):
-            if not l.strip() or l.startswith(head) or l.lstrip().startswith(LIST_HEAD): return l
-            ss = [x for x in SENT.split(l.strip()) if x.strip() and (re.search(r'\d', x) or same(x))]
-            return ' '.join(ss) if ss else None
-        keep = [g for g in (_guard(l) for l in keep) if g is not None]
-        # 12/3 b19: 고치기가 끝의 '- 출처: …'를 '- 출처는 …'로 바꿔 elements.source_line '출처 줄 없음'에 걸렸다 → 끝 메타 묶음(기준일·계산·출처·고지)은 원문 그대로 둔다
-        import elements as EL
-        tl = t.split('\n'); mi = next((i for i, l in enumerate(tl) if EL.is_meta_line(l) or re.match(r'\s*(?:-|※)\s*기준일', l)), None)
-        if mi is not None:
-            block = [l for l in tl[mi:] if l.strip()]
-            like = lambda a: any(difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b)).size >= 12 for b in block)
-            keep = [l for l in keep if not (l.strip() and (EL.is_meta_line(l) or like(l)))]
-            while keep and not keep[-1].strip(): keep.pop()
-            keep += [''] + block
-        out = re.sub(r'\n{3,}', '\n\n', '\n'.join(keep)).strip()
-        rest = set().union(set(), *[V._nums(open(os.path.join(pkg, g), encoding='utf-8').read()) for g in os.listdir(pkg) if g != f and re.match(r'[bc]\d\d\.txt$', g)])
-        lost = (V._nums(t) & ok) - V._nums(out) - rest   # 12/3 v2 블로그: 고치기에서 2분기 374원이 빠져 '누계 5,347원'의 더한 값이 안 맞게 됐다 — 글 어디에도 안 남는 공식 원문 숫자를 잃은 조각만 그대로 둔다(12/3 v2 재실행: '4분기'의 4 때문에 자료 얘기 문장 지우기가 전부 되돌려졌다)
-        if lost: print(f'   {f}: 고친 판이 원문 숫자 {sorted(lost)[:5]}를 잃어 되돌림'); continue
-        if len(out) > 40 and out != t: open(p, 'w', encoding='utf-8').write(out + '\n'); n += 1
+    pairs = _fb_pairs(feedback)
+    if not pairs: return 0
+    def hit(u, f):
+        if len(f) < 8: return f in u
+        return f[:40] in u or difflib.SequenceMatcher(None, u, f, autojunk=False).find_longest_match(0, len(u), 0, len(f)).size >= min(14, len(f))
+    D = _doc(pkg)
+    for d in D:
+        tg = []
+        for li, l in enumerate(d['lines']):
+            units = [(li, None, l)] if isinstance(l, str) else [(li, si, x) for si, x in enumerate(l)]
+            for li_, si, u in units:
+                if not u or not u.strip(): continue
+                if si is None and (u.lstrip().startswith(('#', '■', '|')) or EL.is_meta_line(u)): continue
+                if si is None and u.lstrip().startswith('- ') and not re.search(r'[.!?]$', u.strip()): continue   # 값만 든 목록 줄('- 2026년 1분기 372원')은 한 줄만 문장으로 바뀌면 목록이 어긋난다
+                ws = sorted({w for f, w in pairs if hit(u, f)})
+                if ws: tg.append((li_, si, u, ws))
+        if not tg: continue
+        out = llm('\n'.join([REFINE_ONE, ''] + [f'{k + 1}. {u.strip()}\n   지적: ' + ' / '.join(w[:140] for w in ws) for k, (_, _, u, ws) in enumerate(tg)]), 'Self-Refine-sent')
+        got = {int(m[1]): m[2].strip() for m in re.finditer(r'^\s*(\d+)\.\s*(.+)$', out or '', re.M)}
+        for k, (li, si, u, ws) in enumerate(tg):
+            nw = got.get(k + 1, '').strip()
+            if not nw or nw == u.strip(): continue
+            allt = '\n'.join(open(os.path.join(pkg, g), encoding='utf-8').read() for g in os.listdir(pkg) if re.match(r'[bc]\d\d\.txt$', g))
+            others = V._nums(allt.replace(u, '', 1))
+            if nw.strip('"「」 .') == '삭제':
+                if (V._nums(u) & ok) - others: continue   # 지우면 글에서 사라지는 공식 숫자가 있으면 그대로
+                nw = ''
+            else:
+                if u.lstrip().startswith('- ') and not nw.startswith('- '): nw = '- ' + nw.lstrip('-·• ')
+                if not V._nums(nw) <= V._nums(u): continue   # 새 숫자 금지
+                if (V._nums(u) & ok) - V._nums(nw) - others: continue   # 공식 숫자 잃기 금지
+                if len([x for x in SENT.split(nw.lstrip('- ').strip()) if x.strip()]) > (2 if any('긴문장' in w for w in ws) else 1): continue   # 새 문장 금지
+            if si is None: d['lines'][li] = nw
+            else: d['lines'][li][si] = nw
+            _save(pkg, D); n += 1
+            print(f'   고침({d["f"]}): {u.strip()[:50]} → {(nw or "(삭제)")[:50]}')
     return n
 
 
@@ -594,6 +613,18 @@ def refine(pkg, feedback, official, medium='cafe'):
 #   자료 얘기 머리말 떼기·문장 지우기 / 해마다 값은 사실표 줄 그대로 목록 / 같은 숫자·같은 맺음 세 번째부터 숫자를 잃지 않는(글 다른 곳에 다 있는) 문장만 지우기 /
 #   블로그가 카페와 겹치는 문장은 숫자 없으면 지우고, 숫자 있으면 한 문장만 다시 쓰게 해서(숫자 같고 겹침 0일 때만) 바꾼다.
 #   첫머리(c00·b00)와 '한눈에 정리'는 지우지 않는다(자료 얘기 줄만 예외).
+# 12/17 순돌이(sam16 지적·사장님 규칙 '본문은 숫자와 해석만'): 다시 고치기·생성이 붙이는 군말과 한계 문장 거듭을 코드로 거른다
+BAN_DROP = re.compile(r'(고려하셔야|참고하시면 (돼|됩)|살피실 때는|살펴보셔야|보셔야|확인하셔야|유의하셔야|염두에 두|원 단위 처리|1원 미만|(에서|으로|로) 확인할 수 있)')   # 군말 · 계산 방식 · 출처 말(사장님 규칙: 끝 한 줄에만)
+LIM = re.compile(r'(뜻은 아닙니다|뜻은 아니에요|보장하지 않|보장되지 않|다를 수 있|공시 전|합산할 수 없|집계 기간이 다르|달라질 수 있|확정된 [^.]*아닙|확정되지 않)')
+
+
+def _ban_fix(t):
+    """'…기준으로 계산하면 …'·'계산하면 …' 같은 계산 과정 머리말을 뗀다(값과 뜻은 그대로)."""
+    t = re.sub(r'\s*\((?:DART|금융감독원|전자공시)[^)]*\)', '', t)   # 본문 이름표의 출처 괄호('…(DART 사업보고서 기준)') — 출처는 끝 한 줄
+    t = re.sub(r'(기준으로|으로|로) 계산(?:하면|해 ?보면),?\s*', r'\1 ', t)
+    return re.sub(r'(^|- |[.!?] )계산(?:하면|해 ?보면),?\s*', r'\1', t)
+
+
 SENT = re.compile(r'(?<=[.!?])\s+')
 LIST_HEAD = ('#', '■', '|', '-', '·', '•', '*', '※', '출처')
 
@@ -1641,13 +1672,36 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     log.append(f'시가배당률 해 맞춤({D[di]["f"]}): {X}년 → {Y}년 {po}·{dy}'); _save(pkg, D); D = _doc(pkg); break
                 # sam15 합집합 '연도별 보통주 배당금과 배당성향·시가배당률을 서로 맞게 제시' 아니오(목록은 배당금만, 성향·시가배당률은 다른 절 따로)
                 #   → 목록의 그 해 줄에 원문 값을 붙이고 따로 있던 줄은 뺀다(숫자 수는 그대로)
-                lr = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if isinstance(l, str) and re.fullmatch(rf'- {Y}년 {re.escape(yr[Y][0])}원', l.strip())), None)
+                lr = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if isinstance(l, str) and re.fullmatch(rf'- {Y}년 {re.escape(yr[Y][0])}원(\(배당성향 [^)]*\))?', l.strip())), None)
                 if lr:
                     D[lr[0]]['lines'][lr[1]] = f'- {Y}년 {yr[Y][0]}원(배당성향 {po}·시가배당률 {dy})'
                     for di in mids:
                         for li, l in enumerate(D[di]['lines']):
                             if isinstance(l, str) and l.startswith('- ') and po in l and dy in l and (di, li) != lr: D[di]['lines'][li] = ''
                     log.append(f'연도 목록에 배당성향·시가배당률 붙임({D[lr[0]]["f"]}): {Y}년'); _save(pkg, D); D = _doc(pkg)
+                # sam16 '연도별 보통주 배당금과 배당성향·시가배당률을 서로 맞게' 아니오 — "배당성향과 시가배당률은 2025년만 기재". 계산해 보고 정함(sam16 본문 46개·1,616자 = 28.5):
+                #   해마다 두 값을 '- ' 줄에 붙이면 +16개 → 35.0(상한 35에 딱 — ⑭가 마디를 깎아 다시 어긋남), 마크다운 표는 elements.table_text 걸림(⑮가 목록으로 되돌림)
+                #   → 값이 없는 해들은 범위 한 줄로 묶는다(+4개 → 약 29.9). 값은 사업보고서 표 그대로의 최솟값~최댓값
+                for di in mids:   # 같은 금액이 이어진 해는 한 줄로('- 2021년·2022년·2023년 각 1,444원') — 값은 그대로, 단위 숫자만 준다
+                    L = D[di]['lines']; k0 = 0
+                    while k0 < len(L):
+                        m0 = isinstance(L[k0], str) and re.fullmatch(r'- (\d{4})년 ([\d,]+원)', L[k0].strip())
+                        if not m0: k0 += 1; continue
+                        k1 = k0 + 1; ys0 = [m0[1]]
+                        while k1 < len(L) and isinstance(L[k1], str) and re.fullmatch(rf'- (\d{{4}})년 {re.escape(m0[2])}', L[k1].strip()): ys0.append(L[k1].strip()[2:6]); k1 += 1
+                        if len(ys0) > 1:
+                            L[k0:k1] = ['- ' + '·'.join(y + '년' for y in ys0) + f' 각 {m0[2]}']; log.append(f'같은 금액 해 한 줄: {ys0[0]}~{ys0[-1]}년 {m0[2]}')
+                        k0 += 1
+                    _save(pkg, D); D = _doc(pkg)
+                for di in mids:
+                    L = D[di]['lines']; rows = [li for li, l in enumerate(L) if isinstance(l, str) and re.fullmatch(r'- (\d{4}년·?)+( 각)? [\d,]+원', l.strip())]
+                    ys = sorted({int(y) for li in rows for y in re.findall(r'(\d{4})년', L[li]) if int(y) in yr and int(y) != Y})
+                    if len(ys) >= 2 and not re.search(rf'{min(ys)}~{max(ys)}년 배당성향', EL.load(pkg)['body']):
+                        P_ = [float(yr[y][1][:-1]) for y in ys]; Q_ = [float(yr[y][2][:-1]) for y in ys]
+                        at = max(rows)
+                        at = max([at] + [li for li in range(at, min(len(L), at + 3)) if isinstance(L[li], str) and L[li].startswith('- ') and re.match(r'- \d{4}년', L[li])])
+                        L[at + 1:at + 1] = [f'- {min(ys)}~{max(ys)}년 배당성향은 {min(P_):.2f}~{max(P_):.2f}%, 시가배당률은 {min(Q_):.2f}~{max(Q_):.2f}%였어요.']
+                        log.append(f'연도 목록 나머지 해 범위 한 줄({D[di]["f"]}): {min(ys)}~{max(ys)}년'); _save(pkg, D); D = _doc(pkg); break
             if '15.4%' in alltxt:
                 done = False
                 for di, d in enumerate(D):
@@ -1689,7 +1743,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     rows.append(f'- 회사는 {y}년 {q}분기 배당을 정규 분기배당을 포함한 {rg[1]} 규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요.')
                 elif bg and '배당구분' not in body:
                     rows.append(f'- {y}년 {q}분기 배당결정 공시의 배당구분 칸은 「{bg[1]}」' + ('이고, 1주 기준 정규·특별 몫은 배당결정 공시에 따로 나오지 않아요.' if nosp else '입니다.'))
-                if q < 4 and dm and '공시 전' not in body:
+                if q < 4 and dm and not LIM.search(body):   # sam16: 한계 문장은 글에 하나만
                     nq = f'{q + 1}분기' if q < 3 else '4분기(결산)'
                     rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전입니다.')   # sam15 시험: '다음 공시로 확인해야'는 근거 없는 주장으로 LLM 고치기에 걸림 → 사실만   # 같은 숫자 세 번째 문단(fact_repeat) 피해 금액은 안 씀
                 if rows and at:
@@ -1698,25 +1752,32 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     L[li + 1:li + 1] = ['', *rows]; _save(pkg, D); D = _doc(pkg); log.append(f'배당구분·공시 전 한계 줄 둠({D[at[0]]["f"]}): ' + ' / '.join(r[:40] for r in rows))
             # (g) sam15 합집합: ① '공시 전' 한계가 여러 번(첫 문단·절마다) → 처음 것만 ② '계산하면 …배예요' = '계산 과정 설명' 아니오 → 머리말만 뺀다
             #     ③ 앞뒤가 빈 줄인 외톨이 명사 줄('- 배당금 지급 예정일 2026-11-27(11월 27일)')은 말투 점검('-요/-습니다 고르게')에 걸림 → 같은 값으로 문장 끝을 붙인다
-            seen_lim = False
+            seen_lim = [False]
+            allt = lambda: '\n'.join(open(os.path.join(pkg, g), encoding='utf-8').read() for g in os.listdir(pkg) if re.match(r'[bc]\d\d\.txt$', g))
+            def _sents_fix(ss):   # 문장 목록 → 손질한 문장 목록(군말·출처 말·계산 방식 말은 숫자가 다른 데 다 있으면 빼고, 한계 문장은 처음 것만)
+                ns = []
+                for t0 in ss:
+                    t1 = _ban_fix(t0)
+                    mc = re.match(r'(.+?)(이며|이고),\s*(.+)$', t1)   # '…70,855원이며, 원 단위 처리 방식에 따라 …' → 뒤 마디(숫자 없음)만 뗀다
+                    if mc and BAN_DROP.search(mc[3]) and not re.search(r'\d', mc[3]):
+                        h = re.sub(r'[^가-힣]', '', mc[1])[-1:]; t1 = mc[1] + ('이에요.' if (h and (ord(h) - 0xAC00) % 28) or mc[1][-1:] in '013678' else '예요.')
+                    lone = not (V._nums(t1) - V._nums(allt().replace(t0, '', 1)))
+                    if BAN_DROP.search(t1) and lone: log.append('문장 손질(g): 군말·출처·계산 방식 말 뺌 ' + t1[:30]); continue
+                    if LIM.search(t1):
+                        if seen_lim[0] and lone: log.append('문장 손질(g): 한계 거듭 뺌 ' + t1[:30]); continue
+                        seen_lim[0] = True
+                    if t1 != t0: log.append('문장 손질(g): ' + t0[:30] + ' → ' + t1[:30])
+                    ns.append(t1)
+                return ns
             for d0 in D:
                 L = d0['lines']
                 for li0, l0 in enumerate(L):
-                    if isinstance(l0, list):   # 문단(문장 목록): 머리말 빼기·'공시 전' 두 번째부터 빼기
-                        ns = []
-                        for t0 in l0:
-                            t1 = re.sub(r'^계산(?:하면|해 보면|해보면)\s*,?\s*', '', t0)
-                            if '공시 전' in t1:
-                                if seen_lim: log.append('문장 손질(g): 공시 전 거듭 뺌 ' + t1[:30]); continue
-                                seen_lim = True
-                            if t1 != t0: log.append('문장 손질(g): ' + t0[:30] + ' → ' + t1[:30])
-                            ns.append(t1)
-                        L[li0] = ns if ns else ''; continue
-                    if not isinstance(l0, str) or l0.startswith('#'): continue
-                    l1 = re.sub(r'(^|- |[.!?] )계산(?:하면|해 보면|해보면)\s*,?\s*', r'\1', l0)
-                    if '공시 전' in l1:
-                        if seen_lim and (l1.startswith('- ') or len(re.findall(r'[.!?](?:\s|$)', l1)) <= 1): l1 = ''
-                        seen_lim = True
+                    if isinstance(l0, list):
+                        ns = _sents_fix(l0); L[li0] = ns if ns else ''; _save(pkg, D); continue
+                    if not isinstance(l0, str) or l0.startswith('#') or EL.is_meta_line(l0): continue
+                    if l0.startswith('- '):
+                        ns = _sents_fix([x for x in SENT.split(l0[2:].strip()) if x.strip()]); l1 = ('- ' + ' '.join(ns)) if ns else ''
+                    else: l1 = _ban_fix(l0)
                     m = re.fullmatch(r'- ([가-힣][^.!?]*?) ((?:[\d,.]+(?:원|%|주))|\d{4}-\d\d-\d\d(?:\([^)]*\))?)', l1)
                     sl = lambda j: isinstance(L[j], str) and L[j].startswith('- ')
                     alone = (li0 == 0 or not sl(li0 - 1)) and (li0 + 1 >= len(L) or not sl(li0 + 1))
@@ -1725,7 +1786,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         jo = '은' if h and (ord(h) - 0xAC00) % 28 else '는'
                         bat = tail in '원주일월년' or tail in '013678' or (re.match(r'[가-힣]', tail or 'x') and (ord(tail) - 0xAC00) % 28)
                         l1 = f'- {m[1]}{jo} {m[2]}' + ('이에요.' if bat else '예요.')
-                    if l1 != l0: L[li0] = l1; log.append('문장 손질(g): ' + l0[:30] + ' → ' + l1[:40])
+                    if l1 != l0: L[li0] = l1; _save(pkg, D); log.append('문장 손질(g): ' + l0[:30] + ' → ' + (l1[:40] or '(뺌)'))
             _save(pkg, D); D = _doc(pkg)
             for _ in range(6):   # 넣은 뒤 숫자 밀도(㉓와 같은 방법 — 단위 숫자가 모두 다른 곳에 있는 '- ' 줄부터)
                 txt = RC.body_of(pkg)

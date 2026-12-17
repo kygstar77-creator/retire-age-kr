@@ -136,14 +136,14 @@ def main():
         hits = aitell.score(aitell.pkg_text(pkg)[0])[1]; rnd_n[0] += 1
         print(f'⑧ 고치기 {rnd + 1}회(Self-Refine) 지적 {len(fb) + len(hits)} · 고친 조각', P.refine(pkg, '\n'.join(fb + [str(h) for h in hits]), official),
               '· 코드로 고치기', len(P.code_fix(pkg, 'cafe', official=official, bases=(snap,))))
-        res = gates_all(rounds=1)   # 12/17: 고치기 중간 판정은 checklist 1번(합집합 질문 전부) — 통과는 아래 끝 판정(3번)으로만 정한다
+        res = gates_all(rounds=1)   # 12/17: 고치기 중간 판정은 checklist 1번(고정 질문 목록 checklist_q.json 전부) — 통과는 아래 끝 판정(3번)으로만 정한다
         for name, bad in res: print(('   통과 ' if not bad else '   걸림 ') + name + ('' if not bad else ' — ' + ' / '.join(str(b)[:160] for b in bad)))
         if bad_n(res) < best[0]: best = (bad_n(res), res); shutil.rmtree(snap, True); shutil.copytree(pkg, snap)
     if bad_n(res) > best[0]:   # 고치다 나빠지면(12/3: AI 티 13.8 → 20.5) 가장 나았던 판으로 되돌린다 — 원문에 없는 장치
-        print('   가장 나았던 판으로 되돌림'); P.restore(snap, pkg); res = gates_all()
+        print('   가장 나았던 판으로 되돌림'); P.restore(snap, pkg); res = gates_all(True)
     elif rnd_n[0]:   # 12/17: 고친 판이 중간 판정(1번)으로 나았어도 통과·실패는 checklist 3번 판정으로 다시 정한다(운으로 통과한 판을 막음)
-        res = gates_all(); print('   끝 판정(checklist 3번): ' + ', '.join(n for n, b in res if b) if any(b for _, b in res) else '   끝 판정(checklist 3번): 모두 통과')
-    if rnd_n[0]: CL.run(pkg, a.topic, official, scored=True)   # 고친 뒤 최종 글 점수(되먹임 extra checklist_mean)
+        res = gates_all(True); print('   끝 판정(checklist 3번): ' + ', '.join(n for n, b in res if b) if any(b for _, b in res) else '   끝 판정(checklist 3번): 모두 통과')
+    # 12/17 순돌이: 고친 뒤 최종 글 점수(되먹임 extra checklist_mean)는 위 끝 판정에서 함께 낸다(scored=True) — 따로 CL.run을 한 번 더 돌리면 checklist 3번 판정이 통째로 거듭됐다(sam16 끝 단계 약 15분)
     print(f'관문 {len(res)}개 중 걸림 {sum(1 for _, b in res if b)} · LLM 호출 {len(L.CALLS)} · claude 막힘: {L._DEAD[:1] or "없음"} · {round(time.time() - t0)}초')
     P.save_base(pkg, sum(1 for _, b in res if b), a.item + ' 카페')   # 12/4: 관문을 더 많이 통과한 판을 다음 달리기의 기준판으로(pack.keep_backed)
     json.dump({'gates': res, 'calls': L.CALLS, 'arm': arm}, open(os.path.join(d, 'raw', 'run_log.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

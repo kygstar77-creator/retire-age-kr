@@ -100,14 +100,15 @@ def criteria_for(query, cache):
 
 
 def score(query, crit, response):
-    out = []
-    for c in crit:
+    # 12/17 순돌이: 기준마다 따로 채점하므로 동시에 돌린다(채점 수·내용 그대로, 시간만 준다 — sam16 한 편 3,224초 > 칸 한도 3,000초)
+    def one(c):
         cj = json.dumps(c, ensure_ascii=False)
         for _ in range(3):
             j = _json(llm(EVAL.format(criteria=cj, query=query, response=response), 'WritingBench-score'), '{')
-            if isinstance(j, dict) and isinstance(j.get('score'), (int, float)): out.append({'name': c['name'], 'score': int(j['score']), 'reason': j.get('reason', '')}); break
-        else: out.append({'name': c['name'], 'score': None, 'reason': '채점 실패(JSON)'})
-    return out
+            if isinstance(j, dict) and isinstance(j.get('score'), (int, float)): return {'name': c['name'], 'score': int(j['score']), 'reason': j.get('reason', '')}
+        return {'name': c['name'], 'score': None, 'reason': '채점 실패(JSON)'}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max(1, len(crit))) as ex: return list(ex.map(one, crit))
 
 
 def items_for(query, crit, cache):
@@ -184,6 +185,18 @@ def sourced(x, body):
     return any(SRC_DOC.search(l) and SRC_ORG.search(l) and not SRC_VAGUE.search(l) for l in ls)
 
 
+OWNER_RULE = "사장님 규칙(12/17): 본문은 숫자와 해석만, 출처와 계산 방식은 끝 한 줄(elements.FOOT_L · memory cafe-clean-no-source-clutter)"
+_DEMAND = re.compile(r'(계산 ?(과정|방식|방법|식|근거)|세금 계산|원 단위 (처리|절사|버림)|1원 미만|산출 (과정|방식)|자료 (취득|수집)|취득 방식|출처를 본문|본문에 출처|문서명을 본문)')
+
+
+def owner_conflict(q):
+    """점검 질문이 사장님 규칙과 부딪히면 뺄 이유를, 아니면 None. 금지형('…하지 않는가', '…없이')·'끝 한 줄' 질문은 규칙과 같은 방향이라 둔다."""
+    t = q.strip().rstrip('?')
+    if re.search(r'(않는가|않았는가|없는가|없이|않고|금지)$', t) or '끝' in t: return None
+    if _DEMAND.search(t) and re.search(r'(설명|보여|풀어|밝히|밝혔|제시|적었|적는|확인할 수 있|알 수 있|담았|담는|포함)', t): return '부딪힘 — ' + OWNER_RULE
+    return None
+
+
 def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json', scored=True, rounds=None):
     """scored=False: WritingBench 1~10점 채점(기준 5개 = LLM 5번)은 건너뛰고 지난 점수를 둔다 — 통과·실패는 점검 항목·인과·코드로만 정해지고,
     점수는 되먹임(optimize extra)용이라 고치기 회차마다 다시 낼 까닭이 없다(12/3 daily 시험: 한 편 3,870초 중 채점 505초)."""
@@ -196,22 +209,29 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
     query_r = query if facts is not None else build_query(topic, medium, facts_of(official, text=response))   # 채점·답하기는 글에 나온 숫자의 원문부터
     crit = criteria_for(query, cache)
     sc = score(query_r, crit, response) if scored or not cache.get('scores') else cache['scores']
-    items = [x for x in items_for(query, crit, cache) if not x.get('fixed')]
-    # 12/17 순돌이(sam7~14): 같은 글을 다시 잴 때마다 기준·점검 질문이 새로 만들어져(질의의 사실표가 종가 등으로 바뀜) 회마다 다른 항목을 짚었다.
-    #   다수결로 지적을 무시하지 않고 반대로 간다 — ① 이 글(item)에서 한 번이라도 나온 점검 질문은 모두 모아(합집합) 매번 다 묻는다(out/<item>/checklist_union.json)
-    #   ② 같은 글을 ROUNDS번 따로 판정해 한 번이라도 '아니오'면 아니오(운으로 통과한 판을 막는다)
-    uf = os.path.join(os.path.dirname(os.path.abspath(pkg)), 'checklist_union.json')
-    union = json.load(open(uf, encoding='utf-8')) if os.path.exists(uf) else []
-    seen = {x['q'] for x in union}
-    union += [{'criterion': x.get('criterion', ''), 'q': x['q']} for x in items if x['q'] not in seen]
-    json.dump(union, open(uf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    items = [dict(x) for x in union] + [dict(x) for x in FIXED]
+    # 12/17 순돌이(sam7~16): 같은 글을 다시 잴 때마다 점검 질문이 새로 만들어져(질의의 사실표가 종가 등으로 바뀜) 회마다 다른 항목을 짚었다.
+    #   합집합으로 쌓았더니 46→80개로 불고 서로 부딪히는 질문이 생겼다 → 질문 목록은 한 글(item)에 한 번만 만들어 out/<item>/checklist_q.json에 고정하고
+    #   이후 판정은 모두 그 목록으로 한다. 사장님 규칙과 부딪히는 질문은 만들 때 빼고 'excluded'에 이유를 적는다.
+    #   같은 글을 ROUNDS번 따로 판정해 한 번이라도 '아니오'면 아니오(운으로 통과한 판을 막는다) — ROUNDS번은 동시에 돌린다(판정 수는 그대로, 걸리는 시간만 준다)
+    qf = os.path.join(os.path.dirname(os.path.abspath(pkg)), 'checklist_q.json')
+    if os.path.exists(qf): QL = json.load(open(qf, encoding='utf-8'))
+    else:
+        QL = []
+        for x in items_for(query, crit, cache):
+            if x.get('fixed'): continue
+            y = {'criterion': x.get('criterion', ''), 'q': x['q']}; why = owner_conflict(x['q'])
+            if why: y['excluded'] = why
+            QL.append(y)
+        json.dump(QL, open(qf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    items = [{'criterion': x.get('criterion', ''), 'q': x['q']} for x in QL if not x.get('excluded')] + [dict(x) for x in FIXED]
     for x in items: x['answer'], x['quote'] = '예', ''
-    for _ in range(rounds or ROUNDS):   # rounds=1: 고치기 회차 중간 판정(빠르게). 통과·실패를 정하는 처음·끝 판정은 ROUNDS
-        ans = answer(query_r, items, response)
+    from concurrent.futures import ThreadPoolExecutor
+    nr = rounds or ROUNDS
+    with ThreadPoolExecutor(nr) as ex: answers = list(ex.map(lambda _: answer(query_r, items, response), range(nr)))
+    for ans in answers:   # rounds=1: 고치기 회차 중간 판정(빠르게). 통과·실패를 정하는 처음·끝 판정은 ROUNDS
         for i, x in enumerate(items):
             a = ans.get(i + 1, {}); y = {'q': x['q'], 'answer': a.get('answer', '답 없음'), 'quote': a.get('quote', '')}
-            if y['answer'] != '예' and not x.get('fixed') and grounded(y, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙) — LLM 판정보다 앞선다
+            if y['answer'] != '예' and not x.get('fixed') and grounded(y, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙
                 x.setdefault('llm_answer', []).append(y['answer']); continue
             if y['answer'] != '예' and not x.get('fixed') and sourced(y, P['body']):   # 12/4 사장님 승인: readcheck 365와 충돌 해소
                 x.setdefault('llm_answer', []).append(y['answer']); continue

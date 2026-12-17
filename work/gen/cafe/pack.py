@@ -1970,6 +1970,11 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             D = _doc(pkg); ld = next((d for d in D if d['lead']), None)
             if m and ld:
                 why = f'이렇게 커진 것은 회사가 {m[1]}에 {m[2]}을 하기로 {m[3]} 이사회에서 결의했기 때문이에요.'
+                # 12/18 sam26: 끝 판정이 '결의했기 때문'은 왜가 아니라고 짚었다(고정 질문 '회사가 공시한 이유로 왜 바뀌었는지') — 같은 원문 문장 앞마디
+                #   '주주환원 잔여 재원(N년간 총 FCF P% …)'이 회사가 밝힌 까닭이라, 있으면 그 말로(날짜는 빼서 숫자를 줄인다 — 날짜는 본문 다른 절에 있음)
+                rz = next((mm for d in official.docs if '배당 사유' in d.get('title', '') for mm in [re.search(
+                    r'주주환원 잔여 재원\((\d)년간 총 FCF (\d+)%', ' '.join(d.get('snippets', [])))] if mm), None)
+                if rz: why = f'이렇게 커진 것은 회사가 {rz[1]}년간 잉여현금흐름의 {rz[2]}%를 주주에게 돌려주는 정책에서 남은 재원으로 {m[1]}에 {m[2]}을 하기로 결의했기 때문이에요.'
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):
@@ -1978,7 +1983,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if at and why not in RC.body_of(pkg):
                     L = ld['lines'][at[0]]
                     for si in range(len(L)):
-                        if L[si] and si != at[1] and '결의' in L[si] and V._nums(L[si]) <= V._nums(why) | V._nums(L[at[1]]) | {'90', '110'}:
+                        if L[si] and si != at[1] and '결의' in L[si] and (V._nums(L[si]) <= V._nums(why) | V._nums(L[at[1]]) | {'90', '110'} or L[si].startswith('이렇게 커진 것은 회사가')):   # 12/18 옛 꼴 이유 문장도 갈음
                             log.append('첫머리 결의 문장 갈음: ' + L[si][:40]); L[si] = None
                     L.insert(at[1] + 1, why); _save(pkg, D); log.append('가장 큰 변화의 이유(공식 결의 문장): ' + why[:50])
                 # 2차 시험: ㉓의 '…규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요'가 '자료·용어 설명 금지' 질문에 걸림 —
@@ -2058,10 +2063,24 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     if '배당결정' in x['title'] and f'{y}년' in x['title'] and q and v: qv.setdefault(q[1], v[1])
                 qs = sorted(qv.items())
                 if not qs or sum(int(v.replace(',', '')) for _, v in qs) != int(cm[2].replace(',', '')): continue
-                ns = cs.replace(f'누적 주당 배당금은 {cm[2]}원', f"누적 주당 배당금은 {cm[2]}원({'·'.join(f'{q}분기 {v}원' for q, v in qs)})", 1)
-                L[ci] = [ns] if isinstance(L[ci], list) else ns
+                # 12/18 sam26: 괄호로 분기 값을 다 붙이자 한 문장 숫자 7개(readcheck 숫자과다)로 걸려 목록으로 쪼개졌다 → 누적 문장은 그대로 두고
+                #   바로 뒤에 '이 누적액은 1분기 372원과 2분기 374원에 3분기 배당금을 더한 값이에요.'(마지막 분기 값은 첫머리·앞 문장에 있어 되풀이 안 함)
+                add = f"이 누적액은 {'과 '.join(f'{q}분기 {v}원' for q, v in qs[:-1])}에 {qs[-1][0]}분기 배당금을 더한 값이에요." if len(qs) > 1 else ''
+                if not add: continue
+                ns = cs.rstrip() + ' ' + add
+                L[ci] = [cs, add] if isinstance(L[ci], list) else ns
                 for li in lone: L[li] = ''
                 ch = True; log.append('누적 문장에 분기 값 붙이고 외톨이 분기 줄 뺌: ' + ns[:50])
+            if ch: _save(pkg, D)
+            # 12/18 sam26: '- 세율은 15.4%(소득세 14%·지방소득세 1.4%)입니다.'가 '자료 취득 경로·계산 방식·용어 뜻은 설명하지 않았는가'(사장님 규칙 12/17 '계산 방식은 끝 한 줄') 아니오 —
+            #   세율만 말하는 줄은 뺀다(세금 금액 줄은 그대로 — 숫자와 해석)
+            D = _doc(pkg); ch = False
+            for d in D:
+                if d['summ']: continue
+                for li, l in enumerate(d['lines']):
+                    t = l if isinstance(l, str) else l[0] if isinstance(l, list) and len(l) == 1 and isinstance(l[0], str) else ''
+                    if re.match(r'(- )?(배당소득)?세율은 [\d.]+%(\([^)]*\))?\s*(입니다|이에요|예요)\.$', t.strip()):
+                        d['lines'][li] = ''; ch = True; log.append('세율만 말하는 줄 뺌(계산 방식은 본문에 안 씀): ' + t[:40])
             if ch: _save(pkg, D)
             # 12/17 sam25: ㉖② 말투 번갈아 뒤에 ㉗(첫머리 이유 문장)·끝 손질이 문장을 넣고 빼 첫머리가 '-요·-니다·-요·-니다·-니다'로 끝났다 → 끝에서 한 번 더(같은 규칙·숫자 그대로)
             if medium == 'cafe':

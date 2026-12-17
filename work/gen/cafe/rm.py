@@ -208,6 +208,8 @@ class OfficialRM:
             d2 = num(S[last][0]); g2 = 1000 * d2 / px
             _d = S[last][6]; _d = f'{int(_d[5:7])}월 {int(_d[8:10])}일' if re.match(r'\d{4}-\d\d-\d\d', _d or '') else _d
             lines.append(f'{name} 1,000만 원어치면 {last}년 {_d}까지 누적 1주 {d2:,}원 기준 {g2:.1f}만 원(세전, 파이어맵 계산)')
+            # 12/17 checklist 합집합 '숫자가 사실표에 근거' — 본문의 비교 배수(올해 누적 ÷ 지난해)도 사실표에 계산으로 둔다
+            if round(g, 1) > 0: lines.append(f'{name} {last}년 {_d}까지 누적 배당은 {y1}년 배당의 약 {round(g2, 1) / round(g, 1):.1f}배(파이어맵 계산)')
         self.add(f'https://finance.yahoo.com/quote/{sc}.KS', f'{name} 1,000만 원어치 배당(파이어맵 계산)', lines, kind='계산')
         return lines
 

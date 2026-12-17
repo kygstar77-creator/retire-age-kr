@@ -497,7 +497,9 @@ def dart_src(name, official):
        12/3 v15: checklist '공식 공시·법령 출처와 파이어맵 계산값을 구분해 밝혔는가 → 아니오'(출처 줄이 정기보고서 하나뿐인데 본문은 배당결정 공시·세법 값을 씀)."""
     out = [f'금융감독원 DART {name} 정기보고서']   # 12/17 끝 한 줄로 줄임(옛: '… 사업보고서·분기·반기보고서 「배당에 관한 사항」(금융감독원 DART)')
     if any('배당결정' in d['title'] for d in official.docs): out.append('배당결정 공시')
-    if any(' 1,000만 원어치 배당' in d['title'] for d in official.docs): out.append('종가 Yahoo Finance')   # 12/17 checklist 합집합 '공식 기관·문서명과 기준일을 끝 한 줄에' — 본문 종가의 출처
+    pxd = next((re.search(r'종가 (\d{4}-\d\d-\d\d)', ' '.join(d['snippets'])) for d in official.docs if ' 1,000만 원어치 배당' in d['title']), None)
+    if pxd: out.append(f'종가 Yahoo Finance({pxd[1]})')
+    elif any(' 1,000만 원어치 배당' in d['title'] for d in official.docs): out.append('종가 Yahoo Finance')   # 12/17 checklist 합집합 '공식 기관·문서명과 기준일을 끝 한 줄에' — 본문 종가의 출처
     # 12/17 사장님 기준 3: 끝 출처 줄에 법률 이름 나열은 쓰지 않는다(옛: '소득세법 · 지방세법(국가법령정보센터)')
     return ' · '.join(out)
 
@@ -1544,11 +1546,11 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if px and a and a[2] not in body:   # 값이 바뀐 옛 1,000만 원 줄(기준판에서 온 다른 날 종가)은 먼저 뺀다 — 같은 뜻 두 값이 나란히 남지 않게
                     for di0 in mids:
                         for li0, l0 in enumerate(D[di0]['lines']):
-                            if isinstance(l0, str) and re.search(r'1,000만 원어치를 사면|^- 같은 돈이면 .*누적 배당 기준|^- 올해 누적 기준이 .*배', l0) and px[2] not in l0 and a[2] not in l0:
+                            if isinstance(l0, str) and re.search(r'1,000만 원어치를 사면|^- 같은 돈이면 .*누적 배당 기준|^- 올해 누적 (?:기준이|배당은) .*배', l0) and px[2] not in l0 and a[2] not in l0:
                                 D[di0]['lines'][li0] = ''; log.append('옛 1,000만 원 줄 뺌: ' + l0[:40])
                     rows = [f'- {px[1]} 종가 {px[2]}으로 1,000만 원어치를 사면 {a[1]} 배당 기준 연 {a[2]}(세전)이에요.']
                     if b: rows.append(f'- 같은 돈이면 {b[1]} 누적 배당 기준으로는 {b[2]}(세전)입니다.')
-                    if b and float(a[2][:-3]) > 0: rows.append(f'- 올해 누적 기준이 {a[1]} 기준의 약 {float(b[2][:-3]) / float(a[2][:-3]):.1f}배예요.')   # 12/17 checklist 합집합 '활용 정보와 비교'
+                    if b and float(a[2][:-3]) > 0: rows.append(f'- 올해 누적 배당은 {a[1]} 배당의 약 {float(b[2][:-3]) / float(a[2][:-3]):.1f}배예요.')   # 12/17 checklist 합집합 '활용 정보와 비교'
                     di = next((i for i in mids if re.search(r'수익률|시가배당률|매수', D[i]['lines'][0] if isinstance(D[i]['lines'][0], str) else '')), mids[-1])
                     # 12/17 합집합: 소제목 '1,000만 원어치면 배당은 얼마일까?' 바로 아래 첫 줄이 지난 보고서 시가배당률이라 '활용 정보' 아니오 — 답 줄을 소제목 바로 아래로
                     h = 1 if isinstance(D[di]['lines'][0], str) and D[di]['lines'][0].startswith('## ') else 0
@@ -1574,9 +1576,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             lim = tx and next((l for l in '\n'.join(tx['snippets']).split('\n') if '1원 미만' in l), None)
             for di0, d0 in enumerate(D):   # 옛 한계 줄('…처럼 원 단위는 1원 미만을 버린 단순 계산이라…')은 새 꼴(값 줄 + 한계 한 문장)로 바꾸려고 뺀다
                 for li0, l0 in enumerate(d0['lines']):
-                    if isinstance(l0, str) and l0.startswith('- ') and '1원 미만' in l0: D[di0]['lines'][li0] = ''; _save(pkg, D); log.append('옛 한계 줄 뺌: ' + l0[:40])
+                    if isinstance(l0, str) and l0.startswith('- ') and ('1원 미만' in l0 or l0.startswith('- 실제 입금액은 원 단위 처리에 따라')): D[di0]['lines'][li0] = ''; _save(pkg, D); log.append('옛 한계 줄 뺌: ' + l0[:40])
             D = _doc(pkg)
-            if lim and '몇 원 다를' not in EL.load(pkg)['body']:
+            if lim and '몇 원 다를' not in EL.load(pkg)['body'] and not re.search(r'세전 [\d,]+원에서 소득세 [\d,]+원과 지방소득세', EL.load(pkg)['body']):
                 hv = re.findall(r'([\d,]+원)', next((l for l in '\n'.join(tx['snippets']).split('\n') if l.startswith('같은 계산으로 보유 주식 수별')), '')) or []
                 at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if hv and hv[-1] in flat(l)), None) or \
                      next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if '세후' in flat(l)), None)
@@ -1592,7 +1594,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         g = dps * q; it = g * 14 // 100; lt = it // 10
                         if f'{g - it - lt:,}원' == qv[0][1]:
                             # 12/17 sam 합집합: '1원 미만 버리고 빼'는 '계산 방식 설명 금지'에 걸림 → 값만(세전·세금 두 가지·세후), 한계는 따로 한 문장
-                            row = f'- {q:,}주면 세전 {g:,}원에서 소득세 {it:,}원과 지방소득세 {lt:,}원이 빠져 세후 {qv[0][1]}이에요.\n- 실제 입금액은 원 단위 처리에 따라 몇 원 다를 수 있습니다.'
+                            # sam15 합집합 '결론을 바꿀 수 있는 한계를 한 문장으로' — 한계 문장이 둘(몇 원 차이·다음 분기 공시 전)이면 아니오. 몇 원 차이는 결론을 바꾸지 않고
+                            #   값 줄(세금 두 가지)이 독자 계산과 맞춰 주므로 값 줄만 둔다
+                            row = f'- {q:,}주면 세전 {g:,}원에서 소득세 {it:,}원과 지방소득세 {lt:,}원이 빠져 세후 {qv[0][1]}이에요.'
                             for di2 in mids:   # 같은 값만 말하던 '10주 … 세후 38,925원' 줄은 뺀다(새 줄이 그 값을 품는다)
                                 for li2, l2 in enumerate(D[di2]['lines']):
                                     if isinstance(l2, str) and l2.startswith('- ') and qv[0][1] in l2 and V._nums(l2) <= V._nums(row) and '1원' not in l2:
@@ -1663,20 +1667,56 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 lt = dec[-1]; y, q = yq(lt); last = {'snippets': [sn for x in official.docs if x['title'] == lt for sn in x['snippets']]}
                 dm = re.search(r'1주당 배당금 보통주 ([\d,]+)원', '\n'.join(last['snippets']))
                 body = EL.load(pkg)['body']
-                at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if isinstance(l, str) and l.startswith('- ') and re.search(rf'{q}분기\D{{0,6}}{dm[1] if dm else "x"}원', l)), None) if dm else None
+                at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if isinstance(l, str) and l.startswith('- ') and re.search(rf'{q}분기\D{{0,12}}{dm[1] if dm else "x"}원', l)), None) if dm else None
                 rows = []
                 bg = re.search(r'배당구분 ([가-힣]+배당)\(공시 원문 칸\)', '\n'.join(last['snippets']))
                 # 12/17 합집합 '3분기 배당을 정규 분기 배당액과 구분' — 1주 기준 정규·특별 몫은 공식 원문에 없다(분기보고서 사유 문서·배당결정 공시에 '특별' 없음을 코드로 확인했을 때만 그렇게 쓴다)
                 nosp = '공시 원문에 정규·특별 배당 구분 없음' in '\n'.join(last['snippets'])   # rm.dart_decisions가 공시 원문 전체를 보고 적은 줄
-                if bg and '배당구분' not in body:
+                # sam15: '배당구분 칸은 「분기배당」' 줄로는 '정규 분기 배당액과 구분' 아니오 → 분기보고서 사유 원문('정규 분기배당을 포함해 30조원 규모')이 있으면 그 말로 구분한다
+                rg = next((re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn) for x in official.docs if '배당 사유' in x['title'] for sn in x['snippets']
+                           if re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn)), None)
+                if rg and nosp and '정규 몫' not in body:
+                    rows.append(f'- 회사는 {y}년 {q}분기 배당을 정규 분기배당을 포함한 {rg[1]} 규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요.')
+                elif bg and '배당구분' not in body:
                     rows.append(f'- {y}년 {q}분기 배당결정 공시의 배당구분 칸은 「{bg[1]}」' + ('이고, 1주 기준 정규·특별 몫은 배당결정 공시에 따로 나오지 않아요.' if nosp else '입니다.'))
                 if q < 4 and dm and '공시 전' not in body:
                     nq = f'{q + 1}분기' if q < 3 else '4분기(결산)'
-                    rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전이라, {q}분기 금액이 이어질지는 다음 공시로 확인해야 합니다.')   # 같은 숫자 세 번째 문단(fact_repeat) 피해 금액은 안 씀
+                    rows.append(f'- {y}년 {nq} 배당은 {datetime.date.today().isoformat()} 현재 공시 전입니다.')   # sam15 시험: '다음 공시로 확인해야'는 근거 없는 주장으로 LLM 고치기에 걸림 → 사실만   # 같은 숫자 세 번째 문단(fact_repeat) 피해 금액은 안 씀
                 if rows and at:
                     li = at[1]; L = D[at[0]]['lines']
                     while li + 1 < len(L) and isinstance(L[li + 1], str) and re.match(r'\s*[-·•] ', L[li + 1] or ''): li += 1
                     L[li + 1:li + 1] = ['', *rows]; _save(pkg, D); D = _doc(pkg); log.append(f'배당구분·공시 전 한계 줄 둠({D[at[0]]["f"]}): ' + ' / '.join(r[:40] for r in rows))
+            # (g) sam15 합집합: ① '공시 전' 한계가 여러 번(첫 문단·절마다) → 처음 것만 ② '계산하면 …배예요' = '계산 과정 설명' 아니오 → 머리말만 뺀다
+            #     ③ 앞뒤가 빈 줄인 외톨이 명사 줄('- 배당금 지급 예정일 2026-11-27(11월 27일)')은 말투 점검('-요/-습니다 고르게')에 걸림 → 같은 값으로 문장 끝을 붙인다
+            seen_lim = False
+            for d0 in D:
+                L = d0['lines']
+                for li0, l0 in enumerate(L):
+                    if isinstance(l0, list):   # 문단(문장 목록): 머리말 빼기·'공시 전' 두 번째부터 빼기
+                        ns = []
+                        for t0 in l0:
+                            t1 = re.sub(r'^계산(?:하면|해 보면|해보면)\s*,?\s*', '', t0)
+                            if '공시 전' in t1:
+                                if seen_lim: log.append('문장 손질(g): 공시 전 거듭 뺌 ' + t1[:30]); continue
+                                seen_lim = True
+                            if t1 != t0: log.append('문장 손질(g): ' + t0[:30] + ' → ' + t1[:30])
+                            ns.append(t1)
+                        L[li0] = ns if ns else ''; continue
+                    if not isinstance(l0, str) or l0.startswith('#'): continue
+                    l1 = re.sub(r'(^|- |[.!?] )계산(?:하면|해 보면|해보면)\s*,?\s*', r'\1', l0)
+                    if '공시 전' in l1:
+                        if seen_lim and (l1.startswith('- ') or len(re.findall(r'[.!?](?:\s|$)', l1)) <= 1): l1 = ''
+                        seen_lim = True
+                    m = re.fullmatch(r'- ([가-힣][^.!?]*?) ((?:[\d,.]+(?:원|%|주))|\d{4}-\d\d-\d\d(?:\([^)]*\))?)', l1)
+                    sl = lambda j: isinstance(L[j], str) and L[j].startswith('- ')
+                    alone = (li0 == 0 or not sl(li0 - 1)) and (li0 + 1 >= len(L) or not sl(li0 + 1))
+                    if m and alone and not re.search(r'(요|다|까)$', m[1]):
+                        h = re.sub(r'[^가-힣]', '', m[1])[-1:]; tail = re.sub(r'\)$', '', m[2])[-1:]
+                        jo = '은' if h and (ord(h) - 0xAC00) % 28 else '는'
+                        bat = tail in '원주일월년' or tail in '013678' or (re.match(r'[가-힣]', tail or 'x') and (ord(tail) - 0xAC00) % 28)
+                        l1 = f'- {m[1]}{jo} {m[2]}' + ('이에요.' if bat else '예요.')
+                    if l1 != l0: L[li0] = l1; log.append('문장 손질(g): ' + l0[:30] + ' → ' + l1[:40])
+            _save(pkg, D); D = _doc(pkg)
             for _ in range(6):   # 넣은 뒤 숫자 밀도(㉓와 같은 방법 — 단위 숫자가 모두 다른 곳에 있는 '- ' 줄부터)
                 txt = RC.body_of(pkg)
                 if len(re.findall(UNUM, txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break

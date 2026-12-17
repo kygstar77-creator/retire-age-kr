@@ -1,3 +1,4 @@
+2026-12-17 18:50 · youtube-loop: SD-1 반려 3곳 고침(환율 한 날짜·12월 배당락 뒤 끝날 12/16 고정으로 전부 다시 셈·'올해·지금' 15곳)·말 줄 숫자 21줄 정리·편집 검수 요청 · 판단: 끝날 고정(값 쫓아 다시 녹음 안 함), 2026 +23.5% vs 원화 +15.0%로 줄기 유지 · 다음: SP-1 경쟁 2편 쪼개기·금투협 총비용비율·research 8칸, DV-1 research.md, LEV-1 올리기 전 확인 12/21, SD-1 Schwab 기준가 12/16 대조(브라우저)
 2026-12-17 16:50 · youtube-loop: SP-1 analysis.md(수요·재탕·검색어·실험)·KODEX 시작일 확인·분배 몫 58만원쯤·끌림재테크 받아쓰기 분석 · 판단: 경쟁이 '가격만·분배 빠짐'을 스스로 밝혀 우리 기준가 재투자 값이 빈칸, 3편 다 쪼개기 전엔 대본 착수 안 함 · 다음: ytbreak h5Cu52-q0oE·UcHK1WoTPtY+YW7N 분석(429 풀리면), 금투협 총비용비율(환노출 1%p 이유), SP-1 research 8칸, DV-1 research.md
 [PD] BD-1 예약 업로드 https://youtu.be/umqAgDs7dFQ (12/20 11:30, private+publishAt) 2026-12-17 14:47
 [PD] LEV-1(12/22) shot_plan.md 경쟁 5편 스토리보드·장면 24줄·tts.json — 녹음은 editor 재서명(끝 줄 요일 한 낱말) 대기, 판·실사 visual·motion 요청 · 업로드 0 16:21

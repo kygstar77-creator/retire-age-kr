@@ -149,6 +149,65 @@ class OfficialRM:
         self.add(series[ys[-1]][5], f'{name} 1주당 배당금 해마다 표(DART 값으로 파이어맵 계산)', lines, kind='계산')
         return series
 
+    # 12/17 dry(tf1217-3) checklist '가장 크게 오르거나 내린 변화를 회사가 공시한 이유로 답하는가'(2020→2021 2,994→1,444원)가 아니오 —
+    #   이유는 그 높았던 해 사업보고서 '6. 배당에 관한 사항'에 있다(2020년 사업보고서: '잔여 재원 10.7조원을 특별 배당금 성격으로 2020년 기말 정규 배당에 더해').
+    #   온전한 해(사업보고서)끼리 바뀐 폭이 가장 큰 쌍의 높은 해 보고서에서 '특별·잔여 재원' 문장만 그대로 가져온다. 없으면 아무것도 넣지 않는다(이유를 짓지 않음).
+    def dart_change_reason(self, name):
+        S = getattr(self, 'series', None) or {}
+        num = lambda v: int(str(v).replace(',', ''))
+        ys = sorted(y for y in S if S[y][0] not in (None, '-') and S[y][3] == '사업보고서')
+        pairs = [(abs(num(S[b][0]) / num(S[a][0]) - 1), a, b) for a, b in zip(ys, ys[1:]) if num(S[a][0])]
+        if not pairs: return None
+        ch, a, b = max(pairs)
+        if ch < 0.3: return None
+        hi = a if num(S[a][0]) > num(S[b][0]) else b
+        rc, link = S[hi][4], S[hi][5]
+        try: page = urllib.request.urlopen(urllib.request.Request(link, headers=PCUA), timeout=20).read().decode('utf-8', 'ignore')
+        except Exception: return None
+        for t, r, dcm, ele, off, ln, dtd in re.findall(r"\['text'\]\s*=\s*\"([^\"]+)\";.*?\['rcpNo'\]\s*=\s*\"(\d+)\";.*?\['dcmNo'\]\s*=\s*\"(\d+)\";.*?\['eleId'\]\s*=\s*\"(\d+)\";"
+                                                       r".*?\['offset'\]\s*=\s*\"(\d+)\";.*?\['length'\]\s*=\s*\"(\d+)\";.*?\['dtd'\]\s*=\s*\"([^\"]+)\";", page, re.S):
+            if '배당에 관한 사항' not in t: continue
+            try: v = urllib.request.urlopen(urllib.request.Request(f'https://dart.fss.or.kr/report/viewer.do?rcpNo={r}&dcmNo={dcm}&eleId={ele}&offset={off}&length={ln}&dtd={dtd}',
+                                                                   headers=PCUA), timeout=20).read().decode('utf-8', 'ignore')
+            except Exception: continue
+            hit = [x.strip() for x in re.split(r'(?<=다\.)\s+', _txt(v)) if re.search(r'특별|잔여 ?재원', x) and str(hi) in x and len(x) < 400]
+            if not hit: continue
+            nb = [y for y in (hi - 1, hi + 1) if y in ys]   # 높았던 해 앞뒤(오름·내림 둘 다 같은 사유)
+            chg = ' · '.join(f'{min(y, hi)}년 {num(S[min(y, hi)][0]):,}원 → {max(y, hi)}년 {num(S[max(y, hi)][0]):,}원' for y in nb)
+            self.add(link, f'{name} {hi}년 배당이 앞뒤 해보다 컸던 사유({hi}년 사업보고서 6. 배당에 관한 사항, DART)',
+                     [f'{name} {hi}년 사업보고서(DART 접수번호 {rc}) 6. 배당에 관한 사항 원문 문장 — {chg}'] + hit)
+            return hit
+        return None
+
+    # 12/17 dry(tf1217-3) checklist '50대 독자 맥락에 맞는 활용 정보와 비교'가 시가배당률 두 줄로는 아니오 — 넣은 돈 → 받는 돈(us_dividend와 같은 꼴).
+    #   마지막 사업보고서 1주 배당금 ÷ 최근 종가(Yahoo chart meta, 종목코드는 DART 기업개황) = 배당률, 1,000만 원어치 × 배당률. '세후' 말은 넣지 않는다 — pack이 '세후'가 든 첫 계산 문서를 100주 세금 계산으로 읽는다(12/17 sam9: 그림 02가 연도표로 바뀌어 img_text 걸림).
+    def kr_dividend_10m(self, corp_code, name):
+        sys.path.insert(0, WORK); import apis
+        S = getattr(self, 'series', None) or {}
+        num = lambda v: int(str(v).replace(',', ''))
+        full = sorted(y for y in S if S[y][0] not in (None, '-') and S[y][3] == '사업보고서')
+        if not full: return None
+        try:
+            sc = apis._j(f'https://opendart.fss.or.kr/api/company.json?crtfc_key={apis.key("dart")}&corp_code={corp_code}', t=20).get('stock_code', '').strip()
+            m = None
+            for sfx in ('.KS', '.KQ'):
+                try: m = apis._j(f'https://query1.finance.yahoo.com/v8/finance/chart/{sc}{sfx}?range=5d&interval=1d', t=25)['chart']['result'][0]['meta']; break
+                except Exception: continue
+            px = float(m['regularMarketPrice']); pd = datetime.datetime.fromtimestamp(m['regularMarketTime'] + m.get('gmtoffset', 0), datetime.timezone.utc).strftime('%Y-%m-%d')
+        except Exception as e:
+            print('  종가 못 받음(1,000만 원 계산 뺌):', repr(e)[:120]); return None
+        y1 = full[-1]; d1 = num(S[y1][0]); r = d1 / px; g = 1000 * r
+        lines = [f'{name} 종가 {pd} {px:,.0f}원(Yahoo Finance, 종목코드 {sc})',
+                 f'{name} {y1}년 1주 배당금 {d1:,}원(사업보고서) ÷ 종가 {px:,.0f}원 = 배당률 {r * 100:.2f}%',
+                 f'{name} 1,000만 원어치면 {y1}년 배당 기준 연 {g:.1f}만 원(세전, 파이어맵 계산)']
+        last = max(S)
+        if last > y1 and S[last][0] not in (None, '-'):
+            d2 = num(S[last][0]); g2 = 1000 * d2 / px
+            _d = S[last][6]; _d = f'{int(_d[5:7])}월 {int(_d[8:10])}일' if re.match(r'\d{4}-\d\d-\d\d', _d or '') else _d
+            lines.append(f'{name} 1,000만 원어치면 {last}년 {_d}까지 누적 1주 {d2:,}원 기준 {g2:.1f}만 원(세전, 파이어맵 계산)')
+        self.add(f'https://finance.yahoo.com/quote/{sc}.KS', f'{name} 1,000만 원어치 배당(파이어맵 계산)', lines, kind='계산')
+        return lines
+
     # ── DART 거래소공시 '현금ㆍ현물배당결정'(분기마다 1주당 배당금·배당기준일·지급 예정일) — opendart list.json으로 찾고 dart.fss.or.kr 뷰어 표를 읽는다 ──
     #    (document.xml은 거래소공시(접수번호 8…)에 없어 뷰어 HTML을 읽음, 12/3 확인. 뷰어는 EUC-KR.)
     def dart_decisions(self, corp_code, name, year):

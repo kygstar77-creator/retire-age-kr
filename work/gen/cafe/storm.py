@@ -56,6 +56,9 @@ def official_for(item):
     o = RMmod.OfficialRM(); text = ' '.join(str(item.get(k, '')) for k in ('topic', 'clicked_title', 'query'))
     if item.get('dart'):
         c, n, y = item['dart']; o.dart_dividend(c, n, int(y))
+        for f in (lambda: o.dart_change_reason(n), lambda: o.kr_dividend_10m(c, n)):   # 12/17 변화 사유·1,000만 원 계산(없으면 안 넣음)
+            try: f()
+            except Exception as e: print('  공식 원문 실패(배당 사유·1,000만 원):', repr(e)[:120])
         decs = o.dart_decisions(c, n, datetime.datetime.now(KST).year)   # 올해 분기 배당결정 공시(기준일·지급일·1주당 금액)
         # 12/3 사장님 기준: 3분기 4,601원이 1·2분기(372·374원)의 12배인데 '왜'가 글에 없었다. 배당결정 공시엔 사유가 없어서
         #   그 결의일이 적힌 정기보고서 '배당에 관한 사항' 문장을 사실표로 가져온다(공식 출처만). 직전 분기 대비 배수는 코드가 계산.

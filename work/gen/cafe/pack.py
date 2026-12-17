@@ -1396,14 +1396,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
         tail = lambda l: l[list(SEP.finditer(l))[-1].end():] if SEP.search(l) else ''
         ok = lambda l: isinstance(l, str) and l.startswith(('- ', '· ')) and re.fullmatch(r'[^,.!?]{0,20}?\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)', tail(l)) and not EL.nums(tail(l)) & keep
         cand = [(di, li) for di, d in enumerate(D) if not d['summ'] and not d['lead'] for li, l in enumerate(d['lines']) if ok(l)]
-        if not cand:
-            # 12/17 tf1217-3: 남은 숫자가 다 한 마디 줄(해마다 목록 '- 2018년 1,416원')이라 뺄 칸이 없어 41에서 멈췄다 → 해마다 목록의 가장 오래된 해부터 한 줄씩(최근 5년은 남긴다)
-            yr = re.compile(r"- (\d{4})년 [\d,]+원$")   # 원만: 미국 ETF 해마다 목록(us_yearly)은 checklist 추이 항목용이라 안 뺀다
-            blk = [(di, [li for li, l in enumerate(d['lines']) if isinstance(l, str) and yr.match(l) and not EL.nums(l) & keep])
-                   for di, d in enumerate(D) if not d['summ'] and not d['lead']]
-            blk = [(di, ls) for di, ls in blk if len(ls) > 5]
-            if not blk: break
-            di, ls = blk[0]; old = D[di]['lines'][ls[0]]; D[di]['lines'][ls[0]] = None; _save(pkg, D); log.append(f'숫자 밀도: 해마다 목록 가장 오래된 줄 뺌({old})'); continue
+        if not cand: break   # 12/17 sam10: 해마다 목록 오래된 해를 빼자 checklist '2018~2026 중간 연도 빠짐없이' 아니오 → 해마다 줄은 빼지 않는다
         di, li = max(cand, key=lambda c: (len(SEP.findall(D[c[0]]['lines'][c[1]])), c))
         L, k = D[di]['lines'], len(SEP.findall(D[di]['lines'][li]))   # 같은 꼴 목록 줄이 이어지면(해마다 표) 같은 칸을 함께 뺀다 — 줄마다 칸 수가 들쭉날쭉하지 않게
         same = lambda j: 0 <= j < len(L) and ok(L[j]) and len(SEP.findall(L[j])) == k
@@ -1491,18 +1484,69 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if add:
                     open(fp, 'w', encoding='utf-8').write(t + '\n\n' + add + '\n')
                     log.append(f'배당결정 공시 넣음({tgt}: {len(miss)}건 빠짐)')
-                    # 넣은 뒤 1,000자당 숫자 35 넘으면(⑭는 이 앞에 돈다) 해마다 목록 가장 오래된 해부터 한 줄씩 — 최근 5년은 남긴다
-                    import readcheck as RC
-                    yr = re.compile(r'- (\d{4})년 [\d,]+원$')
-                    for _ in range(10):
-                        txt = RC.body_of(pkg)
-                        if len(re.findall(r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)', txt)) / max(len(re.sub(r'\s', '', txt)), 1) * 1000 <= 35: break
-                        D = _doc(pkg)
-                        blk = [(di, [li for li, l in enumerate(d['lines']) if isinstance(l, str) and yr.match(l)]) for di, d in enumerate(D) if not d['summ'] and not d['lead']]
-                        blk = [(di, ls) for di, ls in blk if len(ls) > 5]
-                        if not blk: break
-                        di, ls = blk[0]; o = D[di]['lines'][ls[0]]; D[di]['lines'][ls[0]] = None; _save(pkg, D); log.append(f'숫자 밀도: 해마다 목록 가장 오래된 줄 뺌({o})')
     except Exception as e: print('   code_fix 배당결정 목록 예외:', repr(e)[:160])
+    # ㉓ 카페(DART): 사실표 '1,000만 원어치 배당'·'배당이 앞뒤 해보다 컸던 사유'(rm, 12/17)가 본문에 없으면 목록 줄로, 제목이 묻는 'N주 세후'를 첫 문장으로.
+    #    12/17 dry(tf1217-3 sam7) 마지막 걸림 둘: checklist '50대 독자 활용 정보·비교'(시가배당률 두 줄뿐) · '가장 큰 변화(2020→2021)를 회사가 밝힌 이유로'.
+    #    제목 '100주 세후 수령액은 얼마일까?'인데 첫 문장은 1주 금액이라 제목의 답(세후 389,245원)이 둘째 줄에 있었다(조율 지시).
+    if medium == 'cafe' and official is not None:
+        try:
+            D = _doc(pkg); flat = lambda l: ' '.join(x for x in l if x) if isinstance(l, list) else (l or '')
+            body = EL.load(pkg)['body']; mids = [i for i, d in enumerate(D) if not d['summ'] and not d['lead']]
+            def _after_block(di, li):
+                L = D[di]['lines']
+                while li + 1 < len(L) and isinstance(L[li + 1], str) and re.match(r'\s*[-·•] ', L[li + 1] or ''): li += 1
+                return li
+            tm = next((x for x in official.docs if ' 1,000만 원어치 배당' in x['title']), None)
+            if tm and mids:
+                ls = '\n'.join(tm['snippets']).split('\n')
+                px = next((re.search(r'종가 (\d{4}-\d\d-\d\d) ([\d,]+원)', l) for l in ls if re.search(r'종가 \d{4}-', l)), None)
+                a = next((re.search(r'1,000만 원어치면 (\d{4}년) 배당 기준 연 ([\d.]+만 원)\(세전', l) for l in ls if '배당 기준 연' in l), None)
+                b = next((re.search(r'1,000만 원어치면 (\d{4}년 \d+월 \d+일까지) 누적 1주 [\d,]+원 기준 ([\d.]+만 원)\(세전', l) for l in ls if '누적 1주' in l), None)
+                if px and a and a[2] not in body:
+                    rows = [f'- {px[1]} 종가 {px[2]}으로 1,000만 원어치를 사면 {a[1]} 배당 기준 연 {a[2]}(세전)이에요.']
+                    if b: rows.append(f'- 같은 돈이면 {b[1]} 누적 배당 기준으로는 {b[2]}(세전)입니다.')
+                    di = next((i for i in mids if re.search(r'수익률|시가배당률|매수', D[i]['lines'][0] if isinstance(D[i]['lines'][0], str) else '')), mids[-1])
+                    D[di]['lines'] += ['', *rows]; _save(pkg, D); log.append(f'1,000만 원어치 배당 줄 둠({D[di]["f"]}): {rows[0][:40]}')
+                    D = _doc(pkg); body = EL.load(pkg)['body']
+            rs = next((x for x in official.docs if '배당이 앞뒤 해보다 컸던 사유' in x['title']), None)
+            if rs and mids:
+                hi = re.search(r'(\d{4})년 배당이', rs['title'])[1]; sn = ' '.join(rs['snippets'])
+                m = re.search(r'잔여 ?재원 ([\d.]+조 ?원)을 특별 배당금 성격으로', sn)
+                if m and not re.search(r'특별 ?배당|잔여 ?재원 ' + re.escape(m[1]), re.sub(r'\n.*한눈에 정리.*', '', body)):
+                    row = f'- 회사는 {hi}년 배당에 잔여 재원 {m[1]}을 특별 배당금 성격으로 더해 지급한다고 밝혔습니다.'
+                    at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if re.search(rf'{hi}년 [\d,]+원', flat(l))), None)
+                    if at:
+                        li = _after_block(*at); D[at[0]]['lines'][li + 1:li + 1] = ['', row]; _save(pkg, D); log.append(f'배당 변화 사유 줄 둠({D[at[0]]["f"]})')
+                        D = _doc(pkg)
+            # 12/17 sam10: understand 독자가 10주 세후를 15.4%로 바로 곱해 38,924원이라 '1원 차이'를 짚었고, checklist '결론을 바꿀 수 있는 한계를 한 문장으로' 아니오
+            #   → 사실표 세금 계산 문서의 '원 단위 처리는 단순 계산(1원 미만 버림)…' 줄이 본문에 없으면 보유 주식 수별 세후 줄 뒤에 그대로
+            tx = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
+            lim = tx and next((l for l in '\n'.join(tx['snippets']).split('\n') if '1원 미만' in l), None)
+            if lim and '1원 미만' not in EL.load(pkg)['body']:
+                hv = re.findall(r'([\d,]+원)', next((l for l in '\n'.join(tx['snippets']).split('\n') if l.startswith('같은 계산으로 보유 주식 수별')), '')) or []
+                at = next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if hv and hv[-1] in flat(l)), None) or \
+                     next(((di, li) for di in mids for li, l in enumerate(D[di]['lines']) if '세후' in flat(l)), None)
+                if at:
+                    row = '- ' + re.sub(r'있음$', '있습니다.', lim.strip())
+                    li = _after_block(*at); D[at[0]]['lines'][li + 1:li + 1] = ['', row]; _save(pkg, D); log.append(f'계산 한계 줄 둠({D[at[0]]["f"]}): {row}')
+                    D = _doc(pkg)
+            tt = EL.load(pkg).get('title', '') or ''
+            tq = re.search(r'(\d[\d,]*)주[^?\n]{0,8}?세후', tt)   # '100주 세후'·'100주 기준 세후'(12/17 sam8 제목)
+            tax = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
+            m = tax and re.search(r'1주 ([\d,]+)원 × ([\d,]+)주 = 세전 [\d,]+원 .*?세후 ([\d,]+)원', ' '.join(tax['snippets']))
+            dq = next((re.search(r'(\d{4})년 (\d)분기', x['title']) for x in reversed(official.docs) if '배당결정' in x['title']), None)
+            if tq and m and dq and tq[1] == m[2] and D and D[0]['lead']:
+                L = D[0]['lines']; first = next(((li, si) for li, l in enumerate(L) if isinstance(l, list) for si, x in enumerate(l) if x and x.strip()), None)
+                lead_s = L[first[0]][first[1]] if first else ''
+                if m[3] + '원' not in lead_s:
+                    new = f'{dq[1]}년 {dq[2]}분기 배당은 1주 {m[1]}원으로, {m[2]}주면 세후 {m[3]}원입니다.'
+                    if first and m[1] + '원' in lead_s and not re.search(r'\d\s*배(?!당)|%', lead_s.replace(m[1] + '원', '')): L[first[0]][first[1]] = new   # 배수·비율 문장이면 바꾸지 않고 앞에 둔다
+                    elif first: L[first[0]].insert(first[1], new)
+                    else: L[0:0] = [[new], '']
+                    for li, l in enumerate(L):   # 첫 문단 목록의 같은 값 줄('- 100주 기준 세후 수령액은 389,245원입니다')은 되풀이라 뺀다
+                        if isinstance(l, str) and l.startswith('- ') and m[3] + '원' in l and EL.nums(l) <= EL.nums(new): L[li] = None
+                    _save(pkg, D); log.append(f'제목의 답을 첫 문장으로: {new}')
+        except Exception as e: print('   code_fix ㉓ 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)
     try:

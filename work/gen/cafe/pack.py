@@ -2002,6 +2002,17 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     if sum(1 for _, y2 in yl if y2 == y) > 1 and k + 1 < len(yl) and yl[k + 1][1] < y:
                         L[li] = ''; ch = True; log.append(f'연도 목록 같은 해 두 번 → 어긋난 줄 뺌: {y}년')
             if ch: _save(pkg, D)
+            # 12/17 sam22: '## 1,000만 원어치면 배당은 얼마일까?' 바로 아래 첫 줄이 '- 2025년 배당성향은 25.10%, 시가배당률은 1.50%였어요.'(연도 목록 2025년 줄과 같은 값)라
+            #   소제목을 짚은 '50대 독자 활용 정보' 아니오 5개 → 연도 목록에 이미 있는 그 해 성향·시가배당률을 따로 말하는 줄은 뺀다(목록이 처음 만들어질 때만 돌던 규칙을 매번)
+            D = _doc(pkg); ch = False
+            yv = {m[1]: (m[2], m[3]) for d in D for l in d['lines'] for m in [re.match(r'\s*- (\d{4})년 [\d,]+원 · 배당성향 ([\d.]+) · 시가배당률 ([\d.]+)', l if isinstance(l, str) else '')] if m}
+            for d in D:
+                if d['summ'] or d['lead']: continue
+                for li, l in enumerate(d['lines']):
+                    if not isinstance(l, str) or not l.startswith('- ') or re.match(r'- \d{4}년 [\d,]+원 · ', l): continue
+                    if any(f'{y}년' in l and f'{a}%' in l and f'{b}%' in l for y, (a, b) in yv.items()):
+                        d['lines'][li] = ''; ch = True; log.append('연도 목록과 같은 성향·시가배당률 줄 뺌: ' + l[:40])
+            if ch: _save(pkg, D)
         except Exception as e: print('   code_fix 이름표 문장 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)

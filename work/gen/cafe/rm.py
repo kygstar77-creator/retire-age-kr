@@ -162,8 +162,16 @@ class OfficialRM:
         if ch < 0.3: return None
         hi = a if num(S[a][0]) > num(S[b][0]) else b
         rc, link = S[hi][4], S[hi][5]
-        try: page = urllib.request.urlopen(urllib.request.Request(link, headers=PCUA), timeout=20).read().decode('utf-8', 'ignore')
-        except Exception: return None
+        # 12/17 sam19: DART가 연결을 끊어(ConnectionResetError 10054) 사유 문서가 빠졌고 고정 질문 '가장 큰 변화의 이유' 아니오 — 지난 사업보고서 원문은 바뀌지 않으므로
+        #   한 번 가져온 문장은 cache/dart_reason_<접수번호>.json에 두고 다음부터 그것을 쓴다(가져온 원문 그대로)
+        cf = os.path.join(CACHE, f'dart_reason_{rc}.json')
+        if os.path.exists(cf):
+            c = json.load(open(cf, encoding='utf-8')); self.add(link, c['title'], c['lines']); return c['lines'][1:]
+        page = None
+        for _ in range(2):
+            try: page = urllib.request.urlopen(urllib.request.Request(link, headers=PCUA), timeout=20).read().decode('utf-8', 'ignore'); break
+            except Exception: time.sleep(3)
+        if not page: return None
         for t, r, dcm, ele, off, ln, dtd in re.findall(r"\['text'\]\s*=\s*\"([^\"]+)\";.*?\['rcpNo'\]\s*=\s*\"(\d+)\";.*?\['dcmNo'\]\s*=\s*\"(\d+)\";.*?\['eleId'\]\s*=\s*\"(\d+)\";"
                                                        r".*?\['offset'\]\s*=\s*\"(\d+)\";.*?\['length'\]\s*=\s*\"(\d+)\";.*?\['dtd'\]\s*=\s*\"([^\"]+)\";", page, re.S):
             if '배당에 관한 사항' not in t: continue
@@ -174,8 +182,11 @@ class OfficialRM:
             if not hit: continue
             nb = [y for y in (hi - 1, hi + 1) if y in ys]   # 높았던 해 앞뒤(오름·내림 둘 다 같은 사유)
             chg = ' · '.join(f'{min(y, hi)}년 {num(S[min(y, hi)][0]):,}원 → {max(y, hi)}년 {num(S[max(y, hi)][0]):,}원' for y in nb)
-            self.add(link, f'{name} {hi}년 배당이 앞뒤 해보다 컸던 사유({hi}년 사업보고서 6. 배당에 관한 사항, DART)',
-                     [f'{name} {hi}년 사업보고서(DART 접수번호 {rc}) 6. 배당에 관한 사항 원문 문장 — {chg}'] + hit)
+            title = f'{name} {hi}년 배당이 앞뒤 해보다 컸던 사유({hi}년 사업보고서 6. 배당에 관한 사항, DART)'
+            lines = [f'{name} {hi}년 사업보고서(DART 접수번호 {rc}) 6. 배당에 관한 사항 원문 문장 — {chg}'] + hit
+            self.add(link, title, lines)
+            try: os.makedirs(CACHE, exist_ok=True); json.dump({'title': title, 'lines': lines}, open(cf, 'w', encoding='utf-8'), ensure_ascii=False)
+            except Exception: pass
             return hit
         return None
 

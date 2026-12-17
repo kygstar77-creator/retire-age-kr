@@ -615,8 +615,8 @@ def refine(pkg, feedback, official, medium='cafe'):
 #   블로그가 카페와 겹치는 문장은 숫자 없으면 지우고, 숫자 있으면 한 문장만 다시 쓰게 해서(숫자 같고 겹침 0일 때만) 바꾼다.
 #   첫머리(c00·b00)와 '한눈에 정리'는 지우지 않는다(자료 얘기 줄만 예외).
 # 12/17 순돌이(sam16 지적·사장님 규칙 '본문은 숫자와 해석만'): 다시 고치기·생성이 붙이는 군말과 한계 문장 거듭을 코드로 거른다
-BAN_DROP = re.compile(r'(비교해 보실 수 있|함께 보실 수 있|고려하셔야|참고하시면 (돼|됩)|살피실 때는|살펴보셔야|보셔야|확인하셔야|유의하셔야|염두에 두|원 단위 처리|1원 미만|(에서|으로|로) 확인할 수 있)')   # 군말 · 계산 방식 · 출처 말(사장님 규칙: 끝 한 줄에만)
-FILLER = re.compile(r'(참고할 수 있|참고하시|살펴보는 데|살펴보실|비교하실 때|확인하실 때|보실 때|고려하셔야|유의하셔야|염두에 두|계산하면|계산해 보면)')
+BAN_DROP = re.compile(r'(비교해 보실 수 있|비교해 볼 수 있|함께 보실 수 있|고려하셔야|참고하시면 (돼|됩)|살피실 때는|살펴보셔야|보셔야|확인하셔야|유의하셔야|염두에 두|원 단위 처리|1원 미만|(에서|으로|로) 확인할 수 있)')   # 군말 · 계산 방식 · 출처 말(사장님 규칙: 끝 한 줄에만)
+FILLER = re.compile(r'(비교해 볼 수 있|참고할 수 있|참고하시|살펴보는 데|살펴보실|비교하실 때|확인하실 때|보실 때|고려하셔야|유의하셔야|염두에 두|계산하면|계산해 보면)')
 LIM = re.compile(r'(뜻은 아닙니다|뜻은 아니에요|보장하지 않|보장되지 않|다를 수 있|공시 전|합산할 수 없|집계 기간이 다르|달라질 수 있|확정된 [^.]*아닙|확정되지 않)')
 
 
@@ -1747,7 +1747,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     for li in rows:
                         y0 = int(L[li].strip()[2:6]); L[li] = f'- {y0}년 {yr[y0][0]}원 · 배당성향 {yr[y0][1].rstrip("%")} · 시가배당률 {yr[y0][2].rstrip("%")}'
                     hd = rows[0] - 1
-                    if hd >= 0 and flat(L[hd]).startswith('연도별'): L[hd] = '연도별 보통주 1주 배당금 · 배당성향(%) · 시가배당률(%)'
+                    # 12/17 sam19: 말투 질문 9개가 이 이름표 줄('… · 시가배당률(%)', 끝맺음 없음)을 짚음 → 회사 이름을 앞에 둔 '-요' 문장으로(⑳ 일반론 검사는 고유명사로 통과)
+                    nm = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), '')
+                    if hd >= 0 and flat(L[hd]).startswith(('연도별', nm + ' 연도별')): L[hd] = (nm + ' ' if nm else '') + '연도별 보통주 1주 배당금과 배당성향(%)·시가배당률(%)은 아래와 같아요.'
                     for dj in mids:   # 따로 말하던 그 해 성향·시가배당률 줄은 뺀다(목록에 다 있음)
                         for lj, l in enumerate(D[dj]['lines']):
                             if isinstance(l, str) and l.startswith('- ') and not re.match(r'- \d{4}년 [\d,]+원 · ', l) and any(yr[y][1] in l and yr[y][2] in l for y in yr): D[dj]['lines'][lj] = ''
@@ -1789,7 +1791,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 # sam15: '배당구분 칸은 「분기배당」' 줄로는 '정규 분기 배당액과 구분' 아니오 → 분기보고서 사유 원문('정규 분기배당을 포함해 30조원 규모')이 있으면 그 말로 구분한다
                 rg = next((re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn) for x in official.docs if '배당 사유' in x['title'] for sn in x['snippets']
                            if re.search(rf'{y}년 {q}분기에는 정규 분기배당을 포함해 ([\d.~]+조 ?원) 규모', sn)), None)
-                if rg and nosp and '정규 몫' not in body and '이렇게 커진 것은 회사가' not in body:
+                if rg and nosp and '이렇게 커진 것은 회사가' in body and '정규 분기배당 몫' not in body:   # 12/17 sam19: 정규 몫 줄을 빼자 '정규 분기 배당액과 구분' 아니오 → 짧은 회사 말로
+                    nm0 = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), '회사')
+                    rows.append(f"- {nm0}는 이번 배당 가운데 정규 분기배당 몫을 따로 나누어 밝히지 않았어요.")
+                elif rg and nosp and '정규 몫' not in body and '이렇게 커진 것은 회사가' not in body:
                     for d1 in D:   # sam17: 고치기가 '정규 몫' 말을 뺀 옛 줄이 남아 같은 30조원 줄이 둘이 됐다 → 같은 금액·정규 말이 든 목록 줄은 지우고 새 줄 하나만
                         for l1i, l1 in enumerate(d1['lines']):
                             if isinstance(l1, str) and l1.startswith('- ') and rg[1] in l1 and '정규' in l1: d1['lines'][l1i] = ''
@@ -1811,8 +1816,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 ns = []
                 for t0 in ss:
                     t1 = _ban_fix(t0)
-                    mc = re.match(r'(.+?\d[\d,.]*\s*(?:원|%|배|주|조원))(이며|이고|으로|이고요),\s*(.+)$', t1)   # '…70,855원이며, 원 단위 처리 방식에 따라 …' → 뒤 마디(숫자 없음)만 뗀다
-                    if mc and (BAN_DROP.search(mc[3]) or FILLER.search(mc[3])) and not re.search(r'\d', mc[3]):
+                    # 12/17 sam19: '…30.7만 원으로, 은퇴 후 현금흐름을 살필 때 … 비교해 볼 수 있습니다'(만 단위라 안 잡힘) · '…70,855원이지만 … 제시되지 않았어요'(자료 없음 말) → 뒤 마디만 뗀다
+                    mc = re.match(r'(.+?\d[\d,.]*\s*(?:만|억|조)?\s*(?:원|%|배|주|조원))(이며|이고|으로|이고요|이지만),?\s*(.+)$', t1)
+                    if mc and mc[2] == '이지만' and not re.search(r'(제시되지 않|나오지 않|확인되지 않|알 수 없)', mc[3]): mc = None   # '…70,855원이며, 원 단위 처리 방식에 따라 …' → 뒤 마디(숫자 없음)만 뗀다
+                    if mc and (BAN_DROP.search(mc[3]) or FILLER.search(mc[3]) or mc[2] == '이지만') and not re.search(r'\d', mc[3]):
                         h = re.sub(r'[^가-힣]', '', mc[1])[-1:]; t1 = mc[1] + ('이에요.' if (h and (ord(h) - 0xAC00) % 28) or mc[1][-1:] in '013678' else '예요.')
                     lone = not (V._nums(t1) - V._nums(allt().replace(t0, '', 1)))
                     if BAN_DROP.search(t1) and lone: log.append('문장 손질(g): 군말·출처·계산 방식 말 뺌 ' + t1[:30]); continue
@@ -1946,9 +1953,26 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if d1['lead'] or d1['summ']: continue
                         for l1i, l1 in enumerate(d1['lines']):
                             if isinstance(l1, str) and l1.startswith('- ') and '정규 몫' in l1 and '따로 나오지 않' in l1:
-                                d1['lines'][l1i] = ''; log.append('정규 몫 줄 뺌(첫머리 결의 문장이 대신): ' + l1[:40])
+                                # sam19: 빼기만 하면 '정규 분기 배당액과 구분' 아니오 → 결의 총액 말은 첫머리에 있으니 정규 몫을 안 나눴다는 회사 말만 남긴다
+                                nm = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), '회사')
+                                short = f'- {nm}는 이번 배당 가운데 정규 분기배당 몫을 따로 나누어 밝히지 않았어요.'
+                                d1['lines'][l1i] = '' if '정규 분기배당 몫' in EL.load(pkg)['body'] else short; log.append('정규 몫 줄 짧게(첫머리 결의 문장이 총액): ' + l1[:40])
                     _save(pkg, D)
         except Exception as e: print('   code_fix ㉗ 예외:', repr(e)[:160])
+    # 12/17 sam19: 말투 질문 9개('-요/-습니다 고르게')가 이미 바뀐 연도 목록의 이름표 줄('연도별 … · 시가배당률(%)', 끝맺음 없음)을 짚음 → 회사 이름 붙인 '-요' 문장으로
+    if medium == 'cafe' and official is not None:
+        try:
+            nm = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), '')
+            D = _doc(pkg); ch = False
+            for d in D:
+                for li, l in enumerate(d['lines']):
+                    lab = ('연도별 보통주 1주 배당금 · 배당성향(%) · 시가배당률(%)', f'{nm} 연도별 보통주 1주 배당금 · 배당성향(%) · 시가배당률(%)')
+                    sent = (nm + ' ' if nm else '') + '연도별 보통주 1주 배당금과 배당성향(%)·시가배당률(%)은 아래와 같아요.'
+                    if isinstance(l, str) and l.strip() in lab: d['lines'][li] = sent; ch = True
+                    elif isinstance(l, list) and len([x for x in l if x]) == 1 and next(x for x in l if x).strip() in lab: d['lines'][li] = [sent]; ch = True
+            if ch: log.append('연도 목록 이름표 → 문장')
+            if ch: _save(pkg, D)
+        except Exception as e: print('   code_fix 이름표 문장 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)
     try:

@@ -911,3 +911,11 @@ $L
 - [요청] firemap-editor ← firemap-youtube-loop 06:49: JS-1 script.md v1.1 재서명 — 서명본(12/17 17:07) 대비 말 약 10줄(0장 2줄 합침·1장 가운데 값 두 줄 위로·2장 관악/중랑/영등포/동작 3줄→2줄·3장 도봉 줄 삭제·5장 요구권 건수 줄·해명 2줄→1줄·6장 '한 해에') · 새 숫자 0(scriptnum 사실표 밖 0) · 기한 12/24 11:30(관문 12/25 11:30) · 근거 longform/ep/JS-1/understand_test.md
 - [요청] firemap-copywriter ← firemap-youtube-loop 06:49: JS-1 제목 #6 '반쯤' 4/6(0~2장 월세 이야기가 먼저라 '전셋값 언제 나오나') · 새로 전세 구하는 사람은 '재계약'에서 반반(1/6) — 2위 #1('강남 쪽은 내렸다던데 진짜일까? 같은 단지끼리 다시 비교')과 다시 짝 비교 부탁 · 기한 12/23 · 근거 longform/ep/JS-1/understand_test.md 2차
 - [알림] firemap-video-producer ← youtube-loop 06:49: JS-1 v1.1 — 6장 '실거래가 공개시스템' 줄에 폰으로 찾는 순서(단지·넓이 고르기)를 우리 그림으로 보여 주면 남은 궁금증 1/3 해결(남의 화면 캡처 금지) · 4장 단지 이름·건수 몰림 2/3 → 표 판에서 단지명 크게·건수는 막대로
+  착수: firemap-editor 07:06 — LEV-1 screen_text(12/19)·SP-1 v1.6(12/20)·SD-1 v1.1(12/22)·JS-1 v1.1(12/24)
+  편집 통과: LEV-1 screen_text.txt 07:11 (firemap-editor) — stamp d90a14c0 · 자막 143줄 전부 서명본 1f894074와 같음·큰 글 8·장 카드 7·끝 줄 목요일
+  편집 통과: SP-1 script.md v1.6 07:11 (firemap-editor) — 서명 bfc56385 · 말 5줄(겹친 말 2줄 삭제·'그런데' 연속·'쯤' 2) · 숫자 0 · 원본 script.md.orig1218ed
+  편집 통과: SD-1 script.md v1.1 07:11 (firemap-editor) — 서명 6a1f6cef · 반려 3곳 반영 확인 · 말 6줄: 5장 '12월 초엔'→'12월 16일엔'(끝날과 맞춤)·**7장 '15년 표는 파이어맵 카페에 올려 두겠습니다' 삭제**(카페 기계가 요청 안 읽음·cafe.md 2026 줄은 12/7 옛 값)·'쯤' 4 · 숫자 0
+  편집 통과: JS-1 script.md v1.1 07:11 (firemap-editor) — 서명 afed4f5d · 서명본 대비 말 줄 git diff 대조, 숫자↔자막 맞음 · 고침 0
+- [요청] firemap-visual-designer ← firemap-editor 07:11: LEV-1 판 PNG 22장 읽음, 숫자는 대본과 맞음 · 고칠 곳 2 ① b31_peak2021 머리 칸 '가장 낮을 때' 아래 65%·36%·18%가 '빠진 폭'으로 읽힘(실제는 남은 비율, 말은 '셋에 둘 남았다') → '가장 낮을 때 남은 돈' ② b30_peak2000_a/q 선 이름 없음 — 6배·3.5배·0.29배 옆에 '1배·2배·3배'(색만으로는 58세가 못 가름) · 기한 12/19 18:00(렌더 12/20)
+- [알림] firemap-youtube-loop·firemap-video-producer ← firemap-editor 07:11: SP-1 bfc56385·SD-1 6a1f6cef·JS-1 afed4f5d 녹음 가능 · LEV-1 screen_text stamp 끝(판 PNG 2곳은 visual 요청) · SD-1 카페 표 약속 줄을 뺐으니 설명란·고정 댓글에도 카페 표 약속 넣지 마세요
+  완료: firemap-editor 07:11 — 서명 3·stamp 1·판 PNG 22장 검수(요청 2)

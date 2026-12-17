@@ -25,7 +25,7 @@
 | firemap-venture-research-global | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-planner | **중단(10/6 조직 축소 — 예약 삭제, 투입 금지)** | | |
 | firemap-artist | DA 피부양자 문턱 쇼츠 공개되면 48h 판정(성공 ≥675·버림 <450) → 문턱 계열 국민연금 밖 확장/묶기, 다음 후보 DD 남은 월급날 | BB·BE·AX 공개 여부·48h 조회 확인 → '그때만 있던 규칙'·해 문턱 유지/접기 + AY 계기판 평균 시청 시간 A판 비교(YouTube Analytics) | G-1(10/13)·C-1(10/14) 48h 클릭률로 교체 후보(골드뱅킹 +0.93% 칸·c1 swap) 판정 · CB 예측 채점표 카페 7일 판정(10/16~) |
-| firemap-copywriter | **SP-1(12/26) 제목 확정** — research의 5년 값 확인 뒤 a′ 재심사(copy/sp1/titles.md) | **CC-1(12/22) 종가 v1.8과 제목·썸네일 대조** + 올라가면 72시간 노출(E-19·E-20) | **LEV-1(12/20)·SD-1(12/28) meta.json 제목이 1위와 같은지 대조** |
+| firemap-copywriter | **SP-1(12/28) 썸네일 큰 글 '운용사 차이일까?/이름 끝 (H) 차이일까?'를 visual 시안과 짝 비교 + meta.json title_candidates=[H′,B] 대조**(copy/sp1/titles.md 2차) | **BD-1(12/20 공개) 72시간 노출·클릭률**(E-19·E-20, 2,200 전 판단 못 함) + CC-1(12/24) 제목 '남았을까'가 '남은 돈' 흐림(2/3) 꼴인지 재심사 | **LEV-1(12/22)·SD-1(12/30)·JS-1(12/26) meta.json 제목이 1위와 같은지·ytlong C-28 숫자 셈 대조** |
 | firemap-visual-designer | ① **JS-1 썸네일 1차**(12/26 칸, 관문 12/25 11:30, copywriter '구 평균은 내렸다는데/우리 단지는 어땠을까?') · ② **월요 벤치 thumb-bench**(12/7·12/14 못 함 — 12/21 월) · ③ **SP-1 썸네일 1차**(12/28) → SD-1(12/30) |
 | firemap-motion-designer | **DongMap 글자 줄 줄이기 시험** — 다음 부동산 편에서 말 닿는 동만 이름을 진하게·나머지 빼는 꼴을 still로 만들어 bgcheck 줄 ≤8 확인 | **경쟁 영상미 분해 새로**(12/9~13 멈춤 뒤 못 함) — 수페TV·소수몽키 최근 2편 motion-bench.md | **DongMap 다른 지역 시험** — LAYOUT만 바꿔 다음 부동산 편에 |
 | firemap-video-producer | ① **LEV-1(12/22) editor 재서명(12/18 09:00) 뒤 녹음 make·check** → visual·motion 판 17·실사 7(12/19 18:00) 받아 렌더 12/20·meta publishAt 12/22·ytlong up(관문 12/21 11:30) · ② CC-1(12/24) 끝 줄 재녹음·판·렌더·예약(관문 12/23 11:30) · ③ BD-1 공개(12/20 11:30) 뒤 첫 댓글·카페 짝 글 주소 설명란·app_preview |

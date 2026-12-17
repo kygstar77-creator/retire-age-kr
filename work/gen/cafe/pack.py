@@ -973,7 +973,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
         lead_ss = [s for l in D[0]['lines'] if isinstance(l, list) for s in l if s]
         protect.update(s.strip() for s in lead_ss if calc_ok([s]) or cause_ok([s]))
         why_ok = lambda x: calc_ok([x]) if ratio in V._nums(x) else (cause_ok([x]) and '보고서' in x)   # ⑤가 다시 쓸 때도 이 꼴을 지킨다(12/3 블로그 v26: '정규'→'정례', '밝혔다'→'전했다'로 바뀌어 '왜' 문항 아니오)
-        if not (calc_ok(lead_ss) and cause_ok(lead_ss)):
+        # 12/17 ㉗이 공식 결의 문장으로 둔 '이렇게 커진 것은 회사가 … 결의했기 때문이에요'가 있으면 이 단계는 다시 넣지 않는다(두 번 들어갔다)
+        if not (calc_ok(lead_ss) and cause_ok(lead_ss)) and not any(x.startswith('이렇게 커진 것은 회사가') for x in lead_ss):
             m = re.search(r'\((\S*보고서)', why[-1]['title']); rep = why[-1]['title'].split()[0] + ' ' + (m.group(1) if m else '정기보고서')   # 날짜는 빼고 이름만(숫자 줄임)
             src = [jl.replace('(파이어맵 계산)', '')] + wl
             ok_n = V._nums('\n'.join(src) + ' ' + lead + ' ' + rep)
@@ -1053,6 +1054,36 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             for i in xs[1:] + xs[:1]:
                 if left > 1 and U[i][4].strip() not in protect and _drop_unit(D, U[i], keep_nums=True): left -= 1; log.append('같은 주장 되풀이 지움: ' + U[i][4][:50])
     _orphan_labels(D, EL); _save(pkg, D)
+    # ⑲b 12/17 sam18 [코드 claim_repeat] '4,601원·389,245원'이 첫머리·100주 절 목록 줄에 두 번(목록 줄은 460,100원을 잃어 ⑲가 못 지움).
+    #     순돌이 지시 '첫머리에서 한 번만 쓰고 뒤에서는 지시어로 받는다' → 뒤 단위에서 앞과 겹친 값만 빼고 '이 배당'·'이 금액'으로 받게 다시 쓴다.
+    #     받는 조건(코드): 겹친 값은 사라지고 나머지 숫자는 그대로, 새 숫자 없음, 한 문장, 군말 없음, 앞 단위와 같은 주장이 아님
+    if medium == 'cafe':
+      try:
+        D = _doc(pkg); U = list(_units(D, EL)); VAL = r'\d[\d,.]*\s*(?:원|%|배)'
+        for g in EL.claim_groups([(u[3], u[4]) for u in U]):
+            bs = [i for i in g if not U[i][3]]
+            if len(bs) < 2: continue
+            first = U[bs[0]][4]; fv = set(re.findall(VAL, first))
+            for i in bs[1:]:
+                u = U[i]; t = u[4]; rv = [v for v in re.findall(VAL, t) if v in fv]
+                if not rv or t in protect: continue
+                keep = V._nums(t) - set().union(*[V._nums(v) for v in rv]); new = None
+                for _ in range(3):
+                    c = llm('아래 문장은 앞 문단에 이미 나온 값(' + ', '.join(rv) + ')을 되풀이합니다. 그 값과 그 값을 말하는 마디는 빼고, '
+                            '남는 내용을 "이 배당을 …"·"이 금액에서 …"처럼 앞을 가리키는 말로 시작하는 자연스러운 한 문장으로 다시 쓰세요. '
+                            '값 자리에 "이 배당"을 끼워 넣지 말고(나쁜 예: "주당 배당금은 이 배당이고") 뺀 값을 다른 말로 다시 풀지도 마세요(나쁜 예: "세후 금액은 이 금액에서 세금이 빠진 금액"). 가리키는 말은 한 번만. 예: "이 배당을 N주 받으면 세전 금액은 M원이에요." '
+                            '나머지 숫자와 뜻은 그대로, 새 사실·새 숫자 금지, 말끝(-요/-습니다)은 원래대로. 다시 쓴 문장만 내놓으세요.\n\n문장: ' + t, 'deixis') or ''
+                    c = c.strip().strip('"「」').lstrip('-·• ').strip()
+                    if (c and not any(v in c for v in rv) and V._nums(c) <= V._nums(t) and keep <= V._nums(c) and ';' not in c and not FILLER.search(c)
+                            and len([x for x in SENT.split(c) if x.strip()]) == 1 and not EL.same_claim(c, first)
+                            and not re.search(r'(은|는|이|가)\s*이 (배당|금액)(이고|이에요|입니다|이며|,|\s*$)', c) and not BAN_DROP.search(c)
+                            and len(re.findall(r'이 (?:배당|금액)', c)) <= 1): new = c; break
+                if not new: continue
+                di, li, si = u[0], u[1], u[2]; L = D[di]['lines']
+                if si is None: L[li] = re.match(r'\s*(?:[-·•]\s*)?', L[li])[0] + new
+                else: L[li][si] = new
+                _save(pkg, D); log.append(f'같은 값 지시어로 받음({D[di]["f"]}): {t[:30]} → {new[:40]}')
+      except Exception as e: print('   code_fix ⑲b 예외:', repr(e)[:160])
     # ⑳ 일반론: 사실표(facts.txt) 값도 이 글의 고유명사도 없는 문장(elements.generic 기준 그대로) → 지운다. 이름표 줄만 남으면 그것도.
     facts = EL.facts_of_pkg(pkg)
     if facts:
@@ -1790,6 +1821,91 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 if not rep: break
                 log.append('숫자 밀도: 다른 곳에 다 있는 값만 말한 줄 뺌: ' + D[rep[0]]['lines'][rep[1]][:50]); D[rep[0]]['lines'][rep[1]] = ''; _save(pkg, D); D = _doc(pkg)
         except Exception as e: print('   code_fix ㉕ 예외:', repr(e)[:160])
+    # ㉖ 12/17 sam18: checklist 말투 질문 9개('각 절에서 -요와 -습니다를 고르게 섞는가')가 '한눈에 정리' 한 줄(…389,245원입니다.)을 짚었다 — LLM에 맡기지 않고 코드로.
+    #    ① 한눈에 정리가 문장 하나뿐이면 첫머리 문장 가운데 요약에 없는 숫자 문장 하나를 다른 말끝으로 더한다(요약 1회는 claim_repeat 허용 — 더한 뒤 걸리면 되돌림)
+    #    ② 절마다 '-요'·'-니다' 문장(문단 문장 + 마침표로 끝나는 목록 줄)을 세어 한쪽이 둘 이상 많거나 한쪽이 없으면 많은 쪽을 하나 건너 하나 바꾼다(_yo/_hap 표, 숫자·낱말 그대로)
+    #    ③ 구어 아닌 말(data/not_spoken.json, legacy.cafecheck와 같은 검사): 그 문장 숫자가 글 다른 곳에 다 있으면 문장을 빼고, 아니면 한 문장만 다시 쓰게 해 같은 숫자·금지 말 없음일 때만 받는다
+    if medium == 'cafe':
+        try:
+            D = _doc(pkg); YE, HE = re.compile(r'요[.!]?$'), re.compile(r'니다[.!]?$')
+            def sunits(d):
+                out = []
+                for li, l in enumerate(d['lines']):
+                    if isinstance(l, list): out += [(li, si, x) for si, x in enumerate(l) if x and re.search(r'[.!?]$', x.strip())]
+                    elif isinstance(l, str) and l.startswith('- ') and re.search(r'[.!?]$', l.strip()) and not EL.is_meta_line(l): out.append((li, None, l[2:]))
+                return out
+            def put(d, li, si, x):
+                if si is None: d['lines'][li] = '- ' + x
+                else: d['lines'][li][si] = x
+            sm = next((d for d in D if d['summ']), None); ld = next((d for d in D if d['lead']), None)
+            if sm and ld and len(sunits(sm)) == 1:
+                before = len(EL.claim_repeat(EL.load(pkg))); su = sunits(sm)[0][2]
+                for li, si, x in sunits(ld):
+                    if not re.search(r'\d', x) or V._nums(x) & V._nums(su) or BACKREF.match(x.strip()) or x.strip().startswith(('다만', '하지만')): continue
+                    x2 = (_hap(x) if YE.search(su.strip()) else _yo(x)) or x
+                    if YE.search(x2.strip()) == YE.search(su.strip()): continue
+                    at = max(i for i, l in enumerate(sm['lines']) if isinstance(l, str) and l.startswith('- '))
+                    sm['lines'][at + 1:at + 1] = ['- ' + x2]; _save(pkg, D)
+                    if len(EL.claim_repeat(EL.load(pkg))) > before: del sm['lines'][at + 1]; _save(pkg, D); continue
+                    log.append('말투 섞기(한눈에 정리 둘째 줄): ' + x2[:40]); break
+                D = _doc(pkg)
+            for d in D:
+                for _ in range(8):
+                    us = sunits(d); ys = [u for u in us if YE.search(u[2].strip())]; hs = [u for u in us if HE.search(u[2].strip())]
+                    if len(ys) + len(hs) < 2 or (abs(len(ys) - len(hs)) <= 1 and ys and hs): break
+                    many, fn = (hs, _yo) if len(hs) > len(ys) else (ys, _hap)
+                    done = False
+                    for li, si, x in many[1::2] + many[0::2]:
+                        c = fn(x)
+                        if c and V._nums(c) == V._nums(x): put(d, li, si, c); log.append(f'말투 고르게({d["f"]}): {x[-10:]} → {c[-8:]}'); done = True; break
+                    if not done: break
+            _save(pkg, D)
+            import aitell
+            for f in sorted(glob.glob(os.path.join(pkg, 'c[0-9]*.txt'))):
+                lines = open(f, encoding='utf-8').read().split('\n'); hits, _w = aitell.spoken_check(lines); ch = False
+                for w, i, l, to in hits:
+                    l0 = lines[i - 1]
+                    if EL.is_meta_line(l0) or l0.lstrip().startswith('#'): continue
+                    pre = re.match(r'\s*(?:[-·•]\s*)?', l0)[0]; ss = [x for x in SENT.split(l0[len(pre):].strip()) if x.strip()]
+                    rx = re.compile(json.load(open(aitell.NS_FILE, encoding='utf-8'))['ban'][w]['rx'])
+                    allt = '\n'.join(open(os.path.join(pkg, g), encoding='utf-8').read() for g in os.listdir(pkg) if re.match(r'[bc]\d\d\.txt$', g))
+                    for k, x in enumerate(ss):
+                        if not rx.search(x): continue
+                        if not (V._nums(x) - V._nums(allt.replace(x, '', 1))): ss[k] = ''; log.append(f'구어 아닌 말 "{w}" 문장 뺌: {x[:30]}'); continue
+                        for _ in range(3):
+                            c = (llm(f'아래 문장에서 "{w}"를 사람들이 말할 때 쓰는 말로 바꿔 한 문장으로 다시 쓰세요(예: {to}). '
+                                     '"~해 보실 수 있습니다"·"점검하실 때는"·"~와 비교됩니다"처럼 권하거나 꾸미는 마디는 빼고 숫자가 말하는 사실 한 가지만 남기세요. 숫자·뜻은 그대로, 새 사실 금지. 다시 쓴 문장만.\n\n문장: ' + x, 'spoken') or '').strip().strip('"').lstrip('-·• ').strip()
+                            if c and not rx.search(c) and V._nums(c) == V._nums(x) and len([y for y in SENT.split(c) if y.strip()]) == 1 and not FILLER.search(c) and not BAN_DROP.search(c) and not re.search(r'비교(됩니다|돼요|되며)|같이 놓고|나란히', c): ss[k] = c; log.append(f'구어 아닌 말 "{w}" 바꿈: {c[:30]}'); break
+                    t = ' '.join(x for x in ss if x); lines[i - 1] = (pre + t) if t else ''; ch = True
+                if ch: open(f, 'w', encoding='utf-8').write('\n'.join(lines))
+            # ③이 값을 빼며 남긴 'YYYY년 N분기 이 배당금'(sam18 c02) — 때를 밝힌 뒤의 '이'는 가리킬 것이 없다
+            for f in sorted(glob.glob(os.path.join(pkg, 'c[0-9]*.txt'))):
+                t0 = open(f, encoding='utf-8').read(); t1 = re.sub(r'(\d{4}년 \d분기) 이 (배당금?|금액)', r'\1 \2', t0)
+                if t1 != t0: open(f, 'w', encoding='utf-8').write(t1); log.append('때 뒤 지시어 뗌: ' + os.path.basename(f))
+        except Exception as e: print('   code_fix ㉖ 예외:', repr(e)[:160])
+    # ㉗ 12/17 sam18 checklist 고정 질문 '가장 큰 변화의 이유'(사장님 12/3) 아니오 — 첫머리에 '직전 분기의 약 12.3배'는 있는데 왜인지가 '…에 따라 … 결의했다고 밝혔어요'로 흐렸다.
+    #    공식 문서(분기보고서 '배당 사유' 원문)의 결의 문장 '<N분기>에는 <내용>을 시행하기로 <날짜> 이사회에서 결의'가 있을 때만, 첫머리 'N배' 문장 바로 뒤를
+    #    '이렇게 커진 것은 회사가 <N분기>에 <내용>을 하기로 <날짜> 이사회에서 결의했기 때문이에요.'로 둔다(결의 금액 = 그 분기 배당금총액이라 지은 인과 아님).
+    #    첫머리의 다른 결의 문장은 이 문장으로 갈음한다. 원문 문장이 없으면 아무것도 안 한다(지어내지 않음).
+    if medium == 'cafe' and official is not None:
+        try:
+            m = next((mm for d in official.docs if '배당 사유' in d.get('title', '') for mm in [re.search(
+                r'(\d{4}년 \d분기)에는 ([^.]{4,60}?)(?:을|를) 시행하기로 (\d{4}년 \d{1,2}월 \d{1,2}일) 이사회에서 결의', ' '.join(d.get('snippets', [])))] if mm), None)
+            D = _doc(pkg); ld = next((d for d in D if d['lead']), None)
+            if m and ld:
+                why = f'이렇게 커진 것은 회사가 {m[1]}에 {m[2]}을 하기로 {m[3]} 이사회에서 결의했기 때문이에요.'
+                at = None
+                for li, l in enumerate(ld['lines']):
+                    if isinstance(l, list):
+                        for si, x in enumerate(l):
+                            if x and re.search(r'\d[\d.]*\s*배(예요|입니다|로|이에요|가)', x) and at is None: at = (li, si)
+                if at and why not in RC.body_of(pkg):
+                    L = ld['lines'][at[0]]
+                    for si in range(len(L)):
+                        if L[si] and si != at[1] and '결의' in L[si] and V._nums(L[si]) <= V._nums(why) | V._nums(L[at[1]]) | {'90', '110'}:
+                            log.append('첫머리 결의 문장 갈음: ' + L[si][:40]); L[si] = None
+                    L.insert(at[1] + 1, why); _save(pkg, D); log.append('가장 큰 변화의 이유(공식 결의 문장): ' + why[:50])
+        except Exception as e: print('   code_fix ㉗ 예외:', repr(e)[:160])
     # 12/17 dry(tf1217-1): 사실표 밖 절(총수익률·보유 종목)이 일반론 지움으로 다 빠져 '## …' 소제목만 남은 절이 셋 — 빈 소제목은 글 흠이다.
     #   소제목만 남은 조각은 order.txt에서 빼고 파일을 지운다(첫 문단·한눈에 정리는 그대로)
     try:

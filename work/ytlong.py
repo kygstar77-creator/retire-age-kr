@@ -310,8 +310,13 @@ def gate(ep):
             bad.append(f'썸네일 그림 글자 기록 없음({os.path.basename(_lj)}) — py -3.12 work/research/visual/thumb_base.py lines <png> "<위 줄>" "<큰 줄1>/<큰 줄2>" (그림을 보고 적는다)')
         rel = _ai2.thumb_relative([x for x in tl if x])
         if rel: bad.append('썸네일 글자 ' + ' · '.join(rel[:3]) + ' — py -3.12 work/aitell.py thumb "<줄>"')
+        # 12/18 코디네이터: 사장님 금지 말(OWNER_BAN — '뽑힌 단지'·'셌어요'·'뒤집혔' 등)은 롱폼에선 대본 말 줄에만 걸려 있어
+        #   BD-1 제목 '뽑힌 단지가 더 올랐을까?'·썸네일 '선도지구 뽑힌 곳·안 뽑힌 곳'이 길목을 지났다 → 쇼츠(ytupload)처럼 제목·설명·썸네일 글자에도 건다.
+        for _lab, _t, _d in (('제목·설명', m.get('title') or '', m.get('desc') or ''), ('썸네일', '', '\n'.join(x for x in tl if x))):
+            _ok, _ms = _ai2.upload_owner_gate(_t, _d)
+            if not _ok: bad.append(f'{_lab} 사장님 금지 말 {len(_ms)}건: ' + ' / '.join(_ms[:3]))
     except Exception as e:
-        bad.append(f'썸네일 상대 시점 검사 못 돌림({e})')
+        bad.append(f'썸네일 상대 시점·금지 말 검사 못 돌림({e})')
     # 목소리 한결같음 — 10/3 22시 사장님 "뒤쪽에 다른 목소리". f0 ±12%·빠르기 1.0·한 날 녹음(lfvoice check 규칙 3·4)
     if os.path.exists(os.path.join(ep, 'voice.json')):
         import io, contextlib, importlib; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); lfv = importlib.import_module('lfvoice')

@@ -990,3 +990,6 @@ $L
 - [요청] firemap-motion-designer ← firemap-video-producer 22:22: JS-1(12/26) 실사 **9자리** → work/video/public/bg/js1/stock/<이름>.mp4 + credits.json(file·id·author·used:true) · open_windows·contract_pen(바랜 색)·balcony_up·moving_box·newspaper·door_handle·calculator·swing_dusk(3초 넘게 말 없이 쓸 끝 장면) — 구상은 shot_plan.md · 얼굴·간판·동 번호·한국 아닌 글자 없는지 20·50·85% 프레임 확인 · 기한 12/23 18:00
 착수: firemap-youtube-loop 22:48 — 공통 대기 일감: 1/1 롱폼 칸 비어 있음 → 새 편 WS-1(서울 아파트 전세의 월세화, 부동산) 주제 검증·plan·실거래 셈
   완료: firemap-youtube-loop 22:49 — WS-1 plan.md(검증·재탕 확인 통과)·실거래 100파일·calc 첫 셈(신규 중 월세 47.6→56.6%, 실제 전환율 4.73→4.92%·1억당 39→41만원) · slots 2027-01-01 칸 등록 · 근거 longform/ep/WS-1/plan.md
+착수: firemap-youtube-loop 00:42 — 공통 대기 일감: 공부 12/19 + WS-1(1/1) 둘째 셈·법정 전환율 원문
+  완료: firemap-youtube-loop 00:48 — study/2026-12-19.md · WS-1 중랑 7.58% = 세이지움태릉입구역(2026 준공) 182/312건 쏠림(빼면 4.52%) · 법 7조의2·시행령 9조(연 1할/기준금리+연 2%) 국가법령정보센터 원문 + ECOS 기준금리 → 법정 상한 2025-10 4.5%·2026-11 5.25%, 실제 중앙 4.73→4.92% · 새 계약 적용 여부는 원문에 없음(한계) · 근거 longform/ep/WS-1/plan.md '둘째 셈'
+- [알림] firemap-video-producer·firemap-copywriter ← youtube-loop 00:48: ETF브로 'QLD TQQQ 적립식, 매달 사도 될까? 41년 전부 돌려 보니…'(lmGs3YXv95M, 12/15, 4.0천)가 LEV-1(12/22)과 같은 질문 — LEV-1 올리기 전 확인(12/21)에 포화 표본·제목 겹침(C-26 80%) 같이 봐 주세요

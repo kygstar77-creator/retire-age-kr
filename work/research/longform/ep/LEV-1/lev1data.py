@@ -267,6 +267,13 @@ G['who'] = dict(title=['목돈을 한 번에 넣었다면,', '언제 샀느냐�
     row('2000년 3월 고점', 'TQQQ 원금의 29%', hl=True), row('2021년 11월 고점', 'TQQQ 1.16배, QQQ 1.66배'),
     row('2010년 2월 상장일', 'TQQQ 238.1배'), row('이 계산에 없는 것', '매달 나눠 사기, 환율, 세금')]),   # 12/19 새 심사관 7장 '못함'(두 줄·'오늘 숫자에 없음') → 말 '산 날이 갈랐다'의 실제 값
                 source='한 번에 사서 그대로 둔 경우. 환율, 세금 뺀 달러 기준')
+# 12/19 코디: 7장 s43 실사(코인 시세 두 모니터) → 우리 그래프. TQQQ 실제 가격이 2026-11-27에서 끝나고 오른쪽은 비워 둔다(대사 '지난 숫자로 알 수 없고요')
+_tq10 = from_(TQ, T0); chk('TQQQ 2010 끝', _tq10[-1][1], 238.1, 1)
+G['future'] = dict(title=['앞으로도 그렇게 갈지는', '지난 숫자로 알 수 없다'], sub='2010년 2월 11일에 넣은 1이 몇 배가 됐나, 실제 TQQQ', chart='line',
+                   line=dict(x=dict(min=yf(T0), max=2040.0, ticks=yt(2010, 2020, 2030, 2040)), y=dict(max=450, step=150, unit='배'),
+                             series=[dict(name='TQQQ', end='238.1배', pts=pts(_tq10, 4), tone='acc')],
+                             shade={'from': yf(LAST), 'to': 2040.0, 'label': '이 뒤는 아무도 모른다'}),
+                   source='Yahoo Finance TQQQ 일봉(수정 종가), 2010-02-11 → 2026-11-27')
 G['check'] = dict(title='레버리지 ETF 수익 숫자는, 언제부터 본 숫자인지 먼저', chart='ask',
                   source='TQQQ, QLD 지난 가격: Yahoo Finance 과거 시세(수정 종가)')
 G['summary'] = dict(title=['TQQQ는 산 날에 따라', '결과가 크게 갈렸다'], chart='list', list=dict(nameW=460, rows=[

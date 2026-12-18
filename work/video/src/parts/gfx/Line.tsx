@@ -41,7 +41,7 @@ export type LineProps = {
   y: {max: number; step: number; unit?: string; ref?: {v: number; label: string};
       min?: number; note?: string};  // y는 0부터가 기본. min≠0이면 note(예: '세로축은 2,000부터')를 반드시 단다(gfxgate)
   series: LineSeries[];          // 뒤에 둘수록 위에 그려진다 → 강조 선을 맨 뒤에
-  shade?: {from: number; to: number; label?: string};
+  shade?: {from: number; to: number; label?: string; dash?: boolean};   // dash: 회색 칸에 점선 테두리(기본 끔 — 아직 오지 않은 기간 등)
   annots?: (Omit<AnnotProps, 'x' | 'y'> & {t: number; v: number})[];
   draw?: number;                 // 선 그리는 프레임 수(기본 40)
 };
@@ -60,7 +60,8 @@ export const Line: React.FC<LineProps> = ({x, y, series, shade, annots = [], dra
   return (
     <g>
       {shade && <g>
-        <rect x={X(shade.from)} y={y0 - 10} width={X(shade.to) - X(shade.from)} height={y1 - y0 + 10} fill={C.shade} />
+        <rect x={X(shade.from)} y={y0 - 10} width={X(shade.to) - X(shade.from)} height={y1 - y0 + 10} fill={C.shade}
+              {...(shade.dash ? {stroke: C.tx3, strokeWidth: 2, strokeDasharray: '9 7'} : {})} />
         {shade.label && <Tx x={X(shade.from) + 14} y={y0 + 8} s={shade.label} size={Z.shade[0]} w={Z.shade[1]} fill={C.tx2} a="la" />}
       </g>}
       {grid.filter((g) => !ref || Math.abs(g - ref.v) > 1e-9).map((g, i, a) => <g key={g}>
@@ -80,21 +81,24 @@ export const Line: React.FC<LineProps> = ({x, y, series, shade, annots = [], dra
                      strokeWidth={s.width ?? (hl ? 5 : 3)} strokeLinejoin="round" strokeLinecap="round" />;
       })}
       {(() => {   // 끝 이름표가 겹치지 않게 위아래로 벌린다(간격 H 44 / V 66)
-        const es = series.filter((s) => s.end).map((s) => ({s, y: Y(s.pts[s.pts.length - 1][1]) + (s.dy ?? 0)})).sort((a, b) => a.y - b.y);
+        // 12/19 코디(LEV-1 future 판): 이름표는 그 선의 마지막 점 옆. x축이 데이터보다 길면 선 끝에 붙인다.
+        //   마지막 점이 x축 끝에서 이름표 간격(H 20 / V 14) 안이면 옛 자리(x축 끝) 그대로 — 선 끝 = x축 끝인 판은 결과가 같다.
+        const gx = H ? 20 : 14, ax = (s: LineSeries) => { const e = X(s.pts[s.pts.length - 1][0]); return x1 - e <= gx ? x1 : e; };
+        const es = series.filter((s) => s.end).map((s) => ({s, y: Y(s.pts[s.pts.length - 1][1]) + (s.dy ?? 0), ex: ax(s)})).sort((a, b) => a.y - b.y);
         const gap = (H ? 44 : 66) + (Z.endV[0] - 34);
         for (let i = 1; i < es.length; i++) if (es[i].y - es[i - 1].y < gap) es[i].y = es[i - 1].y + gap;
         const over = es.length ? es[es.length - 1].y - y1 : 0;
         if (over > 0) es.forEach((e) => { e.y -= over; });
         return es;
-      })().map(({s, y: yy}, i) => {
+      })().map(({s, y: yy, ex}, i) => {
         const hl = s.tone === 'acc';
         const col = hl ? C.acc : C.g1, op = prog(f, start + 4 + (hl ? 10 : 0) + draw - 6, 10);
         return H
-          ? <text key={i} x={x1 + 20} y={yy} dominantBaseline="central" fontFamily="PDV, PD, sans-serif" opacity={op}>
+          ? <text key={i} x={ex + 20} y={yy} dominantBaseline="central" fontFamily="PDV, PD, sans-serif" opacity={op}>
               <tspan fontSize={Z.endV[0]} fontWeight={Z.endV[1]} fill={col}>{s.end}</tspan>
               <tspan fontSize={Z.endN[0]} fontWeight={Z.endN[1]} fill={C.tx2} dx={10}>{s.name}</tspan></text>
-          : <g key={i} opacity={op}><Tx x={x1 + 14} y={yy} s={s.end} size={Z.endV[0]} w={Z.endV[1]} fill={col} a="lm" />
-              <Tx x={x1 + 14} y={yy + 32} s={s.name} size={Z.endN[0] - 2} w={Z.endN[1]} fill={C.tx2} a="lm" /></g>;
+          : <g key={i} opacity={op}><Tx x={ex + 14} y={yy} s={s.end} size={Z.endV[0]} w={Z.endV[1]} fill={col} a="lm" />
+              <Tx x={ex + 14} y={yy + 32} s={s.name} size={Z.endN[0] - 2} w={Z.endN[1]} fill={C.tx2} a="lm" /></g>;
       })}
       {annots.map((a, i) => <Annot key={i} {...a} x={X(a.t)} y={Y(a.v)} />)}
     </g>

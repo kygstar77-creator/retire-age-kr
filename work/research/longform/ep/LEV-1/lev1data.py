@@ -238,7 +238,7 @@ _pk3, _dd3 = 0, []
 for _d, _v in S3:
     _pk3 = max(_pk3, _v); _dd3.append((_d, _v / _pk3 * 100))
 chk('TQQQ 닷컴 바닥', 100 - min(v for _, v in _dd3), 99.97, 2)
-G['bands']['line']['series'] = [dict(name='지수', end=f'{_ddl[-1][1]:.0f}%', pts=DDP, tone='g1'), dict(name='TQQQ', end=f'{_dd3[-1][1]:.0f}%', pts=pts(_dd3, 6), tone='acc')]   # 선 이름표: 두 선이 무엇인지
+G['bands']['line']['series'] = [dict(name='', end='지수', pts=DDP, tone='g1'), dict(name='', end='TQQQ', pts=pts(_dd3, 6), tone='acc')]   # 선 이름표: 두 선이 무엇인지 · 12/19 편집: 끝 숫자(86%·28%) 뺌 — TQQQ 28%(2000-03-27 계산값 최고가 대비)가 3·7장 '원금의 29%/0.29배'(2000-03-10 산 날 대비)와 기준이 달라 한 이야기에 숫자 둘로 보임, 이 판 요점은 닷컴·금융위기 낙폭
 G['bands']['sub'] = ['그날까지 가장 높았던 종가의 몇 %였나, 1985년 10월부터.', '2010년 2월 전 TQQQ는 계산값']
 G['bands']['source'] = 'Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27. ' + CALC
 G['bands']['line']['annots'][0].update(dx=60, dy=-180)   # '닷컴 붕괴' 글자가 1990년대 TQQQ 선 위에 얹혀 → 2003~2008년 위 빈 곳으로
@@ -285,7 +285,7 @@ G['who'] = dict(title=['목돈을 한 번에 넣었다면,', '언제 샀느냐�
                 source='한 번에 사서 그대로 둔 경우. 환율, 세금 뺀 달러 기준')
 # 12/19 코디: 7장 s43 실사(코인 시세 두 모니터) → 우리 그래프. TQQQ 실제 가격이 2026-11-27에서 끝나고 오른쪽은 비워 둔다(대사 '지난 숫자로 알 수 없고요')
 _tq10 = from_(TQ, T0); chk('TQQQ 2010 끝', _tq10[-1][1], 238.1, 1)
-G['future'] = dict(title=['2010년 뒤 숫자는', '한 흐름만 담고 있다'], sub='2010년 2월 11일에 넣은 1이 몇 배가 됐나, 실제 TQQQ', chart='line',
+G['future'] = dict(title=['2010년 뒤 숫자만 보고', '앞으로를 짐작할 수는 없다'], sub='2010년 2월 11일에 넣은 1이 몇 배가 됐나, 실제 TQQQ', chart='line',
                    line=dict(x=dict(min=yf(T0), max=2040.0, ticks=yt(2010, 2020, 2030, 2040)), y=dict(max=450, step=150, unit='배'),
                              series=[dict(name='TQQQ', end='238.1배', pts=pts(_tq10, 4), tone='acc')],
                              shade={'from': yf(LAST), 'to': 2040.0, 'label': '이 뒤는 아무도 모른다', 'dash': True}),

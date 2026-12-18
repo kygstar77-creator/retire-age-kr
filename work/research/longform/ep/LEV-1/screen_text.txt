@@ -34,7 +34,7 @@
 [scenes.3.lines.0.text] 그래서 1985년 10월부터 지금까지 거래일마다, 그날 샀다면 몇 년 뒤 TQQQ와 나스닥100 지수 중 어느 쪽이 더 남았는지 비교했습니다.
 [scenes.3.lines.1.text] 2010년 전에는 TQQQ가 없었으니까, 그때 가격은 나스닥100 지수의 하루 등락을 세 배로 계산한 거예요.
 [scenes.3.data.title] 나스닥100 지수는 1985년 112에서 2026년 26,726까지 올랐다
-[scenes.3.data.sub] 1985년 10월 1일부터 2026년 11월 27일까지 종가, 세로축 단위 만, 거래일 10,370일
+[scenes.3.data.sub] 1985년 10월 1일부터 2026년 11월 27일까지 종가, 거래일 10,370일. 세로축 단위는 만
 [scenes.3.data.chart] line
 [scenes.3.data.line.series.0.name] 나스닥100 지수
 [scenes.3.data.line.series.0.tone] g1
@@ -47,7 +47,7 @@
 [scenes.5.lines.2.text] 같은 이틀 동안 TQQQ는 30% 올랐다가 30% 내려서 9% 줄어 있고요.
 [scenes.5.lines.3.text] TQQQ가 잃은 폭이 지수의 아홉 배인 거죠.
 [scenes.5.lines.4.text] 이렇게 오르내림이 되풀이되면 TQQQ는 조금씩 줄어드는데, 이걸 '음의 복리'라고 부릅니다.
-[scenes.5.data.title] 하루 +10%, 다음 날 −10%면 TQQQ는 9%를 잃는다
+[scenes.5.data.title] 지수가 하루 +10%, 다음 날 −10%면 TQQQ는 9%를 잃는다
 [scenes.5.data.sub] 100을 넣었을 때, 산수 예, 비용 뺌
 [scenes.5.data.chart] list
 [scenes.5.data.list.head.0] 처음
@@ -62,7 +62,7 @@
 [scenes.5.data.source] 자체 계산(산수 예)
 [scenes.6.lines.0.text] 반대로 사흘 내리 10%씩 오르면, 지수는 33.1%, TQQQ는 119.7% 오릅니다.
 [scenes.6.lines.1.text] 꾸준히 오를 때는 세 배보다 더 남고, 오르내릴 때는 세 배보다 덜 남습니다.
-[scenes.6.data.title] 사흘 내리 10% 오르면 TQQQ는 119.7% 오른다
+[scenes.6.data.title] 지수가 사흘 내리 10% 오르면 TQQQ는 119.7% 오른다
 [scenes.6.data.sub] 100을 넣었을 때, 산수 예, 비용 뺌
 [scenes.6.data.chart] list
 [scenes.6.data.list.head.0] 처음
@@ -309,8 +309,9 @@
 [scenes.24.lines.3.text] 2010년 뒤 자료에는 닷컴 거품이 꺼진 때가 들어 있지 않거든요.
 [scenes.24.lines.4.text] 그래서 '오래 들면 이긴다'와 '오래 들면 위험하다'가 둘 다 숫자로 맞게 나옵니다.
 [scenes.24.lines.5.text] 어느 해부터 본 숫자인지가 답을 정한 거죠.
-[scenes.24.data.title] 2010년 이후에 샀다면, 10년 들고 지수보다 적게 남은 날은 없었다
-[scenes.24.data.sub] 거래일마다 샀다고 보고, TQQQ가 나스닥100보다 적게 남은 날
+[scenes.24.data.title.0] 2010년 2월 뒤에 샀다면,
+[scenes.24.data.title.1] 10년 들고 TQQQ가 QQQ보다 적게 남은 날은 없었다
+[scenes.24.data.sub] 거래일마다 샀다고 보고 TQQQ가 비교 상대보다 적게 남은 날. 1985년부터는 나스닥100 지수, 2010년부터는 QQQ와 비교
 [scenes.24.data.chart] barv
 [scenes.24.data.barv.cols.0.name] 1년 들고
 [scenes.24.data.barv.cols.0.sub] 1985년부터
@@ -332,21 +333,21 @@
 [scenes.26.lines.0.text] 1985년 뒤 나스닥100 지수가 가장 크게 빠진 건, 닷컴 고점에서 바닥까지 82.9%입니다.
 [scenes.26.lines.1.text] 1억 원이 1,710만 원이 된 거죠.
 [scenes.26.lines.2.text] 같은 기간 QLD는 98.6% 빠졌고, TQQQ는 원금이 사실상 다 사라졌습니다.
-[scenes.26.data.title] 가장 크게 빠질 때 TQQQ는 −99.97%, 지수는 −82.90%였다
+[scenes.26.data.title] 가장 크게 빠졌을 때
 [scenes.26.data.sub] 1985년 10월부터, 고점에서 바닥까지 빠진 폭
 [scenes.26.data.chart] list
 [scenes.26.data.list.rows.0.name] 나스닥100 지수
-[scenes.26.data.list.rows.0.value] −82.90%
+[scenes.26.data.list.rows.0.value] −82.9%
 [scenes.26.data.list.rows.0.sub] 1억 원 → 1,710만 원
 [scenes.26.data.list.rows.1.name] QLD
-[scenes.26.data.list.rows.1.value] −98.61%
+[scenes.26.data.list.rows.1.value] −98.6%
 [scenes.26.data.list.rows.2.name] TQQQ
 [scenes.26.data.list.rows.2.value] −99.97%
 [scenes.26.data.source] Yahoo Finance ^NDX 일봉. 2010년 2월 전 QLD, TQQQ는 지수 하루 등락 2배, 3배에서 1년 비용 1.22%, 2.42%를 뺀 계산값
 [scenes.27.lines.0.text] 넣은 돈보다 적게 끝난 경우도 봤습니다.
 [scenes.27.lines.1.text] 20년을 들고 있어도 TQQQ가 원금보다 적게 끝난 날이 23.9%였습니다.
 [scenes.27.lines.2.text] 나스닥100 지수는 20년을 들고 원금 밑으로 끝난 날이 없었고요.
-[scenes.27.data.title] TQQQ는 20년을 들어도 23.9%의 날에 원금보다 적게 끝났다
+[scenes.27.data.title] 20년을 들어도 TQQQ가 원금보다 적게 끝난 날이 23.9%였다
 [scenes.27.data.sub] 1985년 10월부터 거래일마다 사서 20년 들었을 때, 원금보다 적게 끝난 날
 [scenes.27.data.chart] barv
 [scenes.27.data.barv.cols.0.name] TQQQ
@@ -455,11 +456,11 @@
 [scenes.39.data.title] 산 날에 따라 결과가 크게 갈렸다
 [scenes.39.data.chart] list
 [scenes.39.data.list.rows.0.name] 1985년부터 산 날
-[scenes.39.data.list.rows.0.value] 20년 들고 TQQQ가 적게 남은 날 73.6%
+[scenes.39.data.list.rows.0.value] 20년 들고 TQQQ가 지수보다 적게 남은 날 73.6%
 [scenes.39.data.list.rows.1.name] 고점에 산 날
 [scenes.39.data.list.rows.1.value] 2000년 3월 원금의 29%, 2007년 10월 49.98배
 [scenes.39.data.list.rows.2.name] 2010년 2월 뒤 산 날
-[scenes.39.data.list.rows.2.value] 10년 들고 지수보다 적게 남은 날은 없었다
+[scenes.39.data.list.rows.2.value] 10년 들고 QQQ보다 적게 남은 날은 없었다
 [scenes.39.data.source] Yahoo Finance 과거 시세. 지난 가격으로 계산한 결과이며 앞으로의 수익이 아닙니다
 [scenes.40.data.license] Pexels 35649915 무료(Virendra Kadam)
 [scenes.40.data.side] left

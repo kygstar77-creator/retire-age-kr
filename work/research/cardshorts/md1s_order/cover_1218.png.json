@@ -1,0 +1,16 @@
+{
+ "mp4": "work/video/out/md1s_order_c1_ds.mp4",
+ "mp4_mtime": 1797594982.2062147,
+ "t": 41.5,
+ "frame": 1245,
+ "scene": 4,
+ "caption": null,
+ "mode": "still(자막 줄 비움)",
+ "ocr": [
+  "먼저 지정된 단지가 더 올랐나쇠",
+  "지정 순서대로 줄 서지 않음",
+  "지정 순서대로?",
+  "$<격*줄 서지,않음"
+ ],
+ "by": "covergrab.py --still"
+}

@@ -5938,12 +5938,12 @@
   {
    "at": "2026-12-18 19:20",
    "kind": "shorts",
-   "item": "ndg1s_oct (NDG-1 부동산 — 노도강 거래는 절반인데 신고가는 10월에 가장 많이, ndg1s_specs.md 예비 #4)",
+   "item": "ndg1s_oct (NDG-1 부동산 — 노도강 거래는 4월보다 줄었는데 처음 신고가 나온 곳은 10월이 최다, ndg1s_specs.md 예비 #4)",
    "ep": "NDG-1",
    "owner": "firemap-video-producer",
-   "gates_ok": "2026-12-17 05:00",
-   "note": "PD 2026-12-17 04시: 빈 칸 · 12/17 다시 받은 실거래로 53곳·369곳 · 이해 3차·꼴·A-49·음량·안전 영역·디자인 관문 통과 · 05:00 예약 업로드 zDXu9eCoEJQ(private→12/18 19:20) · 카페 짝 글 firemap-write 요청",
-   "yt": "zDXu9eCoEJQ"
+   "gates_ok": "2026-12-18 17:58",
+   "note": "진행 담당 2026-12-18 17:58: ndg1s_oct v2 교체(사장님 12/18 금지 말 뺌·사실표 값·Charon 재녹음, 편집 통과 350f7db) — 새 XINbQmGdB_8 비공개 예약 19:20·합성 True, 옛 zDXu9eCoEJQ 비공개 남김(예약 풀림, 삭제 안 함) | PD 2026-12-17 04시: 빈 칸 · 12/17 다시 받은 실거래로 53곳·369곳 · 이해 3차·꼴·A-49·음량·안전 영역·디자인 관문 통과 · 05:00 예약 업로드 zDXu9eCoEJQ(private→12/18 19:20) · 카페 짝 글 firemap-write 요청",
+   "yt": "XINbQmGdB_8"
   },
   {
    "at": "2026-12-18 11:30",
@@ -5967,33 +5967,45 @@
   {
    "at": "2026-12-20 19:20",
    "kind": "shorts",
-   "item": "md1s_count https://youtu.be/4eCD3HOcmIQ (MD-1 부동산 — 목동 5단지 1년 4%쯤은 실거래 7건으로 센 값, 그 전 1년 54건 · 국토부에서 직접 세는 법, md1s_specs.md #6)",
+   "item": "md1s_count https://youtu.be/MmmRiC8Ye1c (MD-1 부동산 — 목동 5단지 1년 3.8% 상승, 최근 1년 거래 7건 · 그 전 1년 54건, 국토부 실거래가로 직접 보는 법, md1s_specs.md #6)",
    "ep": "MD-1",
    "owner": "firemap-video-producer",
-   "gates_ok": "2026-12-18 07:48",
-   "note": "PD 2026-12-18 07:48: md1s_count 예약 private+publishAt 12/20 19:20 · 관문 전부 통과(cardshorts/md1s_count/review.md) · 옛 자리 bd1s_flip(BP08WV1eTZw)은 비공개 그대로 | PD 2026-12-18 07:21: 예약 풂(비공개, 삭제 안 함) — 본편 BD-1 06:34 비공개(12/18 숫자 나열 지적) · 칸 빔 → 다른 롱폼 클립으로 다시 | PD 2026-12-18 02:18: 예약 private+publishAt 12/20 19:20 · 관문 전부 통과(review.md)"
+   "gates_ok": "2026-12-18 19:24",
+   "note": "진행 담당 2026-12-18 19:24: md1s_count v2 교체(사장님 12/18 금지 말 뺌·Charon 재녹음·표지 v2, 편집 통과 876ba36) — 새 MmmRiC8Ye1c 비공개 예약 12/20 19:20·합성 True, 옛 4eCD3HOcmIQ 비공개 남김(예약 풀림 다시 읽어 확인, 삭제 안 함) | PD 2026-12-18 07:48: md1s_count 예약 private+publishAt 12/20 19:20 · 관문 전부 통과(cardshorts/md1s_count/review.md) · 옛 자리 bd1s_flip(BP08WV1eTZw)은 비공개 그대로 | PD 2026-12-18 07:21: 예약 풂(비공개, 삭제 안 함) — 본편 BD-1 06:34 비공개(12/18 숫자 나열 지적) · 칸 빔 → 다른 롱폼 클립으로 다시 | PD 2026-12-18 02:18: 예약 private+publishAt 12/20 19:20 · 관문 전부 통과(review.md)",
+   "yt": "MmmRiC8Ye1c"
   },
   {
    "at": "2026-12-21 19:20",
    "kind": "shorts",
-   "item": "sn1s_half https://youtu.be/YA-aXH-ZbX0 (SN-1 지수 — S&P500·나스닥100 반반 10년 371번: 가운데 3.07배·원금 아래 28번(하나만 든 것과 같음)·2000-02 반반 0.62배, sn1s_specs.md #4)",
+   "item": "sn1s_half https://youtu.be/C7Wj_bw-4cs (SN-1 지수 — S&P500·나스닥100 반반 10년 371번: 가운데 3.07배·원금 아래 28번(하나만 든 것과 같음)·2000-02 반반 0.62배, sn1s_specs.md #4)",
    "ep": "SN-1",
    "owner": "firemap-video-producer",
    "gates_ok": "2026-12-18 11:04",
-   "note": "PD 2026-12-18 11:04: sn1s_half 예약 private+publishAt 12/21 19:20 · 관문 전부 통과(cardshorts/sn1s_half/review.md) · SN-1 녹음 지워져 10줄 새 녹음 · 옛 자리 bd1s_size(5pqcr7-goJs)는 비공개 그대로 | PD 2026-12-18 07:21: 예약 풂(비공개, 삭제 안 함) — 본편 BD-1 06:34 비공개(12/18 숫자 나열 지적) · 칸 빔 → 다른 롱폼 클립으로 다시 | PD 2026-12-18 04:18: 빈 칸 → bd1s_size 제작 착수(BD-1 재료 보호) · 예약 완료 05:15",
-   "link": "https://youtu.be/YA-aXH-ZbX0",
-   "yt_pair": "YA-aXH-ZbX0"
+   "note": "PD 2026-12-18 20:5x: sn1s_half v3 교체 C7Wj_bw-4cs(편집 반려 고침 — N5 '10년 뒤 가운데 값은 반반이 3.07배였어요' 재녹음·'1986~2016 매달 시작' · 판정(v3) 통과 74ed057) · private+publishAt 12/21 19:20 KST · 합성 표시 True · still 표지 · 옛 YA-aXH-ZbX0 비공개·예약 풀림 | PD 2026-12-18 11:04: sn1s_half 예약 private+publishAt 12/21 19:20 · 관문 전부 통과(cardshorts/sn1s_half/review.md) · SN-1 녹음 지워져 10줄 새 녹음 · 옛 자리 bd1s_size(5pqcr7-goJs)는 비공개 그대로 | PD 2026-12-18 07:21: 예약 풂(비공개, 삭제 안 함) — 본편 BD-1 06:34 비공개(12/18 숫자 나열 지적) · 칸 빔 → 다른 롱폼 클립으로 다시 | PD 2026-12-18 04:18: 빈 칸 → bd1s_size 제작 착수(BD-1 재료 보호) · 예약 완료 05:15",
+   "link": "https://youtu.be/C7Wj_bw-4cs",
+   "yt_pair": "C7Wj_bw-4cs"
   },
   {
    "at": "2026-12-22 19:20",
    "kind": "shorts",
-   "item": "sn1s_peak https://youtu.be/rQjtxLxMy18 (SN-1 지수 — 나스닥100 고점에 시작한 10년 78번 중 S&P500 이김 12번·30% 넘게 빠진 뒤 154번 중 3번·2001-01 예외, sn1s_specs.md #5)",
+   "item": "sn1s_peak https://youtu.be/VkEyNphzqDo (SN-1 지수 — 나스닥100 고점에 시작한 10년 78번 중 S&P500 이김 12번·30% 넘게 빠진 뒤 154번 중 3번·2001-01 예외, sn1s_specs.md #5)",
    "ep": "SN-1",
    "owner": "firemap-video-producer",
    "gates_ok": "2026-12-18 14:21",
-   "note": "PD 2026-12-18 14:21: sn1s_peak 예약 private+publishAt 12/22 19:20 · 관문 전부 통과(cardshorts/sn1s_peak/review.md) · 이해 시험 3차 통과 · 10줄 새 녹음 | PD 2026-12-18 13:17: 12/22 칸이 장부에 없어(cadence shorts 19:20 매일) 빈칸 → SN-1 3장 고점 질문(Q2 실제 댓글) 새 클립 착수 · sn1s_won은 12/16 이미 공개(VrAdu87maug)라 후보에서 뺌 · 12/21 sn1s_half 다음 SN-1 연속 2편(상한 안)",
-   "link": "https://youtu.be/rQjtxLxMy18",
-   "yt_pair": "rQjtxLxMy18"
+   "note": "PD 2026-12-18 21:0x: sn1s_peak v3 교체 VkEyNphzqDo(편집 반려 고침 — 고점 장면 칸 78번→12번→나머지·40% 넘게→41%·설명 0.88억·0.94억이었습니다 · 판정(v3) 통과 787c266) · private+publishAt 12/22 19:20 KST · 합성 표시 True · still 표지 · 옛 rQjtxLxMy18 비공개·예약 풀림 | PD 2026-12-18 14:21: sn1s_peak 예약 private+publishAt 12/22 19:20 · 관문 전부 통과(cardshorts/sn1s_peak/review.md) · 이해 시험 3차 통과 · 10줄 새 녹음 | PD 2026-12-18 13:17: 12/22 칸이 장부에 없어(cadence shorts 19:20 매일) 빈칸 → SN-1 3장 고점 질문(Q2 실제 댓글) 새 클립 착수 · sn1s_won은 12/16 이미 공개(VrAdu87maug)라 후보에서 뺌 · 12/21 sn1s_half 다음 SN-1 연속 2편(상한 안)",
+   "link": "https://youtu.be/VkEyNphzqDo",
+   "yt_pair": "VkEyNphzqDo"
+  },
+  {
+   "at": "2026-12-23 19:20",
+   "kind": "shorts",
+   "item": "md1s_order (MD-1 부동산 — 목동 정비구역 먼저 지정된 6단지 +26.9%·맨 끝 2단지 +11.9%·같은 날 3단지 +25.0%, 순서대로 줄 서지 않음, md1s_specs.md 예비 #6)",
+   "ep": "MD-1",
+   "owner": "firemap-video-producer",
+   "gates_ok": "2026-12-18 21:01",
+   "note": "PD 2026-12-18 21:01: 예약 완료 XnEV7PdSQ_A(비공개·publishAt 12/23 19:20) · 관문 전부 통과(review.md) · 렌더 4번(A-49·금지 말·칸 시각)",
+   "yt": "XnEV7PdSQ_A",
+   "link": "https://youtu.be/XnEV7PdSQ_A"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

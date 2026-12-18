@@ -20,6 +20,8 @@ V2 = 'title.txt+c*.txt bytes v2'   # 11/11 editor: c025.txt 같은 세 자리 �
 def files(pkg, v2=True):
     pat = r'c\d+\.txt' if v2 else r'c\d\d\.txt'   # 이름순: c02 < c025 < c03 = order.txt 순서
     cs = sorted(f for f in os.listdir(pkg) if re.fullmatch(pat, f))
+    # 12/19 사람 말 대조 예외(humanko_ok.json)도 서명에 넣는다 — 글쓴이가 혼자 넣으면 해시가 달라진다. 없으면 예전과 같은 해시.
+    if v2: cs.append('humanko_ok.json')
     return [os.path.join(pkg, f) for f in ['title.txt'] + cs if os.path.exists(os.path.join(pkg, f))]
 
 

@@ -38,7 +38,8 @@ LIGHT = {'이다', '아니다', '있다', '없다', '하다', '되다', '같다'
 FUNC_NNB = {'것', '수', '때', '거', '데', '줄', '적', '바', '뿐', '등', '중', '듯', '만큼', '따름', '터', '셈', '김', '대로', '채', '척', '체', '양', '지', '게', '건', '걸', '번', '만', '리', '법', '참', '뻔', '나름'}
 # 자리·정도 명사: '다음에·후에는·정도·사이에서·뒤에서·안쪽으로'처럼 때·자리를 말하는 명사는 어떤 서술어와도 붙는다(1회차 오탐).
 POS_NOUNS = {'다음', '후', '전', '뒤', '앞', '안', '밖', '위', '아래', '사이', '중간', '정도', '이후', '이전', '동안', '때문', '이상', '이하', '미만', '쪽',
-             '안쪽', '바깥', '직후', '직전', '당시', '순간', '경우', '사실', '대신', '나름', '마당', '가운데', '속', '옆', '끝', '처음', '시간상', '중', '내내', '내'}
+             '안쪽', '바깥', '직후', '직전', '당시', '순간', '경우', '사실', '대신', '나름', '마당', '가운데', '속', '옆', '끝', '처음', '시간상', '중', '내내', '내',
+             '근처', '부근', '무렵', '즈음', '언저리', '주변'}   # 자리 명사(3곳 실행: '고점 근처에 산'을 살다로 읽어 걸림 — 근처는 어느 서술어에도 붙는다)
 TIME_NOUNS = {  # 때 명사(3곳 첫 실행에서 '4월에 앞질렀어요'·'해에는 선정되지'·'하루에 산'처럼 자연스러운 문장이 걸림): 때는 어떤 서술어에도 붙는다
              '해', '봄', '여름', '가을', '겨울', '올해', '작년', '내년', '올가을', '오늘', '어제', '내일', '지금', '그날', '날', '하루', '초', '말', '중순', '초순', '하순', '연말', '연초'}
 TIME_NUM = {'#년', '#월', '#일', '#시', '#분', '#초', '#주', '#개월', '#시간', '#분기', '#년대'}   # '#년·에'·'#월·에'도 때 — 단 '#년·을 + 들다'(사장님 지적)처럼 을·이 짝은 잰다
@@ -124,9 +125,23 @@ def _eoj_start(s, pos):
     m = s.rfind(' ', 0, pos)
     return 0 if m < 0 else m + 1
 
+# ── 형태소 분석이 틀린 것 바로잡기(코디 12/19: 3곳 실행 표에서 확인된 오류) ──
+# ① '9%를'을 '%'+'르'+'ㄹ'로, '9%는'을 '늘다'로 읽는다 → '%'를 미리 의존명사로 못박는다(kiwi pretokenized).
+_PT = lambda s: [(m.start(), m.end(), 'NNB') for m in re.finditer('%', s)]
+def tok(x):
+    return kiwi().tokenize(x, pretokenized=_PT)
+# ② '20년을 들어도'·'20년 들었을 때'를 듣다(ㄷ 불규칙)로 읽는다. 기간을 '들고 있다'는 들다다. '1시간을 들어야'(교육을 듣다)는 맞게 읽은 것이라 시간은 넣지 않는다.
+HOLD_ARGS = {'#년', '#개월', '#달', '#주', '#일', '#년간'}
+# ③ '1,947세대가 사는'(살다)을 사다로 읽는다. 사는 사람·집이 주어면 살다다.
+RESIDENT = {'세대', '가구', '사람', '명', '주민', '가족', '인구', '분', '가구원', '세입자', '입주민', '집주인', '노인', '#세대', '#가구', '#명'}
+def _fix_lemma(lemma, arg, rel):
+    if lemma == '듣다' and arg in HOLD_ARGS and rel in ('을', 'Z', '은'): return '들다'
+    if lemma == '사다' and arg in RESIDENT and rel in ('이', 'Z', '은'): return '살다'
+    return lemma
+
 def pairs(s, toks=None):
     """문장 → [{'key','arg','rel','pred','kind','q','tag'}]. kind 'arg' = 앞말+조사+서술어, 'mod' = 꾸미는 서술어+명사."""
-    toks = toks if toks is not None else kiwi().tokenize(s)
+    toks = toks if toks is not None else tok(s)
     out = []
     i = 0
     while i < len(toks):
@@ -155,7 +170,8 @@ def pairs(s, toks=None):
             arg, k, tag = h
             q0 = _eoj_start(s, toks[k].start); q1 = _span_end(s, toks[end].start)
             q = s[q0:q1] if len(s[q0:q1].split()) <= 3 else (s[q0:_span_end(s, toks[k].start)] + ' ' + s[_eoj_start(s, toks[start].start):q1])
-            out.append({'kind': 'arg', 'arg': arg, 'rel': rel, 'pred': lemma, 'tag': tag, 'q': q.strip(' ,."\''), 'key': f'{arg}\t{lemma}', 'nth': got})
+            lm = _fix_lemma(lemma, arg, rel)
+            out.append({'kind': 'arg', 'arg': arg, 'rel': rel, 'pred': lm, 'tag': tag, 'q': q.strip(' ,."\''), 'key': f'{arg}\t{lm}', 'nth': got})
             got += 1
             j = k - 1
             if rel == 'Z': break
@@ -202,8 +218,9 @@ def corpus_files():
         fs += [(f, 'blog') for f in glob.glob(os.path.join(R, pat)) if not any(o in os.path.basename(f) for o in OWN)]
     return sorted(set(fs))
 
+PARSE_VER = 2   # 분석 규칙이 바뀌면 올린다 — 색인을 다시 만든다(2: '%' 뒤 조사·듣다/들다·사다/살다 바로잡기)
 def _sig(fs):
-    h = hashlib.sha1()
+    h = hashlib.sha1(f'v{PARSE_VER}|'.encode())
     for f, k in fs: h.update(f'{f}|{os.path.getsize(f)}|{int(os.path.getmtime(f))}'.encode('utf-8', 'replace'))
     return h.hexdigest()
 
@@ -216,7 +233,7 @@ def build_index(quiet=False):
         try: text = open(f, encoding='utf-8', errors='replace').read()
         except OSError: continue
         ss = sentences(text); idx['nsent'] += len(ss)
-        for s, toks in zip(ss, kw.tokenize(ss)):
+        for s, toks in zip(ss, tok(ss)):
             for p in pairs(s, toks):
                 if p['kind'] == 'arg': A[p['key']][p['rel']][fi] += 1
                 else: M[p['key']][fi] += 1
@@ -312,18 +329,19 @@ def parse_docs(h):
                     cur = re.sub(r'[?#].*$', '', u) if 'blog.naver.com' in u or 'cafe.naver.com' in u else u
     return [(u, ' '.join(t.split())) for u, t in docs.items() if len(t) > 20]
 
-def naver(query):
-    """따옴표 구절 검색 1페이지 문서. 캐시가 있으면 그대로. 막히면 Blocked."""
+def naver(query, quoted=True):
+    """검색 1페이지 문서. quoted=True면 따옴표 구절, False면 따옴표 없이(기본형 검색 — 네이버가 활용형까지 찾는다). 캐시가 있으면 그대로. 막히면 Blocked."""
     global _BLOCKED
     c = _ncache()
-    if query in c: return c[query]['docs']
+    ck = query if quoted else 'L|' + query
+    if ck in c: return c[ck]['docs']
     if _BLOCKED: raise Blocked(query)
     os.makedirs(CACHE, exist_ok=True)
     try: last = float(open(LAST_REQ).read())
     except Exception: last = 0
     wait = last + random.uniform(*GAP) - time.time()
     if wait > 0: time.sleep(wait)
-    url = 'https://m.search.naver.com/search.naver?query=' + urllib.parse.quote(f'"{query}"')
+    url = 'https://m.search.naver.com/search.naver?query=' + urllib.parse.quote(f'"{query}"' if quoted else query)
     for attempt in range(2):
         r = subprocess.run(['curl', '-s', '-m', '25', '-A', UA, url], capture_output=True)
         open(LAST_REQ, 'w').write(str(time.time()))
@@ -334,7 +352,7 @@ def naver(query):
         _BLOCKED = True
         raise Blocked(query)
     docs = parse_docs(h)
-    c[query] = {'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'docs': docs}
+    c[ck] = {'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'docs': docs}
     _nsave()
     return docs
 
@@ -343,6 +361,7 @@ def _own(u, t):
 
 def naver_count(p):
     """→ (같은 짝이 나온 남의 문서 수, 같은 앞말에 붙은 서술어 Counter). 앞말 글자가 든 문장만 kiwi로 본다."""
+    # 12/19 시험: 따옴표 없이 '압력을 주다'로 찾으면 두 낱말이 따로 든 엉뚱한 문서(압력솥 등)만 나와 근거가 늘지 않았다 — 따옴표 구절만 쓴다.
     docs = naver(p['q'])
     hit, alt = 0, Counter()
     key_arg = p['arg'].lstrip('#')
@@ -355,7 +374,7 @@ def naver_count(p):
         if _own(u, t) or key_arg not in t: continue
         ss = [s for s in re.split(r'(?<=[.?!…])\s+|\s{2,}|\s[·|]\s', t) if key_arg in s and len(s) < 400]
         found = False
-        for s, toks in zip(ss, kw.tokenize(ss) if ss else []):
+        for s, toks in zip(ss, tok(ss) if ss else []):
             for q in pairs(s, toks):
                 if q['arg'] != p['arg']: continue
                 # 같은 명사에 같은 서술어가 붙으면 꼴은 달라도 사람이 쓰는 짝이다('생활비를 원하는' ↔ '원하는 생활비'). 1회차에서 자연스러운 경쟁 문장이 꼴만 달라 걸렸다.
@@ -410,7 +429,7 @@ def check_sentences(items, T=None):
         for s in sentences(text):
             if s in seen: continue
             seen.add(s); flat.append((at, s))
-    toks_all = kw.tokenize([s for _, s in flat]) if flat else []
+    toks_all = tok([s for _, s in flat]) if flat else []
     for (at, s), toks in zip(flat, toks_all):
         for p in pairs(s, toks):
             if not measurable(p): continue
@@ -455,23 +474,104 @@ def items_of(path):
     return [(os.path.basename(path), l) for l in open(path, encoding='utf-8').read().splitlines() if l.strip()]
 
 # ── 관문(길목에서 부른다) ──
+def pair_label(p):
+    """표·예외 파일에 쓰는 짝 이름: '금융위기·을 + 지나가다', 맨말이면 '#년 + 들다'."""
+    return (f"{p['arg']}" + (f"·{p['rel']}" if p['rel'] not in ('Z', 'mod') else '') + f" + {p['pred']}") if p['kind'] == 'arg' else f"{p['pred']} → {p['arg']}"
+
+# ── 예외 파일 humanko_ok.json (코디 12/19) ──
+# 편(ep) 폴더나 카페 묶음(pkg) 폴더에 둔다. 걸린 짝이 사실 사람이 쓰는 말이면 근거를 붙여 풀어 준다.
+#   {"items": [{"pair": "설명란·에 + 적다", "sent": "기준과 출처는 설명란에 적어 뒀어요.",
+#               "evidence": [{"src": "work/research/.../x.txt 또는 https://…", "where": "줄 번호·문단·시각", "text": "사람 글의 실제 문장"}],
+#               "search": {"engine": "네이버 블로그 검색 API", "query": "\"설명란에 적어\"", "count": 1520, "at": "2026-12-19"}}]}
+#   evidence(실제 문장 1개 이상: 출처·위치·문장 모두) 또는 search(검색 건수 > 기준 T, 검색어·검색처 포함) 중 하나는 꼭 있어야 한다. 비면 예외 아님.
+#   evidence 문장은 kiwi로 다시 읽어 같은 짝(앞말+서술어)이 실제로 들었는지 본다. 로컬 파일이면 그 문장이 파일에 있는지도 본다.
+# 승인: 이 파일은 편집 도장 해시에 들어간다(lfrender.text_sha·editgate.files). 제작자가 혼자 넣거나 고치면 도장이 깨져 관문이 거부한다 — firemap-editor가 보고 다시 찍어야 산다.
+OK_FILE = 'humanko_ok.json'
+
+def _ev_ok(it, T):
+    """(ok, 이유) — 예외 항목 하나의 근거 검사."""
+    key = it.get('pair', '').strip()
+    if not key or not it.get('sent', '').strip(): return False, 'pair·sent 칸이 비었다'
+    m = re.fullmatch(r'(.+?)(?:·(\S+))? \+ (\S+)', key)
+    if not m: return False, f"pair 꼴이 다르다('앞말·조사 + 서술어'): {key}"
+    arg, pred = m.group(1), m.group(3)
+    evs = [e for e in (it.get('evidence') or []) if isinstance(e, dict)]
+    good = []
+    for e in evs:
+        src, where, text = (str(e.get(k, '')).strip() for k in ('src', 'where', 'text'))
+        if not (src and where and text): continue
+        if not any(q['arg'] == arg and q['pred'] == pred for q in pairs(text)):
+            return False, f"근거 문장에 같은 짝이 없다: \"{text[:40]}\""
+        lp = src if os.path.isabs(src) else os.path.join(R, src)
+        if not src.startswith('http') and os.path.exists(lp):
+            body = ' '.join(open(lp, encoding='utf-8', errors='replace').read().split())
+            if ' '.join(text.split()) not in body: return False, f'근거 문장이 {src}에 없다'
+        good.append(src)
+    if good: return True, f"사람 글 {len(good)}곳({', '.join(good[:2])})"
+    sr = it.get('search') or {}
+    try: cnt = int(sr.get('count'))
+    except (TypeError, ValueError): cnt = -1
+    if sr.get('query') and sr.get('engine') and cnt > T: return True, f"{sr['engine']} {sr['query']} {cnt}건"
+    return False, '근거 칸이 비었다(실제 문장의 출처·위치·문장, 또는 기준보다 많은 검색 건수)'
+
+def load_ok(folder, T):
+    """→ ({(pair, sent): 이유}, [무효 줄])."""
+    fn = os.path.join(folder, OK_FILE) if folder and os.path.isdir(folder) else None
+    if not fn or not os.path.exists(fn): return {}, []
+    try: d = json.load(open(fn, encoding='utf-8'))
+    except Exception as e: return {}, [f'  예외 무효 · {OK_FILE}을 못 읽음: {e}']
+    ok, bad = {}, []
+    for it in d.get('items', []) if isinstance(d, dict) else []:
+        good, why = _ev_ok(it, T)
+        if good: ok[(it['pair'].strip(), ' '.join(it['sent'].split()))] = why
+        else: bad.append(f"  예외 무효 · {it.get('pair', '?')} · {why}")
+    return ok, bad
+
+def _stamped(folder):
+    """(ok, 이유) — 예외 파일이 편집 도장 안에 들었는가. 편 폴더는 lfrender.edit_check, 카페 묶음은 editgate.check(도장 없으면 안 됨)."""
+    sys.path.insert(0, HERE)
+    try:
+        if os.path.exists(os.path.join(folder, 'screen_text.txt')) or os.path.exists(os.path.join(folder, 'screen_text.edit.json')):
+            import lfrender; ok, why = lfrender.edit_check(folder)
+        else:
+            import editgate; ok, why = editgate.check(folder)
+    except Exception as e: return False, f'도장 확인 실패: {e}'
+    return ok is True, why
+
+def split_ok(rows, folder, T):
+    """걸린 줄을 (남은 줄, 예외로 푼 줄, 무효 줄)로 나눈다. 못 잰 줄은 예외로 풀지 않는다.
+    예외는 편집 도장(해시에 humanko_ok.json 포함)이 맞을 때만 인정한다 — 도장 없이 제작자가 넣은 예외는 무효."""
+    ok, bad = load_ok(folder, T)
+    if ok:
+        st, why = _stamped(folder)
+        if not st:
+            bad = bad + [f'  예외 무효 · {OK_FILE} {len(ok)}건 — firemap-editor 도장이 없거나 맞지 않음({why})']
+            ok = {}
+    keep, freed = [], []
+    for x in rows:
+        at, s, p, r = x
+        why = ok.get((pair_label(p), ' '.join(s.split()))) if r['status'] == 'block' else None
+        (freed if why else keep).append((x, why) if why else x)
+    return keep, [f"  예외 · {pair_label(x[2])} · {x[1][:40]} · {why}" for x, why in freed], bad
+
 def fmt_row(at, s, p, r):
-    pair = f"{p['arg']}{'' if p['kind'] == 'mod' else ('·' + p['rel'] if p['rel'] != 'Z' else '')} + {p['pred']}" if p['kind'] == 'arg' else f"{p['pred']} → {p['arg']}"
+    pair = pair_label(p)
     if r['status'] == 'unmeasured':
         return f"  확인 안 함 | {at} | {s[:60]} | 짝 '{pair}' | 로컬 {r['local']} · 네이버 못 잼(막힘)"
     alt = ' · '.join(f'{w} {n}' for w, n in r['alt']) or '대안 못 찾음'
     return f"  {at} | {s[:60]} | 짝 '{pair}'(구절 \"{p['q']}\") | 근거 로컬 {r['local']} + 네이버 {r['naver']} | 대안: {alt}"
 
-def gate(items, hard=True, what='글'):
-    """(ok, [줄]). hard=False면 '참고'로만."""
+def gate(items, hard=True, what='글', folder=None):
+    """(ok, [줄]). hard=False면 '참고'로만. folder의 humanko_ok.json 예외(근거 있는 것만)는 풀어 준다."""
     T = threshold()
     if T is None:
         return (not hard), [('거부' if hard else '참고') + ' · 사람 말 대조(humanko) 기준값 없음 — py -3.12 work/humanko.py calibrate']
-    rows = check_sentences(items, T)
+    rows, freed, bad = split_ok(check_sentences(items, T), folder, T)
+    extra = freed + bad
     blk = [x for x in rows if x[3]['status'] == 'block']; unm = [x for x in rows if x[3]['status'] == 'unmeasured']
-    if not rows: return True, [f'통과 · 사람 말 대조(humanko) — {what}의 서술 짝이 모두 사람 글에서 쓰임(기준 근거 수 > {T})']
+    if not rows: return True, [f'통과 · 사람 말 대조(humanko) — {what}의 서술 짝이 모두 사람 글에서 쓰임(기준 근거 수 > {T})' + (f', 예외 {len(freed)}건' if freed else '')] + extra
     head = ('거부' if hard else '참고') + f' · 사람 말 대조(humanko) — 사람 글에 거의 없는 짝 {len(blk)}건' + (f', 확인 안 함 {len(unm)}건(검색 막힘 — 다음 회차 다시)' if unm else '') + f' · 기준 근거 수 ≤ {T}'
-    return (not hard), [head] + [fmt_row(*x) for x in (blk + unm)[:40]]
+    return (not hard), [head] + [fmt_row(*x) for x in (blk + unm)[:40]] + extra + [f'  사람이 쓰는 말인데 걸렸으면: 근거를 {OK_FILE}에 적고 firemap-editor가 도장을 다시 찍는다(근거 칸이 비면 예외 아님)']
 
 ENFORCE = {'BD-1', 'LEV-1'}                                  # 이 편과 ENFORCE_FROM 뒤에 만든 편 폴더는 거부, 그 밖의 옛 편은 참고(gfxgate와 같은 방식)
 ENFORCE_FROM = datetime.datetime(2026, 12, 19, 2, 0)
@@ -482,14 +582,16 @@ def enforced(ep):
     except OSError: return True
 
 def ep_gate(ep, hard=True):
-    return gate(ep_items(ep), hard, '화면 글자·말')
+    return gate(ep_items(ep), hard, '화면 글자·말', folder=ep)
 
 def pkg_problems(pkg):
     """카페 묶음 → readcheck 지적 줄 [(종류, 0, 메시지)]. 확인 안 함도 지적(못 본 글을 올리지 않는다)."""
     T = threshold()
     if T is None: return [('사람말대조', 0, '기준값 없음 — py -3.12 work/humanko.py calibrate')]
     out = []
-    for at, s, p, r in check_sentences(pkg_items(pkg), T):
+    rows, freed, bad = split_ok(check_sentences(pkg_items(pkg), T), pkg, T)
+    out += [('사람말대조-예외무효', 0, b.strip()) for b in bad]
+    for at, s, p, r in rows:
         out.append(('사람말대조' if r['status'] == 'block' else '사람말대조-확인안함', 0, fmt_row(at, s, p, r).strip()))
     return out
 
@@ -569,7 +671,7 @@ def report(rows, T):
     print('| 어디 | 원문 | 걸린 짝 | 근거(로컬+네이버) | 대안(사람 글에 붙는 서술어·횟수) |')
     print('|---|---|---|---|---|')
     for at, s, p, r in blk + unm:
-        pair = (f"{p['arg']}" + (f"·{p['rel']}" if p['rel'] not in ('Z', 'mod') else '') + f" + {p['pred']}") if p['kind'] == 'arg' else f"{p['pred']} → {p['arg']}"
+        pair = pair_label(p)
         ev = f"{r['local']}+{r['naver']}" if r['naver'] is not None else f"{r['local']}+확인 안 함"
         alt = ', '.join(f'{w} {n}' for w, n in r['alt']) or ('—' if r['status'] == 'unmeasured' else '대안 못 찾음')
         print(f"| {at} | {s.replace('|', '/')} | {pair} (\"{p['q']}\") | {ev} | {alt} |")
@@ -590,6 +692,7 @@ if __name__ == '__main__':
     if a[0] == 'text':
         rows = check_sentences([('text', ' '.join(a[1:]))], T)
     else:
-        rows = check_sentences(items_of(os.path.abspath(a[0])), T)
+        rows, freed, bad = split_ok(check_sentences(items_of(os.path.abspath(a[0])), T), os.path.abspath(a[0]), T)
+        for ln in freed + bad: print(ln.strip())
     report(rows, T)
     sys.exit(1 if rows else 0)

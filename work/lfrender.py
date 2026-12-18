@@ -106,7 +106,12 @@ def write_screen_text(ep, vid=VID, props=None):
 
 # ───────────────────────── 1-2. 편집 통과 해시(editgate.py 방식) ─────────────────────────
 def text_sha(ep):
-    return hashlib.sha256(open(os.path.join(ep, 'screen_text.txt'), 'rb').read()).hexdigest()
+    b = open(os.path.join(ep, 'screen_text.txt'), 'rb').read()
+    # 12/19 사람 말 대조 예외(humanko_ok.json)도 도장에 넣는다 — 제작자가 혼자 예외를 넣으면 해시가 달라져 거부, firemap-editor가 보고 다시 찍어야 한다.
+    #   파일이 없으면 예전과 같은 해시(옛 도장 그대로 유효).
+    ok = os.path.join(ep, 'humanko_ok.json')
+    if os.path.exists(ok): b += b'\0humanko_ok.json\0' + open(ok, 'rb').read()
+    return hashlib.sha256(b).hexdigest()
 
 def mark_path(ep):
     return os.path.join(ep, 'screen_text.edit.json')
@@ -119,7 +124,9 @@ def edit_check(ep):
     try: d = json.load(open(p, encoding='utf-8'))
     except Exception as e: return False, f'screen_text.edit.json을 못 읽음: {e}'
     if not d.get('sha'): return False, 'screen_text.edit.json에 sha 없음'
-    if d['sha'] != text_sha(ep): return False, f'편집 통과({d.get("by", "?")} {d.get("at", "?")}) 뒤 화면 글자가 바뀌었다'
+    if d['sha'] != text_sha(ep):
+        hk = ' 또는 사람 말 대조 예외(humanko_ok.json)' if os.path.exists(os.path.join(ep, 'humanko_ok.json')) else ''
+        return False, f'편집 통과({d.get("by", "?")} {d.get("at", "?")}) 뒤 화면 글자{hk}가 바뀌었다'
     return True, f'화면 글자 편집 통과 해시 일치({d.get("by", "?")} {d.get("at", "?")})'
 
 def stamp(ep, by, note=''):
@@ -128,7 +135,9 @@ def stamp(ep, by, note=''):
     if ok:
         print(f'이미 통과 — 다시 서명 안 함 · {why}')
         return text_sha(ep)
-    d = {'by': by, 'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'sha': text_sha(ep), 'sha_of': 'screen_text.txt bytes'}
+    hk = os.path.exists(os.path.join(ep, 'humanko_ok.json'))
+    d = {'by': by, 'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'sha': text_sha(ep), 'sha_of': 'screen_text.txt bytes' + (' + humanko_ok.json' if hk else '')}
+    if hk: print('사람 말 대조 예외(humanko_ok.json)도 이 도장에 들어간다 — 항목마다 근거를 보고 찍었는지 확인')
     if note: d['note'] = note
     with open(mark_path(ep), 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False)
     return d['sha']

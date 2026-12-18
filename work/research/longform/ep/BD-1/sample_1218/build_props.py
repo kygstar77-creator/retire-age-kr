@@ -8,6 +8,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, '..', '..', '..', 'loop', 'slot1214b')
 D = lambda f: json.load(open(os.path.join(HERE, 'data', f), encoding='utf-8'))
 
+# 금액 표기 하나(12/18): video/src/bd1s/geo.ts won()과 같은 규칙 — '21억 8,500만 원'
+def won(man):
+    e, r = divmod(man, 10000)
+    return (f'{e}억 {r:,}만 원' if r else f'{e}억 원') if e else f'{r:,}만 원'
+
 zones = {e['id']: e for e in D('osm_zones.json')['elements']}
 poi = D('osm_poi.json')['elements']
 def ring(wid): return [[round(p['lon'], 6), round(p['lat'], 6)] for p in zones[wid]['geometry']]
@@ -77,8 +82,8 @@ props = {
     'card3': {'kind': 'pair', 'chip': '3장 · 선도지구 단지가 더 올랐나', 'big': '24.7%', 'label': '선도지구 단지 12곳, 발표 뒤 첫해 오른 폭',
               'bars': [{'name': '선도지구 단지', 'n': '12곳', 'v': 24.7, 'on': True}, {'name': '선정되지 않은 단지', 'n': '120곳', 'v': 8.4, 'on': False}],
               'source': '국토교통부 아파트 매매 실거래 · 단지별 ㎡당 가운데 값 · 2023.12~2024.11 → 2024.12~2025.11'},
-    'card31': {'kind': 'deals', 'chip': '3-1장 · 선도지구 단지끼리도', 'big': '20억 7천만 원', 'label': '시범현대 전용 84㎡, 2026년 3월 실거래',
-               'deals': [{'when': '2024년 8월', 'amt': '14억 9천만 원', 'v': 149000, 'on': False}, {'when': '2026년 3월', 'amt': '20억 7천만 원', 'v': 207000, 'on': True}],
+    'card31': {'kind': 'deals', 'chip': '3-1장 · 선도지구 단지끼리도', 'big': won(207000), 'label': '시범현대 전용 84㎡, 2026년 3월 실거래',
+               'deals': [{'when': '2024년 8월', 'amt': won(149000), 'v': 149000, 'on': False}, {'when': '2026년 3월', 'amt': won(207000), 'v': 207000, 'on': True}],
                'source': '국토교통부 아파트 매매 실거래 · 시범현대(서현동) 전용 84.95㎡ 27층 · 84.57㎡ 11층'},
     'tour': {'z1': Z1, 'z2': Z2, 'start': {'lng': 127.1215, 'lat': 37.3765, 'zoom': 12.9}},
     'sonpum': {

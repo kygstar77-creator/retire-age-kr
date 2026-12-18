@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {T, F, FONT_CSS, CL} from '../parts/fm';
 import {FrameMap, CreditBar, project, Cam, CREDIT_H} from '../parts/map';
-import {camFor, pathOf} from './geo';
+import {camFor, pathOf, won, hideLabels} from './geo';
 
 type LL = [number, number];
 type Deal = {ym: string; d: number; amt: number; fl: number; ar: number};
@@ -15,15 +15,15 @@ export type SonpumData = {name: string; addr: string; tag: string; ll: LL; poly:
   deals: Deal[]; mark: {ym: string; d: number; amt: number}[]; recent: Deal[];
   neigh: {name: string; pct: number; tag: string; ll: LL}[]; steps: {date: string; what: string; by: string}[]; source: string; bubble?: LL};
 export const SONPUM_FRAMES = 150;
+const PREP = hideLabels(['water_name_point_label']); // 아래 출처 띠가 '분당호'를 가렸다
 const PANEL = {x: 1176, y: 28, w: 716};
 const ease = Easing.inOut(Easing.cubic);
-const eokS = (m: number) => { const e = Math.floor(m / 10000), r = m % 10000; return r ? `${e}억 ${r.toLocaleString()}만` : `${e}억`; };
 
 const Chart: React.FC<{deals: Deal[]; mark: SonpumData['mark']; p: number}> = ({deals, mark, p}) => {
   const W = 636, H = 176, L = 64, B = 30;
   const t0 = 2023 * 12, t1 = 2026 * 12 + 12;
   const tx = (ym: string, d = 15) => { const [y, m] = ym.split('-').map(Number); return L + ((y * 12 + m - 1 + d / 31 - t0) / (t1 - t0)) * (W - L); };
-  const lo = 120000, hi = 240000; const ty = (v: number) => (H - B) - ((v - lo) / (hi - lo)) * (H - B - 8);
+  const lo = 120000, hi = 250000; /* 위쪽에 라벨 자리 */ const ty = (v: number) => (H - B) - ((v - lo) / (hi - lo)) * (H - B - 8);
   const show = deals.filter((x) => tx(x.ym, x.d) <= L + (W - L) * p);
   return (
     <svg width={W} height={H} style={{display: 'block'}}>
@@ -33,7 +33,7 @@ const Chart: React.FC<{deals: Deal[]; mark: SonpumData['mark']; p: number}> = ({
       {show.map((x, i) => <circle key={i} cx={tx(x.ym, x.d)} cy={ty(x.amt)} r={5} fill={T.ink3} opacity={0.75} />)}
       {mark.map((m, i) => { const on = tx(m.ym, m.d) <= L + (W - L) * p; return on ? <g key={i}>
         <circle cx={tx(m.ym, m.d)} cy={ty(m.amt)} r={10} fill={T.accent} stroke="#fff" strokeWidth={3} />
-        <text x={tx(m.ym, m.d) + (i ? -14 : 14)} y={ty(m.amt) + (i ? -16 : 34)} textAnchor={i ? 'end' : 'start'} style={{...F, fontWeight: 700, fontSize: 22}} fill={T.accent}>{`${m.ym.slice(2, 4)}.${m.ym.slice(5)} ${(m.amt / 10000).toFixed(1)}억`}</text>
+        <text x={i ? tx('2024-11', 27) + 14 : tx(m.ym, m.d) + 14} y={i ? 20 : ty(m.amt) + 34} textAnchor="start" style={{...F, fontWeight: 700, fontSize: 22}} fill={T.accent}>{`${m.ym.slice(2, 4)}.${m.ym.slice(5)} ${won(m.amt)}`}</text>
       </g> : null; })}
     </svg>
   );
@@ -65,7 +65,7 @@ export const Sonpum: React.FC<{d: SonpumData}> = ({d}) => {
   return (
     <AbsoluteFill style={{background: T.bg}}>
       <style>{FONT_CSS}</style>
-      <FrameMap cam={cam} startCam={start} />
+      <FrameMap cam={cam} startCam={start} prepare={PREP} />
       <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: lay}}>
         <path d={pathOf(d.poly, proj)} fill={T.accent} fillOpacity={0.3} stroke={T.accent} strokeWidth={5} strokeLinejoin="round" />
         <line x1={c.x} y1={c.y} x2={sx.x} y2={sx.y} stroke={T.ink} strokeWidth={5} strokeDasharray="16 12" strokeLinecap="round" opacity={0.8} />
@@ -112,7 +112,7 @@ export const Sonpum: React.FC<{d: SonpumData}> = ({d}) => {
           <div key={`${r.ym}${r.d}${r.fl}`} style={{display: 'flex', ...F, fontSize: 24, lineHeight: '36px', color: T.ink2}}>
             <div style={{width: 170, fontWeight: 500}}>{r.ym.replace('-', '.')}.{String(r.d).padStart(2, '0')}</div>
             <div style={{width: 120, fontWeight: 500}}>{r.fl}층</div>
-            <div style={{fontWeight: 700, color: T.ink}}>{eokS(r.amt)}원</div>
+            <div style={{fontWeight: 700, color: T.ink}}>{won(r.amt)}</div>
           </div>))}
         {sec('주변 단지 오른 폭', '단지 전체 ㎡당 · 발표 전 1년 → 최근 1년')}
         {d.neigh.map((n, i) => (

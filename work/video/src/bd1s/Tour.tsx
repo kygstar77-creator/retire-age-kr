@@ -5,7 +5,8 @@ import {AbsoluteFill, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {T, F, FONT_CSS, CL} from '../parts/fm';
 import {FrameMap, CreditBar, MapChip, camAt, project, fitCam, CamKey, Cam} from '../parts/map';
 import {TEAL} from '../motion/DongMap';
-import {pathOf, camFor} from './geo';
+import {pathOf, camFor, hideLabels} from './geo';
+const PREP = hideLabels();
 
 type Zone = {id: string; name: string; polys: number[][][]; lng: number; lat: number};
 export type TourData = {z1: Zone[]; z2: Zone[]; start: Cam};
@@ -43,7 +44,7 @@ export const Tour: React.FC<{d: TourData}> = ({d}) => {
   return (
     <AbsoluteFill style={{background: T.bg}}>
       <style>{FONT_CSS}</style>
-      <FrameMap cam={cam} startCam={d.start} />
+      <FrameMap cam={cam} startCam={d.start} prepare={PREP} />
       <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
         {d.z2.map((z) => <path key={z.id} d={pathOf(z.polys, proj)} fill={TEAL} fillOpacity={0.34 * z2p} stroke={TEAL} strokeWidth={4} strokeOpacity={z2p} strokeLinejoin="round" />)}
         {stops.map((s) => {

@@ -11,3 +11,15 @@ export const camFor = (lng: number, lat: number, zoom: number, px: number, py: n
 };
 export const pathOf = (polys: number[][][], proj: (p: {lng: number; lat: number}) => {x: number; y: number}) =>
   polys.map((r) => r.map(([lng, lat], i) => { const q = proj({lng, lat}); return `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}`; }).join('') + 'Z').join('');
+
+// 금액 표기 하나(12/18 고침): 만원 단위 정수 → '21억 8,500만 원' · '14억 9,000만 원' · '20억 원'. 카드·목록·그래프가 모두 이것만 쓴다.
+export const won = (man: number) => { const e = Math.floor(man / 10000), r = man % 10000; return e ? (r ? `${e}억 ${r.toLocaleString('ko-KR')}만 원` : `${e}억 원`) : `${r.toLocaleString('ko-KR')}만 원`; };
+
+// 지도 라벨 숨김(12/18 고침): 도로 이름은 한글이 비스듬한 길을 따라 뒤집혀 그려져(MapLibre 줄 배치) 견본 두 곳에서 깨졌다 → 도로 이름 층을 끈다.
+// extra: 장면마다 출처 띠에 걸리는 라벨 층(예: 손품 화면의 호수 이름)을 더 끈다.
+export const hideLabels = (extra: string[] = []) => async (m: any) => {
+  for (const id of ['highway-name-major', 'highway-name-minor', 'highway-name-path', ...extra]) if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', 'none');
+  // 물 이름은 한글 이름(name:ko)이 있을 때만 — 없으면 영어 OSM 이름('tiny fish pond')이 그대로 나왔다
+  for (const id of ['water_name_point_label', 'water_name_line_label']) if (m.getLayer(id)) m.setLayoutProperty(id, 'text-field', ['coalesce', ['get', 'name:ko'], '']);
+  await new Promise<void>((r) => { m.once('idle', () => r()); m.triggerRepaint(); });
+};

@@ -135,7 +135,17 @@ def answer(query, items, response):
     return got
 
 
-NO_REASON = re.compile(r'(이유|원인)[은는이가]?\s.{0,20}?(통계|공시|원문|자료|보고서)(에는|에|에서는|에서)\s*(따로\s*|아직\s*)?(나오지 않|나와 있지 않|적혀 있지 않|밝히지 않|밝혀져 있지 않|없)')
+NO_REASON = re.compile(r'(?:(?:이유|원인)[은는이가]?|왜\s[^.?!]{0,20}?지는)\s.{0,20}?(통계|공시|원문|자료|보고서)(에는|에|에서는|에서)\s*(따로\s*|아직\s*)?(나오지 않|나와 있지 않|적혀 있지 않|밝히지 않|밝혀져 있지 않|없)')
+# 12/18 jdrate1218 시험 4: '자료 취득 경로·계산 방식·용어 뜻·제외 항목은 설명하지 않는가'가 "국고채 금리가 1.29%p 오른 이유는 통계에 따로 적혀 있지 않아요"를 짚었다.
+#   FIXED 질문은 바로 그 문장(이유가 공시·원문에 없다고 밝힘)을 요구한다 — 두 질문이 같은 문장을 놓고 서로 막는다.
+#   인용이 모두 그 꼴일 때만 그 '아니오'를 세지 않는다. 다른 문장이 하나라도 섞이면('3억원을 … 갚는 경우예요') 그대로 실패.
+EXPLAIN_Q = re.compile(r'취득\s*경로|계산\s*방식|용어\s*뜻|제외\s*항목')
+def only_no_reason(x):
+    if not EXPLAIN_Q.search(x.get('q', '')): return False
+    qs = [q.strip() for q in re.split(r'\s/\s', x.get('quote', '') or '') if q.strip()]
+    return bool(qs) and all(NO_REASON.search(q) and not CAUSAL.search(NO_REASON.sub('', q)) for q in qs)
+
+
 def causal(body, official):
     """인과 표지 문장 → 공식 원문 문서만 지식으로 SAFE 판정(verify.FINAL_KO, [Supported]/[Not Supported] 낱말 그대로)."""
     out = []
@@ -263,6 +273,8 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
             if y['answer'] != '예' and not x.get('fixed') and grounded(y, official):   # 고정 항목은 숫자 대조로 '예'로 뒤집지 않는다   # 숫자 대조는 코드가 한다(storm.verify·editgate와 같은 원칙
                 x.setdefault('llm_answer', []).append(y['answer']); continue
             if y['answer'] != '예' and not x.get('fixed') and sourced(y, P['body']):   # 12/4 사장님 승인: readcheck 365와 충돌 해소
+                x.setdefault('llm_answer', []).append(y['answer']); continue
+            if y['answer'] != '예' and not x.get('fixed') and only_no_reason(y):   # 12/18 FIXED가 요구하는 '이유가 원문에 없다' 문장만 짚은 '아니오'
                 x.setdefault('llm_answer', []).append(y['answer']); continue
             if y['answer'] != '예' and x['answer'] == '예': x['answer'], x['quote'] = y['answer'], y['quote']
     cz = causal(P['body'], official)

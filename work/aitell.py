@@ -1026,7 +1026,10 @@ OWNER_BAN = {
     '자문자답 ~냐 하면/~냐,(사장님 12/18)': (r'[가-힣]냐\s*(?:,|하면|면)', "질문 없이 답만 — '146곳 모두 올랐어요'"),
     '~가 아니라 ~에 가깝다(사장님 12/18)': (r'가\s*아니라[^.]{0,30}가깝|그러니까\s*이건', '사실 하나로'),
     # 12/18 사장님 "뭘 합치긴 합쳐" — 계산 과정을 말하지 말고 결과를 기간·장소·집으로
-    '계산 과정 동사(사장님 12/18)': (r'합치면|합쳐서|통째로|세어\s*보|세어\s*봤|세니까|끊어서|넣고\s*다시', "결과를 기간으로 — '발표하고 2년 동안 보면'"),
+    #   12/18 코디네이터(카페 jdrate1218 '나눠 보면'·'모두 더하면'): 같은 종류라 셌다·나눠 보면·모두 더하면 추가. 카페는 readcheck가 이 목록을 그대로 쓴다
+    '계산 과정 동사(사장님 12/18)': (r'합치면|합쳐서|통째로|세어\s*보|세어\s*봤|세니까|셌다|셌더니|끊어서|넣고\s*다시|나눠\s*보|모두\s*더하|다\s*더하면', "결과를 기간으로 — '발표하고 2년 동안 보면'"),
+    # 12/18 사장님 "숫자로 셌다라는 말도 사람이 안 쓰는 말" — 세는 과정을 말하는 표현(쇼츠 ndg1s_oct '세어 봤어요·한 번만 셌고·따로 셉니다', md1s_count '센 값·센 거래', sn1s_peak '따로 골랐어요')
+    '세는 과정 말(사장님 12/18)': (r'셌|세었|센\s*(?:값|거래|건|곳|숫자|수)|셉니다|셀\s*때|나누면|따로\s*(?:세|셉|센|골랐|골라)|골라\s*봤|전부\s*세', "세는 과정 빼고 결과 숫자만 — '올해 신고가가 나온 곳은 369곳입니다'"),
     # 12/18 사장님 "쯤은 뭐야, 제대로 정보 제공해야지" — 숫자는 사실표 값 그대로
     # 12/18 사장님(BD-1 끝 줄 '화요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다'): "이런 건 지키지도 못할 거 약속 좀 하지 마" — 다음 영상 예고·일정 약속
     '다음 영상 예고·일정 약속(사장님 12/18)': (r'(?:[월화수목금토일]요일|오전\s*\d|오후\s*\d|다음\s*주)[^.?!\n]{0,25}(?:이야기|얘기|영상|편)|다음\s*(?:시간|영상|편|회)에|그때\s*(?:뵙|만나)|다음에\s*(?:또\s*)?(?:뵙|만나)|또\s*뵙겠', "빼기 — 끝은 사실 한 줄('기준과 출처는 설명란에 적어 뒀어요')"),
@@ -1045,6 +1048,51 @@ def owner_ban(lines):
                 out.append(('같은 말 바로 되풀이(사장님 12/18)', i, l, '되풀이 빼기'))
             prev = s
     return out
+
+
+# 12/18 코디네이터 '관문 구멍 막기': OWNER_BAN(쯤·정도·가까이·세는 과정·예고 등)은 대본(script)·롱폼(ytlong)에만 걸려 있었고,
+#   쇼츠 올리기 길목(ytupload.upload·c1clips_up·m1clips_up·w1g1clips_up·b45swap)은 gate_text(AI 티 점수)만 봐서 제목·설명·말·자막이 그대로 나갔다(ndg1s_oct 12/17).
+#   → 길목에서 제목·설명 줄 + props의 모든 글(말 text·say, 칸, 질문, 답)에 owner_ban을 돌린다. 편집 통과(FIREMAP_EDITOR_OK)로도 못 넘긴다(사장님 금지 말).
+#   끝맺음 분포(script_endings)는 말 줄에만 잰다 — 근거가 사람 영상 자막이라 설명란 글에는 대지 않는다. 40문장 안 되는 쇼츠는 그 규칙대로 기록만.
+_PATHLIKE = re.compile(r'^(?:https?://\S+|[\w./\\:-]+\.(?:wav|mp3|mp4|png|jpe?g|webp|json|ts|tsx|svg))$', re.I)
+
+
+def props_texts(props):
+    """props(JSON) 안의 사람이 보거나 듣는 글 전부 → [(어디, 글)]. 파일 경로·주소는 뺀다."""
+    out = []
+    def walk(x, at):
+        if isinstance(x, str):
+            s = x.strip()
+            if s and not _PATHLIKE.match(s) and re.search(r'[가-힣0-9]', s): out.append((at, s))
+        elif isinstance(x, dict):
+            for k, v in x.items(): walk(v, f'{at}.{k}' if at else str(k))
+        elif isinstance(x, list):
+            for i, v in enumerate(x): walk(v, f'{at}[{i}]')
+    walk(props, '')
+    return out
+
+
+def props_spoken(props):
+    """props scenes[].lines[].text — 말 줄(끝맺음 분포용)."""
+    return [l.get('text', '') for s in (props or {}).get('scenes', []) for l in s.get('lines', []) if isinstance(l, dict) and l.get('text')]
+
+
+def upload_owner_gate(title, desc, props=None):
+    """→ (ok, [메시지]). 쇼츠 올리기 길목용: 제목·설명·props 글 전부에 OWNER_BAN, 말 줄에 끝맺음 분포."""
+    items = [('제목', title)] + [(f'설명 {i}줄', l) for i, l in enumerate((desc or '').splitlines(), 1) if l.strip()]
+    if props: items += [(f'props {a}', s) for a, s in props_texts(props)]
+    items = [(a, re.sub(r'https?://\S+', ' ', s)) for a, s in items]
+    hits = [(w, i, s, to) for w, (rx, to) in OWNER_BAN.items() for i, (_, s) in enumerate(items, 1) if re.search(rx, s)]
+    msgs = [f'사장님 금지 말 [{w}] {items[i - 1][0]}: {l[:90]} → {to}' for w, i, l, to in hits]
+    if props:   # 같은 말 되풀이는 이어지는 말 줄에서만 잰다(칸·질문·장면 이름은 순서가 없다)
+        sp = props_spoken(props)
+        rep = [h for h in owner_ban(sp) if h[0].startswith('같은 말 바로 되풀이')]
+        msgs += [f'사장님 금지 말 [{w}] 말 {i}줄: {l[:90]} → {to}' for w, i, l, to in rep]
+        hits = hits + rep
+        eb, info = script_endings(sp)
+        msgs += [f'끝맺음 분포 걸림: {x}' for x in eb] + [f'[기록] {x}' for x in info]
+        hits = hits or eb
+    return (not hits), (msgs or ['사장님 금지 말(제목·설명' + ('·말·자막' if props else '') + ') — 통과'])
 
 
 # 12/18 사장님 "요 자가 어색한 부분들도 있는데, 유튜브 비슷한 주제들 보고 한국말 좀 연구해봐" — v2.5는 말 줄 93%가 '~어요'로 끝났다.

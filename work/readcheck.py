@@ -334,6 +334,12 @@ def speech_mix(text):
         return [(f'말투가 섞였다 — 존댓말 {polite}문장, 평어체 {plain}문장. 한 글은 하나로 간다', 0, '')]
     return []
 
+def _owner_ban(text):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import aitell
+    return aitell.owner_ban([l for l in text.splitlines() if l.strip()])
+
+
 def check(text, title=None, board=None):
     out = []
     ss = sents(text)
@@ -364,6 +370,10 @@ def check(text, title=None, board=None):
                 out.append(('제목말빠짐', 0, f'"{w}" {why}'))
     for why, i, frag in opening(text) + speech_mix(text) + body_style(text):
         out.append(('본문말투', i, f'{why}' + (f' · {frag}' if frag else '')))
+    # 12/18 사장님 금지 말(계산 과정 '합치면·나눠 보면·모두 더하면', 숫자+쯤·정도·가까이, 흉내 말투)은 aitell.OWNER_BAN 목록 하나로 본다.
+    #   그 목록은 대본(aitell spoken_check)에만 연결돼 카페 경로(gates → readcheck·aitell.gate_pkg)는 안 막았다(코디네이터 12/18 확인) — 목록을 새로 만들지 않고 가져다 쓴다.
+    for w, i, l, to in _owner_ban(text):
+        out.append(('사장님금지', i, f'{w} → {to} · {l[:60]}'))
     # 숫자가 중간에서 갈라진 것. 2026-09-26 06시 회차: 문단을 잘게 나누려고 돌린 스크립트가
     # 소수점을 문장 끝으로 보고 잘라 "5.18%"가 "5. 18%"로, "0.93%"가 "0. 93%"로 깨졌다.
     # 본문 세 조각이 그렇게 망가졌는데 readcheck도 selfcheck도 지적 0건으로 통과시켰다.

@@ -12,7 +12,7 @@ lfrender.py gates()가 부른다. 따로:  py -3.12 work/gfxgate.py <ep폴더>
 적용 범위: ENFORCE 편(BD-1·LEV-1)과 ENFORCE_FROM 뒤에 만든 편 폴더는 거부, 그 밖의 옛 편은 '참고'로만 찍는다
 (하루 한 편 롱폼이 오늘 밤 막히지 않게 — 옛 편을 gfx로 옮기면 ENFORCE에 넣는다).
 """
-import os, re, sys, json, glob, datetime
+import math, os, re, sys, json, glob, datetime
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +32,11 @@ CAPTION_H = (862, 962)   # 롱폼 자막(CapLift) 상자 — BD-1 스틸 실측 
 SOURCE_H = 1000          # 출처 줄 글자 위 끝(출처 y 1030, 22px)
 LAYOUT = {'h': dict(y0=330, y1=800, titleY=196, titleLH=72, subGap=56, subLH=40),
           'v': dict(y0=0, y1=1380, titleY=330, titleLH=74, subGap=58, subLH=40)}
+TITLE_PX = 60   # 제목 글자(tokens T.title). 12/19 큰 글자 견본 시트만 바꿔서 잰다(sample_check) — 편 관문은 60 고정
+def title_layout(L, px=None):
+    """tokens.ts titleLayout과 같은 식: 제목이 커지면 제목·부제 자리를 내린다."""
+    px = TITLE_PX if px is None else px; d = px - 60; r = lambda x: int(math.floor(x + 0.5))   # JS Math.round과 같게
+    return L if d == 0 else dict(L, titleY=L['titleY'] + r(d * 0.5), titleLH=r(px * 1.2), subGap=L['subGap'] + r(d * 0.45))
 def _n(x): return 0 if x in (None, '') else (len(x) if isinstance(x, list) else 1)
 _FONTS = {}
 def text_w(s, size, bold=True):
@@ -81,7 +86,7 @@ def width_check(tag, d):
         hint = (d.get('ask') or {}).get('hint') or d.get('sub')
         if hint and wrap_n(_title_text(hint), 30, AW, False) not in (None, 1): out.append(f'{tag}: 장 카드 hint가 한 줄({AW}px)을 넘음 — 줄일 것')
         return out
-    chk(d.get('title'), 60, True, W, '제목'); chk(d.get('sub'), 30, False, W, '부제')
+    chk(d.get('title'), TITLE_PX, True, W, '제목'); chk(d.get('sub'), 30, False, W, '부제')
     if ch == 'barh' and o == 'h':
         for r in (d.get('barh') or {}).get('rows') or []: chk(r.get('name'), 34, True, 500, '막대 이름')
     if ch == 'list' and o == 'h':
@@ -89,7 +94,7 @@ def width_check(tag, d):
         for r in lst.get('rows') or []: chk(r.get('name'), 34, True, (lst.get('nameW') or 620) - 30, 'list 이름')
     return out
 def plot_y(d):
-    o = 'v' if d.get('orient') == 'v' else 'h'; L = LAYOUT[o]
+    o = 'v' if d.get('orient') == 'v' else 'h'; L = title_layout(LAYOUT[o])
     sub = d.get('sub') if d.get('chart') != 'ask' else (d.get('sub') or (d.get('ask') or {}).get('hint'))
     tl, sl = max(1, _n(d.get('title'))), max(1, _n(sub))
     return o, max(L['y0'], L['titleY'] + (tl - 1) * L['titleLH'] + L['subGap'] + (sl - 1) * L['subLH'] + 78), L['y1']

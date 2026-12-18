@@ -17,6 +17,15 @@ export const T = {   // px / 굵기 — tokens.md 2절
   ask: [84, 800], askW: [1560, 952],   // 장 카드 질문(tokens.md 2절 type.ask) · 줄 폭 가로/세로
 } as const;
 
+// 견본 전용(12/19 큰 글자 비교 시트) — preview Root의 GfxS 구성만 값을 넣는다. 편 props로는 못 바꾼다(편 Root엔 Provider 없음).
+//   titlePx: 제목 글자 크기(기본 T.title 60). noAxis: 눈금 글자·격자를 빼고 0 기준선만. 사장님 결정 전에는 공용 기본값을 바꾸지 않는다.
+export const GfxSample = React.createContext<{titlePx?: number; noAxis?: boolean}>({});
+// 제목 크기에 맞춘 제목·부제 자리(60이면 layout 그대로). gfxgate.title_layout과 같은 식.
+export const titleLayout = (lo: Layout, px: number): Layout => {
+  const d = px - T.title[0];
+  return d === 0 ? lo : {...lo, titleY: lo.titleY + Math.round(d * 0.5), titleLH: Math.round(px * 1.2), subGap: lo.subGap + Math.round(d * 0.45)};
+};
+
 export type Orient = 'h' | 'v';   // h = 1920×1080, v = 1080×1920(쇼츠)
 export type Rect = {x0: number; x1: number; y0: number; y1: number};
 export type Layout = {

@@ -1,7 +1,7 @@
 // 선 그래프 + 주석. 가로 격자만, 축선·눈금 없음(0 기준선만 진하게), 범례 없음(선 끝에 이름).
 // 움직임: 선이 왼쪽에서 그려진다. 강조 선(acc)은 비교 선보다 늦게 끝난다. 주석은 지시선이 그어진 뒤 글이 나온다.
 import React from 'react';
-import {C, T, Tone, prog, tone} from './tokens';
+import {C, T, Tone, prog, tone, GfxSample} from './tokens';
 import {Tx, useGfx} from './Frame';
 
 export type AnnotProps = {
@@ -52,7 +52,8 @@ export const Line: React.FC<LineProps> = ({x, y, series, shade, annots = [], dra
   const X = (t: number) => x0 + (t - x.min) / (x.max - x.min) * (x1 - x0);
   const ymin = y.min ?? 0;
   const Y = (v: number) => y1 - (Math.min(Math.max(v, ymin), y.max) - ymin) / (y.max - ymin) * (y1 - y0);
-  const grid: number[] = []; for (let g = ymin; g <= y.max + 1e-9; g += y.step) grid.push(+g.toFixed(6));
+  const bare = !!React.useContext(GfxSample).noAxis;   // 견본 시트만: 0 기준선만
+  const grid: number[] = []; for (let g = ymin; g <= (bare ? ymin : y.max) + 1e-9; g += y.step) grid.push(+g.toFixed(6));
   const ref = y.ref;
   return (
     <g>
@@ -62,7 +63,7 @@ export const Line: React.FC<LineProps> = ({x, y, series, shade, annots = [], dra
       </g>}
       {grid.filter((g) => !ref || Math.abs(g - ref.v) > 1e-9).map((g, i, a) => <g key={g}>
         <line x1={x0} y1={Y(g)} x2={x1} y2={Y(g)} stroke={g === 0 ? C.ink : C.grid} strokeWidth={g === 0 ? 2 : 1.5} />
-        <Tx x={x0 - 16} y={Y(g)} s={i === a.length - 1 && y.unit ? `${g}${y.unit}` : `${g}`} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="rm" />
+        {!bare && <Tx x={x0 - 16} y={Y(g)} s={i === a.length - 1 && y.unit ? `${g}${y.unit}` : `${g}`} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="rm" />}
       </g>)}
       {ref && <g>
         <line x1={x0} y1={Y(ref.v)} x2={x1} y2={Y(ref.v)} stroke={C.tx2} strokeWidth={2} strokeDasharray="9 7" />

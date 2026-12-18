@@ -1,7 +1,7 @@
 // 막대 두 가지. 모서리 각짐(0), 늘 0에서 시작(min을 받지 않는다), 격자는 한 방향만, 범례 없음(막대에 이름).
 // 움직임: 막대가 0에서 자란다(줄마다 6프레임 늦게), 값 글자는 막대가 다 자란 뒤 나타난다.
 import React from 'react';
-import {C, T, Tone, fitBarH, prog, tone} from './tokens';
+import {C, T, Tone, fitBarH, prog, tone, GfxSample} from './tokens';
 import {Tx, useGfx} from './Frame';
 
 export type BarRow = {name: string; sub?: string; v: number; label?: string; hl?: boolean; tone?: Tone};
@@ -61,12 +61,13 @@ export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, gro
   const y0 = plot.y0 + 40, y1 = plot.y1 - (anySub ? 100 : 62) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
   const Y = (v: number) => y1 - v / max * (y1 - y0);
   const n = cols.length, slot = (x1 - x0) / n, bw = Math.min(H ? 200 : 180, slot * 0.56);
-  const tk = ticks(max, step);
+  const bare = !!React.useContext(GfxSample).noAxis;   // 견본 시트만
+  const tk = bare ? [0] : ticks(max, step);
   return (
     <g>
       {tk.map((g, i) => <g key={g}>
         <line x1={x0} y1={Y(g)} x2={x1} y2={Y(g)} stroke={g === 0 ? C.ink : C.grid} strokeWidth={g === 0 ? 2 : 1.5} />
-        <Tx x={x0 - 16} y={Y(g)} s={i === tk.length - 1 ? `${g}${unit}` : `${g}`} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="rm" />
+        {!bare && <Tx x={x0 - 16} y={Y(g)} s={i === tk.length - 1 ? `${g}${unit}` : `${g}`} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="rm" />}
       </g>)}
       {cols.map((c, i) => {
         const cx = x0 + slot * (i + 0.5), p = prog(f, start + 6 + i * 6, grow), q = prog(f, start + 6 + i * 6 + grow - 4, 8);

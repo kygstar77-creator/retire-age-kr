@@ -2,7 +2,7 @@
 // 카드·그림자·둥근 모서리·제목 위 꼬리표 글자 없음(tokens.md 1절). 글자는 모두 props.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, FONT, T, Layout, Orient, Rect, layout, lines, plotTop, prog, useGfxFont} from './tokens';
+import {C, FONT, T, Layout, Orient, Rect, layout, lines, plotTop, prog, useGfxFont, GfxSample, titleLayout} from './tokens';
 
 export type GfxCtx = {lo: Layout; plot: Rect; orient: Orient; f: number; start: number};
 export const Ctx = React.createContext<GfxCtx | null>(null);
@@ -33,7 +33,8 @@ export type FrameProps = {
 export const Frame: React.FC<FrameProps> = ({orient = 'h', title, sub, source, brand = '파이어맵', start = 0, children}) => {
   useGfxFont();
   const f = useCurrentFrame();
-  const lo = layout(orient);
+  const tpx = React.useContext(GfxSample).titlePx ?? T.title[0];   // 견본 시트만 다름
+  const lo = titleLayout(layout(orient), tpx);
   const tl = lines(title), sl = lines(sub);
   const top = plotTop(lo, tl.length, sl.length);
   const plot = {...lo.plot, y0: top};
@@ -44,7 +45,7 @@ export const Frame: React.FC<FrameProps> = ({orient = 'h', title, sub, source, b
     <AbsoluteFill style={{background: C.bg}}>
       <svg width={lo.W} height={lo.H} viewBox={`0 0 ${lo.W} ${lo.H}`} style={{position: 'absolute', inset: 0}}>
         <rect x={lo.L} y={lo.markY} width={72} height={10} fill={C.acc} />
-        {tl.map((t, i) => <Tx key={'t' + i} x={lo.L} y={lo.titleY + i * lo.titleLH} s={t} size={T.title[0]} w={T.title[1]} />)}
+        {tl.map((t, i) => <Tx key={'t' + i} x={lo.L} y={lo.titleY + i * lo.titleLH} s={t} size={tpx} w={T.title[1]} />)}
         {sl.map((t, i) => <Tx key={'s' + i} x={lo.L} y={subY + i * lo.subLH} s={t} size={T.sub[0]} w={T.sub[1]} fill={C.tx2} />)}
         <Ctx.Provider value={{lo, plot, orient, f, start}}>{children}</Ctx.Provider>
         <g opacity={op}>

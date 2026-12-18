@@ -1,0 +1,144 @@
+{
+ "pick": {
+  "now": 60,
+  "mid": 78,
+  "big": 103
+ },
+ "cells": {
+  "16_big_100": {
+   "maxh": 8.75,
+   "lines": 8,
+   "cap": 0
+  },
+  "16_big_103": {
+   "maxh": 9.38,
+   "lines": 8,
+   "cap": 0
+  },
+  "16_big_94": {
+   "maxh": 8.13,
+   "lines": 8,
+   "cap": 0
+  },
+  "16_big_97": {
+   "maxh": 9.17,
+   "lines": 8,
+   "cap": 0
+  },
+  "16_mid_72": {
+   "maxh": 7.08,
+   "lines": 13,
+   "cap": 0
+  },
+  "16_mid_74": {
+   "maxh": 6.25,
+   "lines": 13,
+   "cap": 0
+  },
+  "16_mid_76": {
+   "maxh": 6.67,
+   "lines": 13,
+   "cap": 0
+  },
+  "16_mid_78": {
+   "maxh": 7.08,
+   "lines": 14,
+   "cap": 0
+  },
+  "16_now_60": {
+   "maxh": 6.04,
+   "lines": 13,
+   "cap": 0
+  },
+  "23_big_100": {
+   "maxh": 8.96,
+   "lines": 7,
+   "cap": 0
+  },
+  "23_big_103": {
+   "maxh": 9.38,
+   "lines": 7,
+   "cap": 0
+  },
+  "23_big_94": {
+   "maxh": 8.54,
+   "lines": 9,
+   "cap": 0
+  },
+  "23_big_97": {
+   "maxh": 8.54,
+   "lines": 8,
+   "cap": 0
+  },
+  "23_mid_72": {
+   "maxh": 6.25,
+   "lines": 11,
+   "cap": 0
+  },
+  "23_mid_74": {
+   "maxh": 6.67,
+   "lines": 9,
+   "cap": 0
+  },
+  "23_mid_76": {
+   "maxh": 7.08,
+   "lines": 11,
+   "cap": 0
+  },
+  "23_mid_78": {
+   "maxh": 7.08,
+   "lines": 12,
+   "cap": 0
+  },
+  "23_now_60": {
+   "maxh": 5.63,
+   "lines": 12,
+   "cap": 0
+  },
+  "2_big_100": {
+   "maxh": 8.33,
+   "lines": 8,
+   "cap": 0
+  },
+  "2_big_103": {
+   "maxh": 8.75,
+   "lines": 8,
+   "cap": 0
+  },
+  "2_big_94": {
+   "maxh": 8.13,
+   "lines": 8,
+   "cap": 0
+  },
+  "2_big_97": {
+   "maxh": 8.33,
+   "lines": 8,
+   "cap": 0
+  },
+  "2_mid_72": {
+   "maxh": 6.25,
+   "lines": 13,
+   "cap": 0
+  },
+  "2_mid_74": {
+   "maxh": 6.67,
+   "lines": 13,
+   "cap": 0
+  },
+  "2_mid_76": {
+   "maxh": 6.67,
+   "lines": 13,
+   "cap": 0
+  },
+  "2_mid_78": {
+   "maxh": 6.67,
+   "lines": 13,
+   "cap": 0
+  },
+  "2_now_60": {
+   "maxh": 5.42,
+   "lines": 13,
+   "cap": 0
+  }
+ }
+}

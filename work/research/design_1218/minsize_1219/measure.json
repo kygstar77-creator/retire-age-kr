@@ -1,0 +1,51 @@
+{
+ "now_2": {
+  "maxh": 5.42,
+  "lines": 13,
+  "min_box": 30,
+  "min_px": 20,
+  "cap": 0
+ },
+ "s2": {
+  "maxh": 8.54,
+  "lines": 10,
+  "min_box": 51,
+  "min_px": 46,
+  "cap": 0
+ },
+ "now_16": {
+  "maxh": 6.04,
+  "lines": 13,
+  "min_box": 40,
+  "min_px": 33,
+  "cap": 0
+ },
+ "s16": {
+  "maxh": 10.0,
+  "lines": 14,
+  "min_box": 57,
+  "min_px": 54,
+  "cap": 0
+ },
+ "now_23": {
+  "maxh": 5.63,
+  "lines": 12,
+  "min_box": 16,
+  "min_px": 3,
+  "cap": 0
+ },
+ "s23a": {
+  "maxh": 9.79,
+  "lines": 11,
+  "min_box": 50,
+  "min_px": 45,
+  "cap": 0
+ },
+ "s23b": {
+  "maxh": 9.79,
+  "lines": 12,
+  "min_box": 36,
+  "min_px": 28,
+  "cap": 0
+ }
+}

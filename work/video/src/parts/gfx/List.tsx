@@ -6,7 +6,7 @@
 // 움직임: 줄마다 6프레임 늦게 나타난다(밀려 올라오지 않음, 투명도만).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, FONT, T, Orient, fitList, layout, lines, prog, useGfxFont} from './tokens';
+import {C, FONT, T, Orient, fitList, layout, lines, prog, useGfxFont, useT, GfxSample} from './tokens';
 import {Tx, useGfx} from './Frame';
 
 // hl: 값이 하나면 true. 값이 여럿(칸 대조)이면 주황으로 칠할 칸 번호(0부터) — 한 줄 안 두 값 주황은 gfxgate가 막는다(12/18)
@@ -20,16 +20,16 @@ export type ListProps = {
 const vals = (r: ListRow) => (Array.isArray(r.value) ? r.value : [r.value]);
 
 export const List: React.FC<ListProps> = ({rows, head, nameW = 620, note}) => {
-  const {lo, plot, orient, f, start} = useGfx();
+  const {lo, plot, orient, f, start} = useGfx(), Z = useT(), fo = React.useContext(GfxSample).fit;
   const H = orient === 'h', n = rows.length, k = Math.max(1, ...rows.map((r) => vals(r).length));
   // 줄 수에 맞춰 간격을 plot 안으로 줄인다. 간격이 넉넉하면 값 48/800, 좁으면 34/800(글자 크기는 두 가지만)
-  const {top, pitch, big} = fitList(n, !!head, !!note, rows.some((r) => r.sub), orient, plot.y0, plot.y1);
-  const vs = big ? T.valueHl[0] : T.labelStrong[0];
+  const {top, pitch, big} = fitList(n, !!head, !!note, rows.some((r) => r.sub), orient, plot.y0, plot.y1, fo);
+  const vs = big ? Z.valueHl[0] : Z.labelStrong[0];
   const vx0 = H ? lo.L + nameW : lo.L, colW = (lo.R - vx0) / k;
   const op = (i: number) => prog(f, start + 4 + i * 6, 10);
   return (
     <g>
-      {head && head.map((h, j) => <Tx key={'h' + j} x={vx0 + j * colW} y={plot.y0 + 30} s={h} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="ls" op={op(0)} />)}
+      {head && head.map((h, j) => <Tx key={'h' + j} x={vx0 + j * colW} y={plot.y0 + 30 + (Z.axis[0] - 24)} s={h} size={Z.axis[0]} w={Z.axis[1]} fill={C.tx2} a="ls" op={op(0)} />)}
       {head && <line x1={lo.L} y1={top} x2={lo.R} y2={top} stroke={C.ink} strokeWidth={2} opacity={op(0)} />}
       {rows.map((r, i) => {
         const y = top + i * pitch, mid = y + pitch / 2, o = op(i + 1);
@@ -38,19 +38,19 @@ export const List: React.FC<ListProps> = ({rows, head, nameW = 620, note}) => {
         return <g key={i} opacity={o}>
           {H
             ? <>
-                <Tx x={lo.L} y={r.sub ? mid - 8 : mid} s={r.name} size={T.labelStrong[0]} w={T.labelStrong[1]} a={r.sub ? 'ls' : 'lm'} />
-                {r.sub && <Tx x={lo.L} y={mid + 30} s={r.sub} size={T.axis[0]} w={500} fill={C.tx2} />}
+                <Tx x={lo.L} y={r.sub ? mid - 8 : mid} s={r.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} a={r.sub ? 'ls' : 'lm'} />
+                {r.sub && <Tx x={lo.L} y={mid + 30} s={r.sub} size={Z.axis[0]} w={500} fill={C.tx2} />}
                 {vals(r).map((v, j) => <Tx key={j} x={vx0 + j * colW} y={mid} s={v} size={vs} w={800} fill={vcol(j)} a="lm" />)}
               </>
             : <>
-                <Tx x={lo.L} y={y + 46} s={<>{r.name}{r.sub && <tspan fontSize={T.axis[0]} fontWeight={500} fill={C.tx2} dx={12}>{r.sub}</tspan>}</>}
-                    size={T.labelStrong[0]} w={T.labelStrong[1]} />
+                <Tx x={lo.L} y={y + 46} s={<>{r.name}{r.sub && <tspan fontSize={Z.axis[0]} fontWeight={500} fill={C.tx2} dx={12}>{r.sub}</tspan>}</>}
+                    size={Z.labelStrong[0]} w={Z.labelStrong[1]} />
                 {vals(r).map((v, j) => <Tx key={j} x={vx0 + j * colW} y={y + 46 + vs * 1.15} s={v} size={vs} w={800} fill={vcol(j)} />)}
               </>}
           <line x1={lo.L} y1={y + pitch} x2={lo.R} y2={y + pitch} stroke={C.grid} strokeWidth={1.5} />
         </g>;
       })}
-      {note && <Tx x={lo.L} y={top + n * pitch + 56} s={note} size={T.note[0]} w={T.note[1]} fill={C.tx3} op={op(n + 1)} />}
+      {note && <Tx x={lo.L} y={top + n * pitch + 56} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} op={op(n + 1)} />}
     </g>
   );
 };

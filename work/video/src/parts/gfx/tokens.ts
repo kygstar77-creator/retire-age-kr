@@ -19,7 +19,15 @@ export const T = {   // px / 굵기 — tokens.md 2절
 
 // 견본 전용(12/19 큰 글자 비교 시트) — preview Root의 GfxS 구성만 값을 넣는다. 편 props로는 못 바꾼다(편 Root엔 Provider 없음).
 //   titlePx: 제목 글자 크기(기본 T.title 60). noAxis: 눈금 글자·격자를 빼고 0 기준선만. 사장님 결정 전에는 공용 기본값을 바꾸지 않는다.
-export const GfxSample = React.createContext<{titlePx?: number; noAxis?: boolean}>({});
+export type Sz = readonly [number, number];
+export const T_EXTRA = {endV: [34, 800], endN: [24, 600], shade: [22, 500], barSub: [26, 500]} as const;   // 부품 안에 박혀 있던 글자 크기(선 끝 이름표·음영 글·막대 sub)
+export type TKey = keyof typeof T | keyof typeof T_EXTRA;
+//   T: 글자 크기 덮어쓰기 · lo: 제목·부제 자리 덮어쓰기 · fit: fitList 머리 높이·간격 하한(12/19 최소 글자 견본)
+export type GfxSampleV = {titlePx?: number; noAxis?: boolean; T?: Partial<Record<TKey, Sz>>; lo?: Partial<Layout>; fit?: FitOpt};
+export type FitOpt = {head?: number; minP?: number; bigAt?: number};
+export const GfxSample = React.createContext<GfxSampleV>({});
+// 부품이 쓰는 글자 크기: 기본은 T·T_EXTRA 그대로, 견본 구성(GfxS)에서만 덮어쓴다
+export const useT = (): Record<TKey, Sz> => ({...T, ...T_EXTRA, ...(React.useContext(GfxSample).T ?? {})} as Record<TKey, Sz>);
 // 제목 크기에 맞춘 제목·부제 자리(60이면 layout 그대로). gfxgate.title_layout과 같은 식.
 export const titleLayout = (lo: Layout, px: number): Layout => {
   const d = px - T.title[0];
@@ -30,7 +38,7 @@ export type Orient = 'h' | 'v';   // h = 1920×1080, v = 1080×1920(쇼츠)
 export type Rect = {x0: number; x1: number; y0: number; y1: number};
 export type Layout = {
   W: number; H: number; L: number; R: number; markY: number; titleY: number; titleLH: number; subGap: number; subLH: number;
-  plot: Rect; srcY: number;   // 가로판 plot 아래 끝 800: 롱폼 자막 상자(CapLift, 스틸 실측 y 865~960)를 비운다 — x축 글자 바닥 ≈ y1+48 = 848
+  plot: Rect; srcY: number; plotPad?: number;   // 가로판 plot 아래 끝 800: 롱폼 자막 상자(CapLift, 스틸 실측 y 865~960)를 비운다 — x축 글자 바닥 ≈ y1+48 = 848
 };
 // 가로: build_samples.py 좌표 그대로. 세로: 쇼츠 위 220·아래 420px은 화면 단추·자막 자리라 비운다.
 export const layout = (o: Orient = 'h'): Layout => o === 'h'
@@ -39,7 +47,7 @@ export const layout = (o: Orient = 'h'): Layout => o === 'h'
 
 // 제목·부제 줄 수에 따라 그래프 위 끝을 내린다(세로는 줄바꿈이 잦다).
 export const plotTop = (lo: Layout, titleLines: number, subLines: number) =>
-  Math.max(lo.plot.y0, lo.titleY + (titleLines - 1) * lo.titleLH + lo.subGap + (subLines - 1) * lo.subLH + 78);
+  Math.max(lo.plot.y0, lo.titleY + (titleLines - 1) * lo.titleLH + lo.subGap + (subLines - 1) * lo.subLH + (lo.plotPad ?? 78));
 
 export const lines = (s?: string | string[]) => (s == null ? [] : Array.isArray(s) ? s : [s]);
 
@@ -67,9 +75,9 @@ export const fitBarH = (n: number, note: boolean, orient: Orient, y0: number, y1
   let p = base; while (p > minP && need(p) > y1) p -= 1;
   return {top, pitch: p, bh: Math.min(96, Math.round(p / 2)), gap: Math.min(82, p * 0.43), over: need(p) > y1};
 };
-export const fitList = (n: number, head: boolean, note: boolean, sub: boolean, orient: Orient, y0: number, y1: number) => {
-  const top = y0 + (head ? 70 : 20), avail = y1 - top - (note ? 80 : 0);
-  const base = orient === 'h' ? (n <= 5 ? 128 : 96) : (n <= 5 ? 176 : 140), minP = orient === 'h' ? (sub ? 84 : 60) : 120;
+export const fitList = (n: number, head: boolean, note: boolean, sub: boolean, orient: Orient, y0: number, y1: number, o: FitOpt = {}) => {
+  const top = y0 + (head ? (o.head ?? 70) : 20), avail = y1 - top - (note ? 80 : 0);
+  const base = orient === 'h' ? (n <= 5 ? 128 : 96) : (n <= 5 ? 176 : 140), minP = o.minP ?? (orient === 'h' ? (sub ? 84 : 60) : 120);
   const p = Math.max(minP, Math.min(base, Math.floor(avail / Math.max(1, n))));
-  return {top, pitch: p, big: orient === 'h' ? p >= 80 : p >= 150, over: p * n > avail};
+  return {top, pitch: p, big: p >= (o.bigAt ?? (orient === 'h' ? 80 : 150)), over: p * n > avail};
 };

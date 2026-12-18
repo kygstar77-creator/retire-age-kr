@@ -32,11 +32,35 @@ CAPTION_H = (862, 962)   # 롱폼 자막(CapLift) 상자 — BD-1 스틸 실측 
 SOURCE_H = 1000          # 출처 줄 글자 위 끝(출처 y 1030, 22px)
 LAYOUT = {'h': dict(y0=330, y1=800, titleY=196, titleLH=72, subGap=56, subLH=40),
           'v': dict(y0=0, y1=1380, titleY=330, titleLH=74, subGap=58, subLH=40)}
+# 12/19 최소 글자(registry '그래프 글자 최소 크기'): 휴대폰 세로 화면(가로 393pt, iPhone 15·16)에 1920 영상이 꽉 차면 1px = 393/1920pt.
+#   Apple HIG iOS 최소 글자 11pt(typography 표 'iOS, iPadOS 17 pt / 11 pt') → 11 × 1920 / 393 = 53.7 → 54px. 출처 줄·이름(오른쪽 아래)만 예외(B-48: 경쟁 출처 줄 20~22px@1080).
+#   MIN_ENFORCE는 공용 글자 크기를 견본 확인 뒤 바꿀 때 켠다(지금 켜면 24px 눈금인 BD-1·LEV-1이 모두 막힘). 견본은 size_problems로 같은 검사를 받는다.
+MIN_PX, MIN_ENFORCE = 54, False
+MIN_EXEMPT = {'source'}
+SZ = dict(title=60, sub=30, labelStrong=34, valueHl=48, axis=24, note=24, endV=34, endN=24, shade=22, barSub=26)   # tokens T·T_EXTRA(견본은 바꿔서 잰다)
+LO, FIT = {}, {}   # 견본 layout·fitList 덮어쓰기(tokens GfxSample lo·fit)
+def tokens_sizes(vid=None):
+    """tokens.ts의 T·T_EXTRA 글자 크기(px) — {이름: px}."""
+    src = open(os.path.join(vid or VID, 'src', 'parts', 'gfx', 'tokens.ts'), encoding='utf-8').read(); out = {}
+    for blk in re.findall(r'export const (?:T|T_EXTRA) = \{(.*?)\}', src, re.S):
+        for k, v in re.findall(r'(\w+): \[(\d+), \d+\]', blk): out[k] = int(v)
+    return out
+def literal_sizes(vid=None):
+    """gfx 부품 안에 숫자로 박힌 글자 크기 {파일:줄: px} — 토큰을 거치지 않은 글자도 최소 크기 검사를 받게."""
+    out = {}
+    for f in glob.glob(os.path.join(vid or VID, 'src', 'parts', 'gfx', '*.tsx')):
+        for i, ln in enumerate(open(f, encoding='utf-8'), 1):
+            if 'source' in ln or 'brand' in ln: continue   # 출처 줄·이름은 예외(MIN_EXEMPT)
+            for m in re.finditer(r'(?:size|fontSize)(?:=\{|: )(\d+)', ln): out[f'{os.path.basename(f)}:{i}'] = int(m.group(1))
+    return out
+def size_problems(sizes, tag='글자 크기'):
+    return [f'{tag}: {k} {v}px < 최소 {MIN_PX}px(휴대폰 11pt)' for k, v in sorted(sizes.items())
+            if k not in MIN_EXEMPT and k not in ('ask', 'askW') and v < MIN_PX]
 TITLE_PX = 60   # 제목 글자(tokens T.title). 12/19 큰 글자 견본 시트만 바꿔서 잰다(sample_check) — 편 관문은 60 고정
 def title_layout(L, px=None):
     """tokens.ts titleLayout과 같은 식: 제목이 커지면 제목·부제 자리를 내린다."""
     px = TITLE_PX if px is None else px; d = px - 60; r = lambda x: int(math.floor(x + 0.5))   # JS Math.round과 같게
-    return L if d == 0 else dict(L, titleY=L['titleY'] + r(d * 0.5), titleLH=r(px * 1.2), subGap=L['subGap'] + r(d * 0.45))
+    return dict(L, **LO) if d == 0 else dict(L, **{**dict(titleY=L['titleY'] + r(d * 0.5), titleLH=r(px * 1.2), subGap=L['subGap'] + r(d * 0.45)), **LO})
 def _n(x): return 0 if x in (None, '') else (len(x) if isinstance(x, list) else 1)
 _FONTS = {}
 def text_w(s, size, bold=True):
@@ -86,18 +110,24 @@ def width_check(tag, d):
         hint = (d.get('ask') or {}).get('hint') or d.get('sub')
         if hint and wrap_n(_title_text(hint), 30, AW, False) not in (None, 1): out.append(f'{tag}: 장 카드 hint가 한 줄({AW}px)을 넘음 — 줄일 것')
         return out
-    chk(d.get('title'), TITLE_PX, True, W, '제목'); chk(d.get('sub'), 30, False, W, '부제')
+    chk(d.get('title'), TITLE_PX, True, W, '제목'); chk(d.get('sub'), SZ['sub'], False, W, '부제')
+    if ch == 'barv' and o == 'h':
+        cols = (d.get('barv') or {}).get('cols') or []
+        for c in cols: chk(c.get('name'), SZ['labelStrong'], True, (1720 - 200 - 3 * (SZ['axis'] - 24)) / max(1, len(cols)) - 10, '막대 이름')
     if ch == 'barh' and o == 'h':
         for r in (d.get('barh') or {}).get('rows') or []: chk(r.get('name'), 34, True, 500, '막대 이름')
     if ch == 'list' and o == 'h':
         lst = d.get('list') or {}
-        for r in lst.get('rows') or []: chk(r.get('name'), 34, True, (lst.get('nameW') or 620) - 30, 'list 이름')
+        for r in lst.get('rows') or []: chk(r.get('name'), SZ['labelStrong'], True, (lst.get('nameW') or 620) - 30, 'list 이름')
+        k = max([len(r['value']) if isinstance(r.get('value'), list) else 1 for r in lst.get('rows') or []] or [1]); colW = (1800 - 120 - (lst.get('nameW') or 620)) / k
+        for r in lst.get('rows') or []: chk(r.get('value'), SZ['valueHl'], True, colW - 20, 'list 값')
+        chk(lst.get('head'), SZ['axis'], False, colW - 20, 'list 머리')
     return out
 def plot_y(d):
     o = 'v' if d.get('orient') == 'v' else 'h'; L = title_layout(LAYOUT[o])
     sub = d.get('sub') if d.get('chart') != 'ask' else (d.get('sub') or (d.get('ask') or {}).get('hint'))
     tl, sl = max(1, _n(d.get('title'))), max(1, _n(sub))
-    return o, max(L['y0'], L['titleY'] + (tl - 1) * L['titleLH'] + L['subGap'] + (sl - 1) * L['subLH'] + 78), L['y1']
+    return o, max(L['y0'], L['titleY'] + (tl - 1) * L['titleLH'] + L['subGap'] + (sl - 1) * L['subLH'] + L.get('plotPad', 78)), L['y1']
 def fit_barh(n, note, o, y0, y1, sub=True):
     top, base, minp, nh = y0 + 30, (190 if o == 'h' else 230), ((84 if sub else 64) if o == 'h' else 130), (92 if note else 0)
     need = lambda p: top + 25 + p * (n - 0.5) + min(96, p / 2) / 2 + min(82, p * 0.43) + nh
@@ -105,8 +135,8 @@ def fit_barh(n, note, o, y0, y1, sub=True):
     while p > minp and need(p) > y1: p -= 1
     return p, need(p) > y1
 def fit_list(n, head, note, sub, o, y0, y1):
-    top = y0 + (70 if head else 20); avail = y1 - top - (80 if note else 0)
-    base = (128 if n <= 5 else 96) if o == 'h' else (176 if n <= 5 else 140); minp = (84 if sub else 60) if o == 'h' else 120
+    top = y0 + (FIT.get('head', 70) if head else 20); avail = y1 - top - (80 if note else 0)
+    base = (128 if n <= 5 else 96) if o == 'h' else (176 if n <= 5 else 140); minp = FIT.get('minP', (84 if sub else 60) if o == 'h' else 120)
     p = max(minp, min(base, avail // max(1, n)))
     return p, p * n > avail
 
@@ -231,13 +261,17 @@ def scene_check(i, s):
         if sum(1 for s2 in ln.get('series') or [] if s2.get('tone') == 'acc') > 1: probs.append(f'{tag}: 주황 강조 선이 둘 이상')
         ymin = (ln.get('y') or {}).get('min', 0) or 0
         o, py0, py1 = plot_y(d); ymax = (ln.get('y') or {}).get('max') or 1; xs = ln.get('x') or {}
-        if o == 'h' and py1 + 48 > CAPTION_H[0]: probs.append(f'{tag}: x축 글자 바닥 {py1 + 48}가 자막 띠({CAPTION_H[0]}~)에 걸림')
+        ly1 = py1 - int(math.floor((SZ['axis'] - 24) * 0.8 + 0.5)); xb = ly1 + 18 + int(math.floor(SZ['axis'] * 1.25 + 0.5))   # Line.tsx y1 · 기본(24px)이면 py1+48
+        if o == 'h' and xb > CAPTION_H[0]: probs.append(f'{tag}: x축 글자 바닥 {xb}가 자막 띠({CAPTION_H[0]}~)에 걸림')
+        py1 = ly1
         for a in ln.get('annots') or []:
             try:
                 yy = py1 - (a['v'] - ymin) / (ymax - ymin) * (py1 - py0) + a.get('dy', -110) - 8
-                xx = 200 + (a['t'] - xs['min']) / (xs['max'] - xs['min']) * (1520 - 200) + a.get('dx', 60) + 8
+                lx0 = 200 + int(math.floor((SZ['axis'] - 24) * 3 + 0.5))
+                xx = lx0 + (a['t'] - xs['min']) / (xs['max'] - xs['min']) * (1520 - lx0) + a.get('dx', 60) + 8
             except (KeyError, TypeError, ZeroDivisionError): continue
-            if o == 'h' and (yy + 14 > CAPTION_H[0] or yy - 14 < 270 or xx < 120 or xx > 1700):
+            tw = text_w(a.get('text', ''), SZ['note'], True) or 0; hh = SZ['note'] * 0.6
+            if o == 'h' and (yy + hh > CAPTION_H[0] or yy - hh < 270 or xx < 120 or xx + tw > 1800):
                 probs.append(f'{tag}: 주석 "{a.get("text", "")[:20]}" 글자 자리(x {xx:.0f}, y {yy:.0f})가 그래프 칸 밖·자막 띠·제목에 걸림 — dx·dy 조정')
         if ymin != 0 and not (ln.get('y') or {}).get('note'): probs.append(f'{tag}: 선 그래프 세로축이 {ymin}부터 — y.note로 0이 아님을 밝힐 것')
     elif ch == 'list':
@@ -285,6 +319,7 @@ def check(ep, vid=VID, props=None):
     for i, s in enumerate(scenes):
         if isinstance(s, dict): probs += scene_check(i, s)
     n_gfx = sum(1 for s in scenes if isinstance(s, dict) and s.get('kind') == 'gfx')
+    if n_gfx and MIN_ENFORCE: probs += size_problems(tokens_sizes(vid), '공용 글자 크기(tokens.ts)') + size_problems(literal_sizes(vid), '부품에 박힌 글자 크기')
     if n_gfx:
         tp, _ = tsx_check(ep, vid); probs += tp
     if not probs: return True, [f'통과 · 그래프 관문(gfx 장면 {n_gfx}개, 옛 그래프 칸 0)']

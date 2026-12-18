@@ -1,7 +1,7 @@
 // 막대 두 가지. 모서리 각짐(0), 늘 0에서 시작(min을 받지 않는다), 격자는 한 방향만, 범례 없음(막대에 이름).
 // 움직임: 막대가 0에서 자란다(줄마다 6프레임 늦게), 값 글자는 막대가 다 자란 뒤 나타난다.
 import React from 'react';
-import {C, T, Tone, fitBarH, prog, tone, GfxSample} from './tokens';
+import {C, Tone, fitBarH, prog, tone, GfxSample, useT} from './tokens';
 import {Tx, useGfx} from './Frame';
 
 export type BarRow = {name: string; sub?: string; v: number; label?: string; hl?: boolean; tone?: Tone};
@@ -16,7 +16,7 @@ export type BarHProps = {rows: BarRow[]; max: number; step: number; unit?: strin
 // 가로 막대: 이름이 길 때(Reuters: 글자를 돌리지 말고 가로 막대로)
 export const BarH: React.FC<BarHProps> = ({rows, max, step, unit = '', note, grow = 20}) => {
   check(rows, max);
-  const {lo, plot, orient, f, start} = useGfx();
+  const {lo, plot, orient, f, start} = useGfx(), Z = useT();
   const H = orient === 'h';
   const x0 = H ? plot.x0 + 520 : plot.x0, x1 = H ? plot.x1 - 160 : plot.x1 - 170;
   const {top, pitch, bh, gap} = fitBarH(rows.length, !!note, orient, plot.y0, plot.y1, rows.some((r) => !!r.sub));   // 줄이 많으면 간격만 줄인다
@@ -28,23 +28,23 @@ export const BarH: React.FC<BarHProps> = ({rows, max, step, unit = '', note, gro
     <g>
       {tk.map((g, i) => <g key={g}>
         <line x1={X(g)} y1={top} x2={X(g)} y2={bottom} stroke={g === 0 ? C.ink : C.grid} strokeWidth={g === 0 ? 2 : 1.5} />
-        <Tx x={X(g)} y={top - 16} s={i === tk.length - 1 ? `${g}${unit}` : `${g}`} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="ms" />
+        <Tx x={X(g)} y={top - 16} s={i === tk.length - 1 ? `${g}${unit}` : `${g}`} size={Z.axis[0]} w={Z.axis[1]} fill={C.tx2} a="ms" />
       </g>)}
       {rows.map((r, i) => {
         const yc = first + i * pitch, p = prog(f, start + 6 + i * 6, grow), q = prog(f, start + 6 + i * 6 + grow - 4, 8);
         const fill = r.tone ? tone(r.tone) : r.hl ? C.acc : C.g2, tcol = r.tone ? tone(r.tone) : r.hl ? C.acc : C.g1;
         return <g key={i}>
           <rect x={X(0)} y={yc - bh / 2} width={Math.max(0, X(r.v * p) - X(0))} height={bh} fill={fill} />
-          {H ? <><Tx x={lo.L} y={yc - 8} s={r.name} size={T.labelStrong[0]} w={T.labelStrong[1]} />
-                 {r.sub && <Tx x={lo.L} y={yc + 34} s={r.sub} size={26} w={500} fill={C.tx2} />}</>
-             : <Tx x={x0} y={yc - bh / 2 - 16} s={<>{r.name}{r.sub && <tspan fontSize={26} fontWeight={500} fill={C.tx2} dx={12}>{r.sub}</tspan>}</>}
-                   size={T.labelStrong[0]} w={T.labelStrong[1]} />}
-          <Tx x={X(r.v) + 18} y={yc} s={fmt(r, unit)} size={T.valueHl[0]} w={T.valueHl[1]} fill={tcol} a="lm" op={q} />
+          {H ? <><Tx x={lo.L} y={yc - 8} s={r.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} />
+                 {r.sub && <Tx x={lo.L} y={yc + 34} s={r.sub} size={Z.barSub[0]} w={Z.barSub[1]} fill={C.tx2} />}</>
+             : <Tx x={x0} y={yc - bh / 2 - 16} s={<>{r.name}{r.sub && <tspan fontSize={Z.barSub[0]} fontWeight={Z.barSub[1]} fill={C.tx2} dx={12}>{r.sub}</tspan>}</>}
+                   size={Z.labelStrong[0]} w={Z.labelStrong[1]} />}
+          <Tx x={X(r.v) + 18} y={yc} s={fmt(r, unit)} size={Z.valueHl[0]} w={Z.valueHl[1]} fill={tcol} a="lm" op={q} />
         </g>;
       })}
       {note && <g opacity={prog(f, start + 6 + rows.length * 6 + grow, 10)}>
         <path d={`M${x0} ${bottom + 50} V${bottom + 80} H${x0 + 24}`} stroke={C.tx3} strokeWidth={1.5} fill="none" />
-        <Tx x={x0 + 34} y={bottom + 80} s={note} size={T.note[0]} w={T.note[1]} fill={C.tx3} a="lm" />
+        <Tx x={x0 + 34} y={bottom + 80} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} a="lm" />
       </g>}
     </g>
   );
@@ -54,11 +54,12 @@ export type BarVProps = {cols: BarRow[]; max: number; step: number; unit?: strin
 // 세로 막대(시점 비교 등). 가로 격자만, y 글자는 왼쪽 밖, 맨 위 눈금에만 단위.
 export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, grow = 20}) => {
   check(cols, max);
-  const {plot, orient, f, start} = useGfx();
+  const {plot, orient, f, start} = useGfx(), Z = useT();
   const H = orient === 'h';
-  const x0 = plot.x0 + 80, x1 = H ? plot.x1 - 80 : plot.x1;
+  // 글자가 기본보다 크면(견본) 왼쪽 눈금 칸·아래 이름 칸·위 값 칸을 그만큼 넓힌다 — 기본 크기에선 0
+  const x0 = plot.x0 + 80 + Math.round((Z.axis[0] - 24) * 3), x1 = H ? plot.x1 - 80 : plot.x1;
   const anySub = cols.some((c) => c.sub);
-  const y0 = plot.y0 + 40, y1 = plot.y1 - (anySub ? 100 : 62) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
+  const y0 = plot.y0 + 40 + (Z.valueHl[0] - 48), y1 = plot.y1 - (anySub ? 100 : 62) - Math.round((Z.labelStrong[0] - 34) * 1.2) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
   const Y = (v: number) => y1 - v / max * (y1 - y0);
   const n = cols.length, slot = (x1 - x0) / n, bw = Math.min(H ? 200 : 180, slot * 0.56);
   const bare = !!React.useContext(GfxSample).noAxis;   // 견본 시트만
@@ -67,19 +68,19 @@ export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, gro
     <g>
       {tk.map((g, i) => <g key={g}>
         <line x1={x0} y1={Y(g)} x2={x1} y2={Y(g)} stroke={g === 0 ? C.ink : C.grid} strokeWidth={g === 0 ? 2 : 1.5} />
-        {!bare && <Tx x={x0 - 16} y={Y(g)} s={i === tk.length - 1 ? `${g}${unit}` : `${g}`} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="rm" />}
+        {!bare && <Tx x={x0 - 16} y={Y(g)} s={i === tk.length - 1 ? `${g}${unit}` : `${g}`} size={Z.axis[0]} w={Z.axis[1]} fill={C.tx2} a="rm" />}
       </g>)}
       {cols.map((c, i) => {
         const cx = x0 + slot * (i + 0.5), p = prog(f, start + 6 + i * 6, grow), q = prog(f, start + 6 + i * 6 + grow - 4, 8);
         const fill = c.tone ? tone(c.tone) : c.hl ? C.acc : C.g2, tcol = c.tone ? tone(c.tone) : c.hl ? C.acc : C.g1;
         return <g key={i}>
           <rect x={cx - bw / 2} y={Y(c.v * p)} width={bw} height={Math.max(0, Y(0) - Y(c.v * p))} fill={fill} />
-          <Tx x={cx} y={Y(c.v) - 16} s={fmt(c, unit)} size={T.valueHl[0]} w={T.valueHl[1]} fill={tcol} a="ms" op={q} />
-          <Tx x={cx} y={y1 + 18} s={c.name} size={T.labelStrong[0]} w={T.labelStrong[1]} a="ma" />
-          {c.sub && <Tx x={cx} y={y1 + 62} s={c.sub} size={26} w={500} fill={C.tx2} a="ma" />}
+          <Tx x={cx} y={Y(c.v) - 16} s={fmt(c, unit)} size={Z.valueHl[0]} w={Z.valueHl[1]} fill={tcol} a="ms" op={q} />
+          <Tx x={cx} y={y1 + 18} s={c.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} a="ma" />
+          {c.sub && <Tx x={cx} y={y1 + 62} s={c.sub} size={Z.barSub[0]} w={Z.barSub[1]} fill={C.tx2} a="ma" />}
         </g>;
       })}
-      {note && <Tx x={x0} y={plot.y1 - 6} s={note} size={T.note[0]} w={T.note[1]} fill={C.tx3} op={prog(f, start + 6 + n * 6 + grow, 10)} />}
+      {note && <Tx x={x0} y={plot.y1 - 6} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} op={prog(f, start + 6 + n * 6 + grow, 10)} />}
     </g>
   );
 };

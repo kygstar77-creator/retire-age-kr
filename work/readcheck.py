@@ -105,7 +105,9 @@ def acronyms(text):
     """설명 없이 튀어나온 영문 약어·티커. 사장님 2026-09-24 "레나 주가가 뭔데?" —
     처음 나올 때 무엇인지 안 밝히면 독자가 못 따라온다."""
     KNOWN = {'ETF', 'API', 'GDP', 'CPI', 'PPI', 'FOMC', 'EPS', 'PER', 'PBR', 'ROE', 'ISA', 'IRP',
-             'DSR', 'LTV', 'DTI', 'IPO', 'CEO', 'GDP', 'US', 'EU', 'PDF', 'TV', 'AI'}
+             'DSR', 'LTV', 'DTI', 'IPO', 'CEO', 'GDP', 'US', 'EU', 'PDF', 'TV', 'AI',
+             'CD'}   # 12/18 kwvol 월 검색: CD금리 14,180 · 양도성예금증서 700 · LTV 7,770(이미 목록) — 사람들은 'CD금리'로 쓴다.
+             #   '양도성예금증서(CD)'로 풀어 쓰게 하자 checklist가 '용어 뜻 설명'으로 걸었다(jdrate1218 시험 2·3) — 두 관문이 서로 막았다
     GROUPS = {'SK', 'LG', 'KB', 'GS', 'CJ', 'HD', 'KT', 'LS', 'HL', 'DB', 'NH', 'IBK', 'BNK', 'KCC', 'SH', 'LH', 'HUG', 'JP'}
     first, bad = {}, []
     ss = sents(text)
@@ -266,6 +268,12 @@ BODY_BAD = [
     (r'여기까지가\s', '"여기까지가 ~입니다" — 맺음말 군더더기'),
 ]
 
+# 12/18 사장님 "필요한 숫자는 써야지!"(롱폼 BD-1, 8be9613에서 aitell 숫자 밀도·script_numbers를 기록만으로 바꿈) — 카페도 같은 원칙.
+#   숫자 개수만 세는 지적(1,000자당 35개·숫자 문장 네 줄 연달아·한 문장 숫자 5개)은 NOTE를 붙여 check_read_note.txt에 기록만 하고 막지 않는다.
+#   이유: 12/3 이후 카페 0편 — 개수 상한을 피하려고 글이 필요한 숫자를 빼거나 말을 돌려 썼다. 사실 틀림·출처·AI 티·법 위반 막음은 그대로.
+#   제목 '숫자 2개' 규칙은 개수가 아니라 상위 노출 제목 699개 실측(C-34) 규칙이라 그대로 둔다.
+NOTE = '기록:'
+
 def body_style(text):
     """본문 표현과 숫자 밀도. 사장님이 "읽을 수가 없다"고 한 것을 숫자로 잡는다."""
     out, ss = [], sents(text)
@@ -277,7 +285,7 @@ def body_style(text):
     for i, x in enumerate(ss, 1):
         if len(re.findall(r'\d[\d,.]*', x)) >= 2:
             run += 1
-            if run == 4: out.append(('숫자가 많은 문장이 네 줄 연달아 — 표로 빼거나 결론만 남긴다', i, x[:56]))
+            if run == 4: out.append((NOTE + '숫자가 많은 문장이 네 줄 연달아 — 표로 빼거나 결론만 남긴다', i, x[:56]))
         else: run = 0
     # 표 개수는 구분선 '줄'을 센다. 전에는 '|---' 출현 횟수를 세서
     # |---|---|---| 한 줄이 표 3개로 잡혔다(2026-09-26 3개짜리 글이 10개로 나왔다).
@@ -286,7 +294,7 @@ def body_style(text):
     nums = len(re.findall(r'\d[\d,.]*\s*(?:%|달러|원|배|주|곳|개|건)', text))
     body_n = max(len(re.sub(r'\s', '', text)), 1)
     if nums / body_n * 1000 > 35:
-        out.append((f'1,000자당 숫자 {nums/body_n*1000:.0f}개 — 35개 넘으면 읽다가 놓친다', 0, ''))
+        out.append((NOTE + f'1,000자당 숫자 {nums/body_n*1000:.0f}개 — 35개 넘으면 읽다가 놓친다', 0, ''))
     return out
 
 
@@ -339,7 +347,7 @@ def check(text, title=None, board=None):
             out.append(('긴문장', i, f'{len(plain)}자 — 한 문장에 하나만 말한다 · {s[:60]}'))
         n = len(re.findall(r'\d[\d,.]*\s*(?:%|원|만원|억원|배|명|건|년|월|일|%p)', s))
         if n >= 5:
-            out.append(('숫자과다', i, f'한 문장에 숫자 {n}개 — 표로 빼거나 문장을 나눈다 · {s[:60]}'))
+            out.append((NOTE + '숫자과다', i, f'한 문장에 숫자 {n}개 — 표로 빼거나 문장을 나눈다 · {s[:60]}'))
         if VAGUE.search(s) and i > 1:
             out.append(('지시어', i, f'가리키는 대상이 분명한지 확인 · {s[:60]}'))
     if title:
@@ -417,8 +425,14 @@ def main():
             for ln in open(os.path.join(pk, 'order.txt'), encoding='utf-8'):
                 if ln.startswith('게시판:'): board = ln.split(':', 1)[1].strip(); break
         except Exception: pass
-        probs = check(body, title, board)
+        allp = check(body, title, board)
+        notes = [p for p in allp if p[0].startswith(NOTE) or p[2].startswith(NOTE)]
+        probs = [p for p in allp if p not in notes]
         name = os.path.basename(os.path.dirname(pk))
+        try: open(os.path.join(pk, 'check_read_note.txt'), 'w', encoding='utf-8').write(
+            '\n'.join(f'{k}\t{i}\t{m}' for k, i, m in notes) or '기록 없음\n')
+        except Exception: pass
+        if notes: print(f'[{name}] 기록만(막지 않음) {len(notes)}건: ' + ' / '.join((k + ' ' + m)[:50] for k, i, m in notes[:3]))
         if probs:
             print(f'\n[{name}] {len(probs)}건')
             for kind, i, msg in probs[:12]: print(f'  {kind} {i}번 문장: {msg}')

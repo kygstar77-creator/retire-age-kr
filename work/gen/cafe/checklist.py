@@ -135,11 +135,16 @@ def answer(query, items, response):
     return got
 
 
+NO_REASON = re.compile(r'(이유|원인)[은는이가]?\s.{0,20}?(통계|공시|원문|자료|보고서)(에는|에|에서는|에서)\s*(따로\s*|아직\s*)?(나오지 않|나와 있지 않|적혀 있지 않|밝히지 않|밝혀져 있지 않|없)')
 def causal(body, official):
     """인과 표지 문장 → 공식 원문 문서만 지식으로 SAFE 판정(verify.FINAL_KO, [Supported]/[Not Supported] 낱말 그대로)."""
     out = []
     for s in V.sentences(body):
         if not CAUSAL.search(s): continue
+        # 12/18 jdrate1218 시험 3: "국고채 금리가 1.29%p 오른 이유는 통계에 따로 적혀 있지 않아요"를 '출처 없는 인과'로 걸었다.
+        #   그런데 FIXED 질문은 "공시에 이유가 없다고 글이 밝혔으면 예" — 이유가 원문에 없다고 밝히라는 문장을 이유 주장으로 막는 모순.
+        #   '이유·원인 + 통계·공시·원문·자료에 + 없음' 꼴만 빼고, 그 문장에 다른 인과 표지(때문·탓·영향으로…)가 남아 있으면 그대로 본다.
+        if NO_REASON.search(s) and not CAUSAL.search(NO_REASON.sub('', s)): continue
         docs = official.forward(s, 3) or official.docs[:3]
         docs = docs + [d for d in official.docs if d.get('kind') == '계산' and d not in docs]   # 12/3 시험: '따라서 세후 …원'(계산 문서 값)을 근거 없음으로 판정 — 계산 문서를 늘 지식에 넣는다
         know = '\n'.join(f"[{d['title']}] " + ' '.join(d['snippets'])[:900] for d in docs)
@@ -159,7 +164,9 @@ FIXED = [{'criterion': '가장 큰 변화의 이유(사장님 12/3)', 'fixed': T
 #   (tf1217-3 sam39·40·42·45 — 인용 문장이 판마다 다르고 실제 절마다 -요:-니다 약 2:2). 같은 것을 이미 코드가 잰다:
 #   elements.register(절마다 합쇼·해요 비율이 우리 발행 글 절 범위 안) · elements.kw_stuff(주제어 1,000자당 횟수가 발행 글 최댓값 이하).
 #   → 그 질문은 이 두 측정으로 답한다. 둘 중 하나라도 한도 밖이면 '아니오'(인용 = 측정 결과). 다른 질문은 그대로 LLM.
-CODE_Q = [(re.compile(r'어미.{0,20}(고르게|섞)|키워드.{0,20}자연스러운'), 'register+kw_stuff',
+# 12/18 jdrate1218 시험 1·3: 같은 질문이 "각 절에서 '-요'와 '-습니다' 말투를 대체로 고르게 섞어 유지하는가?"로 만들어져 '어미'가 없어 코드 측정을 비껴갔고,
+#   LLM이 시험 1은 c01, 시험 3은 c03(실제 해요 3·합쇼 2 문장)을 '아니오'로 짚었다(시험 2는 '예'). elements.register는 세 번 다 통과 → 말투·-요/-습니다 꼴도 같은 코드 측정으로.
+CODE_Q = [(re.compile(r"(어미|말투|-?요.{0,6}-?습니다).{0,20}(고르게|섞)|키워드.{0,20}자연스러운"), 'register+kw_stuff',
            '코드 측정(elements.register·kw_stuff) — LLM 판정이 같은 글에서 흔들림(12/18 tf1217-3 sam39·40·42·45, 실제 절 비율 약 2:2)')]
 def code_answer(how, P):
     out = []

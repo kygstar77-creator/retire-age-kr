@@ -37,7 +37,7 @@ youtube-loop 2026-12-08 · 표본: compete_1208.py(검색 4어 × 길이 medium�
 |---|---|---|---|
 | 0 여는 말 | 여는 질문: 'TQQQ 상장일에 산 돈 238.1배' — 그 숫자는 하루에 산 경우, 산 날이 달라지면? | TQQQ 장기투자 해도 되나 | https://www.youtube.com/watch?v=2wQLUV69QwI |
 | 1 3배는 하루 단위로 움직인다 | 음의 복리 예 둘(+10%·−10%, 사흘 내리 +10%)과 비용 연 2.42%·1.22% | 음의 복리가 뭔가 | https://www.youtube.com/watch?v=g10Y6ZA7rng |
-| 2 2010년부터 들고 있었다면 | 2010년 뒤 실제 TQQQ·QLD·QQQ — 그리고 그 16년 안의 2021~2022 낙폭 | 실제 수익률은 | https://www.youtube.com/watch?v=dQdACzI6nKE |
+| 2 2010년부터 갖고 있었다면 | 2010년 뒤 실제 TQQQ·QLD·QQQ — 그리고 그 16년 안의 2021~2022 낙폭 | 실제 수익률은 | https://www.youtube.com/watch?v=dQdACzI6nKE |
 | 3 고점에 샀다면 | 2000년 3월·2021년 11월·2007년 10월 고점 세 번 | 고점에 사면 | https://www.youtube.com/watch?v=d2_oRUcx5Uo |
 | 4 거래일마다 샀다면 | 1985년부터 거래일마다 시작해 1·3·5·10·15·20년 들고 있었다면 — TQQQ가 지수보다 적게 남은 비율, 2010년 뒤 실제 가격과 나란히 **(우리 빈칸)** | 오래 들수록 유리한가 | https://www.youtube.com/watch?v=2wQLUV69QwI |
 | 5 가장 크게 빠졌을 때, 그리고 QLD와 TQQQ | 최대 낙폭·20년 원금 밑·QLD vs TQQQ | 2배가 낫나 3배가 낫나 | https://www.youtube.com/watch?v=g10Y6ZA7rng |

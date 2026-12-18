@@ -54,8 +54,8 @@ if os.path.exists(CRF):
         f = c['file'] if c['file'].startswith('bg/') else 'bg/lev1/stock/' + c['file']
         c['file'] = f; CR[os.path.basename(f)] = c
 # 역할 → shot_plan '파일' 칸 이름(실사 자리, motion 12/19 18:00). wet_road는 script 61행 지시(shot_plan 줄 없음 — 12/17 PD가 motion에 더해 달라 함)
-ROLE = {'laptop': None, 'boat': 'boat_wave.mp4', 'office': 'office_1999.mp4', 'wet_road': 'wet_road.mp4', 'calendar': 'calendar_flip.mp4',
-        'stairs': 'stairs_down.mp4', 'phone': 'phone_lecture.mp4', 'plant': 'plant_water.mp4', 'dawn': 'dawn_window.mp4'}
+ROLE = {'laptop': None, 'boat': 'coins_desk.mp4', 'office': 'crt_desk.mp4', 'wet_road': 'wet_road.mp4', 'calendar': 'calendar_flip.mp4',
+        'stairs': 'stairs_down.mp4', 'phone': 'phone_lecture.mp4', 'plant': 'chart_screens.mp4', 'dawn': 'dawn_window.mp4'}
 ROLE['laptop'] = 'open_desk.mp4'   # credits.json used(Pexels 7272375)
 BLUR = {}
 DIM, BIG, SOFT = {}, {}, {'phone': 10, 'calendar': 8}   # 화면 글자·날짜 흐림(shot_plan '글자 흐림')
@@ -139,10 +139,10 @@ def broll(role, idx, say=None, frm=None, quiet=0):
 R = lambda a, b: list(range(a, b + 1))
 scenes = []
 # 0 여는 말 (0~7) — 첫 줄 질문 실사 → 이름 셋 → 238.1배 카드 → 1985년부터 흐름선
-scenes += [broll('laptop', [0], 'TQQQ와 QLD, 오래 들면'), lb('names', [1, 2]), lb('card238', [3, 4, 5]), lb('line1985', [6, 7])]
+scenes += [broll('laptop', [0], 'TQQQ·QLD 오래 갖고 있으면'), lb('names', [1, 2]), lb('card238', [3, 4, 5]), lb('line1985', [6, 7])]
 # 1 3배는 하루 단위로 움직인다 (8~20)
 scenes += [ask('1', []), lb('eq1', R(8, 12)), lb('eq3', [13, 14]), broll('boat', [15], '매일 빠지는 비용'), lb('cost', R(16, 20))]
-# 2 2010년부터 들고 있었다면 (21~29) — 손품 화면(TQQQ 정보 칸)
+# 2 2010년부터 갖고 있었다면 (21~29) — 손품 화면(TQQQ 정보 칸)
 scenes += [ask('2', []), lb('since2010', [21, 22, 23]), lb('sonpum', R(24, 29))]
 # 3 고점에 샀다면 (30~45) — 원금의 29% 카드
 scenes += [ask('3', []), broll('office', [30, 31], '닷컴 거품이 가장 컸던 때'), lb('peak2000', R(32, 37)),   # 12/18 코디: 옛 판 9·10(card29) 한 장으로
@@ -154,7 +154,7 @@ scenes += [ask('5', []), lb('mdd', [62, 63, 64]), lb('under', [65, 66, 67]), bro
 # 6 사기 전에 정해진 것 (75~82)
 scenes += [ask('6', []), broll('phone', [75], '해외 레버리지 ETF 거래 조건'), lb('rule', R(76, 82)), lb('rule2', R(83, 88))]
 # 7 누구라면 (83~87)
-scenes += [ask('7', []), lb('who', [89, 90, 91]), broll('plant', [92], '언제부터 본 숫자인지'), lb('check', [93])]
+scenes += [ask('7', []), lb('who', [89, 90, 91]), broll('plant', [92], '지난 숫자로 알 수 없는 것'), lb('check', [93])]
 # 12/18 말 없는 hold 뺌(8분은 실제 내용으로 — 6장 제도 줄 6개 더함)
 # 8 끝 (88~90) — 세 줄 표 → 새벽 실사 5초(말 없음) → 최종 화면 20초
 scenes += [lb('summary', [94, 95, 96]), broll('dawn', [], None, frm=0, quiet=150)]
@@ -249,7 +249,7 @@ if USEDBG:
 tsx = os.path.join(VID, 'src', 'LEV1.tsx')
 if not os.path.exists(tsx):
     b = open(os.path.join(VID, 'src', 'BD1.tsx'), encoding='utf-8').read()
-    b = '// LEV-1(TQQQ·QLD 오래 들면) 롱폼 화면 — 12/17 PD: BD1.tsx 그대로(이름만). props work/video/lev1.json ← ep/LEV-1/lev1props.py\n' + \
+    b = '// LEV-1(TQQQ·QLD 오래 갖고 있으면) 롱폼 화면 — 12/17 PD: BD1.tsx 그대로(이름만). props work/video/lev1.json ← ep/LEV-1/lev1props.py\n' + \
         b.replace('BD1Props', 'LEV1Props').replace('bd1Frames', 'lev1Frames').replace('export const BD1:', 'export const LEV1:')
     open(tsx, 'w', encoding='utf-8').write(b)
 root = os.path.join(VID, 'src', 'Root.tsx'); r = open(root, encoding='utf-8').read()

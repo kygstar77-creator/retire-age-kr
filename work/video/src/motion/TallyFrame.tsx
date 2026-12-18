@@ -80,9 +80,28 @@ export const capFits = (cap: string) => smallUnits(cap) * SMALL_MIN <= SAFE.text
 // 말 자막 쪽 나누기: 한 쪽 공백 뺀 18자, 5자 이하로 남는 꼬리 쪽은 앞 쪽에 붙인다(caption-spec 4장)
 const CAP_MAX = 18, CAP_TAIL = 5;
 const nsp = (t: string) => t.replace(/\s/g, '').length;
+// 12/19 LEV-1(새 심사관 9장 비교): 18자 꽉 채워 자르면 '원금이 거의 / …', '있어서, 앞으로도 그렇게 갈지는 지난'처럼 쪽이 문장 중간 조각이 됐다.
+//   쪽이 넘칠 때 ① 넘치는 단어가 쉼표·마침표로 끝나면 4자까지 더 담아 그 마디에서 끊고 ② 아니면 이 쪽 안의 마지막 쉼표·마침표(앞 쪽 7자 이상)에서 끊는다.
+const CAP_SLACK = 4, CAP_MINP = 7, CAP_END = /[,.?!]$/;
+const clausePages = (words: string[]): CaptionPage[] => {
+  const pages: CaptionPage[] = []; let first = 0, len = 0, i = 0;
+  const push = (a: number, b: number) => pages.push({first: a, last: b, text: words.slice(a, b + 1).join(' ')});
+  while (i < words.length) {
+    const l = words[i].length;
+    if (i > first && len + l > CAP_MAX) {
+      if (CAP_END.test(words[i]) && len + l <= CAP_MAX + CAP_SLACK) { push(first, i); first = ++i; len = 0; continue; }
+      let cut = i - 1;
+      for (let j = i - 2; j >= first; j--) if (CAP_END.test(words[j]) && words.slice(first, j + 1).join('').length >= CAP_MINP) { cut = j; break; }
+      push(first, cut); first = cut + 1; len = words.slice(first, i).join('').length; continue;
+    }
+    len += l; i++;
+  }
+  if (first < words.length) push(first, words.length - 1);
+  return pages;
+};
 export const capPages = (text: string): CaptionPage[] => {
   const words = text.split(/\s+/).filter(Boolean);
-  const pages = paginate(words, CAP_MAX);
+  const pages = clausePages(words);
   // 10/25 J-1 746초: '…조금 나오고, 안 / 사는 집은 한꺼번에' — 쪽 끝 부정 부사(안·못)는 다음 쪽으로 넘긴다(뒤 쪽만 보면 뜻이 뒤집힘)
   for (let k = 0; k < pages.length - 1; k++) {
     const p = pages[k];

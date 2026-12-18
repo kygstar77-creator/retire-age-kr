@@ -1,0 +1,35 @@
+{
+ "goyang_aerial_41136594.jpg": {
+  "site": "Pexels",
+  "id": 41136594,
+  "by": "FREE VIDEO HAPPY",
+  "url": "https://www.pexels.com/photo/high-rise-apartment-view-in-goyang-si-41136594/",
+  "alt": "Aerial view of modern apartment buildings in Goyang-si, South Korea.",
+  "license": "Pexels License(무료·상업 이용 가능·출처 표기 의무 없음)"
+ },
+ "apt_day_41136598.jpg": {
+  "site": "Pexels",
+  "id": 41136598,
+  "by": "FREE VIDEO HAPPY",
+  "url": "https://www.pexels.com/photo/high-rise-residential-apartments-in-goyang-si-41136598/",
+  "alt": "Modern high-rise apartment buildings under a clear blue sky in Goyang-si, South Korea.",
+  "license": "Pexels License(무료·상업 이용 가능·출처 표기 의무 없음)"
+ },
+ "night_windows_10562341.jpg": {
+  "site": "Pexels",
+  "id": 10562341,
+  "by": "Alexey Demidov",
+  "url": "https://www.pexels.com/photo/apartment-building-at-night-10562341/",
+  "alt": "A night view of an urban high-rise with various illuminated windows, showcasing city life and architecture.",
+  "license": "Pexels License(무료·상업 이용 가능·출처 표기 의무 없음)"
+ },
+ "goyang_clean_41136594.jpg": {
+  "site": "Pexels",
+  "id": 41136594,
+  "by": "FREE VIDEO HAPPY",
+  "url": "https://www.pexels.com/photo/high-rise-apartment-view-in-goyang-si-41136594/",
+  "alt": "Aerial view of modern apartment buildings in Goyang-si, South Korea.",
+  "license": "Pexels License(무료·상업 이용 가능·출처 표기 의무 없음)",
+  "note": "clean_sign.py로 벽 단지 이름·동 번호·건설사 표시·상가 영문 간판 지움"
+ }
+}

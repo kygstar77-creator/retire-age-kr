@@ -21,9 +21,9 @@ CH = '\n'.join(f"{s // 60}:{s % 60:02d} {h}" for s, h in chapters)
 # 12/18 사장님 '뽑히긴 뭘 뽑혀' — 제목·썸네일도 대본 v2.7 묶음 이름(선도지구 단지·선정되지 않은 단지), 결론 숫자 없음(C-36)
 TITLES = ['분당 선도지구 단지, 발표 뒤 정말 더 올랐을까? 첫해와 그다음 해, 더 오른 쪽이 달랐다',   # 12/18 코디: '정반대'는 과장(두 해 모두 둘 다 오름), '순서'는 사장님 12/18 '순서가 뒤집힌단 말 이상하고'
           '분당 재건축 선도지구 단지가 더 올랐을까? 발표 뒤 첫해와 그다음 해, 더 오른 쪽이 달랐다']
-THUMB = os.path.join(TD, 'bd1_i.png')
+THUMB = os.path.join(TD, 'bd1_j.png')   # 12/18 채택안: 공공누리 사진 + 흰 글자 두 줄·주황 띠 하나(make_bd1_1218.py)
 # 썸네일 문구(12/18 정함) — 그림은 디자인 규칙 결정(12/18 21:00) 뒤 이 문구로 다시 만든다. 그 전엔 그림(bd1_i.png.lines.json)과 달라 ytlong이 막는다(옛 그림이 나가지 않게)
-TL = {'top': '분당 재건축 · 국토부 실거래', 'lines': ['선도지구 단지·선정 안 된 단지', '어느 쪽이 더 올랐나']}
+TL = {'top': '분당 재건축, 국토부 실거래', 'lines': ['선도지구 단지,', '정말 더 올랐을까']}
 # 12/18 v2.10 본 빌드: 묶음 이름은 대본 v2.7 규칙(선도지구 단지·선정되지 않은 단지, '1차·그 밖' 안 씀)
 FIRST2 = ['분당 재건축 선도지구 단지 12곳은 발표 뒤 첫해 24.7% 올라 선정되지 않은 단지 120곳(8.4%)보다 많이 올랐고, 그다음 해에는 선정되지 않은 단지가 29.0%로 선도지구 단지(20.8%)보다 더 올랐어요.',
           '발표 전 1년과 최근 1년을 견주면 선도지구 단지 54.9%, 선정되지 않은 단지 43.4%입니다. 국토교통부 실거래로 분당 아파트 146곳을 비교했어요.']
@@ -41,8 +41,7 @@ for who in ('경기도', '성남시'):
     pages = list(dict.fromkeys(PHOTO_SRC[x][1] for x in used_ph if PHOTO_SRC[x][0] == who))
     if pages: cr.append(f'사진: {who}(공공누리 제1유형) ' + ' · '.join(pages))
 cr.append('지도: OpenFreeMap © OpenMapTiles Data from OpenStreetMap · 단지 경계·역 위치 © OpenStreetMap 기여자(ODbL) https://www.openstreetmap.org/copyright')
-ph = J(os.path.join(TD, 'photo', 'sources.json'))['scp_pond9.jpg']
-cr.append(f"썸네일 사진: {ph['file']} · {ph['by']} · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · {ph['page']} (글자를 얹고 잘라 씀, 썸네일도 같은 라이선스)")
+cr.append(f"썸네일 사진: 경기도(공공누리 제1유형) {PHOTO_SRC['p01_saetbyeol_aerial.jpg'][1]} (글자를 얹고 잘라 씀)")
 cafe = m.get('cafe_url')
 cafe_line = f'146곳 단지별 네 해 표(카페 글): {cafe}' if cafe else '파이어맵 카페: https://cafe.naver.com/firemap'
 desc = '\n'.join(FIRST2) + f'''

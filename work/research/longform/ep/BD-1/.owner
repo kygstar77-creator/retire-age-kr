@@ -44,3 +44,4 @@
 2026-12-18 20:46:13 v2.11 9:0·10:0 녹음·받아쓰기 통과·check 통과 · bd1.json·meta·screen_text 다시 뽑음(자막 2줄만 바뀜) · 편집 도장 요청 대기
 2026-12-18 20:50:07 v2.12(say_v5) 3:3 녹음 시작
 2026-12-18 20:54:55 v2.12 3:3 녹음(다시 받아 7.80음절/초)·받아쓰기 통과·check 통과 · bd1.json 485.5초·meta·screen_text(scenes.13 한 줄) · 편집 도장 요청
+2026-12-18 22:00:31 제작 담당 claim — 12/18 채택안 gfx 부품으로 막대·선 장면 교체(bd1props.py·BD1.tsx·bd1.json·screen_text), list·none·ask 꼴 오면 나머지, 렌더는 도장 뒤 renderlock

@@ -162,23 +162,29 @@
 [scenes.10.data.head] 선도지구 단지가 더 올랐나
 [scenes.11.lines.0.text] 이제 1년마다 얼마나 올랐는지 보겠습니다.
 [scenes.11.lines.1.text] 발표 전 해에는 샛별·양지·시범 선도지구 단지와 선정되지 않은 단지 모두 10%가 안 되게 올랐습니다.
-[scenes.11.data.title] 발표 전 해 오른 폭
-[scenes.11.data.v1] +9.6%
-[scenes.11.data.s1] 선도지구 단지 12곳
-[scenes.11.data.c1] accent
-[scenes.11.data.v2] +5.9%
-[scenes.11.data.s2] 선정되지 않은 단지 120곳
-[scenes.11.data.c2] ink
-[scenes.11.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2022-12~2023-11 → 2023-12~2024-11
+[scenes.11.data.title] 발표 전 해에도 선도지구 단지가 더 올랐다
+[scenes.11.data.sub] 단지별 ㎡당 실거래 중간값이 오른 폭, 2022-12~2023-11 → 2023-12~2024-11
+[scenes.11.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.11.data.chart] barh
+[scenes.11.data.barh.rows.0.name] 선도지구 단지
+[scenes.11.data.barh.rows.0.sub] 12곳
+[scenes.11.data.barh.rows.0.label] +9.6%
+[scenes.11.data.barh.rows.1.name] 선정되지 않은 단지
+[scenes.11.data.barh.rows.1.sub] 120곳
+[scenes.11.data.barh.rows.1.label] +5.9%
+[scenes.11.data.barh.unit] %
 [scenes.12.lines.0.text] 발표 뒤 첫해에는 선도지구 단지가 24.7%, 선정되지 않은 단지가 8.4% 올랐습니다.
-[scenes.12.data.title] 발표 뒤 첫해 오른 폭
-[scenes.12.data.v1] +24.7%
-[scenes.12.data.s1] 선도지구 단지 12곳
-[scenes.12.data.c1] accent
-[scenes.12.data.v2] +8.4%
-[scenes.12.data.s2] 선정되지 않은 단지 120곳
-[scenes.12.data.c2] ink
-[scenes.12.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2024-12~2025-11
+[scenes.12.data.title] 발표 뒤 첫해, 선도지구 단지는 24.7% 올랐다
+[scenes.12.data.sub] 단지별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2024-12~2025-11
+[scenes.12.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.12.data.chart] barh
+[scenes.12.data.barh.rows.0.name] 선도지구 단지
+[scenes.12.data.barh.rows.0.sub] 12곳
+[scenes.12.data.barh.rows.0.label] +24.7%
+[scenes.12.data.barh.rows.1.name] 선정되지 않은 단지
+[scenes.12.data.barh.rows.1.sub] 120곳
+[scenes.12.data.barh.rows.1.label] +8.4%
+[scenes.12.data.barh.unit] %
 [scenes.13.lines.0.text] 선도지구 단지의 오른 폭이 훨씬 컸던 거죠.
 [scenes.13.data.title] 발표 뒤 첫해
 [scenes.13.data.v] 2.9배
@@ -186,71 +192,71 @@
 [scenes.13.data.c] accent
 [scenes.13.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2024-12~2025-11
 [scenes.14.lines.0.text] 그런데 그다음 해에는 선정되지 않은 단지가 29.0% 올라서 선도지구 단지보다 더 올랐어요.
-[scenes.14.data.title] 그다음 해 오른 폭
-[scenes.14.data.v1] +20.8%
-[scenes.14.data.s1] 선도지구 단지 12곳
-[scenes.14.data.c1] ink
-[scenes.14.data.v2] +29.0%
-[scenes.14.data.s2] 선정되지 않은 단지 120곳
-[scenes.14.data.c2] accent
-[scenes.14.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2024-12~2025-11 → 2025-12~2026-11
+[scenes.14.data.title] 그다음 해에는 선정되지 않은 단지가 29.0% 올랐다
+[scenes.14.data.sub] 단지별 ㎡당 실거래 중간값이 오른 폭, 2024-12~2025-11 → 2025-12~2026-11
+[scenes.14.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.14.data.chart] barh
+[scenes.14.data.barh.rows.0.name] 선도지구 단지
+[scenes.14.data.barh.rows.0.sub] 12곳
+[scenes.14.data.barh.rows.0.label] +20.8%
+[scenes.14.data.barh.rows.1.name] 선정되지 않은 단지
+[scenes.14.data.barh.rows.1.sub] 120곳
+[scenes.14.data.barh.rows.1.label] +29.0%
+[scenes.14.data.barh.unit] %
 [scenes.15.lines.0.text] 선도지구 단지는 발표 직후에 많이 올랐고, 선정되지 않은 단지는 올해 많이 올랐습니다.
-[scenes.15.data.part] flow3
-[scenes.15.data.p.q.0] 2023Q1
-[scenes.15.data.p.q.1] 2023Q2
-[scenes.15.data.p.q.2] 2023Q3
-[scenes.15.data.p.q.3] 2023Q4
-[scenes.15.data.p.q.4] 2024Q1
-[scenes.15.data.p.q.5] 2024Q2
-[scenes.15.data.p.q.6] 2024Q3
-[scenes.15.data.p.q.7] 2024Q4
-[scenes.15.data.p.q.8] 2025Q1
-[scenes.15.data.p.q.9] 2025Q2
-[scenes.15.data.p.q.10] 2025Q3
-[scenes.15.data.p.q.11] 2025Q4
-[scenes.15.data.p.q.12] 2026Q1
-[scenes.15.data.p.q.13] 2026Q2
-[scenes.15.data.p.q.14] 2026Q3
-[scenes.15.data.p.q.15] 2026Q4
-[scenes.15.data.p.names.0] 선도지구
-[scenes.15.data.p.names.1] 추가 선정
-[scenes.15.data.p.names.2] 선정 안 됨
-[scenes.15.data.p.marks.0.label] 선도지구 발표 2024-11
-[scenes.15.data.p.marks.1.label] 추가 선정 2026-09
-[scenes.15.data.p.seed] bd1e
-[scenes.15.data.title] 석 달마다 ㎡당 중간값(만원)
-[scenes.15.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
+[scenes.15.data.title] 분기마다 봐도 세 묶음 모두 올랐다
+[scenes.15.data.sub] 석 달마다 ㎡당 실거래 중간값(만원), 2023년 1분기~2026년 4분기
+[scenes.15.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 자체 계산
+[scenes.15.data.chart] line
+[scenes.15.data.line.y.unit] 만원
+[scenes.15.data.line.series.0.name] 선정 안 됨
+[scenes.15.data.line.series.0.tone] g2
+[scenes.15.data.line.series.1.name] 추가 선정
+[scenes.15.data.line.series.1.tone] g1
+[scenes.15.data.line.series.2.name] 선도지구
+[scenes.15.data.line.series.2.tone] acc
+[scenes.15.data.line.annots.0.text] 선도지구 발표 2024년 11월
+[scenes.15.data.line.annots.1.text] 추가 선정 2026년 9월
 [scenes.16.lines.0.text] 발표하고 2년 동안 보면 선도지구 단지는 54.9%, 선정되지 않은 단지는 43.4% 올랐고요.
-[scenes.16.data.title] 발표하고 2년 동안 오른 폭
-[scenes.16.data.v1] +54.9%
-[scenes.16.data.s1] 선도지구 단지 12곳
-[scenes.16.data.c1] accent
-[scenes.16.data.v2] +43.4%
-[scenes.16.data.s2] 선정되지 않은 단지 120곳
-[scenes.16.data.c2] ink
-[scenes.16.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.16.data.title] 2년 동안 선도지구 단지는 54.9% 올랐다
+[scenes.16.data.sub] 단지별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.16.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.16.data.chart] barh
+[scenes.16.data.barh.rows.0.name] 선도지구 단지
+[scenes.16.data.barh.rows.0.sub] 12곳
+[scenes.16.data.barh.rows.0.label] +54.9%
+[scenes.16.data.barh.rows.1.name] 선정되지 않은 단지
+[scenes.16.data.barh.rows.1.sub] 120곳
+[scenes.16.data.barh.rows.1.label] +43.4%
+[scenes.16.data.barh.unit] %
 [scenes.17.lines.0.text] 다만 선도지구 단지는 모두 분당이 처음 생길 때인 1991년에서 1994년 사이에 지은 아파트입니다.
 [scenes.17.data.license] 사진: 경기도(공공누리 제1유형)
 [scenes.17.data.chip.0] 1991~1994년
 [scenes.17.data.chip.1] 선도지구 12곳을 지은 해
 [scenes.18.lines.0.text] 같은 시기에 지은 아파트끼리 보면 2년 동안 54.9%와 51.2%로, 거의 차이가 없습니다.
-[scenes.18.data.title] 같은 시기에 지은 아파트끼리 · 2년
-[scenes.18.data.v1] +54.9%
-[scenes.18.data.s1] 선도지구 단지 12곳
-[scenes.18.data.c1] accent
-[scenes.18.data.v2] +51.2%
-[scenes.18.data.s2] 1996년까지 지은 선정 안 된 단지 72곳
-[scenes.18.data.c2] ink
-[scenes.18.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.18.data.title] 같은 시기에 지은 아파트끼리 견주면 2년 오른 폭이 비슷했다
+[scenes.18.data.sub] 1996년까지 지은 단지끼리, 단지별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.18.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.18.data.chart] barh
+[scenes.18.data.barh.rows.0.name] 선도지구 단지
+[scenes.18.data.barh.rows.0.sub] 1991~1994년에 지은 12곳
+[scenes.18.data.barh.rows.0.label] +54.9%
+[scenes.18.data.barh.rows.1.name] 선정되지 않은 단지
+[scenes.18.data.barh.rows.1.sub] 1996년까지 지은 72곳
+[scenes.18.data.barh.rows.1.label] +51.2%
+[scenes.18.data.barh.unit] %
 [scenes.19.lines.0.text] 그래도 발표 뒤 첫해에는 같은 시기에 지은 아파트끼리도 선도지구 단지가 더 많이 올랐어요.
-[scenes.19.data.title] 같은 시기끼리 · 발표 뒤 첫해
-[scenes.19.data.v1] +24.7%
-[scenes.19.data.s1] 선도지구 단지 12곳
-[scenes.19.data.c1] accent
-[scenes.19.data.v2] +9.8%
-[scenes.19.data.s2] 1996년까지 지은 선정 안 된 단지 72곳
-[scenes.19.data.c2] ink
-[scenes.19.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2024-12~2025-11
+[scenes.19.data.title] 같은 시기 아파트끼리도 발표 뒤 첫해는 선도지구 단지가 더 올랐다
+[scenes.19.data.sub] 1996년까지 지은 단지끼리, 단지별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2024-12~2025-11
+[scenes.19.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.19.data.chart] barh
+[scenes.19.data.barh.rows.0.name] 선도지구 단지
+[scenes.19.data.barh.rows.0.sub] 1991~1994년에 지은 12곳
+[scenes.19.data.barh.rows.0.label] +24.7%
+[scenes.19.data.barh.rows.1.name] 선정되지 않은 단지
+[scenes.19.data.barh.rows.1.sub] 1996년까지 지은 72곳
+[scenes.19.data.barh.rows.1.label] +9.8%
+[scenes.19.data.barh.unit] %
 [scenes.20.lines.0.text] 그리고 이 2년 동안 금리와 규제도 바뀌었습니다. 첫 발표 다음 날 한국은행이 기준금리를 내렸고, 이듬해 봄까지 두 번 더 내렸죠.
 [scenes.20.lines.1.text] 2025년 10월 15일 정부 대책이 나왔고, 분당은 다음 날 규제지역, 나흘 뒤 토지거래허가구역이 됐습니다.
 [scenes.20.lines.2.text] 그 뒤로는 허가를 받아 직접 들어가 살 사람만 살 수 있고, 대출 한도도 줄었고요.
@@ -286,23 +292,29 @@
 [scenes.22.data.head] 선도지구 단지끼리도
 [scenes.23.lines.0.text] 선도지구 단지끼리도 오른 폭이 많이 달랐습니다.
 [scenes.23.lines.1.text] 가장 많이 오른 서현동 시범현대는 ㎡당 가격이 64.6% 올라서, 가장 덜 오른 선도지구 단지의 3.1배였어요.
-[scenes.23.data.title] 선도지구 12곳 중 · 발표 전 1년 → 최근 1년
-[scenes.23.data.v1] +64.6%
-[scenes.23.data.s1] 서현동 시범현대
-[scenes.23.data.c1] accent
-[scenes.23.data.v2] +21.1%
-[scenes.23.data.s2] 가장 덜 오른 선도지구 단지
-[scenes.23.data.c2] ink
-[scenes.23.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.23.data.title] 선도지구 단지끼리도 64.6%와 21.1%로 갈렸다
+[scenes.23.data.sub] 선도지구 12곳 중 단지별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.23.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.23.data.chart] barh
+[scenes.23.data.barh.rows.0.name] 서현동 시범현대
+[scenes.23.data.barh.rows.0.sub] 가장 많이 오른 단지
+[scenes.23.data.barh.rows.0.label] +64.6%
+[scenes.23.data.barh.rows.1.name] 가장 덜 오른 단지
+[scenes.23.data.barh.rows.1.sub] 선도지구 단지
+[scenes.23.data.barh.rows.1.label] +21.1%
+[scenes.23.data.barh.unit] %
 [scenes.24.lines.0.text] 그중 전용 84㎡는 2024년 8월에 14억 9천만 원, 2026년 3월에 20억 7천만 원에 팔렸습니다.
-[scenes.24.data.title] 시범현대 전용 84㎡ 실거래
-[scenes.24.data.v1] 14억 9,000만 원
-[scenes.24.data.s1] 2024년 8월
-[scenes.24.data.c1] ink
-[scenes.24.data.v2] 20억 7,000만 원
-[scenes.24.data.s2] 2026년 3월
-[scenes.24.data.c2] accent
-[scenes.24.data.source] 국토교통부 아파트 매매 실거래 · 해제 거래 뺌
+[scenes.24.data.title] 시범현대 84㎡, 발표 전 14억 9천만 원에서 2026년 3월 20억 7천만 원
+[scenes.24.data.sub] 서현동 시범현대 전용 84㎡ 실거래 금액
+[scenes.24.data.source] 국토교통부 아파트 매매 실거래, 해제 거래 뺌
+[scenes.24.data.chart] barh
+[scenes.24.data.barh.rows.0.name] 2024년 8월
+[scenes.24.data.barh.rows.0.sub] 첫 발표 전
+[scenes.24.data.barh.rows.0.label] 14억 9천만 원
+[scenes.24.data.barh.rows.1.name] 2026년 3월
+[scenes.24.data.barh.rows.1.sub] 최근 거래
+[scenes.24.data.barh.rows.1.label] 20억 7천만 원
+[scenes.24.data.barh.unit] 억
 [scenes.25.lines.0.text] 시범현대는 1991년 9월에 사용승인을 받아, 올해로 35년이 됐습니다.
 [scenes.25.lines.1.text] 1,695세대 단지예요.
 [scenes.25.lines.2.text] 서현역까지는 직선으로 920m입니다.
@@ -352,21 +364,32 @@
 [scenes.26.data.head] 어디가 더 올랐나
 [scenes.27.lines.0.text] 올가을 성남시가 추가로 선정한 단지는 앞의 두 해에 선정되지 않은 단지와 비슷하게 오르다가, 최근 1년에 31.1% 올랐어요.
 [scenes.27.lines.1.text] 추가 선정 단지는 발표가 올가을이라 발표 뒤 거래가 적거든요. 그래서 발표 뒤 가격은 아직 알 수 없습니다.
-[scenes.27.data.title] 추가 선정 14곳 · 해마다 오른 폭
-[scenes.27.data.rows.0.0] 발표 전 해
-[scenes.27.data.rows.0.1] +7.1%
-[scenes.27.data.rows.1.0] 발표 뒤 첫해
-[scenes.27.data.rows.1.1] +10.4%
-[scenes.27.data.rows.2.0] 최근 1년
-[scenes.27.data.rows.2.1] +31.1%
-[scenes.27.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 추가 선정 발표 2026-09-29
+[scenes.27.data.title] 추가 선정 14곳은 최근 1년에 31.1% 올랐다
+[scenes.27.data.sub] 추가 선정 14곳, 단지별 ㎡당 실거래 중간값이 오른 폭, 해마다
+[scenes.27.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.27.data.chart] barh
+[scenes.27.data.barh.rows.0.name] 발표 전 해
+[scenes.27.data.barh.rows.0.sub] 2022-12~2023-11 → 2023-12~2024-11
+[scenes.27.data.barh.rows.0.label] +7.1%
+[scenes.27.data.barh.rows.1.name] 발표 뒤 첫해
+[scenes.27.data.barh.rows.1.sub] 2023-12~2024-11 → 2024-12~2025-11
+[scenes.27.data.barh.rows.1.label] +10.4%
+[scenes.27.data.barh.rows.2.name] 최근 1년
+[scenes.27.data.barh.rows.2.sub] 2024-12~2025-11 → 2025-12~2026-11
+[scenes.27.data.barh.rows.2.label] +31.1%
+[scenes.27.data.barh.unit] %
+[scenes.27.data.barh.note] 추가 선정 발표는 2026년 9월 29일
 [scenes.28.lines.0.text] 같은 구역 안에서도 단지마다 달랐는데요. 파크타운 구역 네 단지 중에서는 서안 아파트가 55.1%로 가장 많이 올랐습니다.
-[scenes.28.data.title] 파크타운 구역 네 단지 · 발표 전 1년 → 최근 1년
-[scenes.28.data.rows.0.0] 파크타운 서안
-[scenes.28.data.rows.0.1] +55.1%
-[scenes.28.data.rows.1.0] 구역 안 다른 세 단지
-[scenes.28.data.rows.1.1] +30.4~48.0%
-[scenes.28.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.28.data.title] 파크타운 구역에서는 서안이 55.1%로 가장 많이 올랐다
+[scenes.28.data.sub] 파크타운 구역 네 단지, ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.28.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.28.data.chart] barh
+[scenes.28.data.barh.rows.0.name] 파크타운 서안
+[scenes.28.data.barh.rows.0.label] +55.1%
+[scenes.28.data.barh.rows.1.name] 다른 세 단지 중 가장 높은 곳
+[scenes.28.data.barh.rows.1.sub] 가장 낮은 곳은 +30.4%
+[scenes.28.data.barh.rows.1.label] +48.0%
+[scenes.28.data.barh.unit] %
 [scenes.29.lines.0.text] 서안 아파트는 1993년에 지은 단지입니다.
 [scenes.29.lines.1.text] 수내역에서는 직선으로 1,060m 떨어져 있어요.
 [scenes.29.lines.2.text] 11월에 거래된 전용 84㎡ 세 건은 가장 낮은 가격과 높은 가격이 3억 원 넘게 차이 났어요.
@@ -410,16 +433,20 @@
 [scenes.29.data.d.source] 국토교통부 실거래 · 공동주택 단지 정보 · 단지 경계 OpenStreetMap
 [scenes.30.lines.0.text] 거래가 많은 단지 중 가장 많이 오른 곳은 정자동 한솔마을 주공 4단지인데, 선도지구도 추가 선정 단지도 아닙니다.
 [scenes.30.lines.1.text] 오른 폭은 81.5%예요.
-[scenes.30.data.title] 해마다 20건 넘게 거래된 단지 · 오른 폭 상위
-[scenes.30.data.rows.0.0] 한솔마을 주공 4단지
-[scenes.30.data.rows.0.1] +81.5%
-[scenes.30.data.rows.1.0] 한솔마을 주공 5단지
-[scenes.30.data.rows.1.1] +76.8%
-[scenes.30.data.rows.2.0] 무지개마을 주공 12단지
-[scenes.30.data.rows.2.1] +76.8%
-[scenes.30.data.rows.3.0] 한솔마을 주공 6단지
-[scenes.30.data.rows.3.1] +73.9%
-[scenes.30.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11 · 한솔 4·5단지는 선도지구도 추가 선정도 아님
+[scenes.30.data.title] 거래가 많은 단지 중 한솔마을 주공 4단지가 81.5%로 가장 많이 올랐다
+[scenes.30.data.sub] 해마다 20건 넘게 거래된 단지, ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.30.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.30.data.chart] barh
+[scenes.30.data.barh.rows.0.name] 한솔마을 주공 4단지
+[scenes.30.data.barh.rows.0.label] +81.5%
+[scenes.30.data.barh.rows.1.name] 한솔마을 주공 5단지
+[scenes.30.data.barh.rows.1.label] +76.8%
+[scenes.30.data.barh.rows.2.name] 무지개마을 주공 12단지
+[scenes.30.data.barh.rows.2.label] +76.8%
+[scenes.30.data.barh.rows.3.name] 한솔마을 주공 6단지
+[scenes.30.data.barh.rows.3.label] +73.9%
+[scenes.30.data.barh.unit] %
+[scenes.30.data.barh.note] 한솔마을 주공 4단지와 5단지는 선도지구도 추가 선정 단지도 아니다
 [scenes.31.lines.0.text] 바로 옆 한솔마을 주공 5단지도 76.8% 올랐고요.
 [scenes.31.data.license] 사진: 성남시(공공누리 제1유형)
 [scenes.31.data.chip.0] +76.8%
@@ -469,14 +496,17 @@
 [scenes.32.data.d.hi.5.key] x0
 [scenes.32.data.d.source] 국토교통부 실거래 · 공동주택 단지 정보 · 단지 경계 OpenStreetMap
 [scenes.33.lines.0.text] 차이가 더 크게 난 건 아파트 나이였습니다. 1996년까지 지은 단지는 50.3%, 1997년 이후 지은 단지는 26.6% 올랐어요.
-[scenes.33.data.title] 아파트 나이에 따라 · 발표 전 1년 → 최근 1년
-[scenes.33.data.v1] +50.3%
-[scenes.33.data.s1] 1996년까지 지은 98곳
-[scenes.33.data.c1] accent
-[scenes.33.data.v2] +26.6%
-[scenes.33.data.s2] 1997년 이후 지은 48곳
-[scenes.33.data.c2] ink
-[scenes.33.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.33.data.title] 1996년까지 지은 단지는 50.3% 올랐다
+[scenes.33.data.sub] 지은 해에 따라, 단지별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.33.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.33.data.chart] barh
+[scenes.33.data.barh.rows.0.name] 1996년까지 지은 단지
+[scenes.33.data.barh.rows.0.sub] 98곳
+[scenes.33.data.barh.rows.0.label] +50.3%
+[scenes.33.data.barh.rows.1.name] 1997년 이후 지은 단지
+[scenes.33.data.barh.rows.1.sub] 48곳
+[scenes.33.data.barh.rows.1.label] +26.6%
+[scenes.33.data.barh.unit] %
 [scenes.34.data.q] 집 크기에 따라
 [scenes.34.data.cells.0] 60㎡ 이하 ?%
 [scenes.34.data.cells.1] 60~85㎡ ?%
@@ -485,29 +515,41 @@
 [scenes.34.data.n] 4-1장
 [scenes.34.data.head] 집 크기에 따라
 [scenes.35.lines.0.text] 작은 집이 더 올랐습니다. 전용 60㎡ 이하는 60.2%, 85㎡ 넘는 집은 29.8% 올랐어요.
-[scenes.35.data.title] 집 크기에 따라 · 146곳
-[scenes.35.data.rows.0.0] 전용 60㎡ 이하
-[scenes.35.data.rows.0.1] +60.2%
-[scenes.35.data.rows.1.0] 60~85㎡
-[scenes.35.data.rows.1.1] +46.0%
-[scenes.35.data.rows.2.0] 85㎡ 넘음
-[scenes.35.data.rows.2.1] +29.8%
-[scenes.35.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.35.data.title] 작은 집일수록 더 올랐다
+[scenes.35.data.sub] 146곳, 집 크기별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.35.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.35.data.chart] barh
+[scenes.35.data.barh.rows.0.name] 전용 60㎡ 이하
+[scenes.35.data.barh.rows.0.label] +60.2%
+[scenes.35.data.barh.rows.1.name] 60~85㎡
+[scenes.35.data.barh.rows.1.label] +46.0%
+[scenes.35.data.barh.rows.2.name] 85㎡ 넘음
+[scenes.35.data.barh.rows.2.label] +29.8%
+[scenes.35.data.barh.unit] %
 [scenes.36.lines.0.text] 오래된 단지에 작은 집이 많아서 생긴 차이는 아닙니다.
-[scenes.36.data.title] 1996년까지 지은 단지만
-[scenes.36.data.rows.0.0] 전용 60㎡ 이하
-[scenes.36.data.rows.0.1] +62.0%
-[scenes.36.data.rows.1.0] 60~85㎡
-[scenes.36.data.rows.1.1] +47.9%
-[scenes.36.data.rows.2.0] 85㎡ 넘음
-[scenes.36.data.rows.2.1] +33.5%
-[scenes.36.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.36.data.title] 1996년까지 지은 단지만 봐도 작은 집이 더 올랐다
+[scenes.36.data.sub] 1996년까지 지은 단지, 집 크기별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.36.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.36.data.chart] barh
+[scenes.36.data.barh.rows.0.name] 전용 60㎡ 이하
+[scenes.36.data.barh.rows.0.label] +62.0%
+[scenes.36.data.barh.rows.1.name] 60~85㎡
+[scenes.36.data.barh.rows.1.label] +47.9%
+[scenes.36.data.barh.rows.2.name] 85㎡ 넘음
+[scenes.36.data.barh.rows.2.label] +33.5%
+[scenes.36.data.barh.unit] %
 [scenes.37.lines.0.text] 작은 집과 큰 집이 같이 있는 여덟 단지에서 모두 작은 집이 더 올랐거든요.
-[scenes.37.data.title] 작은 집과 큰 집이 같이 있는 단지
-[scenes.37.data.v] 8곳 모두
-[scenes.37.data.s] 작은 집 +68.5% · 큰 집 +32.7%
-[scenes.37.data.c] accent
-[scenes.37.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2025-12~2026-11
+[scenes.37.data.title] 작은 집과 큰 집이 같이 있는 8곳 모두 작은 집이 더 올랐다
+[scenes.37.data.sub] 같은 단지 안 전용 60㎡ 이하와 85㎡ 넘는 집, 8곳 중간값, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.37.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.37.data.chart] barh
+[scenes.37.data.barh.rows.0.name] 작은 집
+[scenes.37.data.barh.rows.0.sub] 전용 60㎡ 이하
+[scenes.37.data.barh.rows.0.label] +68.5%
+[scenes.37.data.barh.rows.1.name] 큰 집
+[scenes.37.data.barh.rows.1.sub] 85㎡ 넘음
+[scenes.37.data.barh.rows.1.label] +32.7%
+[scenes.37.data.barh.unit] %
 [scenes.38.data.q] 발표 뒤 몇 달, 거래는 몇 건
 [scenes.38.data.top] 해제 뺀 매매 건수 · 발표 뒤 첫해
 [scenes.38.data.cells.0] 선도지구 단지 · 373 → ?건
@@ -518,14 +560,17 @@
 [scenes.38.data.head] 발표 뒤 몇 달, 거래는 몇 건
 [scenes.39.lines.0.text] 발표 뒤 첫해 거래 건수는 선정되지 않은 단지가 49.7%, 선도지구 단지가 26.8% 늘었습니다.
 [scenes.39.lines.1.text] 거래가 선도지구 쪽으로 더 몰리지는 않은 거죠.
-[scenes.39.data.title] 발표 뒤 첫해 거래 건수
-[scenes.39.data.v1] +26.8%
-[scenes.39.data.s1] 선도지구 373 → 473건
-[scenes.39.data.c1] ink
-[scenes.39.data.v2] +49.7%
-[scenes.39.data.s2] 선정 안 됨 3,173 → 4,750건
-[scenes.39.data.c2] accent
-[scenes.39.data.source] 국토교통부 아파트 매매 실거래 · 해제 뺀 건수 · 2023-12~2024-11 → 2024-12~2025-11
+[scenes.39.data.title] 발표 뒤 첫해 거래는 선정되지 않은 단지에서 더 늘었다
+[scenes.39.data.sub] 해제 뺀 매매 건수가 늘어난 폭, 2023-12~2024-11 → 2024-12~2025-11
+[scenes.39.data.source] 국토교통부 아파트 매매 실거래, 해제 거래 뺌
+[scenes.39.data.chart] barh
+[scenes.39.data.barh.rows.0.name] 선도지구 단지
+[scenes.39.data.barh.rows.0.sub] 373건에서 473건
+[scenes.39.data.barh.rows.0.label] +26.8%
+[scenes.39.data.barh.rows.1.name] 선정되지 않은 단지
+[scenes.39.data.barh.rows.1.sub] 3,173건에서 4,750건
+[scenes.39.data.barh.rows.1.label] +49.7%
+[scenes.39.data.barh.unit] %
 [scenes.40.lines.0.text] 올해는 거래가 다시 줄었고요.
 [scenes.40.lines.1.text] 추가 선정 단지는 가을 발표 뒤 신고된 거래가 가장 많은 단지도 20건입니다.
 [scenes.40.data.title] 추가 선정 단지 · 가을 발표 뒤 신고 거래
@@ -601,33 +646,19 @@
 [scenes.47.data.head] 놓치기 쉬운 것
 [scenes.48.lines.0.text] 최근 1년만 보면 선도지구 단지의 오른 폭이 더 작았습니다.
 [scenes.48.lines.1.text] 그런데 발표 전 1년부터 최근 1년까지 보면 선도지구 단지가 더 올랐어요. 같은 자료라도 기간에 따라 결과가 달라지는 거죠.
-[scenes.48.data.part] flow3
-[scenes.48.data.p.q.0] 2023Q1
-[scenes.48.data.p.q.1] 2023Q2
-[scenes.48.data.p.q.2] 2023Q3
-[scenes.48.data.p.q.3] 2023Q4
-[scenes.48.data.p.q.4] 2024Q1
-[scenes.48.data.p.q.5] 2024Q2
-[scenes.48.data.p.q.6] 2024Q3
-[scenes.48.data.p.q.7] 2024Q4
-[scenes.48.data.p.q.8] 2025Q1
-[scenes.48.data.p.q.9] 2025Q2
-[scenes.48.data.p.q.10] 2025Q3
-[scenes.48.data.p.q.11] 2025Q4
-[scenes.48.data.p.q.12] 2026Q1
-[scenes.48.data.p.q.13] 2026Q2
-[scenes.48.data.p.q.14] 2026Q3
-[scenes.48.data.p.q.15] 2026Q4
-[scenes.48.data.p.names.0] 선도지구
-[scenes.48.data.p.names.1] 추가 선정
-[scenes.48.data.p.names.2] 선정 안 됨
-[scenes.48.data.p.marks.0.label] 선도지구 발표 2024-11
-[scenes.48.data.p.marks.1.label] 추가 선정 2026-09
-[scenes.48.data.p.seed] bd1f
-[scenes.48.data.p.windows.0.label] 최근 1년
-[scenes.48.data.p.windows.1.label] 발표 전 1년부터
-[scenes.48.data.title] 같은 자료, 다른 기간
-[scenes.48.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
+[scenes.48.data.title] 자르는 기간에 따라 더 오른 쪽이 달라진다
+[scenes.48.data.sub.0] 석 달마다 ㎡당 실거래 중간값(만원), 2023년 1분기~2026년 4분기
+[scenes.48.data.sub.1] 최근 1년은 선도지구 +21%, 선정 안 됨 +29%. 발표 전 1년부터는 +55%, +43%
+[scenes.48.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 자체 계산
+[scenes.48.data.chart] line
+[scenes.48.data.line.y.unit] 만원
+[scenes.48.data.line.series.0.name] 선정 안 됨
+[scenes.48.data.line.series.0.tone] g2
+[scenes.48.data.line.series.1.name] 추가 선정
+[scenes.48.data.line.series.1.tone] g1
+[scenes.48.data.line.series.2.name] 선도지구
+[scenes.48.data.line.series.2.tone] acc
+[scenes.48.data.line.shade.label] 최근 1년
 [scenes.49.lines.0.text] 단지 이름도 헷갈리기 쉽습니다.
 [scenes.49.lines.1.text] 시범단지 선도지구에는 장안타운 건영 3차가 들어 있는데, 실거래 자료에는 이름이 거의 같은 장안타운 건영이라는 다른 아파트가 있거든요.
 [scenes.49.data.title] 이름이 거의 같은 두 아파트

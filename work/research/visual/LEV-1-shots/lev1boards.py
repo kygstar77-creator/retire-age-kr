@@ -255,9 +255,10 @@ def peak2000(im, show):
     d = ImageDraw.Draw(im); ttl(d, '2000-03-10 → 2026-11-27', 100, 90)
     T(d, (W // 2, 200), S(RECON), 46, GREY, F_X)
     fin = {'1배': '6배', '2배': '3.5배', '3배': '0.29배'}; S('1배 6배쯤 · 2배 3.5배쯤 · 3배 0.29배')
-    ends = {n: ((fin[n] if show else '?'), (OR if n == '3배' else (TE if n == '2배' else INK)) if show else GREY) for n in fin}
-    ends['3배'] = ('0.29배' if show else '?', OR)
-    logline(im, [(n, P00[n]) for n in ('1배', '2배', '3배')], (140, 280, 1560, 900), [INK, TE, OR], [7, 6, 6],
+    # editor 12/18: 선 이름 없으면 색만으로 못 가름 → 끝 글에 '1배·2배·3배' 이름을 같이(선 색 그대로)
+    col = {'1배': INK, '2배': TE, '3배': OR}
+    ends = {n: (f'{n}  {fin[n] if show else "?"}', col[n]) for n in fin}
+    logline(im, [(n, P00[n]) for n in ('1배', '2배', '3배')], (140, 280, 1460, 900), [INK, TE, OR], [7, 6, 6],
             range(2000, 2027, 5), 0.0006, 8, ends=ends)
     source(ImageDraw.Draw(im), '2000-03-10 시작 · 1배 5.83 · 2배 3.5 · 3배 0.29배 · 2배·3배는 실제 상품 비용에 맞춰 다시 만든 값(로그 눈금)')
 
@@ -273,7 +274,8 @@ def b31_peak2021(im):
     d = ImageDraw.Draw(im); ttl(d, '2021-11-19 시작 · 실제 상품', 110, 96)
     S('가장 낮을 때 QQQ 65% · QLD 36% · TQQQ 18%'); S('지금 QQQ 1.7 · QLD 1.6 · TQQQ 1.2')
     cx = [560, 1060, 1500]
-    T(d, (cx[1], 290), '가장 낮을 때', 62, GREY, F_X); T(d, (cx[2], 290), '지금', 62, GREY, F_X)
+    # editor 12/18: '가장 낮을 때'가 빠진 폭으로 읽힘 → 남은 비율임을 밝힘
+    T(d, (cx[1], 290), '가장 낮을 때 남은 돈', 56, GREY, F_X); T(d, (cx[2], 290), '지금', 62, GREY, F_X)
     d.line([(260, 345), (1700, 345)], fill=LINE, width=3)
     for i, s in enumerate(('QQQ', 'QLD', 'TQQQ')):
         y = 470 + i * 180; lo, now = R2[s]; hi = s == 'TQQQ'

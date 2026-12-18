@@ -22,7 +22,7 @@
 [scenes.2.data.chart] none
 [scenes.2.data.none.value] 146곳
 [scenes.2.data.none.label] 선도지구 12곳, 추가 선정 14곳, 선정되지 않은 단지 120곳
-[scenes.3.data.title] 분당, 얼마나 올랐나?
+[scenes.3.data.title] 분당 전체가 얼마나 올랐는지
 [scenes.3.data.chart] ask
 [scenes.3.data.ask.hint] 146곳의 오른 폭 중간값, 발표 전 1년과 최근 1년
 [scenes.4.lines.0.text] 먼저 분당 전체입니다. 첫 발표 전 1년보다 최근 1년 가격이 낮은 단지는 한 곳도 없었습니다.
@@ -99,7 +99,7 @@
 [scenes.6.data.p.big.0.text] 4.2배
 [scenes.6.data.title] 동네마다 오른 폭은 크게 달랐다
 [scenes.6.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
-[scenes.7.data.title] 선도지구가 뭔가?
+[scenes.7.data.title] 선도지구가 무엇인지
 [scenes.7.data.chart] ask
 [scenes.7.data.ask.hint] 노후계획도시 정비 및 지원에 관한 특별법
 [scenes.8.lines.0.text] 선도지구는 1기 신도시 특별법에 따라 재건축을 먼저 하는 구역입니다. 도시 전체를 한 번에 다시 지을 수 없으니까 순서를 정한 거죠.
@@ -145,7 +145,7 @@
 [scenes.9.data.p.big.2.text] 120곳
 [scenes.9.data.title] 146개 단지 중 120개는 선정되지 않은 단지다
 [scenes.9.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
-[scenes.10.data.title] 선도지구 단지가 더 올랐나?
+[scenes.10.data.title] 선도지구 단지가 더 올랐는지
 [scenes.10.data.chart] ask
 [scenes.10.data.ask.hint] 선도지구 단지와 선정되지 않은 단지, 해마다 오른 폭
 [scenes.11.lines.0.text] 이제 1년마다 얼마나 올랐는지 보겠습니다.
@@ -277,7 +277,7 @@
 [scenes.21.data.list.rows.2.value] 규제 속 금리 오른 해
 [scenes.21.data.list.rows.3.name] 토지거래허가구역 기한
 [scenes.21.data.list.rows.3.value] 12월 31일, 연장 발표 없음
-[scenes.22.data.title] 선도지구 단지끼리도 달랐나?
+[scenes.22.data.title] 선도지구 단지끼리도 달랐는지
 [scenes.22.data.chart] ask
 [scenes.22.data.ask.hint] 선도지구 12곳, 발표 전 1년과 최근 1년
 [scenes.23.lines.0.text] 선도지구 단지끼리도 오른 폭이 많이 달랐습니다.
@@ -345,7 +345,7 @@
 [scenes.25.data.d.hi.2.key] f3
 [scenes.25.data.d.hi.3.key] recent
 [scenes.25.data.d.source] 국토교통부 실거래 · 공동주택 단지 정보 · 단지 경계 OpenStreetMap
-[scenes.26.data.title] 어디가 더 올랐나?
+[scenes.26.data.title] 어느 단지가 더 올랐는지
 [scenes.26.data.chart] ask
 [scenes.26.data.ask.hint] 추가 선정 단지, 같은 구역 안 단지, 아파트 나이
 [scenes.27.lines.0.text] 올가을 성남시가 추가로 선정한 단지는 앞의 두 해에 선정되지 않은 단지와 비슷하게 오르다가, 최근 1년에 31.1% 올랐어요.
@@ -493,7 +493,7 @@
 [scenes.33.data.barh.rows.1.sub] 48곳
 [scenes.33.data.barh.rows.1.label] +26.6%
 [scenes.33.data.barh.unit] %
-[scenes.34.data.title] 집 크기에 따라 달랐나?
+[scenes.34.data.title] 집 크기에 따라 달랐는지
 [scenes.34.data.chart] ask
 [scenes.34.data.ask.hint] 전용 60㎡ 이하, 60~85㎡, 85㎡ 넘음
 [scenes.35.lines.0.text] 작은 집이 더 올랐습니다. 전용 60㎡ 이하는 60.2%, 85㎡ 넘는 집은 29.8% 올랐어요.
@@ -532,7 +532,7 @@
 [scenes.37.data.barh.rows.1.sub] 85㎡ 넘음
 [scenes.37.data.barh.rows.1.label] +32.7%
 [scenes.37.data.barh.unit] %
-[scenes.38.data.title] 발표 뒤 몇 달, 거래는 몇 건?
+[scenes.38.data.title] 발표 뒤 거래가 몇 건이었는지
 [scenes.38.data.chart] ask
 [scenes.38.data.ask.hint] 해제 뺀 매매 건수, 발표 뒤 첫해
 [scenes.39.lines.0.text] 발표 뒤 첫해 거래 건수는 선정되지 않은 단지가 49.7%, 선도지구 단지가 26.8% 늘었습니다.
@@ -556,7 +556,7 @@
 [scenes.40.data.chart] none
 [scenes.40.data.none.value] 20건
 [scenes.40.data.none.label] 추가 선정 단지 중 가장 많은 곳
-[scenes.41.data.title] 분당에 집이 있다면 무엇을 볼까?
+[scenes.41.data.title] 분당에 집이 있다면 볼 것
 [scenes.41.data.chart] ask
 [scenes.41.data.ask.hint] 시장 흐름, 먼저 확인할 세 가지, 2027년 일정
 [scenes.42.lines.0.text] 시장 전체 흐름은 파이어맵 신호등으로 보겠습니다. 서울 아파트 가격 흐름과 은행 주택대출 증가 속도로 만든 네 칸짜리 신호등이에요. 지금은 가격은 오르고 대출 증가는 느려진 노란 칸입니다.
@@ -620,7 +620,7 @@
 [scenes.46.data.list.rows.0.value] 성남시 누리집 일반공고, 새소식
 [scenes.46.data.list.rows.1.name] 추가 선정 구역
 [scenes.46.data.list.rows.1.value] 12월 지정 고시 여부
-[scenes.47.data.title] 놓치기 쉬운 것은?
+[scenes.47.data.title] 놓치기 쉬운 것
 [scenes.47.data.chart] ask
 [scenes.47.data.ask.hint] 같은 자료, 다른 기간
 [scenes.48.lines.0.text] 최근 1년만 보면 선도지구 단지의 오른 폭이 더 작았습니다.

@@ -2013,7 +2013,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             if n != t: parts[si] = t = n; ch = True; log.append('100주 세후 문장에 기간 고정: ' + n[:50])
                         if t and '현재 공시 전' in t:   # sam46: 고치기가 고정 줄을 '…현재 공시 전이라 결론이 달라질 수 있어요'로 바꿈 → 고정 문장으로 되돌림
                             my = re.search(r'(\d{4})년 [1-4]분기', t)
-                            n = re.sub(r'(현재 공시 전)[^.]*\.', (r'\1이라, ' + my[1] + '년 연간 배당 합계는 아직 정해지지 않았어요.') if my else r'\1이에요.', t)
+                            # sam53·55 끝 판정 '한계만 한 문장' 아니오가 둘 다 결론 문장 '…100주 세후 수령액은 389,245원이에요'를 인용 — 고정 한계 줄이 그 결론 숫자와 이어지지 않음
+                            #   → 한계 한 줄 안에서 결론 숫자(100주 세후 X원)가 3분기 한 번 몫이라 연간 합계가 아님을 잇는다(한계 줄은 여전히 하나, 앞날 단서 없음)
+                            tie = f'100주 세후 {sv100}은 3분기 한 번 받은 몫이고 ' if sv100 and my and '3분기' not in t.split('현재 공시 전')[0] and '4분기' in t else ''
+                            n = re.sub(r'(현재 공시 전)[^.]*\.', (r'\1이라, ' + tie + my[1] + '년 연간 ' + ('합계는' if tie else '배당 합계는') + ' 아직 정해지지 않았어요.') if my else r'\1이에요.', t)
                             if n != t: parts[si] = n; ch = True; log.append('고정 한계 줄 되돌림: ' + t[:50])
                             continue
                         if t and re.search(r'당기 [\d.]+ · 전기 [\d.]+', t):   # 12/18 sam50: 초안이 사실표 행('(연결)현금배당성향(%): 당기 78.00 · 전기 44.70 …', 2020년 보고서 값)을 그대로 옮김 — 어느 해 값인지 안 보임
@@ -2024,6 +2027,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             ch = True; log.append('덧붙인 확정·전망 단서 뗌: ' + t[:50]); continue
                         if t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.search(r'추정치|전망치|예상치|확정되지 않|확정(?: 배당액| 금액|액|된 금액)이 아닌|90조', t):   # sam51: '90조~110조원은 확정 배당액이 아닌 주주환원 잔여 재원 추정치예요'
                             parts[si] = ''; ch = True; log.append('덧붙인 확정·전망 단서 문장 뺌: ' + t[:50]); continue
+                        if t and t.startswith('같은 계산으로 보유 주식 수별'):   # sam55: 사실표 계산 줄('같은 계산으로 보유 주식 수별 세후: 10주 … · 1,000주 …')을 그대로 옮김 → 뺀다(1,000주 줄은 100주 절에 있음)
+                            parts[si] = ''; ch = True; log.append('사실표 계산 줄 그대로 옮긴 줄 뺌: ' + t[:40]); continue
                         if t and head and re.match(r'10주(?:면| 기준| 보유 시),? 세전 [\d,]+원', t) and '100주' in RC.body_of(pkg):
                             # 코디네이터 12/18 'readcheck 숫자 밀도 1,000자당 36개(기준 35) — 기준은 그대로, 해석에 필요 없는 숫자를 뺀다':
                             #   100주·1,000주 예시가 있으면 10주 줄(숫자 5개: 세전·소득세·지방소득세·세후)은 같은 계산의 되풀이 → 뺀다

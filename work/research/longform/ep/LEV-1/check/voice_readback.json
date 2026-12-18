@@ -583,22 +583,20 @@
  },
  {
   "at": "3:3",
-  "text": "지금은 원금의 5.83배고요.",
-  "say": "지금은 원금의 오 점 팔 삼 배고요.",
-  "audio": "audio/lev-1/bbf05784c62d4262.wav",
+  "text": "지금은 원금의 5.83배예요.",
+  "say": "지금은 원금의 오 점 팔 삼 배예요.",
+  "audio": "audio/lev-1/e53cda3df975cb06.wav",
   "heard": [
-   "지금은 원금의 5.8300요.",
-   "지금은 원금의 5.8 300구요.",
-   "지금은 원금의 5.8300요."
+   "지금은 원금의 5.83배예요.",
+   "지금은 원금의 5.83배예요."
   ],
   "models": [
    "gemini-3.5-flash-lite",
-   "whisper-small",
-   "gemini-flash-lite-latest"
+   "whisper-small"
   ],
-  "sim": 0.88,
-  "pair": 0.93,
-  "flag": "숫자"
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
  },
  {
   "at": "3:4",

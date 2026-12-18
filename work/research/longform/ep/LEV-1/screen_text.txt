@@ -197,7 +197,7 @@
 [scenes.14.data.say] 닷컴 거품이 가장 컸던 때
 [scenes.14.data.side] left
 [scenes.15.lines.0.text] 나스닥100 지수는 2002년 10월에 원금의 17.5%까지 내려갔다가, 2015년 7월에 원금을 회복했습니다.
-[scenes.15.lines.1.text] 지금은 원금의 5.83배고요.
+[scenes.15.lines.1.text] 지금은 원금의 5.83배예요.
 [scenes.15.data.title.0] 2000년 고점에 산 TQQQ,
 [scenes.15.data.title.1] 원금의 29%가 남았다
 [scenes.15.data.sub] 2000년 3월 10일에 넣은 1이 2026년 11월 27일까지 몇 배가 됐나, 일별

@@ -1,27 +1,33 @@
 [
  {
-  "id": 34320594,
-  "file": "bg/lev1/stock/coins_desk.mp4",
-  "used": 1,
-  "desc_line": "영상 일부: Leo Eco / Pexels (https://www.pexels.com/video/counting-coins-on-vibrant-desk-mat-34320594/)"
- },
- {
   "id": 8134590,
   "file": "bg/lev1/stock/calendar_flip.mp4",
   "used": 1,
   "desc_line": "영상 일부: kaboompics / Pexels (https://www.pexels.com/video/pointing-at-a-calendar-8134590/)"
  },
  {
-  "id": 35649915,
-  "file": "bg/lev1/stock/dawn_window.mp4",
+  "id": 38267970,
+  "file": "bg/lev1/stock/chart_screens.mp4",
   "used": 1,
-  "desc_line": "영상 일부: Virendra  Kadam / Pexels (https://www.pexels.com/video/sunrise-timelapse-through-office-window-35649915/)"
+  "desc_line": "영상 일부: Rafael Minguet Delgado / Pexels (https://www.pexels.com/video/stock-market-analysis-on-dual-monitors-38267970/)"
+ },
+ {
+  "id": 34320594,
+  "file": "bg/lev1/stock/coins_desk.mp4",
+  "used": 1,
+  "desc_line": "영상 일부: Leo Eco / Pexels (https://www.pexels.com/video/counting-coins-on-vibrant-desk-mat-34320594/)"
  },
  {
   "id": 8888818,
   "file": "bg/lev1/stock/crt_desk.mp4",
   "used": 1,
   "desc_line": "영상 일부: MART  PRODUCTION / Pexels (https://www.pexels.com/video/a-vintage-computer-on-a-table-8888818/)"
+ },
+ {
+  "id": 35649915,
+  "file": "bg/lev1/stock/dawn_window.mp4",
+  "used": 1,
+  "desc_line": "영상 일부: Virendra  Kadam / Pexels (https://www.pexels.com/video/sunrise-timelapse-through-office-window-35649915/)"
  },
  {
   "id": 7272375,
@@ -34,12 +40,6 @@
   "file": "bg/lev1/stock/phone_lecture.mp4",
   "used": 1,
   "desc_line": "영상 일부: Hamim Rony / Pexels (https://www.pexels.com/video/engaging-with-mobile-social-media-content-32606765/)"
- },
- {
-  "id": 38267970,
-  "file": "bg/lev1/stock/chart_screens.mp4",
-  "used": 1,
-  "desc_line": "영상 일부: Rafael Minguet Delgado / Pexels (https://www.pexels.com/video/stock-market-analysis-on-dual-monitors-38267970/)"
  },
  {
   "id": 6711918,

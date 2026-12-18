@@ -228,7 +228,7 @@ _an = G['bands']['line'].pop('annots'); _sh = G['bands']['line'].pop('shade')
 G['bands2'] = json.loads(json.dumps(G['bands']))
 G['bands']['line']['annots'] = [{**_an[0], 'dx': -300, 'dy': -100}, {**_an[1], 'dx': 40, 'dy': 30}]
 G['bands2']['line']['shade'] = _sh; G['bands2']['line']['annots'] = [{**_an[2], 'v': 10, 'dx': -25, 'dy': -10, 'at': 0}]
-G['tworow'] = dict(title=['2010년 2월 이후에 사서 10년 보유했다면', 'TQQQ가 QQQ보다 못한 날은 없었다'],
+G['tworow'] = dict(title=['2010년 2월 이후 사서 10년 보유했다면', 'TQQQ가 QQQ보다 못한 날은 없었다'],
                    sub='1985년부터는 나스닥100 지수, 2010년부터는 QQQ보다 못한 날', chart='barv',
                    barv=dict(cols=[col('1년 보유', 30.2, '30.2%', sub='1985년부터'), col('1년 보유', 24.1, '24.1%', sub='2010년부터'),
                                    col('10년 보유', 37.4, '37.4%', sub='1985년부터'), col('10년 보유', 0, '0%', True, sub='2010년부터')], max=40, step=20, unit='%'),

@@ -11,7 +11,7 @@
 # [롱폼·가로] 10/17 — '모든 장면 뒤 실사 배경'(v3) 요구는 뺐다. 경쟁 롱폼 배경 5/5 실사는 대담 영상이라서였다(실사 B-roll 0~2.4%).
 #   얼굴 없는 채널 기준은 수페TV 3편 전체 길이 실측이다(visual-gap-1017 5절).
 #   ① 실사 장면(화면을 꽉 채운 실사 — 판 뒤에 깐 배경은 아님) 전체의 10% 이상     (수페 7.7~22.4%, R-1·H-1 0%, P-1 5.1%)
-#   ② 화면 전체 컷(ffmpeg scene 0.3, 320px) 분당 3회 이상                           (수페 2.9~4.4, R-1 0, H-1 1.3, P-1 4.5)
+#   ② 화면 바뀜 분당 4.2회 이상(12/19 — 3초 칸마다 ffmpeg 컷 또는 글자 배치 바뀜, screen_change. 옛 ffmpeg 컷만 분당 3회는 흰 판→판을 못 잡아 참고로만)  (수페 4.2, 경쟁 14편 중앙 4.1)
 #   ③ [12/3 사장님 결정 — 참고만, 거부 안 함] 같은 판(컷과 컷 사이, 실사 아닌 구간) 20초 이하 — 10/19 둘로 나눔(design-spec-1016 §10, quality-gap-1019 ②):
 #      판 안에서 8초 안에 새 요소(점·선·꼬리표·칸)가 계속 붙으면 '움직이는 판' → 40초까지(수페 2:17→2:47 핀 1→4개). 아니면 20초 그대로(TQQQI 60초 정지 판).
 #      요소 추가 = 1초 간격 두 프레임 사이 새로 생긴 잉크(바탕과 다른 점, 320×180, 보드 안만 — 자막 띠 바뀜은 빼고)가 보드의 0.15% 이상. 앞 프레임 잉크를 2점 넓혀 빼므로 천천히 다가가기(1.00→1.03)는 세지 않는다.
@@ -33,7 +33,7 @@
 import os, sys, json, datetime
 import numpy as np
 
-VERSION = 'shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203 | shorts⑥ ref-only 1203 | long dark-frame card 1207'
+VERSION = 'long screen-change 1219 | shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203 | shorts⑥ ref-only 1203 | long dark-frame card 1207'
 NC_ENFORCE = '2026-10-21'; NC_FRAC = 0.30
 CAP_BAND = (1100, 1240); CAP_MIN_H = 56; CAP_FRAC = 0.70
 # B-13(기준 리뉴얼 10/19, criteria/B-screen-1019.md): 자막 가운데 x 범위 — 옛 250~690은 글자 가운데 468 기준(근거 없음).
@@ -45,8 +45,12 @@ CAP_CX = (330, 750)
 WHITE_MIN, WIDE_MAX = 200, 0.85
 BG_FRAC = 0.90; BG_RUN = 3
 # 롱폼(10/17)
-LIVE_MIN = 0.10; CUT_PM = 3.0; BOARD_MAX = 20.0; BIG_MIN = 9.0; LINES_MAX = 8
+LIVE_MIN = 0.10; CUT_PM = 3.0; CHANGE_PM = 4.2; BOARD_MAX = 20.0; BIG_MIN = 9.0; LINES_MAX = 8
 FLAT_LIVE = 0.45; SCENE = 0.3
+# B-18 고침(12/19, criteria/registry.md B-18): ffmpeg 컷(scene 0.3)은 흰 바탕 판→판 전환을 못 잡는다 — LEV-1 장면 경계 41개 중 16개(1.9/분, 실제 5.0/분).
+#   → '화면 바뀜' = 3초 칸마다 ffmpeg 컷 또는 글자 배치 바뀜(screen_change). 경쟁 14편을 같은 함수로 다시 잼(B-samples/screenchange.py):
+#   수페TV 3.1→4.2, 경쟁 14편 중앙 4.1(0.7~14.9), 판 위주 9곳 중앙 2.5. 기준 4.2 = 옛 기준의 근거였던 수페 값 그대로(경쟁 중앙보다 높음). CUT_PM은 참고로만 찍는다.
+SC_STEP, SC_IOU, SC_CHG = 3.0, 0.5, 0.5
 BOARD_MOVE_MAX = 40.0; ADD_GAP = 8.0; ADD_MIN = 0.0015   # 10/19 움직이는 판
 
 
@@ -159,16 +163,65 @@ def paper_like(img):
     return bool(cv2.cvtColor(c, cv2.COLOR_RGB2GRAY).mean() > 205 and np.percentile(hc[:, :, 1], 90) < 45)
 
 
-def text_lines(img):
-    """(가장 큰 글자 줄 높이 %, 글자 줄 수) — visual-gap-1017 ocrsize와 같은 법(자막 띠 = 상자 가운데가 아래 20%면 뺀다)."""
+def text_lines(img, boxes=False):
+    """(가장 큰 글자 줄 높이 %, 글자 줄 수[, 상자 1920×1080 좌표]) — visual-gap-1017 ocrsize와 같은 법(자막 띠 = 상자 가운데가 아래 20%면 뺀다).
+    상자는 B-samples/measure.py 롱폼과 같은 좌표(screen_change에 쓴다)."""
     import cv2, safezone
     s = cv2.resize(cv2.resize(img, (426, 240), interpolation=cv2.INTER_AREA), (852, 480), interpolation=cv2.INTER_CUBIC)
     r, _ = safezone._engine()(s[:, :, ::-1].copy(), use_det=True, use_cls=False, use_rec=False)
-    hs = []
+    hs, bx = [], []
     for b in (r or []):
         b = np.array(b, dtype=float); y0, y1 = b[:, 1].min() / 480, b[:, 1].max() / 480
         if (y0 + y1) / 2 < 0.80: hs.append(y1 - y0)
-    return round(max(hs, default=0) * 100, 2), len(hs)
+        bx.append([round(b[:, 0].min() * 1920 / 852), round(b[:, 1].min() * 1080 / 480), round(b[:, 0].max() * 1920 / 852), round(b[:, 1].max() * 1080 / 480)])
+    out = (round(max(hs, default=0) * 100, 2), len(hs))
+    return out + (bx,) if boxes else out
+
+
+def _lines(boxes):
+    """낱말 상자를 줄로 합친다(B-samples/analyze.py lines와 같음): 세로 겹침이 작은 쪽 높이 50%↑·가로 틈 글자 높이 1.5배 안이면 한 줄."""
+    bs = sorted([list(b) for b in boxes if b[3] - b[1] >= 12], key=lambda b: b[0]); out = []
+    for b in bs:
+        for L in out:
+            ov = min(L[3], b[3]) - max(L[1], b[1]); h = min(L[3] - L[1], b[3] - b[1])
+            if ov > 0.5 * h and b[0] - L[2] < 1.5 * max(L[3] - L[1], b[3] - b[1]):
+                L[0], L[1], L[2], L[3] = min(L[0], b[0]), min(L[1], b[1]), max(L[2], b[2]), max(L[3], b[3]); break
+        else: out.append(b)
+    return out
+
+
+def _iou(a, b):
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0, min(a[3], b[3]) - max(a[1], b[1])); x = ix * iy
+    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - x
+    return x / u if u > 0 else 0.0
+
+
+def screen_change(frames, cuts, measured):
+    """화면 바뀜(12/19 B-18). frames = [{'t', 'boxes'(1920×1080)}] 3초 간격, cuts = ffmpeg scene 0.3 시각.
+    3초 칸마다 ① 컷(1초 안 몰린 것 하나로) 또는 ② 글자 배치 바뀜(줄 상자 — 위 80%·고정 글자 뺌 — 을 앞 칸과 IoU 0.5로 맞춰 안 맞은 게 절반↑,
+    한쪽만 2줄↑ 글자면 판↔실사)이 있으면 1. 경쟁 표본(B-samples/screenchange.py)도 이 함수로 잰다. → (분당 바뀜, 분당 ②만, 바뀐 칸 시각)"""
+    import collections
+    L = [[b for b in _lines(f['boxes']) if (b[1] + b[3]) / 2 < 0.8 * 1080] for f in frames]
+    key = lambda b: (round(b[0] / 24), round(b[2] / 24), round(b[1] / 24))
+    cnt = collections.Counter(k for ls in L for k in {key(b) for b in ls}); n = len(L) or 1
+    fixed = {k for k, c in cnt.items() if c / n >= 0.4}   # 같은 자리 40%↑ = 고정 글자(채널명·로고·띠)
+    L = [[b for b in ls if key(b) not in fixed] for ls in L]
+    cs = []
+    for c in cuts:
+        if c < measured and (not cs or c - cs[-1] >= 1.0): cs.append(c)
+    ff, lay = set(), set()
+    for k in range(1, len(frames)):
+        a, b = frames[k - 1]['t'], frames[k]['t']
+        if any(a < c <= b for c in cs): ff.add(k)
+        P, C = L[k - 1], L[k]
+        if not P and not C: continue
+        if not P or not C:
+            if max(len(P), len(C)) >= 2: lay.add(k)
+            continue
+        um = sum(1 for x in C if not any(_iou(x, y) >= SC_IOU for y in P)) + sum(1 for y in P if not any(_iou(x, y) >= SC_IOU for x in C))
+        if um / (len(C) + len(P)) >= SC_CHG: lay.add(k)
+    mins = (measured / 60) or 1
+    return round(len(ff | lay) / mins, 2), round(len(lay) / mins, 2), [frames[k]['t'] for k in sorted(ff | lay)]
 
 
 def cuts(mp4):
@@ -206,9 +259,13 @@ def scan_long(mp4):
     fr = []; prev = None
     for t, img in safezone.frames(mp4, 1.0):
         fl = flatness(img); pp = paper_like(img); live = fl < FLAT_LIVE and not pp
-        mh, n = (None, None) if live else text_lines(img)
+        sc = abs(t / SC_STEP - round(t / SC_STEP)) < 1e-3   # 3초 칸(0·3·6…): 실사여도 글자 상자를 잰다(screen_change — 경쟁 표본과 같은 법)
+        mh, n, bx = (None, None, None) if live and not sc else text_lines(img, boxes=True)
+        if live: mh, n = None, None
         cur = ink(img); ad = added(prev, cur); prev = cur
-        fr.append({'t': round(t, 1), 'flat': round(fl, 3), 'paper': pp, 'live': live, 'maxh': mh, 'n': n, 'add': round(ad, 4), 'box': None if live else ui_boxes(img, white_only=True)})   # B-49(11/9): 롱폼도 흰 판만
+        f = {'t': round(t, 1), 'flat': round(fl, 3), 'paper': pp, 'live': live, 'maxh': mh, 'n': n, 'add': round(ad, 4), 'box': None if live else ui_boxes(img, white_only=True)}   # B-49(11/9): 롱폼도 흰 판만
+        if sc: f['bx'] = bx
+        fr.append(f)
     return {'frames': fr, 'cuts': cuts(mp4)}
 
 
@@ -236,7 +293,9 @@ def judge_long(d):
     small = [f['t'] for f in board if f['maxh'] < BIG_MIN]; many = [f['t'] for f in board if f['n'] > LINES_MAX]
     why, warn = [], []
     if live < LIVE_MIN: why.append(f'실사 장면 {live:.0%} < {LIVE_MIN:.0%}(관점·사례·비유·장 머리를 TallyBroll·StockShot 꽉 찬 실사로)')
-    if cpm < CUT_PM: why.append(f'화면 전체 컷 분당 {cpm:.1f}회 < {CUT_PM:g}회(판 위 요소만 바꾸지 말고 판↔실사↔표로 화면을 통째 바꾼다)')
+    f3 = [{'t': f['t'], 'boxes': f['bx']} for f in fr if f.get('bx') is not None]
+    chg, lay, chg_t = screen_change(f3, cs, dur) if f3 else (cpm, 0.0, [])
+    if chg < CHANGE_PM: why.append(f'화면 바뀜 분당 {chg:.1f}회 < {CHANGE_PM:g}회(컷 {cpm:.1f} + 판 바뀜 — 판 위 요소만 바꾸지 말고 판을 넘기거나 판↔실사로)')
     # 12/3 사장님 결정: 같은 화면이 내용상 필요해서 오래 떠 있으면 괜찮다 — 같은 판 길이(20·40초)는 참고로만 찍고 거부 사유에서 뺀다(lfrender U5와 같은 결정)
     if over: warn.append(f'참고 · 같은 판 기준 넘음(움직임 없는 판 {BOARD_MAX:g}초·8초 안 요소 추가 판 {BOARD_MOVE_MAX:g}초) ' + ', '.join(f'{int(r[1] // 60)}:{r[1] % 60:02.0f}~ {r[0]:.0f}초(한도 {r[2]:g}·추가 {r[3]}번·최장 간격 {r[4]:.0f}초)' for r in over[:5]))
     if board and mh < BIG_MIN: why.append(f'판 가장 큰 글자 중앙 {mh:.1f}% < {BIG_MIN:g}%(제목 100px 위 가운데·핵심 숫자 크게)')
@@ -246,7 +305,7 @@ def judge_long(d):
     if box_frac > NC_FRAC:
         m = f'클로드 티 ⑥ 판 프레임 {box_frac:.0%}가 UI 상자 2개↑(흰 둥근 보드·알약 꼬리표·칸 — 종이 위에 바로, no-claude-look-1019)'
         (why if nc_enforced() else warn).append(m + ('' if nc_enforced() else f' [경고 — {NC_ENFORCE}부터 거부]'))
-    s = {'live_frac': round(live, 3), 'cuts_pm': round(cpm, 2), 'board_max_s': runs[0][0] if runs else 0, 'big_med': round(mh, 2), 'lines_med': ln,
+    s = {'live_frac': round(live, 3), 'cuts_pm': round(cpm, 2), 'change_pm': chg, 'layout_pm': lay, 'board_max_s': runs[0][0] if runs else 0, 'big_med': round(mh, 2), 'lines_med': ln,
          'small_t': small[:12], 'many_t': many[:12], 'board_over': over[:12], 'board_runs': runs[:12], 'dur': dur, 'box_frac': box_frac, 'warn': warn}
     return not why, why, s
 
@@ -293,7 +352,7 @@ def gate(mp4, quiet=False):
         json.dump(o, open(cp, 'w', encoding='utf-8'), ensure_ascii=False)
     s = o['sum']
     if 'live_frac' in s:   # 롱폼(10/17 기준)
-        msg = (f"롱폼 화면 관문 {'통과' if o['ok'] else '걸림'}: 실사 {s['live_frac']:.0%}(≥{LIVE_MIN:.0%}) · 컷 분당 {s['cuts_pm']:.1f}(≥{CUT_PM:g}) · "
+        msg = (f"롱폼 화면 관문 {'통과' if o['ok'] else '걸림'}: 실사 {s['live_frac']:.0%}(≥{LIVE_MIN:.0%}) · 화면 바뀜 분당 {s.get('change_pm', s['cuts_pm']):.1f}(≥{CHANGE_PM:g}, 컷만 {s['cuts_pm']:.1f}) · "
                f"같은 판 최장 {s['board_max_s']:.0f}초(정지 ≤{BOARD_MAX:g}·추가 판 ≤{BOARD_MOVE_MAX:g}, 넘음 {len(s.get('board_over', []))} — 12/3 사장님 결정으로 참고만) · 판 큰 글자 {s['big_med']:.1f}%(≥{BIG_MIN:g}) · 판 글자 줄 {s['lines_med']:.0f}(≤{LINES_MAX})" +
                ('' if o['ok'] else ' — ' + ' · '.join(o['why'])) + (' · ' + ' · '.join(s['warn']) if s.get('warn') else ''))
         return o['ok'], msg

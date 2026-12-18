@@ -166,9 +166,13 @@ G['cost'] = dict(title=['비용이 없었다면 357배,', '실제 TQQQ는 238.1�
 G['cost2'] = dict(title=['1년 비용은 TQQQ 2.42%,', 'QLD 1.22%였다'], chart='list', list=dict(nameW=460, rows=[
     row('TQQQ', '1년 2.42%', hl=True), row('QLD', '1년 1.22%'), row('2010년 전', '계산값에도 같은 비용'), row('금리가 높던 때', '실제 비용이 더 컸을 수 있음')]),
                   source=G['cost']['source'])
-G['since2010'] = dict(title=['2010년 상장일부터는', 'TQQQ는 QQQ의 13.8배가 됐다'], sub='2010년 2월 11일에 넣은 1이 2026년 11월 27일 종가로 몇 배가 됐나', chart='barv',
+# 12/19 코디: 238.1배와 한 판이면 15.1배 막대가 12px — 대사 박자대로 나눈다(줄 1·2 = 지수·QQQ·QLD, 줄 3 'TQQQ는 그 QQQ의 13.8배' = QQQ·TQQQ). 숫자·대사 그대로
+G['since2010'] = dict(title=['2010년 상장일에 샀다면', 'QLD는 87.4배가 됐다'], sub='2010년 2월 11일에 넣은 1이 2026년 11월 27일 종가로 몇 배가 됐나', chart='barv',
                       barv=dict(cols=[col('나스닥100', 15.1, '15.1배', sub='지수, 배당 뺌'), col('QQQ', 17.2, '17.2배', sub='배당 넣음'),
-                                      col('QLD', 87.4, '87.4배'), col('TQQQ', 238.1, '238.1배', True)], max=250, step=125, unit='배'), source=SRC_Y)
+                                      col('QLD', 87.4, '87.4배', True)], max=100, step=50, unit='배'), source=SRC_Y)
+G['since2010t'] = dict(title=['2010년 상장일에 샀다면', 'TQQQ는 QQQ의 13.8배가 됐다'], sub=G['since2010']['sub'], chart='barv',
+                       barv=dict(cols=[col('QQQ', 17.2, '17.2배', sub='배당 넣음'), col('TQQQ', 238.1, '238.1배', True)], max=250, step=125, unit='배'), source=SRC_Y)
+chk('13.8배', 238.1 / 17.2, 13.8, 1)
 B['sonpum'] = dict(part='sonpum', name='TQQQ', tags=['해외 ETF', '레버리지'], desc='나스닥100 지수의 하루 등락을 3배로 따라가는 ETF, 2010-02-11 상장',
                    price='48.85', priceSub='달러, 2026-11-27 종가', tabs=['1년', '3년', '5년', '10년', '상장 이후'], tab=4,
                    chart=dict(pts=pts(tq, 4), end='238.1배', band=[yf(P21), yf(LOW21)], bandTxt='−81.7%', bandSub='2021-11 → 2022-12', xticks=[2010, 2014, 2018, 2022, 2026],
@@ -269,7 +273,7 @@ G['who'] = dict(title=['목돈을 한 번에 넣었다면,', '언제 샀느냐�
                 source='한 번에 사서 그대로 둔 경우. 환율, 세금 뺀 달러 기준')
 # 12/19 코디: 7장 s43 실사(코인 시세 두 모니터) → 우리 그래프. TQQQ 실제 가격이 2026-11-27에서 끝나고 오른쪽은 비워 둔다(대사 '지난 숫자로 알 수 없고요')
 _tq10 = from_(TQ, T0); chk('TQQQ 2010 끝', _tq10[-1][1], 238.1, 1)
-G['future'] = dict(title=['앞으로도 그렇게 갈지는', '지난 숫자로 알 수 없다'], sub='2010년 2월 11일에 넣은 1이 몇 배가 됐나, 실제 TQQQ', chart='line',
+G['future'] = dict(title=['2010년 뒤 숫자는', '한 흐름만 담고 있다'], sub='2010년 2월 11일에 넣은 1이 몇 배가 됐나, 실제 TQQQ', chart='line',
                    line=dict(x=dict(min=yf(T0), max=2040.0, ticks=yt(2010, 2020, 2030, 2040)), y=dict(max=450, step=150, unit='배'),
                              series=[dict(name='TQQQ', end='238.1배', pts=pts(_tq10, 4), tone='acc')],
                              shade={'from': yf(LAST), 'to': 2040.0, 'label': '이 뒤는 아무도 모른다'}),

@@ -193,7 +193,7 @@
 [scenes.15.data.barh.unit] %
 [scenes.16.lines.0.text] 선도지구 단지는 발표 직후에 많이 올랐고, 선정되지 않은 단지는 올해 많이 올랐습니다.
 [scenes.16.data.title.0] 분기마다 봐도
-[scenes.16.data.title.1] 세 묶음 모두 올랐다
+[scenes.16.data.title.1] 선도지구도 나머지도 다 올랐다
 [scenes.16.data.sub] 석 달마다 ㎡당 실거래 중간값(만원), 2023년 1분기~2026년 4분기
 [scenes.16.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 자체 계산
 [scenes.16.data.chart] line
@@ -648,12 +648,10 @@
 [scenes.50.data.chart] ask
 [scenes.50.data.ask.hint] 같은 자료, 다른 기간
 [scenes.51.lines.0.text] 최근 1년만 보면 선도지구 단지의 오른 폭이 더 작았습니다.
-[scenes.51.lines.1.text] 그런데 발표 전 1년부터 최근 1년까지 보면 선도지구 단지가 더 올랐어요. 같은 자료라도 기간에 따라 결과가 달라지는 거죠.
-[scenes.51.data.title.0] 같은 자료도 기간에 따라
-[scenes.51.data.title.1] 더 오른 쪽이 달라진다
+[scenes.51.data.title.0] 최근 1년만 보면
+[scenes.51.data.title.1] 선도지구가 덜 올랐다
 [scenes.51.data.sub.0] 석 달마다 ㎡당 실거래 중간값(만원), 2023년 1분기~2026년 4분기
 [scenes.51.data.sub.1] 최근 1년은 선도지구 +20.8%, 선정 안 됨 +29.0%
-[scenes.51.data.sub.2] 발표 전 1년부터는 선도지구 +54.9%, 선정 안 됨 +43.4%
 [scenes.51.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 자체 계산
 [scenes.51.data.chart] line
 [scenes.51.data.line.y.unit] 만원
@@ -663,74 +661,89 @@
 [scenes.51.data.line.series.1.tone] g1
 [scenes.51.data.line.series.2.name] 선도지구
 [scenes.51.data.line.series.2.tone] acc
-[scenes.51.data.line.shade.label] 최근 1년
-[scenes.52.lines.0.text] 단지 이름도 헷갈리기 쉽습니다.
-[scenes.52.lines.1.text] 시범단지 선도지구에는 장안타운 건영 3차가 들어 있는데, 실거래 자료에는 이름이 거의 같은 장안타운 건영이라는 다른 아파트가 있거든요.
-[scenes.52.data.title.0] 선도지구 장안타운 건영 3차와
-[scenes.52.data.title.1] 실거래 자료 장안타운 건영은 다른 단지다
-[scenes.52.data.sub] 이름이 거의 같은 두 아파트
-[scenes.52.data.source] 국토교통부 보도자료 2024-11-27, 국토교통부 아파트 매매 실거래
-[scenes.52.data.chart] list
-[scenes.52.data.list.rows.0.name] 선도지구
-[scenes.52.data.list.rows.0.value] 장안타운 건영 3차
-[scenes.52.data.list.rows.1.name] 실거래 자료
-[scenes.52.data.list.rows.1.value] 장안타운 건영
-[scenes.53.lines.0.text] 선도지구에 든 장안타운 건영 3차는 분당동 113번지입니다.
-[scenes.53.lines.1.text] 실거래 자료의 장안타운 건영은 분당동 66번지고요.
-[scenes.53.lines.2.text] 토지이음에서 지번을 확인해 보면, 66번지 아파트는 선도지구가 아닙니다.
-[scenes.53.data.title.0] 분당동 66번지 장안타운 건영은
-[scenes.53.data.title.1] 선도지구가 아니다
-[scenes.53.data.sub] 토지이음에서 지번 확인
-[scenes.53.data.source] 토지이음 토지이용계획(확인 2026-12-07)
+[scenes.51.data.line.annots.0.text] 최근 1년
+[scenes.52.lines.0.text] 그런데 발표 전 1년부터 최근 1년까지 보면 선도지구 단지가 더 올랐어요. 같은 자료라도 기간에 따라 결과가 달라지는 거죠.
+[scenes.52.data.title.0] 같은 자료도 기간에 따라
+[scenes.52.data.title.1] 더 오른 쪽이 달라진다
+[scenes.52.data.sub.0] 석 달마다 ㎡당 실거래 중간값(만원), 2023년 1분기~2026년 4분기
+[scenes.52.data.sub.1] 발표 전 1년부터는 선도지구 +54.9%, 선정 안 됨 +43.4%
+[scenes.52.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 자체 계산
+[scenes.52.data.chart] line
+[scenes.52.data.line.y.unit] 만원
+[scenes.52.data.line.series.0.name] 선정 안 됨
+[scenes.52.data.line.series.0.tone] g2
+[scenes.52.data.line.series.1.name] 추가 선정
+[scenes.52.data.line.series.1.tone] g1
+[scenes.52.data.line.series.2.name] 선도지구
+[scenes.52.data.line.series.2.tone] acc
+[scenes.52.data.line.shade.label] 발표 전 1년부터
+[scenes.53.lines.0.text] 단지 이름도 헷갈리기 쉽습니다.
+[scenes.53.lines.1.text] 시범단지 선도지구에는 장안타운 건영 3차가 들어 있는데, 실거래 자료에는 이름이 거의 같은 장안타운 건영이라는 다른 아파트가 있거든요.
+[scenes.53.data.title.0] 선도지구 장안타운 건영 3차와
+[scenes.53.data.title.1] 실거래 자료 장안타운 건영은 다른 단지다
+[scenes.53.data.sub] 이름이 거의 같은 두 아파트
+[scenes.53.data.source] 국토교통부 보도자료 2024-11-27, 국토교통부 아파트 매매 실거래
 [scenes.53.data.chart] list
-[scenes.53.data.list.rows.0.name] 장안타운 건영 3차
-[scenes.53.data.list.rows.0.value.0] 분당동 113
-[scenes.53.data.list.rows.0.value.1] 선도지구
-[scenes.53.data.list.rows.1.name] 장안타운 건영
-[scenes.53.data.list.rows.1.value.0] 분당동 66
-[scenes.53.data.list.rows.1.value.1] 선도지구 아님
-[scenes.53.data.list.head.0] 지번
-[scenes.53.data.list.head.1] 선도지구
-[scenes.54.lines.0.text] 구역 이름과 단지 이름도 달라요. 파크타운 구역에는 롯데, 대림, 삼익, 서안 네 단지가 있고, 한솔마을2 구역은 한솔마을 1·2·3단지를 묶은 이름입니다.
-[scenes.54.data.title] 구역 이름과 단지 이름은 다르다
-[scenes.54.data.sub] 구역 하나에 여러 단지
-[scenes.54.data.source] 언론 보도 기준(하우징워치, 스마트투데이, 한국경제)
+[scenes.53.data.list.rows.0.name] 선도지구
+[scenes.53.data.list.rows.0.value] 장안타운 건영 3차
+[scenes.53.data.list.rows.1.name] 실거래 자료
+[scenes.53.data.list.rows.1.value] 장안타운 건영
+[scenes.54.lines.0.text] 선도지구에 든 장안타운 건영 3차는 분당동 113번지입니다.
+[scenes.54.lines.1.text] 실거래 자료의 장안타운 건영은 분당동 66번지고요.
+[scenes.54.lines.2.text] 토지이음에서 지번을 확인해 보면, 66번지 아파트는 선도지구가 아닙니다.
+[scenes.54.data.title.0] 분당동 66번지 장안타운 건영은
+[scenes.54.data.title.1] 선도지구가 아니다
+[scenes.54.data.sub] 토지이음에서 지번 확인
+[scenes.54.data.source] 토지이음 토지이용계획(확인 2026-12-07)
 [scenes.54.data.chart] list
-[scenes.54.data.list.rows.0.name] 파크타운 구역
-[scenes.54.data.list.rows.0.value] 롯데, 대림, 삼익, 서안
-[scenes.54.data.list.rows.1.name] 한솔마을2 구역
-[scenes.54.data.list.rows.1.value] 한솔마을 1·2·3단지
-[scenes.55.lines.0.text] 살고 계신 단지 가격은 국토교통부 실거래가 공개시스템에서 단지와 면적을 고르면 볼 수 있습니다. 계약 뒤 취소된 거래는 '해제'로 표시되고요. 면적은 가진 집과 같은 크기로 골라야 정확합니다.
-[scenes.55.data.title.0] 살고 계신 단지 가격은
-[scenes.55.data.title.1] 국토교통부 실거래가 공개시스템에서 본다
-[scenes.55.data.sub] 단지와 면적을 고르면 거래가 나온다
-[scenes.55.data.source] 국토교통부 실거래가 공개시스템
+[scenes.54.data.list.rows.0.name] 장안타운 건영 3차
+[scenes.54.data.list.rows.0.value.0] 분당동 113
+[scenes.54.data.list.rows.0.value.1] 선도지구
+[scenes.54.data.list.rows.1.name] 장안타운 건영
+[scenes.54.data.list.rows.1.value.0] 분당동 66
+[scenes.54.data.list.rows.1.value.1] 선도지구 아님
+[scenes.54.data.list.head.0] 지번
+[scenes.54.data.list.head.1] 선도지구
+[scenes.55.lines.0.text] 구역 이름과 단지 이름도 달라요. 파크타운 구역에는 롯데, 대림, 삼익, 서안 네 단지가 있고, 한솔마을2 구역은 한솔마을 1·2·3단지를 묶은 이름입니다.
+[scenes.55.data.title] 구역 이름과 단지 이름은 다르다
+[scenes.55.data.sub] 구역 하나에 여러 단지
+[scenes.55.data.source] 언론 보도 기준(하우징워치, 스마트투데이, 한국경제)
 [scenes.55.data.chart] list
-[scenes.55.data.list.rows.0.name] 주소
-[scenes.55.data.list.rows.0.value] rt.molit.go.kr
-[scenes.55.data.list.rows.1.name] 단지, 면적 고르기
-[scenes.55.data.list.rows.1.value] 가진 집과 같은 크기
-[scenes.55.data.list.rows.2.name] 계약 뒤 취소된 거래
-[scenes.55.data.list.rows.2.value] 해제 표시
-[scenes.56.lines.0.text] 오늘 숫자는 신고된 거래 가격이고, 무엇 때문에 올랐는지를 말하는 건 아닙니다.
-[scenes.56.data.title] 기간에 따라 더 오른 쪽이 달랐다
-[scenes.56.data.sub] 단지별 ㎡당 실거래 중간값이 오른 폭, 146곳 중간값은 +44.6%
-[scenes.56.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.55.data.list.rows.0.name] 파크타운 구역
+[scenes.55.data.list.rows.0.value] 롯데, 대림, 삼익, 서안
+[scenes.55.data.list.rows.1.name] 한솔마을2 구역
+[scenes.55.data.list.rows.1.value] 한솔마을 1·2·3단지
+[scenes.56.lines.0.text] 살고 계신 단지 가격은 국토교통부 실거래가 공개시스템에서 단지와 면적을 고르면 볼 수 있습니다. 계약 뒤 취소된 거래는 '해제'로 표시되고요. 면적은 가진 집과 같은 크기로 골라야 정확합니다.
+[scenes.56.data.title.0] 살고 계신 단지 가격은
+[scenes.56.data.title.1] 국토교통부 실거래가 공개시스템에서 본다
+[scenes.56.data.sub] 단지와 면적을 고르면 거래가 나온다
+[scenes.56.data.source] 국토교통부 실거래가 공개시스템
 [scenes.56.data.chart] list
-[scenes.56.data.list.rows.0.name] 발표 뒤 첫해
-[scenes.56.data.list.rows.0.value.0] +24.7%
-[scenes.56.data.list.rows.0.value.1] +8.4%
-[scenes.56.data.list.rows.1.name] 그다음 해
-[scenes.56.data.list.rows.1.value.0] +20.8%
-[scenes.56.data.list.rows.1.value.1] +29.0%
-[scenes.56.data.list.rows.2.name] 2년, 같은 시기 지은 아파트끼리
-[scenes.56.data.list.rows.2.value.0] +54.9%
-[scenes.56.data.list.rows.2.value.1] +51.2%
-[scenes.56.data.list.head.0] 선도지구 단지
-[scenes.56.data.list.head.1] 선정되지 않은 단지
-[scenes.56.data.list.note] 신고된 거래 가격이고 오른 이유를 말하는 자료는 아님, 매수·매도 권유 아님
-[scenes.57.lines.0.text] 기준과 출처는 설명란에 적어 뒀어요.
-[scenes.57.data.license] 사진: 성남시(공공누리 제1유형)
+[scenes.56.data.list.rows.0.name] 주소
+[scenes.56.data.list.rows.0.value] rt.molit.go.kr
+[scenes.56.data.list.rows.1.name] 단지, 면적 고르기
+[scenes.56.data.list.rows.1.value] 가진 집과 같은 크기
+[scenes.56.data.list.rows.2.name] 계약 뒤 취소된 거래
+[scenes.56.data.list.rows.2.value] 해제 표시
+[scenes.57.lines.0.text] 오늘 숫자는 신고된 거래 가격이고, 무엇 때문에 올랐는지를 말하는 건 아닙니다.
+[scenes.57.data.title] 기간에 따라 더 오른 쪽이 달랐다
+[scenes.57.data.sub] 단지별 ㎡당 실거래 중간값이 오른 폭, 146곳 중간값은 +44.6%
+[scenes.57.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
+[scenes.57.data.chart] list
+[scenes.57.data.list.rows.0.name] 발표 뒤 첫해
+[scenes.57.data.list.rows.0.value.0] +24.7%
+[scenes.57.data.list.rows.0.value.1] +8.4%
+[scenes.57.data.list.rows.1.name] 그다음 해
+[scenes.57.data.list.rows.1.value.0] +20.8%
+[scenes.57.data.list.rows.1.value.1] +29.0%
+[scenes.57.data.list.rows.2.name] 2년, 같은 시기 지은 아파트끼리
+[scenes.57.data.list.rows.2.value.0] +54.9%
+[scenes.57.data.list.rows.2.value.1] +51.2%
+[scenes.57.data.list.head.0] 선도지구 단지
+[scenes.57.data.list.head.1] 선정되지 않은 단지
+[scenes.57.data.list.note] 신고된 거래 가격이고 오른 이유를 말하는 자료는 아님, 매수·매도 권유 아님
+[scenes.58.lines.0.text] 기준과 출처는 설명란에 적어 뒀어요.
+[scenes.58.data.license] 사진: 성남시(공공누리 제1유형)
 [strip.chapters.0.name] 분당, 얼마나 올랐나
 [strip.chapters.1.name] 선도지구가 뭔가
 [strip.chapters.2.name] 선도지구 단지가 더 올랐나

@@ -5330,3 +5330,6 @@
 2026-12-18 11:04 · firemap-video-producer · sn1s_half 12/21 19:20 예약 YA-aXH-ZbX0 — 12/21 쇼츠 빈칸(bd1s_size 풂), MD-1 3연속 불가라 지수 축 SN-1 6장 반반 질문을 새 클립으로 · 원 녹음 지워져 같은 tts.json으로 10줄 새 녹음 · 이해 시험 1차 뒤 칸·제목만 고쳐 v1 렌더 버리고 v2
   완료: 2026-12-18 11:04 firemap-video-producer — sn1s_half 예약 https://youtu.be/YA-aXH-ZbX0
 2026-12-18 11:35 · motion · LEV-1 실사 9자리 Pexels로 채움(bg/lev1/stock, credits.json) · PD 19:35 요청, 배는 길이 모자라 60초 컷으로 바꿈, lev1props --check 재료 다 있음
+2026-12-18 12:51 · firemap-youtube-loop · SD-1(12/30) 이해 시험 3차까지 통과·대본 v1.6(끝맺음·숫자+쯤 관문 맞춤, 끝 예고 줄 삭제) · 12/18 새 관문 둘(끝맺음 12/19~, 말 숫자+쯤)이 12/30 편도 막아 지금 고쳐 둠, 세금 9/9 궁금은 원문 확인 전이라 말 안 넣음
+2026-12-18 12:51 · firemap-youtube-loop · 완료: SD-1 이해 시험 1·2·3차 통과·대본 v1.6 · editor 재서명 요청
+2026-12-18 12:53 · firemap-youtube-loop · JS-1(12/26) 대본 v1.4로 새 관문 맞춤(숫자+쯤 9곳·예고 줄·끝맺음 30곳) · 녹음 전이라 지금 고치는 게 가장 쌈, LEV-1·CC-1 걸림은 PD·코디에 알림

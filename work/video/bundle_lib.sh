@@ -8,6 +8,15 @@
 # - 렌더가 끝나면 fm_bundle_done이 바로 지운다. 중간에 실패해 남은 것은 work/bundleclean.py가 2시간 뒤 지운다.
 fm_bundle() {
   local D="$1" ENTRY="${2:-src/c1s_index.ts}" B="$1/bundle"
+  # 12/18 진행 담당 (a): 쇼츠(C1S) 렌더 전 말 관문 — work/video/<편 폴더 이름>.json 말 줄에 aitell script, exit 0 아니면 렌더 안 함(sn1s_half v2 [정밀 숫자] 반려)
+  case "$ENTRY" in *c1s_index.ts)
+    local NM; NM=$(basename "$D")
+    if [ -f "$R/work/video/$NM.json" ]; then
+      PYTHONIOENCODING=utf-8 py -3.12 "$R/work/shortsay.py" props "$NM" >&2 || { echo "SAY_GATE_FAIL $NM" >&2; return 1; }
+      # 12/18 진행 담당 (b): 칸이 그 숫자 말보다 먼저 뜨거나·안 보이거나·순서가 뒤바뀌면 렌더 안 함(sn1s_peak v2 반려)
+      PYTHONIOENCODING=utf-8 py -3.12 "$R/work/tilesync.py" "$NM" >&2 || { echo "TILESYNC_FAIL $NM" >&2; return 1; }
+    else echo "말 관문: $NM.json 없음 — 건너뜀" >&2; fi;;
+  esac
   if [ ! -f "$B/index.html" ]; then
     (cd "$R/work/video" && npx remotion bundle "$ENTRY" --out-dir="$B" > "$D/bundle.log" 2>&1) || return 1
   fi

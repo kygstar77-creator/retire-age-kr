@@ -98,6 +98,9 @@ def main(name, check_only=False):
                                          cover=os.path.join(REPO, up['cover']) if up.get('cover') else None, mp4=os.path.join(REPO, up['mp4']))
     for x in m_o: print(x)
     if not ok_o: print('올리지 않는다: 사장님 금지 말(편집 통과로도 못 넘김)'); return 6
+    import shortsay, tilesync   # 12/18 진행 담당 (a)(b): 말 전체 aitell script exit 0 · 칸이 숫자 말보다 먼저/안 보임/순서 뒤바뀜 없음(sn1s_half·sn1s_peak v2 반려)
+    if shortsay.gate(shortsay.props_texts(name), name): print('올리지 않는다: 말 관문(aitell script)'); return 6
+    if tilesync.main(name): print('올리지 않는다: 칸·말 맞춤'); return 7
     if ytplaceholder.find(title + '\n' + desc): print('올리지 않는다: 자리표시자', ytplaceholder.find(title + '\n' + desc)); return 7
     mp4 = os.path.join(REPO, up['mp4'])
     g_ok, _ = gates(d, up)   # 12/1 benchmark ②2: A-49(review.md 'A-49:'·'끝 줄:'·'0~3초 큰 글자:') + 음량 B-42 — ytupload.upload와 같은 값

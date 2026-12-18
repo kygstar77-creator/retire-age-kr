@@ -17,7 +17,7 @@ desc = '\n\n'.join([
 up = {'name': 'ndg1s_oct', 'ep': 'NDG-1', 'from_long': 'CYkdTnSjvFA', 'mp4': 'work/video/out/ndg1s_oct_c1_1218ds.mp4', 'v': 2, 'publishAt': '2026-12-18T19:20:00+09:00',
       'publish_plan': '12/18 19:20 · ',  'old_plan': '12/15 19:20 쇼츠(부동산 축) · ndg1s_specs.md #3 · 12/13·14 SN-1 클립 뒤 다른 롱폼, NDG-1 직전 클립(12/12)과 사흘 띄움',
       'title': TITLE, 'description': desc, 'tags': '노도강 신고가,노도강 아파트,노원구 아파트 가격,도봉구 아파트,아파트 전고점,노원구 아파트 실거래', 'layout': 'c1clip', 'look': 'live',
-      'title_review': {'understand': 'understand.md'}, 'cover': 'work/research/cardshorts/ndg1s_oct/cover_1217.png'}
+      'title_review': {'understand': 'understand.md'}, 'cover': 'work/research/cardshorts/ndg1s_oct/cover_v2.png'}
 f = os.path.join(HERE, 'upload.json')
 if os.path.exists(f):
     old = json.load(open(f, encoding='utf-8')); up.update({k: v for k, v in old.items() if k in ('id', 'uploaded_at', 'status', 'synth_insert_echo', 'synth_update_echo', 'cover_set', 'publishAt')})

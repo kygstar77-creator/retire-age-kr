@@ -2,7 +2,7 @@
  "name": "sn1s_half",
  "ep": "SN-1",
  "from_long": "D28H1ooOl6w",
- "mp4": "work/video/out/sn1s_half_c1_v2ds.mp4",
+ "mp4": "work/video/out/sn1s_half_c1_v3ds.mp4",
  "v": 2,
  "publishAt": "2026-12-21T19:20:00+09:00",
  "publish_plan": "12/21 19:20 쇼츠(지수 축) · bd1s_size 예약 풂(BD-1 본편 비공개) 빈칸 · MD-1 이틀 뒤 축 바꿈 · SN-1 넷째 클립(반반 질문)",
@@ -14,7 +14,7 @@
  "title_review": {
   "understand": "understand.md"
  },
- "cover": "work/research/cardshorts/sn1s_half/cover_1218.png",
+ "cover": "work/research/cardshorts/sn1s_half/cover_v2.png",
  "synth_insert_echo": true,
  "synth_update_echo": true,
  "cover_set": true,

@@ -1081,7 +1081,7 @@ def props_spoken(props):
     return [l.get('text', '') for s in (props or {}).get('scenes', []) for l in s.get('lines', []) if isinstance(l, dict) and l.get('text')]
 
 
-def cover_check(cover, mp4=None):
+def cover_check(cover, mp4=None, props=None):
     """→ (ok, [메시지], [(이름, 글)]). 12/18 구멍: 표지 PNG 글자를 금지 말 관문이 안 봤다(md1s_count v1 표지 '4%쯤·센 값',
     sn1s_half v1 표지 '3억 남짓·세 배 조금 넘게'가 v2 업로드 직전까지 upload.json에 걸려 있었음).
     ① 표지가 이번 mp4보다 먼저 만든 파일이면 막는다(옛 판 프레임 표지 — OCR이 못 읽는 글자도 여기서 걸림).
@@ -1093,11 +1093,39 @@ def cover_check(cover, mp4=None):
         import datetime as _dt
         f = lambda x: _dt.datetime.fromtimestamp(os.path.getmtime(x)).strftime('%m-%d %H:%M')
         msgs.append(f'표지가 이번 영상보다 먼저 만든 파일: {os.path.basename(cover)} {f(cover)} < {os.path.basename(mp4)} {f(mp4)} — 새 mp4 프레임으로 표지를 다시 뽑는다')
+    msgs += still_cover_problems(cover, mp4, props)
     if HERE not in sys.path: sys.path.insert(0, HERE)
     import coverocr
     t, t_ns = coverocr.read_text(cover)
     if t is None: return False, msgs + [f'표지 글자를 읽지 못함(윈도우 OCR ko): {os.path.basename(cover)} — 읽을 수 있을 때 다시'], []
+    if props:   # 잘린 자막 OCR 신호(말 줄 중간부터 시작하는 줄)
+        sp = props_spoken(props); fixed = [x for _, x in props_texts(props) if x not in sp]
+        part = coverocr.partial_lines(coverocr.read_lines(cover) or [], sp, fixed)
+        if part: msgs.append(f'표지에 반쯤 잘린 자막(말 줄 중간부터): {part[:2]} — covergrab.py --still로 다시 뽑는다')
     return (not msgs), msgs, [('표지 글자', t), ('표지 글자(빈칸 뺌)', t_ns)]
+
+
+def still_cover_problems(cover, mp4=None, props=None):
+    """12/18 진행 담당 지시 '쇼츠 표지 기본은 --still': 세로(높이>너비) 표지는 covergrab.py --still이 만든 것만 받는다.
+    근거 파일 <표지>.json의 mode가 still이고, mp4가 이번 mp4와 같은 파일·같은 시각(±2초)이어야 한다.
+    (12/18 ndg1s_oct '달은 42곳이었어요'·md1s_count '…건으로 줄었어요' — 영상 프레임 표지는 자막이 쉬지 않고 떠 있어 늘 잘린 조각이 걸릴 수 있다.)
+    가로 표지(롱폼 썸네일)는 보지 않는다."""
+    try:
+        from PIL import Image
+        w, h = Image.open(cover).size
+    except Exception as e:
+        return [f'표지 크기를 못 읽음: {e}']
+    if h <= w: return []
+    side = cover + '.json'
+    if not os.path.exists(side): return [f'쇼츠 표지가 still 표지가 아님(근거 {os.path.basename(side)} 없음) — py -3.12 work/covergrab.py <편> --still --at 초']
+    try: m = json.load(open(side, encoding='utf-8'))
+    except Exception as e: return [f'표지 근거 파일을 못 읽음: {e}']
+    out = []
+    if not str(m.get('mode', '')).startswith('still'): out.append(f"쇼츠 표지가 still 표지가 아님(mode={m.get('mode')}) — covergrab.py --still로 다시")
+    if mp4 and os.path.exists(mp4):
+        if os.path.basename(str(m.get('mp4', ''))) != os.path.basename(mp4): out.append(f"표지가 다른 mp4에서 나옴: {m.get('mp4')} ≠ {os.path.basename(mp4)}")
+        elif abs(float(m.get('mp4_mtime') or 0) - os.path.getmtime(mp4)) > 2: out.append('표지를 뽑은 뒤 mp4가 다시 만들어짐 — 표지를 다시 뽑는다')
+    return out
 
 
 def upload_owner_gate(title, desc, props=None, cover=None, mp4=None):
@@ -1105,7 +1133,7 @@ def upload_owner_gate(title, desc, props=None, cover=None, mp4=None):
     cover를 주면 표지가 mp4보다 먼저 만든 파일인지도 본다(cover_check)."""
     items = [('제목', title)] + [(f'설명 {i}줄', l) for i, l in enumerate((desc or '').splitlines(), 1) if l.strip()]
     if props: items += [(f'props {a}', s) for a, s in props_texts(props)]
-    cov_ok, cov_msgs, cov_items = cover_check(cover, mp4)
+    cov_ok, cov_msgs, cov_items = cover_check(cover, mp4, props)
     items += cov_items
     items = [(a, re.sub(r'https?://\S+', ' ', s)) for a, s in items]
     hits = [(w, i, s, to) for w, (rx, to) in OWNER_BAN.items() for i, (_, s) in enumerate(items, 1) if re.search(rx, s)]

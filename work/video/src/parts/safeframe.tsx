@@ -276,7 +276,10 @@ export const beatsOf = (s: {kind: string; data: any; lines: {frames: number; tex
   const d = s.data || {}; const off = d.full ? 90 : 0; const st: number[] = []; let a = 0; for (const l of s.lines) { st.push(a); a += l.frames; }
   const at = (x: any, i: number) => Math.max(0, (typeof x === 'number' ? x : st[Math.min(i, st.length - 1)] ?? 0) - off);
   let b: Beat[] = [];
-  if (Array.isArray(d.tiles)) b = d.tiles.map((t: any[], i: number) => ({at: at(t[3], i), kicker: shortKick(t[0]), value: String(t[1]), hot: false}));
+  // 12/18 fixAt(sn1s_peak 반려): 만드는 쪽이 칸 시각(t[3])을 말 자리로 이미 잰 장면 — 아래 '말에 맞춘다'를 건너뛰고, 'accent' 칸을 답(주황·'?')으로 둔다.
+  //   말 맞춤은 칸 값의 첫 숫자만 보므로 '78번 중 12번'이 78에, '나스닥100이 더 남김'이 지수 이름 100에 맞춰져 순서가 뒤집혔다. 안 쓰는 장면은 그대로.
+  const fixAt = !!d.fixAt;
+  if (Array.isArray(d.tiles)) b = d.tiles.map((t: any[], i: number) => ({at: at(t[3], i), kicker: shortKick(t[0]), value: String(t[1]), hot: fixAt && t[4] === 'accent'}));
   else if (Array.isArray(d.rows) && d.rows.length && Array.isArray(d.rows[0])) b = d.rows.filter((r: any[]) => hasNum(r[1]) || hasNum(r[2])).map((r: any[], i: number) => ({at: at(r[3], i), kicker: shortKick(r[0]), value: String(hasNum(r[1]) ? r[1] : r[2]), hot: false}));
   else if (d.a && d.b) {
     const g = (x: any) => (Array.isArray(x) ? x : [x]); const A = g(d.a), B = g(d.b);
@@ -292,7 +295,7 @@ export const beatsOf = (s: {kind: string; data: any; lines: {frames: number; tex
   // 말에 맞춘다: 숫자를 말하는 줄을 찾아 그 줄 안에서 숫자가 나오는 자리(글자 비율)에 연다 — 칸 두 개를 나란히 둘 때의 시각을 그대로 쓰면 말보다 먼저 뜬다
   const lines = (s.lines as any[]).map((l) => String(l.text || ''));
   const key = (v: string) => (v.match(/\d[\d,]*(?:\.\d+)?/) || [''])[0].replace(/,/g, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '').replace(/\D/g, '');
-  b.forEach((x) => { const kk = key(x.value); if (kk.length < 2) return;
+  if (!fixAt) b.forEach((x) => { const kk = key(x.value); if (kk.length < 2) return;
     for (let i = 0; i < lines.length; i++) { const t = lines[i]; const m = [...t.matchAll(/\d[\d,]*(?:\.\d+)?/g)].find((q) => q[0].replace(/,/g, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '').replace(/\D/g, '') === kk);
       if (m && m.index != null) { x.at = Math.max(0, Math.round(st[i] + (s.lines[i].frames - 8) * (m.index / Math.max(1, t.length))) - 4); return; } } });
   b.sort((x, y) => x.at - y.at);

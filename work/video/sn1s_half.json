@@ -41,7 +41,7 @@
      ],
      [
       "371번 =",
-      "1986~2016 시작 달 하나하나",
+      "1986~2016 매달 시작",
       "",
       140,
       "ink"
@@ -81,17 +81,18 @@
       "371번 가운데",
       "반반 3.07배 · 1억이 3억 666만원",
       "",
-      181,
+      139,
       "accent"
      ],
      [
       "하나만 들면",
       "나스닥100 3.78배 · S&P500 2.40배",
       "",
-      273,
+      204,
       "ink"
      ]
-    ]
+    ],
+    "nohot": true
    },
    "lines": [
     {
@@ -102,9 +103,9 @@
     },
     {
      "n": 4,
-     "text": "10년 뒤 가운데 값은 반반이 3.07배, 1억이 3억 666만 원이 됐어요.",
-     "audio": "audio/sn1s/a165ab46225b3085.wav",
-     "frames": 150
+     "text": "10년 뒤 가운데 값은 반반이 3.07배였어요.",
+     "audio": "audio/sn1s/6101efed4713d30a.wav",
+     "frames": 81
     },
     {
      "n": 5,
@@ -113,7 +114,7 @@
      "frames": 107
     }
    ],
-   "frames": 348
+   "frames": 279
   },
   {
    "kind": "vs",
@@ -251,44 +252,44 @@
    "start": 0
   },
   {
-   "src": "bg/sn1/cut/half_8431825_3_r150.mp4",
+   "src": "bg/sn1/cut/half_8431825_3_r81.mp4",
    "from": 297,
-   "frames": 150,
+   "frames": 81,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_6975456_5_r107.mp4",
-   "from": 447,
+   "from": 378,
    "frames": 107,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_5197762_0_r94.mp4",
-   "from": 554,
+   "from": 485,
    "frames": 94,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_6326847_8_r117.mp4",
-   "from": 648,
+   "from": 579,
    "frames": 117,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_36657225_0_r57.mp4",
-   "from": 765,
+   "from": 696,
    "frames": 57,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_36657225_4_r148.mp4",
-   "from": 822,
+   "from": 753,
    "frames": 148,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_15671645_12_r196.mp4",
-   "from": 970,
+   "from": 901,
    "frames": 196,
    "start": 0
   }

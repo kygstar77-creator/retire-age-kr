@@ -1,7 +1,7 @@
 # 표지 그림 속 글자 읽기 (12/18 진행 담당) — 금지 말 관문이 표지 PNG 글자를 못 보던 구멍.
 # RapidOCR는 한글을 못 읽는다(실측: sn1s_half 표지 '3.07·028'). 윈도우 내장 OCR(Windows.Media.Ocr, ko)을 PowerShell로 부른다.
 #   py -3.12 work/coverocr.py <png>          # 읽은 줄 출력
-import os, sys, subprocess, tempfile
+import os, re, sys, subprocess, tempfile
 
 _PS = r'''
 $ErrorActionPreference = 'Stop'
@@ -12,33 +12,50 @@ function Await($op, [Type]$t) { $task = $asTask.MakeGenericMethod($t).Invoke($nu
 [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime] | Out-Null
 [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics, ContentType = WindowsRuntime] | Out-Null
 [Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime] | Out-Null
-$f = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($args[0])) ([Windows.Storage.StorageFile])
-$s = Await ($f.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
-$d = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($s)) ([Windows.Graphics.Imaging.BitmapDecoder])
-$b = Await ($d.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
 $e = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('ko'))
-$r = Await ($e.RecognizeAsync($b)) ([Windows.Media.Ocr.OcrResult])
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-foreach ($l in $r.Lines) { [Console]::WriteLine($l.Text) }
+foreach ($p in $args) {
+  [Console]::WriteLine("##FILE " + $p)
+  try {
+    $f = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($p)) ([Windows.Storage.StorageFile])
+    $s = Await ($f.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
+    $d = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($s)) ([Windows.Graphics.Imaging.BitmapDecoder])
+    $b = Await ($d.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+    $r = Await ($e.RecognizeAsync($b)) ([Windows.Media.Ocr.OcrResult])
+    foreach ($l in $r.Lines) { [Console]::WriteLine($l.Text) }
+  } catch { [Console]::WriteLine("##FAIL") }
+}
 '''
+
+
+def read_many(pngs):
+    """{png: [줄] 또는 None}. PowerShell 한 번으로 여러 장(표지 고르기에서 수십 장 읽을 때)."""
+    pngs = [os.path.abspath(p) for p in pngs]
+    out = {p: None for p in pngs}
+    ok = [p for p in pngs if os.path.exists(p)]
+    if not ok: return out
+    with tempfile.NamedTemporaryFile('w', suffix='.ps1', delete=False, encoding='utf-8-sig') as t:
+        t.write(_PS); ps1 = t.name
+    try:
+        r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', ps1] + ok,
+                           capture_output=True, timeout=60 + 10 * len(ok))
+        cur = None
+        for ln in r.stdout.decode('utf-8', 'replace').splitlines():
+            if ln.startswith('##FILE '): cur = ln[7:].strip(); out[cur] = []; continue
+            if cur is None: continue
+            if ln.strip() == '##FAIL': out[cur] = None; cur = None; continue
+            if ln.strip(): out[cur].append(ln.strip())
+    except Exception:
+        pass
+    finally:
+        try: os.remove(ps1)
+        except OSError: pass
+    return out
 
 
 def read_lines(png):
     """표지 PNG의 글자 줄 목록. 윈도우 OCR이 없거나 실패하면 None(호출 쪽이 막을지 정한다)."""
-    png = os.path.abspath(png)
-    if not os.path.exists(png): return None
-    with tempfile.NamedTemporaryFile('w', suffix='.ps1', delete=False, encoding='utf-8-sig') as t:
-        t.write(_PS); ps1 = t.name
-    try:
-        r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', ps1, png],
-                           capture_output=True, timeout=120)
-        if r.returncode != 0: return None
-        return [ln.strip() for ln in r.stdout.decode('utf-8', 'replace').splitlines() if ln.strip()]
-    except Exception:
-        return None
-    finally:
-        try: os.remove(ps1)
-        except OSError: pass
+    return read_many([png])[os.path.abspath(png)]
 
 
 def read_text(png):
@@ -47,6 +64,49 @@ def read_text(png):
     if L is None: return None, None
     t = ' '.join(L)
     return t, t.replace(' ', '')
+
+
+def norm(s):
+    """한글·숫자만 남김 — OCR이 섞는 한자·기호·빈칸(예 '42곳0`었어요', '罸건으로')을 버린다."""
+    return re.sub(r'[^가-힣0-9]', '', s or '')
+
+
+def _best(n, s):
+    """s 안에서 n과 가장 닮은 같은 길이 창 → (닮음 0~1, 시작 자리)."""
+    import difflib
+    L = len(n); best = (0.0, -1)
+    for i in range(0, max(1, len(s) - L + 1)):
+        r = difflib.SequenceMatcher(None, n, s[i:i + L]).ratio()
+        if r > best[0]: best = (r, i)
+    return best
+
+
+SIM = 0.75
+
+
+def _classify(lines, spoken, fixed):
+    S = [norm(x) for x in spoken if x]; F = [norm(x) for x in fixed if x]
+    out = []
+    for l in lines or []:
+        n = norm(l)
+        if len(re.findall(r'[가-힣]', n)) < 4: continue
+        if any(_best(n, f)[0] >= 0.9 for f in F if len(f) >= len(n)): continue   # 칸·머리 글
+        cand = [(r, i) for r, i in (_best(n, x) for x in S if len(x) >= len(n) - 1) if r >= SIM]
+        if not cand: continue
+        r, i = max(cand)
+        out.append((l, 'partial' if i > 0 else 'subtitle'))
+    return out
+
+
+def partial_lines(lines, spoken, fixed=()):
+    """OCR 줄 가운데 '말 줄의 중간부터 시작하는 자막 조각' — 표지로 쓰면 안 되는 반쯤 잘린 자막(12/18 ndg1s_oct '달은 42곳이었어요').
+    칸·머리 글(fixed: 말이 아닌 props 글)과 닮은 줄은 넘긴다. 한글 4자 미만 줄은 칸 숫자와 헷갈려 넘긴다."""
+    return [l for l, k in _classify(lines, spoken, fixed) if k == 'partial']
+
+
+def subtitle_lines(lines, spoken, fixed=()):
+    """말 줄 첫머리부터 맞는(=자막이 떠 있는) OCR 줄 — 표지는 자막 없는 프레임이 낫다(고르기 순위용)."""
+    return [l for l, k in _classify(lines, spoken, fixed) if k == 'subtitle']
 
 
 if __name__ == '__main__':

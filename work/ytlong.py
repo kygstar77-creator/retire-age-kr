@@ -116,8 +116,8 @@ def gate(ep):
     #   ep/<편>/understand_test.md: 항목마다 [보여 준 것 → 심사관 한 문장 → 맞음/틀림·헷갈린 곳 → 고친 것] + 맨 끝 '판정: 통과'.
     bad += readback_check(ep)   # 10/18 C-readback
     if (m.get('publishAt') or '9') >= '2026-12-19':   # 12/18 사장님 '사람처럼' — 우리 문단 4 + 경쟁 자막 문단 4 눈가림, 새 심사관 3명+ (work/blindtest.py)
-        import blindtest
-        bad += blindtest.check(ep)
+        import blindtest   # 12/18 사장님 "어줍잖게 흉내내지 말고 정보만 잘 전달하면 되잖아" — 사람처럼 들리려 넣은 버릇(감탄사·되짚기·자문자답·되풀이)이 문제였다.
+        for x in blindtest.check(ep): print('  [기록] 눈가림 시험:', x)   # 기록만, 막지 않음. 사람 판단은 사장님이 녹음 전에 대본을 한 번 본다
     import research_gate
     new_ = (m.get('publishAt') or '9') >= research_gate.RENEW_FROM   # 기준 리뉴얼 10/19(A-01·A-02·A-04·A-10·A-12·A-14·A-23) — 10/23 공개분부터(소급 없음)
     bad += research_gate.research_check(os.path.join(ep, 'research.md'), strict=new_)

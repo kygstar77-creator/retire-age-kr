@@ -1,0 +1,16 @@
+{
+ "mp4": "work/video/out/md1s_count_c1_v2ds.mp4",
+ "mp4_mtime": 1797588704.0705154,
+ "t": 6.47,
+ "frame": 194,
+ "scene": 1,
+ "caption": null,
+ "mode": "still(자막 줄 비움)",
+ "ocr": [
+  "목동 5단지 1 년 3.8% 상승",
+  "최근 1 년 거래는 7건",
+  "최근 1년 거래",
+  "뒇거래 신고 7"
+ ],
+ "by": "covergrab.py --still"
+}

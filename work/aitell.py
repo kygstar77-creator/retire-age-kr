@@ -1128,11 +1128,33 @@ def still_cover_problems(cover, mp4=None, props=None):
     return out
 
 
+# 12/18 진행 담당: sn1s_peak 설명 '0.94억였습니다'(편집 검수에서 잡힘) — 받침 있는 숫자·단위 뒤 '였'·'예요'는 틀린 조사(→ 이었·이에요).
+#   숫자 바로 뒤(단위 한두 글자까지)만 본다 — '먹였다'·'속였다'처럼 받침 뒤 '였'이 맞는 낱말은 숫자 뒤에 오지 않는다.
+DIGIT_BATCHIM = {'0': True, '1': True, '2': False, '3': True, '4': False, '5': False, '6': True, '7': True, '8': True, '9': False}   # 영·일·이·삼·사·오·육·칠·팔·구
+NUM_JOSA_RX = re.compile(r'(\d[\d,.]*)\s?((?:[가-힣]\s?){0,3}?)(였|예요|예여|여서)')   # '1억 원였어요'처럼 단위 사이 빈칸도
+
+
+def _batchim(ch):
+    return 0xAC00 <= ord(ch) <= 0xD7A3 and (ord(ch) - 0xAC00) % 28 != 0
+
+
+def num_josa(text):
+    """→ [(틀린 조각, 고칠 말)]. 받침 있는 숫자·단위 뒤에 '였'·'예요'가 붙은 곳."""
+    out = []
+    for m in NUM_JOSA_RX.finditer(text or ''):
+        num, unit, j = m.groups(); unit = unit.replace(' ', '')
+        last = unit[-1] if unit else num.rstrip('.,')[-1]
+        bat = _batchim(last) if unit else DIGIT_BATCHIM.get(last, False)
+        if bat: out.append((m.group(0), num + unit + {'였': '이었', '예요': '이에요', '예여': '이에요', '여서': '이어서'}[j]))
+    return out
+
+
 def upload_owner_gate(title, desc, props=None, cover=None, mp4=None):
     """→ (ok, [메시지]). 쇼츠 올리기 길목용: 제목·설명·props 글·표지 글자(OCR) 전부에 OWNER_BAN, 말 줄에 끝맺음 분포.
     cover를 주면 표지가 mp4보다 먼저 만든 파일인지도 본다(cover_check)."""
     items = [('제목', title)] + [(f'설명 {i}줄', l) for i, l in enumerate((desc or '').splitlines(), 1) if l.strip()]
     if props: items += [(f'props {a}', s) for a, s in props_texts(props)]
+    josa = [(a, bad, fix) for a, s in items for bad, fix in num_josa(re.sub(r'https?://\S+', ' ', s))]   # 표지 OCR은 글자가 흔들려 빼고 제목·설명·말·자막만
     cov_ok, cov_msgs, cov_items = cover_check(cover, mp4, props)
     items += cov_items
     items = [(a, re.sub(r'https?://\S+', ' ', s)) for a, s in items]
@@ -1146,6 +1168,9 @@ def upload_owner_gate(title, desc, props=None, cover=None, mp4=None):
         eb, info = script_endings(sp)
         msgs += [f'끝맺음 분포 걸림: {x}' for x in eb] + [f'[기록] {x}' for x in info]
         hits = hits or eb
+    if josa:
+        msgs += [f'숫자 뒤 조사 틀림 {a}: {bad} → {fix}' for a, bad, fix in josa]
+        hits = hits or josa
     msgs = cov_msgs + msgs
     ok = (not hits) and cov_ok
     return ok, (msgs if not ok or msgs else ['사장님 금지 말(제목·설명' + ('·말·자막' if props else '') + ('·표지' if cover else '') + ') — 통과'])

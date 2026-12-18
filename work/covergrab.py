@@ -108,6 +108,11 @@ def render_still(name, props, t, out_png, fps=30):
         pub = os.path.join(tmp, 'public')
         need = {'fonts/pd700.ttf', 'fonts/pd500.ttf'} | {g['src'] for g in P.get('bg') or []}
         need |= {l['audio'] for sc in P['scenes'] for l in sc.get('lines') or [] if l.get('audio')}
+        # 12/18 첫 still 실패: 코드에 박힌 staticFile('sample1017/pad.wav')이 빠져 404 → src 안 staticFile 문자열을 전부 담는다
+        for dp, _, fs in os.walk(os.path.join(V, 'src')):
+            for fn in fs:
+                if fn.endswith(('.ts', '.tsx')):
+                    need |= set(re.findall(r"staticFile\(['\"]([^'\"]+)['\"]\)", open(os.path.join(dp, fn), encoding='utf-8', errors='ignore').read()))
         for r in need:
             src = os.path.join(PUB, r)
             if not os.path.exists(src): continue

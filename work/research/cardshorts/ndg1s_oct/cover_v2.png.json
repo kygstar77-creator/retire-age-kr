@@ -1,0 +1,16 @@
+{
+ "mp4": "work/video/out/ndg1s_oct_c1_1218ds.mp4",
+ "mp4_mtime": 1797583956.1439953,
+ "t": 25.8,
+ "frame": 774,
+ "scene": 3,
+ "caption": null,
+ "mode": "still(자막 줄 비움)",
+ "ocr": [
+  ",월”부화끼,層h",
+  "답은 10월,53곳",
+  "10월 한 달에만",
+  "53,*"
+ ],
+ "by": "covergrab.py --still"
+}

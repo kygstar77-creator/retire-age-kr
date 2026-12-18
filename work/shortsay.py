@@ -45,6 +45,11 @@ def gate(texts, label):
         for l in bad: print('  ', l)
     else:
         print(f'말 관문 통과({label}) — aitell script exit 0 · 말 {len(texts)}줄')
+    import aitell   # 12/18 sn1s_peak '0.94억였습니다' — 받침 있는 숫자·단위 뒤 '였'·'예요'(녹음 전에도 막는다)
+    js = [h for t in texts for h in aitell.num_josa(t)]
+    if js:
+        print(f'숫자 뒤 조사 틀림({label}) — 녹음·렌더하지 않는다: ' + ' · '.join(f'{b} → {f}' for b, f in js))
+        return code or 8
     return code
 
 

@@ -1,0 +1,16 @@
+{
+ "mp4": "work/video/out/sn1s_half_c1_v3ds.mp4",
+ "mp4_mtime": 1797593016.2126849,
+ "t": 12.4,
+ "frame": 372,
+ "scene": 2,
+ "caption": null,
+ "mode": "still(자막 줄 비움)",
+ "ocr": [
+  "반씩 나누면 10년 뒤?",
+  "가운데 3.07배 • 원금 아래 28번i,",
+  "1 출)1번가운데",
+  "반반 3.07배 • 1 억이 3억 666만원"
+ ],
+ "by": "covergrab.py --still"
+}

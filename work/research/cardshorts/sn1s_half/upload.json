@@ -3,7 +3,7 @@
  "ep": "SN-1",
  "from_long": "D28H1ooOl6w",
  "mp4": "work/video/out/sn1s_half_c1_v3ds.mp4",
- "v": 2,
+ "v": 3,
  "publishAt": "2026-12-21T19:20:00+09:00",
  "publish_plan": "12/21 19:20 쇼츠(지수 축) · bd1s_size 예약 풂(BD-1 본편 비공개) 빈칸 · MD-1 이틀 뒤 축 바꿈 · SN-1 넷째 클립(반반 질문)",
  "title": "S&P500·나스닥100 반반, 10년 묻으면 몇 배였을까? #shorts",
@@ -18,13 +18,23 @@
  "synth_insert_echo": true,
  "synth_update_echo": true,
  "cover_set": true,
- "id": "YA-aXH-ZbX0",
- "uploaded_at": "2026-12-18 11:03:42",
+ "id": "C7Wj_bw-4cs",
+ "uploaded_at": "2026-12-18 20:42:30",
  "status": {
   "privacyStatus": "private",
   "publishAt": "2026-12-21T10:20:00Z",
   "embeddable": true,
   "publicStatsViewable": true,
   "selfDeclaredMadeForKids": false
- }
+ },
+ "replaced": [
+  {
+   "id": "YA-aXH-ZbX0",
+   "unscheduled_at": "2026-12-18 20:42:30",
+   "status_after": {
+    "privacyStatus": "private",
+    "publishAt": "2026-12-21T10:20:00Z"
+   }
+  }
+ ]
 }

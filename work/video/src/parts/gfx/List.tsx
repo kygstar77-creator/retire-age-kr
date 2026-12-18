@@ -1,7 +1,7 @@
 // 그래프가 아닌 세 꼴 — 같은 틀·같은 토큰. 카드·둥근 모서리·큰 숫자(200px) 없음.
 //  List: 이름(34/700 잉크) + 값(왼쪽 정렬), 줄 사이 1.5px 격자선. 값이 여럿이면 두 칸 이상 대조(지번 대조 등).
 //  None: 결론 한 문장 + 값 이름표 하나. Ask와 같은 카드 배치(Card) — 큰 제목(84/800) → 부제 → 값(48/800 주황 하나) + label.
-//  Ask : 장 카드·질문·한 문장 카드. Frame을 쓰지 않는 따로 배치(AskCard) — 작은 회색 'N장' → 주황 짧은 띠 → 큰 질문(84/800) → hint.
+//  Ask : 장 카드·질문·한 문장 카드. Frame을 쓰지 않는 따로 배치(AskCard) — 작은 회색 'N장' → 주황 짧은 띠 → 큰 질문(120/800, 12/19 판 제목 103보다 크게 — none 카드 결론은 103) → hint.
 //        보도 영상 섹션 카드처럼 화면 세로 가운데 근처, 왼쪽 정렬. '?' 장식·큰 물음표 없음.
 // 움직임: 줄마다 6프레임 늦게 나타난다(밀려 올라오지 않음, 투명도만).
 import React from 'react';
@@ -63,7 +63,7 @@ export type AskCardProps = CardProps;
 // 12/18 LEV-1·BD-1 접촉 시트: 왼쪽 위 제목 한 줄(+값 하나)만 두니 화면 아래 절반 넘게 비어 덜 만든 화면으로 보였다 → 섹션 카드 배치.
 // ask: 작은 회색 'N장' → 주황 짧은 띠 → 큰 질문 → hint.  none: 큰 결론 문장 → 부제 → 값(주황 하나) + label. 값이 주황이면 띠는 그리지 않는다(화면당 주황 하나).
 // 세로 가운데: 가로판은 자막 상자(y 865~) 위 칸 y 60~862의 가운데. 제목은 keep-all 줄바꿈(최대 2줄, gfxgate가 1560px로 잰다). 200px 큰 숫자 없음.
-export const Card: React.FC<CardProps> = ({title, hint, n, sub, value, label, hl = true, source, brand = '파이어맵', start = 0, orient = 'h'}) => {
+export const Card: React.FC<CardProps & {kind?: 'ask' | 'none'}> = ({title, hint, n, sub, value, label, hl = true, source, brand = '파이어맵', start = 0, orient = 'h', kind = 'none'}) => {
   useGfxFont();
   const f = useCurrentFrame(), lo = layout(orient), H = orient === 'h';
   const o = prog(f, start, 10), o2 = prog(f, start + 8, 10);
@@ -78,7 +78,8 @@ export const Card: React.FC<CardProps> = ({title, hint, n, sub, value, label, hl
         <div style={{opacity: o}}>
           {ch && <div style={{fontSize: T.labelStrong[0], fontWeight: T.labelStrong[1], color: C.tx2, lineHeight: 1, marginBottom: 22}}>{ch}</div>}
           {mark && <div style={{width: 72, height: 10, background: C.acc, marginBottom: 40}} />}
-          <div style={{fontSize: T.ask[0], fontWeight: T.ask[1], color: C.ink, lineHeight: 1.2, wordBreak: 'keep-all'}}>
+          {/* 12/19: 장 카드(ask)는 화면에서 가장 큰 글자 T.ask 120, 결론 카드(none)는 판 제목과 같은 T.title 103 */}
+          <div style={{fontSize: (kind === 'ask' ? T.ask : T.title)[0], fontWeight: (kind === 'ask' ? T.ask : T.title)[1], color: C.ink, lineHeight: 1.2, wordBreak: 'keep-all'}}>
             {lines(title).map((t, i) => <div key={i}>{t}</div>)}
           </div>
           {lines(sub).map((t, i) => <div key={i} style={{...small, marginTop: i ? 0 : 28}}>{t}</div>)}

@@ -40,15 +40,18 @@ export const DongMap: React.FC<DongMapProps> = (p) => {
   // 지도 자리: 큰 글이 있으면 왼쪽 2/3
   const cols = Math.max(...p.dongs.map((d) => d.c + d.w)), rows = Math.max(...p.dongs.map((d) => d.r + d.h));
   const X0 = hasBig ? 110 : 330, X1 = hasBig ? 1240 : 1590, Y0 = 205, Y1 = 845;   // 12/9 첫 미리보기: 872면 아래 출처 줄과 금곡·구미 칸이 겹침
-  const U = Math.min((X1 - X0) / cols, (Y1 - Y0) / rows), ox = X0 + ((X1 - X0) - U * cols) / 2, oy = Y0 + ((Y1 - Y0) - U * rows) / 2;
+  // 12/19 최소 글자 54px(B-61): 정사각 칸(U×U)이면 높이에 묶여 칸 폭 128~175px — 54px 동 이름(3자 약 160px)이 안 들어갔다.
+  //   손그림 칸은 자리만 대략이라(위 설명) 가로를 넓힌다: 가로 단위 Ux는 높이 단위 Uy의 1.8배까지.
+  const Uy = (Y1 - Y0) / rows, Ux = Math.min((X1 - X0) / cols, Uy * 1.8), ox = X0 + ((X1 - X0) - Ux * cols) / 2, oy = Y0;
+  const NAME = 54; const numPx = (c: {W: number}) => Math.max(54, Math.min(80, c.W / 2.3));
   const gap = 12;
-  const cells = p.dongs.map((d, i) => ({...d, x: ox + d.c * U + gap / 2, y: oy + d.r * U + gap / 2, W: d.w * U - gap, Hh: d.h * U - gap, rot: (R('rot' + i) - 0.5) * 5}));
+  const cells = p.dongs.map((d, i) => ({...d, x: ox + d.c * Ux + gap / 2, y: oy + d.r * Uy + gap / 2, W: d.w * Ux - gap, Hh: d.h * Uy - gap, rot: (R('rot' + i) - 0.5) * 5}));
   // 점 자리: 동마다 이름 아래 칸 안에 줄지어(조금 흔들림) — 표본(k0) 먼저, 빠진 곳 뒤
   const per: Record<number, number[]> = {};
   p.dots.forEach((d, i) => { (per[d.d] ??= []).push(i); });
   const pos: {x: number; y: number}[] = new Array(p.dots.length);
   Object.entries(per).forEach(([di, ids]) => {
-    const c = cells[+di]; const n = ids.length; const ix = c.x + 18, iy = c.y + 64, iw = c.W - 36, ih = c.Hh - 80;
+    const c = cells[+di]; const n = ids.length; const ix = c.x + 18, iy = c.y + 70, iw = c.W - 36, ih = c.Hh - 80;   // 이름 54px(위 8~62) 아래부터
     const nc = Math.max(1, Math.ceil(Math.sqrt(n * iw / Math.max(ih, 1)))), nr = Math.ceil(n / nc);
     const sx = iw / nc, sy = Math.min(ih / Math.max(nr, 1), 30);
     ids.forEach((id, k) => { const a = k % nc, b = Math.floor(k / nc); pos[id] = {x: ix + sx * (a + 0.5) + (R('px' + id) - 0.5) * sx * 0.35, y: iy + sy * (b + 0.5) + (R('py' + id) - 0.5) * sy * 0.3}; });
@@ -107,7 +110,7 @@ export const DongMap: React.FC<DongMapProps> = (p) => {
       {/* 동 이름 — 칸 왼쪽 위 */}
       {cells.map((c, i) => {
         const o = p.drawAt < 0 ? 1 : g(f, dA + i * 3 + 8, 12); const v = p.heat[String(i)]; const dark = v !== undefined && f > heatT && (v - hmin) / (hmax - hmin + 1e-9) > 0.55;
-        return <div key={i} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x + 16, top: c.y + 10, fontWeight: 800, fontSize: Math.min(40, c.W / 3.3), color: dark ? '#fff' : T.ink, opacity: o, transform: `rotate(${c.rot}deg)`, transformOrigin: `${c.W / 2 - 16}px ${c.Hh / 2 - 10}px`}}>{c.name}</div>;
+        return <div key={i} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x + 16, top: c.y + 8, fontWeight: 800, fontSize: NAME, lineHeight: 1, letterSpacing: -1, color: dark ? '#fff' : T.ink, opacity: o, transform: `rotate(${c.rot}deg)`, transformOrigin: `${c.W / 2 - 16}px ${c.Hh / 2 - 10}px`}}>{c.name}</div>;
       })}
       {/* 동 칸 안 큰 숫자 + 손 동그라미 */}
       {(p.open ?? []).map((o, k) => {
@@ -116,20 +119,20 @@ export const DongMap: React.FC<DongMapProps> = (p) => {
         const nextAt = p.open![k + 1]?.at ?? (p.big ?? []).find((x) => x.at > o.at)?.at; const ring = 1 - (nextAt === undefined ? 0 : g(f, at(nextAt), 10, io));
         const v = p.heat[String(o.dong)]; const dark = v !== undefined && (v - hmin) / (hmax - hmin + 1e-9) > 0.55;
         return <React.Fragment key={k}>
-          <div style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x - 40, top: c.y + 60 + (c.Hh - 60) / 2 - Math.min(80, c.W / 2.3) * 0.5, width: c.W + 80, textAlign: 'center', fontWeight: 800, fontSize: Math.min(80, c.W / 2.3), lineHeight: 1, letterSpacing: -3, color: dark ? '#fff' : T.ink, opacity: t, transform: `scale(${0.7 + 0.3 * t})`}}>{o.text}</div>
-          <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible', opacity: ring}}><HandCircle cx={c.x + c.W / 2} cy={c.y + 60 + (c.Hh - 60) / 2 + 2} rx={Math.min(80, c.W / 2.3) * 1.22} ry={Math.min(80, c.W / 2.3) * 0.62} p={g(f, at(o.at) + 10, 18, io)} color={T.accent} /></svg>
+          <div style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x - 40, top: c.y + 60 + (c.Hh - 60) / 2 - numPx(c) * 0.5, width: c.W + 80, textAlign: 'center', fontWeight: 800, fontSize: numPx(c), lineHeight: 1, letterSpacing: -3, color: dark ? '#fff' : T.ink, opacity: t, transform: `scale(${0.7 + 0.3 * t})`}}>{o.text}</div>
+          <svg style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'visible', opacity: ring}}><HandCircle cx={c.x + c.W / 2} cy={c.y + 60 + (c.Hh - 60) / 2 + 2} rx={numPx(c) * 1.22} ry={numPx(c) * 0.62} p={g(f, at(o.at) + 10, 18, io)} color={T.accent} /></svg>
         </React.Fragment>;
       })}
       {/* 색 설명 — 세 색으로 가를 때만(12/17 PD: 12/9 visual·motion 요청) */}
       {p.steps.filter((s) => s.grp !== undefined).map((s, k) => { const o = g(f, at(s.at) + 6, 10); if (o <= 0) return null;
-        return <div key={'lg' + k} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: 1360, top: 680 + k * 56, display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontWeight: 800, fontSize: 40, color: T.ink}}>
-          <span style={{width: 26, height: 26, borderRadius: 13, background: s.grp === 1 ? T.accent : s.grp === 2 ? TEAL : T.ink}} />{s.grp === 1 ? '선도지구' : s.grp === 2 ? '추가 선정' : '선정 안 됨'}</div>; })}
+        return <div key={'lg' + k} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: 1300, top: 640 + k * 74, display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontWeight: 800, fontSize: 54, color: T.ink}}>   {/* 12/19 40→54 */}
+          <span style={{width: 32, height: 32, borderRadius: 16, background: s.grp === 1 ? T.accent : s.grp === 2 ? TEAL : T.ink}} />{s.grp === 1 ? '선도지구' : s.grp === 2 ? '추가 선정' : '선정 안 됨'}</div>; })}
       {/* 큰 글 — 오른쪽 빈자리, 줄마다 하나 */}
       {(p.big ?? []).map((b, k, all) => { const a0 = at(b.at), a1 = k + 1 < all.length ? at(all[k + 1].at) : 1e9; const o = g(f, a0 + 6, 10) * (1 - g(f, a1, 8)); if (o <= 0) return null; const sc = 0.86 + 0.14 * g(f, a0 + 6, 10, Easing.out(Easing.back(2.2)));
         const col = b.color === 'teal' ? TEAL : b.accent ? T.accent : T.ink;
-        return <div key={k} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: 1260, top: 400, width: 540,   /* 12/9: 1290이면 '14% ~ 59%'가 오른쪽 끝을 넘음 */ textAlign: 'center', opacity: o, transform: `scale(${sc})`, transformOrigin: '50% 80%'}}>
-          {b.pre ? <div style={{fontWeight: 800, fontSize: 54, color: T.ink, lineHeight: 1.15}}>{b.pre}</div> : <div style={{height: 62}} />}
-          <div style={{fontWeight: 800, fontSize: Math.min(172, Math.floor(480 / [...b.text].reduce((a, c) => a + (/[ㄱ-힝→↑]/.test(c) ? 1 : /\s/.test(c) ? 0.3 : /[%~]/.test(c) ? 0.85 : 0.62), 0))), color: col, lineHeight: 1.0, letterSpacing: -4}}>{b.text}</div>
+        return <div key={k} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: 1240, top: 360, width: 520,   /* 12/9: 1290이면 '14% ~ 59%'가 오른쪽 끝을 넘음 · 12/19: 카메라 당김(push·camX)으로 오른쪽이 약 1.1배 밀린다 — 폭 520으로 줄이고 54px 앞글은 줄바꿈 */ textAlign: 'center', opacity: o, transform: `scale(${sc})`, transformOrigin: '50% 80%'}}>
+          {b.pre ? <div style={{fontWeight: 800, fontSize: 54, color: T.ink, lineHeight: 1.15, whiteSpace: 'normal', wordBreak: 'keep-all'}}>{b.pre}</div> : <div style={{height: 62}} />}
+          <div style={{fontWeight: 800, fontSize: Math.max(54, Math.min(172, Math.floor(480 / [...b.text].reduce((a, c) => a + (/[ㄱ-힝→↑]/.test(c) ? 1 : /\s/.test(c) ? 0.3 : /[%~]/.test(c) ? 0.85 : 0.62), 0)))), color: col, lineHeight: 1.0, letterSpacing: -4}}>{b.text}</div>
         </div>; })}
     </div>
   );

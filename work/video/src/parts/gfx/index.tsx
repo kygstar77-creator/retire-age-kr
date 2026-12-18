@@ -32,7 +32,7 @@ export type GfxSceneProps = Omit<FrameProps, 'children'> & (
 // ask·none은 Frame을 쓰지 않고 카드 배치(Card)로만 그린다. ask는 hint가 없으면 sub를 hint로.
 const subTxt = (x?: string | string[]) => (Array.isArray(x) ? x.join(' ') : x);
 export const GfxScene: React.FC<GfxSceneProps> = (p) => p.chart === 'ask'
-  ? <Card title={p.title} hint={p.ask?.hint ?? subTxt(p.sub)} n={p.ask?.n} source={p.source} brand={p.brand} start={p.start} orient={p.orient} />
+  ? <Card kind="ask" title={p.title} hint={p.ask?.hint ?? subTxt(p.sub)} n={p.ask?.n} source={p.source} brand={p.brand} start={p.start} orient={p.orient} />
   : p.chart === 'none'
   ? <Card title={p.title} sub={p.sub} {...(p.none ?? {})} source={p.source} brand={p.brand} start={p.start} orient={p.orient} />
   : (

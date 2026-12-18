@@ -16,7 +16,7 @@ export const FONT = 'PDV, PD, sans-serif';
 export const T = {   // px / 굵기 — tokens.md 2절
   title: [103, 700], sub: [54, 500], labelStrong: [58, 700], valueHl: [72, 800],
   axis: [54, 500], note: [54, 600], source: [22, 400],
-  ask: [84, 800], askW: [1560, 952],   // 장 카드 질문(tokens.md 2절 type.ask) · 줄 폭 가로/세로
+  ask: [120, 800], askW: [1680, 952],   // 장 카드 질문(tokens.md 2절 type.ask) · 줄 폭 가로/세로 — 12/19 코디 '장이 바뀌는 순간이 가장 커야': 판 제목 103보다 크게 120(84→120), 가로 줄 폭 1560→1680(L120~R1800, 한 줄 약 14자·최대 2줄)
 } as const;
 
 // 견본 전용 — preview Root의 GfxS 구성만 값을 넣는다. 편 props로는 못 바꾼다(편 Root엔 Provider 없음).

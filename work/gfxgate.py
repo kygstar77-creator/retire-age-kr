@@ -154,12 +154,14 @@ def screen_sizes(ep, vid=None, props=None):
     visit(main, comp_id(ep))
     st = props.get('strip') if isinstance(props.get('strip'), dict) else None
     if st and ('ChapterStrip' in {n for _, n in seen}):   # 장 띠 글자는 props fs(없으면 부품 기본 24)
-        fs = st.get('fs', 24)
-        if fs < MIN_PX: out.append(('props strip.fs', float(fs), 'ChapterStrip', f'장 띠 글자 fs={fs}(쪽수 {round(fs * 0.75)})'))
+        try: fmin = float(re.search(r'export const FS_MIN = (\d+)', open(os.path.join(vid, 'src', 'motion', 'ChapterStrip.tsx'), encoding='utf-8').read()).group(1))
+        except (OSError, AttributeError): fmin = 0
+        fs = max(float(st.get('fs', 24)), fmin)   # 12/19 부품이 FS_MIN 아래로 안 내려감
+        if fs < MIN_PX: out.append(('props strip.fs', fs, 'ChapterStrip', f'장 띠 글자 fs={fs:g}'))
     return sorted(set(out))
 def size_problems(sizes, tag='글자 크기'):
     return [f'{tag}: {k} {v}px < 최소 {MIN_PX}px(휴대폰 11pt)' for k, v in sorted(sizes.items())
-            if k not in MIN_EXEMPT and k not in ('ask', 'askW') and v < MIN_PX]
+            if k not in MIN_EXEMPT and k != 'askW' and v < MIN_PX]   # 12/19 장 카드(ask 120)도 54 하한 안으로 — askW는 줄 폭이라 뺌
 TITLE_PX = 103   # 제목 글자(tokens T.title)
 def title_layout(L, px=None):
     """tokens.ts titleLayout과 같은 식: 제목이 커지면 제목·부제 자리를 내린다."""
@@ -175,7 +177,7 @@ def text_w(s, size, bold=True):
         if k not in _FONTS: _FONTS[k] = ImageFont.truetype(os.path.join(VID, 'public', 'fonts', 'pd700.ttf' if bold else 'pd500.ttf'), size)
         return _FONTS[k].getlength(s)
     except Exception: return None
-ASK_SIZE, ASK_W = 84, {'h': 1560, 'v': 952}
+ASK_SIZE, ASK_W = 120, {'h': 1680, 'v': 952}   # 12/19 장 카드 120(판 제목 103보다 크게) · none 카드 제목은 TITLE_PX
 def wrap_n(s, size, lim, bold=True):
     """keep-all(띄어쓰기에서만 줄바꿈)으로 lim px 안에 넣을 때 줄 수. 잴 수 없으면 None."""
     if text_w('가', size, bold) is None: return None
@@ -193,18 +195,18 @@ def width_check(tag, d):
             w = text_w(str(t), size, bold)
             if w is not None and w > lim: out.append(f'{tag}: {what} "{str(t)[:24]}…" 폭 {w:.0f}px가 칸 {lim}px를 넘음 — 줄을 나누거나(배열) 줄일 것')
     ch = d.get('chart')
-    if ch == 'none':   # 카드 배치(Card): 결론 문장 84/800 최대 2줄 · 부제(T.sub) 한 줄씩 · 값(T.valueHl) + label(T.sub) 한 줄
+    if ch == 'none':   # 카드 배치(Card): 결론 문장 T.title(103)/800 최대 2줄 · 부제(T.sub) 한 줄씩 · 값(T.valueHl) + label(T.sub) 한 줄
         AW = ASK_W[o]; tt = d.get('title')
         for t in (tt if isinstance(tt, list) else [tt]):
-            nl = wrap_n(str(t or ''), ASK_SIZE, AW)
-            if nl is not None and (nl > 2 or (isinstance(tt, list) and len(tt) > 2)): out.append(f'{tag}: none 카드 제목 "{str(t)[:24]}…"이 {ASK_SIZE}px로 {nl}줄 — 2줄까지')
+            nl = wrap_n(str(t or ''), TITLE_PX, AW)
+            if nl is not None and (nl > 2 or (isinstance(tt, list) and len(tt) > 2)): out.append(f'{tag}: none 카드 제목 "{str(t)[:24]}…"이 {TITLE_PX}px로 {nl}줄 — 2줄까지')
         chk(d.get('sub'), SZ['sub'], False, AW, '부제')
         nn = d.get('none') or {}
         if nn.get('value'):
             w1, w2 = text_w(str(nn['value']), SZ['valueHl'], True), text_w(str(nn.get('label') or ''), SZ['sub'], False)
             if w1 is not None and w1 + 24 + (w2 or 0) > AW: out.append(f'{tag}: none 값+label 폭 {w1 + 24 + (w2 or 0):.0f}px가 {AW}px를 넘음 — label을 줄일 것')
         return out
-    if ch == 'ask':   # 장 카드: 질문 84/800, 줄 폭 1560(세로 952), keep-all 줄바꿈 최대 2줄 — List.tsx AskCard·tokens T.ask·askW
+    if ch == 'ask':   # 장 카드: 질문 120/800, 줄 폭 1680(세로 952), keep-all 줄바꿈 최대 2줄 — List.tsx AskCard·tokens T.ask·askW
         AW = ASK_W[o]
         for t in (d.get('title') if isinstance(d.get('title'), list) else [d.get('title')]):
             if not t: continue

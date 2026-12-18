@@ -10,10 +10,12 @@ import {T, F, CL, FONT_CSS} from '../parts/fm';
 import {HandUnderline} from '../parts/human';
 
 export type StripChapter = {n: number; name: string};
+// 12/19 최소 글자 54px(registry B-61, 코디 '장 띠는 장 이름만 크게'): props fs가 작아도 FS_MIN 아래로 내려가지 않는다. 'N/전체' 쪽수(fs×0.75)는 54px 아래라 뺐다 — 장 번호는 'N장'에 이미 있다.
+export const FS_MIN = 54;
 const SH = '0 2px 6px rgba(0,0,0,0.75)';
 export const ChapterStrip: React.FC<{chapters: StripChapter[]; starts: number[]; total?: number; dark?: boolean; side?: 'right' | 'left'; topic?: string | null; top?: number; fs?: number; mute?: [number, number][]}> =
-  ({chapters, starts, total, dark = false, side = 'right', topic = null, top = 10, fs = 24, mute}) => {
-  const f = useCurrentFrame();
+  ({chapters, starts, dark = false, side = 'right', topic = null, top = 10, fs: fs0 = FS_MIN, mute}) => {
+  const f = useCurrentFrame(); const fs = Math.max(FS_MIN, fs0);
   // 12/18 gfx 장면(흰 바탕 그래프)에선 주황을 그래프 강조 하나에만 — 띠의 'N장'·밑줄을 회색으로(design_1218/tokens.md 색 규칙)
   const muted = !dark && !!mute && mute.some(([a, b]) => f >= a && f < b);
   const acc = dark ? T.daccent : muted ? '#8c8c8c' : T.accent;
@@ -22,18 +24,16 @@ export const ChapterStrip: React.FC<{chapters: StripChapter[]; starts: number[];
   const ch = chapters[k]; const a = starts[k];
   const reveal = interpolate(f, [a, a + 18], [0, 1], {...CL, easing: Easing.out(Easing.cubic)});
   const line = interpolate(f, [a + 8, a + 26], [0, 1], CL);
-  const n = total ?? chapters.length;
   const ink = dark ? '#ffffff' : T.ink2;
   const w = Math.round([...ch.name].reduce((a, c) => a + (/[ㄱ-힝]/.test(c) ? 24 : /\s/.test(c) ? 7 : 14), 0));
   return (
     <div style={{position: 'absolute', top, [side]: 120, display: 'flex', flexDirection: 'column', alignItems: side === 'right' ? 'flex-end' : 'flex-start'}}>
       <style>{FONT_CSS}</style>
-      {topic ? <div style={{...F, fontWeight: 500, fontSize: 18, color: dark ? '#e8eaee' : T.ink3, textShadow: dark ? SH : undefined, marginBottom: 2}}>{topic}</div> : null}
+      {topic ? <div style={{...F, fontWeight: 500, fontSize: fs, color: dark ? '#e8eaee' : T.ink3, textShadow: dark ? SH : undefined, marginBottom: 2}}>{topic}</div> : null}
       <div style={{display: 'flex', alignItems: 'baseline', gap: 10, whiteSpace: 'nowrap', clipPath: `inset(-10px ${(1 - reveal) * 100}% -24px -10px)`}}>
         <span style={{...F, fontWeight: 700, fontSize: fs, color: acc, textShadow: dark ? SH : undefined}}>{ch.n}장</span>
         <span style={{...F, position: 'relative', fontWeight: 700, fontSize: fs, color: ink, textShadow: dark ? SH : undefined}}>{ch.name}
           <HandUnderline x={0} y={fs + 6} w={Math.round(w * fs / 24)} p={line} stroke={4} seed={k + 3} color={muted ? '#b4b4b4' : acc} /></span>
-        <span style={{...F, fontWeight: 500, fontSize: Math.round(fs * 0.75), color: dark ? '#e8eaee' : T.ink3, textShadow: dark ? SH : undefined}}>{ch.n}/{n}</span>
       </div>
     </div>
   );

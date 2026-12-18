@@ -114,7 +114,7 @@ export type Side = 'right' | 'left' | 'up' | 'down' | 'right-up' | 'left-up' | '
 export const SIDES: Side[] = ['right-up', 'left-up', 'right', 'left', 'right-down', 'left-down', 'up', 'down'];
 export type Box = {x: number; y: number; w: number; h: number};
 let _ctx: CanvasRenderingContext2D | null = null;
-const textW = (s: string, weight: number, px: number) => {
+export const textW = (s: string, weight: number, px: number) => {
   if (!_ctx) _ctx = document.createElement('canvas').getContext('2d');
   _ctx!.font = `${weight} ${px}px PD, 'Malgun Gothic', sans-serif`;
   return Math.ceil(_ctx!.measureText(s).width);
@@ -168,9 +168,11 @@ export const CreditBar: React.FC<{credit?: string; note?: string}> = ({credit = 
     </div>
   );
 };
-export const CHIP_BOX = (text: string): Box => ({x: 64, y: 56, w: 60 + textW(text, 700, 52), h: 92});
+// 12/19 최소 글자 54px(B-61): 칩 52→54
+export const CHIP_PX = 54;
+export const CHIP_BOX = (text: string): Box => ({x: 64, y: 56, w: 60 + textW(text, 700, CHIP_PX), h: 94});
 export const MapChip: React.FC<{text: string; p: number}> = ({text, p}) => (
-  <div style={{position: 'absolute', left: 64, top: 56, opacity: p, transform: `translateY(${(1 - p) * -16}px)`, background: T.ink, color: '#fff', borderRadius: 18, padding: '14px 30px', ...F, fontWeight: 700, fontSize: 52, lineHeight: '64px'}}>{text}</div>
+  <div style={{position: 'absolute', left: 64, top: 56, opacity: p, transform: `translateY(${(1 - p) * -16}px)`, background: T.ink, color: '#fff', borderRadius: 18, padding: '14px 30px', ...F, fontWeight: 700, fontSize: CHIP_PX, lineHeight: '66px'}}>{text}</div>
 );
 
 // ── 라벨 자리 고르기: 지도에 실제 그려진 글자 수를 센다 ──

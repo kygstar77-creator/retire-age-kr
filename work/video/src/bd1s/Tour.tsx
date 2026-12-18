@@ -5,8 +5,8 @@ import {AbsoluteFill, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {T, F, FONT_CSS, CL} from '../parts/fm';
 import {FrameMap, CreditBar, MapChip, camAt, project, fitCam, CamKey, Cam} from '../parts/map';
 import {TEAL} from '../motion/DongMap';
-import {pathOf, camFor, hideLabels} from './geo';
-const PREP = hideLabels();
+import {pathOf, camFor, hideAllText} from './geo';
+const PREP = hideAllText;   // 12/19 지도 타일 글자 끔(54px 미만) — 구역 이름은 아래 라벨
 
 type Zone = {id: string; name: string; polys: number[][][]; lng: number; lat: number};
 export type TourData = {z1: Zone[]; z2: Zone[]; start: Cam; chips: [string, string, string]; tag: string; legend: [string, string]; note: string};
@@ -40,10 +40,11 @@ export const Tour: React.FC<{d: TourData; beats?: number[]; total?: number}> = (
     const c = proj(z); const [ox, oy] = SIDE[z.id] ?? [30, -30];
     return (
       <div key={z.id + 'l'} style={{position: 'absolute', left: c.x + ox, top: c.y + oy, opacity: p, transform: `translateY(${(1 - p) * 10}px)`,
-        background: '#fff', borderRadius: 14, padding: big ? '8px 18px' : '6px 14px', display: 'flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap', boxShadow: '0 8px 24px rgba(0,0,0,0.18)'}}>
-        <div style={{width: 16, height: 16, borderRadius: 4, background: color}} />
-        <div style={{...F, fontWeight: 700, fontSize: big ? 36 : 28, color: T.ink}}>{z.name}</div>
-        {tag ? <div style={{...F, fontWeight: 700, fontSize: big ? 24 : 20, color: color}}>{tag}</div> : null}
+        background: '#fff', borderRadius: 14, padding: '6px 18px', display: 'flex', alignItems: 'center', gap: 12, whiteSpace: 'nowrap', boxShadow: '0 8px 24px rgba(0,0,0,0.18)'}}>
+        <div style={{width: 22, height: 22, borderRadius: 5, background: color}} />
+        {/* 12/19 최소 글자 54px(B-61): 이름·꼬리표 모두 54(전 36/28·24/20) */}
+        <div style={{...F, fontWeight: 700, fontSize: 54, lineHeight: 1.15, color: T.ink}}>{z.name}</div>
+        {tag ? <div style={{...F, fontWeight: 700, fontSize: 54, lineHeight: 1.15, color: color}}>{tag}</div> : null}
       </div>
     );
   };
@@ -59,11 +60,13 @@ export const Tour: React.FC<{d: TourData; beats?: number[]; total?: number}> = (
         })}
       </svg>
       {d.z2.map((z) => label(z, TEAL, interpolate(f, [b[2] + 55, b[2] + 80], [0, 1], CL), '', false))}
-      {stops.map((s) => label(s.z, T.accent, interpolate(f, [s.arrive - 2, s.arrive + 14], [0, 1], CL), d.tag, true))}
+      {/* 마지막 넓은 화면(추가 선정이 열린 뒤)에선 선도지구 꼬리표를 뺀다 — 색 설명 칸이 같은 말을 하고, 54px 라벨 여덟 개가 겹치지 않게 */}
+      {stops.map((s) => label(s.z, T.accent, interpolate(f, [s.arrive - 2, s.arrive + 14], [0, 1], CL), z2p > 0 ? '' : d.tag, true))}
       <MapChip text={chip} p={interpolate(f, [chipStart, chipStart + 12], [0, 1], CL)} />
-      <div style={{position: 'absolute', right: 64, top: 64, opacity: z2p, background: '#fff', borderRadius: 16, padding: '14px 22px', display: 'flex', gap: 28, ...F, fontWeight: 700, fontSize: 28, color: T.ink}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 10}}><div style={{width: 22, height: 22, borderRadius: 5, background: T.accent}} />{d.legend[0]}</div>
-        <div style={{display: 'flex', alignItems: 'center', gap: 10}}><div style={{width: 22, height: 22, borderRadius: 5, background: TEAL}} />{d.legend[1]}</div>
+      {/* 12/19 색 설명 28→54, 두 줄로(가로 한 줄이면 약 1,200px) — 오른쪽 위 장 띠 바로 아래(구역 라벨이 모이는 가운데·아래를 피함) */}
+      <div style={{position: 'absolute', right: 64, top: 110, opacity: z2p, background: '#fff', borderRadius: 16, padding: '14px 26px', display: 'flex', flexDirection: 'column', gap: 6, ...F, fontWeight: 700, fontSize: 54, lineHeight: 1.2, color: T.ink, boxShadow: '0 8px 24px rgba(0,0,0,0.18)'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 16}}><div style={{width: 30, height: 30, borderRadius: 6, background: T.accent}} />{d.legend[0]}</div>
+        <div style={{display: 'flex', alignItems: 'center', gap: 16}}><div style={{width: 30, height: 30, borderRadius: 6, background: TEAL}} />{d.legend[1]}</div>
       </div>
       <CreditBar note={d.note} />
     </AbsoluteFill>

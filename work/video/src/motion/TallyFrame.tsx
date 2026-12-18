@@ -151,7 +151,7 @@ export const TallyFrame: React.FC<{title: string; sub?: string | null; source?: 
         <Flame size={20} /><span style={{...F, fontWeight: 700, fontSize: 22, color: bg ? '#fff' : T.ink2, textShadow: bg ? SH : undefined}}>파이어맵</span>
         {chapter ? <div style={{...F, fontWeight: 700, fontSize: 22, color: bg ? '#fff' : T.accent, marginLeft: 10, textShadow: bg ? SH : undefined}}>{chapter}</div> : null}
       </div>
-      <div style={{position: 'absolute', left: 180, width: 1560, top: sub ? 50 : 70, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o}}>
+      <div style={{position: 'absolute', left: 180, width: 1560, top: sub ? 36 : 70, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 24}}>
           {art ? <TallyArtView art={art} size={Math.min(112, titleSize(title, 1430) + 2)} dark={!!bg} /> : null}
           <div style={{...F, fontWeight: 700, fontSize: titleSize(title, art ? 1430 : 1560), color: bg ? '#fff' : T.ink, lineHeight: 1.1, letterSpacing: -2, whiteSpace: 'nowrap', textShadow: bg ? SH : undefined}}>{title}</div>
@@ -159,7 +159,8 @@ export const TallyFrame: React.FC<{title: string; sub?: string | null; source?: 
         {sub ? (
           <div style={{position: 'relative', display: 'inline-block', marginTop: 8}}>
             <div style={{position: 'absolute', left: -6, top: 4, bottom: 2, width: `calc(${hl * 100}% + 12px)`, background: T.soft, borderRadius: 6}} />
-            <div style={{...F, position: 'relative', fontWeight: 700, fontSize: 30, color: T.ink2, whiteSpace: 'nowrap'}}>{sub}</div>
+            {/* 12/19 최소 글자 54px(B-61): 부제 30→54. 제목 묶음 위 끝 50→36으로 올려 아래 그림 자리를 덜 먹게 — 부제를 쓰는 옛 편은 그림 위쪽과 겹치는지 다시 봐야 함(BD-1 mo 장면은 부제 없음) */}
+            <div style={{...F, position: 'relative', fontWeight: 700, fontSize: 54, color: T.ink2, whiteSpace: 'nowrap'}}>{sub}</div>
           </div>
         ) : null}
       </div>

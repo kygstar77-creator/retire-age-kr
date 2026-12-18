@@ -2008,7 +2008,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if mk:   # 12/18 sam50 끝 판정 '한계만 한 문장' 아니오: '…총액 30,003,…원은 확정됐지만, 주주환원 잔여 재원 90조~110조원은 전망치라 … 확정되지 않았어요'(두 번째 한계) → 값만
                             parts[si] = t = f'{mk[1]}은 {mk[2]}이에요.' if not re.search(r'[은는이가]$', mk[1]) else f'{mk[1]} {mk[2]}이에요.'
                             ch = True; log.append('덧붙인 확정·전망 단서 뗌: ' + t[:50]); continue
-                        if t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.search(r'전망치라|예상치라|확정되지 않았|아직 확정되지', t):
+                        if t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.search(r'추정치|전망치|예상치|확정되지 않|확정(?: 배당액| 금액|액|된 금액)이 아닌|90조', t):   # sam51: '90조~110조원은 확정 배당액이 아닌 주주환원 잔여 재원 추정치예요'
                             parts[si] = ''; ch = True; log.append('덧붙인 확정·전망 단서 문장 뺌: ' + t[:50]); continue
                         if t and '잔여 재원' in t and '잔여 재원(' not in t and not t.startswith(('이렇게 커진 것은 회사가 주주환원 잔여 재원으로', '주주환원 잔여 재원은')):   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
                             if re.search(r'잔여 재원[^.]{0,30}(?:예상|규모로)', t) and not re.search(r'결의', t):

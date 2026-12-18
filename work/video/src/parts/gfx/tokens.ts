@@ -14,6 +14,7 @@ export const FONT = 'PDV, PD, sans-serif';
 export const T = {   // px / 굵기 — tokens.md 2절
   title: [60, 700], sub: [30, 400], labelStrong: [34, 700], valueHl: [48, 800],
   axis: [24, 500], note: [24, 500], source: [22, 400],
+  ask: [84, 800], askW: [1560, 952],   // 장 카드 질문(tokens.md 2절 type.ask) · 줄 폭 가로/세로
 } as const;
 
 export type Orient = 'h' | 'v';   // h = 1920×1080, v = 1080×1920(쇼츠)

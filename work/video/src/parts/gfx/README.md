@@ -30,10 +30,11 @@ GfxSceneProps = {
   barv?: {cols: BarRow[], max, step, unit?, note?, grow?},   // 시점 비교
   line?: LineProps,
   list?: {rows: ListRow[], head?: string[], nameW?: number, note?: string},
-  none?: {value?: string, label?: string, hl?: boolean},   // 제목·부제만. value = 48/800 이름표 하나(선택)
-  ask?: {hint?: string},                                   // 질문은 title에. hint = 질문 밑 한 줄(부제 자리, 선택)
+  none?: {value: string, label?: string, hl?: boolean},    // 카드 배치: 큰 결론 문장(84/800) → 부제 → 값(48/800 주황) + label. value 없으면 관문이 막음
+  ask?: {hint?: string, n?: string | number},              // 장 카드 배치: 회색 'N장' → 주황 짧은 띠 → 질문(84/800, 2줄까지) → hint. n은 askChapters가 채움
 }
 ListRow = {name, value: string | string[], sub?, hl?}  // value가 배열이면 칸 대조(head에 칸 이름). 5줄 넘으면 값 34/800
+                                                      // hl: 값 하나면 true(또는 1). 값 여럿이면 주황 칸 번호(0부터) — hl:true로 여러 칸 주황은 관문이 막음
 BarRow = {name, sub?, v, label?, hl?, tone?}   // v ≥ 0, v ≤ max. label이 없으면 v+unit. hl=주황
 LineProps = {
   x: {min, max, ticks: [{t, label}]},          // t는 숫자(예: 시작일부터 날 수)
@@ -56,7 +57,7 @@ LineProps = {
 | 흐름 | line |
 | 숫자 몇 개 나열, 두 칸 대조(지번·연도) | list |
 | 사실 한 문장(+값 하나) | none |
-| 질문 | ask |
+| 질문·장 카드·한 문장(값 없음) | ask |
 
 큰 숫자 카드(big)는 쓰지 않습니다. 숫자 하나를 보여 줄 때는 none의 48/800 이름표를 쓰고, 제목 문장 안에 숫자를 넣습니다.
 글자 크기는 props로 바꿀 수 없습니다. 관문이 `size`·`fontSize` 키를 막습니다.
@@ -86,3 +87,12 @@ LineProps = {
 - 스틸: `cd work/video && py -3.12 ../renderlock.py --label gfx -- node gfx_stills.mjs <out> <props.json>[:H|V][@frame] ...`
 - 미리보기 입구는 `preview/entry.ts`(GfxH·GfxV)입니다. 본편 Root와 따로 둡니다.
 - PIL 견본(`build_samples.py`)과의 차이: `py -3.10 work/research/design_1218/cmp_gfx.py`
+
+## 카드 배치(ask·none, 12/18)
+
+- ask·none은 Frame(왼쪽 위 제목 + 그래프 칸)을 쓰지 않고 `Card`로 그립니다. 제목 한 줄만 있고 아래가 비는 화면(LEV-1·BD-1 접촉 시트)을 없애려는 것입니다.
+- 가로판: 자막 상자 위 칸(y 60~862) 세로 가운데, 왼쪽 x 120, 줄 폭 1560, keep-all 줄바꿈. 제목은 2줄까지(관문이 Pretendard로 잼).
+- 주황은 하나: ask는 짧은 띠, none은 값. none에서 hl:false면 값이 잉크색이고 띠가 나옵니다.
+- 장 번호: 편 컴포넌트에서 `askChapters(p.scenes, p.strip).map(...)` — 띠의 장 시작 프레임에서 시작하는 ask 장면에 `ask.n`을 채웁니다. BD1·LEV1에 들어가 있습니다.
+- 관문이 막는 빈 화면: none인데 value 없음, list·barh·barv 행 0개, 점 2개 이상인 선이 없는 line.
+

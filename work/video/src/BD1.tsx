@@ -37,7 +37,7 @@ import {Flow3} from './motion/Flow3';
 import {ChapterStrip, StripChapter} from './motion/ChapterStrip';
 import {ChapterAsk, ChapterAskProps} from './motion/ChapterAsk';
 import {Sonpum} from './bd1s/Sonpum';
-import {GfxScene, gfxSpans} from './parts/gfx';
+import {GfxScene, gfxSpans, askChapters} from './parts/gfx';
 import {Tour} from './bd1s/Tour';
 import {CREDIT_H} from './parts/map';
 
@@ -288,9 +288,12 @@ const Pic: React.FC<{s: CScene; badge: string}> = ({s, badge}) => {
         {(d.badge ?? badge) ? <div style={{...F, fontWeight: 700, fontSize: 22, color: T.ink, background: 'rgba(255,255,255,0.9)', borderRadius: 8, padding: '1px 10px', marginLeft: 8}}>{d.badge ?? badge}</div> : null}</div>}
       {d.license && !d.baked ? <div style={{position: 'absolute', right: 40, bottom: 18, ...F, fontWeight: 500, fontSize: 15, color: d.dark ? 'rgba(40,40,40,0.75)' : 'rgba(255,255,255,0.7)'}}>{d.license}</div> : null}
       {d.year ? <div style={{position: 'absolute', left: SAFE.left, top: 70, ...F, fontWeight: 800, fontSize: 104, lineHeight: 1.1, color: '#fff', background: 'rgba(16,17,20,0.82)', borderRadius: 20, padding: '4px 30px'}}>{d.year}</div> : null}
-      {d.chip ? <div style={{position: 'absolute', ...(d.chipPos === 'left' ? {left: SAFE.left, top: d.year ? 230 : 90} : {right: 100, top: 250}), opacity: co, transform: `translateY(${(1 - co) * 20}px)`, background: 'rgba(255,255,255,0.95)', borderRadius: 24, padding: '20px 40px', maxWidth: 1000}}>
-        <div style={{...F, fontWeight: 800, fontSize: bigSize(d.chip[0], 900, 120), color: col(d.chipC || 'accent'), lineHeight: 1.1, whiteSpace: 'nowrap'}}>{d.chip[0]}</div>
-        {d.chip[1] ? <div style={{...F, fontWeight: 700, fontSize: 40, color: T.ink2, marginTop: 8, whiteSpace: 'nowrap'}}>{d.chip[1]}</div> : null}</div> : null}
+      {/* 12/18 채택안(썸네일과 같은 꼴): 둥근 흰 카드 대신 아래쪽 어두운 그라데이션 위 흰 글자, 왼쪽 정렬, 주황은 짧은 띠 한 곳 */}
+      {d.chip ? <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(10,11,14,0.82) 0%, rgba(10,11,14,0.55) 28%, rgba(10,11,14,0) 62%)', opacity: co}} /> : null}
+      {d.chip ? <div style={{position: 'absolute', left: SAFE.left, bottom: 250, maxWidth: 1400, opacity: co}}>
+        <div style={{width: 72, height: 10, background: T.accent, marginBottom: 26}} />
+        <div style={{...F, fontWeight: 800, fontSize: bigSize(d.chip[0], 1300, 104), color: '#fff', lineHeight: 1.1, whiteSpace: 'nowrap'}}>{d.chip[0]}</div>
+        {d.chip[1] ? <div style={{...F, fontWeight: 700, fontSize: 44, color: '#fff', marginTop: 14, whiteSpace: 'nowrap'}}>{d.chip[1]}</div> : null}</div> : null}
       {d.quote ? <div style={{position: 'absolute', left: SAFE.left, top: 600, opacity: q, transform: `scale(${0.9 + 0.1 * q})`, transformOrigin: 'left center',
         ...F, fontWeight: 800, fontSize: bigSize(d.quote, 1150, 104), color: T.ink, background: '#fff', borderRadius: 30, padding: '22px 44px', whiteSpace: 'nowrap', boxShadow: '0 12px 40px rgba(0,0,0,0.35)'}}>“{d.quote}”</div> : null}
       <TallyCaption lines={tl(s.lines)} />
@@ -304,7 +307,7 @@ const Pic: React.FC<{s: CScene; badge: string}> = ({s, badge}) => {
 const Mo: React.FC<{s: CScene}> = ({s}) => {
   const d = s.data; const L = tl(s.lines); const B: number[] = d.beats ?? tallyStarts(L);
   return (
-    <TallyFrame title={d.title} sub={d.sub} source={d.source} chapter={d.chapter} lines={L}>
+    <TallyFrame title={d.title} sub={d.sub} source={d.source} chapter={d.chapter} lines={L} plain>
       {d.part === 'dongmap' ? <DongMap {...d.p} beats={B} /> : d.part === 'flow3' ? <Flow3 {...d.p} beats={B} /> : d.part === 'grid' ? <MonthGrid {...d.p} beats={B} /> : d.part === 'tiles' ? <TileMap {...d.p} beats={B} /> : d.part === 'ladder' ? <StageLadder {...d.p} beats={B} /> : d.part === 'rise' ? <RiseOver {...d.p} beats={B} /> : d.part === 'deals' ? <DealDots {...d.p} beats={B} /> : d.part === 'ends' ? <EndFlip {...d.p} beats={B} /> : d.part === 'race' || d.part === 'gap' ? <SumRace {...d.p} beats={B} /> : d.part === 'cap' ? <CapStop {...d.p} beats={B} /> : d.part === 'mean' ? <MeanPull {...d.p} beats={B} /> : d.part === 'blocks' ? <PayBlocks {...d.p} beats={B} /> : d.part === 'stairs' ? <RaiseStairs {...d.p} beats={B} /> : d.part === 'eq' ? <EqStack {...d.p} beats={B} /> : d.part === 'over' ? <DaysOver {...d.p} beats={B} /> : d.part === 'cross' ? <CrossOver {...d.p} beats={B} /> : d.part === 'dots' ? <SameDirDots {...d.p} beats={B} /> : <LoanSteps {...d.p} beats={B} />}
     </TallyFrame>
   );
@@ -363,7 +366,7 @@ export const BD1: React.FC<BD1Props> = (p) => {
   return (
     <AbsoluteFill style={{background: T.bg}}>
       <style>{FONT_CSS}</style>
-      {p.scenes.map((s, i) => {
+      {askChapters(p.scenes, p.strip).map((s, i) => {   // ask 장면에 장 번호(ask.n) 채움
         const st = starts(s.lines); const K = KIND[s.kind];
         const el = <Sequence key={i} from={from} durationInFrames={s.frames}>
           {s.kind === 'pic' ? <Pic s={s} badge={p.badge} /> : s.kind === 'broll' ? <TallyBroll src={s.data.src} license={s.data.license} from={s.data.from} say={s.data.say} side={s.data.side} x={s.data.x} chapter={s.data.chapter} dim={s.data.dim} flip={s.data.flip} blur={s.data.blur} soft={s.data.soft} sayScale={s.data.sayScale} hi={s.data.hi} tag={s.data.tag} lines={tl(s.lines)} /> : K ? (s.kind !== 'live' && s.kind !== 'gfx' && s.kind !== 'sonpum' && s.kind !== 'tour' && !(s.kind === 'ask' && s.data.cells) && s.frames > 150 ? <Push n={s.frames} to={s.kind === 'ask' ? 1.05 : 1.03} origin={s.kind === 'ask' ? '50% 30%' : undefined}><K s={s} /></Push> : <K s={s} />) : null}

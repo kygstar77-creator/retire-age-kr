@@ -42,6 +42,16 @@ def text_w(s, size, bold=True):
         if k not in _FONTS: _FONTS[k] = ImageFont.truetype(os.path.join(VID, 'public', 'fonts', 'pd700.ttf' if bold else 'pd500.ttf'), size)
         return _FONTS[k].getlength(s)
     except Exception: return None
+ASK_SIZE, ASK_W = 84, {'h': 1560, 'v': 952}
+def wrap_n(s, size, lim, bold=True):
+    """keep-all(띄어쓰기에서만 줄바꿈)으로 lim px 안에 넣을 때 줄 수. 잴 수 없으면 None."""
+    if text_w('가', size, bold) is None: return None
+    n, cur = 1, ''
+    for w in s.split():
+        t = (cur + ' ' + w) if cur else w
+        if cur and text_w(t, size, bold) > lim: n, cur = n + 1, w
+        else: cur = t
+    return n
 def width_check(tag, d):
     o = 'v' if d.get('orient') == 'v' else 'h'; W = 1680 if o == 'h' else 952; out = []
     def chk(items, size, bold, lim, what):
@@ -49,8 +59,29 @@ def width_check(tag, d):
             if not t: continue
             w = text_w(str(t), size, bold)
             if w is not None and w > lim: out.append(f'{tag}: {what} "{str(t)[:24]}…" 폭 {w:.0f}px가 칸 {lim}px를 넘음 — 줄을 나누거나(배열) 줄일 것')
-    chk(d.get('title'), 60, True, W, '제목'); chk(d.get('sub'), 30, False, W, '부제')
     ch = d.get('chart')
+    if ch == 'none':   # 카드 배치(Card): 결론 문장 84/800 최대 2줄 · 부제 30 한 줄씩 · 값 48 + label 30 한 줄
+        AW = ASK_W[o]; tt = d.get('title')
+        for t in (tt if isinstance(tt, list) else [tt]):
+            nl = wrap_n(str(t or ''), ASK_SIZE, AW)
+            if nl is not None and (nl > 2 or (isinstance(tt, list) and len(tt) > 2)): out.append(f'{tag}: none 카드 제목 "{str(t)[:24]}…"이 {ASK_SIZE}px로 {nl}줄 — 2줄까지')
+        chk(d.get('sub'), 30, False, AW, '부제')
+        nn = d.get('none') or {}
+        if nn.get('value'):
+            w1, w2 = text_w(str(nn['value']), 48, True), text_w(str(nn.get('label') or ''), 30, False)
+            if w1 is not None and w1 + 24 + (w2 or 0) > AW: out.append(f'{tag}: none 값+label 폭 {w1 + 24 + (w2 or 0):.0f}px가 {AW}px를 넘음 — label을 줄일 것')
+        return out
+    if ch == 'ask':   # 장 카드: 질문 84/800, 줄 폭 1560(세로 952), keep-all 줄바꿈 최대 2줄 — List.tsx AskCard·tokens T.ask·askW
+        AW = ASK_W[o]
+        for t in (d.get('title') if isinstance(d.get('title'), list) else [d.get('title')]):
+            if not t: continue
+            nl = wrap_n(str(t), ASK_SIZE, AW)
+            if nl is not None and (nl > 2 or (isinstance(d.get('title'), list) and len(d['title']) > 2)):
+                out.append(f'{tag}: 장 카드 질문 "{str(t)[:24]}…"이 {ASK_SIZE}px로 {nl}줄 — 2줄까지. 줄이거나 장면을 나눌 것')
+        hint = (d.get('ask') or {}).get('hint') or d.get('sub')
+        if hint and wrap_n(_title_text(hint), 30, AW, False) not in (None, 1): out.append(f'{tag}: 장 카드 hint가 한 줄({AW}px)을 넘음 — 줄일 것')
+        return out
+    chk(d.get('title'), 60, True, W, '제목'); chk(d.get('sub'), 30, False, W, '부제')
     if ch == 'barh' and o == 'h':
         for r in (d.get('barh') or {}).get('rows') or []: chk(r.get('name'), 34, True, 500, '막대 이름')
     if ch == 'list' and o == 'h':
@@ -174,6 +205,7 @@ def scene_check(i, s):
     if not d.get('source') and ch != 'ask': probs.append(f'{tag}: 출처 없음')
     if ch in ('barh', 'barv'):
         b = d.get(ch) or {}; rows = b.get('rows' if ch == 'barh' else 'cols') or []
+        if not rows: probs.append(f'{tag}: 그림 칸이 빔 — {ch} 막대가 0개. 내용을 넣거나 장 카드·한 문장이면 chart "ask"로')
         mx = b.get('max')
         if not isinstance(mx, (int, float)) or mx <= 0: probs.append(f'{tag}: 막대 max 없음/0 이하')
         for r in rows:
@@ -187,6 +219,7 @@ def scene_check(i, s):
             if over: probs.append(f'{tag}: 가로 막대 {len(rows)}줄이 그래프 칸(y {y0}~{y1})을 넘침 — 간격 하한 {pch}px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것')
     elif ch == 'line':
         ln = d.get('line') or {}; ymax = (ln.get('y') or {}).get('max')
+        if not any(len(s2.get('pts') or []) >= 2 for s2 in ln.get('series') or []): probs.append(f'{tag}: 그림 칸이 빔 — 점이 2개 이상인 선이 없음')
         for s2 in ln.get('series') or []:
             top = max((p[1] for p in s2.get('pts') or []), default=0)
             if isinstance(ymax, (int, float)) and top > ymax: probs.append(f'{tag}: 선 {s2.get("name")} 최고 {top:.2f}가 y.max {ymax}를 넘어 잘림')
@@ -204,12 +237,16 @@ def scene_check(i, s):
         if ymin != 0 and not (ln.get('y') or {}).get('note'): probs.append(f'{tag}: 선 그래프 세로축이 {ymin}부터 — y.note로 0이 아님을 밝힐 것')
     elif ch == 'list':
         rows = (d.get('list') or {}).get('rows') or []
-        if not rows: probs.append(f'{tag}: list 행 없음')
+        if not rows: probs.append(f'{tag}: 그림 칸이 빔 — list 행이 0개. 내용을 넣거나 장 카드·한 문장이면 chart "ask"로')
         for r in rows:
             v = r.get('value')
             if not r.get('name') or v in (None, '', []): probs.append(f'{tag}: list 행에 name·value가 비었음 {r}')
             elif not all(isinstance(x, str) for x in (v if isinstance(v, list) else [v])): probs.append(f'{tag}: list value는 글자(문자열)로 — {r.get("name")}')
-        if sum(1 for r in rows if r.get('hl')) > 1: probs.append(f'{tag}: 주황 강조가 둘 이상(화면당 하나)')
+        if sum(1 for r in rows if r.get('hl') is not None and r.get('hl') is not False) > 1: probs.append(f'{tag}: 주황 강조가 둘 이상(화면당 하나)')
+        for r in rows:   # 12/18 BD-1 장면 51: hl=true인 두 칸 줄이 '분당동 66'·'선도지구 아님' 둘 다 주황 → 칸 번호로 하나만
+            nv = len(r['value']) if isinstance(r.get('value'), list) else 1
+            if r.get('hl') is True and nv > 1: probs.append(f'{tag}: 한 줄 안 값 {nv}개가 모두 주황 — hl에 칠할 칸 번호(0부터) 하나만 {r.get("name")}')
+            elif nv > 1 and isinstance(r.get('hl'), int) and not isinstance(r.get('hl'), bool) and not 0 <= r['hl'] < nv: probs.append(f'{tag}: hl 칸 번호 {r["hl"]}가 값 칸 밖 {r.get("name")}')
         if rows:
             lst = d.get('list') or {}; o, y0, y1 = plot_y(d)
             pch, over = fit_list(len(rows), bool(lst.get('head')), bool(lst.get('note')), any(r.get('sub') for r in rows), o, y0, y1)
@@ -217,8 +254,13 @@ def scene_check(i, s):
     elif ch == 'none':
         v = (d.get('none') or {}).get('value')
         if v is not None and not isinstance(v, str): probs.append(f'{tag}: none 값 이름표는 글자 하나')
+        elif not v:   # 12/18 LEV-1 접촉 시트: 값 없는 none은 왼쪽 위 제목 한 줄 + 빈 흰 화면(덜 만든 화면). label만으로는 그리지 않는다
+            probs.append(f'{tag}: 그림 칸이 빔 — none에 value가 없어 제목 한 줄만 남음. 장 카드·한 문장이면 chart "ask"(가운데 큰 글자 배치), 내용이 있으면 list 등으로')
     elif ch == 'ask':
-        pass
+        a = d.get('ask') or {}
+        bad = sorted(set(a) - {'hint', 'n'})
+        if bad: probs.append(f'{tag}: ask 설정은 hint·n만 — {", ".join(bad)}는 그려지지 않음')
+        if (d.get('ask') or {}).get('hint') and d.get('sub'): probs.append(f'{tag}: ask에 hint와 sub가 둘 다 — hint 하나만')
     else:
         probs.append(f'{tag}: chart는 {"·".join(CHARTS)} 중 하나')
     for p2, k in _keys(d):

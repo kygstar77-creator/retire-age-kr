@@ -36,7 +36,7 @@ import {MonthGrid} from './motion/MonthGrid';
 import {DongMap} from './motion/DongMap';
 import {Flow3} from './motion/Flow3';
 import {ChapterStrip, StripChapter} from './motion/ChapterStrip';
-import {GfxScene, gfxSpans} from './parts/gfx';
+import {GfxScene, gfxSpans, askChapters} from './parts/gfx';
 import {CREDIT_H} from './parts/map';
 import {ChapterAsk, ChapterAskProps} from './motion/ChapterAsk';
 import {LSonpum} from './parts/lev1kit';   // 12/18: 손품 화면 하나만(그래프 판은 gfx)
@@ -359,7 +359,7 @@ export const LEV1: React.FC<LEV1Props> = (p) => {
   return (
     <AbsoluteFill style={{background: T.bg}}>
       <style>{FONT_CSS}</style>
-      {p.scenes.map((s, i) => {
+      {askChapters(p.scenes, p.strip).map((s, i) => {   // ask 장면에 장 번호(ask.n) 채움
         const st = starts(s.lines); const K = KIND[s.kind];
         const el = <Sequence key={i} from={from} durationInFrames={s.frames}>
           {s.kind === 'pic' ? <Pic s={s} badge={p.badge} /> : s.kind === 'broll' ? <TallyBroll src={s.data.src} license={s.data.license} from={s.data.from} say={s.data.say} side={s.data.side} x={s.data.x} chapter={s.data.chapter} dim={s.data.dim} flip={s.data.flip} blur={s.data.blur} soft={s.data.soft} sayScale={s.data.sayScale} hi={s.data.hi} tag={s.data.tag} lines={tl(s.lines)} /> : K ? (s.kind !== 'live' && s.kind !== 'gfx' && s.kind !== 'lsp' && !(s.kind === 'ask' && s.data.cells) && s.frames > 150 ? <Push n={s.frames} to={s.kind === 'ask' ? 1.05 : 1.03} origin={s.kind === 'ask' ? '50% 30%' : undefined}><K s={s} /></Push> : <K s={s} />) : null}

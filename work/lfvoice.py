@@ -828,14 +828,18 @@ def readback(ep, only=None, resume=False, batch=False, offline=False):
                 at = f'{si}:{li}'; o = old.get(at)
                 if (only and at not in only) or not l.get('audio'): continue
                 if resume and o and o.get('text') == l['text'] and o.get('audio') == l['audio'] and set(SECOND + WHISPERS) & set(o.get('models', [])) and not o.get('flag'): continue
+                # 12/18 코디(BD-1 1:5·3:3·5:17): 묶음 귀는 문장부호를 지운 꼴로 받아 '4.2'→'42'·'50.3%'→'503%'·'2,900'처럼 소수점·자릿점을 떨어뜨린다 — 그 줄은 숫자 헛표시.
+                #   소수점·자릿점 숫자가 있는 줄은 묶음에 넣지 않고 아래 tx2가 줄마다 둘째 귀(SECOND→Whisper)로 받는다. 정수('2025년 10월 15일')는 묶음에서도 맞게 들림(같은 로그).
+                if re.search(r'\d[.,]\d', l['text']): continue
                 keys.append((at, os.path.join(PUB, l['audio'].replace('/', os.sep))))
         print(f'  둘째 받아쓰기 묶음: {len(keys)}줄 → {(len(keys) + BATCH_N - 1) // BATCH_N}요청')
         pre = batch_second(ep, v, tx_raw, keys)
+    l_text = {f'{si}:{li}': l['text'] for si, sec in enumerate(v['sections']) for li, l in enumerate(sec['lines'])}
     def tx2(fn, at=None):
         if offline:
             o = old.get(at) or {}; ms = o.get('models') or []; h = o.get('heard') or []
             return (h[1], ms[1]) if len(ms) > 1 and len(h) > 1 else (None, FLASH)
-        if batch: return pre.get(at, (None, FLASH))
+        if batch and (at in pre or not re.search(r'\d[.,]\d', l_text.get(at, ''))): return pre.get(at, (None, FLASH))   # 묶음에서 뺀 소수점 줄만 아래 줄마다
         for m in SECOND:
             if m in _DEAD: continue
             h = tx(fn, m)

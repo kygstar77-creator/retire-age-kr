@@ -179,7 +179,7 @@
 [scenes.12.data.s2] 선정되지 않은 단지 120곳
 [scenes.12.data.c2] ink
 [scenes.12.data.source] 국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값 · 2023-12~2024-11 → 2024-12~2025-11
-[scenes.13.lines.0.text] 선도지구 단지가 선정되지 않은 단지의 2.9배 오른 거죠.
+[scenes.13.lines.0.text] 선도지구 단지의 오른 폭이 훨씬 컸던 거죠.
 [scenes.13.data.title] 발표 뒤 첫해
 [scenes.13.data.v] 2.9배
 [scenes.13.data.s] +24.7% vs +8.4%

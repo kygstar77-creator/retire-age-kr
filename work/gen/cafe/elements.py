@@ -421,10 +421,17 @@ def proper_nouns(facts):
 def generic(P):
     """사실표 값도 이 글의 고유명사도 없는 문장 = 이 글이 아니어도 되는 정의·훈계(12/3 사장님: '현금 배당은 주주 계좌로 현금이 지급되는 방식이다' 등).
     판정은 코드: 두 자리 이상 숫자가 사실표(facts.txt)에 있거나, proper_nouns 중 하나가 들어 있으면 통과. 새 숫자 기준 없음(no-filler 원칙 '문장마다 할 일')."""
+    # 12/18 저녁 사장님 반려(jdrate1218 v1): "카페글은 내용을 너무 줄이려고 숫자만 드립다 나열한거야."
+    #   이 검사가 숫자 없는 문장을 모두 '일반론'으로 잡아, 숫자를 풀어 주는 문장까지 지워졌다(v2 초안에서 풀이 문장 30개가 걸림).
+    #   → 같은 문단에 사실표 숫자가 든 문장이 있으면, 그 문단의 숫자 없는 문장은 그 숫자의 풀이로 본다(readcheck.num_spread가 요구하는 문장).
+    #   숫자 하나 없는 문단의 정의·훈계(12/3 '현금 배당은 주주 계좌로 현금이 지급되는 방식이다')는 그대로 걸린다.
     facts = facts_of_pkg(P['pkg'])
     if not facts: return []
     fn, pn = nums(facts), proper_nouns(facts)
-    return [f'사실표 값·고유명사 없는 일반론: {s[:60]}' for _, s in claim_units(P) if is_generic(s, fn, pn)]
+    paras = [p for p in re.split(r'\n\s*\n', P['body']) if p.strip()]
+    backed = [p for p in paras if nums(p) & fn]
+    explains = lambda s: any(s in p for p in backed)
+    return [f'사실표 값·고유명사 없는 일반론: {s[:60]}' for _, s in claim_units(P) if is_generic(s, fn, pn) and not explains(s)]
 def is_generic(s, fn, pn): return not (nums(s) & fn) and not any(p in s for p in pn)
 
 
@@ -521,6 +528,14 @@ def register(P):
 
 
 def table_text(P):
+    # 12/18 저녁: 근거(네이버 도움말)는 편집기 '표' 칸 글자가 검색에 안 잡힌다는 것. 그런데 우리 발행기 naverpost.read_pkg는 .txt의
+    #   마크다운 표를 md_tables_to_lines로 '첫칸: 머리 값, …' 글 줄로 바꿔 올린다(편집기 표를 만들지 않음) — 표 숫자도 글로 나간다.
+    #   그래서 그 바꾼 줄을 표 밖 글로 친다. 바꾼 줄이 원래 표와 같은 숫자를 다 가지면 걸리지 않는다(사장님 '비교는 표 하나로' 12/18).
+    try:
+        sys.path.insert(0, WORK); from naverpost import md_tables_to_lines
+        flat = md_tables_to_lines(P['body'])
+        if not any(l.strip().startswith('|') for l in flat.split('\n')): return []
+    except Exception: pass
     rows = [l for l in P['body'].split('\n') if l.strip().startswith('|')]
     if not rows: return []
     outside = '\n'.join(l for l in P['body'].split('\n') if not l.strip().startswith('|'))

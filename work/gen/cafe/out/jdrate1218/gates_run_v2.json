@@ -1,0 +1,73 @@
+{
+ "at": "2026-12-18 23:44",
+ "gates": [
+  [
+   "naverpost.understand_block",
+   []
+  ],
+  [
+   "editgate.cover_check",
+   []
+  ],
+  [
+   "research_gate.research_check(strict)",
+   []
+  ],
+  [
+   "research_gate.cafe_bench_check",
+   []
+  ],
+  [
+   "research_gate.prepublish_check(strict)",
+   []
+  ],
+  [
+   "naverpost 사진 3장",
+   []
+  ],
+  [
+   "naverpost 대표사진 정사각형",
+   []
+  ],
+  [
+   "readcheck(check_read.txt)",
+   []
+  ],
+  [
+   "aitell.gate_pkg",
+   []
+  ],
+  [
+   "editgate.check",
+   []
+  ],
+  [
+   "editgate.disclaim_check",
+   []
+  ],
+  [
+   "editgate.calc_check",
+   []
+  ],
+  [
+   "editgate.sise_source_check",
+   []
+  ],
+  [
+   "editgate.compare_check",
+   []
+  ],
+  [
+   "editgate.premise_check",
+   []
+  ],
+  [
+   "legacy.cafecheck(구어·가상 인물)",
+   []
+  ],
+  [
+   "checklist",
+   []
+  ]
+ ]
+}

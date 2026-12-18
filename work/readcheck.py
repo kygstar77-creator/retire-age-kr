@@ -106,7 +106,7 @@ def acronyms(text):
     처음 나올 때 무엇인지 안 밝히면 독자가 못 따라온다."""
     KNOWN = {'ETF', 'API', 'GDP', 'CPI', 'PPI', 'FOMC', 'EPS', 'PER', 'PBR', 'ROE', 'ISA', 'IRP',
              'DSR', 'LTV', 'DTI', 'IPO', 'CEO', 'GDP', 'US', 'EU', 'PDF', 'TV', 'AI',
-             'CD'}   # 12/18 kwvol 월 검색: CD금리 14,180 · 양도성예금증서 700 · LTV 7,770(이미 목록) — 사람들은 'CD금리'로 쓴다.
+             'CD', 'SBS', 'KBS', 'MBC'}   # 'SBS' 등 방송사 이름 12/18 jdrate1218 v2 출처 줄(SBS Biz). 12/18 kwvol 월 검색: CD금리 14,180 · 양도성예금증서 700 · LTV 7,770(이미 목록) — 사람들은 'CD금리'로 쓴다.
              #   '양도성예금증서(CD)'로 풀어 쓰게 하자 checklist가 '용어 뜻 설명'으로 걸었다(jdrate1218 시험 2·3) — 두 관문이 서로 막았다
     GROUPS = {'SK', 'LG', 'KB', 'GS', 'CJ', 'HD', 'KT', 'LS', 'HL', 'DB', 'NH', 'IBK', 'BNK', 'KCC', 'SH', 'LH', 'HUG', 'JP'}
     first, bad = {}, []
@@ -274,6 +274,54 @@ BODY_BAD = [
 #   제목 '숫자 2개' 규칙은 개수가 아니라 상위 노출 제목 699개 실측(C-34) 규칙이라 그대로 둔다.
 NOTE = '기록:'
 
+# ── 숫자 나열(막음) ────────────────────────────────────────────────────
+# 12/18 저녁 사장님(jdrate1218 반려): "카페글은 내용을 너무 줄이려고 숫자만 드립다 나열한거야."
+#   위 NOTE로 '기록만' 하게 바꾼 뒤 바로 샜다 — 그 글은 숫자 없는 문장 6.9%, 문장당 숫자 2.66개, 숫자 3개↑ 문장 52%,
+#   모든 문장에 숫자가 든 문단 89%였는데 관문 17개를 다 통과했다.
+#   개수 상한(한 문장 5개·1,000자당 35개)은 사장님이 "필요한 숫자는 써야지!"로 푼 것이라 되살리지 않는다.
+#   대신 '숫자를 풀어 주는 문장이 있는가'를 반응 좋았던 카페 정보글의 분포로 잰다.
+#   근거: work/gen/cafe/out/jdrate1218/numbench.md(·numbench.json) — 12/18 우리 카페 조회 상위 12편 + 다른 부동산·재테크 카페 정보글
+#   조회 300 이상 15편, 모두 이 함수와 같은 sents()·NUM으로 잼. 아래 한도는 그 27편의 최솟값·최댓값(바깥쪽으로 0.01 반올림)이다.
+#   한 문장 최대 숫자 수와 숫자 문장 연속 길이는 좋은 글에서도 8개·7줄까지 나와(표·금리표 꼴) 가르지 못해 기준에 안 넣었다.
+NUM_UNIT = re.compile(r'\d[\d,.]*\s*(?:%|원|만원|억원|배|명|건|년|월|일|%p)')
+SPREAD = dict(zero_min=0.37, mean_max=1.45, dense3_max=0.26, allnum_para_max=0.40, min_sents=8)
+
+def num_spread(text):
+    """[(지적, 값)] — 숫자 없는 풀이 문장 비율·문장당 숫자·숫자 3개↑ 문장 비율·'모든 문장에 숫자' 문단 비율이 좋은 글 범위 밖이면."""
+    ss = [s for s in sents(text) if len(re.sub(r'\s', '', s)) >= 6]
+    if len(ss) < SPREAD['min_sents']: return []
+    ns = [len(NUM_UNIT.findall(s)) for s in ss]
+    paras = []
+    for blk in re.split(r'\n\s*\n', text):
+        s2 = [s for s in sents(blk) if len(re.sub(r'\s', '', s)) >= 6]
+        if len(s2) >= 2: paras.append(all(NUM_UNIT.search(s) for s in s2))
+    zero, mean = sum(n == 0 for n in ns) / len(ss), sum(ns) / len(ss)
+    dense3 = sum(n >= 3 for n in ns) / len(ss)
+    allp = sum(paras) / len(paras) if paras else 0
+    out = []
+    if zero < SPREAD['zero_min']:
+        out.append(f"숫자 없이 뜻을 풀어 주는 문장 {zero:.0%} — 반응 좋은 정보글 최소 {SPREAD['zero_min']:.0%}. 숫자마다 '그래서 대출받는 사람에게 무슨 뜻인지'를 한 문장씩")
+    if mean > SPREAD['mean_max']:
+        out.append(f"문장당 숫자 {mean:.2f}개 — 좋은 글 최대 {SPREAD['mean_max']}개. 한 문장에 핵심 숫자 하나")
+    if dense3 > SPREAD['dense3_max']:
+        out.append(f"숫자 3개 이상 문장 {dense3:.0%} — 좋은 글 최대 {SPREAD['dense3_max']:.0%}. 날짜·비교값은 빼거나 그림·표로")
+    if allp > SPREAD['allnum_para_max']:
+        out.append(f"모든 문장에 숫자가 든 문단 {allp:.0%} — 좋은 글 최대 {SPREAD['allnum_para_max']:.0%}. 문단마다 숫자 없는 풀이 문장 하나")
+    return out
+
+
+# ── 조사 회피(막음) ────────────────────────────────────────────────────
+# 12/18 jdrate1218: "나머지 0.50%p가 왜 더 올랐는지는 한국은행 통계에 나오지 않아요", "국고채 금리가 1.29%p 오른 이유는 통계에 따로 적혀 있지 않아요".
+#   통계표 한 곳만 보고 이유를 찾지 않은 것이다 — 같은 질문의 답이 한국은행 설명·금융위 발표·기사 원문에 있었다(jdrate1218 research.md '# 왜').
+#   이유를 못 찾았으면 그 문단을 빼고, 찾았으면 이유를 쓴다. '알 수 없다'고 쓰고 넘어가지 않는다.
+EVADE = re.compile(r'(?:이유|원인|까닭)[은는이가]?\s.{0,30}?(?:통계|공시|원문|자료|보고서|발표)(?:에는|에|에서는|에서)\s*(?:따로\s*|아직\s*|별도로\s*)?(?:나오지\s*않|나와\s*있지\s*않|적혀\s*있지\s*않|밝히지\s*않|밝혀져\s*있지\s*않|없)'
+                   r'|왜\s[^.?!]{0,30}?지는\s.{0,30}?(?:나오지\s*않|나와\s*있지\s*않|적혀\s*있지\s*않|알\s*수\s*없|밝혀지지\s*않)'
+                   r'|(?:이유|원인|까닭)[은는이가]?\s.{0,12}?(?:알\s*수\s*없|알려지지\s*않|밝혀지지\s*않|확인되지\s*않)')
+
+def evade(text):
+    return [(i, s[:60]) for i, s in enumerate(sents(text), 1) if EVADE.search(s)]
+
+
 def body_style(text):
     """본문 표현과 숫자 밀도. 사장님이 "읽을 수가 없다"고 한 것을 숫자로 잡는다."""
     out, ss = [], sents(text)
@@ -370,6 +418,10 @@ def check(text, title=None, board=None):
                 out.append(('제목말빠짐', 0, f'"{w}" {why}'))
     for why, i, frag in opening(text) + speech_mix(text) + body_style(text):
         out.append(('본문말투', i, f'{why}' + (f' · {frag}' if frag else '')))
+    for why in num_spread(text):          # 12/18 사장님 "숫자만 드립다 나열" — 기록이 아니라 막음
+        out.append(('숫자나열', 0, why))
+    for i, frag in evade(text):           # 12/18 '이유는 통계에 나오지 않아요' — 조사하지 않고 넘어간 문장
+        out.append(('조사회피', i, f"이유를 조사하지 않고 '나오지 않는다·알 수 없다'로 넘김 — 한국은행·금융위 발표, 기사 원문에서 찾아 쓰거나 문단을 뺀다 · {frag}"))
     # 12/18 사장님 금지 말(계산 과정 '합치면·나눠 보면·모두 더하면', 숫자+쯤·정도·가까이, 흉내 말투)은 aitell.OWNER_BAN 목록 하나로 본다.
     #   그 목록은 대본(aitell spoken_check)에만 연결돼 카페 경로(gates → readcheck·aitell.gate_pkg)는 안 막았다(코디네이터 12/18 확인) — 목록을 새로 만들지 않고 가져다 쓴다.
     for w, i, l, to in _owner_ban(text):

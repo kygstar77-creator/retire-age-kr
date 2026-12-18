@@ -135,15 +135,10 @@ def answer(query, items, response):
     return got
 
 
-NO_REASON = re.compile(r'(?:(?:이유|원인)[은는이가]?|왜\s[^.?!]{0,20}?지는)\s.{0,20}?(통계|공시|원문|자료|보고서)(에는|에|에서는|에서)\s*(따로\s*|아직\s*)?(나오지 않|나와 있지 않|적혀 있지 않|밝히지 않|밝혀져 있지 않|없)')
-# 12/18 jdrate1218 시험 4: '자료 취득 경로·계산 방식·용어 뜻·제외 항목은 설명하지 않는가'가 "국고채 금리가 1.29%p 오른 이유는 통계에 따로 적혀 있지 않아요"를 짚었다.
-#   FIXED 질문은 바로 그 문장(이유가 공시·원문에 없다고 밝힘)을 요구한다 — 두 질문이 같은 문장을 놓고 서로 막는다.
-#   인용이 모두 그 꼴일 때만 그 '아니오'를 세지 않는다. 다른 문장이 하나라도 섞이면('3억원을 … 갚는 경우예요') 그대로 실패.
-EXPLAIN_Q = re.compile(r'취득\s*경로|계산\s*방식|용어\s*뜻|제외\s*항목')
-def only_no_reason(x):
-    if not EXPLAIN_Q.search(x.get('q', '')): return False
-    qs = [q.strip() for q in re.split(r'\s/\s', x.get('quote', '') or '') if q.strip()]
-    return bool(qs) and all(NO_REASON.search(q) and not CAUSAL.search(NO_REASON.sub('', q)) for q in qs)
+NO_REASON = re.compile(r'(?:(?:이유|원인)[은는이가]?|왜\s[^.?!]{0,20}?지는)\s.{0,20}?(통계|공시|원문|자료|보고서)(에는|에|에서는|에서)\s*(따로\s*|아직\s*)?(나오지 않|나와 있지 않|적혀 있지 않|밝히지 않|밝혀져 있지 않|없)'
+                       r'|(?:이유|원인|까닭)[은는이가]?\s.{0,12}?(?:알\s*수\s*없|알려지지\s*않|밝혀지지\s*않|확인되지\s*않)')   # 12/18 저녁: readcheck.EVADE와 같은 꼴
+# 12/18 jdrate1218 시험 4 때 넣은 예외(only_no_reason: '이유가 통계에 없다' 문장만 짚은 '아니오'를 세지 않음)는 12/18 저녁 뺐다.
+#   두 질문이 서로 막던 원인은 FIXED가 그 문장을 요구한 데 있었다 — FIXED를 고쳤으니 그 문장은 어느 질문에서든 실패다.
 
 
 def causal(body, official):
@@ -154,7 +149,10 @@ def causal(body, official):
         # 12/18 jdrate1218 시험 3: "국고채 금리가 1.29%p 오른 이유는 통계에 따로 적혀 있지 않아요"를 '출처 없는 인과'로 걸었다.
         #   그런데 FIXED 질문은 "공시에 이유가 없다고 글이 밝혔으면 예" — 이유가 원문에 없다고 밝히라는 문장을 이유 주장으로 막는 모순.
         #   '이유·원인 + 통계·공시·원문·자료에 + 없음' 꼴만 빼고, 그 문장에 다른 인과 표지(때문·탓·영향으로…)가 남아 있으면 그대로 본다.
-        if NO_REASON.search(s) and not CAUSAL.search(NO_REASON.sub('', s)): continue
+        # 12/18 저녁 사장님 반려("숫자만 드립다 나열") 뒤: 위 예외가 '이유를 조사하지 않고 통계에 없다고 쓰기'를 통과시켰다.
+        #   같은 질문의 답이 한국은행 설명·금융위 발표·보도 원문에 있었다(jdrate1218 research.md '# 왜'). 이제 그 꼴은 빼 주지 않고 바로 실패(조사 회피).
+        if NO_REASON.search(s):
+            out.append({'문장': s, '판정': '조사 회피', '지식': []}); continue
         docs = official.forward(s, 3) or official.docs[:3]
         docs = docs + [d for d in official.docs if d.get('kind') == '계산' and d not in docs]   # 12/3 시험: '따라서 세후 …원'(계산 문서 값)을 근거 없음으로 판정 — 계산 문서를 늘 지식에 넣는다
         know = '\n'.join(f"[{d['title']}] " + ' '.join(d['snippets'])[:900] for d in docs)
@@ -169,7 +167,8 @@ def causal(body, official):
 # 기준에서 쪼갠 질문(LLM·질의마다 저장) 말고 늘 묻는 항목. 12/3 사장님 '3분기 4,601원이 1·2분기의 12배인데 왜가 없다' → 가장 큰 변화와 그 이유.
 FIXED = [{'criterion': '가장 큰 변화의 이유(사장님 12/3)', 'fixed': True,
           'q': '글에 나온 값 가운데 가장 크게 오르거나 내린 변화(급등·급락)가 있으면, 글이 그 변화를 짚고 회사가 공시한 이유로 왜 그렇게 바뀌었는지 답하는가?'
-               ' (그런 변화가 없거나, 공시에 이유가 없다고 글이 밝혔으면 예)'}]
+               ' 회사 공시가 없는 시장 지표(금리·지수 등)는 공식 발표·보도 원문에 나온 이유로 답하면 예.'
+               ' (그런 변화가 없으면 예. "이유는 통계·공시에 나오지 않는다", "이유는 알 수 없다"처럼 이유를 찾지 않고 넘긴 글은 아니오 — 12/18 사장님 반려)'}]
 # 12/18 코디네이터: Q18 '키워드를 자연스러운 문장 안에 쓰고 어미를 절마다 고르게 섞었는가?'는 LLM 판정이 같은 글에서도 흔들렸다
 #   (tf1217-3 sam39·40·42·45 — 인용 문장이 판마다 다르고 실제 절마다 -요:-니다 약 2:2). 같은 것을 이미 코드가 잰다:
 #   elements.register(절마다 합쇼·해요 비율이 우리 발행 글 절 범위 안) · elements.kw_stuff(주제어 1,000자당 횟수가 발행 글 최댓값 이하).
@@ -274,14 +273,14 @@ def run(pkg, topic, official, facts=None, medium=None, out_name='checklist.json'
                 x.setdefault('llm_answer', []).append(y['answer']); continue
             if y['answer'] != '예' and not x.get('fixed') and sourced(y, P['body']):   # 12/4 사장님 승인: readcheck 365와 충돌 해소
                 x.setdefault('llm_answer', []).append(y['answer']); continue
-            if y['answer'] != '예' and not x.get('fixed') and only_no_reason(y):   # 12/18 FIXED가 요구하는 '이유가 원문에 없다' 문장만 짚은 '아니오'
-                x.setdefault('llm_answer', []).append(y['answer']); continue
+            # 12/18 저녁: only_no_reason(이유가 원문에 없다는 문장만 짚은 '아니오'를 세지 않던 예외)은 뺐다 — FIXED가 더는 그 문장을 요구하지 않는다.
             if y['answer'] != '예' and x['answer'] == '예': x['answer'], x['quote'] = y['answer'], y['quote']
     cz = causal(P['body'], official)
     code = EL.check(pkg)
     valid = [s['score'] for s in sc if s['score'] is not None]
     fail = ([f"[점검] {x['q']} → {x['answer']}" + (f" — \"{x['quote'][:120]}\"" if x['quote'] else '') for x in items if x['answer'] != '예'] +
-            [f"[출처 없는 인과] {c['문장']} — 공식 원문({', '.join(c['지식'])[:80]})에 이 이유가 없음. 이유 말은 빼고 사실만 남기세요" for c in cz if c['판정'] != V.EN.SUPPORTED] +
+            [f"[조사 회피] {c['문장']} — 이유를 '통계·공시에 없다'로 넘김. 한국은행·금융위 발표, 보도 원문에서 이유를 찾아 쓰거나 문단을 빼세요" for c in cz if c['판정'] == '조사 회피'] +
+            [f"[출처 없는 인과] {c['문장']} — 공식 원문({', '.join(c['지식'])[:80]})에 이 이유가 없음. 이유 말은 빼고 사실만 남기세요" for c in cz if c['판정'] not in (V.EN.SUPPORTED, '조사 회피')] +
             [f'[코드 {k}] {b}' for k, b in code])
     res = {'query': query, 'criteria': crit, 'scores': sc, 'mean': round(sum(valid) / len(valid), 2) if valid else None,
            'items': items, 'causal': cz, 'code': code, 'fail': fail, 'pass': not fail}

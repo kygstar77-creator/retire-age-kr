@@ -1,0 +1,28 @@
+{
+ "made_at": "2026-12-18 15:57",
+ "by": "work/cafecover.py",
+ "out": "img\\00.png",
+ "topic": "주담대 금리",
+ "num": "4.98%",
+ "sub": "14년 7개월 만에 최고",
+ "label": "",
+ "src": "한국은행 2026년 10월 신규취급액",
+ "icon": "landmark",
+ "icon_license": "Lucide (lucide-react, ISC License)",
+ "palette": "yellow",
+ "topic_px": 168,
+ "num_px": 124,
+ "sub_px": 62,
+ "board": [
+  "helio1203",
+  "h6spair1201",
+  "spxyield1128",
+  "gmnew1125",
+  "krndx1129",
+  "hidiv1128",
+  "h6pair1128",
+  "k1split1128",
+  "sq1pair1128",
+  "forenon1128"
+ ]
+}

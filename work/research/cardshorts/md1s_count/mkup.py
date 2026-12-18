@@ -15,7 +15,7 @@ desc = '\n\n'.join([
 up = {'name': 'md1s_count', 'ep': 'MD-1', 'from_long': '0cvGtrfgQbw', 'mp4': 'work/video/out/md1s_count_c1_v2ds.mp4', 'v': 2, 'publishAt': '2026-12-20T19:20:00+09:00',
       'publish_plan': '12/20 19:20 쇼츠(부동산 축) · BD-1 클립 bd1s_flip 예약 풂(본편 비공개) 자리 · 12/19 md1s_levy 다음 MD-1 둘째(질문 다름: 건수 함정·실거래 확인법)',
       'title': TITLE, 'description': desc, 'tags': '목동 재건축,목동5단지,아파트 실거래가,실거래가 보는 법', 'layout': 'c1clip', 'look': 'live',
-      'title_review': {'understand': 'understand.md'}, 'cover': 'work/research/cardshorts/md1s_count/cover_1218.png'}
+      'title_review': {'understand': 'understand.md'}, 'cover': 'work/research/cardshorts/md1s_count/cover_v2.png'}
 f = os.path.join(HERE, 'upload.json')
 if os.path.exists(f):
     old = json.load(open(f, encoding='utf-8')); up.update({k: v for k, v in old.items() if k in ('id', 'uploaded_at', 'status', 'synth_insert_echo', 'synth_update_echo', 'cover_set', 'publishAt')})

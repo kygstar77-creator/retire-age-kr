@@ -60,6 +60,7 @@
 | S3(2차) 2026 가격·배당 넣음(1/2~12/16, 12/9 배당락 반영) | +19.6%·+23.5% | 20% 정도·23% 넘게 | S3 slot1230/pre_calc_out_1217.txt · S1 https://www.schwabassetmanagement.com/products/schd |
 | S3(2차) 종가 최고·끝날 | 2026-11-04 36.21 → 12/16 33.17(-8.4%) | 11월 초 최고, 한 달 반 만에 8% 넘게 아래 | S3 https://finance.yahoo.com/quote/SCHD/history/ · S1 NAV 35.46 |
 | S5 달러 배당 넣음 1년 손해 | 12.7%(3,560일, 12/17 다시 셈) | 여덟에 하나쯤 | S5 slot1230/krw_calc_out_1217.txt · S3 · S2 |
+| S5 달러 가격만 1년 손해 | 21.4%(3,560일, 12/17 다시 셈) | 21.4% (editor 12/18 말에 넣음, 자막과 같은 값) | S5 slot1230/krw_calc_out_1217.txt 3줄 |
 | S5 달러 배당 넣음 3년 손해 | 0.1% | 거의 없음 | S5 krw_calc_out_1208.txt · S3 · S2 |
 | S5 원화 배당 넣음 1년 손해 | 3.9% | 스물다섯에 하나쯤 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
 | S5 원화 배당 넣음 3년 손해 | 0.0%(3,059일 중 0일, 최저 +7.41%) | 한 번도 없음 | S5 slot1230/krw_count_out_1217.txt · krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |

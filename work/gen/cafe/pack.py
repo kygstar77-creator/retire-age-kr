@@ -1677,14 +1677,19 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     r2 = f'- {nn[2]}주면 {na[2]} 누적 배당이 세전 {na[3]}' + (f', 세후로는 {nt[1]}이에요.' if nt else '입니다.')
                     r3 = int(q3s[1].replace(',', '')) / int(d1s[1].replace(',', '')) if d1s and q3s else 0
                     ri = '- 이 누적 배당의 대부분은 ' + nmx + ' 3분기에 한 번 준 배당이에요.' if r3 >= 0.7 else '- 이 누적 배당의 절반 넘게는 ' + nmx + ' 3분기에 한 번 준 배당이에요.' if r3 > 0.5 else ''
+                    # sam54 끝 판정 '실용적인 예시와 해석' 아니오가 이 해석 줄을 인용(sam48도) → 50대 독자가 쓸 비교로: 같은 1,000만 원어치가 작년(사업보고서 해) 배당이면
+                    #   1년에 얼마였는지(rm 계산 줄 '연 N만 원')와, 올해 9월까지 누적이 그 몇 배인지(rm 계산 줄 'N배') — 새 숫자 없이 사실표 값 그대로
+                    x32 = next((re.search(r'누적 배당은 (\d{4})년 배당의 (?:약 )?([\d.]+배)', l) for l in ls if '년 배당의' in l), None)
+                    if a and x32 and a[1] == x32[1] + '년':
+                        ri = f'- {a[1]} 배당 기준이면 1,000만 원어치에 1년 세전 {a[2]}이라, 올해 9월까지 받은 배당이 이미 {a[1]} 한 해의 {x32[2]}예요.'
                     for di0 in mids:   # 옛 해석 줄(고유명사 없는 꼴)은 뺀다
-                        D[di0]['lines'] = [l0 for l0 in D[di0]['lines'] if not (isinstance(l0, str) and re.match(r'- 이 누적 배당의 (?:대부분|절반 넘게)', l0) and l0.strip() != ri)]
+                        D[di0]['lines'] = [l0 for l0 in D[di0]['lines'] if not (isinstance(l0, str) and re.match(r'- 이 누적 배당의 (?:대부분|절반 넘게)|- \d{4}년 배당 기준이면 1,000만 원어치에', l0) and l0.strip() != ri)]
                     body = '\n'.join(flat(l0) for d0 in D for l0 in d0['lines'] if l0)
                     for di0 in mids:
                         L0 = D[di0]['lines']
                         for li0, l0 in enumerate(L0):
                             t0 = l0 if isinstance(l0, str) else ' '.join(x for x in (l0 or []) if x)
-                            if re.match(rf'- {nn[2]}주면 .*누적 배당이 세전 {re.escape(na[3])}', t0.strip()):
+                            if re.match(rf'- {nn[2]}주(?:면| 기준) .*누적 배당[이은] 세전 {re.escape(na[3])}', t0.strip()):   # sam54: 고치기가 '55주 기준 … 누적 배당은'으로 바꿈
                                 if t0.strip() != r2: L0[li0] = r2; log.append('1,000만 원 예시 세후 붙임: ' + r2[:40])
                                 if ri and ri not in body: L0.insert(li0 + 1, ri); log.append('1,000만 원 예시 해석 줄: ' + ri)
                                 break
@@ -2019,6 +2024,17 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             ch = True; log.append('덧붙인 확정·전망 단서 뗌: ' + t[:50]); continue
                         if t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.search(r'추정치|전망치|예상치|확정되지 않|확정(?: 배당액| 금액|액|된 금액)이 아닌|90조', t):   # sam51: '90조~110조원은 확정 배당액이 아닌 주주환원 잔여 재원 추정치예요'
                             parts[si] = ''; ch = True; log.append('덧붙인 확정·전망 단서 문장 뺌: ' + t[:50]); continue
+                        if t and head and re.match(r'10주(?:면| 기준| 보유 시),? 세전 [\d,]+원', t) and '100주' in RC.body_of(pkg):
+                            # 코디네이터 12/18 'readcheck 숫자 밀도 1,000자당 36개(기준 35) — 기준은 그대로, 해석에 필요 없는 숫자를 뺀다':
+                            #   100주·1,000주 예시가 있으면 10주 줄(숫자 5개: 세전·소득세·지방소득세·세후)은 같은 계산의 되풀이 → 뺀다
+                            parts[si] = ''; ch = True; log.append('10주 예시 줄 뺌(숫자 밀도): ' + t[:40]); continue
+                        if t and '현재 공시 전' not in t and re.search(r'달라질 수 있|달라질 수도|달라집니다|변동되면|변동에 따라', t):
+                            # sam54 끝 판정 '한계만 한 문장' 아니오: 고치기가 '…5,347원과 달라질 수 있어요'·'…248,797원이며 실제 배당금 변동에 따라 누적액이 달라질 수 있습니다'를 넣음
+                            #   → 앞에 값이 있으면 값까지만, 문장 전체가 단서면 뺀다(한계는 '현재 공시 전' 고정 줄 하나)
+                            mv = re.match(r'(.+?\d[\d,]*원)(?:이며|이고|이지만|으로|인데),? [^.]*(?:달라질 수|달라집니다|변동)[^.]*\.$', t)
+                            mv2 = re.match(r'(.+?(?:은|는)) (?:[^.\d]*? )?([\d,]+원)(?:과|와) 달라질 수', t)   # '…누적 주당 배당금은 기준일 적용에 따라 5,347원과 달라질 수 있어요' → 값 문장(뒤 '이 누적액은' 줄이 가리킴)
+                            parts[si] = t = (mv[1] + '이에요.') if mv and not re.search(r'달라|변동|기준일 적용', mv[1]) else (f'{mv2[1]} {mv2[2]}이에요.' if mv2 else '')
+                            ch = True; log.append('덧붙인 달라질 수 있음 단서 뗌: ' + (t or '(문장 뺌)')[:50]); continue
                         if t and '잔여 재원' in t and '잔여 재원(' not in t and not t.startswith('이렇게 커진 것은 회사가 주주환원 잔여 재원으로'):   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
                             if t.startswith('주주환원 잔여 재원은'):   # sam53: 낱말 풀이 문장(이전 판)이 남음 — 이유 문장 둘째가 쉬운 말로 같은 뜻을 담아 뺀다
                                 parts[si] = ''; ch = True; log.append('잔여 재원 풀이 문장 뺌: ' + t[:50]); continue
@@ -2227,23 +2243,28 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     # sam51 readcheck 긴문장(94자, 기준 80) → 이유 문장과 낱말 풀이 문장 둘로
                     # sam53: 낱말+풀이도 understand 미달('주주환원 잔여 재원'이 뭔지 모름)·끝 판정 '공시한 이유' 아니오 → 낱말은 빼고 '회사가 … 때문이라고 공시했어요'로
                     #   공시가 밝힌 이유임을 문장에 적고, 둘째 문장은 그 돈이 어디서 나왔는지(N년간 FCF P% 중 그동안 쓰고 남은 돈)를 쉬운 말로
-                    why = (f"이렇게 커진 것은 회사가 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이라고 공시했어요. "
-                           f"이 돈은 {rz[1]}년간 잉여현금흐름의 {rz[2]}%를 주주에게 돌려주기로 한 몫 가운데 " + (f"{ry[1]}~{ry[2]}년에 " if ry else '그동안 ') + "쓰고 남은 돈이에요.")
+                    # sam54: '…때문이라고 공시했어요'는 인과 SAFE가 Not Supported(공시는 결의·재원을 말할 뿐 '때문'이라 하지 않음) → 이유 문장은 '결의했기 때문이에요' 그대로,
+                    #   둘째 문장이 회사가 공시에서 밝힌 사실(재원이 무엇인지)을 '회사는 공시에서 … 밝혔어요'로
+                    why = (f"이렇게 커진 것은 회사가 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요. "
+                           f"회사는 공시에서 이 돈이 {rz[1]}년간 잉여현금흐름의 {rz[2]}%를 주주에게 돌려주기로 한 몫 가운데 " + (f"{ry[1]}~{ry[2]}년에 " if ry else '그동안 ') + "쓰고 남은 돈이라고 밝혔어요.")
+                # sam54: 말투 번갈아가 끝말(…돈이에요→…돈입니다)을 바꾸면 'why not in 본문'이 참이 돼 둘째 문장이 또 들어감(claim_repeat) → 문장 앞머리로 있는지 본다
+                wk = [x[:20] for x in re.split(r'(?<=[.])\s+', why) if x]
+                has_why = lambda b: all(k in b for k in wk)
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):
                         for si, x in enumerate(l):
                             if x and re.search(r'\d[\d.]*\s*배(예요|입니다|로|이에요|가)', x) and at is None: at = (li, si)
-                if at and why not in RC.body_of(pkg):
+                if at and not has_why(RC.body_of(pkg)):
                     L = ld['lines'][at[0]]
                     for si in range(len(L)):
                         if L[si] and si != at[1] and (('결의' in L[si] and V._nums(L[si]) <= V._nums(why) | V._nums(why2) | V._nums(L[at[1]]) | {'90', '110'})
-                                                      or L[si].startswith('이렇게 커진 것은 회사가') or (L[si].startswith('회사는') and '이사회에서 결의' in L[si])):   # 12/18 옛 꼴 이유·결의 문장도 갈음
+                                                      or L[si].startswith(('이렇게 커진 것은 회사가', '이 돈은 ', '회사는 공시에서 이 돈이', '주주환원 잔여 재원은')) or (L[si].startswith('회사는') and '이사회에서 결의' in L[si])):   # 12/18 옛 꼴 이유·결의 문장도 갈음
                             log.append('첫머리 결의 문장 갈음: ' + L[si][:40]); L[si] = None
                     L.insert(at[1] + 1, why)
                     if why2: L.insert(at[1] + 2, why2)
                     _save(pkg, D); log.append('가장 큰 변화의 이유(공식 결의 문장): ' + why[:50])
-                if why in RC.body_of(pkg):   # 12/18 sam29: 고치기가 첫머리 목록에 같은 까닭('- 배당이 크게 늘어난 것은 회사가 … 때문이에요.')을 또 써 claim_repeat → 이유 문장은 하나만
+                if has_why(RC.body_of(pkg)):   # 12/18 sam29: 고치기가 첫머리 목록에 같은 까닭('- 배당이 크게 늘어난 것은 회사가 … 때문이에요.')을 또 써 claim_repeat → 이유 문장은 하나만
                     D = _doc(pkg); ld = next((d for d in D if d['lead']), None)
                     for li, l in enumerate(ld['lines'] if ld else []):
                         if isinstance(l, str) and l.startswith('- ') and '것은 회사가' in l and '때문' in l and '특별 배당금 성격' not in l:   # 12/18: 다른 해(특별 배당) 사유 줄은 남긴다
@@ -2251,7 +2272,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     _save(pkg, D)
                 # 2차 시험: ㉓의 '…규모라고 밝혔고, 1주 금액 중 정규 몫은 배당결정 공시에 따로 나오지 않아요'가 '자료·용어 설명 금지' 질문에 걸림 —
                 #   첫머리 결의 문장이 정규 분기배당 포함 총액을 말하므로 그 줄은 뺀다
-                if why in RC.body_of(pkg):
+                if has_why(RC.body_of(pkg)):
                     D = _doc(pkg)
                     for d1 in D:
                         if d1['lead'] or d1['summ']: continue

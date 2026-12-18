@@ -38,7 +38,8 @@ export const Annot: React.FC<AnnotProps> = ({x, y, text, dx = 60, dy = -110, dot
 export type LineSeries = {name: string; end?: string; pts: [number, number][]; tone?: Tone; width?: number; dy?: number};
 export type LineProps = {
   x: {min: number; max: number; ticks: {t: number; label: string}[]};   // t: 날짜를 숫자로(예: 시작일부터 날 수)
-  y: {max: number; step: number; unit?: string; ref?: {v: number; label: string}};  // y는 0부터
+  y: {max: number; step: number; unit?: string; ref?: {v: number; label: string};
+      min?: number; note?: string};  // y는 0부터가 기본. min≠0이면 note(예: '세로축은 2,000부터')를 반드시 단다(gfxgate)
   series: LineSeries[];          // 뒤에 둘수록 위에 그려진다 → 강조 선을 맨 뒤에
   shade?: {from: number; to: number; label?: string};
   annots?: (Omit<AnnotProps, 'x' | 'y'> & {t: number; v: number})[];
@@ -49,8 +50,9 @@ export const Line: React.FC<LineProps> = ({x, y, series, shade, annots = [], dra
   const H = orient === 'h';
   const x0 = plot.x0 + 80, x1 = H ? plot.x1 - 280 : plot.x1 - 150, y0 = plot.y0, y1 = plot.y1;
   const X = (t: number) => x0 + (t - x.min) / (x.max - x.min) * (x1 - x0);
-  const Y = (v: number) => y1 - Math.min(v, y.max) / y.max * (y1 - y0);
-  const grid: number[] = []; for (let g = 0; g <= y.max + 1e-9; g += y.step) grid.push(+g.toFixed(6));
+  const ymin = y.min ?? 0;
+  const Y = (v: number) => y1 - (Math.min(Math.max(v, ymin), y.max) - ymin) / (y.max - ymin) * (y1 - y0);
+  const grid: number[] = []; for (let g = ymin; g <= y.max + 1e-9; g += y.step) grid.push(+g.toFixed(6));
   const ref = y.ref;
   return (
     <g>
@@ -66,6 +68,7 @@ export const Line: React.FC<LineProps> = ({x, y, series, shade, annots = [], dra
         <line x1={x0} y1={Y(ref.v)} x2={x1} y2={Y(ref.v)} stroke={C.tx2} strokeWidth={2} strokeDasharray="9 7" />
         <Tx x={x0 - 16} y={Y(ref.v)} s={ref.label} size={T.axis[0]} w={700} fill={C.ink} a="rm" />
       </g>}
+      {ymin !== 0 && y.note && <Tx x={x1} y={y0 - 30} s={y.note} size={22} w={500} fill={C.tx3} a="rs" />}
       {x.ticks.map((k) => <Tx key={k.t} x={X(k.t)} y={y1 + 18} s={k.label} size={T.axis[0]} w={T.axis[1]} fill={C.tx2} a="ma" />)}
       {series.map((s, i) => {
         const hl = s.tone === 'acc', p = prog(f, start + 4 + (hl ? 10 : 0), draw);

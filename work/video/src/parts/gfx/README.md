@@ -10,7 +10,7 @@
 ```tsx
 import {GfxScene} from './parts/gfx';
 const GfxK: React.FC<{s: CScene}> = ({s}) => <AbsoluteFill><GfxScene {...s.data} /><CapLift s={s} /></AbsoluteFill>;
-const KIND = {..., gfx: GfxK};   // 옛 big·pair·rows·bars·lb·table 칸은 관문이 막는다
+const KIND = {..., gfx: GfxK};   // 옛 big·pair·rows·bars·lb·table·ask·list5 칸은 관문이 막는다
 ```
 
 `Frame`은 `useCurrentFrame()`을 씁니다. 그래서 장면 `<Sequence>` 안에서 0부터 셉니다. 등장을 늦추려면 `start`(프레임 수)를 줍니다.
@@ -19,21 +19,25 @@ const KIND = {..., gfx: GfxK};   // 옛 big·pair·rows·bars·lb·table 칸은 
 
 ```ts
 GfxSceneProps = {
-  orient?: 'h' | 'v',            // h 1920×1080(기본), v 1080×1920(쇼츠)
+  orient?: 'h' | 'v',            // h 1920×1080(기본). v(쇼츠)는 안전 영역 맞춤 전이라 관문이 막는다
   title: string | string[],      // 결론 문장. 배열이면 줄을 직접 나눔(세로는 배열 권장)
   sub?: string | string[],       // 정의·단위·기간(쉼표로 잇고, 가운뎃점 사슬 금지)
-  source: string,                // '출처: '는 부품이 붙인다
+  source?: string,               // '출처: '는 부품이 붙인다. ask만 비워도 됨
   brand?: string,                // 기본 '파이어맵'
   start?: number,
-  chart: 'barh' | 'barv' | 'line',
+  chart: 'barh' | 'barv' | 'line' | 'list' | 'none' | 'ask',
   barh?: {rows: BarRow[], max, step, unit?, note?, grow?},   // 이름이 길 때
   barv?: {cols: BarRow[], max, step, unit?, note?, grow?},   // 시점 비교
   line?: LineProps,
+  list?: {rows: ListRow[], head?: string[], nameW?: number, note?: string},
+  none?: {value?: string, label?: string, hl?: boolean},   // 제목·부제만. value = 48/800 이름표 하나(선택)
+  ask?: {hint?: string},                                   // 질문은 title에. hint = 질문 밑 한 줄(부제 자리, 선택)
 }
+ListRow = {name, value: string | string[], sub?, hl?}  // value가 배열이면 칸 대조(head에 칸 이름). 5줄 넘으면 값 34/800
 BarRow = {name, sub?, v, label?, hl?, tone?}   // v ≥ 0, v ≤ max. label이 없으면 v+unit. hl=주황
 LineProps = {
   x: {min, max, ticks: [{t, label}]},          // t는 숫자(예: 시작일부터 날 수)
-  y: {max, step, unit?, ref?: {v, label}},     // y는 0부터. ref = 점선 기준선(예: 원금 1)
+  y: {max, step, unit?, ref?: {v, label}, min?, note?},  // y는 0부터. min≠0이면 note 필수(관문). ref = 점선 기준선
   series: [{name, end?, pts: [[t, v]], tone?: 'acc'|'g1'|'g2', width?, dy?}],  // 강조 선은 맨 뒤에
   shade?: {from, to, label?},                  // 계산값 구간 등
   annots?: [{t, v, text, dx?, dy?, dot?, hand?: 'circle'|'underline', r?, at?}],
@@ -43,10 +47,33 @@ LineProps = {
 
 부품을 따로 조립할 때는 `<Frame ...><BarH .../><Annot x y text /></Frame>`처럼 씁니다. 이때 `Annot`은 화면 px 좌표를 받습니다.
 
+## 꼴 고르기
+
+| 하려는 말 | chart |
+|---|---|
+| 크기 비교, 이름이 김 | barh |
+| 시점 비교 | barv |
+| 흐름 | line |
+| 숫자 몇 개 나열, 두 칸 대조(지번·연도) | list |
+| 사실 한 문장(+값 하나) | none |
+| 질문 | ask |
+
+큰 숫자 카드(big)는 쓰지 않습니다. 숫자 하나를 보여 줄 때는 none의 48/800 이름표를 쓰고, 제목 문장 안에 숫자를 넣습니다.
+글자 크기는 props로 바꿀 수 없습니다. 관문이 `size`·`fontSize` 키를 막습니다.
+
+## 줄 수와 넘침
+
+- 글자 크기는 줄이지 않습니다. 줄이 많으면 간격만 그래프 칸(가로 화면 y 330~900, 제목·부제가 길면 더 아래에서 시작) 안으로 줄입니다(tokens.ts `fitBarH`·`fitList`).
+- barh: 간격 190에서 84까지 줄어듭니다. note가 있으면 4줄까지, 없으면 5줄까지 들어갑니다. 막대 굵기는 간격의 절반이고 최대 96입니다.
+- list: 간격 128(6줄 이상이면 96)에서 60까지 줄어듭니다. sub가 있으면 84까지만 줄어듭니다. 간격이 80보다 좁으면 값 글자가 48에서 34로 바뀝니다. 머리글·note가 있으면 8줄까지 들어갑니다.
+- 그래도 넘치면 관문이 렌더 전에 막습니다. 이때는 장면을 둘로 나눕니다.
+- 막대의 시작값 키(min·base·domain…)는 barh·barv 안에서만 막습니다. 선 그래프의 x.min은 필수값입니다.
+
 ## 움직임
 
 - 막대는 0에서 자랍니다(`grow` 프레임, 기본 20). 줄마다 6프레임씩 늦게 시작합니다. 값 글자는 막대가 다 자란 뒤 나옵니다.
 - 선은 왼쪽에서 그려집니다(`draw` 프레임, 기본 40). 강조 선은 10프레임 늦게 시작합니다. 끝 이름표는 선이 끝날 때 나옵니다.
+- list는 줄마다 6프레임 늦게 나타납니다(투명도만 바뀝니다).
 - 주석은 지시선이나 손으로 그은 표시(`hand`)가 그어진 뒤 글이 나옵니다. 아래에서 밀려 올라오는 등장은 쓰지 않습니다.
 
 ## 견본과 확인

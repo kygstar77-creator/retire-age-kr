@@ -2,7 +2,7 @@
 lfrender.py gates()가 부른다. 따로:  py -3.12 work/gfxgate.py <ep폴더>
 
 막는 것(지도·사진·손품·투어·질문·브롤 장면은 대상 아님):
- 1. 그래프 장면이 gfx 부품을 안 씀 — 옛 그래프 kind(big·pair·rows·bars·lb·table·deals·chart·line)가 props에 있거나,
+ 1. 그래프 장면이 gfx 부품을 안 씀 — 옛 칸 kind(big·pair·rows·bars·lb·table·deals·ask·list5 등)가 props에 있거나,
     컴포지션 KIND에 gfx가 ./parts/gfx 부품으로 이어져 있지 않음.            (tokens.md 머리말: 공용 부품만 조립)
  2. 큰 둥근 모서리(>8px)·알약 막대·회색 트랙·카드 그림자 — gfx 장면을 그리는 코드(parts/gfx/*, 편 tsx의 gfx 칸)와 gfx props에서. (tokens.md 1·4절)
  3. 막대가 0에서 시작하지 않음 — min·base·from·domain 같은 시작값, 음수, max보다 큰 값.  (tokens.md 4절 bar.zero, FT Visual Vocabulary)
@@ -20,10 +20,33 @@ VID = os.path.join(HERE, 'video')
 GFX = os.path.join(VID, 'src', 'parts', 'gfx')
 ENFORCE = {'BD-1', 'LEV-1'}
 ENFORCE_FROM = datetime.datetime(2026, 12, 18, 22, 0)
-OLD_CHART_KINDS = {'big', 'pair', 'rows', 'bars', 'lb', 'table', 'deals', 'chart', 'line', 'barh', 'barv', 'col', 'cols'}
+OLD_CHART_KINDS = {'big', 'pair', 'rows', 'bars', 'lb', 'table', 'deals', 'chart', 'line', 'barh', 'barv', 'col', 'cols', 'ask', 'list5'}
+CHARTS = ('barh', 'barv', 'line', 'list', 'none', 'ask')
 RADIUS_MAX = 8
 CHIP = re.compile(r'^\s*\d+(-\d+)?\s*장\s*[·.:|-]?')
-BAD_KEYS = {'radius', 'rounded', 'borderRadius', 'track', 'shadow', 'boxShadow', 'pill', 'min', 'base', 'from0', 'domain', 'start0'}
+BAD_KEYS = {'radius', 'rounded', 'borderRadius', 'track', 'shadow', 'boxShadow', 'pill'}   # 어디에 있든 막음
+BAR_START_KEYS = {'min', 'base', 'from0', 'domain', 'start0', 'yMin', 'xMin'}              # barh·barv 안에서만 막음(선의 x.min은 필수값)
+
+# 부품 tokens.ts layout·plotTop·fitBarH·fitList와 같은 식(고치면 둘 다)
+LAYOUT = {'h': dict(y0=330, y1=900, titleY=196, titleLH=72, subGap=56, subLH=40),
+          'v': dict(y0=0, y1=1380, titleY=330, titleLH=74, subGap=58, subLH=40)}
+def _n(x): return 0 if x in (None, '') else (len(x) if isinstance(x, list) else 1)
+def plot_y(d):
+    o = 'v' if d.get('orient') == 'v' else 'h'; L = LAYOUT[o]
+    sub = d.get('sub') if d.get('chart') != 'ask' else (d.get('sub') or (d.get('ask') or {}).get('hint'))
+    tl, sl = max(1, _n(d.get('title'))), max(1, _n(sub))
+    return o, max(L['y0'], L['titleY'] + (tl - 1) * L['titleLH'] + L['subGap'] + (sl - 1) * L['subLH'] + 78), L['y1']
+def fit_barh(n, note, o, y0, y1):
+    top, base, minp, nh = y0 + 30, (190 if o == 'h' else 230), (84 if o == 'h' else 130), (92 if note else 0)
+    need = lambda p: top + 25 + p * (n - 0.5) + min(96, p / 2) / 2 + min(82, p * 0.43) + nh
+    p = base
+    while p > minp and need(p) > y1: p -= 1
+    return p, need(p) > y1
+def fit_list(n, head, note, sub, o, y0, y1):
+    top = y0 + (70 if head else 20); avail = y1 - top - (80 if note else 0)
+    base = (128 if n <= 5 else 96) if o == 'h' else (176 if n <= 5 else 140); minp = (84 if sub else 60) if o == 'h' else 120
+    p = max(minp, min(base, avail // max(1, n)))
+    return p, p * n > avail
 
 
 def _name(ep): return os.path.basename(os.path.normpath(ep))
@@ -105,14 +128,23 @@ def scene_check(i, s):
     if kind != 'gfx': return []
     for p, k in _keys(d):
         if k in BAD_KEYS: probs.append(f'{tag}: 쓰면 안 되는 설정 {p}')
+    for ck in ('barh', 'barv'):
+        for p, k in _keys(d.get(ck) or {}, '.' + ck):
+            if k in BAR_START_KEYS: probs.append(f'{tag}: 막대는 0에서 시작 — 시작값 설정 {p} 금지')
+    ch = d.get('chart')
+    if d.get('orient') == 'v':
+        probs.append(f'{tag}: 세로판(orient v)은 아직 쓰지 않음 — 쇼츠 글자 안전 영역(x 48~888, y 288~1248, 자막 y 1126~1210, 1248 아래는 유튜브 제목 자리)에 맞추기 전')
     t = _title_text(d.get('title')).strip()
-    if not t: probs.append(f'{tag}: 제목(결론 문장) 없음')
+    if ch == 'ask':
+        if not t: probs.append(f'{tag}: 질문 장면인데 제목(질문)이 없음')
+        elif CHIP.match(t): probs.append(f"{tag}: 질문 앞 'N장 ·' 꼬리표를 빼고 질문만")
+        elif len(t.replace(' ', '')) < 6: probs.append(f'{tag}: 질문이 너무 짧음 — "{t}"')
+    elif not t: probs.append(f'{tag}: 제목(결론 문장) 없음')
     elif CHIP.match(t) and len(CHIP.sub('', t).strip()) < 8: probs.append(f"{tag}: 제목이 'N장 ·' 꼬리표뿐 — 결론 문장으로")
     elif CHIP.match(t): probs.append(f"{tag}: 제목 앞 'N장 ·' 꼬리표를 빼고 결론 문장만")
     elif len(t.replace(' ', '')) < 8: probs.append(f'{tag}: 제목이 너무 짧음(결론 문장 8자 이상) — "{t}"')
     elif d.get('chapter') and t == str(d['chapter']).strip(): probs.append(f'{tag}: 제목이 장 이름과 같음 — 결론 문장으로')
-    if not d.get('source'): probs.append(f'{tag}: 출처 없음')
-    ch = d.get('chart')
+    if not d.get('source') and ch != 'ask': probs.append(f'{tag}: 출처 없음')
     if ch in ('barh', 'barv'):
         b = d.get(ch) or {}; rows = b.get('rows' if ch == 'barh' else 'cols') or []
         mx = b.get('max')
@@ -123,14 +155,38 @@ def scene_check(i, s):
             if v < 0: probs.append(f'{tag}: 음수 막대 {r.get("name")}={v} — 0 기준 막대로 못 그림')
             if isinstance(mx, (int, float)) and v > mx: probs.append(f'{tag}: {r.get("name")}={v}가 max {mx}를 넘어 잘림')
         if sum(1 for r in rows if r.get('hl') or r.get('tone') == 'acc') > 1: probs.append(f'{tag}: 주황 강조가 둘 이상(화면당 하나)')
+        if ch == 'barh' and rows:
+            o, y0, y1 = plot_y(d); pch, over = fit_barh(len(rows), bool(b.get('note')), o, y0, y1)
+            if over: probs.append(f'{tag}: 가로 막대 {len(rows)}줄이 그래프 칸(y {y0}~{y1})을 넘침 — 간격 하한 {pch}px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것')
     elif ch == 'line':
         ln = d.get('line') or {}; ymax = (ln.get('y') or {}).get('max')
         for s2 in ln.get('series') or []:
             top = max((p[1] for p in s2.get('pts') or []), default=0)
             if isinstance(ymax, (int, float)) and top > ymax: probs.append(f'{tag}: 선 {s2.get("name")} 최고 {top:.2f}가 y.max {ymax}를 넘어 잘림')
         if sum(1 for s2 in ln.get('series') or [] if s2.get('tone') == 'acc') > 1: probs.append(f'{tag}: 주황 강조 선이 둘 이상')
+        ymin = (ln.get('y') or {}).get('min', 0) or 0
+        if ymin != 0 and not (ln.get('y') or {}).get('note'): probs.append(f'{tag}: 선 그래프 세로축이 {ymin}부터 — y.note로 0이 아님을 밝힐 것')
+    elif ch == 'list':
+        rows = (d.get('list') or {}).get('rows') or []
+        if not rows: probs.append(f'{tag}: list 행 없음')
+        for r in rows:
+            v = r.get('value')
+            if not r.get('name') or v in (None, '', []): probs.append(f'{tag}: list 행에 name·value가 비었음 {r}')
+            elif not all(isinstance(x, str) for x in (v if isinstance(v, list) else [v])): probs.append(f'{tag}: list value는 글자(문자열)로 — {r.get("name")}')
+        if sum(1 for r in rows if r.get('hl')) > 1: probs.append(f'{tag}: 주황 강조가 둘 이상(화면당 하나)')
+        if rows:
+            lst = d.get('list') or {}; o, y0, y1 = plot_y(d)
+            pch, over = fit_list(len(rows), bool(lst.get('head')), bool(lst.get('note')), any(r.get('sub') for r in rows), o, y0, y1)
+            if over: probs.append(f'{tag}: list {len(rows)}줄이 그래프 칸(y {y0}~{y1})을 넘침 — 간격 하한 {pch}px. 장면을 나눌 것')
+    elif ch == 'none':
+        v = (d.get('none') or {}).get('value')
+        if v is not None and not isinstance(v, str): probs.append(f'{tag}: none 값 이름표는 글자 하나')
+    elif ch == 'ask':
+        pass
     else:
-        probs.append(f'{tag}: chart는 barh·barv·line 중 하나')
+        probs.append(f'{tag}: chart는 {"·".join(CHARTS)} 중 하나')
+    for p2, k in _keys(d):
+        if k in ('size', 'fontSize') : probs.append(f'{tag}: 글자 크기를 props로 바꾸지 않음(토큰 고정, 200px 큰 숫자 금지) {p2}')
     return probs
 
 

@@ -53,3 +53,17 @@ BV = dict(B, orient='v', title=['2000년 고점에 산 TQQQ,', '원금의 29%가
 for name, obj in (('gfx_a', A), ('gfx_a_v', AV), ('gfx_b', B), ('gfx_b_v', BV)):
     json.dump(obj, open(os.path.join(HERE, name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print('저장', name)
+
+# list·none·ask 견본(같은 BD-1 검증값만 씀)
+LST = {'title': '선도지구 단지 오른 폭은 나머지의 세 배였다', 'sub': '단지 수와 ㎡당 실거래 가운데 값이 오른 폭, 2023.12~2024.11 → 2024.12~2025.11',
+       'source': A['source'], 'chart': 'list',
+       'list': {'head': ['단지 수', '오른 폭'], 'nameW': 620,
+                'rows': [{'name': '선도지구 단지', 'value': ['12곳', '24.7%'], 'hl': True}, {'name': '선정되지 않은 단지', 'value': ['120곳', '8.4%']}]}}
+NON = {'title': '선도지구는 2024년 11월에 정해졌다', 'sub': '1기 신도시 재건축 선도지구 선정 발표', 'source': '국토교통부 2024-11-27',
+       'chart': 'none', 'none': {'value': '2024.11.27', 'label': '국토교통부 발표'}}
+ASK = {'title': '선정되지 않은 단지는 왜 8.4%에 그쳤을까', 'chart': 'ask', 'ask': {'hint': '같은 기간, 같은 신도시 안의 단지들'}}
+for name, obj in (('gfx_list', LST), ('gfx_none', NON), ('gfx_ask', ASK),
+                  ('gfx_list_v', dict(LST, orient='v', title=['선도지구 단지 오른 폭은', '나머지의 세 배였다'], sub=['단지 수와 ㎡당 실거래 가운데 값', '2023.12~2024.11 → 2024.12~2025.11'])),
+                  ('gfx_ask_v', dict(ASK, orient='v', title=['선정되지 않은 단지는', '왜 8.4%에 그쳤을까']))):
+    json.dump(obj, open(os.path.join(HERE, name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    print('저장', name)

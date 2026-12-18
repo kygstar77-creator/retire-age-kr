@@ -1,7 +1,7 @@
 // 막대 두 가지. 모서리 각짐(0), 늘 0에서 시작(min을 받지 않는다), 격자는 한 방향만, 범례 없음(막대에 이름).
 // 움직임: 막대가 0에서 자란다(줄마다 6프레임 늦게), 값 글자는 막대가 다 자란 뒤 나타난다.
 import React from 'react';
-import {C, T, Tone, prog, tone} from './tokens';
+import {C, T, Tone, fitBarH, prog, tone} from './tokens';
 import {Tx, useGfx} from './Frame';
 
 export type BarRow = {name: string; sub?: string; v: number; label?: string; hl?: boolean; tone?: Tone};
@@ -19,8 +19,9 @@ export const BarH: React.FC<BarHProps> = ({rows, max, step, unit = '', note, gro
   const {lo, plot, orient, f, start} = useGfx();
   const H = orient === 'h';
   const x0 = H ? plot.x0 + 520 : plot.x0, x1 = H ? plot.x1 - 160 : plot.x1 - 170;
-  const top = plot.y0 + 30, bh = 96, pitch = H ? 190 : 230, first = top + (H ? 120 : 140);
-  const bottom = first + (rows.length - 1) * pitch + bh / 2 + 82;
+  const {top, pitch, bh, gap} = fitBarH(rows.length, !!note, orient, plot.y0, plot.y1);   // 줄이 많으면 간격만 줄인다
+  const first = top + 25 + pitch / 2;
+  const bottom = first + (rows.length - 1) * pitch + bh / 2 + gap;
   const X = (v: number) => x0 + v / max * (x1 - x0);
   const tk = ticks(max, step);
   return (

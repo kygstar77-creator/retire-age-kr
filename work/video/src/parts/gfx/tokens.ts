@@ -47,3 +47,18 @@ export const useGfxFont = () => {
       .then((x) => { document.fonts.add(x); continueRender(h); }).catch((e) => { console.error(e); continueRender(h); });
   }, [h]);
 };
+
+// 줄 수에 맞춘 간격(BarH·List). 글자 크기는 줄이지 않고 간격만 줄인다 — 하한 아래면 넘침(gfxgate가 렌더 전에 막는다).
+// 같은 식을 work/gfxgate.py fit_barh·fit_list가 그대로 쓴다. 고치면 둘 다 고칠 것.
+export const fitBarH = (n: number, note: boolean, orient: Orient, y0: number, y1: number) => {
+  const top = y0 + 30, base = orient === 'h' ? 190 : 230, minP = orient === 'h' ? 84 : 130, noteH = note ? 92 : 0;
+  const need = (p: number) => top + 25 + p * (n - 0.5) + Math.min(96, p / 2) / 2 + Math.min(82, p * 0.43) + noteH;
+  let p = base; while (p > minP && need(p) > y1) p -= 1;
+  return {top, pitch: p, bh: Math.min(96, Math.round(p / 2)), gap: Math.min(82, p * 0.43), over: need(p) > y1};
+};
+export const fitList = (n: number, head: boolean, note: boolean, sub: boolean, orient: Orient, y0: number, y1: number) => {
+  const top = y0 + (head ? 70 : 20), avail = y1 - top - (note ? 80 : 0);
+  const base = orient === 'h' ? (n <= 5 ? 128 : 96) : (n <= 5 ? 176 : 140), minP = orient === 'h' ? (sub ? 84 : 60) : 120;
+  const p = Math.max(minP, Math.min(base, Math.floor(avail / Math.max(1, n))));
+  return {top, pitch: p, big: orient === 'h' ? p >= 80 : p >= 150, over: p * n > avail};
+};

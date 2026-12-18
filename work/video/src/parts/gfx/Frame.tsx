@@ -24,7 +24,7 @@ export type FrameProps = {
   orient?: Orient;
   title: string | string[];   // 결론 문장. 'N장 · …' 꼬리표만 두면 gfxgate가 막는다
   sub?: string | string[];    // 정의·단위·기간
-  source: string;             // '출처: '는 부품이 붙인다
+  source?: string;            // '출처: '는 부품이 붙인다. 질문(ask) 장면만 비워도 된다(gfxgate)
   brand?: string;             // 오른쪽 아래 이름(기본 '파이어맵')
   start?: number;             // 이 장면 안에서 그래프 움직임이 시작하는 프레임(기본 0)
   children?: React.ReactNode;
@@ -39,7 +39,7 @@ export const Frame: React.FC<FrameProps> = ({orient = 'h', title, sub, source, b
   const plot = {...lo.plot, y0: top};
   const subY = lo.titleY + (tl.length - 1) * lo.titleLH + lo.subGap;
   const op = prog(f, start, 8);
-  const src = '출처: ' + source;
+  const src = source ? '출처: ' + source : '';
   return (
     <AbsoluteFill style={{background: C.bg}}>
       <svg width={lo.W} height={lo.H} viewBox={`0 0 ${lo.W} ${lo.H}`} style={{position: 'absolute', inset: 0}}>
@@ -49,12 +49,12 @@ export const Frame: React.FC<FrameProps> = ({orient = 'h', title, sub, source, b
         <Ctx.Provider value={{lo, plot, orient, f, start}}>{children}</Ctx.Provider>
         <g opacity={op}>
           {orient === 'h'
-            ? <><Tx x={lo.L} y={lo.srcY} s={src} size={T.source[0]} w={T.source[1]} fill={C.tx3} />
+            ? <>{src && <Tx x={lo.L} y={lo.srcY} s={src} size={T.source[0]} w={T.source[1]} fill={C.tx3} />}
                 <Tx x={lo.R} y={lo.srcY} s={brand} size={T.source[0]} w={700} fill={C.tx2} a="rs" /></>
             : <><Tx x={lo.L} y={lo.srcY} s={brand} size={T.source[0]} w={700} fill={C.tx2} />
-                <foreignObject x={lo.L} y={lo.srcY + 14} width={lo.R - lo.L} height={120}>
+                {src && <foreignObject x={lo.L} y={lo.srcY + 14} width={lo.R - lo.L} height={120}>
                   <div style={{fontFamily: FONT, fontSize: T.source[0], fontWeight: T.source[1], color: C.tx3, lineHeight: 1.45}}>{src}</div>
-                </foreignObject></>}
+                </foreignObject>}</>}
         </g>
       </svg>
     </AbsoluteFill>

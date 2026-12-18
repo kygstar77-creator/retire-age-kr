@@ -1,0 +1,1 @@
+{"by": "firemap-editor", "at": "2026-12-17 17:07", "sha": "7f1d2816151e1e2da95d67ea5e887c32a804e2b72e7426c15009acafa292c4de", "aitell": 4.4, "script_check": "aitell script 72.2/1,000·2개↑ 17% 통과(종료 0)", "note": "끝 줄 요일 재서명(youtube-loop 12:50 칸 재배치): 서명본 82426c35 대비 바뀐 곳은 2b00f4b 끝 줄 목요일→토요일 한 낱말뿐(git diff 대조) · 12/24(목) 공개 뒤 다음 칸 12/26(토) JS-1 부동산과 맞음 · 말·숫자 0 변경"}

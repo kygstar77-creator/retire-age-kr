@@ -49,7 +49,7 @@
 | S2 TQQQ 2010-02-11~2026-11-27 배수(2차, 2016-12 뒤는 S8와 맞음) | 238.1 | 238배쯤 | S2 S8 Yahoo yh_TQQQ_1208.json · https://finance.yahoo.com/quote/TQQQ/history/ |
 | S2 QLD 같은 기간 배수(2차, 2016-12 뒤는 S8와 맞음) | 87.4 | 87배쯤 | S2 S8 · https://finance.yahoo.com/quote/QLD/history/ |
 | S2 QQQ 수정 종가(배당 다시 넣음) 2010-02-11~2026-11-27 배수(2차, 12/9 심사 뒤 다시 셈 — 37.82→650.99) · TQQQ÷QQQ | 17.2 · 13.8 | 17배쯤 · 열네 배쯤 | S2 Yahoo yh_QQQ_1208.json · https://finance.yahoo.com/quote/QQQ/history/ |
-| S2 2021-11-19 시작 실제 수정 종가(2차, 12/9 심사 2차 뒤 real2021.py) — 최저 QQQ 64.9%·QLD 36.3%·TQQQ 18.3% · 지금 QQQ 1.66·QLD 1.57·TQQQ 1.16 · 본전 QQQ 2023-12-13·TQQQ 2024-12-04 (다시 만든 3배 1.58과 다름 → 대본은 실제 값) | 64.9 · 36.3 · 18.3 · 1.66 · 1.57 · 1.16 | 셋에 둘·다섯에 하나도 안·1.7배쯤·1.2배쯤·2년 넘게·3년 | S2 Yahoo yh_QQQ/QLD/TQQQ_1208.json · loop/slot1216/real2021_out_1209.txt · https://finance.yahoo.com/quote/TQQQ/history/ |
+| S2 2021-11-19 시작 실제 수정 종가(2차, 12/9 심사 2차 뒤 real2021.py) — 최저 QQQ 64.9%·QLD 36.3%·TQQQ 18.3% · 지금 QQQ 1.66·QLD 1.57·TQQQ 1.16 · 본전 QQQ 2023-12-13·TQQQ 2024-12-04 (다시 만든 3배 1.58과 다름 → 대본은 실제 값) | 64.9 · 36.3 · 18.3 · 1.66 · 1.57 · 1.16 | 셋에 둘·다섯에 하나도 안·1.7배쯤·1.2배쯤·2년 넘게·3년 | S2 Yahoo yh_QQQ/QLD/TQQQ_1208.json · loop/slot1216/real2021_out_1209.txt · https://finance.yahoo.com/quote/TQQQ/history/ · 둘째 출처(12/19 real2021_xcheck_out_1219.txt): S8 Nasdaq 종가와 같은 Yahoo 종가로 TQQQ 최저 18.2%·지금 1.10·본전 2024-12-11, QLD 36.2%·1.55 (수정 종가와 차이는 분배금) https://www.nasdaq.com/market-activity/etf/tqqq/historical https://www.nasdaq.com/market-activity/etf/qld/historical · QQQ는 S9 지수로 최저 64.4%·지금 1.61·본전 2023-12-15(차이는 배당·보수) https://fred.stlouisfed.org/series/NASDAQ100 |
 | S2 2010-02-11 뒤 시작일 실제 수정 종가(3차, 12/9 심사 3차 뒤 real_hold.py) — 3배<1배 1년 24.1%·3년 15.6%·5년 3.4%·10년 0.0% · 2배<1배 19.5%·8.3%·0.3%·0.0% · 10년 표본 1,711 (다시 만든 값 23.0·11.8·2.1·0.0과 같은 방향) | 24.1 · 15.6 · 3.4 · 0.0 | 열 번에 두세 번 · 1,711 | S2 Yahoo yh_QQQ/QLD/TQQQ_1208.json · loop/slot1216/real_hold_out_1209.txt |
 | S3(S1 2차로 셈) 1985~ 10년 3배<1배 | 37.4% (S9로 39.6%) | 열에 네 번쯤 | S3 hold_win_out_1208.txt (S1 계산) · S9 https://fred.stlouisfed.org/series/NASDAQ100 fred_xcheck_out_1208.txt |
 | S3(S1 2차로 셈) 1985~ 20년 3배<1배 | 73.6% (S9로 73.8%) | 넷에 셋쯤 | S3 · S9 https://fred.stlouisfed.org/series/NASDAQ100 |
@@ -118,3 +118,15 @@
   - 단일종목 레버리지·인버스 ETP 심화 사전교육: 기존 1시간에 1시간 추가, 해외상장 단일종목 레버리지·인버스 ETF·ETN 거래 경험 있으면 면제(헤럴드)
   - '1단계 면제·2단계 1,000만원·3단계 3,000만원'(키움 공지)의 단계가 누구에게 어떻게 걸리는지는 원문을 못 봐서 대본에 넣지 않음(확인 안 함)
 
+# 올리기 전 확인
+2026-12-19 다시 열어 봄(LEV-1 제작 담당, 대조 칸 출처 전부):
+- https://finance.yahoo.com/quote/TQQQ/history/ · https://finance.yahoo.com/quote/QLD/history/ · https://finance.yahoo.com/quote/QQQ/history/ · https://finance.yahoo.com/quote/%5ENDX/history/ — 열림(200). 같은 곳 차트 API로 2026-11-27 종가 다시 받음: TQQQ 48.85·QLD 71.75·QQQ 650.99, 받아 둔 yh_*_1208.json과 같음
+- https://fred.stlouisfed.org/series/NASDAQ100 — 페이지는 시간 초과, 같은 곳 CSV(fredgraph.csv)로 2026-11-27 26,726.39 다시 받음, Yahoo ^NDX와 같음
+- https://www.nasdaq.com/market-activity/etf/tqqq/historical · https://www.nasdaq.com/market-activity/etf/qld/historical — 12/19 시간 초과·403(자동 받기 막힘). 12/8에 받은 대조(nasdaq_xcheck_out_1208.txt, 종가 차 최대 0.014%)를 그대로 씀
+- https://www.fsc.go.kr/no010101/86178 — 열림, 제목 '국내-해외상장 ETF 간 비대칭 규제 해소를 위한 자본시장법 시행령 및 규정 개정 예고 등 추진'(2026-01-30) 그대로
+- https://www.fsc.go.kr/no010101/87403 — 열림, 제목 '단일종목 레버리지 상품(ETF·ETN) 기본예탁금 강화 조기시행 방안 안내'(2026-07-24) 그대로
+- https://www.heraldk.com/article/2026051918101764619 · https://news.bizwatch.co.kr/article/market/2025/11/17/0025 · https://www.khan.co.kr/article/202511161310001/ — 열림(200)
+- 금융위 보도자료 목록 '레버리지' 검색: 가장 새 글 2026-07-28(87417, 단일종목 간담회) — 7/24 뒤 지수 레버리지 기본예탁금·사전교육을 바꾼 글 없음
+기준일: 가격·지수 2026-11-27 종가(미국 장 마감) · 제도 2026-07-24 금융위 보도자료·2026-05-22 시행분
+바뀐 것: 없음 — 대본·화면 숫자 그대로(가격은 11/27 종가 기준이라 그 뒤 움직임은 영상 숫자를 바꾸지 않음)
+새로 찾은 것: 2021-11-19 시작 줄 둘째 출처(real2021_xcheck_out_1219.txt) — 수정 종가 대신 종가로 셈하면 TQQQ 지금 1.10배·본전 2024-12-11로 조금 다름(분배금 차이), 대본은 수정 종가 값 그대로

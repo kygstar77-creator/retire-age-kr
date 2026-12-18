@@ -1,0 +1,93 @@
+{
+  "ep": "LEV-1",
+  "series": "지수 — 나스닥100 레버리지 ETF",
+  "title": "TQQQ·QLD 오래 들고 있으면 나스닥보다 더 남을까? 산 날에 따라 답이 갈렸다",
+  "title_by": "copywriter copy/lev1/titles.md 4차 t′(12/18)",
+  "title_candidates": [
+    "TQQQ·QLD 오래 들고 있으면 나스닥보다 더 남을까? 산 날에 따라 답이 갈렸다",
+    "TQQQ·QLD 10년 들고 있으면 나스닥보다 더 남을까? 산 날에 따라 답이 갈렸다"
+  ],
+  "thumb": "C:\\Users\\강영준\\Documents\\GitHub\\retire-age-kr\\work\\research\\visual\\LEV-1-thumb\\lev1_c.png",
+  "thumb_text_top": "TQQQ 3배 · QLD 2배",
+  "thumb_text": "2000년 꼭대기에 샀다면 / 3배는 본전 왔을까?",
+  "desc_first2": [
+    "TQQQ는 2010년 2월 상장일에 산 돈이 2026년 11월 27일 종가로 238.1배가 됐지만, 산 날이 달라지면 결과도 크게 달라졌어요.",
+    "1985년 10월부터 거래일마다 샀다고 보고 계산하면 20년을 들고 TQQQ가 나스닥100 지수보다 적게 남은 날이 73.6%였고, 2010년 2월 뒤 실제 가격으로는 10년을 들고 TQQQ가 QQQ보다 적게 남은 날이 없었습니다."
+  ],
+  "desc": "TQQQ는 2010년 2월 상장일에 산 돈이 2026년 11월 27일 종가로 238.1배가 됐지만, 산 날이 달라지면 결과도 크게 달라졌어요.\n1985년 10월부터 거래일마다 샀다고 보고 계산하면 20년을 들고 TQQQ가 나스닥100 지수보다 적게 남은 날이 73.6%였고, 2010년 2월 뒤 실제 가격으로는 10년을 들고 TQQQ가 QQQ보다 적게 남은 날이 없었습니다.\n계산·비교 자료이며 매수·매도 권유가 아닙니다.\n\n파이어맵 카페: https://cafe.naver.com/firemap\n파이어맵: https://firemap.kr/?utm_source=youtube&utm_medium=description&utm_campaign=lev-1\n\n0:00 여는 말\n0:42 3배는 하루 단위로 움직인다\n1:46 2010년부터 들고 있었다면\n2:33 고점에 샀다면\n3:50 거래일마다 샀다면\n5:03 가장 크게 빠졌을 때, 그리고 QLD와 TQQQ\n6:03 사기 전에 정해진 것\n7:06 한 번에 넣었다면\n7:34 정리\n\n출처\n· 나스닥100 지수 일봉(1985-10-01~2026-11-27) Yahoo Finance https://finance.yahoo.com/quote/%5ENDX/history/\n· 나스닥100 지수 둘째 출처(1986-01-02~, 원 자료 Nasdaq) FRED https://fred.stlouisfed.org/series/NASDAQ100\n· TQQQ·QLD·QQQ 일봉·수정 종가(분배금 다시 넣음) Yahoo Finance https://finance.yahoo.com/quote/TQQQ/history/ · https://finance.yahoo.com/quote/QLD/history/ · https://finance.yahoo.com/quote/QQQ/history/\n· TQQQ·QLD 종가 대조(2016-12-05~2026-11-27, 같은 날 차 최대 0.014%) Nasdaq https://www.nasdaq.com/market-activity/etf/tqqq/historical · https://www.nasdaq.com/market-activity/etf/qld/historical\n· 해외 레버리지 ETP 사전교육·기본예탁금(금융위원회 2026-01-30) https://www.fsc.go.kr/no010101/86178\n· 단일종목 레버리지 기본예탁금 현금 3천만 원 조기 시행(금융위원회 2026-07-24) https://www.fsc.go.kr/no010101/87403\n· 해외 레버리지 기본예탁금 5월 22일 시행(헤럴드경제 2026-05-20) https://biz.heraldcorp.com/article/10741746\n실사 영상·썸네일 사진: Pexels(무료 라이선스)\n\n계산: 한 번에 사서 그대로 둔 경우, 환율·세금을 뺀 달러 기준 · 2010년 2월 전 TQQQ·QLD는 나스닥100 지수 하루 등락의 3배·2배에 2010~2026년 실제 비용(연 2.42%·1.22%)을 빼서 계산한 값 · 시작일이 서로 겹쳐서 비율은 앞으로의 확률이 아닙니다.\n내레이션은 AI 음성 내레이션(Google Cloud Text-to-Speech Chirp 3 HD)이에요.",
+  "chapter_titles": [
+    "여는 말",
+    "3배는 하루 단위로 움직인다",
+    "2010년부터 들고 있었다면",
+    "고점에 샀다면",
+    "거래일마다 샀다면",
+    "가장 크게 빠졌을 때, 그리고 QLD와 TQQQ",
+    "사기 전에 정해진 것",
+    "한 번에 넣었다면",
+    "정리"
+  ],
+  "chapters": [
+    [
+      0,
+      "여는 말"
+    ],
+    [
+      42,
+      "3배는 하루 단위로 움직인다"
+    ],
+    [
+      106,
+      "2010년부터 들고 있었다면"
+    ],
+    [
+      153,
+      "고점에 샀다면"
+    ],
+    [
+      230,
+      "거래일마다 샀다면"
+    ],
+    [
+      303,
+      "가장 크게 빠졌을 때, 그리고 QLD와 TQQQ"
+    ],
+    [
+      363,
+      "사기 전에 정해진 것"
+    ],
+    [
+      426,
+      "한 번에 넣었다면"
+    ],
+    [
+      454,
+      "정리"
+    ]
+  ],
+  "tags": [
+    "TQQQ",
+    "QLD",
+    "TQQQ 장기투자",
+    "레버리지 ETF",
+    "나스닥100"
+  ],
+  "voice": "Chirp 3 HD Charon · 97줄 · 영상 495.9초",
+  "publishAt": "",
+  "publishAt_note": "공개 시각은 순돌이가 정함(관문 시험은 2026-12-22T11:30:00+09:00 가정)",
+  "privacy": "private",
+  "paid": false,
+  "coupang": null,
+  "synthetic": true,
+  "veo": false,
+  "answers": {
+    "q1_바꿔끼우기": "아니오 — 나스닥100 지수 일봉 1만 370일을 거래일마다 시작점으로 놓고 1·3·5·10·15·20년 보유를 직접 셌고(hold_win.py), 2010년 뒤는 실제 TQQQ·QQQ 수정 종가로 따로 셌습니다. 경쟁 중 1985년부터 센 옵티쩡(2wQLUV69QwI)은 10년 하나·손실 비율이고, 우리는 기간 여섯과 2010년 뒤 실제 가격을 나란히 놓아 답이 뒤집히는 것을 보입니다.",
+    "q2_연달아보기": "예 — 바로 앞 롱폼 BD-1(12/20)은 부동산 축입니다. 같은 나스닥100 축의 NDX-1(12/4, 지수 고점에 샀을 때 본전)·SN-1(12/10, S&P500 대 나스닥100)과 달리 2배·3배 상품이 지수보다 더 남느냐를 묻습니다. 3장 2000년 고점의 지수 회복(2015-07)은 NDX-1과 겹칩니다.",
+    "q3_약속이행": "예 — 제목 '더 남을까?'는 4장(1985년부터 20년 73.6%, 2010년 뒤 10년 0%)과 3장(고점 세 번, 결과 셋)이 답하고, '산 날에 따라'는 8장 세 줄 정리가 다시 묶습니다.",
+    "q4_조언으로들리나": "아니오 — 사라·팔라·비중 말 없음, 비율은 '앞으로의 확률이 아니다'라고 말과 화면으로 밝힘, 자막·설명란에 권유 아님 줄.",
+    "q5_사람의몫": "예 — 같은 질문이 1985년부터 세면 '오래 들면 불리', 2010년 뒤만 세면 '오래 들면 유리'로 뒤집힌다는 것, 2010년 앞 계산값의 비용을 실제 상품 16년치로 맞춘 것은 원자료를 갈라 낸 판단입니다."
+  },
+  "made_by": "firemap-video-producer(LEV-1 제작 담당)",
+  "made_at": "2026-12-19",
+  "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/lev1_ds.mp4",
+  "missing": 0
+}

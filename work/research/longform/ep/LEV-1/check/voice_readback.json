@@ -1,0 +1,1762 @@
+[
+ {
+  "at": "0:0",
+  "text": "TQQQ나 QLD를 오래 들고 있으면 나스닥100보다 훨씬 많이 남는다고들 하죠.",
+  "say": "T큐큐큐나 QLD를 오래 들고 있으면 나스닥백보다 훨씬 많이 남는다고들 하죠.",
+  "audio": "audio/lev-1/baedf943a48757d5.wav",
+  "heard": [
+   "TQQQ나 QLD를 오래 들고 있으면 나스닥 100보다 훨씬 많이 남는다고들 하죠.",
+   "TQQQ나 QLD를 오래 들고 있으면 나스닥백보다 훨씬 많이 남는다고들 하죠."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
+ },
+ {
+  "at": "0:1",
+  "text": "QQQ는 나스닥100 지수를 그대로 따라가는 ETF입니다.",
+  "say": "큐큐큐는 나스닥백 지수를 그대로 따라가는 이티에프입니다.",
+  "audio": "audio/lev-1/27722172f7bb551f.wav",
+  "heard": [
+   "QQQ는 나스닥백 지수를 그대로 따라가는 ETF입니다.",
+   "QQQ는 나스딱백 지수를 그대로 따라가는 ETF입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
+ },
+ {
+  "at": "0:2",
+  "text": "QLD는 이 지수의 하루 등락을 두 배로, TQQQ는 세 배로 따라가고요.",
+  "say": "QLD는 이 지수의 하루 등락을 두 배로, T큐큐큐는 세 배로 따라가고요.",
+  "audio": "audio/lev-1/b3671edb72a337f5.wav",
+  "heard": [
+   "QLD는 이 지수의 하루 등락을 두 배로 TQQQ는 세 배로 따라가고요.",
+   "QLD는 이 시수의 하루 등락을 2배로, TQQQ는 3배로 따라가고요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.9,
+  "flag": ""
+ },
+ {
+  "at": "0:3",
+  "text": "TQQQ는 2010년 2월에 상장했는데, 그날 산 돈은 올해 11월 27일 종가로 238.1배가 됐습니다.",
+  "say": "T큐큐큐는 이천십년 이월에 상장했는데, 그날 산 돈은 올해 십일월 이십칠일 종가로 이백삼십팔 점 일배가 됐습니다.",
+  "audio": "audio/lev-1/4375dddadaa403eb.wav",
+  "heard": [
+   "TQQQ는 2010년 2월에 상장했는데, 그날 산도는 올해 11월 27일 종가로 238.1배가 됐습니다.",
+   "TQQ는 2010년 2월에 상장했는데 그날 산도는 올해 11월 27일 전과로 238.1배가 됐습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.93,
+  "pair": 0.93,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "0:4",
+  "text": "그런데 이 숫자는 2010년 2월 11일 하루에 산 경우예요.",
+  "say": "그런데 이 숫자는 이천십년 이월 십일일 하루에 산 경우예요.",
+  "audio": "audio/lev-1/318a2eab15e962c7.wav",
+  "heard": [
+   "그런데 이 숫자는 2010년 2월 11일 하루에 생 경우예요.",
+   "그런데 이 숫자는 2010년 2월 11일 하루에 산 경우예요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.94,
+  "flag": ""
+ },
+ {
+  "at": "0:5",
+  "text": "산 날이 달라지면 결과도 크게 달라집니다.",
+  "say": "산 날이 달라지면 결과도 크게 달라집니다.",
+  "audio": "audio/lev-1/b4a4fd5cec40901b.wav",
+  "heard": [
+   "산",
+   "산 날이 달라지면 결과도 크게 달라집니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.11,
+  "flag": ""
+ },
+ {
+  "at": "0:6",
+  "text": "그래서 1985년 10월부터 지금까지 거래일마다, 그날 샀다면 몇 년 뒤 TQQQ와 나스닥100 지수 중 어느 쪽이 더 남았는지 비교했습니다.",
+  "say": "그래서 천구백팔십오년 시월부터 지금까지 거래일마다, 그날 샀다면 몇 년 뒤 T큐큐큐와 나스닥백 지수 중 어느 쪽이 더 남았는지 비교했습니다.",
+  "audio": "audio/lev-1/0d101ed52516bea3.wav",
+  "heard": [
+   "그래서 1985년 10월부터 지금까지 거래일마다 그날 샀다면 몇 년 뒤 TQQQ와 나스닥 100 지수 중 어느 쪽이 더 남았는지 비교했습니다.",
+   "그래서 1985년 10월부터 지금까지 거래일마다 그날 샀다면 몇 년 뒤 TQQQ와 나스딱백 지수 중 어느 쪽이 더 남았는지 비교했습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
+ },
+ {
+  "at": "0:7",
+  "text": "2010년 전에는 TQQQ가 없었으니까, 그때 가격은 나스닥100 지수의 하루 등락을 세 배로 계산한 거예요.",
+  "say": "이천십년 전에는 T큐큐큐가 없었으니까, 그때 가격은 나스닥백 지수의 하루 등락을 세 배로 계산한 거예요.",
+  "audio": "audio/lev-1/e94254030a707c30.wav",
+  "heard": [
+   "2010년에는 TQQQ가 없었으니까 그때 가격은 나스닥 백 지수의 하루 등락을 세 배로 계산한 거예요.",
+   "2010년 전에는 TQQQ가 없었으니까, 그때 가격은 나스딱백 지수의 하루 등락을 3배로 계산한 거예요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.99,
+  "pair": 0.97,
+  "flag": ""
+ },
+ {
+  "at": "1:0",
+  "text": "TQQQ가 따라가는 건 하루 등락의 세 배입니다.",
+  "say": "T큐큐큐가 따라가는 건 하루 등락의 세 배입니다.",
+  "audio": "audio/lev-1/fab98fc1658ce301.wav",
+  "heard": [
+   "TQQQ가 따라가는 건 하루 등락의 세 배입니다.",
+   "TQQQ가 따라가는 건 하루 등락의 3배입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.97,
+  "flag": ""
+ },
+ {
+  "at": "1:1",
+  "text": "지수가 하루 10% 오르고 다음 날 10% 내리면, 지수는 이틀 뒤 1% 줄어 있습니다.",
+  "say": "지수가 하루 십퍼센트 오르고 다음 날 십퍼센트 내리면, 지수는 이틀 뒤 일퍼센트 줄어 있습니다.",
+  "audio": "audio/lev-1/078d67e7a279a041.wav",
+  "heard": [
+   "지수가",
+   "지수가 하루 10% 오르고, 다음 날 10% 내리면 지수는 이틀 뒤 1% 줄어있습니다.",
+   "지수가"
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 0.21,
+  "flag": "숫자"
+ },
+ {
+  "at": "1:2",
+  "text": "같은 이틀 동안 TQQQ는 30% 올랐다가 30% 내려서 9% 줄어 있고요.",
+  "say": "같은 이틀 동안 T큐큐큐는 삼십퍼센트 올랐다가 삼십퍼센트 내려서 [pause short] 구퍼센트 줄어 있고요.",
+  "audio": "audio/lev-1/ef9a5b16f2cacf8b.wav",
+  "heard": [
+   "같은 이틀 동안 TQQQ는 30% 올라갔다가 30% 내려서 9% 줄어 있고요.",
+   "같은 이틀 동안 tqqq는 30% 올랐다가 30% 내려서 9% 줄어 있고요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.92,
+  "flag": ""
+ },
+ {
+  "at": "1:3",
+  "text": "TQQQ가 잃은 폭이 지수의 아홉 배인 거죠.",
+  "say": "T큐큐큐가 잃은 폭이 지수의 아홉 배인 거죠.",
+  "audio": "audio/lev-1/8312892e2d67a21f.wav",
+  "heard": [
+   "TQQQ가 이른 폭이지 수의 아홉 배인 거죠.",
+   "TQQQ가 이른 포기지수의 9배인 거죠"
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.86,
+  "pair": 0.77,
+  "flag": ""
+ },
+ {
+  "at": "1:4",
+  "text": "이렇게 오르내림이 되풀이되면 TQQQ는 조금씩 줄어드는데, 이걸 '음의 복리'라고 부릅니다.",
+  "say": "이렇게 오르내림이 되풀이되면 T큐큐큐는 조금씩 줄어드는데, 이걸 '음의 복리'라고 부릅니다.",
+  "audio": "audio/lev-1/708571f6ce97c81c.wav",
+  "heard": [
+   "이렇게 오르내림이 되풀이 되면 TQQQ는 조금씩 줄어드는데 이걸 음의 복리라고 부릅니다.",
+   "이렇게 오르내림이 되풀이되면 tqqq는 조금씩 줄어드는데 이걸 음의 복니라고 부릅니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.97,
+  "flag": ""
+ },
+ {
+  "at": "1:5",
+  "text": "반대로 사흘 내리 10%씩 오르면, 지수는 33.1%, TQQQ는 119.7% 오릅니다.",
+  "say": "반대로 사흘 내리 십퍼센트씩 오르면, 지수는 삼십삼 점 일퍼센트, T큐큐큐는 백십구 점 칠퍼센트 오릅니다.",
+  "audio": "audio/lev-1/ff95792ed8158438.wav",
+  "heard": [
+   "반대로",
+   "반대로 사흘 내리 10%씩 오르면 지수는 33.1% TQQ는 119.7% 오릅니다.",
+   "반대로 S&P 500이 10% 오르면 지수는 33.1%, TQQQ는 119.7% 오릅니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-3.5-transcribe"
+  ],
+  "sim": 1.0,
+  "pair": 0.27,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "1:6",
+  "text": "꾸준히 오를 때는 세 배보다 더 남고, 오르내릴 때는 세 배보다 덜 남습니다.",
+  "say": "꾸준히 오를 때는 세 배보다 더 남고, 오르내릴 때는 세 배보다 덜 남습니다.",
+  "audio": "audio/lev-1/650d1e2a1b2fc302.wav",
+  "heard": [
+   "꾸준",
+   "꾸준히 오를 때는 3배보다 더 남고, 오르내릴 때는 3배보다 덜 남습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.96,
+  "pair": 0.14,
+  "flag": ""
+ },
+ {
+  "at": "1:7",
+  "text": "여기에 운용 보수와 돈을 빌리는 비용도 매일 빠지거든요.",
+  "say": "여기에 운용 보수와 돈을 빌리는 비용도 매일 빠지거든요.",
+  "audio": "audio/lev-1/459ee558e5b72bc6.wav",
+  "heard": [
+   "여기 운영 보수와 돈을 빌리는 비용도 매일 빠지거든요.",
+   "여기 운영 보수와 돈을 빌리는 비용도 매일 빠지거든요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.93,
+  "pair": 1.0,
+  "flag": "합의오독(1.00/0.93 용→영/영)"
+ },
+ {
+  "at": "1:8",
+  "text": "2010년 2월부터 지수 하루 등락의 세 배만큼 움직였다면 357배인데, 실제 TQQQ는 238.1배입니다.",
+  "say": "이천십년 이월부터 지수 하루 등락의 세 배만큼 움직였다면 삼백오십칠배인데, 실제 T큐큐큐는 이백삼십팔 점 일배입니다.",
+  "audio": "audio/lev-1/e13e988d09c6b64d.wav",
+  "heard": [
+   "2010년 2월부터 지수 하루 등락의 세 배만큼 움직였다면 357배인데 실제 TQQQ는 238.1배입니다.",
+   "2010년 2월부터 지수 하루 등락의 3배만큼 움직였다면 357배인데 실제 tqqq는 238.1배입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.98,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "1:9",
+  "text": "비용으로 1년에 2.42%가 빠진 거죠.",
+  "say": "비용으로 일년에 이 점 사이퍼센트가 빠진 거죠.",
+  "audio": "audio/lev-1/cb98b755afca0188.wav",
+  "heard": [
+   "비용으로 일년에 2점 사이%가 빠진 거죠.",
+   "비용으로 1년에 2.4%가 빠진 거죠.",
+   "비용으로 1년에 2점 사이%가 빠진 거죠."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 0.85,
+  "flag": "숫자"
+ },
+ {
+  "at": "1:10",
+  "text": "QLD는 1년에 1.22%입니다.",
+  "say": "QLD는 일년에 일 점 이이퍼센트입니다.",
+  "audio": "audio/lev-1/0ac714ad29a69e14.wav",
+  "heard": [
+   "QLD는 1년의 1.2%입니다.",
+   "QLD는 1년에 1.2%입니다.",
+   "QHD는 1년에 1.2%입니다"
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "숫자"
+ },
+ {
+  "at": "1:11",
+  "text": "2010년 전 계산값에도 같은 비용이 들어가 있습니다.",
+  "say": "이천십년 전 계산값에도 같은 비용이 들어가 있습니다.",
+  "audio": "audio/lev-1/d1c3e263d7cd4102.wav",
+  "heard": [
+   "2010년 계산값에도 같은 비용이 들어가 있습니다.",
+   "2010년 전 계산 값에도 같은 비용이 들어가 있습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.97,
+  "flag": ""
+ },
+ {
+  "at": "1:12",
+  "text": "금리가 높던 때는 실제 비용이 더 컸을 수 있어서, 2010년 전 TQQQ 숫자는 실제와 다를 수 있어요.",
+  "say": "금리가 높던 때는 실제 비용이 더 컸을 수 있어서, 이천십년 전 T큐큐큐 숫자는 실제와 다를 수 있어요.",
+  "audio": "audio/lev-1/0f9986e6064ec968.wav",
+  "heard": [
+   "금리가 높을 때는 실제 비용이 더 컷을 수 있어서 2010년전 TQQQ 숫자는 실제와 다를 수 있어요.",
+   "금리가 높던 때는 실질 비용이 더 컸을 수 있어서 2010년 전 tqqq 숫자는 실제와 다를 수 있어요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.97,
+  "pair": 0.91,
+  "flag": ""
+ },
+ {
+  "at": "2:0",
+  "text": "2010년 2월 TQQQ 상장일에 사서 지금까지 들고 있었다면, 나스닥100 지수는 15.1배가 됐습니다.",
+  "say": "이천십년 이월 T큐큐큐 상장일에 사서 지금까지 들고 있었다면, 나스닥백 지수는 십오 점 일배가 됐습니다.",
+  "audio": "audio/lev-1/dbfdec9a072e1ed3.wav",
+  "heard": [
+   "2010년 2월 TQQQ 상장일에 사서 지금까지 들고 있었다면 나스닥 100 지수는 15.1배가 됐습니다.",
+   "2010년 2월 TQQQ 상장일에 사서 지금까지 들고 있었다면 나스딱백 지수는 15.1배가 됐습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "2:1",
+  "text": "배당까지 다시 넣은 QQQ는 17.2배, QLD는 87.4배였습니다.",
+  "say": "배당까지 다시 넣은 큐큐큐는 십칠 점 이배, QLD는 팔십칠 점 사배였습니다.",
+  "audio": "audio/lev-1/9ba6193f3d100b60.wav",
+  "heard": [
+   "배당까지 다시 넣은 QQQ는 17.200QLD는 87.4배였습니다.",
+   "배당까지 다시 넣은 QQQ는 17.200 QLD는 87.4배였습니다.",
+   "배당까지 다시 넣은 QQQ는 17.200QLD는 87.4배였습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.97,
+  "pair": 1.0,
+  "flag": "숫자"
+ },
+ {
+  "at": "2:2",
+  "text": "TQQQ는 그 QQQ의 13.8배가 남았습니다.",
+  "say": "T큐큐큐는 그 큐큐큐의 십삼 점 팔배가 남았습니다.",
+  "audio": "audio/lev-1/dd3856ff013ef601.wav",
+  "heard": [
+   "TQQQ는 그 QQQ의 13.8배가 남았습니다.",
+   "TQQQ는 그 QQ의 13.8배가 남았습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "2:3",
+  "text": "이 16년 동안에도 크게 빠진 때가 있었는데요.",
+  "say": "이 십육년 동안에도 크게 빠진 때가 있었는데요.",
+  "audio": "audio/lev-1/92b21169078d37f8.wav",
+  "heard": [
+   "이 16년 동안에도 크게 빠진 때가 있었는데요.",
+   "26년 동안에도 크게 빠진 때가 있었는데요.",
+   "이"
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 0.97,
+  "flag": "숫자"
+ },
+ {
+  "at": "2:4",
+  "text": "2021년 11월 고점에서 2022년 12월까지 실제 TQQQ는 81.7% 빠졌습니다.",
+  "say": "이천이십일년 십일월 고점에서 이천이십이년 십이월까지 실제 T큐큐큐는 팔십일 점 칠퍼센트 빠졌습니다.",
+  "audio": "audio/lev-1/f8913a64b28f802d.wav",
+  "heard": [
+   "2021년 11월 고",
+   "2021년 11월 9점에서 2022년 12월까지 실제 tqqq는 81.7% 빠졌습니다.",
+   "2021년 11월 고점에서 2022년 12월까지 실제 TQQQ는 81.7% 빠졌습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 0.2,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "2:5",
+  "text": "그 고점에 산 돈이 원금을 회복한 건 QQQ가 2023년 12월, TQQQ가 2024년 12월입니다.",
+  "say": "그 고점에 산 돈이 원금을 회복한 건 큐큐큐가 이천이십삼년 십이월, T큐큐큐가 이천이십사년 십이월입니다.",
+  "audio": "audio/lev-1/f013817dc22e37af.wav",
+  "heard": [
+   "그 고점에 산 돈이 원금을 회복한 건 QQ가 2023년 12월 TQQ가 2024년 12월입니다.",
+   "그 고점의 산돈이 원금을 회복한 건 QQQ가 2023년 12월 TQQQ가 2024년 12월입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
+ },
+ {
+  "at": "2:6",
+  "text": "고점 뒤에도 오르는 날이 길게 이어지면, TQQQ는 불어난 돈 위에 다시 세 배가 붙거든요.",
+  "say": "고점 뒤에도 오르는 날이 길게 이어지면, T큐큐큐는 불어난 돈 위에 다시 세 배가 붙거든요.",
+  "audio": "audio/lev-1/1b68d351d4866b0f.wav",
+  "heard": [
+   "00:00 곧점 뒤에도 오르는 날이 길게 이어지면 TQQQ는 불어난 돈 위에 다시 세 배가 붙거든요.",
+   "고점 뒤에도 오르는 날이 길게 이어지면 TQQQ는 불안한 돈 위에 다시 3배가 붙거든요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.97,
+  "pair": 0.89,
+  "flag": ""
+ },
+ {
+  "at": "2:7",
+  "text": "그래서 2010년 뒤만 보면 오래 들수록 TQQQ가 이긴다는 말이 맞아 보이죠.",
+  "say": "그래서 이천십년 뒤만 보면 오래 들수록 T큐큐큐가 이긴다는 말이 맞아 보이죠.",
+  "audio": "audio/lev-1/eccaef2d268b158f.wav",
+  "heard": [
+   "그래서 2016년만 보면 오래될수록 TQQQ가 이긴다는 말이 맞아 보이죠.",
+   "그래서 2010년지만 보면 오래될수록 TQQQ가 이긴다는 말이 맞아 보이죠.",
+   "그래서 2010년지만 보면 오래될수록 TQQQ가 이긴다는 말이 맞아 보이죠."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-3.5-transcribe"
+  ],
+  "sim": 0.92,
+  "pair": 0.94,
+  "flag": "합의오독(0.94/0.92 년뒤→념/지 들→델/델)"
+ },
+ {
+  "at": "2:8",
+  "text": "그런데 나스닥100 지수 자료는 1985년부터 있습니다.",
+  "say": "그런데 나스닥백 지수 자료는 천구백팔십오년부터 있습니다.",
+  "audio": "audio/lev-1/0d26326da4284e5b.wav",
+  "heard": [
+   "그런데 나스닥 100 지수 자료는 1985년부터 있습니다.",
+   "그런데 나스딱백 지수 자료는 1985년부터 있습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
+ },
+ {
+  "at": "3:0",
+  "text": "2000년 3월은 닷컴 거품이 가장 컸던 때입니다.",
+  "say": "이천년 삼월은 닷컴 거품이 가장 컸던 때입니다.",
+  "audio": "audio/lev-1/1359e3018cc6d765.wav",
+  "heard": [
+   "2000년 3월은 다컴 거품이 가장 컸던 때입니다.",
+   "2000년 3월은 닭컴 거품이 가장 컸던 때입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 0.94,
+  "pair": 0.94,
+  "flag": "합의오독(0.94/0.94 닷→다/닭)"
+ },
+ {
+  "at": "3:1",
+  "text": "여기부터는 그해 3월 10일에 TQQQ와 QLD가 있었다고 보고 계산한 결과예요.",
+  "say": "여기부터는 그해 삼월 십일에 T큐큐큐와 QLD가 있었다고 보고 계산한 결과예요.",
+  "audio": "audio/lev-1/b51393baf6e425fc.wav",
+  "heard": [
+   "여기부터는 그 해 3월 10일에 TQQQ와 QLD가 있었다고 보고 계산한 결과예요.",
+   "여기부터는 그의 3월 10일에 TQQQ와 QLD가 있었다고 보고 개선한 결과예요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.92,
+  "flag": ""
+ },
+ {
+  "at": "3:2",
+  "text": "나스닥100 지수는 2002년 10월에 원금의 17.5%까지 내려갔다가, 2015년 7월에 원금을 회복했습니다.",
+  "say": "나스닥백 지수는 이천이년 시월에 원금의 십칠 점 오퍼센트까지 내려갔다가, 이천십오년 칠월에 원금을 회복했습니다.",
+  "audio": "audio/lev-1/97d71953091b96c0.wav",
+  "heard": [
+   "나스닥 백지수는 2002년 10월에 원금의 17.5%까지 내려갔다가 2015년 7월에 원금을 회복했습니다.",
+   "낱싹팩 지수는 2002년 10월에 원금의 17.5%까지 내려봤다가 2015년 7월에 원금을 회복했습니다.",
+   "나스닥 백 지수는 2002년 10월에 원금의 17.5%까지 내려갔다가 2015년 7월에 원금을 회복했습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-3.5-transcribe"
+  ],
+  "sim": 1.0,
+  "pair": 0.87,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "3:3",
+  "text": "지금은 5.83배고요.",
+  "say": "지금은 오 점 팔삼배고요.",
+  "audio": "audio/lev-1/1650fa7f68366756.wav",
+  "heard": [
+   "지금은 5점 830요.",
+   "지금은 5.8300구요.",
+   "지금은 5점 830유요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.73,
+  "pair": 0.8,
+  "flag": "숫자 밀림의심(0.73) 합의오독(0.80/0.73 베고→점/구)"
+ },
+ {
+  "at": "3:4",
+  "text": "QLD는 2020년 8월에야 원금을 회복했고, 지금은 3.5배입니다.",
+  "say": "QLD는 이천이십년 팔월에야 원금을 회복했고, 지금은 삼 점 오배입니다.",
+  "audio": "audio/lev-1/dbe2c4db479b1610.wav",
+  "heard": [
+   "QLD는 2020년 8월에 야 원금을 회복했고 지금은 3.5배입니다.",
+   "QLD는 2020년 8월에 야원금을 회복했고 지금은 3.5배입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "3:5",
+  "text": "TQQQ는 2009년 3월에 원금이 거의 다 사라졌습니다.",
+  "say": "T큐큐큐는 이천구년 삼월에 원금이 거의 다 사라졌습니다.",
+  "audio": "audio/lev-1/b30e0f6d3740cf97.wav",
+  "heard": [
+   "티큐큐는 2009년 3월에 원금이 거의 다 사라졌습니다.",
+   "TQQQ는 2009년 3월에 원금이 거의 다 사라졌습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.91,
+  "flag": ""
+ },
+ {
+  "at": "3:6",
+  "text": "26년이 지난 지금도 원금을 회복하지 못했고요.",
+  "say": "이십육년이 지난 지금도 원금을 회복하지 못했고요.",
+  "audio": "audio/lev-1/bfc1b82bee9c3bb6.wav",
+  "heard": [
+   "26년이 지난 지금도 원금을 회복하지 못했고요.",
+   "26년이 지난 지금도 원금을 회복하지 못했고요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
+ },
+ {
+  "at": "3:7",
+  "text": "지금은 원금의 29%만 남아 있어요.",
+  "say": "지금은 원금의 이십구퍼센트만 남아 있어요.",
+  "audio": "audio/lev-1/ddd24ae8ce474470.wav",
+  "heard": [
+   "지금은 원금의 29%만 남아 있어요.",
+   "지금은 원금의 29%만 남아 있어요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": ""
+ },
+ {
+  "at": "3:8",
+  "text": "가장 최근 고점은 2021년 11월인데요. 이때는 실제 상품이 있어서 실제 가격으로 봤습니다.",
+  "say": "가장 최근 고점은 이천이십일년 십일월인데요. [pause short] 이때는 실제 상품이 있어서 실제 가격으로 봤습니다.",
+  "audio": "audio/lev-1/3ad0194a0eaa2aeb.wav",
+  "heard": [
+   "가장 최근 고점은 2021년 11월인데요 이때는 실제 상품이 있어서 실제 가격으로 봤습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "3:9",
+  "text": "2021년 11월 19일에 샀다면, 가장 낮을 때 QQQ는 원금의 64.9%, TQQQ는 18.3%까지 내려갔습니다.",
+  "say": "이천이십일년 십일월 십구일에 샀다면, 가장 낮을 때 큐큐큐는 원금의 육십사 점 구퍼센트, T큐큐큐는 십팔 점 삼퍼센트까지 내려갔습니다.",
+  "audio": "audio/lev-1/5b8a74865db8a51e.wav",
+  "heard": [
+   "2021년 11월 19일에 샀다면 가장 낮을 때 TQQQ는 원금의 64.9%, TQQQ는 18.3%까지 내려갔습니다.",
+   "2021년 11월 19일에 샀다면 가장 낮을 때 QQQ는 원금의 64.9% TQQ는 18.3%까지 내려갔습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "3:10",
+  "text": "지금은 QQQ가 1.66배, TQQQ가 1.16배입니다.",
+  "say": "지금은 큐큐큐가 일 점 육육배, T큐큐큐가 일 점 일육배입니다.",
+  "audio": "audio/lev-1/71be4084deb4cbcf.wav",
+  "heard": [
+   "지금은 QQQ가 1.66배 TQQQ가 1.16배입니다.",
+   "지금은 QQQ가 1.66배 TQQQ가 1.16배입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "3:11",
+  "text": "5년을 들고 있었는데 TQQQ가 QQQ보다 적게 남은 거죠.",
+  "say": "오년을 들고 있었는데 T큐큐큐가 큐큐큐보다 적게 남은 거죠.",
+  "audio": "audio/lev-1/3a7827479486e518.wav",
+  "heard": [
+   "몽달을 들고 있었는데 TQQQ가 QQQ보다 적게 남은 거죠.",
+   null,
+   "무냐를 들고 있었는데 T"
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.91,
+  "pair": null,
+  "flag": "숫자 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "3:12",
+  "text": "QLD도 1.57배로 QQQ보다 적었습니다.",
+  "say": "QLD도 일 점 오칠배로 큐큐큐보다 적었습니다.",
+  "audio": "audio/lev-1/e7618c443e79a449.wav",
+  "heard": [
+   "QLD도 1.57배로 QQQ보다 적었습니다.",
+   "QLD도 1.57배로 QQQ보다 적었습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "3:13",
+  "text": "반대로 2007년 10월 31일 고점에 샀다면, 금융위기 때 TQQQ는 원금의 5.1%까지 내려갔습니다.",
+  "say": "반대로 이천칠년 시월 삼십일일 고점에 샀다면, 금융위기 때 T큐큐큐는 원금의 오 점 일퍼센트까지 내려갔습니다.",
+  "audio": "audio/lev-1/3ef74b5569168862.wav",
+  "heard": [
+   "반대로 2007년 10월 3",
+   "반대로 2007년 10월 31일 고점에 샀다면 금융이기 때 tqqq는 원금의 5.1%까지 내려갔습니다.",
+   "반대로"
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.97,
+  "pair": 0.29,
+  "flag": "숫자",
+  "batch2": true
+ },
+ {
+  "at": "3:14",
+  "text": "그런데 지금은 49.98배로, 나스닥100 지수 11.94배보다 훨씬 많아요.",
+  "say": "그런데 지금은 사십구 점 구팔배로, 나스닥백 지수 십일 점 구사배보다 훨씬 많아요.",
+  "audio": "audio/lev-1/4380d2ba442a6523.wav",
+  "heard": [
+   "그런데 지금은 49.98배로 나스닥 100 지수 11.94배보다 훨씬 많아요.",
+   "그런데 지금은 49.98배로 나스딱백 지수 11.94배보다 훨씬 많아요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "3:15",
+  "text": "고점에 산 세 경우의 결과가 모두 달랐습니다.",
+  "say": "고점에 산 세 경우의 결과가 모두 달랐습니다.",
+  "audio": "audio/lev-1/2e3c65c527149bb7.wav",
+  "heard": [
+   "곱점의 산 세 경우의 결과가 모두 달랐습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.94,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:0",
+  "text": "이제 1985년 10월부터 거래일마다 샀다고 보고, 들고 있던 기간별로 TQQQ가 나스닥100 지수보다 적게 남은 날이 몇 %인지 보겠습니다.",
+  "say": "이제 천구백팔십오년 시월부터 거래일마다 샀다고 보고, 들고 있던 기간별로 T큐큐큐가 나스닥백 지수보다 적게 남은 날이 몇 %인지 보겠습니다.",
+  "audio": "audio/lev-1/ec38a4f649a8dea1.wav",
+  "heard": [
+   "이제 1985년 10월부터 거래일마다 샀다고 보고 들고 있던 기간별로 TQQQ가 나스닥 100 지수보다 적게 남은 날이 몇 인지 보겠습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:1",
+  "text": "지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아닙니다.",
+  "say": "지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아닙니다.",
+  "audio": "audio/lev-1/f2a1fba2cce2b063.wav",
+  "heard": [
+   "지나간 날짜에서 나온 비율이라 앞으로의 확률은 아닙니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:2",
+  "text": "1년을 들고 있었다면 TQQQ가 적게 남은 날은 30.2%였습니다.",
+  "say": "일년을 들고 있었다면 T큐큐큐가 적게 남은 날은 삼십 점 이퍼센트였습니다.",
+  "audio": "audio/lev-1/1ed85be5a855670c.wav",
+  "heard": [
+   "일년을 들고 있었다면 TQQQ가 적게 남은 날은 30.2%였습니다.",
+   "1년을 들고 있었다면 tqqq가 적게 남은 날은 30.2%였습니다.",
+   "1년을 들고 있었다면 TQQQ가 적게 남은 날은 30.2%였습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 0.97,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "4:3",
+  "text": "10년이면 37.4%였고요.",
+  "say": "십년이면 삼십칠 점 사퍼센트였고요.",
+  "audio": "audio/lev-1/9b199def619e8e39.wav",
+  "heard": [
+   "10년이면 37.4%였고요.",
+   "10년이면 37.4%였고요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "4:4",
+  "text": "20년을 들고 있었다면 73.6%로 늘어납니다.",
+  "say": "이십년을 들고 있었다면 칠십삼 점 육퍼센트로 늘어납니다.",
+  "audio": "audio/lev-1/54e680bfa81e55ed.wav",
+  "heard": [
+   "20년을 들고 있었다면 73.6%로 늘어납니다.",
+   "20년을 들고 있었다면 73.6%로 늘어납니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "4:5",
+  "text": "오래 들고 있을수록 TQQQ가 나스닥100보다 적게 남은 날이 더 많았던 거죠.",
+  "say": "오래 들고 있을수록 T큐큐큐가 나스닥백보다 적게 남은 날이 더 많았던 거죠.",
+  "audio": "audio/lev-1/bafe106e65098015.wav",
+  "heard": [
+   "오래 들고 있을수록 TQQQ가 나스닥 100보다 적게 남은 날이 더 많았던 거죠.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:6",
+  "text": "QLD는 이 비율이 10년 31.8%, 20년 32.5%였고요.",
+  "say": "QLD는 이 비율이 십년 삼십일 점 팔퍼센트, 이십년 삼십이 점 오퍼센트였고요.",
+  "audio": "audio/lev-1/399880a14b361714.wav",
+  "heard": [
+   "QLD는 이 비율이 10년 31.8%, 20년 32.5%였고요.",
+   "QLD는 이비율이 10년 31.8%, 20년 32.5%였고요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "4:7",
+  "text": "20년이면 어느 날 샀든 닷컴 붕괴나 금융위기가 들어가거든요.",
+  "say": "이십년이면 어느 날 샀든 닷컴 붕괴나 금융위기가 들어가거든요.",
+  "audio": "audio/lev-1/f496dc2b5f03f849.wav",
+  "heard": [
+   "20년이면 어느 날 닷컴 붕괴나 금융위기가 들어가거든요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.96,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:8",
+  "text": "닷컴 고점 근처에 산 날은 TQQQ가 원금 대부분을 잃었고요.",
+  "say": "닷컴 고점 근처에 산 날은 T큐큐큐가 원금 대부분을 잃었고요.",
+  "audio": "audio/lev-1/88e674462becb638.wav",
+  "heard": [
+   "닭강",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.0,
+  "pair": null,
+  "flag": "밀림의심(0.00) 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:9",
+  "text": "2010년 뒤에는 나스닥100이 그만큼 크게 빠진 때가 없었습니다.",
+  "say": "이천십년 뒤에는 나스닥백이 그만큼 크게 빠진 때가 없었습니다.",
+  "audio": "audio/lev-1/11dfcffb392554e4.wav",
+  "heard": [
+   "2020년 뒤에는 나스닥 100이 그만큼 크게 빠진 때가 없었습니다.",
+   null,
+   "2020년 뒤에는 나스닥 100이 그만큼 크게 빠진 때가 없었습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "숫자 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:10",
+  "text": "같은 비교를 2010년 2월 뒤에 산 날만, 실제 TQQQ와 QQQ 가격으로 하면 결과가 다릅니다.",
+  "say": "같은 비교를 이천십년 이월 뒤에 산 날만, 실제 T큐큐큐와 큐큐큐 가격으로 하면 결과가 다릅니다.",
+  "audio": "audio/lev-1/abea9ae64a7eeafc.wav",
+  "heard": [
+   "같은 비교를 2010년 2월 뒤에 산 날만 실제 TQQQ와 QQQ 가격으로 하면 결과가 다릅니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:11",
+  "text": "1년을 들고 있었다면 TQQQ가 적게 남은 날은 24.1%였습니다.",
+  "say": "일년을 들고 있었다면 T큐큐큐가 적게 남은 날은 이십사 점 일퍼센트였습니다.",
+  "audio": "audio/lev-1/f49ac9ed03083cf5.wav",
+  "heard": [
+   "연을 들고 있었다면 TQQQ가 적게 남은 날은 24.1%였습니다.",
+   "1년을 들고 있었다면 tqqq와 적게 남은 날은 24.1%였습니다.",
+   "인연을 들고 있었다면 TQQQ가 적게 남은 날은 24.1%였습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.95,
+  "pair": 0.89,
+  "flag": "숫자",
+  "batch2": true
+ },
+ {
+  "at": "4:12",
+  "text": "10년을 들고 있었다면 한 번도 없었고요.",
+  "say": "십년을 들고 있었다면 한 번도 없었고요.",
+  "audio": "audio/lev-1/9f23d16d12f4a1df.wav",
+  "heard": [
+   "10년을 들고 있었다면 한 번도 없었고요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:13",
+  "text": "2010년 뒤 자료에는 닷컴 거품이 꺼진 때가 들어 있지 않거든요.",
+  "say": "이천십년 뒤 자료에는 닷컴 거품이 꺼진 때가 들어 있지 않거든요.",
+  "audio": "audio/lev-1/a46dd8a3af5b9353.wav",
+  "heard": [
+   "2010년 뒤 자료에는 닷컴 거품이 꺼진 때가 들어 있지 않거든요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:14",
+  "text": "그래서 '오래 들면 이긴다'와 '오래 들면 위험하다'가 둘 다 숫자로 맞게 나옵니다.",
+  "say": "그래서 '오래 들면 이긴다'와 '오래 들면 위험하다'가 둘 다 숫자로 맞게 나옵니다.",
+  "audio": "audio/lev-1/b26d4c3d1a94ff64.wav",
+  "heard": [
+   "그래서 오래 들으면 이긴다 와, 오래 들으면 위험하다가 둘 다 숫자로 맞게 나옵니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.97,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "4:15",
+  "text": "어느 해부터 본 숫자인지가 답을 정한 거죠.",
+  "say": "어느 해부터 본 숫자인지가 답을 정한 거죠.",
+  "audio": "audio/lev-1/99cec13503ae5ff2.wav",
+  "heard": [
+   "어느부터 본 숫자인지가 답을 정한 거죠.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.97,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "5:0",
+  "text": "1985년 뒤 나스닥100 지수가 가장 크게 빠진 건, 닷컴 고점에서 바닥까지 82.9%입니다.",
+  "say": "천구백팔십오년 뒤 나스닥백 지수가 가장 크게 빠진 건, 닷컴 고점에서 바닥까지 팔십이 점 구퍼센트입니다.",
+  "audio": "audio/lev-1/4cb91d297e23228f.wav",
+  "heard": [
+   "1985년 뒤 나스닥 100 지수가 가장 크게 빠진 건 다컴 고점에서 바닥까지 82.9%입니다.",
+   "1985년 뒤 나스딱백 지수가 가장 크게 빠진 건 닷컴고점에서 바닥까지 82.9%입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.96,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "5:1",
+  "text": "1억 원이 1,710만 원이 된 거죠.",
+  "say": "일억 원이 천칠백십만 원이 된 거죠.",
+  "audio": "audio/lev-1/6708fdd6a7d0c086.wav",
+  "heard": [
+   "1억 원이 1,",
+   "1억 원이 1,710만 원이 된 거죠.",
+   "1억 원이 1710만 원이 된 거죠."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 0.5,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "5:2",
+  "text": "같은 기간 QLD는 98.6% 빠졌고, TQQQ는 원금이 사실상 다 사라졌습니다.",
+  "say": "같은 기간 QLD는 구십팔 점 육퍼센트 빠졌고, T큐큐큐는 원금이 사실상 다 사라졌습니다.",
+  "audio": "audio/lev-1/fdd67c0401531f61.wav",
+  "heard": [
+   "같은기간 QLD는 98.6% 빠졌고, TQQQ는 원금이 사실상 다 사라졌습니다.",
+   "같은 기간 QID는 98.6% 빠졌고, TQQQ는 원금이 사실상 다 사라졌습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "5:3",
+  "text": "넣은 돈보다 적게 끝난 경우도 봤습니다.",
+  "say": "넣은 돈보다 적게 끝난 경우도 봤습니다.",
+  "audio": "audio/lev-1/f4d5ec7f0cb8c2cf.wav",
+  "heard": [
+   "넣은 돈보다 적게 끝난 경우도 봤습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "5:4",
+  "text": "20년을 들고 있어도 TQQQ가 원금보다 적게 끝난 날이 23.9%였습니다.",
+  "say": "이십년을 들고 있어도 T큐큐큐가 원금보다 적게 끝난 날이 이십삼 점 구퍼센트였습니다.",
+  "audio": "audio/lev-1/0598920e0a4c4736.wav",
+  "heard": [
+   "20년을 들고 있어도 TQQQ가 원금보다 적게 끝난 날이 23.9%였습니다.",
+   "20년을 들고 있어도 TQQQ가 원금보다 적게 끝난 날이 23.9%였습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "5:5",
+  "text": "나스닥100 지수는 20년을 들고 원금 밑으로 끝난 날이 없었고요.",
+  "say": "나스닥백 지수는 이십년을 들고 원금 밑으로 끝난 날이 없었고요.",
+  "audio": "audio/lev-1/15815c8a0c98ab01.wav",
+  "heard": [
+   "나스닥백 지수는 20년을 들고 원금 밑으로 끝난 날이 없었고요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "5:6",
+  "text": "다만 지금 와서 많이 오른 지수를 보고 있는 거라, 다른 지수였다면 결과가 더 나빴을 수 있습니다.",
+  "say": "다만 지금 와서 많이 오른 지수를 보고 있는 거라, 다른 지수였다면 결과가 더 나빴을 수 있습니다.",
+  "audio": "audio/lev-1/c6916303d49008f1.wav",
+  "heard": [
+   "다만 지금 와서 많이 오른 지수를 보고 있는 거라 다른 지수였다면 결과가 더 나빴을 수 있습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "5:7",
+  "text": "QLD와 TQQQ끼리 보면, 10년을 들고 있었을 때 QLD가 더 남은 날이 52.2%입니다.",
+  "say": "QLD와 T큐큐큐끼리 보면, 십년을 들고 있었을 때 QLD가 더 남은 날이 오십이 점 이퍼센트입니다.",
+  "audio": "audio/lev-1/1e06d4cbcc1da1fe.wav",
+  "heard": [
+   "QLD와 TQQQ",
+   "QLD와 TQQ끼리 보면 10년을 들고 있었을 때 QLD가 더 남은 날이 52.2%입니다.",
+   "QLD와 TQQQ끼리 보면 10년을 들고 있었을 때 QLD가 더 남은 날이 52.2티입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": 0.09,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "5:8",
+  "text": "20년이면 78.9%입니다.",
+  "say": "이십년이면 칠십팔 점 구퍼센트입니다.",
+  "audio": "audio/lev-1/e73111c783e43e76.wav",
+  "heard": [
+   "20년이면 78.9%입니다.",
+   "20년이면 78.9%입니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 1.0,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "5:9",
+  "text": "2000년 3월 고점에 샀다면 QLD도 가장 낮을 때는 원금의 1.4%만 남았습니다.",
+  "say": "이천년 삼월 고점에 샀다면 QLD도 가장 낮을 때는 원금의 일 점 사퍼센트만 남았습니다.",
+  "audio": "audio/lev-1/8a98127839a10b3c.wav",
+  "heard": [
+   "2000년 3월 고점에 샀다면 QLD도 가장 낮을 때는 원금의 1.4%만 남았습니다.",
+   "2000년 3월 고점을 샀다면 QLD도 가장 낮을 때는 원금의 1.4%만 남았습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small"
+  ],
+  "sim": 1.0,
+  "pair": 0.96,
+  "flag": "",
+  "batch2": true
+ },
+ {
+  "at": "5:10",
+  "text": "TQQQ보다 덜 잃었을 뿐인 거죠.",
+  "say": "T큐큐큐보다 덜 잃었을 뿐인 거죠.",
+  "audio": "audio/lev-1/7bcf3f03929f3597.wav",
+  "heard": [
+   "TQQQ보다 덜 잃었을 뿐인 거죠.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "5:11",
+  "text": "2010년 2월 상장일부터 지금까지는 TQQQ가 QLD보다 2.72배 많이 남았습니다.",
+  "say": "이천십년 이월 상장일부터 지금까지는 T큐큐큐가 QLD보다 이 점 칠이배 많이 남았습니다.",
+  "audio": "audio/lev-1/b291643eb1010e14.wav",
+  "heard": [
+   "2010년 2월 상장일부터 지금까지는 TQQQ가 QLD보다 2.7배 많이 남았습니다.",
+   "2010년 2월 상장일부터 지금까지는 TQQQ가 QLD보다 2.7입에 많이 남았습니다.",
+   "2010년 2월 상장일부터 지금까지는 TQQQ가 QLD보다 2.7배 많이 남았습니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "whisper-small",
+   "gemini-3.5-transcribe"
+  ],
+  "sim": 1.0,
+  "pair": 0.94,
+  "flag": "숫자",
+  "batch2": true
+ },
+ {
+  "at": "5:12",
+  "text": "그 뒤라도 2021년 11월 고점에 샀다면 QLD가 더 남았습니다.",
+  "say": "그 뒤라도 이천이십일년 십일월 고점에 샀다면 QLD가 더 남았습니다.",
+  "audio": "audio/lev-1/6ee30c346d730549.wav",
+  "heard": [
+   "그리더라도 2021년 11월 고점에 샀다면 QLD가 더 남았습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.92,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:0",
+  "text": "TQQQ나 QLD 같은 해외 레버리지 ETF는 거래 조건이 따로 있습니다.",
+  "say": "T큐큐큐나 QLD 같은 해외 레버리지 이티에프는 거래 조건이 따로 있습니다.",
+  "audio": "audio/lev-1/f92b6f2ad4a29cbd.wav",
+  "heard": [
+   "TQQ나 QLD 같은 해외 레버리지 ETF는 거래 조건이 따로 있습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:1",
+  "text": "먼저 금융투자협회 사전교육 1시간을 들어야 합니다. 2025년 12월부터 시행됐고요.",
+  "say": "먼저 금융투자협회 사전교육 일시간을 들어야 합니다. [pause short] 이천이십오년 십이월부터 시행됐고요.",
+  "audio": "audio/lev-1/fdc825a3e160bc01.wav",
+  "heard": [
+   "먼저 금융투자협회 사전교육 1시간을 들어야 합니다. 2025년 12월부터 시행됐고요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:2",
+  "text": "그리고 올해 5월 22일부터는, 처음 사는 사람은 기본예탁금 1천만 원을 넣어 둬야 합니다.",
+  "say": "그리고 올해 오월 이십이일부터는, 처음 사는 사람은 기본예탁금 천만 원을 넣어 둬야 합니다.",
+  "audio": "audio/lev-1/61593dfa226fd569.wav",
+  "heard": [
+   "그리고 올해 5월 20일부터는 새로 사는 사람은 기본 예탁금 1000만 원을 넣어둬야 합니다.",
+   null,
+   "그리고 올해 5월 20일부터는 새로 사는 사람은 기본 예탁금 1천만 원을 넣어두어야 합니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.92,
+  "pair": null,
+  "flag": "숫자 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:3",
+  "text": "국내에 상장된 레버리지 ETF와 같은 기준으로 맞춘 거예요.",
+  "say": "국내에 상장된 레버리지 이티에프와 같은 기준으로 맞춘 거예요.",
+  "audio": "audio/lev-1/2ff0ddf5dbf1aa41.wav",
+  "heard": [
+   "국내에 상장된 레버리지 ETF와 같은 기준으로 맞춘 거예요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:4",
+  "text": "이미 거래하던 사람은 빼고, 새로 시작하는 사람부터입니다.",
+  "say": "이미 거래하던 사람은 빼고, 새로 시작하는 사람부터입니다.",
+  "audio": "audio/lev-1/d5bfa8491f679f75.wav",
+  "heard": [
+   "이미 거래하던 사람은 빼고 새로 시작하는 사람부터입니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:5",
+  "text": "1천만 원에는 원화와 외화 예수금에, 갖고 있는 주식도 일정 비율만큼 쳐서 들어갑니다.",
+  "say": "천만 원에는 원화와 외화 예수금에, 갖고 있는 주식도 일정 비율만큼 쳐서 들어갑니다.",
+  "audio": "audio/lev-1/22f518f257e11342.wav",
+  "heard": [
+   "천만 원에는 원화와 외화 예수금을 갖고 있는 주식도 일정 비율만큼 쳐서 들어",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.92,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:6",
+  "text": "외화는 그날 매매기준율로 원화로 환산하고요.",
+  "say": "외화는 그날 매매기준율로 원화로 환산하고요.",
+  "audio": "audio/lev-1/c7159d31cac5a44b.wav",
+  "heard": [
+   "외환",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.19,
+  "pair": null,
+  "flag": "밀림의심(0.19) 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:7",
+  "text": "자세한 적용 방식은 쓰는 증권사 안내에 나옵니다.",
+  "say": "자세한 적용 방식은 쓰는 증권사 안내에 나옵니다.",
+  "audio": "audio/lev-1/78086ad6e44483cf.wav",
+  "heard": [
+   "자세한 적용 방식은 쓰는 증권사 안내에 나옵니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:8",
+  "text": "종목 하나를 두 배, 세 배로 따라가는 ETF는 기준이 더 높아서, 현금 3천만 원이에요.",
+  "say": "종목 하나를 두 배, 세 배로 따라가는 이티에프는 기준이 더 높아서, 현금 삼천만 원이에요.",
+  "audio": "audio/lev-1/65c62b985dff9e26.wav",
+  "heard": [
+   "종목 하나를 두 배, 세 배로 따라가는 ETF는 기준이 더 높아서 현금 3천만 원이에요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:9",
+  "text": "이쪽은 갖고 있는 주식이나 ETF를 쳐 주지 않고, 7월 31일부터 시행됐습니다.",
+  "say": "이쪽은 갖고 있는 주식이나 이티에프를 쳐 주지 않고, 칠월 삼십일일부터 시행됐습니다.",
+  "audio": "audio/lev-1/7af12d9021d2fed5.wav",
+  "heard": [
+   "이쪽은 갖고 있는 주식이나 ETF를 처주지 않고 7월 31일부터 시행됐습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.96,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:10",
+  "text": "1천만 원 기준과 달리, 이미 갖고 있던 사람도 더 살 때는 이 기준이 적용돼요.",
+  "say": "천만 원 기준과 달리, 이미 갖고 있던 사람도 더 살 때는 이 기준이 적용돼요.",
+  "audio": "audio/lev-1/043eab8fc9f55336.wav",
+  "heard": [
+   "첫마랑 기준과 달리 이미 갖고 있던 사람도 더 살 때는 이 기준이 적용돼요.",
+   null,
+   "첫마랑 기준과 달리 이미 갖고 있던 사람도 더 살 때는 이 기준이 적용돼요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.9,
+  "pair": null,
+  "flag": "숫자 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:11",
+  "text": "이런 상품은 5월 22일부터 사전교육도 1시간을 더 들어야 합니다.",
+  "say": "이런 상품은 오월 이십이일부터 사전교육도 일시간을 더 들어야 합니다.",
+  "audio": "audio/lev-1/578ccaa75fe7b476.wav",
+  "heard": [
+   "이런 상품은 5월 21일부터 사장 교육도 1시간을 더 들어야 합니다.",
+   null,
+   "이런 상품은 5월 20일부터 사전 교육도 1시간을 더 들어야 합니다."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "숫자 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:12",
+  "text": "해외에서 이런 상품을 거래해 본 적이 있으면 이 교육은 면제됩니다.",
+  "say": "해외에서 이런 상품을 거래해 본 적이 있으면 이 교육은 면제됩니다.",
+  "audio": "audio/lev-1/08786727d013c7e2.wav",
+  "heard": [
+   "해외에서 이런 상품을 거래해 본 적이 있으면 이 교육은 면제됩니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "6:13",
+  "text": "TQQQ와 QLD는 지수를 따라가는 상품이라 1천만 원 기준이고요.",
+  "say": "T큐큐큐와 QLD는 지수를 따라가는 상품이라 천만 원 기준이고요.",
+  "audio": "audio/lev-1/731409f805936597.wav",
+  "heard": [
+   "TQQQ 와 QLD는 지수를 따라가는 상품이라 100만 원 기준이고요.",
+   null,
+   "TQQQ와 QLD는 지수를 따라가는 상품이라 100만 원 기준이고요."
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash",
+   "gemini-flash-lite-latest"
+  ],
+  "sim": 0.98,
+  "pair": null,
+  "flag": "숫자 받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "7:0",
+  "text": "오늘 숫자는 한 번에 사서 그대로 둔 경우이고, 환율과 세금을 뺀 달러 기준입니다.",
+  "say": "오늘 숫자는 한 번에 사서 그대로 둔 경우이고, 환율과 세금을 뺀 달러 기준입니다.",
+  "audio": "audio/lev-1/7ccd9ec98db21ee2.wav",
+  "heard": [
+   "00:00 오늘 숫자는 한 번에 사서 그대로 둔 경우이고 환율과 세금을 뺀 달러 기준입니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "7:1",
+  "text": "목돈을 한 번에 넣었다면, 산 날이 고점 근처였는지가 결과를 크게 갈랐습니다.",
+  "say": "목돈을 한 번에 넣었다면, 산 날이 고점 근처였는지가 결과를 크게 갈랐습니다.",
+  "audio": "audio/lev-1/7fa5bc338b7f7acb.wav",
+  "heard": [
+   "목돈을 한 번에 넣었다면 산 날이 고점 근처였는지가 결과를 크게 갈랐습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "7:2",
+  "text": "매달 나눠 사는 경우는 결과가 다르고, 오늘 숫자에는 들어 있지 않습니다.",
+  "say": "매달 나눠 사는 경우는 결과가 다르고, 오늘 숫자에는 들어 있지 않습니다.",
+  "audio": "audio/lev-1/deb91e17d8fce743.wav",
+  "heard": [
+   "매달 나도 사는 경우는 결과가 다르고 오늘의 숫자에는 들어 있지 않습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.95,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "7:3",
+  "text": "2010년 뒤 숫자는 한 흐름만 담고 있어서, 앞으로도 그렇게 갈지는 지난 숫자로 알 수 없고요.",
+  "say": "이천십년 뒤 숫자는 한 흐름만 담고 있어서, 앞으로도 그렇게 갈지는 지난 숫자로 알 수 없고요.",
+  "audio": "audio/lev-1/0a06fa3c83b03a4e.wav",
+  "heard": [
+   "2010년디 숫자는 한 흐름만 담고 있어서 앞으로도 그렇게 갈지는 지난 숫자로 알 수 없고요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 0.97,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "7:4",
+  "text": "그래서 레버리지 ETF 수익 숫자를 볼 때는, 언제부터 본 숫자인지를 먼저 확인하면 됩니다.",
+  "say": "그래서 레버리지 이티에프 수익 숫자를 볼 때는, 언제부터 본 숫자인지를 먼저 확인하면 됩니다.",
+  "audio": "audio/lev-1/b1a2f6777c791a45.wav",
+  "heard": [
+   "그래서 레버리지 ETF 수익 숫자를 볼 때는 언제부터 본 숫자인지를 먼저 확인하면 됩니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "8:0",
+  "text": "TQQQ와 QLD의 지난 가격은 야후 파이낸스 과거 시세에서 상장일부터 볼 수 있습니다. 분배금을 다시 넣은 가격은 '수정 종가' 칸이고요.",
+  "say": "T큐큐큐와 QLD의 지난 가격은 야후 파이낸스 과거 시세에서 상장일부터 볼 수 있습니다. [pause short] 분배금을 다시 넣은 가격은 '수정 종가' 칸이고요.",
+  "audio": "audio/lev-1/b117cb1e1cc04b06.wav",
+  "heard": [
+   "TCC와 QLD의 지난 가격은 야후 파이낸스 과거 시세에서 상장일부터 볼 수 있습니다. 분배금을 다시 넣은 가격은 수정 종가 칸이고요.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "8:1",
+  "text": "오늘 숫자는 지난 가격으로 계산한 결과이고, 앞으로의 수익을 말하는 건 아닙니다.",
+  "say": "오늘 숫자는 지난 가격으로 계산한 결과이고, 앞으로의 수익을 말하는 건 아닙니다.",
+  "audio": "audio/lev-1/92bc27c33eaebb54.wav",
+  "heard": [
+   "오늘 숫자는 지난 가격으로 계산한 결과이고 앞으로의 수익을 말하는 건 아닙니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ },
+ {
+  "at": "8:2",
+  "text": "기준과 출처는 설명란에 적어 뒀습니다.",
+  "say": "기준과 출처는 설명란에 적어 뒀습니다.",
+  "audio": "audio/lev-1/7176972e2a88d830.wav",
+  "heard": [
+   "기준과 출처는 설명란에 적어뒀습니다.",
+   null
+  ],
+  "models": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "sim": 1.0,
+  "pair": null,
+  "flag": "받아쓰기 실패",
+  "batch2": true
+ }
+]

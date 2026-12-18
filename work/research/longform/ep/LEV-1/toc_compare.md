@@ -35,14 +35,15 @@ youtube-loop 2026-12-08 · 표본: compete_1208.py(검색 4어 × 길이 medium�
 # 우리 목차
 | 장 | 내용 | 시청자 질문 | 근거 주소 |
 |---|---|---|---|
-| 0 | 여는 질문: 'TQQQ 16년 238배' — 그럼 오래 들고 있을수록 3배가 이기나? | TQQQ 장기투자 해도 되나 | https://www.youtube.com/watch?v=2wQLUV69QwI |
-| 1 | 3배는 하루 단위로 움직인다(음의 복리 예 하나) | 음의 복리가 뭔가 | https://www.youtube.com/watch?v=g10Y6ZA7rng |
-| 2 | 2010년 뒤 실제 TQQQ·QLD·QQQ — 그리고 그 16년의 나스닥 | 실제 수익률은 | https://www.youtube.com/watch?v=dQdACzI6nKE |
-| 3 | 꼭대기에 샀다면: 2000년 3월·2007년 10월·2021년 11월 | 고점에 사면 | https://www.youtube.com/watch?v=d2_oRUcx5Uo |
-| 4 | 1985년부터 매일 시작해 1·3·5·10·15·20년 들고 있었다면 — 3배가 1배보다 적었던 비율 **(우리 빈칸)** | 오래 들수록 유리한가 | https://www.youtube.com/watch?v=2wQLUV69QwI |
-| 5 | 최대 낙폭과 2배 vs 3배 | 2배가 낫나 3배가 낫나 | https://www.youtube.com/watch?v=g10Y6ZA7rng |
-| 6 | 사기 전에 정해진 것: 사전교육·기본예탁금(원문) | 해외 레버리지 사려면 뭐가 필요 | https://www.youtube.com/watch?v=CWmi_raK-0M |
-| 7 | 정리: 기간·시작일·배율 세 줄 | — | https://www.youtube.com/watch?v=2wQLUV69QwI |
+| 0 여는 말 | 여는 질문: 'TQQQ 상장일에 산 돈 238.1배' — 그 숫자는 하루에 산 경우, 산 날이 달라지면? | TQQQ 장기투자 해도 되나 | https://www.youtube.com/watch?v=2wQLUV69QwI |
+| 1 3배는 하루 단위로 움직인다 | 음의 복리 예 둘(+10%·−10%, 사흘 내리 +10%)과 비용 연 2.42%·1.22% | 음의 복리가 뭔가 | https://www.youtube.com/watch?v=g10Y6ZA7rng |
+| 2 2010년부터 들고 있었다면 | 2010년 뒤 실제 TQQQ·QLD·QQQ — 그리고 그 16년 안의 2021~2022 낙폭 | 실제 수익률은 | https://www.youtube.com/watch?v=dQdACzI6nKE |
+| 3 고점에 샀다면 | 2000년 3월·2021년 11월·2007년 10월 고점 세 번 | 고점에 사면 | https://www.youtube.com/watch?v=d2_oRUcx5Uo |
+| 4 거래일마다 샀다면 | 1985년부터 거래일마다 시작해 1·3·5·10·15·20년 들고 있었다면 — TQQQ가 지수보다 적게 남은 비율, 2010년 뒤 실제 가격과 나란히 **(우리 빈칸)** | 오래 들수록 유리한가 | https://www.youtube.com/watch?v=2wQLUV69QwI |
+| 5 가장 크게 빠졌을 때, 그리고 QLD와 TQQQ | 최대 낙폭·20년 원금 밑·QLD vs TQQQ | 2배가 낫나 3배가 낫나 | https://www.youtube.com/watch?v=g10Y6ZA7rng |
+| 6 사기 전에 정해진 것 | 사전교육·기본예탁금(원문) | 해외 레버리지 사려면 뭐가 필요 | https://www.youtube.com/watch?v=CWmi_raK-0M |
+| 7 한 번에 넣었다면 | 오늘 숫자는 한 번에 넣은 경우 — 매달 나눠 사는 경우는 다름 | 매일 만원씩 사면? | https://www.youtube.com/watch?v=UQMywPrAb9c |
+| 8 정리 | 산 날 세 갈래 표(1985년부터·고점·2010년 뒤) | — | https://www.youtube.com/watch?v=2wQLUV69QwI |
 
 # 우리 빈칸(slot1216/hold_win_out_1208.txt — 맞춘 비용 3배 연 2.42%·2배 연 1.22%)
 - 1985-10~ 매 거래일 시작, 보유 기간별 '3배 < 1배' 비율: 1년 30.2% · 3년 28.7% · 5년 33.4% · 10년 37.4% · **15년 58.5% · 20년 73.6%** — 오래 들수록 3배가 1배에 지는 시작일이 늘어남(닷컴 꼭대기 앞뒤 시작이 섞이기 때문).

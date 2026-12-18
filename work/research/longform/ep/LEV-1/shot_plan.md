@@ -28,29 +28,15 @@
 | 16 | https://www.youtube.com/watch?v=dQdACzI6nKE&t=197 | 레버리지 하는 미국회계사 | 'TQQQ는 2010년 상장 — 그 전 가격은?' 계산 방법 세 단계(일별 수익률×3 · 운용비용 차감 · 상장일 연결) | 방법 설명 판 | 2026-12-17 |
 
 # 장면 계획
+(12/19 LEV-1 제작 담당: 12/18 gfx 공용 부품 전환 뒤 실제 영상에 맞춰 다시 씀 — 옛 판(bg/lev1/board/*.png 24줄)은 영상에 안 쓰여 지움. 파일 칸 = 완성 렌더 work/video/out/lev1_ds.mp4에서 장면 70% 자리 한 장(shotcmp/mk1219.py)과 실사 원본. 비교 그림 = 경쟁 스토리보드 칸 | 우리 장면.)
 | 장 | 대본 줄(요지) | 구상 | 따라 한 경쟁 장면 # | 도구 | 파일 | 비교 그림 | 품질 판정 |
 |---|---|---|---|---|---|---|---|
-| 0 | 세 배 상품 10년 들면 더 남을까? | 밤 책상 노트북 불빛·손 실사, 오른쪽 아래 작은 줄 하나 — 경쟁 9의 '장투 가능?' 여는 질문을 글자 대신 말로, 화면은 실사 | #9 | Pexels 영상(TallyBroll) | bg/lev1/stock/open_desk.mp4 | | |
-| 0 | QQQ·QLD·TQQQ 이름 셋 | 종이 판 세 줄, 이름 왼쪽·뜻 오른쪽 가운데 선 맞춤, 줄마다 써지듯 | #7 | Remotion TallyFrame | bg/lev1/board/b00_names.png | | |
-| 0 | 238배 · 시작한 날 하루뿐 | 큰 숫자 '238배' 찍기 → 말 '시작한 날' 닿을 때 아래 날짜 2010-02-11 손 밑줄 | #1 | Remotion TallyFrame + HandUnderline | bg/lev1/board/b01_238.png | | |
-| 0 | 1985년부터 하루씩 셌다 | 나스닥100 1985~2026 흐름선이 왼쪽부터 그려짐, 2010년 앞 구간 옅게+'다시 만든 값' 작은 줄 | #16 | Remotion 흐름선(parts) | bg/lev1/board/b02_1985line.png | | |
-| 1 | +10% 다음 날 −10% → 1배 99·3배 91 | 식 조각 두 줄(1배·3배) 쌓고 답 자리 '?', 말 닿을 때 91만 주황으로 열기 | #4 | Remotion TallyFrame | bg/lev1/board/b10_seesaw_q.png · b10_seesaw_a.png | | |
-| 1 | 사흘 내리 +10% → 1배 +33%·3배 +120% | 같은 꼴 식 조각, 오른 날이 이어지면 배수가 커짐 — 경쟁 11의 '+6.1 +18.4 +19.1' 식을 우리 값으로 | #11 | Remotion TallyFrame | bg/lev1/board/b11_three_up_q.png · b11_three_up_a.png | | |
-| 1 | 오르내림이 3배를 깎는다(비유) | 바람에 출렁이는 물결 위 작은 배 실사, 얼굴 없음 | #12 | Pexels 영상(TallyBroll) | bg/lev1/stock/boat_wave.mp4 | | |
-| 2 | 2010-02-11 → 지금 QQQ 17·QLD 87·TQQQ 238배 | 막대 셋 아래서 위로, 주황은 TQQQ, 작은 줄 '나스닥100 지수 15배' | #8 · #5 | Remotion 막대(parts) | bg/lev1/board/b20_since2010.png | | |
-| 2 | 그 16년의 나스닥 흐름 | 2010~2026 흐름선, 2022 내림 구간만 옅은 띠 | #6 | Remotion 흐름선 | bg/lev1/board/b21_ndx2010.png | | |
-| 3 | 2000년 3월 꼭대기 | 바랜 색 1990년대 말 사무실·브라운관 뒷면 실사 | #3 | Pexels 영상 + 바랜 색 필터 | bg/lev1/stock/office_1999.mp4 | | |
-| 3 | 2000-03 시작 1배·2배·3배 → 6·3.5·0.29배 | 세 줄 흐름선 같이 그려지고 끝 자리 '?' 셋 → 0.29에만 주황+손 동그라미, '2배·3배 = 다시 만든 값' | #1 · #6 | Remotion 흐름선 + HandCircle | bg/lev1/board/b30_peak2000_q.png · b30_peak2000_a.png | | |
-| 3 | 2021-11 시작 실제 상품, 가장 낮을 때·지금 | 표 3줄(이름·가장 낮을 때·지금), 주황은 TQQQ 1.2 | #6 | Remotion 판 안 표 | bg/lev1/board/b31_peak2021.png | | |
-| 3 | 2007-10 시작이면 1배 12배·3배 50배 | 짝 비교 앞→뒤 박자, 50에만 주황 | #1 | Remotion TallyFrame | bg/lev1/board/b32_2007.png | | |
-| 4 | 시작일을 하루씩 옮김 | 탁상 달력 넘기는 손 실사, 날짜 흐림 | #12 | Pexels 영상(TallyBroll) | bg/lev1/stock/calendar_flip.mp4 | | |
-| 4 | 1·3·5·10·15·20년 3배가 1배보다 적었던 비율 | 가로 막대 여섯, 값 '?' → 하나씩 열림, 20년 74%에만 주황+손 동그라미 — 경쟁 10과 같은 꼴, 기간 여섯·거래일 전부 | #10 · #14 | Remotion 막대(parts) + HandCircle | bg/lev1/board/b40_windows_q.png · b40_windows_a.png | | |
-| 4 | 1985년부터 vs 2010년부터 센 것 | 두 줄 막대, 10년 칸만 크게 | #10 | Remotion 막대 | bg/lev1/board/b41_from1985_vs2010.png | | |
-| 5 | 가장 크게 빠진 폭 1배 −83%·2배 −99%·3배 −100% | 아래로 길어지는 막대 셋(경쟁 15의 세 칸 숫자를 상자 없이 막대로) | #15 · #13 | Remotion 막대 | bg/lev1/board/b50_mdd.png | | |
-| 5 | 내려가는 시간(비유) | 계단 난간 잡고 내려가는 손·뒷모습 실사 | #12 | Pexels 영상(TallyBroll) | bg/lev1/stock/stairs_down.mp4 | | |
-| 5 | 3배가 2배보다 적었던 시작일 10년 52%·20년 79% | 점 100칸 격자 두 개(52·79칸 칠함) | #14 | Remotion 점 격자(parts) | bg/lev1/board/b51_3v2_dots.png | | |
-| 6 | 해외 레버리지 사전교육(원문) | 휴대폰 강의 화면 보는 손 실사(화면 글자 흐림) → 원문 한 줄 판 | #16 | Pexels 영상 + Remotion TallyFrame | bg/lev1/stock/phone_lecture.mp4 · bg/lev1/board/b60_rule.png | | |
-| 7 | 목돈 vs 매달 나눠 넣는 돈 | 두 칸 판, 오른쪽 칸 흐리게 '이번 편 밖' | #8 | Remotion TallyFrame | bg/lev1/board/b70_who.png | | |
-| 7 | 숨 고르기 | 창가 화분에 물 주는 손 실사 | #12 | Pexels 영상(TallyBroll) | bg/lev1/stock/plant_water.mp4 | | |
-| 8 | 세 줄 정리(기간·시작일·2010년 뒤) | 종이 판 세 줄 써지듯, 주황 없음 | #8 | Remotion TallyFrame | bg/lev1/board/b80_summary.png | | |
-| 8 | 끝 — 새벽 하늘 3초+ · 다음 편 안내 | 새벽 창밖 실사 3초 이상, 마지막 20초 최종 화면 자리 | #3 | Pexels 영상(TallyBroll) | bg/lev1/stock/dawn_window.mp4 | | |
+| 0 여는 말 | 통념 → ETF 셋 이름 → 상장일 238.1배는 하루에 산 경우 → 1985년부터 거래일마다 | 책상 노트북 실사 → gfx 목록(QQQ·QLD·TQQQ) → gfx 세로 막대 238.1배 → gfx 흐름선 1985~2026 지수(세로축 단위 만) | #9 · #8 · #11 · #16 | Pexels 영상(TallyBroll) + Remotion gfx 공용 부품(list·barv·line) | bg/lev1/stock/open_desk.mp4 · shotcmp/ours/s00.jpg · shotcmp/ours/s01.jpg · shotcmp/ours/s02.jpg · shotcmp/ours/s03.jpg | shotcmp/cmp_lev1_ch0.png | 나음 — 12/19 새 심사관(Agent, 만든 사람 아님): ETF 셋 목록·238.1배 막대가 경쟁 빈 화면·뭉개진 표보다 한눈에 읽힘 · 흠: 노트북 실사 어둡고 TQQQ와 직접 관계 약함, 238.1배 부제 작음 |
+| 1 3배는 하루 단위로 움직인다 | +10%·−10%면 TQQQ −9% · 사흘 +10%면 119.7% · 비용 없으면 357배, 실제 238.1배 | 장 머리 ask 카드 → gfx 표 둘(식 조각) → 물결 위 배 실사 → gfx 세로 막대 357배 vs 238.1배 | #4 · #11 · #12 | Remotion gfx(ask·list·barv) + Pexels 영상 | bg/lev1/stock/boat_wave.mp4 · shotcmp/ours/s05.jpg · shotcmp/ours/s07.jpg · shotcmp/ours/s08.jpg | shotcmp/cmp_lev1_ch1.png | 나음 — 12/19 새 심사관(Agent): +10%·−10% 표가 경쟁 #4 어두운 배경 숫자보다 또렷, 357배 vs 238.1배 막대는 경쟁 54배 vs 281배만큼 분명 · 흠: 물결 위 배 실사와 '매일 빠지는 비용' 연결 약함, 막대 아래 주석 작음 |
+| 2 2010년부터 들고 있었다면 | 지수 15.1·QQQ 17.2·QLD 87.4·TQQQ 238.1배 · 2021~2022 −81.7% | gfx 세로 막대 넷 → 손품 화면(TQQQ 16년 흐름선·낙폭 띠·기간별 수익률) | #8 · #6 | Remotion gfx(barv) + LSonpum(lev1kit) | shotcmp/ours/s10.jpg · shotcmp/ours/s11.jpg | shotcmp/cmp_lev1_ch2.png | 같음 — 12/19 새 심사관(Agent): 2010년부터 막대 넷은 경쟁 #8 표보다 나음, 손품 화면(흐름선·낙폭 띠·수익률 표)은 한 화면에 많아 한눈에 어려움 · 흠: 수익률 표 글씨 작고 빽빽, 출처 줄이 자막 바로 위 |
+| 3 고점에 샀다면 | 2000년 3월 고점 TQQQ 원금의 29% · 2021년 11월 고점 TQQQ 1.16배 · 2007년 10월 49.98배 | 1990년대 사무실 실사 → gfx 흐름선 셋(2000년 고점) → 젖은 길 실사 → gfx 표(2021년 고점) → gfx 막대(2007년) → gfx 표(세 번 결과) | #3 · #1 · #6 | Pexels 영상 + Remotion gfx(line·list·barv) | bg/lev1/stock/office_1999.mp4 · bg/lev1/stock/wet_road.mp4 · shotcmp/ours/s13.jpg · shotcmp/ours/s14.jpg · shotcmp/ours/s16.jpg | shotcmp/cmp_lev1_ch3.png | 같음 — 12/19 새 심사관(Agent): 2021년 고점 표는 경쟁보다 분명, 2000년 고점 흐름선은 주석 넷이 몰려 복잡, 사무실 실사는 경쟁 인물 장면만큼 이야기를 끌지는 않음 · 흠: 흐름선 주석 작고 몰림 |
+| 4 거래일마다 샀다면 | 1985년부터 20년 73.6% · 2010년 뒤 실제 가격 10년 0% | 달력 넘기는 손 실사 → ask 카드(확률 아님) → gfx 막대 여섯 → gfx 흐름선(고점 대비 %·닷컴·금융위기) → gfx 막대 넷(1985년부터 vs 2010년 뒤) | #12 · #10 · #13 · #8 | Pexels 영상 + Remotion gfx(ask·barv·line) | bg/lev1/stock/calendar_flip.mp4 · shotcmp/ours/s22.jpg · shotcmp/ours/s23.jpg · shotcmp/ours/s24.jpg | shotcmp/cmp_lev1_ch4.png | 나음 — 12/19 새 심사관(Agent): 기간 여섯 막대(73.6% 주황)가 경쟁 #10 막대보다 잘 읽힘, 붕괴 흐름선은 #13과 대등 · 흠: '1985년부터 vs 2010년 뒤' 막대는 기간과 비교 대상이 섞여 헷갈림, 0% 막대 주황이 떠 보임 |
+| 5 가장 크게 빠졌을 때, 그리고 QLD와 TQQQ | 낙폭 −82.9%·−98.6%·−99.97% · 20년 원금 밑 23.9% · QLD가 더 남은 날 78.9% | gfx 표(낙폭) → gfx 막대(원금 밑) → 계단 실사 → gfx 막대(QLD vs TQQQ) → gfx 표(언제부터 들었나) | #15 · #14 · #5 · #12 | Remotion gfx(list·barv) + Pexels 영상 | bg/lev1/stock/stairs_down.mp4 · shotcmp/ours/s26.jpg · shotcmp/ours/s27.jpg · shotcmp/ours/s29.jpg | shotcmp/cmp_lev1_ch5.png | 같음 — 12/19 새 심사관(Agent): 낙폭 표·막대 둘 정확·깔끔, 경쟁 #15 금액 상자·#14 점 격자+큰 숫자만큼 바로 와닿지는 않음 · 흠: 낙폭 표 오른쪽 절반 빔, 23.9% vs 0% 막대 빈 공간 큼 |
+| 6 사기 전에 정해진 것 | 사전교육 1시간 · 기본예탁금 1천만 원 · 단일종목 현금 3천만 원 | 휴대폰 강의 실사 → gfx 표 둘(제도 원문 줄) | #12 · #16 | Pexels 영상 + Remotion gfx(list) | bg/lev1/stock/phone_lecture.mp4 · shotcmp/ours/s32.jpg · shotcmp/ours/s33.jpg | shotcmp/cmp_lev1_ch6.png | 나음 — 12/19 새 심사관(Agent): '사기 전 정해진 것' 표가 경쟁 #16보다 정보 많음, 휴대폰 실사는 '거래 조건' 말과 맞음 · 흠: 실사 위 제목 '조건' 한 단어만 둘째 줄, 표가 긴 문장 다섯 줄 |
+| 7 한 번에 넣었다면 | 오늘 숫자는 한 번에 넣은 경우 · 언제부터 본 숫자인지 먼저 | gfx 표(목돈 vs 매달) → 화분 실사 → ask 카드(언제부터 본 숫자인지) | #8 · #12 | Remotion gfx(list·ask) + Pexels 영상 | bg/lev1/stock/plant_water.mp4 · shotcmp/ours/s36.jpg · shotcmp/ours/s37.jpg | shotcmp/cmp_lev1_ch7.png | 못함 — 12/19 새 심사관(Agent): 목돈 표가 두 줄뿐이고 한 줄은 '오늘 숫자에 없음', 화분 실사는 '언제부터 본 숫자인지' 말과 관계없음 · 흠: 표 아래 절반 빔 → 다시 만들 몫(화면 관문 재렌더 때 같이) |
+| 8 정리 | 산 날 세 갈래 · 기준과 출처는 설명란 | gfx 표 세 줄 → 새벽 창밖 실사 → 최종 화면 자리 | #8 · #3 | Remotion gfx(list) + Pexels 영상 | bg/lev1/stock/dawn_window.mp4 · shotcmp/ours/s39.jpg · shotcmp/ours/s40.jpg | shotcmp/cmp_lev1_ch8.png | 나음 — 12/19 새 심사관(Agent): 세 줄 정리 표가 경쟁 #8보다 또렷, 결론 주황 강조 · 흠: 새벽 창밖 실사는 분위기 장면일 뿐 |

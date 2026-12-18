@@ -599,7 +599,7 @@
 [scenes.47.data.seed] bd1ask7
 [scenes.47.data.n] 7장
 [scenes.47.data.head] 놓치기 쉬운 것
-[scenes.48.lines.0.text] 최근 1년만 보면 선도지구 단지가 덜 올랐습니다.
+[scenes.48.lines.0.text] 최근 1년만 보면 선도지구 단지의 오른 폭이 더 작았습니다.
 [scenes.48.lines.1.text] 그런데 발표 전 1년부터 최근 1년까지 보면 선도지구 단지가 더 올랐어요. 같은 자료라도 기간에 따라 결과가 달라지는 거죠.
 [scenes.48.data.part] flow3
 [scenes.48.data.p.q.0] 2023Q1
@@ -654,7 +654,7 @@
 [scenes.51.data.rows.1.0] 한솔마을2 구역
 [scenes.51.data.rows.1.1] 한솔마을 1·2·3단지
 [scenes.51.data.source] 언론 보도 기준(하우징워치·스마트투데이·한국경제)
-[scenes.52.lines.0.text] 사시는 단지 가격은 국토교통부 실거래가 공개시스템에서 단지와 면적을 고르면 볼 수 있습니다. 계약 뒤 취소된 거래는 '해제'로 표시되고요. 면적은 가진 집과 같은 크기로 골라야 정확합니다.
+[scenes.52.lines.0.text] 살고 계신 단지 가격은 국토교통부 실거래가 공개시스템에서 단지와 면적을 고르면 볼 수 있습니다. 계약 뒤 취소된 거래는 '해제'로 표시되고요. 면적은 가진 집과 같은 크기로 골라야 정확합니다.
 [scenes.52.data.title] 사시는 단지 가격 보는 법
 [scenes.52.data.rows.0.0] 국토교통부 실거래가 공개시스템
 [scenes.52.data.rows.0.1] rt.molit.go.kr

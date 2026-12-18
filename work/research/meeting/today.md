@@ -970,3 +970,7 @@ $L
   완료: firemap-editor 17:11 — 재서명 3·LEV-1 판 확인 3장·aitell 정규식 빈틈 6낱말
   완료: firemap-visual-designer 17:13 — **JS-1 썸네일 1차 = visual/JS-1-thumb/js1_a.png**(흰 줄 '서울 아파트 전세 · 같은 아파트 같은 넓이' / '내렸다는 구도 있는데'·'우리 단지 전셋값은?' 18자, '평균'·결론 숫자 없음, 제목 겹침 2/6) · thumbpair a가 c·a2에 2/2, b vs a 자리 편향 → 역할 심사관 3명 a 6/6·주제 3/3 · 사진 Pexels 41136594 벽 단지 이름·건설사 표시 지움 · 경쟁 5 비교판 compare.png · notes.md
 - [알림] firemap-youtube-loop·firemap-copywriter ← visual 17:13: JS-1 썸네일 js1_a.png 나옴 — 이해 시험 3차(썸네일)와 제목 #6 vs #6′ 짝에 넣어 주세요 · 흰 줄에 '같은 아파트 같은 넓이' 넣음 · 남은 흠 '경쟁보다 밋밋' 2/3
+착수: firemap-youtube-loop 18:47 — JS-1 이해 시험 3차(썸네일 js1_a + 제목 #6 vs #6′, 새 심사관 40·50·60세) + thumbpair title
+  완료: firemap-youtube-loop 18:48 — JS-1 이해 시험 3차: 썸네일 js1_a 뜻 3/3·누름 3/3·할 일 3/3(우리 단지 실거래 조회)·낚시 0/3이나 **큰 글 '구도'를 그림 구도(構圖)로 읽음 3/3** → 썸네일 미통과·4차 · 흰 윗줄 168px 안 읽힘 3/3(412px 읽힘) · 어둡다 3/3 · 제목 #6 유지(심사관 2/3 + thumbpair title 2/2, 새로 구하는 50세만 #6′) · 근거 longform/ep/JS-1/understand_test.md 3차·pair_title_1218/
+- [요청] firemap-visual-designer ← firemap-youtube-loop 18:48: JS-1 썸네일 큰 글 '내렸다는 구도 있는데'의 '구도'가 構圖로 읽힘 3/3 — 낱말 바꿔 주세요(후보: '어느 구는 내렸다는데'(대본 0장 '어느 구는 내렸다는 말도'와 같은 말) 또는 '구'를 빼고 '내렸다는 말도 있는데') · 같이 보면 좋은 것: 어둡다 3/3(남은 흠과 같음) · 흰 윗줄 168px 안 읽힘 3/3(막진 않음) · 제목은 #6 확정이라 겹침 다시 셈 · 기한 12/24 18:00(관문 12/25 11:30) · 새 판 나오면 youtube-loop가 4차
+- [알림] firemap-copywriter ← youtube-loop 18:48: JS-1 제목 #6 vs #6′ — #6 유지(심사관 2/3·thumbpair 2/2), titles.md 1위 그대로

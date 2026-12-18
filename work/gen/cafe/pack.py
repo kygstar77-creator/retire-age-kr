@@ -1845,7 +1845,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 for d1 in D:
                     for i, l in enumerate(d1['lines']):
                         if not isinstance(l, str): continue
-                        mx = re.match(r'(\s*(?:[-·] )?)올해 누적 배당(?:은|이) (\d{4})년 배당의 약 ([\d.]+)배(?:예요|입니다|였어요|였습니다|로 커진 것은 [^.]*때문이에요)\.$', l)
+                        mx = re.match(r'(\s*(?:[-·] )?)올해 누적 배당(?:은|이) (\d{4})년 배당의 (?:약 )?([\d.]+)배(?:예요|입니다|였어요|였습니다|로 커진 것은 [^.]*때문이에요)\.$', l)
                         if mx:
                             # sam40 끝 판정: 까닭을 이은 줄('…3.2배로 커진 것은 3분기 30조원 규모 현금배당이 더해졌기 때문')도 '회사가 공시한 이유 아님'으로 짚었다
                             #   → 첫 문단이 이미 3분기 급증과 회사 사유를 말하므로 이 파생 배수 줄은 뺀다(같은 변화를 두 번 말하지 않는다)
@@ -2002,7 +2002,15 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             n = re.sub(r'(현재 공시 전)[^.]*\.', (r'\1이라, ' + my[1] + '년 연간 배당 합계는 아직 정해지지 않았어요.') if my else r'\1이에요.', t)
                             if n != t: parts[si] = n; ch = True; log.append('고정 한계 줄 되돌림: ' + t[:50])
                             continue
-                        if t and '잔여 재원' in t:   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
+                        if t and re.search(r'당기 [\d.]+ · 전기 [\d.]+', t):   # 12/18 sam50: 초안이 사실표 행('(연결)현금배당성향(%): 당기 78.00 · 전기 44.70 …', 2020년 보고서 값)을 그대로 옮김 — 어느 해 값인지 안 보임
+                            parts[si] = ''; ch = True; log.append('사실표 행 그대로 옮긴 줄 뺌: ' + t[:50]); continue
+                        mk = t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.match(r'(.+?) ([\d,]+원)(?:은|는) [^.]*?(?:지만|이고|이며|고),? [^.]*(?:전망치|예상치|확정되지 않|확정된 것은 아니)[^.]*\.$', t)
+                        if mk:   # 12/18 sam50 끝 판정 '한계만 한 문장' 아니오: '…총액 30,003,…원은 확정됐지만, 주주환원 잔여 재원 90조~110조원은 전망치라 … 확정되지 않았어요'(두 번째 한계) → 값만
+                            parts[si] = t = f'{mk[1]}은 {mk[2]}이에요.' if not re.search(r'[은는이가]$', mk[1]) else f'{mk[1]} {mk[2]}이에요.'
+                            ch = True; log.append('덧붙인 확정·전망 단서 뗌: ' + t[:50]); continue
+                        if t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.search(r'전망치라|예상치라|확정되지 않았|아직 확정되지', t):
+                            parts[si] = ''; ch = True; log.append('덧붙인 확정·전망 단서 문장 뺌: ' + t[:50]); continue
+                        if t and '잔여 재원' in t and '잔여 재원(' not in t:   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
                             if re.search(r'잔여 재원[^.]{0,30}(?:예상|규모로)', t) and not re.search(r'결의', t):
                                 parts[si] = ''; ch = True; log.append('잔여 재원 예상 문장 뺌: ' + t[:50]); continue
                             n = re.sub(r'(?:회사가 )?주주환원 잔여 재원으로 ', '회사가 ', t).replace('회사가 회사가', '회사가')
@@ -2201,7 +2209,11 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     r'주주환원 잔여 재원\((\d)년간 총 FCF (\d+)%', ' '.join(d.get('snippets', [])))] if mm), None)
                 why2 = ''
                 if rz:   # sam28·29: 풀어 쓴 '3년간 잉여현금흐름의 50%를 … 남은 재원을 배당에 썼기 때문'은 두 번 다 '공시한 이유로 답하는가' 아니오 → 공시 낱말 그대로 '주주환원 잔여 재원'
-                    why = f"이렇게 커진 것은 회사가 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요."
+                    # 12/18: sam47 understand는 '주주환원 잔여 재원' 낱말을 헷갈렸고(풀이 없음) sam50 끝 판정은 낱말을 뺀 '결의했기 때문'을 '공시한 이유 아님'으로 짚음
+                    #   → 공시 낱말을 두고 괄호에 공시 문장의 풀이(N년간 FCF P%에서 그동안 쓴 몫을 뺀 돈)를 그대로
+                    ry = next((mm for d in official.docs if '배당 사유' in d.get('title', '') for mm in [re.search(r'FCF \d+%에서 (\d{4})년~(\d{4})년 시행한', ' '.join(d.get('snippets', [])))] if mm), None)
+                    why = (f"이렇게 커진 것은 회사가 주주환원 잔여 재원({rz[1]}년간 잉여현금흐름의 {rz[2]}%에서 " + (f"{ry[1]}~{ry[2]}년에 " if ry else '') +
+                           f"이미 쓴 몫을 뺀 돈)으로 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요.")
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):

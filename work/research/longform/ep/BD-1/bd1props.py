@@ -1,10 +1,11 @@
-# BD-1 화면 재료 — script.md(v1.6, 129줄) + voice.json(Chirp 3 HD Charon 1.1) + board_list.md + shot_plan '# 실사 확정' → work/video/bd1.json (Remotion 'BD1' = SN1.tsx 틀)
-#   py -3.12 work/research/longform/ep/BD-1/bd1props.py          # 재료가 다 있으면 bd1.json을 쓰고 Root.tsx에 BD1을 붙인다
-#   py -3.12 work/research/longform/ep/BD-1/bd1props.py --check  # 무엇이 아직 없는지·길이·8분 바닥만 본다
-# 12/8 13시 PD: sn1props.py 틀. 판 = visual 종이 판(bg/bd1/board/<이름>.png, board_list.md 1~29) ↔ Pexels 실사 7(shot_plan '# 실사 확정')
-#   ↔ 장 카드 ChapterAsk(motion bd1_asks.json 1·2·3·3-1·4·4-1·5·6·7, 말 없이 2.5초) ↔ motion M1~M6(bd1_motion.json uses dongmap_on·dongmap_49·dongmap_color·dongmap_3color·flow3·flow3_window)
-# 판 배치 = board_list.md '대본 행' → 그 행 바로 뒤 말 줄부터 다음 화면 지시 앞 말 줄까지. '?'→열림 판은 질문 말 줄에 _q, 숫자 말 줄부터 _a.
-import json, os, re, sys, subprocess
+# BD-1 화면 재료 v3(12/18) — script.md v2.10(85줄, firemap-editor 서명) + voice.json(Chirp 3 HD Charon 1.1) → work/video/bd1.json (Remotion 'BD1')
+#   py -3.12 work/research/longform/ep/BD-1/bd1props.py          # bd1.json을 쓴다
+#   py -3.12 work/research/longform/ep/BD-1/bd1props.py --check  # 길이·8분 바닥·숫자 대조만
+# 12/18 본 빌드(조정 담당 지시): 옛 종이 판 PNG·Pexels 실사를 모두 뺐다(다른 동네 실사 금지). 화면 = 숫자 카드(big·pair·rows, 글자는 전부 여기 props)
+#   + motion 동 지도·흐름선(bd1_motion.json) + 지도 이동(tour) + 단지 손품 화면 3곳(sonpum: 시범현대·파크타운 서안·한솔 주공 4·5단지) + 쓸 수 있다고 확인한 사진 4장(check/photo_license_1218.md: p01·p02·p04·p09).
+#   매물·호가·네이버 부동산 화면 없음(공인중개사법 제18조의2③). 지도: OpenFreeMap(OSM) — 출처 띠는 화면 아래(CreditBar).
+# 옛 v1.6 빌더(종이 판·실사)는 bd1props.py.pre1218v3.
+import json, os, re, sys, glob, math, subprocess, statistics as st
 sys.stdout.reconfigure(encoding='utf-8')
 CHECK = '--check' in sys.argv
 EP = os.path.dirname(os.path.abspath(__file__))
@@ -12,80 +13,34 @@ WORK = os.path.normpath(os.path.join(EP, '..', '..', '..', '..'))
 VID = os.path.join(WORK, 'video')
 PUB = os.path.join(VID, 'public')
 LOOP = os.path.join(WORK, 'research', 'longform', 'loop', 'slot1214b')
+SMP = os.path.join(EP, 'sample_1218')
 FPS, TAIL = 30, 75
 GAP_TRIM = 3
 END_PAD = 20 * 30 - TAIL
 ASK_SILENT = 75
-N = 129
+N = 85
 SCRIPT = open(os.path.join(EP, 'script.md'), encoding='utf-8').read()
 SRCDOC = SCRIPT + open(os.path.join(EP, 'research.md'), encoding='utf-8').read() + ''.join(
-    open(os.path.join(LOOP, f), encoding='utf-8').read() for f in sorted(os.listdir(LOOP)) if f.startswith('calc_out_1216') and f.endswith('.txt')) \
-    if os.path.isdir(LOOP) else SCRIPT
+    open(os.path.join(LOOP, f), encoding='utf-8').read() for f in sorted(os.listdir(LOOP)) if f.startswith('calc_out_121') and f.endswith('.txt'))
 V = json.load(open(os.path.join(EP, 'voice.json'), encoding='utf-8'))
 assert abs(V.get('speakingRate', 0) - 1.1) < 1e-9 and V['voice'] == 'ko-KR-Chirp3-HD-Charon'
 VL = [l for s in V['sections'] for l in s['lines']]
 SAY = [re.sub(r'^-\s*', '', s).strip() for s in SCRIPT.split('\n') if s.startswith('- ')]
-assert len(SAY) == N, len(SAY)
-HEADS = {}
-for h in re.findall(r'^## \[([\d-]+)\.\s*(.+?)\]$', SCRIPT.split(chr(10) + '---' + chr(10))[0], re.M): HEADS[h[0]] = h[1].strip()
+assert len(SAY) == N and len(VL) == N, (len(SAY), len(VL))
+for i, (a, b) in enumerate(zip(SAY, VL)): assert a == b['text'].strip(), ('녹음 글자 ≠ 대본', i, a[:30], b['text'][:30])
+for l in VL: assert l.get('audio') and os.path.exists(os.path.join(PUB, l['audio'])), ('녹음 파일 없음', l['text'][:30])
+HEADS = dict(re.findall(r'^## \[([\d-]+)\.\s*(.+?)\]$', SCRIPT, re.M))
 assert list(HEADS) == ['0', '1', '2', '3', '3-1', '4', '4-1', '5', '6', '7', '8'] and HEADS['8'] == '끝', HEADS
 HEADS['8'] = '정리'
-
-MISSING = []
-# 녹음: 줄 글자가 script.md와 같은 녹음만 쓴다. 없으면 --check에서 글자 수로 어림(지난 녹음 초/글자 평균)
-BYTXT = {}
-for l in VL:
-    if l.get('audio') and os.path.exists(os.path.join(PUB, l['audio'])): BYTXT.setdefault(l['text'].strip(), l)
-_rate = sum(l['sec'] for l in VL) / max(1, sum(len(re.sub(r'\s', '', l['text'])) for l in VL))
-ALL, stale = [], []
-for i, t in enumerate(SAY):
-    l = BYTXT.get(t)
-    if l is None:
-        stale.append(i); sec = len(re.sub(r'\s', '', t)) * _rate
-        l = {'text': t, 'audio': None, 'sec': sec, 'frames': int(sec * FPS) + 12}
-    ALL.append(l)
-if stale: MISSING.append(f'녹음 없는 줄 {len(stale)}개(script v1.6 기준, editor 재서명 뒤 lfvoice retake) — ' + ','.join(map(str, stale)))
-if len(VL) != N: MISSING.append(f'voice.json 줄 수 {len(VL)} ≠ {N} — v1.6 뺀 줄·바뀐 줄 반영(lfvoice) 뒤 다시')
-
-CRF = os.path.join(PUB, 'bg', 'bd1', 'stock', 'credits.json')
-CR = {str(c['id']): c for c in json.load(open(CRF, encoding='utf-8')) if c.get('used')} if os.path.exists(CRF) else {}
-for c in CR.values():
-    if not c['file'].startswith('bg/'): c['file'] = 'bg/bd1/stock/' + c['file']
-# shot_plan '# 실사 확정'(PD 12/08 10:40, 20·50·85% 프레임 눈 검사 stock/sheet_picks.jpg)
-ROLE = {
-    'apt': 30975009,     # 12/9 PD: 41271642(유럽식 저층) 새 심사관 못함 → 한국 아파트 원경
-    # 'apt' 옛:     # 0장 11행 중층 단지(겨울 오후)
-    'paper': 7732805,    # 1장 29행 서류 위 손 — 영문 서식 글자 → 전체 blur
-    'window': 28587785,  # 3장 82행 유리창에 비친 겨울 거리
-    'plant': 41093332,   # 4-1장 159행 창가 화분·햇빛
-    'phone': 853985,     # 5장 178행 휴대폰 넘기는 손
-    'map': 38259256,     # 12/9 PD: 3010398(영문 미국 지도) 못함 → 강 건너 아파트 해 질 녘
-    # 'map' 옛:      # 6장 203행 지도 보는 손 — 영문 지도 글자 → blur
-    'dusk': 38259259,    # 12/9 PD: 8064155(외국 고층) 못함 → 빽빽한 아파트 해 질 녘
-    # 'dusk' 옛:     # 8장 236행 해 질 녘 창마다 불 3초+ · 끝 그림
-}
-BLUR = {}
-DIM, BIG, SOFT = {}, {}, {'paper': 14}   # 12/17 PD: 전체 흐림은 soft(px) — blur는 사각형 목록
-HAVE = {}
-
-
-def have(cid):
-    if cid in HAVE: return HAVE[cid]
-    p = os.path.join(PUB, CR[cid]['file']) if cid in CR else None
-    if not p or not os.path.exists(p): return None
-    import cv2
-    v = cv2.VideoCapture(p); HAVE[cid] = round(v.get(7) / v.get(5), 1); return HAVE[cid]
-
 
 USED = set()
 
 
 def L(i):
     assert i not in USED, ('두 번 씀', i); USED.add(i)
-    l = ALL[i]
-    fr = l['frames'] - GAP_TRIM
-    if l.get('audio'): assert fr >= int(l['sec'] * FPS + 0.999), ('소리가 잘림', i)
-    return {'text': l['text'], 'audio': l.get('audio'), 'frames': fr, 'cap': None, 'i': i}
+    l = VL[i]; fr = l['frames'] - GAP_TRIM
+    assert fr >= int(l['sec'] * FPS + 0.999), ('소리가 잘림', i)
+    return {'text': l['text'], 'audio': l['audio'], 'frames': fr, 'cap': None, 'i': i}
 
 
 def silent(fr): return {'text': '', 'audio': None, 'frames': fr, 'cap': None, 'i': None}
@@ -96,148 +51,279 @@ def S(kind, idx, **data):
     return {'kind': kind, 'lines': ls, 'frames': sum(l['frames'] for l in ls), 'data': data}
 
 
-ASKF = os.path.join(EP, 'motion_preview', 'bd1_asks.json')   # motion M7 12/8(장 카드 1~7 + 3-1·4-1, askprops.py 틀 — 글자는 script.md에서 assert)
-ASK = json.load(open(ASKF, encoding='utf-8'))['asks'] if os.path.exists(ASKF) else None
+def lstart(s, k): return sum(l['frames'] for l in s['lines'][:k])
 
 
-def ask(ch, idx):
-    if ASK is None or ch not in ASK: MISSING.append(f'장 카드 {ch} motion_preview/bd1_asks.json (motion)'); a = {'q': HEADS[ch]}
-    else: a = dict(ASK[ch])
-    assert a['q'] == HEADS[ch], ('장 카드 글자 ≠ 대본 장 제목', ch, a['q'], HEADS[ch])
-    s = S('ask', idx, **a)
-    if not idx: s['lines'].append(silent(ASK_SILENT)); s['frames'] += ASK_SILENT
-    s['data']['n'] = f'{ch}장'; s['data']['head'] = HEADS[ch]; s['data']['end'] = s['frames']
-    s['_ch'] = ch
+ASK = json.load(open(os.path.join(EP, 'motion_preview', 'bd1_asks.json'), encoding='utf-8'))['asks']
+
+
+def ask(ch):
+    a = dict(ASK[ch]); assert a['q'] == HEADS[ch], ('장 카드 글자 ≠ 대본 장 제목', ch, a['q'], HEADS[ch])
+    s = S('ask', [], **a); s['lines'].append(silent(ASK_SILENT)); s['frames'] += ASK_SILENT
+    s['data']['n'] = f'{ch}장'; s['data']['head'] = HEADS[ch]; s['data']['end'] = s['frames']; s['_ch'] = ch
     return s
 
 
-BOARDS = []
-BL = open(os.path.join(EP, 'board_list.md'), encoding='utf-8').read()
+MO = json.load(open(os.path.join(EP, 'motion_preview', 'bd1_motion.json'), encoding='utf-8'))['uses']
 
 
-def board(f, idx, z=(1.0, 1.04)):
-    BOARDS.append(f)
-    base = f[:-2] if f.endswith(('_q', '_a')) else f
-    assert re.search(r'\| ' + re.escape(base) + r'( |/|_q|_a)', BL) or f in BL, ('board_list.md에 없는 판', f)
-    if not os.path.exists(os.path.join(PUB, 'bg', 'bd1', 'board', f + '.png')): MISSING.append(f'판 bg/bd1/board/{f}.png (visual, 시한 12/11 12:00)')
-    return S('pic', idx, pic=f'bg/bd1/board/{f}.png', license='파이어맵 자체 제작 판(출처는 판 안)', baked=True, inset=0.80, dark=True, zoom=list(z), cx=50, cy=45)
-
-
-MOF = os.path.join(EP, 'motion_preview', 'bd1_motion.json')   # motion M1~M6(시한 12/11 18:00) — 숫자는 motion 스크립트가 calc_out·script.md에서 assert
-MO = json.load(open(MOF, encoding='utf-8'))['uses'] if os.path.exists(MOF) else {}
-
-
-def mo(use, idx):
-    u = MO.get(use)
-    if u is None:
-        MISSING.append(f'motion 쓰임 {use} (bd1_motion.json, 시한 12/11 18:00)'); return S('mo', idx, part='tiles', p={}, title='', sub=None, source='', chapter='')
-    if u.get('lines_from') and SAY[idx[0]] != u['lines_from']: MISSING.append(f'motion {use} 첫 줄 어긋남: {SAY[idx[0]][:20]} ≠ {u["lines_from"][:20]}')
-    p = json.loads(json.dumps(u['data']))
+def mo(use, idx, beats=None, edit=None):
+    """beats: 줄 시작 대신 쓸 박자(장면 안 프레임 비율 0~1, 줄 수보다 박자가 많을 때) · edit: p를 고치는 함수(말과 안 맞는 큰 글 뺌)"""
+    u = MO[use]; p = json.loads(json.dumps(u['data']))
+    if edit: edit(p)
     s = S('mo', idx, part=u.get('part', 'dongmap'), p=p, title=u.get('title', ''), sub=None, source=u.get('source', ''), chapter='')
     p['end'] = s['frames']
+    if beats: s['data']['beats'] = [int(round(b * s['frames'])) if isinstance(b, float) else lstart(s, b) for b in beats]
     return s
 
 
-USEDBG = {}
+SRC_RT = '국토교통부 아파트 매매 실거래(성남시 분당구) · 해제 거래 뺌 · 단지별 ㎡당 중간값'
+P1 = '2023-12~2024-11 → 2024-12~2025-11'   # 발표 뒤 첫해
+P0 = '2022-12~2023-11 → 2023-12~2024-11'   # 발표 전 해
+P2 = '2024-12~2025-11 → 2025-12~2026-11'   # 그다음 해
+PA = '2023-12~2024-11 → 2025-12~2026-11'   # 발표 전 1년 → 최근 1년
 
 
-def broll(role, idx, say=None, frm=None, quiet=0):
-    cid = str(ROLE[role])
-    s = S('broll', idx, src=CR[cid]['file'] if cid in CR else f'bg/bd1/stock/{cid}.mp4',
-          license=f"Pexels {cid} 무료({CR[cid]['author'].strip()})" if cid in CR else '', say=say, side='left', _role=role)
-    if role in BLUR: s['data']['blur'] = BLUR[role]
-    if role in SOFT: s['data']['soft'] = SOFT[role]
-    if role in DIM: s['data']['dim'] = DIM[role]
-    if role in BIG: s['data']['sayScale'], s['data']['hi'] = BIG[role]
+def big(idx, title, v, s=None, c='accent', source='', rv_line=None):
+    sc = S('big', idx, title=title, v=v, s=s, c=c, source=source, chapter='')
+    if rv_line is not None: sc['data']['rv'] = lstart(sc, rv_line) + 6
+    return sc
+
+
+def pair(idx, title, v1, s1, v2, s2, c1='ink', c2='accent', source='', at2=None):
+    sc = S('pair', idx, title=title, v1=v1, s1=s1, c1=c1, v2=v2, s2=s2, c2=c2, source=source, chapter='')
+    if at2 is not None: sc['data']['at2'] = at2
+    return sc
+
+
+def rows(idx, title, rs, source='', hot=True):
+    return S('rows', idx, title=title, rows=[list(r) for r in rs], source=source, chapter='', hot=hot)
+
+
+# ── 사진(공공누리 제1유형 · check/photo_license_1218.md) → public/bg/bd1/photo/ 1920px ──
+PHOTO = {'p01': ('p01_saetbyeol_aerial.jpg', '사진: 경기도(공공누리 제1유형)'), 'p02': ('p02_saetbyeol_wall.jpg', '사진: 경기도(공공누리 제1유형)'),
+         'p04': ('p04_hansol5_jeongja.jpg', '사진: 성남시(공공누리 제1유형)'), 'p09': ('p09_yuldong_park.jpg', '사진: 성남시(공공누리 제1유형)')}
+
+
+def photo(key):
+    f, lic = PHOTO[key]; rel = f'bg/bd1/photo/{f}'; dst = os.path.join(PUB, rel)
+    if not os.path.exists(dst) and not CHECK:
+        import imageio_ffmpeg
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', os.path.join(SMP, 'photos', f), '-vf', 'scale=1920:-2', '-q:v', '2', dst], check=True)
+    return rel, lic
+
+
+def pic(key, idx, chip=None, zoom=(1.0, 1.08), cx=50, cy=45, quiet=0):
+    rel, lic = photo(key)
+    s = S('pic', idx, pic=rel, license=lic, zoom=list(zoom), cx=cx, cy=cy)
+    if chip: s['data']['chip'] = chip
     if quiet: s['lines'].append(silent(quiet)); s['frames'] += quiet
-    h = have(cid)
-    if h is None or cid not in CR: MISSING.append(f'실사 {role}(Pexels {cid} 파일·credits used)'); return s
-    k = USEDBG.get(cid, 0); USEDBG[cid] = k + 1; h -= 0.5
-    sec = s['frames'] / FPS
-    if frm is None: frm = 0 if k == 0 else min(max(0, h - sec), k * 3)
-    s['data']['from_'] = int(frm * FPS); s['data']['_need'] = round(sec + frm, 1); s['data']['_have'] = h
     return s
 
+
+# ── 지도 재료: OSM 경계·역(sample_1218/data, Overpass 2026-12-18) · 실거래 raw(loop/slot1214b, 해제 뺌) · K-apt(v3/data/kapt_pick.json) ──
+D = lambda f: json.load(open(os.path.join(SMP, 'data', f), encoding='utf-8'))
+ZON = {e['id']: e for e in D('osm_zones.json')['elements']}
+POI = {e['id']: e for e in D('osm_poi.json')['elements']}
+def ring(wid): return [[round(p['lon'], 6), round(p['lat'], 6)] for p in ZON[wid]['geometry']]
+def cen(wids):
+    pts = [p for w in wids for p in ring(w)]
+    return [round(st.mean(p[0] for p in pts), 6), round(st.mean(p[1] for p in pts), 6)]
+def node(nid): e = POI[nid]; return [e['lon'], e['lat']]
+def hav(a, b):
+    R = 6371000; la1, lo1, la2, lo2 = map(math.radians, (a[1], a[0], b[1], b[0]))
+    return 2 * R * math.asin(math.sqrt(math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2))
+def won(man):
+    e, r = divmod(man, 10000)
+    return (f'{e}억 {r:,}만 원' if r else f'{e}억 원') if e else f'{r:,}만 원'
+
+
+RAW = []
+for f in sorted(glob.glob(os.path.join(LOOP, 'raw_pre', '*.json')) + glob.glob(os.path.join(LOOP, 'raw', '*.json'))):
+    RAW += [r for r in json.load(open(f, encoding='utf-8')) if not str(r.get('cdealType') or '').strip()]
+num = lambda s: int(str(s).replace(',', '').strip() or 0)
+def deals(name, lo=84, hi=85):
+    out = [{'ym': f"{r['dealYear']}-{int(r['dealMonth']):02d}", 'd': int(r['dealDay']), 'amt': num(r['dealAmount']), 'fl': int(r['floor']), 'ar': float(r['excluUseAr'])}
+           for r in RAW if r['aptNm'] == name and lo <= float(r['excluUseAr']) < hi]
+    return sorted(out, key=lambda x: (x['ym'], x['d']))
+def recent(ds, ym):
+    return [{'date': f"{int(x['ym'][5:])}월 {x['d']}일", 'fl': f"{x['fl']}층", 'amt': won(x['amt'])} for x in ds if x['ym'] == ym]
+def ticks(lo, hi): return [v for v in range(0, hi + 1, 50000) if lo <= v <= hi]
+
+KAPT = json.load(open(os.path.join(EP, 'v3', 'data', 'kapt_pick.json'), encoding='utf-8'))
+def kapt(name):
+    return next(v['b'] for v in KAPT.values() if v['b']['kaptName'] == name)
+def used(b): u = b['kaptUsedate']; return f'{u[:4]}년 {int(u[4:6])}월'
+CREDIT_SRC = '국토교통부 실거래 · 공동주택 단지 정보 · 단지 경계 OpenStreetMap'
+
+# 시범현대(서현동) — way 476918936 · 서현역 node 6312484225
+sb_ll = cen([476918936]); sb_st = node(6312484225); sb_d = deals('시범현대'); kb = kapt('시범현대아파트')
+assert round(hav(sb_ll, sb_st), -1) == 920, hav(sb_ll, sb_st)
+SB = {'name': '시범현대', 'addr': '서현동 · 중앙공원로 20', 'tag': '선도지구', 'll': sb_ll, 'poly': [ring(476918936)],
+      'facts': [{'k': '사용승인', 'v': used(kb)}, {'k': '세대수', 'v': f"{int(kb['kaptdaCnt']):,}세대"}, {'k': '동 수', 'v': f"{kb['kaptDongCnt']}개 동"}, {'k': '서현역까지', 'v': '직선 920m'}],
+      'station': {'name': '서현역', 'line': '수인·분당선', 'll': sb_st, 'distText': '직선 920m'},
+      'schools': [{'name': '서현초', 'lng': 127.12733, 'lat': 37.381606}, {'name': '분당초', 'lng': 127.12954, 'lat': 37.378763}],
+      'bubbles': [{'name': '시범현대 · 발표 전 1년 → 최근 1년', 'text': '+64.6%', 'll': [sb_ll[0], sb_ll[1] - 0.0012], 'main': True}],
+      'chart': {'title': '전용 84㎡ 실거래', 'sub': '점 하나 = 거래 하나 · 점선 = 선도지구 발표', 'unit': '억', 'lo': 120000, 'hi': 250000, 'ticks': ticks(120000, 250000),
+                'vline': {'ym': '2024-11', 'd': 27}, 'deals': [{'ym': x['ym'], 'd': x['d'], 'amt': x['amt']} for x in sb_d],
+                'marks': [{'ym': '2024-08', 'd': 26, 'amt': 149000, 'label': won(149000)}, {'ym': '2026-03', 'd': 23, 'amt': 207000, 'label': won(207000)}]},
+      'recent': {'title': '11월 전용 84㎡ 거래', 'rows': recent(sb_d, '2026-11')},
+      'hi': [{'at': 0, 'key': 'f0'}, {'at': 1, 'key': 'f1'}, {'at': 2, 'key': 'f3'}, {'at': 3, 'key': 'recent'}], 'source': CREDIT_SRC}
+assert [r['amt'] for r in SB['recent']['rows']] == ['22억 4,500만 원', '21억 8,500만 원'], SB['recent']
+for m in SB['chart']['marks']: assert any(x['ym'] == m['ym'] and x['d'] == m['d'] and x['amt'] == m['amt'] for x in sb_d), m
+
+# 파크타운 서안(수내동 52) — way 476887056 + 1376904947 · 수내역 node 6312484224 · 같은 구역 나머지 경계는 점선
+sa_w = [476887056, 1376904947]; sa_ll = cen(sa_w); sa_st = node(6312484224); sa_d = deals('파크타운(서안)')
+assert round(hav(sa_ll, sa_st), -1) == 1060, hav(sa_ll, sa_st)
+pk_rest = [476875401, 476884854, 1376904946, 476909667]
+sa_lo, sa_hi = (min(x['amt'] for x in sa_d) // 10000) * 10000 - 10000, (max(x['amt'] for x in sa_d) // 10000 + 1) * 10000 + 10000
+sa_rec = recent(sa_d, '2026-11')
+assert [r['amt'] for r in sa_rec] == ['23억 500만 원', '22억 3,000만 원', '20억 원'], sa_rec
+SA = {'name': '파크타운 서안', 'addr': '수내동 52 · 파크타운 구역', 'tag': '추가 선정', 'll': sa_ll, 'poly': [ring(w) for w in sa_w],
+      'extra': [{'name': '파크타운 구역 다른 세 단지', 'poly': [ring(w) for w in pk_rest], 'll': cen(pk_rest)}],
+      'facts': [{'k': '지은 해', 'v': '1993년'}, {'k': '구역', 'v': '파크타운(네 단지)'}, {'k': '오른 폭', 'v': '+55.1%'}, {'k': '수내역까지', 'v': '직선 1,060m'}],
+      'station': {'name': '수내역', 'line': '수인·분당선', 'll': sa_st, 'distText': '직선 1,060m'},
+      'bubbles': [{'name': '서안 · 발표 전 1년 → 최근 1년', 'text': '+55.1%', 'll': [sa_ll[0] + 0.0004, max(p[1] for w in sa_w for p in ring(w)) + 0.0002], 'main': True}],  # 12/18 스틸: 단지 가운데에 두면 '구역 다른 세 단지' 이름을 가림 → 단지 위
+      'chart': {'title': '전용 84㎡ 실거래', 'sub': '점 하나 = 거래 하나 · 점선 = 추가 선정 발표', 'unit': '억', 'lo': sa_lo, 'hi': sa_hi, 'ticks': ticks(sa_lo, sa_hi),
+                'vline': {'ym': '2026-09', 'd': 29}, 'deals': [{'ym': x['ym'], 'd': x['d'], 'amt': x['amt']} for x in sa_d],
+                'marks': [dict(ym=x['ym'], d=x['d'], amt=x['amt'], label=won(x['amt'])) for x in sa_d if x['ym'] == '2026-11' and x['amt'] in (230500, 200000)]},
+      'recent': {'title': '11월 전용 84㎡ 거래 세 건', 'rows': sa_rec},
+      'hi': [{'at': 0, 'key': 'f0'}, {'at': 1, 'key': 'f3'}, {'at': 2, 'key': 'recent'}, {'at': 3, 'key': 'chart'}], 'source': CREDIT_SRC}
+
+# 한솔마을 주공 4단지(정자동 102) — way 469030650 · 5단지 468719744 점선 · 정자역 node 5881432712
+h4_ll = cen([469030650]); h5_ll = cen([468719744]); jz = node(5881432712); k4 = kapt('정자한솔마을주공4차')
+assert round(hav(h4_ll, jz), -1) == 900, hav(h4_ll, jz)
+h4_all = deals('한솔마을(4단지)(주공)', 0, 999)
+assert len(h4_all) == 416 and max(x['ar'] for x in h4_all) < 43, (len(h4_all), max(x['ar'] for x in h4_all))
+from collections import Counter
+h4_ar = Counter(x['ar'] for x in h4_all)
+h4_last = h4_all[-1]; assert (h4_last['ym'], h4_last['d'], h4_last['amt'], h4_last['ar']) == ('2026-11', 25, 112000, 41.85), h4_last
+HS = {'name': '한솔마을 주공 4단지', 'addr': '정자동 · 선도지구도 추가 선정도 아님', 'tag': '선정 안 됨', 'll': h4_ll, 'poly': [ring(469030650)],
+      'extra': [{'name': '주공 5단지 +76.8%', 'poly': [ring(468719744)], 'll': h5_ll}],
+      'facts': [{'k': '사용승인', 'v': used(k4)}, {'k': '세대수', 'v': f"{int(k4['kaptdaCnt']):,}세대"}, {'k': '동 수', 'v': f"{k4['kaptDongCnt']}개 동"}, {'k': '정자역까지', 'v': '직선 900m'}],
+      'station': {'name': '정자역', 'line': '수인·분당선 · 신분당선', 'll': jz, 'distText': '직선 900m'},
+      'bubbles': [{'name': '4단지 · 발표 전 1년 → 최근 1년', 'text': '+81.5%', 'll': [h4_ll[0], h4_ll[1] - 0.0008], 'main': True}],
+      'areas': {'title': '4년 거래 416건 · 전용 면적별', 'rows': [{'k': f'{a:g}㎡', 'n': f'{n}건', 'v': n} for a, n in sorted(h4_ar.items())]},
+      'recent': {'title': '가장 최근 거래', 'rows': [{'date': '11월 25일', 'fl': f"{h4_last['fl']}층 · 41.85㎡", 'amt': won(112000)}]},
+      'hi': [{'at': 0, 'key': 'f0'}, {'at': 1, 'key': 'f1'}, {'at': 2, 'key': 'f3'}, {'at': 3, 'key': 'areas'}, {'at': 5, 'key': 'recent'}, {'at': 6, 'key': 'x0'}],
+      'source': CREDIT_SRC}
+assert [r['n'] for r in HS['areas']['rows']] == ['150건', '63건', '128건', '75건'], HS['areas']
+
+# 지도 이동: 선도지구 세 구역 → 추가 선정 다섯 구역(sample_1218/build_props.py 구역 → OSM way)
+Z1 = [{'id': 'saet', 'name': '샛별마을', 'ways': [478610799, 472309885, 472294301, 478603024, 986882702]},
+      {'id': 'yang', 'name': '양지마을', 'ways': [473595457, 473595458, 473594246, 473594245, 1376904945, 476859539, 476859540, 476859541]},
+      {'id': 'sib2', 'name': '시범단지', 'ways': [469436302, 476918936]}]
+Z2 = [{'id': 'imae1', 'name': '이매촌1', 'ways': [432327132, 432331806]}, {'id': 'sib1', 'name': '시범단지1', 'ways': [445054200, 438938503]},
+      {'id': 'park', 'name': '파크타운', 'ways': [476875401, 476884854, 1376904946, 476887056, 1376904947, 476909667]},
+      {'id': 'pureun', 'name': '푸른마을', 'ways': [476931356, 477264788, 478583024]}, {'id': 'hansol2', 'name': '한솔마을2', 'ways': [468782736, 471161344, 471497816]}]
+for z in Z1 + Z2:
+    ws = z.pop('ways'); z['polys'] = [ring(w) for w in ws]; z['lng'], z['lat'] = cen(ws)
+TOUR = {'z1': Z1, 'z2': Z2, 'start': {'lng': 127.1215, 'lat': 37.3765, 'zoom': 12.9}, 'chips': ['분당 전체', '선도지구 세 구역', '선도지구 3구역 · 추가 선정 5구역'],
+        'tag': '선도지구', 'legend': ['선도지구(2024년 11월)', '추가 선정(2026년 9월)'], 'note': '구역 경계: OpenStreetMap 단지 경계 · 구역: 국토교통부·성남시 발표'}
 
 R = lambda a, b: list(range(a, b + 1))
 scenes = []
-# 0 여는 질문 (0~6) — 첫 줄 통념 질문(C-37) 실사 → 통념 판 → 1만 8천 건
-scenes += [broll('apt', [0], '선도지구, 정말 더 올랐나'), board('myth_q', [1, 2]), board('deals18k', R(3, 6))]
-# 1 분당, 얼마나 올랐나 (7~20) — M1 동 지도 점 켜기 → 서류 실사 → M2 흐린 점 49 → M3 동 색칠
-scenes += [ask('1', []), mo('dongmap_on', [7, 8, 9]), broll('paper', [10, 11], '평균 대신 가운데 값'), mo('dongmap_49', R(12, 15)), mo('dongmap_color', R(16, 20))]
-# 2 선도지구가 뭔가 (21~32)
-scenes += [ask('2', []), board('law_line', [21, 22, 23]), board('zone1_cards', R(24, 27)), board('zone2_cards', [28, 29, 30]), mo('dongmap_3color', [31, 32])]
-# 3 뽑힌 단지가 더 올랐나 (33~53) — 답 첫 열림 first_a(C-38 2분 안), 손 동그라미는 판에 구움(79행 지시, visual)
-scenes += [ask('3', []), board('cal_strip', [33]), board('pre_q', [34]), board('pre_a', [35, 36]), board('first_q', [37]), board('first_a', [38, 39]),
-           broll('window', [40, 41], '그다음 해에는'), board('second_a', [42]), mo('flow3', [43, 44]), board('span_a', [45, 46, 47]),
-           board('sameage_q', [48, 49]), board('sameage_a', R(50, 53))]
-# 3-1 먼저 뽑힌 단지끼리도 (54~62)
-scenes += [ask('3-1', []), board('p1_dots', [54, 55, 56]), board('p1_low_q', [57]), board('p1_low_a', [58]), board('won84_q', [59]), board('won84_a', [60, 61, 62])]
-# 4 어디가 더 올랐나 (63~79) — 78~79 파크뷰 줄은 판 30 parkview(PD 12/8 13시 board_list에 더함)
-scenes += [ask('4', []), board('p2_bars_q', [63]), board('p2_bars_a', [64, 65]), board('parktown_q', [66]), board('parktown_a', [67, 68, 69]),
-           board('age_a', [70, 71, 72]), board('hansol456', R(73, 77)), board('parkview', [78, 79])]
-# 4-1 집 크기에 따라 (80~88)
-scenes += [ask('4-1', []), board('size_q', [80]), board('size_a', [81, 82]), broll('plant', [83], '오래된 단지만 다시'), board('size_old_a', [84]), board('size8', R(85, 88))]
-# 5 발표 뒤 몇 달, 거래는 몇 건 (89~97)
-scenes += [ask('5', []), board('deals_q', [89]), board('deals_a', R(90, 93)), broll('phone', [94, 95], '몇억 올랐다는 이야기'), board('ask_vs_real', [96, 97])]
-# 6 누구라면 (98~111)
-scenes += [ask('6', []), board('three_roads', [98, 99, 100]), board('cal2027', R(101, 107)), board('cal2027_dec', [108]), board('three_roads', [109, 110, 111])]
-# 7 놓치기 쉬운 것 (112~122)
-scenes += [ask('7', []), mo('flow3_window', R(112, 115)), board('two_traps_age', [116, 117]), board('two_traps_price', [118]), board('unfold_names', R(119, 122))]
-# 8 끝 (123~128) — 정리 표 → 숨 쉴 실사 5초(말 없음) → 다음 편 안내 + 최종 화면 20초
-scenes += [board('summary', R(123, 127)), broll('dusk', [], None, frm=0, quiet=150)]
-dc = str(ROLE['dusk'])
-END_PIC = 'bg/bd1/stock/dusk_end.jpg'
-scenes += [S('pic', [128], pic=END_PIC, license=f"Pexels {dc} 무료({CR[dc]['author'].strip()})" if dc in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
+# 0 여는 질문(0~4) — 첫 줄 통념(C-37) 위에 샛별마을 사진
+scenes += [pic('p01', [0], chip=['선도지구가 되면', '집값이 더 오른다?'], cy=40),
+           big([1], '분당 선도지구 첫 발표', '2년', '2024년 11월 말 발표 → 2026년 11월', source='국토교통부 보도자료 2024-11-27'),
+           big([2, 3, 4], '국토교통부 실거래가로 비교', '146곳', '4년 동안 해마다 5건 이상 거래된 분당 단지',
+               source='국토교통부 아파트 매매 실거래(성남시 분당구) · 2022-12~2026-11 계약 · 해제 거래 뺌 17,946건')]
+# 1 분당, 얼마나 올랐나(5~10)
+def _on(p): p['big'][1]['text'] = '+44.6%'; p['big'][1]['pre'] = '146곳 중간값'; p['big'][0]['at'] = 0.55; p['big'][1]['at'] = 1
+def _49(p): p['steps'] = [s for s in p['steps'] if not s.get('mark1')]; p['big'] = p['big'][:1] + [p['big'][2]]; p['big'][1]['at'] = 2
+def _col(p): p['open'] = p['open'][:2]; p['big'] = [{'at': 3, 'pre': '구미동 오른 폭은 대장동의', 'text': '4.2배', 'accent': True}]
+scenes += [ask('1'), mo('dongmap_on', [5, 6, 7], edit=_on), mo('dongmap_49', [8], beats=[0.0, 0.3, 0.62], edit=_49),
+           mo('dongmap_color', [9, 10], beats=[0, 1, 0.78, 0.9], edit=_col)]
+# dongmap_color 박자: 0 = 9번 줄(색칠) · 1 = 10번 줄(구미동 열림) · 비율 박자는 장면 안 위치 — 아래에서 줄 시작 기준으로 다시 맞춤
+_s = scenes[-1]; _a = lstart(_s, 1); _f = _s['frames']; _s['data']['beats'] = [0, _a, _a + int((_f - _a) * 0.4), _a + int((_f - _a) * 0.62)]
+# 2 선도지구가 뭔가(11~14) — 지도 이동: 세 구역 → 추가 선정 다섯
+def _3c(p): pass
+scenes += [ask('2'), S('tour', [11, 12, 13], d=TOUR), mo('dongmap_3color', [14], beats=[0.0, 0.3, 0.7])]
+# 3 선도지구 단지가 더 올랐나(15~30)
+scenes += [ask('3'),
+           pair([15, 16], '발표 전 해 오른 폭', '+9.6%', '선도지구 단지 12곳', '+5.9%', '선정되지 않은 단지 120곳', c1='accent', c2='ink', source=f'{SRC_RT} · {P0}', at2=1),
+           pair([17], '발표 뒤 첫해 오른 폭', '+24.7%', '선도지구 단지 12곳', '+8.4%', '선정되지 않은 단지 120곳', c1='accent', c2='ink', source=f'{SRC_RT} · {P1}'),
+           big([18], '발표 뒤 첫해', '2.9배', '+24.7% vs +8.4%', source=f'{SRC_RT} · {P1}'),
+           pair([19], '그다음 해 오른 폭', '+20.8%', '선도지구 단지 12곳', '+29.0%', '선정되지 않은 단지 120곳', source=f'{SRC_RT} · {P2}'),
+           mo('flow3', [20], beats=[0.0, 0.5]),
+           pair([21], '발표하고 2년 동안 오른 폭', '+54.9%', '선도지구 단지 12곳', '+43.4%', '선정되지 않은 단지 120곳', c1='accent', c2='ink', source=f'{SRC_RT} · {PA}'),
+           pic('p02', [22], chip=['1991~1994년', '선도지구 12곳을 지은 해']),
+           pair([23], '같은 시기에 지은 아파트끼리 · 2년', '+54.9%', '선도지구 단지 12곳', '+51.2%', '1996년까지 지은 선정 안 된 단지 72곳', c1='accent', c2='ink', source=f'{SRC_RT} · {PA}'),
+           pair([24], '같은 시기끼리 · 발표 뒤 첫해', '+24.7%', '선도지구 단지 12곳', '+9.8%', '1996년까지 지은 선정 안 된 단지 72곳', c1='accent', c2='ink', source=f'{SRC_RT} · {P1}'),
+           rows([25, 26, 27], '발표 뒤 첫해 · 금리 내림, 그 뒤 규제', [('기준금리 2024년 11월~2025년 5월', '3.25% → 2.50%', None, 0), ('2025년 10월 16일 분당', '규제지역', None, 1),
+                ('2025년 10월 20일 분당', '토지거래허가구역', None, 1), ('규제지역 주담대 LTV', '70% → 40%', None, 2)],
+                source='한국은행 기준금리(ECOS 722Y001) · 10.15 주택시장 안정화 대책(정책브리핑 2025-10-15)'),
+           rows([28, 29, 30], '그다음 해 · 규제 속 금리 오름', [('기준금리 2026년 7·8·11월', '2.50% → 3.25%', None, 0), ('발표 뒤 첫해', '금리 내리던 해', None, 1),
+                ('그다음 해', '규제 속 금리 오른 해', None, 1), ('허가구역 기한', '12월 31일 · 연장 발표 없음', None, 2)],
+                source='한국은행 기준금리(ECOS 722Y001, 2026-12-15 값 3.25%) · 2026-12-18 기준 연장 발표 없음')]
+# 3-1 선도지구 단지끼리도(31~37)
+scenes += [ask('3-1'),
+           pair([31, 32], '선도지구 12곳 중 · 발표 전 1년 → 최근 1년', '+64.6%', '서현동 시범현대', '+21.1%', '가장 덜 오른 선도지구 단지', c1='accent', c2='ink', source=f'{SRC_RT} · {PA}'),
+           pair([33], '시범현대 전용 84㎡ 실거래', won(149000), '2024년 8월', won(207000), '2026년 3월', source='국토교통부 아파트 매매 실거래 · 해제 거래 뺌'),
+           S('sonpum', R(34, 37), d=SB)]
+# 4 어디가 더 올랐나(38~55)
+scenes += [ask('4'),
+           rows([38, 39], '추가 선정 14곳 · 해마다 오른 폭', [('발표 전 해', '+7.1%'), ('발표 뒤 첫해', '+10.4%'), ('최근 1년', '+31.1%')], source=f'{SRC_RT} · 추가 선정 발표 2026-09-29'),
+           rows([40], '파크타운 구역 네 단지 · 발표 전 1년 → 최근 1년', [('파크타운 서안', '+55.1%'), ('구역 안 다른 세 단지', '+30.4~48.0%')], source=f'{SRC_RT} · {PA}', hot=False),
+           S('sonpum', R(41, 44), d=SA),
+           rows([45, 46], '해마다 20건 넘게 거래된 단지 · 오른 폭 상위', [('한솔마을 주공 4단지', '+81.5%'), ('한솔마을 주공 5단지', '+76.8%'), ('무지개마을 주공 12단지', '+76.8%'), ('한솔마을 주공 6단지', '+73.9%')],
+                source=f'{SRC_RT} · {PA} · 한솔 4·5단지는 선도지구도 추가 선정도 아님', hot=False),
+           pic('p04', [47], chip=['+76.8%', '한솔마을 주공 5단지']),
+           S('sonpum', R(48, 54), d=HS),
+           pair([55], '아파트 나이에 따라 · 발표 전 1년 → 최근 1년', '+50.3%', '1996년까지 지은 98곳', '+26.6%', '1997년 이후 지은 48곳', c1='accent', c2='ink', source=f'{SRC_RT} · {PA}')]
+# 4-1 집 크기에 따라(56~58)
+scenes += [ask('4-1'),
+           rows([56], '집 크기에 따라 · 146곳', [('전용 60㎡ 이하', '+60.2%'), ('60~85㎡', '+46.0%'), ('85㎡ 넘음', '+29.8%')], source=f'{SRC_RT} · {PA}', hot=False),
+           rows([57], '1996년까지 지은 단지만', [('전용 60㎡ 이하', '+62.0%'), ('60~85㎡', '+47.9%'), ('85㎡ 넘음', '+33.5%')], source=f'{SRC_RT} · {PA}', hot=False),
+           big([58], '작은 집과 큰 집이 같이 있는 단지', '8곳 모두', '작은 집 +68.5% · 큰 집 +32.7%', source=f'{SRC_RT} · {PA}')]
+# 5 발표 뒤 몇 달, 거래는 몇 건(59~62)
+scenes += [ask('5'),
+           pair([59, 60], '발표 뒤 첫해 거래 건수', '+26.8%', '선도지구 373 → 473건', '+49.7%', '선정 안 됨 3,173 → 4,750건', source=f'국토교통부 아파트 매매 실거래 · 해제 뺀 건수 · {P1}', at2=0),
+           big([61, 62], '추가 선정 단지 · 가을 발표 뒤 신고 거래', '20건', '가장 많은 단지도', c='ink', source='국토교통부 아파트 매매 실거래 · 2026-10~11 계약 신고분 · 11월분은 신고 기한 안', rv_line=1)]
+# 6 누구라면(63~73)
+scenes += [ask('6'),
+           rows([63, 64], '파이어맵 부동산 신호등 · 지금 칸', [('서울 아파트 가격 흐름', '오름', None, 0), ('은행 주택대출 증가 속도', '느려짐', None, 0),
+                ('1년 뒤에도 올라 있던 달', '70%', None, 1)], source='KB 서울 아파트 매매지수(ECOS 901Y062) · 주택관련 가계대출(ECOS 151Y005) · 2008-01~2026-10'),
+           rows([65, 66, 67], '이 칸에 있던 때', [('2010년 초 고점 앞', '이 칸', None, 0), ('2021년 말 고점 앞', '이 칸', None, 1), ('이 칸에 들어간 횟수', '6번', None, 2)],
+                source='파이어맵 부동산 신호등 백테스트 · 구간 6개 중 2010-02·2021-12가 고점 직전'),
+           rows([68], '분당에 집이 있다면 먼저 확인할 것', [('사업 계획 확정 시기', '구역 일정'), ('직접 들어가 살 수 있는지', '토지거래허가'), ('대출 한도', '얼마나 나오는지')], hot=False,
+                source='투자 권유 아님 · 선정은 성남시 평가 결과에 따름'),
+           rows([69, 70, 71], '성남시 2027년 특별정비구역 일정', [('자문 신청', '2월 22~26일', None, 0), ('평가 제안 · 새 구역은 동의서 함께', '4월 15~16일', None, 1),
+                ('평가 결과', '5월 21일', None, 1), ('본안 · 주민 동의서', '6월 1일~7월 30일', None, 1)], source='비전성남 2026-11-25'),
+           rows([72, 73], '확인할 곳', [('공고문', '성남시 누리집 일반공고 · 새소식', None, 0), ('추가 선정 구역', '12월 지정 고시 여부', None, 1)], source='비전성남 2026-09-29 · 2026-11-25')]
+# 7 놓치기 쉬운 것(74~81)
+scenes += [ask('7'), mo('flow3_window', [74, 75]),
+           rows([76, 77], '이름이 거의 같은 두 아파트', [('선도지구', '장안타운 건영 3차', None, 1), ('실거래 자료', '장안타운 건영', None, 1)], hot=False, source='국토교통부 보도자료 2024-11-27 · 국토교통부 아파트 매매 실거래'),
+           pair([78, 79, 80], '토지이음 지번 확인', '분당동 113', '장안타운 건영 3차 · 선도지구', '분당동 66', '장안타운 건영 · 선도지구 아님', c1='accent', c2='ink', source='토지이음 토지이용계획(확인 2026-12-07)', at2=1),
+           rows([81], '구역 이름과 단지 이름', [('파크타운 구역', '롯데 · 대림 · 삼익 · 서안'), ('한솔마을2 구역', '한솔마을 1·2·3단지')], hot=False, source='언론 보도 기준(하우징워치·스마트투데이·한국경제)')]
+# 8 끝(82~84) — 보는 법 → 정리 → 숨 쉴 사진 5초(말 없음) + 최종 화면 20초
+scenes += [rows([82], '사시는 단지 가격 보는 법', [('국토교통부 실거래가 공개시스템', 'rt.molit.go.kr'), ('단지 · 면적 고르기', '가진 집과 같은 크기'), ('계약 뒤 취소된 거래', '해제 표시')], hot=False,
+                source='국토교통부 실거래가 공개시스템'),
+           rows([83], '정리 · 선도지구 단지 vs 선정되지 않은 단지', [('146곳 중간값', '+44.6%'), ('발표 뒤 첫해', '+24.7% vs +8.4%'), ('그다음 해', '+20.8% vs +29.0%'), ('2년 · 같은 시기 지은 아파트끼리', '+54.9% vs +51.2%')],
+                hot=False, source='신고된 거래 가격 · 오른 이유를 말하는 자료 아님 · 매수·매도 권유 아님'),
+           pic('p09', [84], zoom=(1.0, 1.10), cx=50, cy=50, quiet=150)]
 scenes[-1]['frames'] += END_PAD
-scenes[-1]['lines'].append({'text': '', 'audio': None, 'frames': END_PAD, 'cap': None, 'i': None})
+scenes[-1]['lines'].append(silent(END_PAD))
 
 assert USED == set(range(N)), ('안 쓴 줄', [i for i in range(N) if i not in USED])
 order = [l['i'] for s in scenes for l in s['lines'] if l['i'] is not None]; assert order == sorted(order), '줄 순서'
-for s in scenes: assert s['kind'] != 'broll' or not re.search(r'\d', s['data']['say'] or ''), ('실사 say 숫자', s['data']['say'])
-for s in scenes: assert s['kind'] != 'broll' or len(s['data']['say'] or '') <= 18, ('say 18자 넘음', s['data']['say'])
-for a, b in zip(scenes, scenes[1:]):
-    assert a['data'].get('pic') is None or a['data'].get('pic') != b['data'].get('pic'), ('같은 그림 연달아', a['data']['pic'])
-    ra, rb = a['data'].get('_role'), b['data'].get('_role')
-    assert ra is None or ra != rb, ('같은 실사 연달아', ra)
-short = [(s['data']['src'], s['data']['_need'], s['data']['_have']) for s in scenes if '_need' in s['data'] and s['data']['_need'] > s['data']['_have'] + 0.5]
-runs, cur = [], 0
-for s in scenes[:-1]:
-    if s['kind'] in ('pic', 'mo') and '/stock/' not in s['data'].get('pic', ''): cur += s['frames']
-    else: runs.append(cur); cur = 0
-runs.append(cur)
+for a, b in zip(scenes, scenes[1:]): assert a['data'].get('pic') is None or a['data'].get('pic') != b['data'].get('pic'), ('같은 사진 연달아', a['data']['pic'])
 tot = sum(s['frames'] for s in scenes) + TAIL
-live = sum(s['frames'] for s in scenes if s['kind'] == 'broll' or (s['kind'] == 'pic' and '/board/' not in s['data']['pic']))
-_bstat = sorted(((s['frames'] / FPS, s['data'].get('pic', s['kind'])) for s in scenes if s['kind'] == 'pic'), reverse=True)[:3]
-stat = (f'{tot / FPS:.1f}초({tot / FPS / 60:.2f}분){" (녹음 없는 줄 어림 포함)" if stale else ""} · 장면 {len(scenes)} · 판 {len(set(BOARDS))}장 · 실사 {live / tot * 100:.1f}%'
-        f' · 판·움직임 묶음 최장 {max(runs) / FPS:.1f}초(12/3 사장님: 참고만) · 가장 긴 판 {[(round(a, 1), b.split("/")[-1]) for a, b in _bstat]} · 실사 모자람 {short}')
-if not CHECK: assert not short, stat
-if tot / FPS < 480: MISSING.append(f'롱폼 8분 바닥 미달 {tot / FPS:.1f}초 — 말 {480 - tot / FPS:.0f}초 넘게 더 필요(youtube-loop 대본, 채우려 늘리기 금지)')
-# --draft: 빠진 것이 '녹음'뿐일 때 화면 글자 뽑기용 bd1.json을 쓴다(12/17 PD — 대본·화면 글자를 editor가 한 번에). 렌더 전에는 --draft 없이 다시 돌릴 것
-DRAFT = '--draft' in sys.argv and all(m.startswith(('녹음', 'voice.json')) for m in MISSING)
-if CHECK or (MISSING and not DRAFT):
-    print('BD-1 배치 점검:', stat)
-    print('아직 없는 것' if MISSING else '재료 다 있음', *sorted(set(MISSING)), sep='\n  ')
-    sys.exit(0 if CHECK else 1)
+from collections import Counter as _C
+stat = f'{tot / FPS:.1f}초({tot / FPS / 60:.2f}분) · 장면 {len(scenes)} · ' + ' '.join(f'{k} {v}' for k, v in _C(s['kind'] for s in scenes).items())
+MISSING = []
+if tot / FPS < 480: MISSING.append(f'롱폼 8분 바닥 미달 {tot / FPS:.1f}초')
 
-if not os.path.exists(os.path.join(PUB, END_PIC)):
-    import imageio_ffmpeg
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-sseof', '-0.6', '-i', os.path.join(PUB, CR[dc]['file']),
-                    '-frames:v', '1', '-q:v', '2', os.path.join(PUB, END_PIC)], check=True)
-for s in scenes:
-    d = s['data']; d.pop('_role', None)
-    if 'from_' in d: d['from'] = d.pop('from_'); d.pop('_need'); d.pop('_have')
-scenes[-1]['frames'] += TAIL
-for s in scenes:
-    for l in s['lines']: l.pop('i')
-
-SKIP = {'audio', 'src', 'license', 'kind', 'from', 'side', 'pic', 'inset', 'zoom', 'cx', 'cy', 'baked', 'dark', 'badge', 'blur', 'soft', 'hi', 'sayScale', 'x', 'part', 'seed', 'p', 'mark', 'layout', 'bare'}
+# 숫자 대조: 화면 글자 숫자 덩이는 모두 대본·research·calc_out에 있어야 한다(경계 좌표·거래 점·날짜 키는 뺌)
+SKIP = {'audio', 'src', 'license', 'kind', 'from', 'side', 'pic', 'inset', 'zoom', 'cx', 'cy', 'baked', 'dark', 'badge', 'blur', 'soft', 'hi', 'sayScale', 'x', 'part', 'seed', 'p',
+        'mark', 'layout', 'bare', 'll', 'poly', 'polys', 'lng', 'lat', 'ym', 'd', 'deals', 'start', 'ticks', 'at', 'beats', 'rv', 'at2', 'end', 'id', 'schools_ll'}
 
 
 def strings(x):
     if isinstance(x, dict):
         for k, v in x.items():
-            if k in SKIP: continue
+            if k in SKIP and not (k == 'd' and isinstance(v, dict)): continue
             yield from strings(v)
     elif isinstance(x, list):
         for v in x:
@@ -245,41 +331,50 @@ def strings(x):
     elif isinstance(x, str): yield x
 
 
+# 12/18 편집(firemap-editor): 장 카드·motion 재료(json)의 글자를 대본 말과 맞춘다 — 숫자는 그대로
+EDFIX = {'한가운데 단지 ?%': '146곳 중간값 ?%', '동마다 가운데 값 · 발표 전 1년 → 최근 1년': '동마다 중간값 · 발표 전 1년 → 최근 1년',
+         '석 달마다 ㎡당 가운데 값(만원)': '석 달마다 ㎡당 중간값(만원)', '같은 자료, 다른 창': '같은 자료, 다른 기간', '1996년 이전 준공 ?%': '1996년까지 ?%'}
+_edhit = set()
+
+
+def _edfix(x):
+    if isinstance(x, dict): return {k: _edfix(v) for k, v in x.items()}
+    if isinstance(x, list): return [_edfix(v) for v in x]
+    if isinstance(x, str) and x in EDFIX: _edhit.add(x); return EDFIX[x]
+    return x
+
+
+for s in scenes: s['data'] = _edfix(s['data'])
+assert _edhit == set(EDFIX), ('편집 글자 못 찾음', set(EDFIX) - _edhit)
 bad = []; nnum = 0
 for s in scenes:
-    for st in strings(s['data']):
-        for d in re.findall(r'\d[\d,.]*', st):
+    for t in strings(s['data']):
+        for d in re.findall(r'\d[\d,.]*', t):
             d = d.rstrip('.,'); nnum += 1
-            if d not in SRCDOC: bad.append((st[:40], d))
-assert not bad, bad
+            if d not in SRCDOC: bad.append((t[:40], d))
+if bad: print('숫자 대조 불일치', bad); sys.exit(1)
+if CHECK or MISSING:
+    print('BD-1 배치 점검:', stat, f'· 숫자 {nnum}덩이 불일치 0'); print(*MISSING, sep='\n  '); sys.exit(0 if CHECK else 1)
 
+scenes[-1]['frames'] += TAIL
 CHS = ['1', '2', '3', '3-1', '4', '4-1', '5', '6', '7']
-_st, _a = [], 0
-for s in scenes:
+_st, _a, _st8 = [], 0, None
+for k, s in enumerate(scenes):
     if s['kind'] == 'ask': _st.append(_a)
+    if s['lines'] and s['lines'][0]['i'] == 82: _st8 = _a
     _a += s['frames']
-assert len(_st) == len(CHS), _st
-_st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['data'].get('pic') == 'bg/bd1/board/summary.png')])
+assert len(_st) == len(CHS) and _st8, (_st, _st8)
 _hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x['kind'] == 'ask'])]
-for s in scenes: s.pop('_ch', None)
-# 12/17 PD: 장 띠 흰 글자는 어두운 바깥(판 inset)·실사에서만 — motion 종이 화면(mo)에선 흰 바탕 흰 글자였다
+# 장 띠 흰 글자는 어두운 화면(사진)에서만 — 종이 카드·지도·motion은 밝은 바탕
 _dk, _t = [], 0
 for s in scenes:
-    if s['kind'] != 'mo': _dk.append([_t, _t + s['frames']])
+    if s['kind'] == 'pic': _dk.append([_t, _t + s['frames']])
     _t += s['frames']
-strip = {'chapters': [{'n': k + 1, 'name': HEADS[c]} for k, c in enumerate(CHS + ['8'])], 'starts': _st + [_st8], 'total': len(CHS) + 1, 'topic': None,
+for s in scenes:
+    s.pop('_ch', None)
+    for l in s['lines']: l.pop('i')
+# 12/18 스틸: 장 띠 번호가 차례 번호(4장·10장)라 장 카드(3-1장·8장)와 달랐다 → 대본 장 번호를 쓴다
+strip = {'chapters': [{'n': c, 'name': HEADS[c]} for k, c in enumerate(CHS + ['8'])], 'starts': _st + [_st8], 'total': len(CHS) + 1, 'topic': None,
          'side': 'right', 'dark': _dk, 'hide': _hd, 'top': 3, 'fs': 20}
 json.dump({'fps': FPS, 'scenes': scenes, 'badge': '', 'strip': strip}, open(os.path.join(VID, 'bd1.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-json.dump([{'id': n, 'file': CR[n]['file'], 'used': USEDBG[n], 'desc_line': CR[n].get('desc_line', '')} for n in sorted(USEDBG)],
-          open(os.path.join(EP, 'bg_used.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-root = os.path.join(VID, 'src', 'Root.tsx'); r = open(root, encoding='utf-8').read()
-if "from './BD1'" not in r:
-    r = r.replace("import sn1 from '../sn1.json';", "import sn1 from '../sn1.json';\nimport {BD1, BD1Props, bd1Frames} from './BD1';\nimport bd1 from '../bd1.json';", 1)
-    r = r.replace('  const sn1p = sn1 as unknown as SN1Props;', '  const sn1p = sn1 as unknown as SN1Props;\n  const bd1p = bd1 as unknown as BD1Props;', 1)
-    i = r.index('<Composition id="SN1"')
-    r = r[:i] + ('<Composition id="BD1" component={BD1 as unknown as React.FC<Record<string, unknown>>} durationInFrames={bd1Frames(bd1p)} fps={bd1p.fps}\n'
-                 '      width={1920} height={1080} defaultProps={bd1p as unknown as Record<string, unknown>}\n'
-                 '      calculateMetadata={({props: pp}) => ({durationInFrames: bd1Frames(pp as unknown as BD1Props)})} />\n    ') + r[i:]
-    assert "from './BD1'" in r and 'const bd1p' in r, 'Root.tsx 붙이기 실패'
-    open(root, 'w', encoding='utf-8').write(r)
-print(f'BD-1 bd1.json: {stat} · numcheck {nnum}덩이 불일치 0 · 다음: lfrender.py text → editor stamp → render')
+print(f'BD-1 bd1.json: {stat} · 숫자 {nnum}덩이 불일치 0 · 다음: lfrender.py text → editor stamp → render')

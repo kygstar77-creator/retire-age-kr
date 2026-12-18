@@ -36,6 +36,9 @@ import {DongMap} from './motion/DongMap';
 import {Flow3} from './motion/Flow3';
 import {ChapterStrip, StripChapter} from './motion/ChapterStrip';
 import {ChapterAsk, ChapterAskProps} from './motion/ChapterAsk';
+import {Sonpum} from './bd1s/Sonpum';
+import {Tour} from './bd1s/Tour';
+import {CREDIT_H} from './parts/map';
 
 type CLine = {text: string; audio: string | null; frames: number; cap?: string | null};
 type CScene = {kind: string; lines: CLine[]; frames: number; data: any};
@@ -306,7 +309,12 @@ const Mo: React.FC<{s: CScene}> = ({s}) => {
   );
 };
 
-const KIND: Record<string, React.FC<{s: CScene}>> = {big: Big, pair: Pair, rows: Rows, bars: Bars, grid: Grid, ask: Ask, list5: List5, eq: Eq, live: Live, brand: Brand, mo: Mo, table: KTable as unknown as React.FC<{s: CScene}>};
+// 12/18 v2.10 본 빌드: 지도 장면 둘 — 손품(sonpum, bd1s/Sonpum)·구역 지도 이동(tour, bd1s/Tour). 화면 글자는 전부 props(s.data.d) · 자막은 지도 출처 띠 위로 CREDIT_H만큼 올림
+const CapLift: React.FC<{s: CScene}> = ({s}) => <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateY(-${CREDIT_H}px)`}}><TallyCaption lines={tl(s.lines)} /></div>;
+const SonpumK: React.FC<{s: CScene}> = ({s}) => <AbsoluteFill><Sonpum d={s.data.d} beats={starts(s.lines)} total={s.frames} /><CapLift s={s} /></AbsoluteFill>;
+const TourK: React.FC<{s: CScene}> = ({s}) => <AbsoluteFill><Tour d={s.data.d} beats={starts(s.lines)} total={s.frames} /><CapLift s={s} /></AbsoluteFill>;
+
+const KIND: Record<string, React.FC<{s: CScene}>> = {sonpum: SonpumK, tour: TourK, big: Big, pair: Pair, rows: Rows, bars: Bars, grid: Grid, ask: Ask, list5: List5, eq: Eq, live: Live, brand: Brand, mo: Mo, table: KTable as unknown as React.FC<{s: CScene}>};
 
 // 글꼴(PD)을 다 받은 뒤 그린다 — 10/17 미리보기에서 숫자가 대체 글꼴로 찍힌 프레임이 섞였다(@font-face만으로는 렌더가 기다리지 않음)
 const useFont = () => {
@@ -355,7 +363,7 @@ export const BD1: React.FC<BD1Props> = (p) => {
       {p.scenes.map((s, i) => {
         const st = starts(s.lines); const K = KIND[s.kind];
         const el = <Sequence key={i} from={from} durationInFrames={s.frames}>
-          {s.kind === 'pic' ? <Pic s={s} badge={p.badge} /> : s.kind === 'broll' ? <TallyBroll src={s.data.src} license={s.data.license} from={s.data.from} say={s.data.say} side={s.data.side} x={s.data.x} chapter={s.data.chapter} dim={s.data.dim} flip={s.data.flip} blur={s.data.blur} soft={s.data.soft} sayScale={s.data.sayScale} hi={s.data.hi} tag={s.data.tag} lines={tl(s.lines)} /> : K ? (s.kind !== 'live' && !(s.kind === 'ask' && s.data.cells) && s.frames > 150 ? <Push n={s.frames} to={s.kind === 'ask' ? 1.05 : 1.03} origin={s.kind === 'ask' ? '50% 30%' : undefined}><K s={s} /></Push> : <K s={s} />) : null}
+          {s.kind === 'pic' ? <Pic s={s} badge={p.badge} /> : s.kind === 'broll' ? <TallyBroll src={s.data.src} license={s.data.license} from={s.data.from} say={s.data.say} side={s.data.side} x={s.data.x} chapter={s.data.chapter} dim={s.data.dim} flip={s.data.flip} blur={s.data.blur} soft={s.data.soft} sayScale={s.data.sayScale} hi={s.data.hi} tag={s.data.tag} lines={tl(s.lines)} /> : K ? (s.kind !== 'live' && s.kind !== 'sonpum' && s.kind !== 'tour' && !(s.kind === 'ask' && s.data.cells) && s.frames > 150 ? <Push n={s.frames} to={s.kind === 'ask' ? 1.05 : 1.03} origin={s.kind === 'ask' ? '50% 30%' : undefined}><K s={s} /></Push> : <K s={s} />) : null}
           {s.lines.map((l, j) => l.audio ? <Sequence key={j} from={st[j]} durationInFrames={l.frames}><Audio src={staticFile(l.audio)} /></Sequence> : null)}
           <SfxTrack list={sfxPlan(p.scenes, i)} />
         </Sequence>;

@@ -149,10 +149,10 @@ G['card238'] = dict(title=['TQQQ 상장일에 산 돈은', '238.1배가 됐다']
 G['line1985'] = dict(title=['나스닥100 지수는 1985년 112에서', '2026년 26,726까지 올랐다'],
                      sub=['1985년 10월 1일부터 2026년 11월 27일까지 종가,', f'거래일 {NDAYS:,}일. 세로축 단위는 만'], chart='line',
                      line=dict(x=dict(min=1985.75, max=2027.0, ticks=yt(1990, 2000, 2010, 2020)), y=dict(max=4, step=2),
-                               series=[dict(name='나스닥100 지수', end='26,726', pts=NDXM, tone='g1')],
+                               series=[dict(name='지수', end='26,726', pts=NDXM, tone='g1')],
                                annots=[dict(t=NDXM[0][0], v=NDXM[0][1], text='1985년 10월 112', dx=140, dy=-190, at=0, late=30)]),
                      source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
-G['eq1'] = dict(title=['지수가 하루 +10%, 다음 날 −10%면', 'TQQQ는 9%를 잃는다'], sub='100을 넣었을 때, 산수 예, 비용 뺌', chart='list',
+G['eq1'] = dict(title=['지수가 하루 +10%, 다음 날 −10%면', 'TQQQ는 9% 손실이 난다'], sub='100을 넣었을 때, 산수 예, 비용 뺌', chart='list',
                 list=dict(head=['하루 +10%', '다음 날 −10%', '결과'], nameW=460, rows=[
                     row('나스닥100 지수', ['110', '99', '−1%']), row('TQQQ', ['130', '91', '−9%'], hl=2)],
                     note='잃은 폭이 아홉 배, ‘음의 복리’'), source='자체 계산(산수 예)')
@@ -160,18 +160,20 @@ G['eq3'] = dict(title=['지수가 사흘 내리 10% 오르면', 'TQQQ는 119.7% 
                 list=dict(head=['첫날', '둘째 날', '셋째 날', '결과'], nameW=440, rows=[
                     row('나스닥100 지수', ['110', '121', '133.1', '+33.1%']), row('TQQQ', ['130', '169', '219.7', '+119.7%'], hl=3)],
                     note='꾸준히 오를 때는 세 배보다 더, 오르내릴 때는 덜'), source='자체 계산(산수 예)')
-G['cost'] = dict(title=['비용이 없었다면 357배,', '실제 TQQQ는 238.1배였다'], sub=['2010년 2월 11일부터 2026년 11월 27일까지 몇 배가 됐나.', '1년 비용 TQQQ 2.42%, QLD 1.22%'], chart='barv',
-                 barv=dict(cols=[col('지수 하루 등락 × 3', 357.0, '357배', sub='비용 0'), col('실제 TQQQ', 238.1, '238.1배', True)], max=400, step=200, unit='배',
-                           note='2010년 전 계산값에도 같은 비용. 금리가 높던 때는 실제 비용이 더 컸을 수 있음'),
-                 source='Yahoo Finance 일봉. 비용 = 357배가 238.1배로 줄어드는 1년 비용(계산값)')
-G['since2010'] = dict(title=['2010년 상장일부터는', 'TQQQ가 QQQ의 13.8배 남았다'], sub='2010년 2월 11일에 넣은 1이 2026년 11월 27일 종가로 몇 배가 됐나', chart='barv',
+G['cost'] = dict(title=['비용이 없었다면 357배,', '실제 TQQQ는 238.1배였다'], sub='2010년 2월 11일부터 2026년 11월 27일까지 몇 배가 됐나', chart='barv',
+                 barv=dict(cols=[col('지수 하루 등락 × 3', 357.0, '357배', sub='비용 0'), col('실제 TQQQ', 238.1, '238.1배', True)], max=400, step=200, unit='배'),
+                 source='Yahoo Finance 일봉. 1년 비용(계산값): 357배가 238.1배가 되는 비용')
+G['cost2'] = dict(title=['1년 비용은 TQQQ 2.42%,', 'QLD 1.22%였다'], chart='list', list=dict(nameW=460, rows=[
+    row('TQQQ', '1년 2.42%', hl=True), row('QLD', '1년 1.22%'), row('2010년 전', '계산값에도 같은 비용'), row('금리가 높던 때', '실제 비용이 더 컸을 수 있음')]),
+                  source=G['cost']['source'])
+G['since2010'] = dict(title=['2010년 상장일부터는', 'TQQQ는 QQQ의 13.8배가 됐다'], sub='2010년 2월 11일에 넣은 1이 2026년 11월 27일 종가로 몇 배가 됐나', chart='barv',
                       barv=dict(cols=[col('나스닥100', 15.1, '15.1배', sub='지수, 배당 뺌'), col('QQQ', 17.2, '17.2배', sub='배당 넣음'),
                                       col('QLD', 87.4, '87.4배'), col('TQQQ', 238.1, '238.1배', True)], max=250, step=125, unit='배'), source=SRC_Y)
 B['sonpum'] = dict(part='sonpum', name='TQQQ', tags=['해외 ETF', '레버리지'], desc='나스닥100 지수의 하루 등락을 3배로 따라가는 ETF, 2010-02-11 상장',
                    price='48.85', priceSub='달러, 2026-11-27 종가', tabs=['1년', '3년', '5년', '10년', '상장 이후'], tab=4,
                    chart=dict(pts=pts(tq, 4), end='238.1배', band=[yf(P21), yf(LOW21)], bandTxt='−81.7%', bandSub='2021-11 → 2022-12', xticks=[2010, 2014, 2018, 2022, 2026],
                               unit='수정 종가, 상장일 = 1배'),
-                   under=dict(title='고점 대비', sub='그날까지 가장 높았던 가격에서 얼마나 내려와 있었나', pts=[[yf(d), round(x, 4)] for d, x in dd[::4]], low='−81.7%', lowAt=yf(LOW21)),
+                   under=dict(title='고점 대비', sub='그날까지 가장 높았던 가격보다 얼마나 낮았나', pts=[[yf(d), round(x, 4)] for d, x in dd[::4]], low='−81.7%', lowAt=yf(LOW21)),
                    table=dict(title='기간별 수익률', sub='2026-11-27 기준, 수정 종가', cols=['QQQ', 'QLD', 'TQQQ'],
                               rows=[dict(k=k, v=v) for k, v in SON_RET.items()] + [dict(k='상장일부터', v=['17.2배', '87.4배', '238.1배'], x=True)]),
                    facts=[dict(k='고점 → 바닥', v='2021-11-19 → 2022-12-28'), dict(k='빠진 폭', v='−81.7%', down=True), dict(k='그 고점에 산 돈 원금 회복', v='2024-12-04', at=2),
@@ -188,6 +190,12 @@ G['peak2000'] = dict(title=['2000년 고점에 산 TQQQ,', '원금의 29%가 남
                                        dict(t=yf(dt.date(2020, 8, 24)), v=1.0, text='QLD 2020년 8월 원금 회복', dx=-200, dy=-383, at=2),
                                        dict(t=yf(dt.date(2009, 3, 9)), v=0.0, text='TQQQ 2009년 3월 원금이 거의 다 사라짐', dx=40, dy=-260, at=3)]),
                      source='Yahoo Finance ^NDX 일봉. ' + CALC)
+# 12/19 글자 54px: 주석 넷이 한 판에서 겹침 → 말 줄마다 판 하나(주석 자리는 선이 낮은 왼쪽 위 빈 곳, 그림 x 290~1400 · y 442~776 기준)
+_p0 = G['peak2000']['line']; _p0['series'][0]['name'] = '지수'; _a0 = _p0.pop('annots')
+for _k in ('peak2000b', 'peak2000c'): G[_k] = json.loads(json.dumps(G['peak2000']))
+_p0['annots'] = [{**_a0[0], 'text': '지수 2002년 10월 원금의 17.5%', 'dx': 15, 'dy': -211}, {**_a0[1], 'text': '지수 2015년 7월 원금 회복', 'dx': -635, 'dy': -71}]
+G['peak2000b']['line']['annots'] = [{**_a0[2], 'dx': -697, 'dy': -126, 'at': 0}]
+G['peak2000c']['line']['annots'] = [{**_a0[3], 'dx': -372, 'dy': -208, 'at': 0}]
 G['peak2021'] = dict(title=['2021년 고점에 샀다면', 'TQQQ가 QQQ보다 적게 남았다'], sub='2021년 11월 19일에 넣은 1, 실제 가격', chart='list',
                      list=dict(head=['가장 낮을 때', '지금'], nameW=460, rows=[
                          row('QQQ', ['원금의 64.9%', '1.66배']), row('QLD', ['원금의 36.3%', '1.57배']), row('TQQQ', ['원금의 18.3%', '1.16배'], hl=1)]),
@@ -200,10 +208,10 @@ G['three'] = dict(title=['고점에 산 세 번,', 'TQQQ 결과는 모두 달랐
                   list=dict(head=['산 뒤 TQQQ', '같은 때 나스닥100'], nameW=480, rows=[
                       row('2000년 3월 고점', ['0.29배', '지수 5.83배']), row('2007년 10월 고점', ['49.98배', '지수 11.94배']), row('2021년 11월 고점', ['1.16배', 'QQQ 1.66배'])]),
                   source='Yahoo Finance 일봉. 2010년 2월 전 TQQQ는 계산값, 2021-11-19는 실제 가격')
-G['note'] = dict(title='지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아니다', chart='ask',   # 값 없는 판 = ask 배치(코디 12/18)
+G['note'] = dict(title='지나간 날짜의 비율일 뿐, 앞으로의 확률은 아니다', chart='ask',   # 값 없는 판 = ask 배치(코디 12/18)
                  source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
 G['card736'] = dict(title=['20년 보유하면 TQQQ가 지수보다', '적게 남은 날이 73.6%였다'],
-                    sub=['1985년 10월부터 거래일마다 샀다고 보고,', '보유 기간별로 TQQQ가 나스닥100 지수보다 적게 남은 날(%)'], chart='barv',
+                    sub='1985년 10월부터 거래일마다 산 날 중 TQQQ가 지수보다 적게 남은 날(%)', chart='barv',
                     barv=dict(cols=[col(a, v, b.rstrip('%'), a == '20년') for a, b, v in HOLD], max=100, step=50, unit='%', note='QLD는 10년 31.8%, 20년 32.5%'),
                     source='1985-10-01 ~ 2026-11-27 매 거래일. 2010년 2월 전 TQQQ는 계산값. FRED로 다시 계산하면 20년 73.8%')
 # 옛 로그선 띠 판 → 고점 대비 남은 몫(0~100%): gfx Line은 0부터 보통 눈금이라 지수 그대로면 두 번 무너진 게 안 보인다
@@ -221,10 +229,9 @@ G['bands2'] = json.loads(json.dumps(G['bands']))
 G['bands']['line']['annots'] = [{**_an[0], 'dx': -300, 'dy': -100}, {**_an[1], 'dx': 40, 'dy': 30}]
 G['bands2']['line']['shade'] = _sh; G['bands2']['line']['annots'] = [{**_an[2], 'v': 10, 'dx': -25, 'dy': -10, 'at': 0}]
 G['tworow'] = dict(title=['2010년 2월 뒤에 샀다면 10년 보유한', 'TQQQ가 QQQ보다 덜 남은 날이 없었다'],
-                   sub=['거래일마다 샀다고 보고 TQQQ가 비교 상대보다 적게 남은 날.', '1985년부터는 나스닥100 지수, 2010년부터는 QQQ와 비교'], chart='barv',
+                   sub='1985년부터는 나스닥100 지수, 2010년부터는 QQQ보다 적게 남은 날', chart='barv',
                    barv=dict(cols=[col('1년 보유', 30.2, '30.2%', sub='1985년부터'), col('1년 보유', 24.1, '24.1%', sub='2010년부터'),
-                                   col('10년 보유', 37.4, '37.4%', sub='1985년부터'), col('10년 보유', 0, '0%', True, sub='2010년부터')], max=40, step=20, unit='%',
-                             note='어느 해부터 본 숫자인가'),
+                                   col('10년 보유', 37.4, '37.4%', sub='1985년부터'), col('10년 보유', 0, '0%', True, sub='2010년부터')], max=40, step=20, unit='%'),
                    source='2010년부터 = 실제 TQQQ, QQQ 가격. 1985년부터의 2010년 전 TQQQ는 계산값')
 # 편집 12/18: 말(82.9%·98.6%)과 맞춤, TQQQ만 −99.97%
 G['mdd'] = dict(title=['가장 크게 빠졌을 때 TQQQ는', '−99.97%, 지수는 −82.9%였다'], sub=['1985년 10월부터, 고점에서 바닥까지 빠진 폭.', '지수에 넣은 1억 원은 1,710만 원이 됐다'], chart='list',
@@ -237,9 +244,9 @@ G['dots'] = dict(title=['20년 보유하면 QLD가 TQQQ보다', '더 남은 날�
                  barv=dict(cols=[col('10년 보유', 52.2, '52.2%'), col('20년 보유', 78.9, '78.9%', True)], max=100, step=50, unit='%'),
                  source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전은 계산값')
 G['qlvtq'] = dict(title=['QLD와 TQQQ,', '언제 샀나에 따라 갈렸다'], chart='list', list=dict(nameW=560, rows=[
-    row('2000년 3월 고점', 'QLD도 가장 낮을 때 원금의 1.4%'), row('2010년 상장일부터', 'TQQQ가 QLD보다 2.72배 많이 남음'),
+    row('2000년 3월 고점', 'QLD도 가장 낮을 때 원금의 1.4%'), row('2010년 상장일부터', 'TQQQ가 QLD의 2.72배'),
     row('2021년 11월 고점', 'QLD 1.57배, TQQQ 1.16배', hl=True)]), source='2000년은 계산값. 2010년 뒤는 실제 가격')
-_RULE_SRC = '금융위원회 보도자료 2026-01-30. 금융투자협회 규정 2026년 4월 개정(2026-05-22 시행). 자세한 적용은 쓰는 증권사 안내'
+_RULE_SRC = '금융위원회 보도자료 2026-01-30. 금융투자협회 규정 2026년 4월 개정(2026-05-22 시행). 자세한 내용은 증권사 안내 참고'
 _RULE2_SRC = '금융위원회 보도자료 2026-07-24. 금융투자협회 규정 2026년 4월 개정'
 G['rule'] = dict(title=['해외 레버리지 ETF는', '사전교육 1시간, 기본예탁금 1천만 원'], chart='list', list=dict(nameW=440, rows=[
     row('사전교육', '금융투자협회 1시간, 2025년 12월 시행'), row('기본예탁금', '1천만 원, 2026년 5월 22일 시행'),
@@ -255,7 +262,7 @@ G['rule3'] = dict(title=['이런 상품은 사전교육도 1시간 더,', 'TQQQ�
     row('사전교육', '1시간 더, 2026년 5월 22일부터'), row('해외 거래 해 본 사람', '이 교육은 면제'),
     row('TQQQ, QLD', '지수 상품이라 1천만 원 기준', hl=True)]),
                   source=_RULE2_SRC)
-G['who'] = dict(title=['목돈을 한 번에 넣었다면,', '산 날이 결과를 크게 갈랐다'], sub='오늘 숫자는 한 번에 사서 그대로 둔 경우', chart='list', list=dict(nameW=560, rows=[
+G['who'] = dict(title=['목돈을 한 번에 넣었다면,', '언제 샀느냐에 따라 결과가 크게 달랐다'], sub='오늘 숫자는 한 번에 사서 그대로 둔 경우', chart='list', list=dict(nameW=560, rows=[
     row('2000년 3월 고점', 'TQQQ 원금의 29%', hl=True), row('2021년 11월 고점', 'TQQQ 1.16배, QQQ 1.66배'),
     row('2010년 2월 상장일', 'TQQQ 238.1배'), row('이 계산에 없는 것', '매달 나눠 사기, 환율, 세금')]),   # 12/19 새 심사관 7장 '못함'(두 줄·'오늘 숫자에 없음') → 말 '산 날이 갈랐다'의 실제 값
                 source='한 번에 사서 그대로 둔 경우. 환율, 세금 뺀 달러 기준')

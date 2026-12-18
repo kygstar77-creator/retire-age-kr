@@ -1668,13 +1668,18 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                 nn = next((re.search(r'1,000만 원이면 종가 ([\d,]+원) 기준 (\d+)주', l) for l in ls if '주(' in l and '를 살 수 있음' in l), None)
                 na = next((re.search(r'(\d+)주 × (\d{4}년 \d+월 \d+일까지) 누적 1주 [\d,]+원 = 세전 ([\d,]+원)', l) for l in ls if ' = 세전 ' in l), None)
                 nh = next((re.search(r'100주는 종가 [\d,]+원 기준 ([\d,]+만 원)어치', l) for l in ls if '100주는 종가' in l), None)
+                nmx = next((x['title'].split()[0] for x in official.docs if '배당결정' in x.get('title', '')), '')
+                nmx = nmx or '회사'; nmx += '이' if '가' <= nmx[-1] <= '힣' and (ord(nmx[-1]) - 0xAC00) % 28 else '가'   # 받침에 맞춘 조사
                 if px and nn and na and f'{nn[2]}주를 살 수' in body:   # 12/18: 이미 둔 판(기준판 되살림)도 세후·해석 줄을 맞춘다
-                    nt = next((re.search(r'세후 약 ([\d,]+원)', l) for l in ls if ' = 세전 ' in l and '세후 약' in l), None)
+                    nt = next((re.search(r'15\.4% 식 세후 (?:약 )?([\d,]+원)', l) for l in ls if ' = 세전 ' in l and '15.4% 식 세후' in l), None)
                     d1s = next((re.search(r'누적 1주 ([\d,]+)원 = 세전', l) for l in ls if ' = 세전 ' in l), None)
                     q3s = re.search(r'3분기 배당(?:금)?은 1주(?:당)? ([\d,]+)원', body)
-                    r2 = f'- {nn[2]}주면 {na[2]} 누적 배당이 세전 {na[3]}' + (f', 세후로는 약 {nt[1]}이에요.' if nt else '입니다.')
+                    r2 = f'- {nn[2]}주면 {na[2]} 누적 배당이 세전 {na[3]}' + (f', 세후로는 {nt[1]}이에요.' if nt else '입니다.')
                     r3 = int(q3s[1].replace(',', '')) / int(d1s[1].replace(',', '')) if d1s and q3s else 0
-                    ri = '- 이 누적 배당의 대부분은 3분기 한 번에 받은 몫이에요.' if r3 >= 0.7 else '- 이 누적 배당의 절반 넘게는 3분기 한 번에 받은 몫이에요.' if r3 > 0.5 else ''
+                    ri = '- 이 누적 배당의 대부분은 ' + nmx + ' 3분기에 한 번 준 배당이에요.' if r3 >= 0.7 else '- 이 누적 배당의 절반 넘게는 ' + nmx + ' 3분기에 한 번 준 배당이에요.' if r3 > 0.5 else ''
+                    for di0 in mids:   # 옛 해석 줄(고유명사 없는 꼴)은 뺀다
+                        D[di0]['lines'] = [l0 for l0 in D[di0]['lines'] if not (isinstance(l0, str) and re.match(r'- 이 누적 배당의 (?:대부분|절반 넘게)', l0) and l0.strip() != ri)]
+                    body = '\n'.join(flat(l0) for d0 in D for l0 in d0['lines'] if l0)
                     for di0 in mids:
                         L0 = D[di0]['lines']
                         for li0, l0 in enumerate(L0):
@@ -1690,17 +1695,17 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             t0 = l0 if isinstance(l0, str) else ' '.join(x for x in (l0 or []) if x)
                             if re.search(r'1,000만 원어치를 사면|같은 (돈|투자금)(이면| 기준)|^- 올해 누적 (?:기준이|배당은|배당이) .*배', t0):
                                 D[di0]['lines'][li0] = ''; log.append('소수 주 1,000만 원 줄 뺌: ' + t0[:40])
-                    nt = next((re.search(r'세후 약 ([\d,]+원)', l) for l in ls if ' = 세전 ' in l and '세후 약' in l), None)
+                    nt = next((re.search(r'15\.4% 식 세후 (?:약 )?([\d,]+원)', l) for l in ls if ' = 세전 ' in l and '15.4% 식 세후' in l), None)
                     d1s = next((re.search(r'누적 1주 ([\d,]+)원 = 세전', l) for l in ls if ' = 세전 ' in l), None)
                     q3s = re.search(r'3분기 배당(?:금)?은 1주(?:당)? ([\d,]+)원', body)
                     rows = [f'- {px[1]} 종가 {nn[1]}이면 1,000만 원으로 {nn[2]}주를 살 수 있어요.',
-                            f'- {nn[2]}주면 {na[2]} 누적 배당이 세전 {na[3]}' + (f', 세후로는 약 {nt[1]}이에요.' if nt else '입니다.')]
+                            f'- {nn[2]}주면 {na[2]} 누적 배당이 세전 {na[3]}' + (f', 세후로는 {nt[1]}이에요.' if nt else '입니다.')]
                     # 12/18 sam48 끝 판정 '실용적인 예시와 해석' 아니오(같은 세 줄이 sam46에선 예) — 절에 값만 있고 해석이 없다
                     #   → 누적에서 3분기 한 번의 몫이 얼마나 큰지(새 숫자 없이, 본문·사실표 값으로 계산한 비율로 말만 고름)
                     if d1s and q3s:
                         r3 = int(q3s[1].replace(',', '')) / int(d1s[1].replace(',', ''))
-                        if r3 >= 0.7: rows.append('- 이 누적 배당의 대부분은 3분기 한 번에 받은 몫이에요.')
-                        elif r3 > 0.5: rows.append('- 이 누적 배당의 절반 넘게는 3분기 한 번에 받은 몫이에요.')
+                        if r3 >= 0.7: rows.append('- 이 누적 배당의 대부분은 ' + nmx + ' 3분기에 한 번 준 배당이에요.')
+                        elif r3 > 0.5: rows.append('- 이 누적 배당의 절반 넘게는 ' + nmx + ' 3분기에 한 번 준 배당이에요.')
                     if nh: rows.append(f'- 앞의 100주 예시는 같은 종가로 {nh[1]}어치예요.')
                     di = next((i for i in mids if re.search(r'1,000만 원|수익률|시가배당률|매수', D[i]['lines'][0] if isinstance(D[i]['lines'][0], str) else '')), mids[-1])
                     h = 1 if isinstance(D[di]['lines'][0], str) and D[di]['lines'][0].startswith('## ') else 0
@@ -1983,9 +1988,14 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     parts = [x for x in SENT.split(l[len(head):].strip()) if x.strip()] if isinstance(l, str) else list(l or [])
                     ch = False
                     for si, t in enumerate(parts):
-                        if t and sv100 and sv100 in t and '100주' in t and '지급분' not in t:
+                        if t and re.search(r'(?<![가-힣])약 \d', t):   # 12/18 사장님 '쯤은 뭐야, 제대로 정보 제공해야지'(aitell OWNER_BAN) — 값은 사실표 값 그대로, '약'만 뗀다(㉖이 문장째 빼면 '이렇게 커진 것은'이 앞 문장을 잃음)
+                            n = re.sub(r'(?<![가-힣])약 (?=\d)', '', t)
+                            parts[si] = t = n; ch = True; log.append('숫자 앞 약 뗌: ' + n[:50])
+                        if t and sv100 and sv100 in t and '100주' in t and ('지급분' not in t or '수령액' not in t):
                             # 12/18 sam48 끝 판정 '한계' 아니오가 첫 문장 '…100주면 세후 입금액은 389,245원이에요'를 인용 — 연간액처럼 읽힌다 → 기간(3분기 한 번 지급분)을 문장 안에 고정
-                            n = re.sub(r'100주(?:면|를 보유하면| 보유 시| 기준| 기준으로)?,? ', '3분기 한 번 지급분 기준 100주 ', t, count=1)
+                            n = t if '지급분' in t else re.sub(r'100주(?:면|를 보유하면| 보유 시| 기준| 기준으로)?,? ', '3분기 한 번 지급분 기준 100주 ', t, count=1)
+                            n = n.replace('세후 입금액', '세후 수령액')
+                            n = re.sub(r'100주 세후 ([\d,]+원)(이에요|입니다|예요)', r'100주 세후 수령액은 \1\2', n)   # sam49: '…100주 세후 389,245원이에요'(수령액 없음)   # sam49 readcheck 제목말빠짐: 제목 '세후 수령액'인데 본문은 '입금액'만
                             if n != t: parts[si] = t = n; ch = True; log.append('100주 세후 문장에 기간 고정: ' + n[:50])
                         if t and '현재 공시 전' in t:   # sam46: 고치기가 고정 줄을 '…현재 공시 전이라 결론이 달라질 수 있어요'로 바꿈 → 고정 문장으로 되돌림
                             my = re.search(r'(\d{4})년 [1-4]분기', t)
@@ -2157,7 +2167,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     l0 = lines[i - 1]
                     if EL.is_meta_line(l0) or l0.lstrip().startswith('#'): continue
                     pre = re.match(r'\s*(?:[-·•]\s*)?', l0)[0]; ss = [x for x in SENT.split(l0[len(pre):].strip()) if x.strip()]
-                    rx = re.compile(json.load(open(aitell.NS_FILE, encoding='utf-8'))['ban'][w]['rx'])
+                    _ban = json.load(open(aitell.NS_FILE, encoding='utf-8')).get('ban', {})   # 12/18: aitell.OWNER_BAN(사장님 낱말 금지, 코드 안 사전) 걸림은 NS_FILE에 없다 → KeyError로 ㉖ 전체가 멈췄다
+                    rx = re.compile(_ban[w]['rx'] if w in _ban else getattr(aitell, 'OWNER_BAN', {}).get(w, ('(?!)',))[0])
                     allt = '\n'.join(open(os.path.join(pkg, g), encoding='utf-8').read() for g in os.listdir(pkg) if re.match(r'[bc]\d\d\.txt$', g))
                     for k, x in enumerate(ss):
                         if not rx.search(x): continue

@@ -227,7 +227,7 @@ class OfficialRM:
             if n > 0:
                 lines.append(f'{name} 1,000만 원이면 종가 {px:,.0f}원 기준 {n}주({n * px / 10000:,.1f}만 원)를 살 수 있음(파이어맵 계산)')
                 g3 = n * d2; it3 = g3 * 14 // 100; lt3 = it3 // 10   # 12/18 실용 예시: 50대 독자에게는 세후가 실제 돈 — 같은 15.4% 식(1원 미만 버림)
-                lines.append(f'{name} {n}주 × {last}년 {_d}까지 누적 1주 {d2:,}원 = 세전 {g3:,}원 · 같은 15.4% 식 세후 약 {g3 - it3 - lt3:,}원(배당은 여러 번 나눠 받아 몇 원 다를 수 있음, 파이어맵 계산)')
+                lines.append(f'{name} {n}주 × {last}년 {_d}까지 누적 1주 {d2:,}원 = 세전 {g3:,}원 · 같은 15.4% 식 세후 {g3 - it3 - lt3:,}원(배당은 여러 번 나눠 받아 몇 원 다를 수 있음, 파이어맵 계산)')
                 lines.append(f'{name} 100주는 종가 {px:,.0f}원 기준 {100 * px / 10000:,.0f}만 원어치(파이어맵 계산)')
         self.add(f'https://finance.yahoo.com/quote/{sc}.KS', f'{name} 1,000만 원어치 배당(파이어맵 계산)', lines, kind='계산')
         return lines

@@ -165,10 +165,11 @@ def photo(key):
     return rel, lic
 
 
-def pic(key, idx, chip=None, zoom=(1.0, 1.08), cx=50, cy=45, quiet=0):
+def pic(key, idx, chip=None, zoom=(1.0, 1.08), cx=50, cy=45, quiet=0, place=None):
     rel, lic = photo(key)
     s = S('pic', idx, pic=rel, license=lic, zoom=list(zoom), cx=cx, cy=cy)
     if chip: s['data']['chip'] = chip
+    if place: s['data']['place'] = place   # 12/19 장소 이름(54px) — 원 게시물이 장소를 밝힌 사진만
     if quiet: s['lines'].append(silent(quiet)); s['frames'] += quiet
     return s
 
@@ -279,7 +280,7 @@ scenes = []
 # 0 여는 질문(0~4) — 첫 줄 통념(C-37) 위에 샛별마을 사진
 scenes += [pic('p01', [0], chip=['선도지구가 되면', '집값이 더 오른다?'], cy=40),
            # 12/19 B: 숫자 판(none) → 실사. 말 줄과 같은 사실만(2024년 11월 말 첫 발표 · 국토교통부 보도자료 2024-11-27)
-           pic('p03', [1], chip=['2024년 11월 말 첫 발표', '2년이 지났다']),
+           pic('p03', [1], chip=['2024년 11월 말 첫 발표', '2년이 지났다'], place='분당 샛별마을'),   # 경기도 게시물 53648: 샛별마을 삼부아파트
            none([2, 3, 4], '해마다 5건 이상 거래된 분당 146개 단지를 비교했다', '4년 동안 해제 거래를 뺀 매매 신고 17,946건', '146곳',
                 '선도지구 12곳, 추가 선정 14곳, 선정되지 않은 단지 120곳', source='국토교통부 아파트 매매 실거래, 성남시 분당구, 2022-12~2026-11 계약, 해제 거래 뺌')]
 # 1 분당, 얼마나 올랐나(5~10)
@@ -297,6 +298,7 @@ def _3c(p): pass
 # 12/19 A: 11줄(선도지구란)은 p05 실사, 지도 이동은 12줄(세 구역 이름)부터. Tour 박자는 [줄1·줄2·줄3 시작]이라 0프레임 빈 줄을 앞에 두어
 #   b=[0, 0, 12줄 길이] — 첫 칩('분당 전체') 단계 없이 바로 세 구역으로 간다(소리 없음 · 길이 그대로)
 _tour = S('tour', [12, 13], d=TOUR); _tour['lines'].insert(0, silent(0))
+# p05: 원 게시물 102499 사진 설명 '정자동 느티마을 3·4단지 일대' · 사진 속 외벽 '느티마을 401'
 scenes += [ask('2'), pic('p05', [11], chip=['정자동 일대']), _tour, mo('dongmap_3color', [14], beats=[0.0, 0.3, 0.7], title='146개 단지 중 120개는 선정되지 않은 단지다')]
 # 3 선도지구 단지가 더 올랐나(15~30)
 scenes += [ask('3'),

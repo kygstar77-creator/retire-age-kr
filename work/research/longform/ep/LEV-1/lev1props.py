@@ -15,7 +15,7 @@ FPS, TAIL = 30, 75
 GAP_TRIM = 3
 END_PAD = 20 * 30 - TAIL
 ASK_SILENT = 75
-N = 91
+N = 97
 SCRIPT = open(os.path.join(EP, 'script.md'), encoding='utf-8').read()
 SRCDOC = SCRIPT + open(os.path.join(EP, 'research.md'), encoding='utf-8').read()
 V = json.load(open(os.path.join(EP, 'voice.json'), encoding='utf-8'))
@@ -106,10 +106,9 @@ def ask(ch, idx):
 BOARDS = []
 
 
-def lb(name, idx, hold=0):   # 12/18: 판 = parts/lev1kit.tsx LBoard, 글자·숫자 = lev1data.B[name] · hold = 핵심 숫자 뒤 말 없이 머무는 프레임
+def lb(name, idx):   # 12/18: 판 = parts/lev1kit.tsx LBoard, 글자·숫자 = lev1data.B[name]
     assert name not in BOARDS, ('같은 판 두 번', name); BOARDS.append(name)
     s = S('lb', idx, **LB[name])
-    if hold: s['lines'].append(silent(hold)); s['frames'] += hold
     return s
 
 
@@ -138,25 +137,25 @@ def broll(role, idx, say=None, frm=None, quiet=0):
 R = lambda a, b: list(range(a, b + 1))
 scenes = []
 # 0 여는 말 (0~7) — 첫 줄 질문 실사 → 이름 셋 → 238.1배 카드 → 1985년부터 흐름선
-scenes += [broll('laptop', [0], 'TQQQ·QLD, 오래 들면'), lb('names', [1, 2]), lb('card238', [3, 4, 5], hold=60), lb('line1985', [6, 7])]
+scenes += [broll('laptop', [0], 'TQQQ·QLD, 오래 들면'), lb('names', [1, 2]), lb('card238', [3, 4, 5]), lb('line1985', [6, 7])]
 # 1 3배는 하루 단위로 움직인다 (8~20)
 scenes += [ask('1', []), lb('eq1', R(8, 12)), lb('eq3', [13, 14]), broll('boat', [15], '매일 빠지는 비용'), lb('cost', R(16, 20))]
 # 2 2010년부터 들고 있었다면 (21~29) — 손품 화면(TQQQ 정보 칸)
-scenes += [ask('2', []), lb('since2010', [21, 22, 23]), lb('sonpum', R(24, 29), hold=60)]
+scenes += [ask('2', []), lb('since2010', [21, 22, 23]), lb('sonpum', R(24, 29))]
 # 3 고점에 샀다면 (30~45) — 원금의 29% 카드
-scenes += [ask('3', []), broll('office', [30, 31], '닷컴 거품이 가장 컸던 때'), lb('peak2000', R(32, 36)), lb('card29', [37], hold=75),
-           broll('wet_road', [38], '가장 최근 고점'), lb('peak2021', R(39, 42)), lb('peak2007', [43, 44]), lb('three', [45], hold=60)]
+scenes += [ask('3', []), broll('office', [30, 31], '닷컴 거품이 가장 컸던 때'), lb('peak2000', R(32, 36)), lb('card29', [37]),
+           broll('wet_road', [38], '가장 최근 고점'), lb('peak2021', R(39, 42)), lb('peak2007', [43, 44]), lb('three', [45])]
 # 4 거래일마다 샀다면 (46~61) — 73.6% 카드
-scenes += [ask('4', []), broll('calendar', [46], '거래일마다 샀다면'), lb('note', [47]), lb('card736', R(48, 52), hold=75), lb('bands', [53, 54, 55]), lb('tworow', R(56, 61))]
+scenes += [ask('4', []), broll('calendar', [46], '거래일마다 샀다면'), lb('note', [47]), lb('card736', R(48, 52)), lb('bands', [53, 54, 55]), lb('tworow', R(56, 61))]
 # 5 가장 크게 빠졌을 때, 그리고 QLD와 TQQQ (62~74)
 scenes += [ask('5', []), lb('mdd', [62, 63, 64]), lb('under', [65, 66, 67]), broll('stairs', [68], '다른 지수였다면'), lb('dots', [69, 70]), lb('qlvtq', R(71, 74))]
 # 6 사기 전에 정해진 것 (75~82)
-scenes += [ask('6', []), broll('phone', [75], '해외 레버리지 ETF 거래 조건'), lb('rule', R(76, 82))]
+scenes += [ask('6', []), broll('phone', [75], '해외 레버리지 ETF 거래 조건'), lb('rule', R(76, 82)), lb('rule2', R(83, 88))]
 # 7 누구라면 (83~87)
-scenes += [ask('7', []), lb('who', [83, 84, 85]), broll('plant', [86], '언제부터 본 숫자인지'), lb('check', [87])]
-# 핵심 숫자 카드 6곳 뒤 hold(2~2.5초, 합 12.5초): 숫자가 앉을 틈 + v2.1 말 7.4분이라 8분 바닥(TAIL·장 카드 포함) 맞춤
+scenes += [ask('7', []), lb('who', [89, 90, 91]), broll('plant', [92], '언제부터 본 숫자인지'), lb('check', [93])]
+# 12/18 말 없는 hold 뺌(8분은 실제 내용으로 — 6장 제도 줄 6개 더함)
 # 8 끝 (88~90) — 세 줄 표 → 새벽 실사 5초(말 없음) → 최종 화면 20초
-scenes += [lb('summary', [88, 89, 90], hold=45), broll('dawn', [], None, frm=0, quiet=150)]
+scenes += [lb('summary', [94, 95, 96]), broll('dawn', [], None, frm=0, quiet=150)]
 dfn = ROLE['dawn']
 END_PIC = 'bg/lev1/stock/dawn_end.jpg'
 scenes += [S('pic', [], pic=END_PIC, license=f"Pexels {CR[dfn].get('id', '')} 무료({str(CR[dfn].get('author', '')).strip()})" if dfn in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]

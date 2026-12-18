@@ -23,6 +23,23 @@ STALE_H = 4
 BUSY = 75
 
 
+TEMP = os.environ.get('TEMP') or os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Temp')
+
+
+def sweep_bundles(since=None, older_than_min=None):
+    """12/18 C: 0MB 사고: 렌더·스틸마다 Temp에 remotion 묶음 6.3GB가 남아 3시간 5번에 31GB.
+    잠금을 쥔 동안엔 다른 렌더가 없으니, 잡을 때 30분 넘은 것·놓을 때 이번에 생긴 것을 지운다."""
+    import glob, shutil
+    now = time.time(); n = 0
+    for pat in ('remotion-webpack-bundle-*', 'remotion-v*-assets*'):
+        for p in glob.glob(os.path.join(TEMP, pat)):
+            try: m = os.path.getmtime(p)
+            except OSError: continue
+            if (since is not None and m >= since - 5) or (older_than_min is not None and now - m > older_than_min * 60):
+                shutil.rmtree(p, ignore_errors=True); n += 1
+    return n
+
+
 class Busy(RuntimeError):
     pass
 
@@ -90,6 +107,8 @@ def render_lock(label, wait_min=60, min_free_gb=0):
             raise Busy(f"{wait_min}분 기다려도 '{h.get('label')}' 렌더가 안 끝남 — 이번엔 렌더하지 않음")
         time.sleep(30)
     set_priority(0x4000)
+    t0 = time.time()
+    with contextlib.suppress(Exception): sweep_bundles(older_than_min=30)
     try:
         while min_free_gb and free_mem_gb() < min_free_gb:
             if time.time() > end:
@@ -99,6 +118,7 @@ def render_lock(label, wait_min=60, min_free_gb=0):
         yield
     finally:
         set_priority(0x20)
+        with contextlib.suppress(Exception): sweep_bundles(since=t0)
         with contextlib.suppress(OSError):
             if json.load(open(LOCK, encoding='utf-8')).get('pid') == os.getpid(): os.remove(LOCK)
 

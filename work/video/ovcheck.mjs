@@ -39,7 +39,12 @@ try {
   });
 } finally {
   // 번들은 public(오디오 수 GB)을 Temp에 통째로 복사한다 — 10/11 12:0x 번들 43개가 C: 476G를 꽉 채웠다. 쓰고 바로 지운다.
-  fs.rmSync(tmp, {recursive: true, force: true}); fs.rmSync(serveUrl, {recursive: true, force: true});
+  // 12/19 BD-1: 번들 지우기가 EPERM(Windows 파일 잠금)으로 실패하면 겹침 결과를 쓰기 전에 죽어 관문 전체가 '거부'가 됐다.
+  //   지우기 실패는 경고만 남기고 넘어간다(남은 번들은 renderlock이 다음 차례에 Temp remotion-* 를 치운다).
+  for (const d of [tmp, serveUrl]) {
+    try { fs.rmSync(d, {recursive: true, force: true, maxRetries: 5, retryDelay: 500}); }
+    catch (e) { console.error(`경고 · 임시 폴더 지우기 실패(${e.code || e.message}) — 겹침 검사는 계속: ${d}`); }
+  }
 }
 const hits = [];
 for (const l of logs.sort((a, b) => a.f - b.f)) for (const h of (l.hits || [])) hits.push({t: +(l.f / fps).toFixed(2), f: l.f, ...h});

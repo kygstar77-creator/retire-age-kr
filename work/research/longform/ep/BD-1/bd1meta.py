@@ -21,12 +21,23 @@ CH = '\n'.join(f"{s // 60}:{s % 60:02d} {h}" for s, h in chapters)
 TITLES = ['분당 재건축 선도지구, 뽑힌 단지가 더 올랐을까? 발표 뒤 1년과 그다음 1년이 정반대였다',
           '분당 재건축 선도지구, 뽑힌 단지가 더 올랐을까? 발표 뒤 첫해와 그다음 해, 답이 정반대였다']
 THUMB = os.path.join(TD, 'bd1_i.png'); TL = J(THUMB + '.lines.json')
-FIRST2 = ['분당 재건축 선도지구 1차 단지 12곳은 발표 뒤 첫해 24.7% 올라 그 밖 120곳(8.4%)보다 많이 올랐고, 그다음 해에는 20.8% 대 29.0%로 뒤집혔어요.',
-          '발표 전 1년과 최근 1년을 견주면 1차 54.9%, 그 밖 43.4%입니다. 국토교통부 실거래로 분당 아파트 146곳을 셌어요.']
-used = lambda f: [c['desc_line'] for c in (lambda s: s if isinstance(s, list) else list(s.values()))(J(f)) if c.get('used') and c.get('desc_line')]
+# 12/18 v2.10 본 빌드: 묶음 이름은 대본 v2.7 규칙(선도지구 단지·선정되지 않은 단지, '1차·그 밖' 안 씀)
+FIRST2 = ['분당 재건축 선도지구 단지 12곳은 발표 뒤 첫해 24.7% 올라 선정되지 않은 단지 120곳(8.4%)보다 많이 올랐고, 그다음 해에는 20.8% 대 29.0%로 뒤집혔어요.',
+          '발표 전 1년과 최근 1년을 견주면 선도지구 단지 54.9%, 선정되지 않은 단지 43.4%입니다. 국토교통부 실거래로 분당 아파트 146곳을 셌어요.']
+# 12/18 v2.10 본 빌드는 Pexels 실사를 안 쓴다 — 화면에 실제로 들어간 사진(bd1.json license)만 출처로(check/photo_license_1218.md)
+_bj = json.dumps(P, ensure_ascii=False)
+assert 'bg/bd1/stock/' not in _bj, '실사가 다시 들어갔으면 credits.json 줄을 되살린다'
+PHOTO_SRC = {'p01_saetbyeol_aerial.jpg': ('경기도', 'https://gnews.gg.go.kr/briefing/brief_gongbo_viewPBOD.do?BS_CODE=&number=53648&subject_Code=PBOD'),
+             'p02_saetbyeol_wall.jpg': ('경기도', 'https://gnews.gg.go.kr/briefing/brief_gongbo_viewPBOD.do?BS_CODE=&number=53648&subject_Code=PBOD'),
+             'p04_hansol5_jeongja.jpg': ('성남시', 'https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S003&number=101968'),
+             'p09_yuldong_park.jpg': ('성남시', 'https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S003&number=105015')}
+used_ph = sorted(set(re.findall(r'bg/bd1/photo/([\w.]+\.jpg)', _bj)))
+assert used_ph and all(x in PHOTO_SRC for x in used_ph), used_ph
 cr = []
-for f in (os.path.join(VID, 'public', 'bg', 'bd1', 'stock', 'credits.json'), os.path.join(EP, 'stock', 'credits.json')):
-    if os.path.exists(f): cr += used(f)
+for who in ('경기도', '성남시'):
+    pages = list(dict.fromkeys(PHOTO_SRC[x][1] for x in used_ph if PHOTO_SRC[x][0] == who))
+    if pages: cr.append(f'사진: {who}(공공누리 제1유형) ' + ' · '.join(pages))
+cr.append('지도: OpenFreeMap © OpenMapTiles Data from OpenStreetMap · 단지 경계·역 위치 © OpenStreetMap 기여자(ODbL) https://www.openstreetmap.org/copyright')
 ph = J(os.path.join(TD, 'photo', 'sources.json'))['scp_pond9.jpg']
 cr.append(f"썸네일 사진: {ph['file']} · {ph['by']} · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · {ph['page']} (글자를 얹고 잘라 씀, 썸네일도 같은 라이선스)")
 cafe = m.get('cafe_url')
@@ -41,10 +52,11 @@ desc = '\n'.join(FIRST2) + f'''
 
 출처
 · 국토교통부 아파트 매매 실거래(분당구, 2022-12~2026-11 계약분, 2026-12-16까지 신고분) https://rt.molit.go.kr · https://www.data.go.kr/
-· 1차 선도지구 발표(국토교통부) https://www.korea.kr/briefing/pressReleaseView.do?newsId=156662680
+· 공동주택 단지 기본 정보(국토교통부 공동주택 단지 목록·기본정보) https://www.data.go.kr/
+· 선도지구 발표(국토교통부, 2024-11-27) https://www.korea.kr/briefing/pressReleaseView.do?newsId=156662680
 · 2026년 특별정비구역·2027년 계획(성남시) http://snvision.seongnam.go.kr/23389 · https://snvision.seongnam.go.kr/23713
 · 노후계획도시 정비 특별법 https://www.law.go.kr/법령/노후계획도시정비및지원에관한특별법
-· 1차 구역 지정 고시 보도 https://www.hankyung.com/article/202601200340h
+· 선도지구 구역 지정 고시 보도 https://www.hankyung.com/article/202601200340h
 ''' + '\n'.join(dict.fromkeys(cr)) + '''
 
 계산: 해제 거래를 뺀 ㎡당 가운데 값 · 네 해 모두 5건 이상인 146곳(거래가 적은 단지는 빠짐) · 2026년 11월 계약은 신고 기한이 남아 값이 바뀔 수 있습니다.
@@ -62,8 +74,8 @@ m.update({'ep': 'BD-1', 'series': '부동산 — 분당 재건축 선도지구',
         'q3_약속이행': "예 — '뽑힌 단지가 더 올랐나'는 3장이 해마다 나눠 답합니다.",
         'q4_조언으로들리나': '아니오 — 권유 말 없음, 자막·설명에 권유 아님 줄.',
         'q5_사람의몫': '예 — 첫해와 그다음 해가 뒤집힌다는 것, 같은 나이끼리 견주면 차이가 좁다는 것은 원자료를 갈라 낸 판단입니다.'},
-    'made_by': 'firemap-video-producer', 'made_at': '2026-12-17',
-    'video': os.path.join(VID, 'out', 'bd1_ds.mp4').replace('\\', '/')})
+    'made_by': 'firemap-video-producer', 'made_at': '2026-12-18',
+    'video': os.path.join(VID, 'out', 'bd1.mp4').replace('\\', '/')})
 json.dump(m, open(MP, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 open(os.path.join(EP, 'desc_1217.txt'), 'w', encoding='utf-8').write(m['title'] + '\n\n' + desc + '\n')
 print(CH); print(f'설명 {len(desc)}자 · 실사 출처 {len(cr)}줄 · 제목 {len(m["title"])}자')

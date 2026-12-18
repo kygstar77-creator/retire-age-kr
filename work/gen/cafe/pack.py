@@ -133,7 +133,7 @@ def images(pkg, official, name):
                 f'{add[-1][1]}원' if ok_sum else f'{s[y][0]}원', parts=[(f'{q}분기', int(v.replace(',', '')), f'{v}원') for q, v in add] if ok_sum else (),
                 sub=f'{add[0][0]}~{add[-1][0]}분기 합계 {s[y][0]}원' if ok_sum else f'{ys[0]}년 {s[ys[0]][0]}원', src='금융감독원 DART 정기보고서 · 배당결정 공시', scene='coins_calendar')
         rows = [[f'{y}년' + ('' if s[y][3] == '사업보고서' else f'({s[y][6][5:7].lstrip("0")}월까지)'), f'{s[y][0]}원', (f'{s[y][1]}%' if s[y][1] not in (None, '-') else '-')] for y in ys]
-        tax = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
+        tax = next((x for x in official.docs if x['kind'] == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
         m = tax and re.search(r'1주 ([\d,]+)원 × 100주 = 세전 ([\d,]+)원 .*세금 합계 ([\d,]+)원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
         if m:   # 12/3 재실행: 연도별 표가 경쟁 그림보다 '못함'(단순 텍스트 표) → 둘째 그림도 결론 숫자 하나(100주 세후)
             # 12/3 v11: 같은 그림이 '지급일' 경쟁 그림(nahai03)에 3번 다 '못함 — 매수 기한·날짜가 크게 보임'. 매수 기한은 사실표에 없다(지어내지 않는다)
@@ -1399,7 +1399,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             # 12/3 블로그 v26: 카페와 같은 줄이라 blog↔cafe 12자 조각 겹침 0.035 — 블로그는 값(수량) 꼴로 다르게 적는다(숫자는 같은 사실표 값)
             qv = re.findall(r'([\d,]+주) ([\d,]+원)', hl)
             if medium == 'blog' and qv: row = BLOG_HOLD + ', '.join(f'{v}({q})' for q, v in qv) + '이다.'
-            D = _doc(pkg); tax = next((x for x in official.docs if x.get('kind') == '계산' and '세후' in ' '.join(x['snippets'])), None)
+            D = _doc(pkg); tax = next((x for x in official.docs if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
             m = tax and re.search(r'세금 합계 [\d,]+원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
             flat = lambda l: ' '.join(x for x in l if x) if isinstance(l, list) else (l or '')
             at = next(((di, li) for di, d in enumerate(D) if not d['summ'] for li, l in enumerate(d['lines']) if m and m[1] + '원' in flat(l)), None)
@@ -1980,7 +1980,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             #   판정 전에 코드가 뗀다: '…였지만/이지만, <앞날 단서>' 꼴은 앞 값만 남기고, 문장 전체가 단서면 문장을 뺀다.
             _tx = next((x for x in (official.docs if official else []) if x.get('kind') == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
             _m = _tx and re.search(r'× 100주 = 세전 [\d,]+원 .*?세금 합계 [\d,]+원 · 세후 ([\d,]+원)', ' '.join(_tx['snippets']))
-            sv100 = _m[1] if _m else ''
+            sv100 = _m[1] if _m else ''; seen100 = False
             for d in D:
                 for li, l in enumerate(d['lines']):
                     if isinstance(l, str) and (not l.strip() or l.startswith('#') or EL.is_meta_line(l)): continue
@@ -1991,10 +1991,19 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if t and re.search(r'(?<![가-힣])약 \d', t):   # 12/18 사장님 '쯤은 뭐야, 제대로 정보 제공해야지'(aitell OWNER_BAN) — 값은 사실표 값 그대로, '약'만 뗀다(㉖이 문장째 빼면 '이렇게 커진 것은'이 앞 문장을 잃음)
                             n = re.sub(r'(?<![가-힣])약 (?=\d)', '', t)
                             parts[si] = t = n; ch = True; log.append('숫자 앞 약 뗌: ' + n[:50])
-                        if t and sv100 and sv100 in t and '100주' in t and ('지급분' not in t or '수령액' not in t):
+                        if t and sv100 and sv100 in t and '100주' in t and seen100:
+                            # sam53 끝 판정 '한계만 한 문장' 아니오: 첫 문장의 기간 말에 더해 요약에 '100주 세후 금액 389,245원은 3분기 한 번 지급분 기준이에요'가 또 있어
+                            #   기간 단서가 둘 → 기간은 첫 번째 100주 문장에만. 뒤의 같은 값 문장이 기간·연간 단서뿐이면 빼고, 아니면 기간 말만 뗀다
+                            if re.search(r'지급분 기준(?:이에요|입니다|이에요)\.$|연간[^.]*(?:뜻하지 않|아니)', t):
+                                parts[si] = ''; ch = True; log.append('뒤에 또 나온 기간 단서 문장 뺌: ' + t[:50]); continue
+                            n = t.replace('3분기 한 번 지급분 기준 ', '')
+                            if n != t: parts[si] = t = n; ch = True; log.append('뒤 문장 기간 말 뗌: ' + n[:50])
+                        elif t and sv100 and sv100 in t and '100주' in t:
+                            seen100 = True
                             # 12/18 sam48 끝 판정 '한계' 아니오가 첫 문장 '…100주면 세후 입금액은 389,245원이에요'를 인용 — 연간액처럼 읽힌다 → 기간(3분기 한 번 지급분)을 문장 안에 고정
                             n = t if '지급분' in t else re.sub(r'100주(?:면|를 보유하면| 보유 시| 기준| 기준으로)?,? ', '3분기 한 번 지급분 기준 100주 ', t, count=1)
                             n = n.replace('세후 입금액', '세후 수령액')
+                            n = re.sub(r'([\d,]+원)(?:으로|이고|이며|이지만),? [^.]*?연간[^.]*?(?:뜻하지 않|아니)[^.]*\.', r'\1이에요.', n)   # sam53 1회: '…389,245원으로, 연간 배당액을 뜻하지 않아요'(단서 둘)
                             n = re.sub(r'100주 세후 ([\d,]+원)(이에요|입니다|예요)', r'100주 세후 수령액은 \1\2', n)   # sam49: '…100주 세후 389,245원이에요'(수령액 없음)   # sam49 readcheck 제목말빠짐: 제목 '세후 수령액'인데 본문은 '입금액'만
                             if n != t: parts[si] = t = n; ch = True; log.append('100주 세후 문장에 기간 고정: ' + n[:50])
                         if t and '현재 공시 전' in t:   # sam46: 고치기가 고정 줄을 '…현재 공시 전이라 결론이 달라질 수 있어요'로 바꿈 → 고정 문장으로 되돌림
@@ -2010,10 +2019,13 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             ch = True; log.append('덧붙인 확정·전망 단서 뗌: ' + t[:50]); continue
                         if t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.search(r'추정치|전망치|예상치|확정되지 않|확정(?: 배당액| 금액|액|된 금액)이 아닌|90조', t):   # sam51: '90조~110조원은 확정 배당액이 아닌 주주환원 잔여 재원 추정치예요'
                             parts[si] = ''; ch = True; log.append('덧붙인 확정·전망 단서 문장 뺌: ' + t[:50]); continue
-                        if t and '잔여 재원' in t and '잔여 재원(' not in t and not t.startswith(('이렇게 커진 것은 회사가 주주환원 잔여 재원으로', '주주환원 잔여 재원은')):   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
+                        if t and '잔여 재원' in t and '잔여 재원(' not in t and not t.startswith('이렇게 커진 것은 회사가 주주환원 잔여 재원으로'):   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
+                            if t.startswith('주주환원 잔여 재원은'):   # sam53: 낱말 풀이 문장(이전 판)이 남음 — 이유 문장 둘째가 쉬운 말로 같은 뜻을 담아 뺀다
+                                parts[si] = ''; ch = True; log.append('잔여 재원 풀이 문장 뺌: ' + t[:50]); continue
                             if re.search(r'잔여 재원[^.]{0,30}(?:예상|규모로)', t) and not re.search(r'결의', t):
                                 parts[si] = ''; ch = True; log.append('잔여 재원 예상 문장 뺌: ' + t[:50]); continue
                             n = re.sub(r'(?:회사가 )?주주환원 잔여 재원으로 ', '회사가 ', t).replace('회사가 회사가', '회사가')
+                            n = re.sub(r'(?<!주주환원 )잔여 재원 (?=\d)', '남은 재원 ', n)   # sam53 understand: '잔여 재원 10.7조원'도 공시 낱말 그대로라 낯섦 → 같은 뜻 쉬운 말
                             if n != t: parts[si] = n; ch = True; log.append('잔여 재원 말 뗌: ' + t[:50])
                             continue
                         mc = t and re.match(r'(.+?\d[\d,]*(?:원|%))(?:은|는|이며|이고)?,? [^.\d]{0,30}?(?:에 한정됩니다|에 한정돼요|[과와]는 구분돼요|[과와]는 구분됩니다)\.$', t)
@@ -2213,8 +2225,10 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     #   → 공시 낱말을 두고 괄호에 공시 문장의 풀이(N년간 FCF P%에서 그동안 쓴 몫을 뺀 돈)를 그대로
                     ry = next((mm for d in official.docs if '배당 사유' in d.get('title', '') for mm in [re.search(r'FCF \d+%에서 (\d{4})년~(\d{4})년 시행한', ' '.join(d.get('snippets', [])))] if mm), None)
                     # sam51 readcheck 긴문장(94자, 기준 80) → 이유 문장과 낱말 풀이 문장 둘로
-                    why = (f"이렇게 커진 것은 회사가 주주환원 잔여 재원으로 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요. "
-                           f"주주환원 잔여 재원은 {rz[1]}년간 잉여현금흐름의 {rz[2]}%에서 " + (f"{ry[1]}~{ry[2]}년에 " if ry else '') + "이미 쓴 몫을 뺀 돈입니다.")
+                    # sam53: 낱말+풀이도 understand 미달('주주환원 잔여 재원'이 뭔지 모름)·끝 판정 '공시한 이유' 아니오 → 낱말은 빼고 '회사가 … 때문이라고 공시했어요'로
+                    #   공시가 밝힌 이유임을 문장에 적고, 둘째 문장은 그 돈이 어디서 나왔는지(N년간 FCF P% 중 그동안 쓰고 남은 돈)를 쉬운 말로
+                    why = (f"이렇게 커진 것은 회사가 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이라고 공시했어요. "
+                           f"이 돈은 {rz[1]}년간 잉여현금흐름의 {rz[2]}%를 주주에게 돌려주기로 한 몫 가운데 " + (f"{ry[1]}~{ry[2]}년에 " if ry else '그동안 ') + "쓰고 남은 돈이에요.")
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):

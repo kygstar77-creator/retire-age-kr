@@ -123,7 +123,7 @@ def images(pkg, official, name):
         ttl = f'{name} 보통주 1주당 현금배당금'
         blogimg.table(os.path.join(pkg, 'img', '00.png'), ttl, ['연도', '1주 배당금'], rows, note='마지막 해는 보고서 기준일까지 누적', src='금융감독원 DART 정기보고서')
         texts['00.png'] = [ttl] + [x for r in rows for x in r]; done.append('00.png')
-        tax = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
+        tax = next((x for x in official.docs if x['kind'] == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
         m = tax and re.search(r'1주 ([\d,]+)원 × 100주 = 세전 ([\d,]+)원 .*세금 합계 ([\d,]+)원 · 세후 ([\d,]+)원', ' '.join(tax['snippets']))
         if m:
             lab, num, sub = f'100주를 가졌다면 마지막 배당 세후', f'{m[4]}원', f'1주 {m[1]}원 · 세전 {m[2]}원에서 15.4% {m[3]}원'
@@ -239,7 +239,7 @@ def main():
     tg, vol = tags(title, body)
     cat = category(title, a.topic, a.us)
     # 12/3 카페 v10과 같은 이유(checklist '계산 기준 명시') — 사실표 계산 줄의 세율 그대로
-    tx = next((x for x in official.docs if x['kind'] == '계산' and '세후' in ' '.join(x['snippets'])), None)
+    tx = next((x for x in official.docs if x['kind'] == '계산' and '세금 합계' in ' '.join(x['snippets'])), None)
     tr = tx and re.search(r'× ([\d,]+주) = 세전 .*?소득세 ([\d.]+%)', ' '.join(tx['snippets']))
     method = f'{tr[1]} 세후 금액은 세전(1주 배당금 × {tr[1]})에서 소득세 {tr[2]}와 지방소득세를 뺀 값(소득세법 제129조 · 지방세법 제103조의13, 파이어맵 계산)' if tr else ''
     write_pkg(pkg, title, lead_v, secs_v, summ, imgs, cat, tg, src_line, basis, method)

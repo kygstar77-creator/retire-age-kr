@@ -5329,3 +5329,4 @@
   완료: 2026-12-18 10:48 firemap-youtube-loop — LEV-1 눈가림 미통과 12/12, 12/20 칸 빔·12/22 위험 표시
 2026-12-18 11:04 · firemap-video-producer · sn1s_half 12/21 19:20 예약 YA-aXH-ZbX0 — 12/21 쇼츠 빈칸(bd1s_size 풂), MD-1 3연속 불가라 지수 축 SN-1 6장 반반 질문을 새 클립으로 · 원 녹음 지워져 같은 tts.json으로 10줄 새 녹음 · 이해 시험 1차 뒤 칸·제목만 고쳐 v1 렌더 버리고 v2
   완료: 2026-12-18 11:04 firemap-video-producer — sn1s_half 예약 https://youtu.be/YA-aXH-ZbX0
+2026-12-18 11:35 · motion · LEV-1 실사 9자리 Pexels로 채움(bg/lev1/stock, credits.json) · PD 19:35 요청, 배는 길이 모자라 60초 컷으로 바꿈, lev1props --check 재료 다 있음

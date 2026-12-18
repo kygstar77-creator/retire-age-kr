@@ -49,7 +49,7 @@ def upload(path, title, desc, privacy='private', tags='', paid=False, cover=None
     print(msg_ai)
     # 사장님 금지 말 관문(12/18 관문 구멍): 쯤·정도·가까이·세는 과정·예고 — 제목·설명 + props(말·자막, 넘겨 준 경우) 모두. 편집 통과(FIREMAP_EDITOR_OK)로도 못 넘긴다.
     if isinstance(props, str): props = json.load(open(props, encoding='utf-8'))
-    ok_o, m_o = aitell.upload_owner_gate(title, desc.replace(COUPANG_NOTE, ''), props)
+    ok_o, m_o = aitell.upload_owner_gate(title, desc.replace(COUPANG_NOTE, ''), props, cover=cover, mp4=path)   # 12/18 표지 글자(OCR)·표지 새것인지도
     for x in m_o: print(x)
     if not ok_o: print('올리지 않는다: 사장님 금지 말'); sys.exit(6)
     # 자리표시자 관문(10/5, DBCBWToNFCs가 utm_campaign=VIDEOID로 공개됨). VIDEOID는 올린 뒤 실제 ID로 바꾸고, 나머지는 막는다.
@@ -111,6 +111,11 @@ def set_cover(yt, vid, png):
     thumbnails.set 문서(2026-10-15 판)는 Shorts를 말하지 않음 — API로 되는지·쇼츠 피드에 보이는지는 원문 없음 → 첫 편에서 실측(공개 뒤 i.ytimg oardefault·oar2 비교).
     실패해도 업로드는 그대로 두고 이유만 찍는다(403이면 'Studio 수동' 결정 필요)."""
     from googleapiclient.http import MediaFileUpload
+    import aitell   # 12/18 마지막 길목: 표지 글자(OCR)에 사장님 금지 말이 있으면 걸지 않는다(유튜브 기본 프레임으로 남음)
+    ok_c, m_c = aitell.upload_owner_gate('', '', None, cover=png)
+    if not ok_c:
+        for x in m_c: print(x)
+        print('표지 걸지 않음 — 금지 말·못 읽음'); return False
     try:
         r = yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(png, mimetype='image/png')).execute()
         print('표지 걸음', vid, (r.get('items') or [{}])[0].get('default', {}).get('url', ''))

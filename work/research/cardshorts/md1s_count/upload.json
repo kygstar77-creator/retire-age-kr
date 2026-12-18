@@ -18,13 +18,23 @@
  "synth_insert_echo": true,
  "synth_update_echo": true,
  "cover_set": true,
- "id": "4eCD3HOcmIQ",
- "uploaded_at": "2026-12-18 07:48:02",
+ "id": "MmmRiC8Ye1c",
+ "uploaded_at": "2026-12-18 19:19:36",
  "status": {
   "privacyStatus": "private",
   "publishAt": "2026-12-20T10:20:00Z",
   "embeddable": true,
   "publicStatsViewable": true,
   "selfDeclaredMadeForKids": false
- }
+ },
+ "replaced": [
+  {
+   "id": "4eCD3HOcmIQ",
+   "unscheduled_at": "2026-12-18 19:19:36",
+   "status_after": {
+    "privacyStatus": "private",
+    "publishAt": "2026-12-20T10:20:00Z"
+   }
+  }
+ ]
 }

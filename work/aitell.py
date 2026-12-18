@@ -1081,10 +1081,32 @@ def props_spoken(props):
     return [l.get('text', '') for s in (props or {}).get('scenes', []) for l in s.get('lines', []) if isinstance(l, dict) and l.get('text')]
 
 
-def upload_owner_gate(title, desc, props=None):
-    """→ (ok, [메시지]). 쇼츠 올리기 길목용: 제목·설명·props 글 전부에 OWNER_BAN, 말 줄에 끝맺음 분포."""
+def cover_check(cover, mp4=None):
+    """→ (ok, [메시지], [(이름, 글)]). 12/18 구멍: 표지 PNG 글자를 금지 말 관문이 안 봤다(md1s_count v1 표지 '4%쯤·센 값',
+    sn1s_half v1 표지 '3억 남짓·세 배 조금 넘게'가 v2 업로드 직전까지 upload.json에 걸려 있었음).
+    ① 표지가 이번 mp4보다 먼저 만든 파일이면 막는다(옛 판 프레임 표지 — OCR이 못 읽는 글자도 여기서 걸림).
+    ② 윈도우 OCR(ko)로 표지 글자를 읽어 OWNER_BAN에 넘길 글로 돌려준다. 못 읽으면 막는다(못 본 표지를 통과시키지 않음)."""
+    if not cover: return True, [], []
+    if not os.path.exists(cover): return False, [f'표지 파일 없음: {cover}'], []
+    msgs = []
+    if mp4 and os.path.exists(mp4) and os.path.getmtime(cover) + 1 < os.path.getmtime(mp4):
+        import datetime as _dt
+        f = lambda x: _dt.datetime.fromtimestamp(os.path.getmtime(x)).strftime('%m-%d %H:%M')
+        msgs.append(f'표지가 이번 영상보다 먼저 만든 파일: {os.path.basename(cover)} {f(cover)} < {os.path.basename(mp4)} {f(mp4)} — 새 mp4 프레임으로 표지를 다시 뽑는다')
+    if HERE not in sys.path: sys.path.insert(0, HERE)
+    import coverocr
+    t, t_ns = coverocr.read_text(cover)
+    if t is None: return False, msgs + [f'표지 글자를 읽지 못함(윈도우 OCR ko): {os.path.basename(cover)} — 읽을 수 있을 때 다시'], []
+    return (not msgs), msgs, [('표지 글자', t), ('표지 글자(빈칸 뺌)', t_ns)]
+
+
+def upload_owner_gate(title, desc, props=None, cover=None, mp4=None):
+    """→ (ok, [메시지]). 쇼츠 올리기 길목용: 제목·설명·props 글·표지 글자(OCR) 전부에 OWNER_BAN, 말 줄에 끝맺음 분포.
+    cover를 주면 표지가 mp4보다 먼저 만든 파일인지도 본다(cover_check)."""
     items = [('제목', title)] + [(f'설명 {i}줄', l) for i, l in enumerate((desc or '').splitlines(), 1) if l.strip()]
     if props: items += [(f'props {a}', s) for a, s in props_texts(props)]
+    cov_ok, cov_msgs, cov_items = cover_check(cover, mp4)
+    items += cov_items
     items = [(a, re.sub(r'https?://\S+', ' ', s)) for a, s in items]
     hits = [(w, i, s, to) for w, (rx, to) in OWNER_BAN.items() for i, (_, s) in enumerate(items, 1) if re.search(rx, s)]
     msgs = [f'사장님 금지 말 [{w}] {items[i - 1][0]}: {l[:90]} → {to}' for w, i, l, to in hits]
@@ -1096,7 +1118,9 @@ def upload_owner_gate(title, desc, props=None):
         eb, info = script_endings(sp)
         msgs += [f'끝맺음 분포 걸림: {x}' for x in eb] + [f'[기록] {x}' for x in info]
         hits = hits or eb
-    return (not hits), (msgs or ['사장님 금지 말(제목·설명' + ('·말·자막' if props else '') + ') — 통과'])
+    msgs = cov_msgs + msgs
+    ok = (not hits) and cov_ok
+    return ok, (msgs if not ok or msgs else ['사장님 금지 말(제목·설명' + ('·말·자막' if props else '') + ('·표지' if cover else '') + ') — 통과'])
 
 
 # 12/18 사장님 "요 자가 어색한 부분들도 있는데, 유튜브 비슷한 주제들 보고 한국말 좀 연구해봐" — v2.5는 말 줄 93%가 '~어요'로 끝났다.

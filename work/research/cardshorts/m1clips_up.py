@@ -94,7 +94,8 @@ def main(name, check_only=False):
     print(msg)
     props_f = os.path.join(REPO, 'work', 'video', name + '.json')   # 12/18 관문 구멍: 사장님 금지 말(쯤·정도·가까이·세는 과정·예고)을 제목·설명·말·자막 모두에(aitell.upload_owner_gate)
     if not os.path.exists(props_f): print('올리지 않는다: props 없음 — 말·자막을 잴 수 없다', props_f); return 6
-    ok_o, m_o = aitell.upload_owner_gate(title, desc, json.load(open(props_f, encoding='utf-8')))
+    ok_o, m_o = aitell.upload_owner_gate(title, desc, json.load(open(props_f, encoding='utf-8')),   # 12/18 표지 글자(OCR)·표지가 mp4보다 먼저 만든 파일인지도
+                                         cover=os.path.join(REPO, up['cover']) if up.get('cover') else None, mp4=os.path.join(REPO, up['mp4']))
     for x in m_o: print(x)
     if not ok_o: print('올리지 않는다: 사장님 금지 말(편집 통과로도 못 넘김)'); return 6
     if ytplaceholder.find(title + '\n' + desc): print('올리지 않는다: 자리표시자', ytplaceholder.find(title + '\n' + desc)); return 7

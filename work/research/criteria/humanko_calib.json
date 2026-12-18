@@ -1,0 +1,197 @@
+{
+ "T": 2,
+ "rule": "Youden J 최대(짝 단위: 지적된 짝 잡힘률 − 경쟁 짝 걸림률, 같으면 작은 T)",
+ "at": "2026-12-19 02:19",
+ "table": [
+  {
+   "T": 0,
+   "owner_caught": 0,
+   "owner_n": 4,
+   "comp_pair_flag": 1,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 1,
+   "comp_sent_n": 100,
+   "J": -0.007
+  },
+  {
+   "T": 1,
+   "owner_caught": 2,
+   "owner_n": 4,
+   "comp_pair_flag": 17,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 16,
+   "comp_sent_n": 100,
+   "J": 0.385
+  },
+  {
+   "T": 2,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 33,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 32,
+   "comp_sent_n": 100,
+   "J": 0.527
+  },
+  {
+   "T": 3,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 41,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 38,
+   "comp_sent_n": 100,
+   "J": 0.473
+  },
+  {
+   "T": 4,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 51,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 46,
+   "comp_sent_n": 100,
+   "J": 0.405
+  },
+  {
+   "T": 5,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 61,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 52,
+   "comp_sent_n": 100,
+   "J": 0.338
+  },
+  {
+   "T": 6,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 72,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 60,
+   "comp_sent_n": 100,
+   "J": 0.264
+  },
+  {
+   "T": 7,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 76,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 62,
+   "comp_sent_n": 100,
+   "J": 0.236
+  },
+  {
+   "T": 8,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 81,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 64,
+   "comp_sent_n": 100,
+   "J": 0.203
+  },
+  {
+   "T": 9,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 88,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 69,
+   "comp_sent_n": 100,
+   "J": 0.155
+  },
+  {
+   "T": 10,
+   "owner_caught": 3,
+   "owner_n": 4,
+   "comp_pair_flag": 91,
+   "comp_pair_n": 148,
+   "comp_sent_flag": 71,
+   "comp_sent_n": 100,
+   "J": 0.135
+  }
+ ],
+ "owner": [
+  {
+   "src": "사장님 12/19 · LEV-1 장면 제목",
+   "sent": "20년을 들면 닷컴 붕괴나 금융위기를 지나간다",
+   "pairs": [
+    [
+     "금융위기를 지나간다",
+     "금융위기",
+     "을",
+     "지나가다",
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "src": "사장님 12/18 · 쇼츠 말",
+   "sent": "숫자로 셌다.",
+   "pairs": [
+    [
+     "숫자로 셌다",
+     "숫자",
+     "로",
+     "세다",
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "src": "사장님 12/18 · BD-1 쇼츠 bd1s_flip 말",
+   "sent": "146곳 중에 먼저 뽑힌 단지는 12곳입니다.",
+   "pairs": []
+  },
+  {
+   "src": "사장님 12/18 · BD-1",
+   "sent": "두 해를 통째로 합치면 더 올랐어요.",
+   "pairs": [
+    [
+     "통째로 합치면",
+     "통째",
+     "로",
+     "합치다",
+     0,
+     3
+    ],
+    [
+     "해를 통째로 합치면",
+     "해",
+     "을",
+     "합치다",
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "src": "사장님 12/18 · BD-1 · h4 말",
+   "sent": "그런데 비싼 순서로 줄을 세우면, 중간에 순서가 뒤집힌 곳이 있어요.",
+   "pairs": [
+    [
+     "순서가 뒤집힌",
+     "순서",
+     "이",
+     "뒤집히다",
+     1,
+     13
+    ]
+   ]
+  }
+ ],
+ "comp_n_sent": 100,
+ "comp_pairs": 148,
+ "unmeasured_pairs": 0,
+ "corpus": {
+  "files_sub": 171,
+  "files_blog": 998,
+  "sentences": 155393
+ },
+ "seed": 1219
+}

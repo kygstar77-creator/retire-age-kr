@@ -47,3 +47,6 @@ work/.render_lock
 
 # 12/17 지도 부품(parts/map.tsx) OpenFreeMap 타일 디스크 캐시 — 받은 타일 사본, 커밋 안 함(scripts/maptiles.mjs)
 work/video/.maptiles/
+
+# 12/19 humanko(사람 말 대조) 캐시 — 네이버 검색 결과 조각·경쟁 자막 색인·기준 표본 원문, 커밋 안 함(work/humanko.py)
+work/.humanko/

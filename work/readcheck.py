@@ -488,6 +488,11 @@ def main():
                 if ln.startswith('게시판:'): board = ln.split(':', 1)[1].strip(); break
         except Exception: pass
         allp = check(body, title, board)
+        # 12/19 사장님 "제발 사람이 쓰는 말로" — 제목·본문의 서술 짝을 사람 글(경쟁 자막·네이버 검색)과 대조한다(work/humanko.py).
+        #   발행 전 한 묶음을 볼 때만(--all 되돌아보기는 검색이 수백 번이라 뺀다). 검색이 막혀 못 잰 짝도 지적으로 남긴다 — 못 본 글을 올리지 않는다.
+        if a[0] != '--all':
+            import humanko
+            allp += humanko.pkg_problems(pk)
         notes = [p for p in allp if p[0].startswith(NOTE) or p[2].startswith(NOTE)]
         probs = [p for p in allp if p not in notes]
         name = os.path.basename(os.path.dirname(pk))

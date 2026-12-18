@@ -275,6 +275,10 @@ def gates(ep, vid=VID, write_text=True):
     import gfxgate as _gg
     g_ok, g_lines = _gg.check(ep, vid, props); ok &= g_ok; out += g_lines
     b_ok, b_lines = ban_check(ep, vid, props, hard=_gg.enforced(ep)); ok &= b_ok; out += b_lines
+    # 12/19 사장님 "제발 사람이 쓰는 말로" — 금지어 목록(OWNER_BAN)은 지적된 말만 막는다. 화면 글자·말의 서술 짝을 사람 글(경쟁 자막·네이버)과 대조한다.
+    #   BD-1·LEV-1과 12/19 뒤 새 편은 거부, 옛 편은 참고(humanko.enforced).
+    import humanko as _hk
+    h_ok, h_lines = _hk.ep_gate(ep, hard=_hk.enforced(ep)); ok &= h_ok; out += h_lines
     vp = os.path.join(ep, 'voice.json')
     if os.path.exists(vp):
         v_ok, res = voice_check(json.load(open(vp, encoding='utf-8'))); ok &= v_ok

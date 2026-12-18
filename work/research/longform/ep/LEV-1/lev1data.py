@@ -152,7 +152,7 @@ G['line1985'] = dict(title=['나스닥100 지수는 1985년 112에서', '2026년
                                series=[dict(name='지수', end='26,726', pts=NDXM, tone='g1')],
                                annots=[dict(t=NDXM[0][0], v=NDXM[0][1], text='1985년 10월 112', dx=140, dy=-190, at=0, late=30)]),
                      source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
-G['eq1'] = dict(title=['지수가 하루 +10%, 다음 날 −10%면', 'TQQQ는 9% 손실이 난다'], sub='100을 넣었을 때, 산수 예, 비용 뺌', chart='list',
+G['eq1'] = dict(title=['지수가 하루 +10%, 다음 날 −10%면', 'TQQQ는 9% 줄어든다'], sub='100을 넣었을 때, 산수 예, 비용 뺌', chart='list',
                 list=dict(head=['하루 +10%', '다음 날 −10%', '결과'], nameW=460, rows=[
                     row('나스닥100 지수', ['110', '99', '−1%']), row('TQQQ', ['130', '91', '−9%'], hl=2)],
                     note='잃은 폭이 아홉 배, ‘음의 복리’'), source='자체 계산(산수 예)')
@@ -208,10 +208,10 @@ G['three'] = dict(title=['고점에 산 세 번,', 'TQQQ 결과는 모두 달랐
                   list=dict(head=['산 뒤 TQQQ', '같은 때 나스닥100'], nameW=480, rows=[
                       row('2000년 3월 고점', ['0.29배', '지수 5.83배']), row('2007년 10월 고점', ['49.98배', '지수 11.94배']), row('2021년 11월 고점', ['1.16배', 'QQQ 1.66배'])]),
                   source='Yahoo Finance 일봉. 2010년 2월 전 TQQQ는 계산값, 2021-11-19는 실제 가격')
-G['note'] = dict(title='지나간 날짜의 비율일 뿐, 앞으로의 확률은 아니다', chart='ask',   # 값 없는 판 = ask 배치(코디 12/18)
+G['note'] = dict(title='지난 결과일 뿐, 앞으로도 그렇다는 보장은 없다', chart='ask',   # 값 없는 판 = ask 배치(코디 12/18)
                  source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
-G['card736'] = dict(title=['20년 보유하면 TQQQ가 지수보다', '적게 남은 날이 73.6%였다'],
-                    sub='1985년 10월부터 거래일마다 산 날 중 TQQQ가 지수보다 적게 남은 날(%)', chart='barv',
+G['card736'] = dict(title=['20년 보유하면 TQQQ가 지수보다', '못한 날이 73.6%였다'],
+                    sub='1985년 10월부터 거래일마다 산 날 중 TQQQ가 지수보다 못한 날(%)', chart='barv',
                     barv=dict(cols=[col(a, v, b.rstrip('%'), a == '20년') for a, b, v in HOLD], max=100, step=50, unit='%', note='QLD는 10년 31.8%, 20년 32.5%'),
                     source='1985-10-01 ~ 2026-11-27 매 거래일. 2010년 2월 전 TQQQ는 계산값. FRED로 다시 계산하면 20년 73.8%')
 # 옛 로그선 띠 판 → 고점 대비 남은 몫(0~100%): gfx Line은 0부터 보통 눈금이라 지수 그대로면 두 번 무너진 게 안 보인다
@@ -228,8 +228,8 @@ _an = G['bands']['line'].pop('annots'); _sh = G['bands']['line'].pop('shade')
 G['bands2'] = json.loads(json.dumps(G['bands']))
 G['bands']['line']['annots'] = [{**_an[0], 'dx': -300, 'dy': -100}, {**_an[1], 'dx': 40, 'dy': 30}]
 G['bands2']['line']['shade'] = _sh; G['bands2']['line']['annots'] = [{**_an[2], 'v': 10, 'dx': -25, 'dy': -10, 'at': 0}]
-G['tworow'] = dict(title=['2010년 2월 뒤에 샀다면 10년 보유한', 'TQQQ가 QQQ보다 덜 남은 날이 없었다'],
-                   sub='1985년부터는 나스닥100 지수, 2010년부터는 QQQ보다 적게 남은 날', chart='barv',
+G['tworow'] = dict(title=['2010년 2월 이후에 사서 10년 보유했다면', 'TQQQ가 QQQ보다 못한 날은 없었다'],
+                   sub='1985년부터는 나스닥100 지수, 2010년부터는 QQQ보다 못한 날', chart='barv',
                    barv=dict(cols=[col('1년 보유', 30.2, '30.2%', sub='1985년부터'), col('1년 보유', 24.1, '24.1%', sub='2010년부터'),
                                    col('10년 보유', 37.4, '37.4%', sub='1985년부터'), col('10년 보유', 0, '0%', True, sub='2010년부터')], max=40, step=20, unit='%'),
                    source='2010년부터 = 실제 TQQQ, QQQ 가격. 1985년부터의 2010년 전 TQQQ는 계산값')
@@ -237,10 +237,10 @@ G['tworow'] = dict(title=['2010년 2월 뒤에 샀다면 10년 보유한', 'TQQQ
 G['mdd'] = dict(title=['가장 크게 빠졌을 때 TQQQ는', '−99.97%, 지수는 −82.9%였다'], sub=['1985년 10월부터, 고점에서 바닥까지 빠진 폭.', '지수에 넣은 1억 원은 1,710만 원이 됐다'], chart='list',
                 list=dict(nameW=460, rows=[row('나스닥100 지수', '−82.9%'), row('QLD', '−98.6%'), row('TQQQ', '−99.97%', hl=True)]),
                 source='Yahoo Finance ^NDX 일봉. ' + CALC)
-G['under'] = dict(title=['20년 보유해도 TQQQ가 원금보다', '적게 끝난 날이 23.9%였다'], sub='1985년 10월부터 거래일마다 사서 20년 보유했을 때, 원금보다 적게 끝난 날', chart='barv',
+G['under'] = dict(title=['20년 보유해도 TQQQ가', '손해를 본 날이 23.9%였다'], sub='1985년 10월부터 거래일마다 사서 20년 보유했을 때, 원금보다 적게 끝난 날', chart='barv',
                   barv=dict(cols=[col('TQQQ', 23.9, '23.9%', True), col('나스닥100 지수', 0, '0%')], max=30, step=15, unit='%',
 ), source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전 TQQQ는 계산값. FRED 나스닥100 자료로 다시 계산하면 TQQQ 29.4%')
-G['dots'] = dict(title=['20년 보유하면 QLD가 TQQQ보다', '더 남은 날이 78.9%였다'], sub='1985년 10월부터 거래일마다 산 날 가운데 QLD가 TQQQ보다 더 남은 날', chart='barv',
+G['dots'] = dict(title=['20년 보유하면 QLD가 TQQQ보다', '나았던 날이 78.9%였다'], sub='1985년 10월부터 거래일마다 산 날 가운데 QLD가 TQQQ보다 나았던 날', chart='barv',
                  barv=dict(cols=[col('10년 보유', 52.2, '52.2%'), col('20년 보유', 78.9, '78.9%', True)], max=100, step=50, unit='%'),
                  source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전은 계산값')
 G['qlvtq'] = dict(title=['QLD와 TQQQ,', '언제 샀나에 따라 갈렸다'], chart='list', list=dict(nameW=560, rows=[
@@ -269,14 +269,14 @@ G['who'] = dict(title=['목돈을 한 번에 넣었다면,', '언제 샀느냐�
 G['check'] = dict(title='레버리지 ETF 수익 숫자는, 언제부터 본 숫자인지 먼저', chart='ask',
                   source='TQQQ, QLD 지난 가격: Yahoo Finance 과거 시세(수정 종가)')
 G['summary'] = dict(title=['TQQQ는 산 날에 따라', '결과가 크게 갈렸다'], chart='list', list=dict(nameW=460, rows=[
-    row('1985년부터 산 날', '20년 보유, 지수보다 적게 남은 날 73.6%'), row('고점에 산 날', '2000년 원금의 29%, 2007년 49.98배'),
-    row('2010년 뒤 산 날', '10년 보유, QQQ보다 적게 남은 날 없음', hl=True)]),
+    row('1985년부터 산 날', '20년 보유, 지수보다 못한 날 73.6%'), row('고점에 산 날', '2000년 원금의 29%, 2007년 49.98배'),
+    row('2010년 뒤 산 날', '10년 보유, QQQ보다 못한 날 없음', hl=True)]),
                     source='Yahoo Finance 과거 시세. 지난 가격으로 계산한 결과이며 앞으로의 수익이 아닙니다')
 
 SCREEN_VALUES = [f'거래일 {NDAYS:,}일(1985-10-01 → 2026-11-27, Yahoo ^NDX 일봉 줄 수)', 'TQQQ 2026-11-27 종가 48.85달러(Yahoo 종가)',
                  'TQQQ 2021-11-19 고점 → 바닥 2022-12-28, 그 고점 가격 회복 2024-12-04(수정 종가)',
                  '기간별 수익률(수정 종가, n년 = 끝날에서 n년 전 그날 또는 그 앞 거래일) QQQ·QLD·TQQQ: ' + ' / '.join(f'{k} ' + ' · '.join(v) for k, v in SON_RET.items()),
-                 '보유 기간별 TQQQ가 적게 남은 날(hold_win_out_1208): 3년 28.7% · 5년 33.4% · 15년 58.5%',
+                 '보유 기간별 TQQQ가 지수보다 못한 날(hold_win_out_1208): 3년 28.7% · 5년 33.4% · 15년 58.5%',
                  '산수 예 칸 값: 100 → 110 → 99, 100 → 130 → 91',
                  '표시 위치(calib_out_1208 8~13행): 2000-03-10 고점 뒤 나스닥100 지수 바닥 2002-10-07·원금 회복 2015-07-16, QLD 원금 회복 2020-08-24, TQQQ 바닥 2009-03-09 · 금융위기 띠 2007-10-31 → 2009-03-09']
 

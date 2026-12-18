@@ -1,7 +1,7 @@
 {
  "ep": "LEV-1",
  "made": "2026-12-19 · 편 담당(LEV-1 제작) · humanko 4ebb0ff로 사본 props(check/minsize1219/lev1_draft.json) 재검사 — 고친 뒤 남은 2건",
- "status": "편집자 확인 대기. 제작자는 humanko_ok.json에 쓰지 않음. 아래 evidence는 humanko._ev_ok로 미리 돌려 둘 다 통과(사람 글 1곳씩 이상)",
+ "status": "편집자 확인 끝(2026-12-19 firemap-editor): 2건 모두 통과 → LEV-1/humanko_ok.json",
  "items": [
   {
    "pair": "배·로 + 따라가다",
@@ -10,12 +10,28 @@
    "humanko": "로컬 1 + 네이버 1",
    "reason": "레버리지 ETF를 설명할 때 흔히 쓰는 말. '두 배로'를 숫자 '2배로'로 쓰면 humanko는 통과하지만, 녹음 읽기(korsay.say)가 '이 배로, 삼 배로'가 돼서 글자로 둠(12/19 직접 돌려 봄)",
    "evidence": [
-    {"src": "https://m.blog.naver.com/thedankpost/224493532558", "where": "네이버 모바일 통합검색 \"배로 따라가는\" 1페이지(2026-12-19 02:06, work/.humanko/naver.json)", "text": "어떤 시장을 몇 배로 따라가는지"}
+    {
+     "src": "https://m.blog.naver.com/thedankpost/224493532558",
+     "where": "네이버 모바일 통합검색 \"배로 따라가는\" 1페이지(2026-12-19 02:06, work/.humanko/naver.json)",
+     "text": "어떤 시장을 몇 배로 따라가는지"
+    }
    ],
    "evidence_digit_form": [
-    {"src": "https://news.kbs.co.kr/news/view.do?ncd=8739903", "where": "네이버 모바일 통합검색 \"등락을 3배로 따라가는\" 1페이지(2026-12-19 02:02)", "text": "미국 반도체 지수의 하루 등락을 3배로 따라가는 SOXL이라는 ETF는", "note": "숫자 꼴(#배)이라 _ev_ok 짝과는 다름. 같은 말이 방송 기사에 쓰인다는 참고"},
-    {"src": "https://www.3o3campus.co.kr/hub/leveraged-etf", "where": "같은 검색 \"배로 따라가고요\" 1페이지(02:00)", "text": "레버리지 ETF가 정확히 무엇을 2배로 따라가는지", "note": "숫자 꼴, 참고"}
-   ]
+    {
+     "src": "https://news.kbs.co.kr/news/view.do?ncd=8739903",
+     "where": "네이버 모바일 통합검색 \"등락을 3배로 따라가는\" 1페이지(2026-12-19 02:02)",
+     "text": "미국 반도체 지수의 하루 등락을 3배로 따라가는 SOXL이라는 ETF는",
+     "note": "숫자 꼴(#배)이라 _ev_ok 짝과는 다름. 같은 말이 방송 기사에 쓰인다는 참고"
+    },
+    {
+     "src": "https://www.3o3campus.co.kr/hub/leveraged-etf",
+     "where": "같은 검색 \"배로 따라가고요\" 1페이지(02:00)",
+     "text": "레버리지 ETF가 정확히 무엇을 2배로 따라가는지",
+     "note": "숫자 꼴, 참고"
+    }
+   ],
+   "editor": "통과 — humanko_ok.json 확정",
+   "editor_why": "근거 문장을 work/.humanko/naver.json 캐시에서 직접 확인(같은 짝, 같은 뜻). load_ok 통과"
   },
   {
    "pair": "매매기준·로 + 환산하다",
@@ -24,12 +40,27 @@
    "humanko": "로컬 0 + 네이버 2",
    "reason": "'매매기준율'은 은행·서울외국환중개가 쓰는 공식 용어라 낱말 자체가 드묾. '매매기준율로 환산하다'는 환율 글에서 쓰는 말",
    "evidence": [
-    {"src": "https://m.blog.naver.com/anidawoom/224502343672", "where": "네이버 모바일 통합검색 \"매매기준율로 환산\" 1페이지(2026-12-19, work/.humanko/naver.json)", "text": "현찰 팔 때 기준이 매매기준율로 환산한 금액보다 7215원 적습니다"},
-    {"src": "https://m.blog.naver.com/dailyinsightkr/224515202607", "where": "같은 검색 1페이지", "text": "엔화 현찰을 매매기준율로 환산했을 때 100만원어치 사는 경우"}
-   ]
+    {
+     "src": "https://m.blog.naver.com/anidawoom/224502343672",
+     "where": "네이버 모바일 통합검색 \"매매기준율로 환산\" 1페이지(2026-12-19, work/.humanko/naver.json)",
+     "text": "현찰 팔 때 기준이 매매기준율로 환산한 금액보다 7215원 적습니다"
+    },
+    {
+     "src": "https://m.blog.naver.com/dailyinsightkr/224515202607",
+     "where": "같은 검색 1페이지",
+     "text": "엔화 현찰을 매매기준율로 환산했을 때 100만원어치 사는 경우"
+    }
+   ],
+   "editor": "통과 — humanko_ok.json 확정",
+   "editor_why": "근거 문장을 work/.humanko/naver.json 캐시에서 직접 확인(같은 짝, 같은 뜻). load_ok 통과"
   }
  ],
  "fixed_instead": [
-  {"pair": "설명란·에 + 적다", "before": "기준과 출처는 설명란에 적어 뒀습니다.", "after": "기준과 출처는 설명란에 있습니다.", "why": "사람 글 근거를 못 찾음(네이버 \"설명란에 적어 두었\"·\"설명란에 적어 놨\" 검색에서 같은 짝 0) → 예외로 넘기지 않고 고침"}
+  {
+   "pair": "설명란·에 + 적다",
+   "before": "기준과 출처는 설명란에 적어 뒀습니다.",
+   "after": "기준과 출처는 설명란에 있습니다.",
+   "why": "사람 글 근거를 못 찾음(네이버 \"설명란에 적어 두었\"·\"설명란에 적어 놨\" 검색에서 같은 짝 0) → 예외로 넘기지 않고 고침"
+  }
  ]
 }

@@ -1,0 +1,14 @@
+C:\Users\강영준\Documents\GitHub\retire-age-kr\work\video\lev1.json: cap 0줄 · 13px로도 넘침 0 · 출처 넘침 0
+통과 · 화면 글자 편집 통과 해시 일치(firemap-editor 2026-12-19 03:32)
+통과 · 누적 구간 막대 없음
+통과 · 첫 60초 로고 카드 없음
+통과 · 그래프 관문(gfx 장면 37개, 옛 그래프 칸 0)
+통과 · 사장님 금지 말 0(화면 글자 585개: props + tsx 38개)
+통과 · 사람 말 대조(humanko) — 화면 글자·말의 서술 짝이 모두 사람 글에서 쓰임(기준 근거 수 > 2), 예외 2건
+  예외 · 배·로 + 따라가다 · QLD는 이 지수의 하루 등락을 두 배로, TQQQ는 세 배로 따라가고요 · 사람 글 1곳(https://m.blog.naver.com/thedankpost/224493532558)
+  예외 · 매매기준·로 + 환산하다 · 외화는 그날 매매기준율로 원화로 환산하고요. · 사람 글 2곳(https://m.blog.naver.com/anidawoom/224502343672, https://m.blog.naver.com/dailyinsightkr/224515202607)
+통과 · 목소리 한결같음(다시 녹음 0줄 — lfrender.py voice C:\Users\강영준\Documents\GitHub\retire-age-kr\work\research\longform\ep\LEV-1 로 목록)
+거부 · 장면 구상(shot_plan.md): 경쟁 장면보다 못하거나 비교 안 한 줄 1: 7 한 번에 넣었다면 — 같거나 나을 때까지 다시 만듦
+거부 · 겹침 25건 — 숫자 글자가 다른 것에 가려짐 (C:\Users\강영준\Documents\GitHub\retire-age-kr\work\research\longform\ep\LEV-1\overlap.json)
+  2:47.0 '0' ← text '원금 1' (text, 글자 x241 y743)
+렌더하지 않는다 — 위 거부를 고친 뒤 다시

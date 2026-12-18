@@ -203,7 +203,6 @@
 [scenes.15.data.sub] 2000년 3월 10일에 넣은 1이 2026년 11월 27일까지 몇 배가 됐나, 일별
 [scenes.15.data.chart] line
 [scenes.15.data.line.y.unit] 배
-[scenes.15.data.line.y.ref.label] 원금 1
 [scenes.15.data.line.series.0.name] 지수
 [scenes.15.data.line.series.0.end] 5.83배
 [scenes.15.data.line.series.0.tone] g1
@@ -223,7 +222,6 @@
 [scenes.16.data.sub] 2000년 3월 10일에 넣은 1이 2026년 11월 27일까지 몇 배가 됐나, 일별
 [scenes.16.data.chart] line
 [scenes.16.data.line.y.unit] 배
-[scenes.16.data.line.y.ref.label] 원금 1
 [scenes.16.data.line.series.0.name] 지수
 [scenes.16.data.line.series.0.end] 5.83배
 [scenes.16.data.line.series.0.tone] g1
@@ -244,7 +242,6 @@
 [scenes.17.data.sub] 2000년 3월 10일에 넣은 1이 2026년 11월 27일까지 몇 배가 됐나, 일별
 [scenes.17.data.chart] line
 [scenes.17.data.line.y.unit] 배
-[scenes.17.data.line.y.ref.label] 원금 1
 [scenes.17.data.line.series.0.name] 지수
 [scenes.17.data.line.series.0.end] 5.83배
 [scenes.17.data.line.series.0.tone] g1

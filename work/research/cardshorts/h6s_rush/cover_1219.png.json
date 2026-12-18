@@ -1,0 +1,17 @@
+{
+ "mp4": "work/video/out/h6s_rush_c1ds.mp4",
+ "mp4_mtime": 1797616586.9774013,
+ "t": 4.5,
+ "frame": 135,
+ "scene": 1,
+ "caption": null,
+ "mode": "still(자막 줄 비움)",
+ "ocr": [
+  "은마거래′뗱제 몰렸나?",
+  "1 년乭2건舅중153건이 9니11",
+  "은마아파트 매매",
+  "새 기 계약2025!12L2026.11",
+  "력而fift鼇놔1”而 4"
+ ],
+ "by": "covergrab.py --still"
+}

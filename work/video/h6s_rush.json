@@ -1,0 +1,307 @@
+{
+ "fps": 30,
+ "name": "h6s_rush",
+ "v": 2,
+ "look": "live",
+ "question": [
+  "은마 거래, 언제 몰렸나?",
+  "1년 82건 중 53건이 9~11월"
+ ],
+ "hot": "53건",
+ "answer": {
+  "label": "은마아파트(대치동) 매매 신고 · 계약 2025-12~2026-11 · 12월 19일 받은 값",
+  "items": [
+   "8월까지 한 달 많아야 6건 → 9월 12건 · 10월 25건 · 11월 16건",
+   "11월 계약: 11월 30일 기준 5건 → 12월 19일 기준 16건(계약 뒤 30일 안 신고)"
+  ],
+  "arrow": false
+ },
+ "base": "국토교통부 아파트 매매 실거래(12/19 받음, 취소된 계약 뺌) · 부동산 거래신고법 제3조(30일) · 파이어맵 계산",
+ "long": "YE6FXSezHXc",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "질문",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "은마아파트 매매",
+      "계약 2025.12~2026.11",
+      "",
+      0,
+      "ink"
+     ],
+     [
+      "1년 동안",
+      "82건",
+      "",
+      189,
+      "accent"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "은마아파트, 거래가 1년 중 언제 몰렸을까요?",
+     "audio": "audio/h6s/91837ca840de0b7d.wav",
+     "frames": 88
+    },
+    {
+     "n": 2,
+     "text": "2025년 12월부터 1년 동안 계약된 은마 매매는 82건이에요.",
+     "audio": "audio/h6s/a2530fc53b12685a.wav",
+     "frames": 138
+    }
+   ],
+   "frames": 226
+  },
+  {
+   "kind": "vs",
+   "label": "몰림",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "8월까지",
+      "한 달 많아야 6건",
+      "",
+      44,
+      "ink"
+     ],
+     [
+      "9월 12건",
+      "10월 25건",
+      "",
+      131,
+      "ink"
+     ],
+     [
+      "9~11월 석 달에",
+      "82건 중 53건",
+      "",
+      232,
+      "accent"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "8월까지는 한 달에 많아야 6건이었어요.",
+     "audio": "audio/h6s/a3a439f4a9780931.wav",
+     "frames": 78
+    },
+    {
+     "n": 4,
+     "text": "그런데 9월에 12건, 10월에는 25건으로 늘었어요.",
+     "audio": "audio/h6s/dd9bc24d0c2967d9.wav",
+     "frames": 98
+    },
+    {
+     "n": 5,
+     "text": "11월 16건까지 더하면, 석 달에 53건이 몰렸습니다.",
+     "audio": "audio/h6s/33b6f123e1e48743.wav",
+     "frames": 101
+    }
+   ],
+   "frames": 277
+  },
+  {
+   "kind": "vs",
+   "label": "하루",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "10월 31일 하루",
+      "7건 계약",
+      "",
+      42,
+      "accent"
+     ],
+     [
+      "왜 · 앞으로 값",
+      "이 숫자로는 모름",
+      "",
+      86,
+      "ink"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "10월 31일 하루에만 7건이 계약됐고요.",
+     "audio": "audio/h6s/5e53b0acb26255a3.wav",
+     "frames": 90
+    },
+    {
+     "n": 7,
+     "text": "왜 몰렸는지도, 값이 어디로 갈지도 이 숫자로는 알 수 없어요.",
+     "audio": "audio/h6s/72ce904198b97657.wav",
+     "frames": 128
+    }
+   ],
+   "frames": 218
+  },
+  {
+   "kind": "vs",
+   "label": "늦은 신고",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "11월 30일 기준",
+      "11월 계약 5건",
+      "",
+      52,
+      "ink"
+     ],
+     [
+      "12월 19일 기준",
+      "11월 계약 16건",
+      "",
+      127,
+      "accent"
+     ],
+     [
+      "신고 기한 30일",
+      "11월분 더 늘 수 있음",
+      "",
+      178,
+      "ink"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "11월 계약은 11월 30일엔 5건만 신고돼 있었는데, 12월 19일엔 16건이 됐어요.",
+     "audio": "audio/h6s/8efbe74f497cbea0.wav",
+     "frames": 168
+    },
+    {
+     "n": 9,
+     "text": "계약하고 30일 안에만 신고하면 돼서, 11월 숫자는 아직 더 늘 수 있어요.",
+     "audio": "audio/h6s/e984de4f23e5c748.wav",
+     "frames": 132
+    }
+   ],
+   "frames": 300
+  },
+  {
+   "kind": "vs",
+   "label": "매물 수",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "매물 = 내놓은 집",
+      "팔린 건수와 다름",
+      "",
+      14,
+      "accent"
+     ],
+     [
+      "팔린 건수는",
+      "국토부 실거래가 공개시스템",
+      "",
+      204,
+      "ink"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 10,
+     "text": "유튜브에선 매물이 몇 배 늘었다는 말도 나왔는데요, 매물은 팔려고 내놓은 집 수라 팔린 건수와는 다른 숫자예요.",
+     "audio": "audio/h6s/e65801963919e809.wav",
+     "frames": 190
+    },
+    {
+     "n": 11,
+     "text": "팔린 건수는 국토부 실거래가 공개시스템에서 단지 이름으로 찾아, 달마다 보시면 돼요.",
+     "audio": "audio/h6s/4419faf78bd8c735.wav",
+     "frames": 131
+    }
+   ],
+   "frames": 357
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/md1/cut/rush_38259259_0_r88.mp4",
+   "from": 0,
+   "frames": 88,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_38259259_5_r138.mp4",
+   "from": 88,
+   "frames": 138,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_34836711_0_r78.mp4",
+   "from": 226,
+   "frames": 78,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_37873585_0_r98.mp4",
+   "from": 304,
+   "frames": 98,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_37873585_6_r101.mp4",
+   "from": 402,
+   "frames": 101,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_6787193_0_r90.mp4",
+   "from": 503,
+   "frames": 90,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_39969575_0_r128.mp4",
+   "from": 593,
+   "frames": 128,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_7710596_0_r168.mp4",
+   "from": 721,
+   "frames": 168,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_6787193_6_r132.mp4",
+   "from": 889,
+   "frames": 132,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_38259259_12_r190.mp4",
+   "from": 1021,
+   "frames": 190,
+   "start": 0
+  },
+  {
+   "src": "bg/md1/cut/rush_34465237_0_r167.mp4",
+   "from": 1211,
+   "frames": 167,
+   "start": 0
+  }
+ ],
+ "credits": "++ LiN · Artem Podrez · Cá Bảo · JINISH RAJAGOPAL · Jueon Kim 김주언 · kaboompics · vignesh srivatsav (Pexels License)"
+}

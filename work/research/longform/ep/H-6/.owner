@@ -26,3 +26,7 @@
 2026-11-25 22:09 | firemap-video-producer 정기 22:0x | H-6 서명 확인→토막 렌더·gate, h5s_half 교체
 2026-11-25 23:53 | firemap-video-producer 정기 22:0x | H-6 통렌더 17토막 돌림(check/render_parts_1125.sh) — 다른 회차는 out/h6_part_* 건드리지 말 것
 2026-11-26 05:38 | firemap-video-producer 정기 22:0x | 끝 — H-6 예약 YE6FXSezHXc(11/26 11:30)
+2026-11-26 06:19 | firemap-video-producer 정기 06:1x | H-6 쇼츠 spec 3개 준비(편 파일은 안 건드림)
+2026-11-26 06:21 | firemap-video-producer 정기 06:1x | 끝 — h6s_specs.md만
+2026-12-19 01:20 | firemap-video-producer 정기 01:16 | h6s_rush 쇼츠(12/24 19:20) 재료·새 실거래
+2026-12-19 03:09 | firemap-video-producer 정기 01:16 끝 | h6s_rush 예약 xYdK3JhYgOg · fetch_1219.py·calc_rush_1219.py·calc_rush_out_1219.txt

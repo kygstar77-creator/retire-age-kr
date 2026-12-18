@@ -76,9 +76,10 @@ const LineChart: React.FC<{s: CScene; d: any; box: {x: number; y: number; w: num
       <g clipPath={`url(#lc${box.x}${box.y})`}>
         {ser.map((q, i) => <polyline key={i} points={q.pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')} fill="none" stroke={colOf(q.color)} strokeWidth={q.w || 4} strokeLinejoin="round" strokeLinecap="round" />)}
       </g>
-      {(d.marks || []).map((m: any, i: number) => { const o = show(m.at, 20); const px = X(m.x), py = Y(m.y); const right = px < W * 0.6; return <g key={i} opacity={o}>
+      {(d.marks || []).map((m: any, i: number) => { const o = show(m.at, 20); const px = X(m.x), py = Y(m.y); const right = m.side ? m.side === 'right' : px < W * 0.6;
+        const nx = d.markSolo ? (d.marks as any[]).map(q => q.at).filter((a: number) => a > m.at).sort((a: number, b: number) => a - b)[0] : undefined; const to = nx === undefined ? 1 : 1 - show(nx, 20); return <g key={i} opacity={o}>
         <circle cx={px} cy={py} r={9} fill={colOf(m.color || 'ink')} stroke="#fff" strokeWidth={3} />
-        <text x={right ? px + 16 : px - 16} y={py - 16} textAnchor={right ? 'start' : 'end'} style={{...F, fontWeight: 700, fontSize: fs}} fill={m.color === 'accent' ? T.accent : T.ink2}>{m.txt}</text></g>; })}
+        <text x={right ? px + 16 : px - 16} y={py - 16} textAnchor={right ? 'start' : 'end'} style={{...F, fontWeight: 700, fontSize: fs}} opacity={to} fill={m.color === 'accent' ? T.accent : T.ink2}>{m.txt}</text></g>; })}
       {ser.map((q, i) => { if (!q.end) return null; const o = show(q.at ?? 0, q.at ? 0 : 40); const p = q.pts[q.pts.length - 1];
         const ys = ser.map(r => Y(r.pts[r.pts.length - 1][1])); let yy = Y(p[1]);
         ys.forEach((o2, j) => { if (j < i && Math.abs(o2 - yy) < 56) yy = o2 - 56; });
@@ -318,7 +319,7 @@ const Sonpum: React.FC<{s: CScene}> = ({s}) => {
   const draw = interpolate(f, [4, 50], [0, 1], {...CL, easing: Easing.inOut(Easing.cubic)});
   const UH = 150; const UY = (p: number) => (-p) * UH;
   const end = c.pts[c.pts.length - 1]; const bo = show(0, 50);
-  const panel = (x: number, w: number, ch: React.ReactNode) => <div style={{position: 'absolute', left: x, top: 32, width: w, height: 858, background: T.surface, borderRadius: 20}}>{ch}</div>;
+  const panel = (x: number, w: number, ch: React.ReactNode) => <div style={{position: 'absolute', left: x, top: 56, width: w, height: 834, background: T.surface, borderRadius: 20}}>{ch}</div>;
   return (
     <AbsoluteFill style={{background: T.bg}}>
       <style>{FONT_CSS}</style>

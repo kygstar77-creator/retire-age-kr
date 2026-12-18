@@ -191,8 +191,9 @@
 [scenes.14.data.series.1.end] 3.5배
 [scenes.14.data.series.2.name] TQQQ
 [scenes.14.data.series.2.end] ?
-[scenes.14.data.marks.0.txt] 2002년 10월 원금의 17.5%
-[scenes.14.data.marks.1.txt] 2015년 7월 원금 회복
+[scenes.14.data.marks.0.txt] 나스닥100 지수 2002년 10월 원금의 17.5%
+[scenes.14.data.marks.1.txt] 나스닥100 지수 2015년 7월 원금 회복
+[scenes.14.data.marks.1.side] left
 [scenes.14.data.marks.2.txt] QLD 2020년 8월 원금 회복
 [scenes.14.data.marks.3.txt] TQQQ 2009년 3월 원금 거의 0
 [scenes.14.data.fade.txt] 2010년 2월 전은 계산값

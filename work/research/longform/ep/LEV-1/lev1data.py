@@ -118,8 +118,8 @@ B['eq1'] = dict(part='eq', title='지수가 하루 +10%, 다음 날 −10%라면
     dict(name='TQQQ', vals=['100', '130', '91'], ans='−9%', at=2, on=True)],
                 chips=[dict(txt='잃은 폭이 아홉 배', at=3), dict(txt='‘음의 복리’', at=4)], source='산수 예 · 비용 뺌')
 B['eq3'] = dict(part='eq', title='사흘 내리 +10%라면', steps=['처음', '첫날 +10%', '둘째 날 +10%', '셋째 날 +10%'], rows=[
-    dict(name='나스닥100 지수', vals=['100', '', '', ''], ans='+33.1%', at=0, late=40),
-    dict(name='TQQQ', vals=['100', '', '', ''], ans='+119.7%', at=0, late=70, on=True)],
+    dict(name='나스닥100 지수', vals=['100', '110', '121', '133.1'], ans='+33.1%', at=0, late=40),
+    dict(name='TQQQ', vals=['100', '130', '169', '219.7'], ans='+119.7%', at=0, late=70, on=True)],
                 chips=[dict(txt='꾸준히 오를 때는 세 배보다 더, 오르내릴 때는 덜', at=1)], source='산수 예 · 비용 뺌')
 B['cost'] = dict(part='vbars', title='2010년 2월부터 지금까지', bars=[
     dict(name='지수 하루 등락 × 3 그대로(비용 0)', txt='357배', v=357.0, at=0),
@@ -147,11 +147,11 @@ L00 = [dict(name='나스닥100 지수', pts=pts(c00['n'], 4), color='ink2', w=4,
        dict(name='QLD', pts=pts(c00['q'], 4), color='grey', w=4, end='3.5배', at=2),
        dict(name='TQQQ', pts=pts(c00['t'], 4), color='accent', w=6, end='?', at=0)]
 B['peak2000'] = dict(part='line', title='2000년 3월 10일 고점에 샀다면', xr=[yf(P00), 2027.0], yr=[0, 6.5], base=dict(y=1, txt='원금'), series=L00,
-                     marks=[dict(x=yf(dt.date(2002, 10, 7)), y=0.175, txt='2002년 10월 원금의 17.5%', at=0),
-                            dict(x=yf(dt.date(2015, 7, 16)), y=1.0, txt='2015년 7월 원금 회복', at=0),
+                     marks=[dict(x=yf(dt.date(2002, 10, 7)), y=0.175, txt='나스닥100 지수 2002년 10월 원금의 17.5%', at=0),
+                            dict(x=yf(dt.date(2015, 7, 16)), y=1.0, txt='나스닥100 지수 2015년 7월 원금 회복', at=0, side='left'),
                             dict(x=yf(dt.date(2020, 8, 24)), y=1.0, txt='QLD 2020년 8월 원금 회복', at=2, color='grey'),
                             dict(x=yf(dt.date(2009, 3, 9)), y=0.0, txt='TQQQ 2009년 3월 원금 거의 0', at=3, color='accent')],
-                     fade=dict(x1=yf(T0), txt='2010년 2월 전은 계산값'), xticks=[2000, 2010, 2020], source='자료: Yahoo Finance ^NDX 일봉 · ' + CALC)
+                     fade=dict(x1=yf(T0), txt='2010년 2월 전은 계산값'), xticks=[2000, 2010, 2020], markSolo=True, source='자료: Yahoo Finance ^NDX 일봉 · ' + CALC)
 B['card29'] = dict(part='card', title='2000년 3월 10일 고점에 샀다면', big='29%', pre='원금의', label=['2000년 3월 10일 고점에 TQQQ가 있었다면,', '2026년 11월 27일에 남은 돈'],
                    viz=dict(type='lines', series=[dict(name='QLD', pts=pts(c00['q'], 8), color='grey', w=4, end='3.5배'),
                                                   dict(name='나스닥100 지수', pts=pts(c00['n'], 8), color='ink2', w=4, end='5.83배'),

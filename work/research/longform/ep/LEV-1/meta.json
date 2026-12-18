@@ -72,8 +72,12 @@
     "나스닥100"
   ],
   "voice": "Chirp 3 HD Charon · 97줄 · 영상 495.9초",
-  "publishAt": "",
+  "publishAt": "2026-12-22T11:30:00+09:00",
   "publishAt_note": "공개 시각은 순돌이가 정함(관문 시험은 2026-12-22T11:30:00+09:00 가정)",
+  "click_ok": [
+    208.51
+  ],
+  "click_ok_note": "12/19 pd: 208.51초 = 장면 20 둘째 줄('지금은 QQQ가 1.66배, TQQQ가 1.16배입니다.', wav 71be4084deb4cbcf) 쉼표 뒤 짧은 음절 말소리. 원본 wav 상관 0.9995·잔차 3.1%·기본 주파수 132Hz·1kHz 아래 94%·4kHz 위 0.13%·샘플 점프 4997. 근거 work/research/longform/ep/LEV-1/check/click_2085.md",
   "privacy": "private",
   "paid": false,
   "coupang": null,

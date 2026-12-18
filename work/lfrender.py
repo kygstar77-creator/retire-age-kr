@@ -241,6 +241,23 @@ def logo_check(props):
         t += s['frames']
     return True, f'통과 · 첫 {LOGO_FROM}초 로고 카드 없음'
 
+def ban_check(ep, vid=VID, props=None, hard=True):
+    """(ok, [줄]) — 사장님 금지 말(aitell.OWNER_BAN)을 화면 글자 전부에 돌린다: props의 모든 글 + 본 tsx가 상대 경로로 가져오는 모든 tsx에 박힌 글자.
+    12/18 BD-1 장면 10 범례 '먼저 뽑힌·나중에 뽑힌·안 뽑힌'이 빠져나간 구멍: 범례가 motion/DongMap.tsx 코드에 박혀 있었고,
+    screen_text(tsx_files)는 ./parts/X 한 파일만 따라가 ./motion/*을 안 봤으며, 화면 글자에는 OWNER_BAN을 돌리지도 않았다(대본·쇼츠 길목만).
+    screen_text는 그대로 둔다(서명 해시가 바뀌지 않게). hard=False(옛 편)면 '참고'로만 찍는다."""
+    import aitell as _A
+    if props is None: props = json.load(open(props_path(ep, vid), encoding='utf-8'))
+    items = [(f'props {a}', s) for a, s in _A.props_texts(props)]
+    for f in _rel_imports(ep, vid):
+        rel = os.path.relpath(f, os.path.join(vid, 'src')).replace(os.sep, '/')
+        items += [(f'{rel}:{n}', t) for n, t in tsx_text(open(f, encoding='utf-8').read())]
+    hits = [(w, at, s, to) for w, (rx, to) in _A.OWNER_BAN.items() for at, s in items if re.search(rx, s)]
+    if not hits: return True, [f'통과 · 사장님 금지 말 0(화면 글자 {len(items)}개: props + tsx {len(_rel_imports(ep, vid))}개)']
+    head = ('거부' if hard else '참고') + f' · 사장님 금지 말 {len(hits)}건(화면 글자 — props·tsx)'
+    return (not hard), [head] + [f'  {w} | {at} | {s[:50]} → {to}' for w, at, s, to in hits[:30]]
+
+
 def gates(ep, vid=VID, write_text=True):
     """(ok, [줄]) — 화면 글자를 다시 뽑아(write_text) 편집 통과 해시와 대조, 누적 구간, 목소리."""
     ok, out = True, []
@@ -257,6 +274,7 @@ def gates(ep, vid=VID, write_text=True):
     # 12/18 사장님 채택안(design_1218/tokens.md): 그래프 장면은 gfx 부품만 — 옛 카드·알약 막대·0 아닌 막대·꼬리표 제목을 막는다
     import gfxgate as _gg
     g_ok, g_lines = _gg.check(ep, vid, props); ok &= g_ok; out += g_lines
+    b_ok, b_lines = ban_check(ep, vid, props, hard=_gg.enforced(ep)); ok &= b_ok; out += b_lines
     vp = os.path.join(ep, 'voice.json')
     if os.path.exists(vp):
         v_ok, res = voice_check(json.load(open(vp, encoding='utf-8'))); ok &= v_ok

@@ -93,7 +93,7 @@ export const DongMap: React.FC<DongMapProps> = (p) => {
           const s = dotState(i); if (s.vis <= 0) return null; const q = pos[i]; const op = s.vis * (1 - s.hide) * (1 - 0.82 * s.dim * (1 - s.grp));
           if (op <= 0.01) return null;
           if (d.k === 0) {
-            const base = s.gray ? T.ink3 : T.ink; const col = s.grp > 0 ? (d.g === 1 ? T.accent : d.g === 2 ? TEAL : T.ink) : base;   // grp 0 = 안 뽑힌 곳 먹색(12/9 심사 C: '나머지' 말에 화면)
+            const base = s.gray ? T.ink3 : T.ink; const col = s.grp > 0 ? (d.g === 1 ? T.accent : d.g === 2 ? TEAL : T.ink) : base;   // grp 0 = 선정 안 된 곳 먹색(12/9 심사 C: '나머지' 말에 화면)
             return <circle key={i} cx={q.x} cy={q.y} r={9 * (0.6 + 0.4 * s.vis) * (1 + 0.25 * s.grp)} fill={col} opacity={s.grp > 0 ? 1 : op} />;
           }
           const fillC = d.k === 2 ? T.fall : T.ink;
@@ -123,7 +123,7 @@ export const DongMap: React.FC<DongMapProps> = (p) => {
       {/* 색 설명 — 세 색으로 가를 때만(12/17 PD: 12/9 visual·motion 요청) */}
       {p.steps.filter((s) => s.grp !== undefined).map((s, k) => { const o = g(f, at(s.at) + 6, 10); if (o <= 0) return null;
         return <div key={'lg' + k} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: 1360, top: 680 + k * 56, display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontWeight: 800, fontSize: 40, color: T.ink}}>
-          <span style={{width: 26, height: 26, borderRadius: 13, background: s.grp === 1 ? T.accent : s.grp === 2 ? TEAL : T.ink}} />{s.grp === 1 ? '먼저 뽑힌' : s.grp === 2 ? '나중에 뽑힌' : '안 뽑힌'}</div>; })}
+          <span style={{width: 26, height: 26, borderRadius: 13, background: s.grp === 1 ? T.accent : s.grp === 2 ? TEAL : T.ink}} />{s.grp === 1 ? '선도지구' : s.grp === 2 ? '추가 선정' : '선정 안 됨'}</div>; })}
       {/* 큰 글 — 오른쪽 빈자리, 줄마다 하나 */}
       {(p.big ?? []).map((b, k, all) => { const a0 = at(b.at), a1 = k + 1 < all.length ? at(all[k + 1].at) : 1e9; const o = g(f, a0 + 6, 10) * (1 - g(f, a1, 8)); if (o <= 0) return null; const sc = 0.86 + 0.14 * g(f, a0 + 6, 10, Easing.out(Easing.back(2.2)));
         const col = b.color === 'teal' ? TEAL : b.accent ? T.accent : T.ink;

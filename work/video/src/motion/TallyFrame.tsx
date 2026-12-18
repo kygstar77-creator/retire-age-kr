@@ -114,8 +114,8 @@ export const TallyCaption: React.FC<{lines: TallyLine[]; capX?: number}> = ({lin
   );
 };
 
-export const TallyFrame: React.FC<{title: string; sub?: string | null; source?: string | null; chapter?: string | null; lines: TallyLine[]; children?: React.ReactNode; board?: boolean; boardCard?: boolean; capX?: number; bg?: TallyBg | null; art?: TallyArt | null; capTop?: number}> =
-  ({title, sub, source, chapter, lines, children, board = true, boardCard = false, capX = 960, bg = null, art = null, capTop = 830}) => {   // capTop(10/20 PD X-1): 그래프 아래 날짜 글자와 [정확한 값] 띠가 겹치는 판은 띠를 제목 아래로
+export const TallyFrame: React.FC<{title: string; sub?: string | null; source?: string | null; chapter?: string | null; lines: TallyLine[]; children?: React.ReactNode; board?: boolean; boardCard?: boolean; capX?: number; bg?: TallyBg | null; art?: TallyArt | null; capTop?: number; plain?: boolean}> =
+  ({title, sub, source, chapter, lines, children, board = true, boardCard = false, capX = 960, bg = null, art = null, capTop = 830, plain = false}) => {   // plain(12/18 채택안): 흰 바탕, 종이 질감·크림 없음   // capTop(10/20 PD X-1): 그래프 아래 날짜 글자와 [정확한 값] 띠가 겹치는 판은 띠를 제목 아래로
   const f = useCurrentFrame();
   const o = interpolate(f, [0, 10], [0, 1], CL);
   const hl = interpolate(f, [6, 22], [0, 1], {...CL, easing: Easing.out(Easing.cubic)});
@@ -124,9 +124,9 @@ export const TallyFrame: React.FC<{title: string; sub?: string | null; source?: 
   for (let i = 0; i <= k; i++) if (lines[i]?.cap) { cap = lines[i].cap as string; capAt = tallyStarts(lines)[i]; }
   const co = interpolate(f, [capAt, capAt + 8], [0, 1], CL);
   return (
-    <AbsoluteFill style={{background: bg ? '#000' : T.bg}}>
+    <AbsoluteFill style={{background: bg ? '#000' : plain ? '#fff' : T.bg}}>
       <style>{FONT_CSS}</style>
-      {bg ? <TallyBgLayer bg={bg} /> : boardCard ? null : <PaperBg />}
+      {bg ? <TallyBgLayer bg={bg} /> : boardCard || plain ? null : <PaperBg />}
       {/* 10/17: 브랜드·장 칩은 왼쪽 위 작게, 제목은 위 가운데 크게(최대 110px), 그림(art)은 제목 왼쪽 */}
       <div style={{position: 'absolute', left: SAFE.left, top: 18, display: 'flex', alignItems: 'center', gap: 10, opacity: o}}>
         <Flame size={20} /><span style={{...F, fontWeight: 700, fontSize: 22, color: bg ? '#fff' : T.ink2, textShadow: bg ? SH : undefined}}>파이어맵</span>

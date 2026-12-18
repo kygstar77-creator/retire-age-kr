@@ -1,1 +1,1 @@
-{"by": "firemap-editor", "at": "2026-12-18 20:48", "sha": "a9a92a120c0823f976b6eb97c2611d125b16f183437234d8a4dd4fde4560f117", "sha_of": "screen_text.txt bytes", "note": "v2.11 녹음 뒤(d20bfc6): 바뀐 곳 자막 2줄(scenes.48 9:0·scenes.52 10:0) 서명본 say_v4와 같음"}
+{"by": "firemap-editor", "at": "2026-12-18 20:56", "sha": "1d6f31c2a3374a5f8d0f36dd5f2c9fe087e0104429bd70e9bd0fa2939728b538", "sha_of": "screen_text.txt bytes", "note": "v2.12 녹음 뒤(a0e6190): 바뀐 곳 scenes.13 자막 1줄 say_v5와 같음 · 자막 85줄=say_v5 · 판 큰 글자 2.9배 그대로"}

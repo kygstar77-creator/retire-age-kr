@@ -97,6 +97,8 @@
   },
   "made_by": "firemap-video-producer",
   "made_at": "2026-12-18",
-  "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/bd1.mp4",
+  "click_ok": [25.06],
+  "click_ok_note": "12/19 pd: 25.06초 = 장면 4 첫 줄('먼저 분당 전체입니다. 첫 발표 전 1년보다…') '첫' 첫 음절 말소리. 원본 wav 04688ac6e2642df2 상호상관 0.999·잔차 3.3%·기본 주파수 222Hz·4kHz 위 0.15%·샘플 점프 5094. 근거 work/research/longform/ep/BD-1/check/click_2506.md",
+  "video": "C:/Users/강영준/Documents/GitHub/retire-age-kr/work/video/out/bd1_ds.mp4",
   "missing": 0
 }

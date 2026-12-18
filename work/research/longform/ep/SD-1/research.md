@@ -10,8 +10,8 @@
 - S5 시작일별 결과 계산 loop/slot1218/pre_calc.py → pre_calc_out_1208.txt(달러) · krw_calc.py → krw_calc_out_1208.txt(원화 = S3 종가·배당 × S4 그날 환율, 확인 2026-12-08)
 
 # 질문
-- 슈드는 애초에 시세차익용이 아니지 않나? 길게 보고 배당받는 목적 아닌가 (좋아요 23) https://www.youtube.com/watch?v=-HgmZvx5G40&lc=UgxsKlT2TfR9CtN8MGB4AaABAg → 우리 6장: 10년 들고 있던 시작일 중앙값 가격만 +124.6% vs 배당 다시 넣음 +207.2% — 배당 몫을 숫자로 가름(S5)
-- 환율 800원 간다고 생각하면 지금 사면 안 되지? (좋아요 17) https://www.youtube.com/watch?v=AKV7ZfGORDg&lc=UgzJZofMYVDeCkwLoZh4AaABAg → 우리 4·5장: 환율 앞날은 말하지 않음. 지난 15년 해마다 환율이 결과를 얼마나 바꿨는지만(2024 +14.0% 덕, 2026 -8.2% 탓)
+- 슈드는 애초에 시세차익용이 아니지 않나? 길게 보고 배당받는 목적 아닌가 (좋아요 23) https://www.youtube.com/watch?v=-HgmZvx5G40&lc=UgxsKlT2TfR9CtN8MGB4AaABAg → 우리 6장: 10년 들고 있던 시작일 중앙값 가격만 +124.8% vs 배당 다시 넣음 +207.8%(12/17 다시 셈) — 배당 몫을 숫자로 가름(S5)
+- 환율 800원 간다고 생각하면 지금 사면 안 되지? (좋아요 17) https://www.youtube.com/watch?v=AKV7ZfGORDg&lc=UgzJZofMYVDeCkwLoZh4AaABAg → 우리 4·5장: 환율 앞날은 말하지 않음. 지난 15년 해마다 환율이 결과를 얼마나 바꿨는지만(2024 +14.0% 덕, 2026 -6.9% 탓, 12/17 다시 셈)
 - 슈드는 월배당이 아닌데 그냥 12로 나눠서 말하는 건가요? (좋아요 13) https://www.youtube.com/watch?v=4kfsV5kHmkc&lc=UgyMjncaCd-SeiIMCzF4AaABAg → 우리 6장 한 줄: 분배는 해마다 3·6·9·12월 4번(S2 1차)
 - 원화는 믿음이 안 가서 15.4% 세금 내도 달러로 모은다, 방향이 맞나요? (좋아요 6) https://www.youtube.com/watch?v=CXeFr-gSypY&lc=UgwSg-NW6fOlFgcV_NF4AaABAg → 우리 3장: 같은 시작일을 달러로 세면 1년 손해 12.7%, 원화로 세면 3.9% — 지난 15년은 원화가 약해진 몫이 손해를 줄임. 방향 판단(권유)은 안 함
 - 환율도 떨어지고 슈드도 떨어진 지금 안 살 이유가 있나? (좋아요 3) https://www.youtube.com/watch?v=ZYatUkqCZ8M&lc=Ugy1Dlst1gtcbUZ1j_54AaABAg → 우리 5장 반대편: 환율 꼭대기(7/2)에 산 날은 달러 +4.0%인데 원화 -10.6%(12/16까지) — '환율이 내려간 뒤 산 날'의 앞날은 말하지 않음, 지난 셈만
@@ -24,7 +24,7 @@
 - 배당을 다시 넣으면 차이가 커지는 이유: 분배가 해마다 늘었다(분할 조정 합 2017 0.449 → 2025 1.048달러, S2 1차) — 늘어난 이유는 원문 없음, 말하지 않음.
 
 # 그래서
-- 내 계좌 결과를 볼 때: 증권사 화면의 '원화 수익률'과 '달러 수익률'을 둘 다 본다 — 산 날 환율이 기록돼 있으니(매수 내역) 두 값의 차가 곧 환율 몫(S4 셈 방식). 투자 권유 없이 '보는 순서'만.
+- 내 계좌 결과를 볼 때: 매수 내역의 산 날 환율과 지금 환율을 견준다 — 그 비율이 곧 환율 몫(S4 셈 방식). 증권사 앱 화면 생김새(원화·달러 수익률 칸)는 확인 안 함이라 말하지 않음(심사 3차 12/18). 투자 권유 없이 '보는 순서'만.
 - 분배 일정: 3·6·9·12월 — 배당을 다시 넣었는지 받아 썼는지가 결과를 가른다(S2·S5).
 - 사라·팔라·환전하라 없음. 상품 이름은 SCHD 하나, 국내 상장판(TIGER 등)은 CC-1(12/12)로 넘김.
 
@@ -59,10 +59,10 @@
 | S3(2차) 해마다 가격 2023·2024·2025 | +0.9%·+6.9%·+0.6% | 3년 합쳐 9%쯤 | S3 https://finance.yahoo.com/quote/SCHD/history/ pre_calc_out_1208.txt · S1 NAV 12/07 35.46 대조 |
 | S3(2차) 2026 가격·배당 넣음(1/2~12/16, 12/9 배당락 반영) | +19.6%·+23.5% | 20% 정도·23% 넘게 | S3 slot1230/pre_calc_out_1217.txt · S1 https://www.schwabassetmanagement.com/products/schd |
 | S3(2차) 종가 최고·끝날 | 2026-11-04 36.21 → 12/16 33.17(-8.4%) | 11월 초 최고, 한 달 반 만에 8% 넘게 아래 | S3 https://finance.yahoo.com/quote/SCHD/history/ · S1 NAV 35.46 |
-| S5 달러 배당 넣음 1년 손해 | 12.7%(3,553일) | 여덟에 하나쯤 | S5 krw_calc_out_1208.txt · S3 · S2 |
+| S5 달러 배당 넣음 1년 손해 | 12.7%(3,560일, 12/17 다시 셈) | 여덟에 하나쯤 | S5 slot1230/krw_calc_out_1217.txt · S3 · S2 |
 | S5 달러 배당 넣음 3년 손해 | 0.1% | 거의 없음 | S5 krw_calc_out_1208.txt · S3 · S2 |
 | S5 원화 배당 넣음 1년 손해 | 3.9% | 스물다섯에 하나쯤 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
-| S5 원화 배당 넣음 3년 손해 | 0.0% | 한 번도 없음 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
+| S5 원화 배당 넣음 3년 손해 | 0.0%(3,059일 중 0일, 최저 +7.41%) | 한 번도 없음 | S5 slot1230/krw_count_out_1217.txt · krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
 | S5 10년 중앙 달러 가격만·배당 넣음 | +124.8%·+207.8% | 2.2배쯤·3배쯤 | S5 slot1230/pre_calc_out_1217.txt · S2 https://www.schwabassetmanagement.com/products/schd |
 | S5 10년 중앙 원화 배당 넣음 | +286.9% | 3.9배쯤 | S5 slot1230/krw_calc_out_1217.txt · S4 https://ecos.bok.or.kr/ |
 | S4 환율 최고 | 2026-07-02 1,554.4원 | 1,554원 | S4 https://ecos.bok.or.kr/ ecos_usdkrw_1208.json |
@@ -78,7 +78,10 @@
 | S5 7/2 시작 원화 가격만(~12/16) | -12.0% | 자막만 | S5 slot1230/krw_calc_out_1217.txt · S4 https://ecos.bok.or.kr/ |
 | S5 2022 달러·환율·원화 | -3.2%·+6.9%·+3.4% | 3%쯤 손해·7%쯤·3%쯤 남음 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
 | S5 2018 달러·환율·원화 | -5.9%·+4.4%·-1.7% | 6%쯤 잃음·2% 안쪽 손해 | S5 krw_calc_out_1208.txt · S4 https://ecos.bok.or.kr/ |
-| S5 1년 셈 산 날 수 | 3,553일 | 3,500일이 넘게 | S5 krw_calc_out_1208.txt · S3 https://finance.yahoo.com/quote/SCHD/history/ |
+| S5 1년 셈 산 날 수 | 3,560일(12/17 다시 셈) | 3,500일이 넘게 | S5 slot1230/krw_calc_out_1217.txt · S3 https://finance.yahoo.com/quote/SCHD/history/ |
+| S5 3·5년 표본·손해(배당 넣음, 달러) | 3년 3,059일 0.1% · 5년 2,557일 0.0% | 3년 거의 없음 · 5년 한 번도 없음 | S5 slot1230/krw_calc_out_1217.txt · krw_count_out_1217.txt(5년 달러 배당넣음 손해 0일) · S3 https://finance.yahoo.com/quote/SCHD/history/ |
+| S5 달러 손해 1년 구간의 환율(배당 넣음) | 전체 1년 구간 3,560일 중 환율 오른 구간 58.3% · 달러 손해 451일 중 환율 오른 날 423일(93.8%) · 원화 손해 아님 328일(72.7%) | 58.3% · 93.8% · 72.7% | S5 slot1230/sd1_why_out_1218.txt(심사 1차 레드팀 '왜' 근거로 새로 셈) · S4 https://ecos.bok.or.kr/ |
+| S5 해마다 달러−원화 차(환율 내린 해) | 2017 13.6%p · 2026 8.5%p · 2012 8.1%p | 2026이 둘째(%포인트 차 기준이라고 말함) | S5 slot1230/krw_calc_out_1217.txt · S4 https://ecos.bok.or.kr/ |
 | 다른 분석 '아무 날 샀다면 1년 플러스'(2차, 똑재TV) | 87% | 87%쯤 — 우리 S5 손해 12.7%(=플러스 87.3%)와 같음 | 2차 https://www.youtube.com/watch?v=-HgmZvx5G40&t=455 · S3 https://finance.yahoo.com/quote/SCHD/history/ · S5 krw_calc_out_1208.txt |
 | S5 10년 보유 표본 | 1,299일(2011-10~2016-12 시작) | 자막만 | S5 slot1230/krw_calc_out_1217.txt · S3 https://finance.yahoo.com/quote/SCHD/history/ |
 

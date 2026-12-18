@@ -293,9 +293,9 @@ const Pic: React.FC<{s: CScene; badge: string}> = ({s, badge}) => {
       {d.chip ? <div style={{position: 'absolute', left: SAFE.left, bottom: 250, maxWidth: 1400, opacity: co}}>
         <div style={{width: 72, height: 10, background: T.accent, marginBottom: 26}} />
         <div style={{...F, fontWeight: 800, fontSize: bigSize(d.chip[0], 1300, 104), color: '#fff', lineHeight: 1.1, whiteSpace: 'nowrap'}}>{d.chip[0]}</div>
-        {d.chip[1] ? <div style={{...F, fontWeight: 700, fontSize: 44, color: '#fff', marginTop: 14, whiteSpace: 'nowrap'}}>{d.chip[1]}</div> : null}
+        {d.chip[1] ? <div style={{...F, fontWeight: 700, fontSize: 54, color: '#fff', marginTop: 14, whiteSpace: 'nowrap'}}>{d.chip[1]}</div> : null}{/* 12/19 글자 54px 기준: 44→54, place 줄과 같은 크기 */}
         {/* 12/19 pd: 사진만으로 어딘지 모르는 컷은 장소 이름을 글자 아래에(54px 이상 — 코디네이터 12/19) */}
-        {d.place ? <div style={{...F, fontWeight: 700, fontSize: 54, color: '#fff', marginTop: 18, whiteSpace: 'nowrap'}}>{d.place}</div> : null}</div> : null}
+        {d.place ? <div style={{...F, fontWeight: 700, fontSize: 54, color: '#fff', marginTop: 10, whiteSpace: 'nowrap'}}>{d.place}</div> : null}</div> : null}
       {d.quote ? <div style={{position: 'absolute', left: SAFE.left, top: 600, opacity: q, transform: `scale(${0.9 + 0.1 * q})`, transformOrigin: 'left center',
         ...F, fontWeight: 800, fontSize: bigSize(d.quote, 1150, 104), color: T.ink, background: '#fff', borderRadius: 30, padding: '22px 44px', whiteSpace: 'nowrap', boxShadow: '0 12px 40px rgba(0,0,0,0.35)'}}>“{d.quote}”</div> : null}
       {/* 12/19 출처는 맨 위 층: 전에는 칩 그라데이션(0.82)이 출처 글자 위에 덮여 밝기 30 안팎 회색이 됐다(BD1_8_90 실측 대비 약 1.5:1) */}

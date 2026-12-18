@@ -1,0 +1,30 @@
+{
+ "name": "h6s_jeonse",
+ "ep": "H-6",
+ "from_long": "YE6FXSezHXc",
+ "mp4": "work/video/out/h6s_jeonse_c1ds.mp4",
+ "v": 1,
+ "publishAt": "2026-12-25T19:20:00+09:00",
+ "publish_plan": "12/25 19:20 쇼츠(부동산 축) · 빈 칸 · H-6 넷째 클립(전월세 신고 건수 달마다), 전월세 실거래 12/19 새로 받음",
+ "title": "은마아파트 전월세 신고, 162건에서 3건으로 줄었다? #shorts",
+ "description": "전체 계산: https://youtu.be/YE6FXSezHXc · 은마아파트 34평 1년 실거래 전부\n\n은마아파트(대치동)에서 계약된 전월세가 국토부에 몇 건 신고됐는지 계약한 달로 나눠 봤습니다. 가장 많던 2025년 12월엔 162건이었고, 2026년 2월부터 6월까지는 한 달 52건에서 71건 사이였어요. 재건축 사업시행계획인가가 난 7월(7월 2일)보다 앞서 이미 줄어 있었던 거죠. 8월 31건, 9월 20건에 이어 10월 계약은 3건입니다.\n\n전월세 계약은 계약일부터 30일 안에 신고해야 하니 10월 계약은 기한이 지난 숫자이고, 11월 계약 0건은 아직 기한이 남아 바뀔 수 있어요. 보증금 6천만원 이하이면서 월세 30만원 이하인 계약, 금액 변동 없이 기간만 늘린 갱신은 신고 대상이 아니라서 이 숫자에 빠질 수 있습니다. 왜 줄었는지, 전셋값이 어떻게 될지는 이 숫자로 알 수 없어요.\n\n내 단지 숫자는 국토부 실거래가 공개시스템 → 아파트 전월세에서 단지 이름으로 찾아 달마다 볼 수 있어요. 특정 아파트를 사거나 팔라는, 전세를 구하라는 뜻은 아닙니다.\n\n자료: 국토교통부 아파트 전월세 실거래(12월 19일 받음, 계약한 달 기준) · 부동산 거래신고 등에 관한 법률 제6조의2(계약일부터 30일 안 신고)·시행령 제4조의3(신고 대상 금액, 금액 변동 없는 갱신 제외) · 강남구 보도자료(7월 2일 사업시행계획인가) · 파이어맵 계산(H-6)\n배경 영상: Almond Tree · Arnold Betel · K · Kindel Media · MART  PRODUCTION · SHVETS production · cottonbro studio (Pexels License)\nAI 음성 내레이션",
+ "tags": "은마아파트,은마아파트 전세,은마 전월세,대치동 전세,전월세 신고,재건축 이주",
+ "layout": "c1clip",
+ "look": "live",
+ "title_review": {
+  "understand": "understand.md"
+ },
+ "cover": "work/research/cardshorts/h6s_jeonse/cover_1219.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "JiNiPzkXEKo",
+ "uploaded_at": "2026-12-19 07:00:54",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-25T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
+}

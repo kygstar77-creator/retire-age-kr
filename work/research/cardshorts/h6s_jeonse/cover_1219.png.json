@@ -1,0 +1,16 @@
+{
+ "mp4": "work/video/out/h6s_jeonse_c1ds.mp4",
+ "mp4_mtime": 1797629165.256816,
+ "t": 2.0,
+ "frame": 60,
+ "scene": 1,
+ "caption": null,
+ "mode": "still(자막 줄 비움)",
+ "ocr": [
+  "은마 전월세 신고, 얼마나 줄었나?",
+  "2025년 12월 162건 수 2026년 10월 3건",
+  "은마아파트",
+  "전월세는신고 건수"
+ ],
+ "by": "covergrab.py --still"
+}

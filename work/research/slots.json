@@ -6024,6 +6024,15 @@
    "owner": "firemap-video-producer",
    "gates_ok": "2026-12-19 03:06",
    "note": "PD 2026-12-19 01:2x: 빈 칸 → h6s_rush 제작 착수(부동산 쇼츠 조회 가운데 1,080~1,250으로 셋 중 가장 높음 · 12/23 MD-1 다음 다른 롱폼) · 실거래 12/19 새로 받아 다시 셈 · 03:06 예약 완료 xYdK3JhYgOg(private→12/24 19:20) · 이해 3차 통과 · review.md 판정: 통과"
+  },
+  {
+   "at": "2026-12-25 19:20",
+   "kind": "shorts",
+   "item": "h6s_jeonse (H-6 부동산 — 은마 전월세 신고 2025.12 162건 → 2026.10 3건, 허가 전부터 줄어 있었음) https://youtu.be/JiNiPzkXEKo",
+   "ep": "H-6",
+   "owner": "firemap-video-producer",
+   "gates_ok": "2026-12-19 07:01",
+   "note": "PD 2026-12-19 04:37: 빈 칸 → h6s_jeonse 제작 착수(LEV-1은 다른 세션 작업 중·JS-1 실사 미도착) · 전월세 실거래 12/19 새로 받음 · r3(실사 safezone·bgcheck 걸려 두 번 바꿈) · 07:01 예약 완료 JiNiPzkXEKo(private→12/25 19:20) · 이해 3차 통과 · review.md 판정: 통과"
   }
  ],
  "_reserve_shorts_next": "10/6 06:42 쇼츠 비축 0/1 — 다음 후보 기준금리 30년 표(ECOS 기준금리 API, 주제후보 9번, 사실표 새로 work/research/basecut1006/pkg·compete.md 5·표지부터), E-1 사실표 쓰는 e1_samsung_x는 hynix_dd와 같은 사실표라 제외",

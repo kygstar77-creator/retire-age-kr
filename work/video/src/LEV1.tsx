@@ -37,6 +37,7 @@ import {DongMap} from './motion/DongMap';
 import {Flow3} from './motion/Flow3';
 import {ChapterStrip, StripChapter} from './motion/ChapterStrip';
 import {ChapterAsk, ChapterAskProps} from './motion/ChapterAsk';
+import {LBoard} from './parts/lev1kit';   // 12/18 v2.1: 판 글자를 props로(옛 종이 판 PNG 대신)
 
 type CLine = {text: string; audio: string | null; frames: number; cap?: string | null};
 type CScene = {kind: string; lines: CLine[]; frames: number; data: any};
@@ -307,7 +308,7 @@ const Mo: React.FC<{s: CScene}> = ({s}) => {
   );
 };
 
-const KIND: Record<string, React.FC<{s: CScene}>> = {big: Big, pair: Pair, rows: Rows, bars: Bars, grid: Grid, ask: Ask, list5: List5, eq: Eq, live: Live, brand: Brand, mo: Mo, table: KTable as unknown as React.FC<{s: CScene}>};
+const KIND: Record<string, React.FC<{s: CScene}>> = {big: Big, pair: Pair, rows: Rows, bars: Bars, grid: Grid, ask: Ask, list5: List5, eq: Eq, live: Live, brand: Brand, mo: Mo, table: KTable as unknown as React.FC<{s: CScene}>, lb: LBoard};
 
 // 글꼴(PD)을 다 받은 뒤 그린다 — 10/17 미리보기에서 숫자가 대체 글꼴로 찍힌 프레임이 섞였다(@font-face만으로는 렌더가 기다리지 않음)
 const useFont = () => {

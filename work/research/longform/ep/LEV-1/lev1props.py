@@ -1,4 +1,5 @@
-# LEV-1 화면 재료 — script.md(143줄) + voice.json(Chirp 3 HD Charon 1.1) + shot_plan.md '# 장면 계획' → work/video/lev1.json (Remotion 'LEV1' = BD1.tsx 틀)
+# LEV-1 화면 재료 — script.md v2.1(91줄) + voice.json(Chirp 3 HD Charon 1.1) + lev1data.py(판 글자·숫자) → work/video/lev1.json (Remotion 'LEV1' = BD1.tsx 틀 + parts/lev1kit.tsx)
+# 12/18 v2.1: 옛 종이 판 PNG 22장(baked) → 'lb' 판 24장. 판 글자는 props 문자열이라 lfrender text가 본다. 판 배치는 script.md '(화면: …)' 지시 → 바로 뒤 말 줄부터.
 #   py -3.12 work/research/longform/ep/LEV-1/lev1props.py          # 재료가 다 있으면 lev1.json을 쓰고 Root.tsx에 LEV1을 붙인다
 #   py -3.12 work/research/longform/ep/LEV-1/lev1props.py --check  # 무엇이 아직 없는지·길이·8분 바닥만 본다
 # 12/17 19시 PD: bd1props.py 틀. 판 = visual 종이 판(bg/lev1/board/<이름>.png 22장) ↔ Pexels 실사(bg/lev1/stock/<역할>.mp4, credits.json의 file로 찾음)
@@ -14,7 +15,7 @@ FPS, TAIL = 30, 75
 GAP_TRIM = 3
 END_PAD = 20 * 30 - TAIL
 ASK_SILENT = 75
-N = 143
+N = 91
 SCRIPT = open(os.path.join(EP, 'script.md'), encoding='utf-8').read()
 SRCDOC = SCRIPT + open(os.path.join(EP, 'research.md'), encoding='utf-8').read()
 V = json.load(open(os.path.join(EP, 'voice.json'), encoding='utf-8'))
@@ -24,8 +25,9 @@ SAY = [re.sub(r'^-\s*', '', s).strip() for s in SCRIPT.split('\n') if s.startswi
 assert len(SAY) == N, len(SAY)
 HEADS = {}
 for h in re.findall(r'^## \[([\d-]+)\.\s*(.+?)\]$', SCRIPT, re.M): HEADS[h[0]] = h[1].strip()
-assert list(HEADS) == [str(k) for k in range(9)] and HEADS['8'] == '정리·끝', HEADS
-HEADS['8'] = '정리'
+assert list(HEADS) == [str(k) for k in range(9)] and HEADS['8'] == '끝', HEADS
+sys.path.insert(0, EP)
+from lev1data import B as LB
 SHOT = open(os.path.join(EP, 'shot_plan.md'), encoding='utf-8').read()
 
 MISSING = []
@@ -54,8 +56,7 @@ if os.path.exists(CRF):
 # 역할 → shot_plan '파일' 칸 이름(실사 자리, motion 12/19 18:00). wet_road는 script 61행 지시(shot_plan 줄 없음 — 12/17 PD가 motion에 더해 달라 함)
 ROLE = {'laptop': None, 'boat': 'boat_wave.mp4', 'office': 'office_1999.mp4', 'wet_road': 'wet_road.mp4', 'calendar': 'calendar_flip.mp4',
         'stairs': 'stairs_down.mp4', 'phone': 'phone_lecture.mp4', 'plant': 'plant_water.mp4', 'dawn': 'dawn_window.mp4'}
-_m = re.search(r'\| 0 \| 세 배 상품[^\n]*?\| (bg/lev1/stock/[\w.]+)', SHOT)
-ROLE['laptop'] = os.path.basename(_m.group(1)) if _m else 'night_laptop.mp4'
+ROLE['laptop'] = 'open_desk.mp4'   # credits.json used(Pexels 7272375)
 BLUR = {}
 DIM, BIG, SOFT = {}, {}, {'phone': 10, 'calendar': 8}   # 화면 글자·날짜 흐림(shot_plan '글자 흐림')
 FADED = {'office'}   # 3장 바랜 색(1990년대 말) — TallyBroll dim으로 대신, 필터는 motion이 파일에 구워 오면 뺀다
@@ -105,11 +106,11 @@ def ask(ch, idx):
 BOARDS = []
 
 
-def board(f, idx, z=(1.0, 1.04)):
-    BOARDS.append(f)
-    if f + '.png' not in SHOT and f != 'b40_note': MISSING.append(f'shot_plan 장면 계획에 없는 판 {f}')
-    if not os.path.exists(os.path.join(PUB, 'bg', 'lev1', 'board', f + '.png')): MISSING.append(f'판 bg/lev1/board/{f}.png (visual)')
-    return S('pic', idx, pic=f'bg/lev1/board/{f}.png', license='파이어맵 자체 제작 판(출처는 판 안)', baked=True, inset=0.80, dark=True, zoom=list(z), cx=50, cy=45)
+def lb(name, idx, hold=0):   # 12/18: 판 = parts/lev1kit.tsx LBoard, 글자·숫자 = lev1data.B[name] · hold = 핵심 숫자 뒤 말 없이 머무는 프레임
+    assert name not in BOARDS, ('같은 판 두 번', name); BOARDS.append(name)
+    s = S('lb', idx, **LB[name])
+    if hold: s['lines'].append(silent(hold)); s['frames'] += hold
+    return s
 
 
 USEDBG = {}
@@ -136,30 +137,29 @@ def broll(role, idx, say=None, frm=None, quiet=0):
 
 R = lambda a, b: list(range(a, b + 1))
 scenes = []
-# 0 여는 질문 (0~13) — 첫 줄 질문(C-37) 실사 → 이름 셋 → 238배 → 1985년부터 하루씩
-scenes += [broll('laptop', [0], '세 배 상품, 오래 들면'), board('b00_names', R(1, 4)), board('b01_238', R(5, 9)), board('b02_1985line', R(10, 13))]
-# 1 3배는 하루 단위로 (14~32)
-scenes += [ask('1', []), board('b10_seesaw_q', R(14, 18)), board('b10_seesaw_a', [19, 20, 21]), board('b11_three_up_q', [22]), board('b11_three_up_a', R(23, 26)),
-           broll('boat', R(27, 32), '매일 빠지는 비용')]
-# 2 2010년부터 (33~47)
-scenes += [ask('2', []), board('b20_since2010', R(33, 39)), board('b21_ndx2010', R(40, 47))]
-# 3 꼭대기에 샀다면 (48~76) — 0.29배 열림 59행(2분 안쪽 C-38은 0장 끝 약속으로)
-scenes += [ask('3', []), broll('office', [48, 49], '닷컴 거품 꼭대기'), board('b30_peak2000_q', R(50, 58)), board('b30_peak2000_a', [59, 60]),
-           broll('wet_road', [61, 62], '가장 최근 꼭대기'), board('b31_peak2021', R(63, 69)), board('b32_2007', R(70, 76))]
-# 4 하루씩 옮겨 가며 (77~97)
-scenes += [ask('4', []), broll('calendar', [77, 78, 79], '시작한 날마다 전부'), board('b40_note', [80]), board('b40_windows_q', [81, 82, 83]),
-           board('b40_windows_a', R(84, 89)), board('b41_from1985_vs2010', R(90, 97))]
-# 5 가장 크게 빠졌을 때 (98~114)
-scenes += [ask('5', []), board('b50_mdd', R(98, 105)), broll('stairs', [106], '두 배와 세 배 중에서는'), board('b51_3v2_dots', R(107, 114))]
-# 6 사기 전에 정해진 것 (115~125)
-scenes += [ask('6', []), broll('phone', [115, 116, 117], '사전교육 한 시간'), board('b60_rule', R(118, 125))]
-# 7 누구라면 (126~134)
-scenes += [ask('7', []), board('b70_who', R(126, 132)), broll('plant', [133, 134], '언제부터 센 숫자인가')]
-# 8 정리·끝 (135~142) — 정리 표 → 숨 쉴 새벽 실사 5초(말 없음) → 다음 편 안내 + 최종 화면 20초
-scenes += [board('b80_summary', R(135, 141)), broll('dawn', [], None, frm=0, quiet=150)]
+# 0 여는 말 (0~7) — 첫 줄 질문 실사 → 이름 셋 → 238.1배 카드 → 1985년부터 흐름선
+scenes += [broll('laptop', [0], 'TQQQ·QLD, 오래 들면'), lb('names', [1, 2]), lb('card238', [3, 4, 5], hold=60), lb('line1985', [6, 7])]
+# 1 3배는 하루 단위로 움직인다 (8~20)
+scenes += [ask('1', []), lb('eq1', R(8, 12)), lb('eq3', [13, 14]), broll('boat', [15], '매일 빠지는 비용'), lb('cost', R(16, 20))]
+# 2 2010년부터 들고 있었다면 (21~29) — 손품 화면(TQQQ 정보 칸)
+scenes += [ask('2', []), lb('since2010', [21, 22, 23]), lb('sonpum', R(24, 29), hold=60)]
+# 3 고점에 샀다면 (30~45) — 원금의 29% 카드
+scenes += [ask('3', []), broll('office', [30, 31], '닷컴 거품이 가장 컸던 때'), lb('peak2000', R(32, 36)), lb('card29', [37], hold=75),
+           broll('wet_road', [38], '가장 최근 고점'), lb('peak2021', R(39, 42)), lb('peak2007', [43, 44]), lb('three', [45], hold=60)]
+# 4 거래일마다 샀다면 (46~61) — 73.6% 카드
+scenes += [ask('4', []), broll('calendar', [46], '거래일마다 샀다면'), lb('note', [47]), lb('card736', R(48, 52), hold=75), lb('bands', [53, 54, 55]), lb('tworow', R(56, 61))]
+# 5 가장 크게 빠졌을 때, 그리고 QLD와 TQQQ (62~74)
+scenes += [ask('5', []), lb('mdd', [62, 63, 64]), lb('under', [65, 66, 67]), broll('stairs', [68], '다른 지수였다면'), lb('dots', [69, 70]), lb('qlvtq', R(71, 74))]
+# 6 사기 전에 정해진 것 (75~82)
+scenes += [ask('6', []), broll('phone', [75], '해외 레버리지 ETF 거래 조건'), lb('rule', R(76, 82))]
+# 7 누구라면 (83~87)
+scenes += [ask('7', []), lb('who', [83, 84, 85]), broll('plant', [86], '언제부터 본 숫자인지'), lb('check', [87])]
+# 핵심 숫자 카드 6곳 뒤 hold(2~2.5초, 합 12.5초): 숫자가 앉을 틈 + v2.1 말 7.4분이라 8분 바닥(TAIL·장 카드 포함) 맞춤
+# 8 끝 (88~90) — 세 줄 표 → 새벽 실사 5초(말 없음) → 최종 화면 20초
+scenes += [lb('summary', [88, 89, 90], hold=45), broll('dawn', [], None, frm=0, quiet=150)]
 dfn = ROLE['dawn']
 END_PIC = 'bg/lev1/stock/dawn_end.jpg'
-scenes += [S('pic', [142], pic=END_PIC, license=f"Pexels {CR[dfn].get('id', '')} 무료({str(CR[dfn].get('author', '')).strip()})" if dfn in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
+scenes += [S('pic', [], pic=END_PIC, license=f"Pexels {CR[dfn].get('id', '')} 무료({str(CR[dfn].get('author', '')).strip()})" if dfn in CR else '', baked=True, zoom=[1.0, 1.10], cx=50, cy=50)]
 scenes[-1]['frames'] += END_PAD
 scenes[-1]['lines'].append({'text': '', 'audio': None, 'frames': END_PAD, 'cap': None, 'i': None})
 
@@ -174,12 +174,12 @@ for a, b in zip(scenes, scenes[1:]):
 short = [(s['data']['src'], s['data']['_need'], s['data']['_have']) for s in scenes if '_need' in s['data'] and s['data']['_need'] > s['data']['_have'] + 0.5]
 runs, cur = [], 0
 for s in scenes[:-1]:
-    if s['kind'] in ('pic', 'mo') and '/stock/' not in s['data'].get('pic', ''): cur += s['frames']
+    if s['kind'] == 'lb': cur += s['frames']
     else: runs.append(cur); cur = 0
 runs.append(cur)
 tot = sum(s['frames'] for s in scenes) + TAIL
-live = sum(s['frames'] for s in scenes if s['kind'] == 'broll' or (s['kind'] == 'pic' and '/board/' not in s['data']['pic']))
-_bstat = sorted(((s['frames'] / FPS, s['data'].get('pic', s['kind'])) for s in scenes if s['kind'] == 'pic'), reverse=True)[:3]
+live = sum(s['frames'] for s in scenes if s['kind'] == 'broll' or s['kind'] == 'pic')
+_bstat = sorted(((s['frames'] / FPS, BOARDS[k]) for k, s in enumerate(x for x in scenes if x['kind'] == 'lb')), reverse=True)[:3]
 stat = (f'{tot / FPS:.1f}초({tot / FPS / 60:.2f}분){" (녹음 없는 줄 어림 포함)" if stale else ""} · 장면 {len(scenes)} · 판 {len(set(BOARDS))}장 · 실사 {live / tot * 100:.1f}%'
         f' · 판 묶음 최장 {max(runs) / FPS:.1f}초(12/3 사장님: 참고만) · 가장 긴 판 {[(round(a, 1), b.split("/")[-1]) for a, b in _bstat]} · 실사 모자람 {short}')
 if not CHECK: assert not short, stat
@@ -229,11 +229,11 @@ for s in scenes:
     if s['kind'] == 'ask': _st.append(_a)
     _a += s['frames']
 assert len(_st) == len(CHS), _st
-_st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['data'].get('pic') == 'bg/lev1/board/b80_summary.png')])
+_st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['kind'] == 'lb' and s['data'].get('title') == LB['summary']['title'])])
 _hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x['kind'] == 'ask'])]
 _dk, _t = [], 0
 for s in scenes:
-    if s['kind'] != 'mo': _dk.append([_t, _t + s['frames']])
+    if s['kind'] not in ('mo', 'lb'): _dk.append([_t, _t + s['frames']])
     _t += s['frames']
 strip = {'chapters': [{'n': k + 1, 'name': HEADS[c]} for k, c in enumerate(CHS + ['8'])], 'starts': _st + [_st8], 'total': len(CHS) + 1, 'topic': None,
          'side': 'right', 'dark': _dk, 'hide': _hd, 'top': 3, 'fs': 20}

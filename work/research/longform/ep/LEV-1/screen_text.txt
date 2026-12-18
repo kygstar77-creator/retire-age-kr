@@ -192,10 +192,13 @@
 [scenes.14.data.series.2.name] TQQQ
 [scenes.14.data.series.2.end] ?
 [scenes.14.data.marks.0.txt] 나스닥100 지수 2002년 10월 원금의 17.5%
+[scenes.14.data.marks.0.side] right
 [scenes.14.data.marks.1.txt] 나스닥100 지수 2015년 7월 원금 회복
 [scenes.14.data.marks.1.side] left
 [scenes.14.data.marks.2.txt] QLD 2020년 8월 원금 회복
+[scenes.14.data.marks.2.side] left
 [scenes.14.data.marks.3.txt] TQQQ 2009년 3월 원금 거의 0
+[scenes.14.data.marks.3.side] left
 [scenes.14.data.fade.txt] 2010년 2월 전은 계산값
 [scenes.14.data.source] 자료: Yahoo Finance ^NDX 일봉 · 2010년 2월 전 QLD·TQQQ는 지수 하루 등락 2배·3배에서 1년 비용 1.22%·2.42%를 뺀 계산값
 [scenes.15.lines.0.text] 지금은 원금의 29%만 남아 있어요.

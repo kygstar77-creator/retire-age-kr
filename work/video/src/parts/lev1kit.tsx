@@ -79,7 +79,8 @@ const LineChart: React.FC<{s: CScene; d: any; box: {x: number; y: number; w: num
       {(d.marks || []).map((m: any, i: number) => { const o = show(m.at, 20); const px = X(m.x), py = Y(m.y); const right = m.side ? m.side === 'right' : px < W * 0.6;
         const nx = d.markSolo ? (d.marks as any[]).map(q => q.at).filter((a: number) => a > m.at).sort((a: number, b: number) => a - b)[0] : undefined; const to = nx === undefined ? 1 : 1 - show(nx, 20); return <g key={i} opacity={o}>
         <circle cx={px} cy={py} r={9} fill={colOf(m.color || 'ink')} stroke="#fff" strokeWidth={3} />
-        <text x={right ? px + 16 : px - 16} y={py - 16} textAnchor={right ? 'start' : 'end'} style={{...F, fontWeight: 700, fontSize: fs}} opacity={to} fill={m.color === 'accent' ? T.accent : T.ink2}>{m.txt}</text></g>; })}
+        {m.ly !== undefined ? <line x1={px} y1={py - 12} x2={px} y2={Y(m.ly) + 10} stroke={MUTE} strokeWidth={2} opacity={to} /> : null}
+        <text x={m.ly !== undefined ? px : right ? px + 16 : px - 16} y={m.ly !== undefined ? Y(m.ly) : py - 16} textAnchor={right ? 'start' : 'end'} style={{...F, fontWeight: 700, fontSize: fs}} opacity={to} fill={m.color === 'accent' ? T.accent : T.ink2}>{m.txt}</text></g>; })}
       {ser.map((q, i) => { if (!q.end) return null; const o = show(q.at ?? 0, q.at ? 0 : 40); const p = q.pts[q.pts.length - 1];
         const ys = ser.map(r => Y(r.pts[r.pts.length - 1][1])); let yy = Y(p[1]);
         ys.forEach((o2, j) => { if (j < i && Math.abs(o2 - yy) < 56) yy = o2 - 56; });

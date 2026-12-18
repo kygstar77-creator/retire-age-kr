@@ -1,0 +1,297 @@
+{
+ "fps": 30,
+ "name": "sn1s_half",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "반씩 나누면 10년 뒤?",
+  "가운데 3.07배 · 원금 아래 28번"
+ ],
+ "hot": "28번",
+ "answer": {
+  "label": "S&P500·나스닥100 반반 · 10년 들고 있던 시작 달 371번(1986-01~2016-11)",
+  "items": [
+   "반반 가운데 3.07배 — 나스닥100 3.78배 · S&P500 2.40배 사이",
+   "원금보다 줄어든 때(371번 중): 반반 · 나스닥100 · S&P500 모두 28번"
+  ],
+  "arrow": false
+ },
+ "base": "FRED NASDAQ100(1986-01~) · Yahoo ^GSPC · 월말 값, 배당 뺀 가격지수 · 처음에 반씩 넣고 그대로 · 파이어맵 계산",
+ "long": "D28H1ooOl6w",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "질문",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "미국 대표 지수 둘",
+      "S&P500 · 나스닥100",
+      "",
+      33,
+      "ink"
+     ],
+     [
+      "아니면",
+      "반씩 나눠서",
+      "",
+      72,
+      "accent"
+     ],
+     [
+      "371번 =",
+      "1986~2016 시작 달 하나하나",
+      "",
+      140,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "S&P500과 나스닥100, 하나만 들까요, 반씩 나눌까요?",
+     "audio": "audio/sn1s/37f6d4cf3bc3f5a8.wav",
+     "frames": 112
+    },
+    {
+     "n": 2,
+     "text": "지난 371번에서 각각 어땠는지만 보여 드립니다.",
+     "audio": "audio/sn1s/6e0564fe2be23aa2.wav",
+     "frames": 94
+    }
+   ],
+   "frames": 206
+  },
+  {
+   "kind": "vs",
+   "label": "반반",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "처음 1억을",
+      "반씩 넣고 그대로 10년",
+      "",
+      48,
+      "ink"
+     ],
+     [
+      "371번 가운데",
+      "반반 3.07배 · 1억이 3억 남짓",
+      "",
+      210,
+      "accent"
+     ],
+     [
+      "하나만 들면",
+      "나스닥100 3.78배 · S&P500 2.40배",
+      "",
+      302,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 3,
+     "text": "처음에 1억을 반씩 나누어 넣고 그대로 뒀다고 놓고 셌습니다.",
+     "audio": "audio/sn1s/b26011d7d2da3607.wav",
+     "frames": 120
+    },
+    {
+     "n": 4,
+     "text": "10년 뒤 결과를 줄 세워 딱 가운데에 선 경우, 반반은 세 배 조금 넘게 불었어요.",
+     "audio": "audio/sn1s/8aa3112ca43eb827.wav",
+     "frames": 150
+    },
+    {
+     "n": 5,
+     "text": "나스닥100만 들었을 때와 S&P500만 들었을 때의 사이입니다.",
+     "audio": "audio/sn1s/aadad422a18aec3b.wav",
+     "frames": 107
+    }
+   ],
+   "frames": 377
+  },
+  {
+   "kind": "vs",
+   "label": "원금 아래",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "원금보다 줄어든 때",
+      "반반 28번 · 371번 중 7.5%",
+      "",
+      47,
+      "accent"
+     ],
+     [
+      "하나만 들어도",
+      "나스닥100 28번 · S&P500 28번",
+      "",
+      152,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 6,
+     "text": "원금보다 줄어든 때는 반반도 스물여덟 번이었어요.",
+     "audio": "audio/sn1s/0ed2d24a184b4744.wav",
+     "frames": 94
+    },
+    {
+     "n": 7,
+     "text": "10년을 들고 있었을 땐 원금 아래로 끝난 횟수가 셋 다 같았습니다.",
+     "audio": "audio/sn1s/a22179646ae9d81a.wav",
+     "frames": 117
+    }
+   ],
+   "frames": 211
+  },
+  {
+   "kind": "vs",
+   "label": "깊이",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "얼마나 줄었나",
+      "셋이 달랐음",
+      "",
+      17,
+      "ink"
+     ],
+     [
+      "2000년 2월 시작",
+      "나스닥100 0.43배 · S&P500 0.81배",
+      "",
+      116,
+      "ink"
+     ],
+     [
+      "반반은",
+      "0.62배 · 1억이 6천만원쯤",
+      "",
+      168,
+      "accent"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 8,
+     "text": "횟수는 같아도 깊이는 달랐어요.",
+     "audio": "audio/sn1s/9d2874ec03efed98.wav",
+     "frames": 57
+    },
+    {
+     "n": 9,
+     "text": "나스닥100이 가장 나빴던 2000년 2월 시작이면, 반반은 두 지수의 중간이었습니다.",
+     "audio": "audio/sn1s/3bf5d87a475c016c.wav",
+     "frames": 148
+    }
+   ],
+   "frames": 205
+  },
+  {
+   "kind": "vs",
+   "label": "정리",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "반반은",
+      "가장 나쁜 끝도 · 가장 좋은 끝도 아님",
+      "",
+      48,
+      "accent"
+     ],
+     [
+      "지난 371번 값",
+      "앞으로 같다는 뜻 아님",
+      "",
+      128,
+      "ink"
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "n": 10,
+     "text": "반반은 가장 나쁜 쪽 끝에 서지 않는 대신, 가장 좋은 쪽 끝에도 서지 않습니다.",
+     "audio": "audio/sn1s/302c36de749bf0eb.wav",
+     "frames": 160
+    }
+   ],
+   "frames": 196
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/sn1/cut/half_8431825_0_r112.mp4",
+   "from": 0,
+   "frames": 112,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_6326847_4_r94.mp4",
+   "from": 112,
+   "frames": 94,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_34263260_0_r120.mp4",
+   "from": 206,
+   "frames": 120,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_8431825_3_r150.mp4",
+   "from": 326,
+   "frames": 150,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_6975456_5_r107.mp4",
+   "from": 476,
+   "frames": 107,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_5197762_0_r94.mp4",
+   "from": 583,
+   "frames": 94,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_6326847_8_r117.mp4",
+   "from": 677,
+   "frames": 117,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_36657225_0_r57.mp4",
+   "from": 794,
+   "frames": 57,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_36657225_4_r148.mp4",
+   "from": 851,
+   "frames": 148,
+   "start": 0
+  },
+  {
+   "src": "bg/sn1/cut/half_15671645_12_r196.mp4",
+   "from": 999,
+   "frames": 196,
+   "start": 0
+  }
+ ],
+ "credits": "Aleks BM · Ammad Rasool · Just For Music And Film · K · T Leish · cottonbro studio · kaboompics (Pexels License)"
+}

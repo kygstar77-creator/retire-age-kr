@@ -353,9 +353,11 @@
 [scenes.27.data.sub.1] 2010년 2월 전 TQQQ는 계산값
 [scenes.27.data.chart] line
 [scenes.27.data.line.y.unit] %
-[scenes.27.data.line.series.0.name] 나스닥100 지수
+[scenes.27.data.line.series.0.name] 지수
+[scenes.27.data.line.series.0.end] 86%
 [scenes.27.data.line.series.0.tone] g1
 [scenes.27.data.line.series.1.name] TQQQ
+[scenes.27.data.line.series.1.end] 28%
 [scenes.27.data.line.series.1.tone] acc
 [scenes.27.data.line.annots.0.text] 닷컴 붕괴
 [scenes.27.data.line.annots.1.text] 금융위기

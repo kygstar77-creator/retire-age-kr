@@ -238,9 +238,10 @@ _pk3, _dd3 = 0, []
 for _d, _v in S3:
     _pk3 = max(_pk3, _v); _dd3.append((_d, _v / _pk3 * 100))
 chk('TQQQ 닷컴 바닥', 100 - min(v for _, v in _dd3), 99.97, 2)
-G['bands']['line']['series'] = [dict(name='나스닥100 지수', pts=DDP, tone='g1'), dict(name='TQQQ', pts=pts(_dd3, 6), tone='acc')]
+G['bands']['line']['series'] = [dict(name='지수', end=f'{_ddl[-1][1]:.0f}%', pts=DDP, tone='g1'), dict(name='TQQQ', end=f'{_dd3[-1][1]:.0f}%', pts=pts(_dd3, 6), tone='acc')]   # 선 이름표: 두 선이 무엇인지
 G['bands']['sub'] = ['그날까지 가장 높았던 종가의 몇 %였나, 1985년 10월부터.', '2010년 2월 전 TQQQ는 계산값']
 G['bands']['source'] = 'Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27. ' + CALC
+G['bands']['line']['annots'][0].update(dx=60, dy=-180)   # '닷컴 붕괴' 글자가 1990년대 TQQQ 선 위에 얹혀 → 2003~2008년 위 빈 곳으로
 G['tworow'] = dict(title=['2010년 2월 이후 사서 10년 보유했다면', 'TQQQ가 QQQ보다 못한 날은 없었다'],
                    sub='1985년부터는 나스닥100 지수, 2010년부터는 QQQ보다 못한 날', chart='barv',
                    barv=dict(cols=[col('1년 보유', 30.2, '30.2%', sub='1985년부터'), col('1년 보유', 24.1, '24.1%', sub='2010년부터'),

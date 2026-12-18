@@ -1,0 +1,29 @@
+{
+ "name": "sn1s_peak",
+ "ep": "SN-1",
+ "from_long": "D28H1ooOl6w",
+ "mp4": "work/video/out/sn1s_peak_c1_ds.mp4",
+ "publishAt": "2026-12-22T19:20:00+09:00",
+ "publish_plan": "12/22 19:20 쇼츠(지수 축) · 빈 칸 끼움 · SN-1 다섯째 클립(고점 질문, 본편 실제 댓글)",
+ "title": "나스닥100 고점에 샀다면, S&P500이 더 나았을까? #shorts",
+ "description": "전체 계산: https://youtu.be/D28H1ooOl6w · S&P500·나스닥100 10년 371번 전부\n\nS&P500과 나스닥100에 1986년부터 2016년까지 아무 달에나 넣고 10년 그대로 뒀다고 치고, 시작 달 371번을 전부 셌어요. 그중 나스닥100이 그때까지 가장 비쌌던 달에 시작한 경우는 78번이었고, 10년 뒤 S&P500이 더 남은 건 12번이었습니다. 따로, 고점에서 30% 넘게 빠진 뒤 시작한 154번 중에도 S&P500이 이긴 때가 3번 있었어요. 2001년 1월 시작이 그중 하나로, 이미 고점에서 40% 넘게 빠져 있었는데 10년 뒤 둘 다 원금 아래로, 1억이 나스닥100 0.88배·S&P500 0.94배였습니다. 지난 자료를 센 값이고, 어느 쪽을 고르라는 뜻은 아닙니다.\n\n셈법: 한 번에 넣고 10년 그대로 · 고점 = 나스닥100이 그달까지 가장 비쌌던 달 · 배당·환율·수수료·세금은 넣지 않은 가격지수 값입니다. 특정 상품을 사거나 팔라는 뜻이 아닙니다.\n\n자료: FRED NASDAQ100(1986-01~) · Yahoo ^GSPC · 월말 값 · 파이어맵 계산(SN-1)\n배경 영상: Aleks BM · Ammad Rasool · Just For Music And Film · K · Yaroslav Shuraev · cottonbro studio · kaboompics (Pexels License)\nAI 음성 내레이션",
+ "tags": "S&P500,나스닥100,나스닥100 고점,미국 지수 ETF,장기투자",
+ "layout": "c1clip",
+ "look": "live",
+ "title_review": {
+  "understand": "understand.md"
+ },
+ "cover": "work/research/cardshorts/sn1s_peak/cover_1218.png",
+ "synth_insert_echo": true,
+ "synth_update_echo": true,
+ "cover_set": true,
+ "id": "rQjtxLxMy18",
+ "uploaded_at": "2026-12-18 14:21:00",
+ "status": {
+  "privacyStatus": "private",
+  "publishAt": "2026-12-22T10:20:00Z",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "selfDeclaredMadeForKids": false
+ }
+}

@@ -36,8 +36,10 @@ import {MonthGrid} from './motion/MonthGrid';
 import {DongMap} from './motion/DongMap';
 import {Flow3} from './motion/Flow3';
 import {ChapterStrip, StripChapter} from './motion/ChapterStrip';
+import {GfxScene, gfxSpans} from './parts/gfx';
+import {CREDIT_H} from './parts/map';
 import {ChapterAsk, ChapterAskProps} from './motion/ChapterAsk';
-import {LBoard} from './parts/lev1kit';   // 12/18 v2.1: 판 글자를 props로(옛 종이 판 PNG 대신)
+import {LSonpum} from './parts/lev1kit';   // 12/18: 손품 화면 하나만(그래프 판은 gfx)
 
 type CLine = {text: string; audio: string | null; frames: number; cap?: string | null};
 type CScene = {kind: string; lines: CLine[]; frames: number; data: any};
@@ -308,7 +310,10 @@ const Mo: React.FC<{s: CScene}> = ({s}) => {
   );
 };
 
-const KIND: Record<string, React.FC<{s: CScene}>> = {big: Big, pair: Pair, rows: Rows, bars: Bars, grid: Grid, ask: Ask, list5: List5, eq: Eq, live: Live, brand: Brand, mo: Mo, table: KTable as unknown as React.FC<{s: CScene}>, lb: LBoard};
+// 12/18 채택안 그래프 부품(tokens.md, BD1.tsx와 같은 꼴): 흰 바탕·결론 제목·막대 0에서 — 글자는 lev1data.G. 자막은 출처 줄(y 1030)을 피해 CREDIT_H만큼 올림
+const CapLift: React.FC<{s: CScene}> = ({s}) => <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateY(-${CREDIT_H}px)`}}><TallyCaption lines={tl(s.lines)} /></div>;
+const GfxK: React.FC<{s: CScene}> = ({s}) => <AbsoluteFill><GfxScene {...s.data} /><CapLift s={s} /></AbsoluteFill>;
+const KIND: Record<string, React.FC<{s: CScene}>> = {gfx: GfxK, lsp: LSonpum, big: Big, pair: Pair, rows: Rows, bars: Bars, grid: Grid, ask: Ask, list5: List5, eq: Eq, live: Live, brand: Brand, mo: Mo, table: KTable as unknown as React.FC<{s: CScene}>};
 
 // 글꼴(PD)을 다 받은 뒤 그린다 — 10/17 미리보기에서 숫자가 대체 글꼴로 찍힌 프레임이 섞였다(@font-face만으로는 렌더가 기다리지 않음)
 const useFont = () => {
@@ -342,11 +347,11 @@ const Push: React.FC<{n: number; to?: number; origin?: string; children: React.R
 };
 
 // 11/24 PD(benchmark-loop 11/24 ②2·SQ-1/motion.md): props에 strip이 있을 때만 오른쪽 위 상시 장 띠. 실사·어두운 판 구간(dark)은 흰 글자. KOSPI-1 공개본 json엔 strip이 없어 그대로.
-const StripLayer: React.FC<{st: NonNullable<LEV1Props['strip']>}> = ({st}) => {
+const StripLayer: React.FC<{st: NonNullable<LEV1Props['strip']>; mute?: [number, number][]}> = ({st, mute}) => {
   const f = useCurrentFrame();
   const dark = st.dark.some(([a, b]) => f >= a && f < b);
   if (st.hide && st.hide.some(([a, b]) => f >= a && f < b)) return null;   // 11/28 PD: ChapterAsk 구간엔 띠 없음(카드가 곧 장 이름, motion.md PD 할 일 3)
-  return <ChapterStrip chapters={st.chapters} starts={st.starts} total={st.total} topic={st.topic ?? null} side={st.side ?? 'right'} dark={dark} top={st.top} fs={st.fs} />;
+  return <ChapterStrip chapters={st.chapters} starts={st.starts} total={st.total} topic={st.topic ?? null} side={st.side ?? 'right'} dark={dark} top={st.top} fs={st.fs} mute={mute} />;
 };
 export const LEV1: React.FC<LEV1Props> = (p) => {
   useFont();
@@ -357,7 +362,7 @@ export const LEV1: React.FC<LEV1Props> = (p) => {
       {p.scenes.map((s, i) => {
         const st = starts(s.lines); const K = KIND[s.kind];
         const el = <Sequence key={i} from={from} durationInFrames={s.frames}>
-          {s.kind === 'pic' ? <Pic s={s} badge={p.badge} /> : s.kind === 'broll' ? <TallyBroll src={s.data.src} license={s.data.license} from={s.data.from} say={s.data.say} side={s.data.side} x={s.data.x} chapter={s.data.chapter} dim={s.data.dim} flip={s.data.flip} blur={s.data.blur} soft={s.data.soft} sayScale={s.data.sayScale} hi={s.data.hi} tag={s.data.tag} lines={tl(s.lines)} /> : K ? (s.kind !== 'live' && !(s.kind === 'ask' && s.data.cells) && s.frames > 150 ? <Push n={s.frames} to={s.kind === 'ask' ? 1.05 : 1.03} origin={s.kind === 'ask' ? '50% 30%' : undefined}><K s={s} /></Push> : <K s={s} />) : null}
+          {s.kind === 'pic' ? <Pic s={s} badge={p.badge} /> : s.kind === 'broll' ? <TallyBroll src={s.data.src} license={s.data.license} from={s.data.from} say={s.data.say} side={s.data.side} x={s.data.x} chapter={s.data.chapter} dim={s.data.dim} flip={s.data.flip} blur={s.data.blur} soft={s.data.soft} sayScale={s.data.sayScale} hi={s.data.hi} tag={s.data.tag} lines={tl(s.lines)} /> : K ? (s.kind !== 'live' && s.kind !== 'gfx' && s.kind !== 'lsp' && !(s.kind === 'ask' && s.data.cells) && s.frames > 150 ? <Push n={s.frames} to={s.kind === 'ask' ? 1.05 : 1.03} origin={s.kind === 'ask' ? '50% 30%' : undefined}><K s={s} /></Push> : <K s={s} />) : null}
           {s.lines.map((l, j) => l.audio ? <Sequence key={j} from={st[j]} durationInFrames={l.frames}><Audio src={staticFile(l.audio)} /></Sequence> : null)}
           <SfxTrack list={sfxPlan(p.scenes, i)} />
         </Sequence>;
@@ -366,7 +371,7 @@ export const LEV1: React.FC<LEV1Props> = (p) => {
       })}
       <DuckedMusic lines={voiceLines(p)} />
       <FloorBox p={p} />
-      {p.strip ? <StripLayer st={p.strip} /> : null}
+      {p.strip ? <StripLayer st={p.strip} mute={gfxSpans(p.scenes)} /> : null}
     </AbsoluteFill>
   );
 };

@@ -1,7 +1,7 @@
-# LEV-1 판 재료(12/18 v2.1) — 옛 종이 판 22장(research/visual/LEV-1-shots/lev1boards.py PNG)을 대신한다.
+# LEV-1 판 재료(12/18 v3 디자인 채택) — 옛 종이 판 22장(research/visual/LEV-1-shots/lev1boards.py PNG)을 대신한다.
 # 판 글자는 전부 props 문자열로 두고(lfrender text가 본다) 그림은 video/src/parts/lev1kit.tsx(LBoard)가 그린다.
 # 숫자: loop/slot1216 Yahoo 일봉(yh_*_1208.json)·calib 방식 연 비용(3배 2.42%·2배 1.22%)으로 다시 내고, 대본·research.md 값과 다르면 멈춘다.
-# 생김새: sample_1218 견본(바탕 #f6f7f9·흰 카드·주황은 핵심 숫자 하나·오름 빨강/내림 파랑·그림자 없음). 로고·앱 화면 복사·목표가·권유 없음.
+# 생김새: design_1218/tokens.md(사장님 12/18 "추천안으로 가자") — 흰 바탕·주황 띠·결론 제목·출처 왼쪽 아래, 카드·알약·꼬리표 없음. 손품 화면만 옛 꼴 유지(코디 12/18). 로고·앱 화면 복사·목표가·권유 없음.
 # lev1props.py가 import해서 쓴다(따로 돌리면 판 이름과 글자만 찍는다).
 import json, os, sys, datetime as dt
 EP = os.path.dirname(os.path.abspath(__file__))
@@ -97,125 +97,161 @@ for yrs in (1, 3, 5, 10):
     SON_RET[f'{yrs}년'] = [f'{ret(s, yrs) * 100:+,.1f}%'.replace('-', '−') for s in (QQ, QL, TQ)]
 assert SON_RET['10년'] == ['+486.4%', '+1,251.0%', '+1,835.3%'], SON_RET
 
-SRC_Y = '자료: Yahoo Finance 일봉(수정 종가) · 환율·세금 뺀 달러 기준'
-CALC = '2010년 2월 전 QLD·TQQQ는 지수 하루 등락 2배·3배에서 1년 비용 1.22%·2.42%를 뺀 계산값'
-NDXS = pts(S1, 6)
+# 12/18 디자인 채택(design_1218/tokens.md): 판은 흰 바탕 한 장, 제목 = 결론 한 문장, 부제 = 무엇을·단위·기간, 출처는 왼쪽 아래(부품이 '출처: '를 붙임).
+# 화면 글자에 '·' 잇기 없음(쉼표·마침표), 알약 칩 없음(notes = 점·지시선 없는 짧은 덧말, 박자 at). 그래프는 parts/gfx 부품(Line·BarV)과 lev1kit의 로그선·아래 막대.
+SRC_Y = 'Yahoo Finance 일봉(수정 종가). 환율, 세금 뺀 달러 기준'
+CALC = '2010년 2월 전 QLD, TQQQ는 지수 하루 등락 2배, 3배에서 1년 비용 1.22%, 2.42%를 뺀 계산값'
+NDXP = pts(N, 6)   # 나스닥100 지수 종가 그대로(로그 눈금)
 
+# 최대 낙폭(소수 둘째 자리) — pre_calc_out 7~9행 −82.9%·−98.6%·−100.0%를 같은 식으로 다시 냄. TQQQ는 0이 아니라 −99.97%(코디 12/18: −100.0%는 전액으로 읽힘)
+def mdd_of(series):
+    pk, w = 0, 0
+    for _, v in series:
+        pk = max(pk, v); w = min(w, v / pk - 1)
+    return w * 100
+MDD = [mdd_of(s) for s in (S1, S2, S3)]
+assert [f'{x:.2f}' for x in MDD] == ['-82.90', '-98.61', '-99.97'], MDD
+# 2010-02-11 뒤 실제 가격으로 10년 들고 TQQQ < QQQ인 날(real_hold.py와 같은 식) — 0이어야 '없었다'
+import bisect
+_T, _Q = {d.isoformat(): v for d, v in TQ}, {d.isoformat(): v for d, v in QQ}
+_days = sorted(k for k in _T if k >= '2010-02-11' and k in _Q)
+_n = _w = 0
+for _s in _days:
+    _e = f'{int(_s[:4]) + 10}{_s[4:]}'
+    if _e > _days[-1]: break
+    _t = _days[bisect.bisect_left(_days, _e)]; _n += 1; _w += _T[_t] / _T[_s] < _Q[_t] / _Q[_s]
+assert (_n, _w) == (1711, 0), (_n, _w)
+assert f'{N[0][1]:.2f}' == '112.14' and f'{N[-1][1]:,.2f}' == '26,726.39', (N[0], N[-1])
+
+# ── 12/18 gfx 부품으로(gfxgate: 옛 칸 lb 금지) — 장면 하나 = GfxSceneProps(work/video/src/parts/gfx/README.md).
+# 제목 = 결론 한 문장, 부제 = 무엇을·단위·기간, 출처 = 왼쪽 아래('출처: '는 부품이 붙임). 주황은 화면에 하나. 막대는 0에서(음수 막대 없음 → 낙폭은 list).
+# annots[].at = 그 장면 몇 번째 말 줄(+late 프레임) — lev1props.gx()가 프레임으로 바꾼다. 손품 화면만 lev1kit LSonpum(B['sonpum']).
 B = {}
-B['names'] = dict(part='rows', title='나스닥100을 따라가는 ETF 셋', big=True, rows=[
-    dict(k='QQQ', v='나스닥100 지수 그대로', at=0),
-    dict(k='QLD', v='하루 등락 2배', at=1),
-    dict(k='TQQQ', v='하루 등락 3배', at=1, on=True)], source='')
-B['card238'] = dict(part='card', title='TQQQ 상장일에 샀다면', big='238.1', unit='배', label=['TQQQ 상장일(2010년 2월 11일)에 산 돈,', '2026년 11월 27일 종가'],
-                    viz=dict(type='vbars', bars=[dict(name='QQQ', txt='17.2배', v=17.2), dict(name='QLD', txt='87.4배', v=87.4), dict(name='TQQQ', txt='238.1배', v=238.1, on=True)]),
-                    source=SRC_Y + ' · 2010-02-11 → 2026-11-27')
-B['line1985'] = dict(part='line', title='나스닥100 지수 1985년 10월 → 2026년 11월', log=True, xr=[1985.75, 2027.0],
-                     series=[dict(name='나스닥100 지수', pts=NDXS, color='ink', w=5)],
-                     fade=dict(x1=yf(T0), txt='2010년 2월 전 QLD·TQQQ는 계산값'),
-                     xticks=[1990, 2000, 2010, 2020], note=f'거래일 {NDAYS:,}일 · 거래일마다 그날 샀다고 보고 비교', source='자료: Yahoo Finance ^NDX 일봉 · 1985-10-01 → 2026-11-27')
-B['eq1'] = dict(part='eq', title='지수가 하루 +10%, 다음 날 −10%라면', steps=['처음', '하루 +10%', '다음 날 −10%'], rows=[
-    dict(name='나스닥100 지수', vals=['100', '110', '99'], ans='−1%', at=1),
-    dict(name='TQQQ', vals=['100', '130', '91'], ans='−9%', at=2, on=True)],
-                chips=[dict(txt='잃은 폭이 아홉 배', at=3), dict(txt='‘음의 복리’', at=4)], source='산수 예 · 비용 뺌')
-B['eq3'] = dict(part='eq', title='사흘 내리 +10%라면', steps=['처음', '첫날 +10%', '둘째 날 +10%', '셋째 날 +10%'], rows=[
-    dict(name='나스닥100 지수', vals=['100', '110', '121', '133.1'], ans='+33.1%', at=0, late=40),
-    dict(name='TQQQ', vals=['100', '130', '169', '219.7'], ans='+119.7%', at=0, late=70, on=True)],
-                chips=[dict(txt='꾸준히 오를 때는 세 배보다 더, 오르내릴 때는 덜', at=1)], source='산수 예 · 비용 뺌')
-B['cost'] = dict(part='vbars', title='2010년 2월부터 지금까지', bars=[
-    dict(name='지수 하루 등락 × 3 그대로(비용 0)', txt='357배', v=357.0, at=0),
-    dict(name='실제 TQQQ', txt='238.1배', v=238.1, at=0, on=True)],
-                 chips=[dict(txt='1년 비용 TQQQ 2.42%', at=1), dict(txt='QLD 1.22%', at=2), dict(txt='2010년 전 계산값에도 같은 비용', at=3),
-                        dict(txt='금리가 높던 때는 실제 비용이 더 컸을 수 있음', at=4)],
-                 source='자료: Yahoo Finance 일봉 · 비용 = 357배가 238.1배로 줄어드는 1년 비용(계산값) · 2010-02-11 → 2026-11-27')
-B['since2010'] = dict(part='hbars', title='TQQQ 상장일에 사서 지금까지', rows=[
-    dict(name='나스닥100 지수(배당 뺌)', txt='15.1배', v=15.1, at=0),
-    dict(name='QQQ(배당 넣음)', txt='17.2배', v=17.2, at=1),
-    dict(name='QLD', txt='87.4배', v=87.4, at=1),
-    dict(name='TQQQ', txt='238.1배', v=238.1, at=2, on=True)],
-                      chips=[dict(txt='TQQQ = QQQ의 13.8배', at=2)], source=SRC_Y + ' · 2010-02-11 → 2026-11-27')
-B['sonpum'] = dict(part='sonpum', name='TQQQ', tags=['해외 ETF', '레버리지'], desc='나스닥100 지수의 하루 등락을 3배로 따라가는 ETF · 2010-02-11 상장',
-                   price='48.85', priceSub='달러 · 2026-11-27 종가', tabs=['1년', '3년', '5년', '10년', '상장 이후'], tab=4,
+G = {}
+def col(name, v, label, hl=False, sub=None):
+    return {k: x for k, x in dict(name=name, sub=sub, v=v, label=label, hl=hl or None).items() if x is not None}
+def row(name, value, hl=False, sub=None):
+    return {k: x for k, x in dict(name=name, value=value, sub=sub, hl=hl or None).items() if x is not None}
+def yt(*ys): return [dict(t=float(y), label=str(y)) for y in ys]
+NDXM = [[t, round(v / 10000, 5)] for t, v in NDXP]   # 지수 종가를 만 단위로(세로축 0, 1, 2, 3만)
+_pk, _ddl = 0, []
+for _d, _v in N:
+    _pk = max(_pk, _v); _ddl.append((_d, _v / _pk * 100))
+DD_LOW = [round(dict(_ddl)[dt.date(2002, 10, 7)], 3), round(dict(_ddl)[dt.date(2009, 3, 9)], 3)]
+assert f'{100 - DD_LOW[0]:.2f}' == '82.90', DD_LOW   # 닷컴 바닥 = 최대 낙폭
+DDP = pts(_ddl, 6)
+G['names'] = dict(title='나스닥100을 따라가는 ETF 셋', chart='list', list=dict(rows=[
+    row('QQQ', '나스닥100 지수 그대로'), row('QLD', '하루 등락 2배'), row('TQQQ', '하루 등락 3배', hl=True)], nameW=460),
+    source='각 ETF 운용사 상품 설명')
+G['card238'] = dict(title='TQQQ 상장일에 산 돈은 238.1배가 됐다', sub='2010년 2월 11일에 넣은 1이 2026년 11월 27일 종가로 몇 배가 됐나', chart='barv',
+                    barv=dict(cols=[col('QQQ', 17.2, '17.2배'), col('QLD', 87.4, '87.4배'), col('TQQQ', 238.1, '238.1배', True)], max=250, step=50, unit='배'),
+                    source=SRC_Y)
+G['line1985'] = dict(title='나스닥100 지수는 1985년 112에서 2026년 26,726까지 올랐다',
+                     sub=f'1985년 10월 1일부터 2026년 11월 27일까지 종가, 거래일 {NDAYS:,}일. 거래일마다 그날 샀다고 보고 비교', chart='line',
+                     line=dict(x=dict(min=1985.75, max=2027.0, ticks=yt(1990, 2000, 2010, 2020)), y=dict(max=4, step=1, unit='만'),
+                               series=[dict(name='나스닥100 지수', end='26,726', pts=NDXM, tone='g1')],
+                               shade={'from': 1985.75, 'to': yf(T0), 'label': '2010년 2월 전 TQQQ는 계산값, 실제 가격 아님'},
+                               annots=[dict(t=NDXM[0][0], v=NDXM[0][1], text='1985년 10월 112', dx=40, dy=-120, at=0, late=30)]),
+                     source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
+G['eq1'] = dict(title='하루 +10%, 다음 날 −10%면 TQQQ는 9%를 잃는다', sub='100을 넣었을 때, 산수 예, 비용 뺌', chart='list',
+                list=dict(head=['처음', '하루 +10%', '다음 날 −10%', '결과'], nameW=460, rows=[
+                    row('나스닥100 지수', ['100', '110', '99', '−1%']), row('TQQQ', ['100', '130', '91', '−9%'], hl=True)],
+                    note='잃은 폭이 아홉 배, ‘음의 복리’'), source='자체 계산(산수 예)')
+G['eq3'] = dict(title='사흘 내리 10% 오르면 TQQQ는 119.7% 오른다', sub='100을 넣었을 때, 산수 예, 비용 뺌', chart='list',
+                list=dict(head=['처음', '첫날 +10%', '둘째 날 +10%', '셋째 날 +10%', '결과'], nameW=460, rows=[
+                    row('나스닥100 지수', ['100', '110', '121', '133.1', '+33.1%']), row('TQQQ', ['100', '130', '169', '219.7', '+119.7%'], hl=True)],
+                    note='꾸준히 오를 때는 세 배보다 더, 오르내릴 때는 덜'), source='자체 계산(산수 예)')
+G['cost'] = dict(title='비용이 없었다면 357배, 실제 TQQQ는 238.1배였다', sub='2010년 2월 11일부터 2026년 11월 27일까지 몇 배가 됐나. 1년 비용 TQQQ 2.42%, QLD 1.22%', chart='barv',
+                 barv=dict(cols=[col('지수 하루 등락 × 3', 357.0, '357배', sub='비용 0'), col('실제 TQQQ', 238.1, '238.1배', True)], max=400, step=100, unit='배',
+                           note='2010년 전 계산값에도 같은 비용. 금리가 높던 때는 실제 비용이 더 컸을 수 있음'),
+                 source='Yahoo Finance 일봉. 비용 = 357배가 238.1배로 줄어드는 1년 비용(계산값)')
+G['since2010'] = dict(title='2010년 상장일부터는 TQQQ가 QQQ의 13.8배 남았다', sub='2010년 2월 11일에 넣은 1이 2026년 11월 27일 종가로 몇 배가 됐나', chart='barv',
+                      barv=dict(cols=[col('나스닥100 지수', 15.1, '15.1배', sub='배당 뺌'), col('QQQ', 17.2, '17.2배', sub='배당 넣음'),
+                                      col('QLD', 87.4, '87.4배'), col('TQQQ', 238.1, '238.1배', True)], max=250, step=50, unit='배'), source=SRC_Y)
+B['sonpum'] = dict(part='sonpum', name='TQQQ', tags=['해외 ETF', '레버리지'], desc='나스닥100 지수의 하루 등락을 3배로 따라가는 ETF, 2010-02-11 상장',
+                   price='48.85', priceSub='달러, 2026-11-27 종가', tabs=['1년', '3년', '5년', '10년', '상장 이후'], tab=4,
                    chart=dict(pts=pts(tq, 4), end='238.1배', band=[yf(P21), yf(LOW21)], bandTxt='−81.7%', bandSub='2021-11 → 2022-12', xticks=[2010, 2014, 2018, 2022, 2026],
-                              unit='수정 종가 · 상장일 = 1배'),
+                              unit='수정 종가, 상장일 = 1배'),
                    under=dict(title='고점 대비', sub='그날까지 가장 높았던 가격에서 얼마나 내려와 있었나', pts=[[yf(d), round(x, 4)] for d, x in dd[::4]], low='−81.7%', lowAt=yf(LOW21)),
-                   table=dict(title='기간별 수익률', sub='2026-11-27 기준 · 수정 종가', cols=['QQQ', 'QLD', 'TQQQ'],
+                   table=dict(title='기간별 수익률', sub='2026-11-27 기준, 수정 종가', cols=['QQQ', 'QLD', 'TQQQ'],
                               rows=[dict(k=k, v=v) for k, v in SON_RET.items()] + [dict(k='상장일부터', v=['17.2배', '87.4배', '238.1배'], x=True)]),
                    facts=[dict(k='고점 → 바닥', v='2021-11-19 → 2022-12-28'), dict(k='빠진 폭', v='−81.7%', down=True), dict(k='그 고점에 산 돈 원금 회복', v='2024-12-04', at=2),
                           dict(k='1년에 빠진 비용(계산값)', v='2.42%')],
-                   source='가격: Yahoo Finance 수정 종가(분배금 다시 넣음·액면분할 반영) · 2026-11-27까지 · 계산·비교 자료이며 매수·매도 권유가 아닙니다')
-L00 = [dict(name='나스닥100 지수', pts=pts(c00['n'], 4), color='ink2', w=4, end='5.83배', at=1),
-       dict(name='QLD', pts=pts(c00['q'], 4), color='grey', w=4, end='3.5배', at=2),
-       dict(name='TQQQ', pts=pts(c00['t'], 4), color='accent', w=6, end='?', at=0)]
-B['peak2000'] = dict(part='line', title='2000년 3월 10일 고점에 샀다면', xr=[yf(P00), 2027.0], yr=[0, 6.5], base=dict(y=1, txt='원금'), series=L00,
-                     marks=[dict(x=yf(dt.date(2002, 10, 7)), y=0.175, txt='나스닥100 지수 2002년 10월 원금의 17.5%', at=0, side='right', ly=2.4),
-                            dict(x=yf(dt.date(2015, 7, 16)), y=1.0, txt='나스닥100 지수 2015년 7월 원금 회복', at=0, side='left', ly=3.6),
-                            dict(x=yf(dt.date(2020, 8, 24)), y=1.0, txt='QLD 2020년 8월 원금 회복', at=2, color='grey', side='left', ly=4.6),
-                            dict(x=yf(dt.date(2009, 3, 9)), y=0.0, txt='TQQQ 2009년 3월 원금 거의 0', at=3, color='accent', side='left', ly=2.0)],
-                     fade=dict(x1=yf(T0), txt='2010년 2월 전은 계산값'), xticks=[2000, 2010, 2020], markSolo=True, source='자료: Yahoo Finance ^NDX 일봉 · ' + CALC)
-B['card29'] = dict(part='card', title='2000년 3월 10일 고점에 샀다면', big='29%', pre='원금의', label=['2000년 3월 10일 고점에 TQQQ가 있었다면,', '2026년 11월 27일에 남은 돈'],
-                   viz=dict(type='lines', series=[dict(name='QLD', pts=pts(c00['q'], 8), color='grey', w=4, end='3.5배'),
-                                                  dict(name='나스닥100 지수', pts=pts(c00['n'], 8), color='ink2', w=4, end='5.83배'),
-                                                  dict(name='TQQQ', pts=pts(c00['t'], 8), color='accent', w=6, end='원금의 29%')],
-                            xr=[yf(P00), 2027.0], yr=[0, 6.5], base=dict(y=1, txt='원금'), fade=dict(x1=yf(T0), txt='2010년 2월 전은 계산값'), xticks=[2000, 2010, 2020]),
-                   source='자료: Yahoo Finance ^NDX 일봉 · ' + CALC + ' · 2000-03-10 → 2026-11-27')
-B['peak2021'] = dict(part='table', title='2021-11-19 고점에 샀다면 · 실제 가격', cols=['', '가장 낮을 때', '지금'], rows=[
-    dict(k='QQQ', v=['원금의 64.9%', '1.66배'], at=0),
-    dict(k='QLD', v=['원금의 36.3%', '1.57배'], at=3),
-    dict(k='TQQQ', v=['원금의 18.3%', '1.16배'], at=0, on=True)], source=SRC_Y + ' · 2021-11-19 → 2026-11-27')
-B['peak2007'] = dict(part='vbars', title='2007-10-31 고점에 샀다면', bars=[
-    dict(name='나스닥100 지수', txt='11.94배', v=11.94, at=1), dict(name='TQQQ', txt='49.98배', v=49.98, at=1, on=True)],
-                     chips=[dict(txt='금융위기 때 TQQQ 원금의 5.1%', at=0)], note='2010년 2월 전은 계산값', source='자료: Yahoo Finance ^NDX 일봉 · ' + CALC)
-B['three'] = dict(part='three', title='고점에 산 세 경우 · TQQQ', cols=[
-    dict(when='2000-03-10', big='원금의 29%', sub='26년 지나도 원금 회복 못 함'),
-    dict(when='2007-10-31', big='49.98배', sub='나스닥100 지수 11.94배'),
-    dict(when='2021-11-19', big='1.16배', sub='QQQ 1.66배')], source='2010년 2월 전은 계산값 · 2021-11-19는 실제 가격')
-B['note'] = dict(part='sentence', text='지나간 날짜 가운데 몇 %', sub='앞으로의 확률이 아닙니다')
-B['card736'] = dict(part='card', title='1985년 10월부터 거래일마다 샀다면', big='73.6%', label=['20년 들고 있었을 때 TQQQ가', '나스닥100 지수보다 적게 남은 날'],
-                    viz=dict(type='hbars', head='들고 있던 기간', rows=[dict(name=a, txt=b, v=v, on=(a == '20년')) for a, b, v in HOLD], max=100, tail='막대 끝 = 100%'),
-                    chips=[dict(txt='QLD는 10년 31.8% · 20년 32.5%', at=4)],
-                    source='1985-10-01 ~ 2026-11-27 매 거래일에 샀다고 보고 비교 · 2010년 2월 전 TQQQ는 계산값 · FRED로 다시 계산하면 20년 73.8%')
-B['bands'] = dict(part='line', title='20년이면 어느 날 샀든 들어가는 두 번', log=True, xr=[1985.75, 2027.0], series=[dict(name='나스닥100 지수', pts=NDXS, color='ink', w=5)],
-                  bands=[dict(x0=yf(P00), x1=yf(dt.date(2002, 10, 7)), txt='닷컴 붕괴', at=0), dict(x0=yf(P07), x1=yf(dt.date(2009, 3, 9)), txt='금융위기', at=0),
-                         dict(x0=yf(T0), x1=2027.0, txt='2010년 뒤: 이만큼 빠진 때 없음', at=2, soft=True)],
-                  xticks=[1990, 2000, 2010, 2020], source='자료: Yahoo Finance ^NDX 일봉 · 1985-10-01 → 2026-11-27')
-B['tworow'] = dict(part='groups', title='TQQQ가 나스닥100보다 적게 남은 날', legend=['1985년부터 산 날', '2010년부터 산 날(실제 가격)'], groups=[
-    dict(name='1년 들고', bars=[dict(txt='30.2%', v=30.2), dict(txt='24.1%', v=24.1, at=1)]),
-    dict(name='10년 들고', bars=[dict(txt='37.4%', v=37.4), dict(txt='0%', v=0, at=2, on=True)], big=True)],
-                   chips=[dict(txt='어느 해부터 본 숫자인가', at=5)], source='2010년부터 = 실제 TQQQ·QQQ 가격 · 1985년부터의 2010년 전 TQQQ는 계산값')
-B['mdd'] = dict(part='vbars', title='1985년부터 가장 크게 빠진 폭', neg=True, bars=[
-    dict(name='나스닥100 지수', txt='−82.9%', v=82.9, at=0), dict(name='QLD', txt='−98.6%', v=98.6, at=2), dict(name='TQQQ', txt='−100.0%', v=100.0, at=2, on=True)],
-                chips=[dict(txt='1억 원 → 1,710만 원', at=1)], note='2010년 2월 전은 계산값', source='자료: Yahoo Finance ^NDX 일봉 · ' + CALC)
-B['under'] = dict(part='vbars', title='20년 들고 원금보다 적게 끝난 날', bars=[
-    dict(name='TQQQ', txt='23.9%', v=23.9, at=1, on=True), dict(name='나스닥100 지수', txt='0%', v=0, at=2)],
-                  note='FRED 나스닥100 자료로 다시 계산하면 TQQQ 29.4%', source='1985-10-01부터 거래일마다 산 날 · 2010년 2월 전 TQQQ는 계산값')
-B['dots'] = dict(part='dots', title='QLD가 TQQQ보다 더 남은 날', grids=[dict(lab='10년 들고', txt='52.2%', v=52.2, at=0), dict(lab='20년 들고', txt='78.9%', v=78.9, at=1, on=True)],
-                 note='점 하나 = 산 날 1%', source='1985-10-01부터 거래일마다 산 날 · 2010년 2월 전은 계산값')
-B['qlvtq'] = dict(part='rows', title='QLD와 TQQQ, 언제부터 들었나', rows=[
-    dict(k='2000-03-10 고점', v='QLD도 가장 낮을 때 원금의 1.4%', at=0),
-    dict(k='2010-02-11 상장일부터', v='TQQQ가 QLD보다 2.72배 많이 남음', at=2),
-    dict(k='2021-11-19 고점', v='QLD 1.57배 · TQQQ 1.16배', at=3, on=True)], source='2000년은 계산값 · 2010년 뒤는 실제 가격')
-B['rule'] = dict(part='rows', title='해외 레버리지 ETF를 사기 전에', rows=[
-    dict(k='사전교육', v='금융투자협회 1시간 · 2025년 12월 시행', at=0),
-    dict(k='기본예탁금', v='처음 사는 사람 1천만 원 · 2026년 5월 22일 시행', at=1),
-    dict(k='이미 거래하던 사람', v='빼고 새로 시작하는 사람부터', at=3),
-    dict(k='1천만 원에 들어가는 돈', v='원화·외화 예수금 · 주식은 일정 비율만', at=4),
-    dict(k='외화', v='그날 매매기준율로 환산', at=5)],
-                 source='금융위원회 보도자료 2026-01-30 · 금융투자협회 규정 2026년 4월 개정(2026-05-22 시행) · 자세한 적용은 쓰는 증권사 안내')
-B['rule2'] = dict(part='rows', title='종목 하나를 2배·3배로 따라가는 ETF', rows=[
-    dict(k='기본예탁금', v='현금 3천만 원 · 주식·ETF 인정 안 됨', at=0),
-    dict(k='시행', v='2026년 7월 31일 · 이미 가진 사람도 더 살 때 같은 기준', at=1),
-    dict(k='사전교육', v='1시간 더 · 2026년 5월 22일부터', at=3),
-    dict(k='해외에서 거래해 본 적 있으면', v='이 교육은 면제', at=4),
-    dict(k='TQQQ·QLD', v='지수 상품이라 1천만 원 기준', at=5, on=True)],
-                  source='금융위원회 보도자료 2026-07-24 · 금융투자협회 규정 2026년 4월 개정')
-B['who'] = dict(part='twocol', title='오늘 숫자가 말하는 것', cols=[
-    dict(h='한 번에 넣은 목돈', b='산 날이 고점 근처였는지가 결과를 크게 갈랐다', at=1),
-    dict(h='매달 나눠 넣는 돈', b='오늘 숫자에 없음', at=2, off=True)], source='한 번에 사서 그대로 둔 경우 · 환율·세금 뺀 달러 기준')
-B['check'] = dict(part='sentence', text='레버리지 ETF 수익 숫자를 볼 때', sub='언제부터 본 숫자인지 먼저')
-B['summary'] = dict(part='rows', title='오늘 숫자 세 줄', rows=[
-    dict(k='1985년부터 산 날', v='20년 들고 TQQQ가 나스닥100보다 적게 남은 날 73.6%', at=0),
-    dict(k='고점에 산 날', v='2000년 3월: 원금의 29% · 2007년 10월: 49.98배', at=0),
-    dict(k='2010년 2월 뒤 산 날', v='10년 들고 적게 남은 날 0%', at=0, on=True)], source='Yahoo Finance 과거 시세 · 지난 가격으로 계산한 결과이며 앞으로의 수익이 아닙니다')
+                   source='가격: Yahoo Finance 수정 종가(분배금 다시 넣음, 액면분할 반영), 2026-11-27까지. 계산과 비교 자료이며 매수, 매도 권유가 아닙니다')
+# 판 9+10 한 장(코디 12/18, 견본 cmp_b_lev1): 표시 넷을 한 화면에 — 글이 서로 안 겹치게 왼쪽 위 빈 곳에 층층이
+G['peak2000'] = dict(title='2000년 고점에 산 TQQQ, 원금의 29%가 남았다', sub='2000년 3월 10일에 넣은 1이 2026년 11월 27일까지 몇 배가 됐나, 일별', chart='line',
+                     line=dict(x=dict(min=yf(P00), max=2027.0, ticks=yt(2000, 2005, 2010, 2015, 2020, 2025)), y=dict(max=7, step=1, unit='배', ref=dict(v=1, label='원금 1')),
+                               series=[dict(name='나스닥100 지수', end='5.83배', pts=pts(c00['n'], 4), tone='g1'), dict(name='QLD', end='3.5배', pts=pts(c00['q'], 4), tone='g2'),
+                                       dict(name='TQQQ', end='0.29배', pts=pts(c00['t'], 4), tone='acc')],
+                               shade={'from': yf(P00), 'to': yf(T0), 'label': '2010년 2월 전은 계산값'},
+                               annots=[dict(t=yf(dt.date(2002, 10, 7)), v=0.175, text='나스닥100 지수 2002년 10월 원금의 17.5%', dx=40, dy=-318, at=0),
+                                       dict(t=yf(dt.date(2015, 7, 16)), v=1.0, text='나스닥100 지수 2015년 7월 원금 회복', dx=-300, dy=-323, at=0, late=60),
+                                       dict(t=yf(dt.date(2020, 8, 24)), v=1.0, text='QLD 2020년 8월 원금 회복', dx=-200, dy=-383, at=2),
+                                       dict(t=yf(dt.date(2009, 3, 9)), v=0.0, text='TQQQ 2009년 3월 원금이 거의 다 사라짐', dx=40, dy=-260, at=3)]),
+                     source='Yahoo Finance ^NDX 일봉. ' + CALC)
+G['peak2021'] = dict(title='2021년 고점에 샀다면 TQQQ가 QQQ보다 적게 남았다', sub='2021년 11월 19일에 넣은 1, 실제 가격', chart='list',
+                     list=dict(head=['가장 낮을 때', '지금'], nameW=460, rows=[
+                         row('QQQ', ['원금의 64.9%', '1.66배']), row('QLD', ['원금의 36.3%', '1.57배']), row('TQQQ', ['원금의 18.3%', '1.16배'], hl=True)]),
+                     source=SRC_Y + ', 2021-11-19 → 2026-11-27')
+G['peak2007'] = dict(title='2007년 고점에 산 TQQQ는 49.98배가 됐다', sub='2007년 10월 31일에 넣은 1이 2026년 11월 27일까지 몇 배가 됐나', chart='barv',
+                     barv=dict(cols=[col('나스닥100 지수', 11.94, '11.94배'), col('TQQQ', 49.98, '49.98배', True)], max=50, step=10, unit='배',
+                               note='금융위기 때 TQQQ 원금의 5.1%'), source='Yahoo Finance ^NDX 일봉. ' + CALC)
+# 판 13: 0.29와 49.98은 막대로 못 견줌 → 작은 표 3줄(코디 12/18). 2000·2007은 QQQ 실제 값이 아니라 지수 계산값이라 칸마다 이름을 붙인다
+G['three'] = dict(title='고점에 산 세 번, TQQQ 결과는 모두 달랐다', sub='고점에 넣은 1이 2026년 11월 27일까지 몇 배가 됐나', chart='list',
+                  list=dict(head=['산 뒤 TQQQ', '같은 때 나스닥100'], nameW=460, rows=[
+                      row('2000-03-10 고점', ['0.29배', '지수 5.83배']), row('2007-10-31 고점', ['49.98배', '지수 11.94배']), row('2021-11-19 고점', ['1.16배', 'QQQ 1.66배'])]),
+                  source='Yahoo Finance 일봉. 2010년 2월 전 TQQQ는 계산값, 2021-11-19는 실제 가격')
+G['note'] = dict(title='지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아니다', sub='1985년 10월부터 거래일마다 샀다고 보고, 지나간 날짜 가운데 몇 %인지', chart='none',
+                 source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
+G['card736'] = dict(title='20년을 들면 TQQQ가 지수보다 적게 남은 날이 73.6%였다',
+                    sub='1985년 10월부터 거래일마다 샀다고 보고, 들고 있던 기간별로 TQQQ가 나스닥100 지수보다 적게 남은 날', chart='barv',
+                    barv=dict(cols=[col(a, v, b, a == '20년') for a, b, v in HOLD], max=100, step=25, unit='%', note='QLD는 10년 31.8%, 20년 32.5%'),
+                    source='1985-10-01 ~ 2026-11-27 매 거래일. 2010년 2월 전 TQQQ는 계산값. FRED로 다시 계산하면 20년 73.8%')
+# 옛 로그선 띠 판 → 고점 대비 남은 몫(0~100%): gfx Line은 0부터 보통 눈금이라 지수 그대로면 두 번 무너진 게 안 보인다
+G['bands'] = dict(title='20년을 들면 닷컴 붕괴나 금융위기를 지나간다', sub='나스닥100 지수 종가가 그날까지 가장 높았던 종가의 몇 %였나, 1985년 10월부터 2026년 11월까지', chart='line',
+                  line=dict(x=dict(min=1985.75, max=2027.0, ticks=yt(1990, 2000, 2010, 2020)), y=dict(max=100, step=25, unit='%'),
+                            series=[dict(name='나스닥100 지수', pts=DDP, tone='g1')],
+                            shade={'from': yf(T0), 'to': 2027.0},   # 이름표는 선과 겹쳐서(위 100% 근처) 아래 빈 곳 주석으로
+                            annots=[dict(t=yf(dt.date(2002, 10, 7)), v=DD_LOW[0], text='닷컴 붕괴', dx=-160, dy=-60, at=0, late=30),
+                                    dict(t=yf(dt.date(2009, 3, 9)), v=DD_LOW[1], text='금융위기', dx=60, dy=-60, at=0, late=50),
+                                    dict(t=yf(T0) + 0.6, v=10, text='2010년 뒤, 새로 이만큼 빠진 때 없음', dx=0, dy=-10, dot=False, at=2)]),
+                  source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
+G['tworow'] = dict(title='2010년 이후에 샀다면, 10년 들고 지수보다 적게 남은 날은 없었다', sub='거래일마다 샀다고 보고, TQQQ가 나스닥100보다 적게 남은 날', chart='barv',
+                   barv=dict(cols=[col('1년 들고', 30.2, '30.2%', sub='1985년부터'), col('1년 들고', 24.1, '24.1%', sub='2010년부터'),
+                                   col('10년 들고', 37.4, '37.4%', sub='1985년부터'), col('10년 들고', 0, '0%', True, sub='2010년부터')], max=40, step=10, unit='%',
+                             note='어느 해부터 본 숫자인가'),
+                   source='2010년부터 = 실제 TQQQ, QQQ 가격. 1985년부터의 2010년 전 TQQQ는 계산값')
+G['mdd'] = dict(title='가장 크게 빠질 때 TQQQ는 −99.97%, 지수는 −82.90%였다', sub='1985년 10월부터, 고점에서 바닥까지 빠진 폭', chart='list',
+                list=dict(nameW=460, rows=[row('나스닥100 지수', '−82.90%', sub='1억 원 → 1,710만 원'), row('QLD', '−98.61%'), row('TQQQ', '−99.97%', hl=True)]),
+                source='Yahoo Finance ^NDX 일봉. ' + CALC)
+G['under'] = dict(title='TQQQ는 20년을 들어도 23.9%의 날에 원금보다 적게 끝났다', sub='1985년 10월부터 거래일마다 사서 20년 들었을 때, 원금보다 적게 끝난 날', chart='barv',
+                  barv=dict(cols=[col('TQQQ', 23.9, '23.9%', True), col('나스닥100 지수', 0, '0%')], max=30, step=10, unit='%',
+                            note='FRED 나스닥100 자료로 다시 계산하면 TQQQ 29.4%'), source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전 TQQQ는 계산값')
+G['dots'] = dict(title='20년을 들면 QLD가 TQQQ보다 더 남은 날이 78.9%였다', sub='1985년 10월부터 거래일마다 산 날 가운데 QLD가 TQQQ보다 더 남은 날', chart='barv',
+                 barv=dict(cols=[col('10년 들고', 52.2, '52.2%'), col('20년 들고', 78.9, '78.9%', True)], max=100, step=25, unit='%'),
+                 source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전은 계산값')
+G['qlvtq'] = dict(title='QLD와 TQQQ, 언제부터 들었나에 따라 갈렸다', chart='list', list=dict(nameW=560, rows=[
+    row('2000-03-10 고점', 'QLD도 가장 낮을 때 원금의 1.4%'), row('2010-02-11 상장일부터', 'TQQQ가 QLD보다 2.72배 많이 남음'),
+    row('2021-11-19 고점', 'QLD 1.57배, TQQQ 1.16배', hl=True)]), source='2000년은 계산값. 2010년 뒤는 실제 가격')
+G['rule'] = dict(title='해외 레버리지 ETF를 사기 전에 정해진 것', chart='list', list=dict(nameW=520, rows=[
+    row('사전교육', '금융투자협회 1시간, 2025년 12월 시행'), row('기본예탁금', '처음 사는 사람 1천만 원, 2026년 5월 22일 시행'),
+    row('이미 거래하던 사람', '빼고 새로 시작하는 사람부터'), row('1천만 원에 들어가는 돈', '원화, 외화 예수금. 주식은 일정 비율만'),
+    row('외화', '그날 매매기준율로 환산')]),
+                 source='금융위원회 보도자료 2026-01-30. 금융투자협회 규정 2026년 4월 개정(2026-05-22 시행). 자세한 적용은 쓰는 증권사 안내')
+G['rule2'] = dict(title='종목 하나를 2배, 3배로 따라가는 ETF는 현금 3천만 원', chart='list', list=dict(nameW=520, rows=[
+    row('기본예탁금', '현금 3천만 원. 주식, ETF 인정 안 됨'), row('시행', '2026년 7월 31일, 이미 가진 사람도 더 살 때'),
+    row('사전교육', '1시간 더, 2026년 5월 22일부터'), row('해외 거래 해 본 사람', '이 교육은 면제'),
+    row('TQQQ, QLD', '지수 상품이라 1천만 원 기준', hl=True)]),
+                  source='금융위원회 보도자료 2026-07-24. 금융투자협회 규정 2026년 4월 개정')
+G['who'] = dict(title='목돈을 한 번에 넣었다면, 산 날이 결과를 크게 갈랐다', sub='오늘 숫자는 한 번에 사서 그대로 둔 경우', chart='list', list=dict(nameW=460, rows=[
+    row('한 번에 넣은 목돈', '산 날이 고점 근처였는지가 갈랐다', hl=True), row('매달 나눠 넣는 돈', '오늘 숫자에 없음')]),
+                source='한 번에 사서 그대로 둔 경우. 환율, 세금 뺀 달러 기준')
+G['check'] = dict(title='레버리지 ETF 수익 숫자는, 언제부터 본 숫자인지 먼저', chart='none',
+                  source='TQQQ, QLD 지난 가격: Yahoo Finance 과거 시세(수정 종가)')
+G['summary'] = dict(title='산 날에 따라 결과가 크게 갈렸다', chart='list', list=dict(nameW=460, rows=[
+    row('1985년부터 산 날', '20년 들고 TQQQ가 적게 남은 날 73.6%'), row('고점에 산 날', '2000년 3월 원금의 29%, 2007년 10월 49.98배'),
+    row('2010년 2월 뒤 산 날', '10년 들고 지수보다 적게 남은 날은 없었다', hl=True)]),
+                    source='Yahoo Finance 과거 시세. 지난 가격으로 계산한 결과이며 앞으로의 수익이 아닙니다')
 
 SCREEN_VALUES = [f'거래일 {NDAYS:,}일(1985-10-01 → 2026-11-27, Yahoo ^NDX 일봉 줄 수)', 'TQQQ 2026-11-27 종가 48.85달러(Yahoo 종가)',
                  'TQQQ 2021-11-19 고점 → 바닥 2022-12-28, 그 고점 가격 회복 2024-12-04(수정 종가)',

@@ -27,7 +27,7 @@ HEADS = {}
 for h in re.findall(r'^## \[([\d-]+)\.\s*(.+?)\]$', SCRIPT, re.M): HEADS[h[0]] = h[1].strip()
 assert list(HEADS) == [str(k) for k in range(9)] and HEADS['8'] == '끝', HEADS
 sys.path.insert(0, EP)
-from lev1data import B as LB
+from lev1data import B as LB, G as LG
 SHOT = open(os.path.join(EP, 'shot_plan.md'), encoding='utf-8').read()
 
 MISSING = []
@@ -95,20 +95,22 @@ ASK = json.load(open(ASKF, encoding='utf-8'))['asks'] if os.path.exists(ASKF) el
 
 
 def ask(ch, idx):
-    a = dict(ASK[ch]) if ch in ASK else {'q': HEADS[ch]}   # 없으면 BD1.tsx 옛 장 카드(글자 = 대본 장 제목)
-    assert a['q'] == HEADS[ch], ('장 카드 글자 ≠ 대본 장 제목', ch, a['q'], HEADS[ch])
-    s = S('ask', idx, **a)
+    # 12/18 gfxgate: 옛 장 카드(kind ask)는 막힌다 → gfx ask(질문 = 대본 장 제목, 'N장' 꼬리표 없음)
+    s = S('gfx', idx, title=HEADS[ch], chart='ask')
     if not idx: s['lines'].append(silent(ASK_SILENT)); s['frames'] += ASK_SILENT
-    s['data']['n'] = f'{ch}장'; s['data']['head'] = HEADS[ch]; s['data']['end'] = s['frames']
     return s
 
 
 BOARDS = []
 
 
-def lb(name, idx):   # 12/18: 판 = parts/lev1kit.tsx LBoard, 글자·숫자 = lev1data.B[name]
+def lb(name, idx):   # 12/18: 판 = parts/gfx GfxScene(kind gfx), 글자·숫자 = lev1data.G[name] · 손품만 B
     assert name not in BOARDS, ('같은 판 두 번', name); BOARDS.append(name)
-    s = S('lb', idx, **LB[name])
+    if name == 'sonpum': return S('lsp', idx, **LB[name])   # 손품 화면 = lev1kit LSonpum(옛 꼴 유지, 코디 12/18)
+    s = S('gfx', idx, **json.loads(json.dumps(LG[name])))
+    st = [sum(l['frames'] for l in s['lines'][:k]) for k in range(len(s['lines']))] or [0]
+    for a in (s['data'].get('line') or {}).get('annots', []):   # 박자(몇 번째 줄 + late) → 장면 안 프레임(lev1kit useBeat과 같은 식)
+        k = min(max(0, a['at']), len(st) - 1); a['at'] = st[k] + (4 if k > 0 else 8) + a.pop('late', 0)
     return s
 
 
@@ -137,13 +139,13 @@ def broll(role, idx, say=None, frm=None, quiet=0):
 R = lambda a, b: list(range(a, b + 1))
 scenes = []
 # 0 여는 말 (0~7) — 첫 줄 질문 실사 → 이름 셋 → 238.1배 카드 → 1985년부터 흐름선
-scenes += [broll('laptop', [0], 'TQQQ·QLD, 오래 들면'), lb('names', [1, 2]), lb('card238', [3, 4, 5]), lb('line1985', [6, 7])]
+scenes += [broll('laptop', [0], 'TQQQ와 QLD, 오래 들면'), lb('names', [1, 2]), lb('card238', [3, 4, 5]), lb('line1985', [6, 7])]
 # 1 3배는 하루 단위로 움직인다 (8~20)
 scenes += [ask('1', []), lb('eq1', R(8, 12)), lb('eq3', [13, 14]), broll('boat', [15], '매일 빠지는 비용'), lb('cost', R(16, 20))]
 # 2 2010년부터 들고 있었다면 (21~29) — 손품 화면(TQQQ 정보 칸)
 scenes += [ask('2', []), lb('since2010', [21, 22, 23]), lb('sonpum', R(24, 29))]
 # 3 고점에 샀다면 (30~45) — 원금의 29% 카드
-scenes += [ask('3', []), broll('office', [30, 31], '닷컴 거품이 가장 컸던 때'), lb('peak2000', R(32, 36)), lb('card29', [37]),
+scenes += [ask('3', []), broll('office', [30, 31], '닷컴 거품이 가장 컸던 때'), lb('peak2000', R(32, 37)),   # 12/18 코디: 옛 판 9·10(card29) 한 장으로
            broll('wet_road', [38], '가장 최근 고점'), lb('peak2021', R(39, 42)), lb('peak2007', [43, 44]), lb('three', [45])]
 # 4 거래일마다 샀다면 (46~61) — 73.6% 카드
 scenes += [ask('4', []), broll('calendar', [46], '거래일마다 샀다면'), lb('note', [47]), lb('card736', R(48, 52)), lb('bands', [53, 54, 55]), lb('tworow', R(56, 61))]
@@ -173,12 +175,12 @@ for a, b in zip(scenes, scenes[1:]):
 short = [(s['data']['src'], s['data']['_need'], s['data']['_have']) for s in scenes if '_need' in s['data'] and s['data']['_need'] > s['data']['_have'] + 0.5]
 runs, cur = [], 0
 for s in scenes[:-1]:
-    if s['kind'] == 'lb': cur += s['frames']
+    if s['kind'] in ('gfx', 'lsp') and s['data'].get('chart') != 'ask': cur += s['frames']
     else: runs.append(cur); cur = 0
 runs.append(cur)
 tot = sum(s['frames'] for s in scenes) + TAIL
 live = sum(s['frames'] for s in scenes if s['kind'] == 'broll' or s['kind'] == 'pic')
-_bstat = sorted(((s['frames'] / FPS, BOARDS[k]) for k, s in enumerate(x for x in scenes if x['kind'] == 'lb')), reverse=True)[:3]
+_bstat = sorted(((s['frames'] / FPS, BOARDS[k]) for k, s in enumerate(x for x in scenes if x['kind'] in ('gfx', 'lsp') and x['data'].get('chart') != 'ask')), reverse=True)[:3]
 stat = (f'{tot / FPS:.1f}초({tot / FPS / 60:.2f}분){" (녹음 없는 줄 어림 포함)" if stale else ""} · 장면 {len(scenes)} · 판 {len(set(BOARDS))}장 · 실사 {live / tot * 100:.1f}%'
         f' · 판 묶음 최장 {max(runs) / FPS:.1f}초(12/3 사장님: 참고만) · 가장 긴 판 {[(round(a, 1), b.split("/")[-1]) for a, b in _bstat]} · 실사 모자람 {short}')
 if not CHECK: assert not short, stat
@@ -200,7 +202,7 @@ scenes[-1]['frames'] += TAIL
 for s in scenes:
     for l in s['lines']: l.pop('i')
 
-SKIP = {'audio', 'src', 'license', 'kind', 'from', 'side', 'pic', 'inset', 'zoom', 'cx', 'cy', 'baked', 'dark', 'badge', 'blur', 'soft', 'hi', 'sayScale', 'x', 'part', 'seed', 'p', 'mark', 'layout', 'bare', 'dim', 'end'}
+SKIP = {'ticks', 'chart', 'tone', 'audio', 'src', 'license', 'kind', 'from', 'side', 'pic', 'inset', 'zoom', 'cx', 'cy', 'baked', 'dark', 'badge', 'blur', 'soft', 'hi', 'sayScale', 'x', 'part', 'seed', 'p', 'mark', 'layout', 'bare', 'dim', 'end'}
 
 
 def strings(x):
@@ -225,14 +227,18 @@ assert not bad, bad
 CHS = [str(k) for k in range(1, 8)]
 _st, _a = [], 0
 for s in scenes:
-    if s['kind'] == 'ask': _st.append(_a)
+    if s['data'].get('chart') == 'ask': _st.append(_a)
     _a += s['frames']
 assert len(_st) == len(CHS), _st
-_st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['kind'] == 'lb' and s['data'].get('title') == LB['summary']['title'])])
-_hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x['kind'] == 'ask'])]
+_st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['kind'] == 'gfx' and s['data'].get('title') == LG['summary']['title'])])
+_hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x['data'].get('chart') == 'ask'])]
+_t = 0
+for s in scenes:   # 12/18 디자인 채택: 그래프 판 위에는 장 꼬리표를 두지 않는다(tokens.md 금지 목록)
+    if s['kind'] in ('gfx', 'lsp') and s['data'].get('chart') != 'ask': _hd.append([_t, _t + s['frames']])
+    _t += s['frames']
 _dk, _t = [], 0
 for s in scenes:
-    if s['kind'] not in ('mo', 'lb'): _dk.append([_t, _t + s['frames']])
+    if s['kind'] not in ('mo', 'gfx', 'lsp'): _dk.append([_t, _t + s['frames']])
     _t += s['frames']
 strip = {'chapters': [{'n': k + 1, 'name': HEADS[c]} for k, c in enumerate(CHS + ['8'])], 'starts': _st + [_st8], 'total': len(CHS) + 1, 'topic': None,
          'side': 'right', 'dark': _dk, 'hide': _hd, 'top': 3, 'fs': 20}

@@ -143,7 +143,7 @@
 [scenes.10.data.p.big.1.text] 14곳
 [scenes.10.data.p.big.2.pre] 선정되지 않은 단지
 [scenes.10.data.p.big.2.text] 120곳
-[scenes.10.data.title] 146개 단지 중 120개는 선정되지 않은 단지다
+[scenes.10.data.title] 146개 단지 중 선정되지 않은 단지가 120개다
 [scenes.10.data.source] 국토교통부 아파트 매매 실거래가(성남시 분당구) · 2022-12~2026-11 · 해제 거래 뺌 · 자체 계산
 [scenes.11.data.title] 선도지구 단지가 더 올랐는지
 [scenes.11.data.chart] ask
@@ -451,7 +451,7 @@
 [scenes.35.lines.0.text] 한솔마을 주공 4단지는 1994년 5월에 사용승인을 받았습니다.
 [scenes.35.lines.1.text] 1,947세대가 사는 단지이고요.
 [scenes.35.lines.2.text] 정자역과는 직선으로 900m 거리입니다.
-[scenes.35.lines.3.text] 4년 동안 거래된 416건이 모두 전용 43㎡보다 작은 집이었어요.
+[scenes.35.lines.3.text] 4년 동안 거래된 416건이 모두 전용 43㎡ 미만이었어요.
 [scenes.35.lines.4.text] 그래서 이 단지의 오른 폭은 작은 집 가격이 오른 폭이라고 보면 됩니다.
 [scenes.35.lines.5.text] 가장 최근인 11월 25일에는 전용 41.85㎡가 11억 2천만 원에 팔렸고요.
 [scenes.35.lines.6.text] 5단지도 1994년에 지은 단지예요.
@@ -533,16 +533,14 @@
 [scenes.39.data.barh.rows.2.label] +33.5%
 [scenes.39.data.barh.unit] %
 [scenes.40.lines.0.text] 작은 집과 큰 집이 같이 있는 여덟 단지에서 모두 작은 집이 더 올랐거든요.
-[scenes.40.data.title] 8곳 모두 작은 집이 더 올랐다
-[scenes.40.data.sub.0] 같은 단지 안 전용 60㎡ 이하와 85㎡ 넘는 집
-[scenes.40.data.sub.1] 8곳 중간값, 2023-12~2024-11 → 2025-12~2026-11
+[scenes.40.data.title.0] 작은 집과 큰 집이 같이 있는 8곳,
+[scenes.40.data.title.1] 모두 작은 집이 더 올랐다
+[scenes.40.data.sub] 8곳 중간값, 2023-12~2024-11 → 2025-12~2026-11
 [scenes.40.data.source] 국토교통부 아파트 매매 실거래, 성남시 분당구, 해제 거래 뺌, 단지별 ㎡당 중간값
 [scenes.40.data.chart] barh
-[scenes.40.data.barh.rows.0.name] 작은 집
-[scenes.40.data.barh.rows.0.sub] 전용 60㎡ 이하
+[scenes.40.data.barh.rows.0.name] 전용 60㎡ 이하
 [scenes.40.data.barh.rows.0.label] +68.5%
-[scenes.40.data.barh.rows.1.name] 큰 집
-[scenes.40.data.barh.rows.1.sub] 85㎡ 넘음
+[scenes.40.data.barh.rows.1.name] 85㎡ 넘음
 [scenes.40.data.barh.rows.1.label] +32.7%
 [scenes.40.data.barh.unit] %
 [scenes.41.data.title] 발표 뒤 거래가 몇 건이었는지
@@ -550,16 +548,15 @@
 [scenes.41.data.ask.hint] 해제 뺀 매매 건수, 발표 뒤 첫해
 [scenes.42.lines.0.text] 발표 뒤 첫해 거래 건수는 선정되지 않은 단지가 49.7%, 선도지구 단지가 26.8% 늘었습니다.
 [scenes.42.lines.1.text] 거래가 선도지구 쪽으로 더 몰리지는 않은 거죠.
-[scenes.42.data.title] 거래는 선정되지 않은 단지에서 더 늘었다
-[scenes.42.data.sub.0] 발표 뒤 첫해, 해제 뺀 매매 건수가 늘어난 폭
-[scenes.42.data.sub.1] 2023-12~2024-11 → 2024-12~2025-11
+[scenes.42.data.title.0] 발표 뒤 첫해에는
+[scenes.42.data.title.1] 선정되지 않은 단지의 거래가 더 늘었다
+[scenes.42.data.sub.0] 해제 뺀 매매 건수가 늘어난 폭, 2023-12~2024-11 → 2024-12~2025-11
+[scenes.42.data.sub.1] 선도지구 373건 → 473건, 선정 안 됨 3,173건 → 4,750건
 [scenes.42.data.source] 국토교통부 아파트 매매 실거래, 해제 거래 뺌
 [scenes.42.data.chart] barh
 [scenes.42.data.barh.rows.0.name] 선도지구 단지
-[scenes.42.data.barh.rows.0.sub] 373건에서 473건
 [scenes.42.data.barh.rows.0.label] +26.8%
 [scenes.42.data.barh.rows.1.name] 선정되지 않은 단지
-[scenes.42.data.barh.rows.1.sub] 3,173건에서 4,750건
 [scenes.42.data.barh.rows.1.label] +49.7%
 [scenes.42.data.barh.unit] %
 [scenes.43.lines.0.text] 올해는 거래가 다시 줄었고요.
@@ -573,7 +570,7 @@
 [scenes.44.data.title] 분당에 집이 있다면 볼 것
 [scenes.44.data.chart] ask
 [scenes.44.data.ask.hint] 시장 흐름, 먼저 확인할 세 가지, 2027년 일정
-[scenes.45.lines.0.text] 시장 전체 흐름은 파이어맵 신호등으로 보겠습니다. 서울 아파트 가격 흐름과 은행 주택대출 증가 속도로 만든 네 칸짜리 신호등이에요. 지금은 가격은 오르고 대출 증가는 느려진 노란 칸입니다.
+[scenes.45.lines.0.text] 시장 전체 흐름은 파이어맵 신호등으로 보겠습니다. 서울 아파트값과 은행 주택대출 흐름을 같이 보는 네 칸짜리 신호등이에요. 지금은 아파트값은 오르는데 대출은 전보다 천천히 느는 노란 칸입니다.
 [scenes.45.lines.1.text] 이 칸에 있던 달의 70%는 1년 뒤에도 가격이 올라 있었어요.
 [scenes.45.data.title.0] 파이어맵 신호등 노란 칸,
 [scenes.45.data.title.1] 1년 뒤에도 올라 있던 달이 70%였다
@@ -612,7 +609,7 @@
 [scenes.47.data.list.rows.1.value] 토지거래허가
 [scenes.47.data.list.rows.2.name] 대출이 얼마나 나오는지
 [scenes.47.data.list.rows.2.value] 대출 한도
-[scenes.48.lines.0.text] 선도지구에도, 올가을 추가 선정에도 들지 못한 분당 초기 단지도 많은데, 성남시가 2027년 일정을 이미 발표했습니다.
+[scenes.48.lines.0.text] 선도지구도 아니고 올가을 추가 선정 단지도 아닌 분당 초기 단지도 많은데, 성남시가 2027년 일정을 이미 발표했습니다.
 [scenes.48.lines.1.text] 2027년 봄에 평가를 받고, 여름에 주민 동의서를 내는 순서예요.
 [scenes.48.lines.2.text] 이미 신청했던 구역은 평가에서 선정돼야 주민 과반수 동의서를 내고, 새로 신청하는 구역은 봄 평가 때 동의서를 같이 내야 합니다.
 [scenes.48.data.title.0] 성남시는 2027년 특별정비구역
@@ -629,7 +626,7 @@
 [scenes.48.data.list.rows.3.name] 본안, 주민 동의서
 [scenes.48.data.list.rows.3.value] 6월 1일~7월 30일
 [scenes.49.lines.0.text] 공고문은 성남시 누리집 일반공고나 새소식에 있고요.
-[scenes.49.lines.1.text] 추가 선정 단지는 성남시가 12월로 계획한 구역 지정이 실제로 고시됐는지부터 확인하면 됩니다.
+[scenes.49.lines.1.text] 추가 선정 단지는 성남시가 12월로 잡은 구역 지정이 실제로 고시됐는지부터 확인하면 됩니다.
 [scenes.49.data.title.0] 추가 선정 단지는
 [scenes.49.data.title.1] 12월 구역 지정 고시부터 확인한다
 [scenes.49.data.sub] 공고문은 성남시 누리집에
@@ -673,7 +670,7 @@
 [scenes.52.data.line.series.2.tone] acc
 [scenes.52.data.line.shade.label] 발표 전 1년부터
 [scenes.53.lines.0.text] 단지 이름도 헷갈리기 쉽습니다.
-[scenes.53.lines.1.text] 시범단지 선도지구에는 장안타운 건영 3차가 들어 있는데, 실거래 자료에는 이름이 거의 같은 장안타운 건영이라는 다른 아파트가 있거든요.
+[scenes.53.lines.1.text] 시범단지 선도지구에는 장안타운 건영 3차가 있는데, 실거래 자료에는 이름이 거의 같은 장안타운 건영이라는 다른 아파트가 있거든요.
 [scenes.53.data.title.0] 선도지구 장안타운 건영 3차와
 [scenes.53.data.title.1] 실거래 자료 장안타운 건영은 다른 단지다
 [scenes.53.data.sub] 이름이 거의 같은 두 아파트
@@ -708,15 +705,15 @@
 [scenes.55.data.list.rows.0.value] 롯데, 대림, 삼익, 서안
 [scenes.55.data.list.rows.1.name] 한솔마을2 구역
 [scenes.55.data.list.rows.1.value] 한솔마을 1·2·3단지
-[scenes.56.lines.0.text] 살고 계신 단지 가격은 국토교통부 실거래가 공개시스템에서 단지와 면적을 고르면 볼 수 있습니다. 계약 뒤 취소된 거래는 '해제'로 표시되고요. 면적은 가진 집과 같은 크기로 골라야 정확합니다.
+[scenes.56.lines.0.text] 살고 계신 단지 가격은 국토교통부 실거래가 공개시스템에서 단지와 면적을 선택하면 볼 수 있습니다. 계약 뒤 취소된 거래는 '해제'로 표시되고요. 면적은 가진 집과 같은 크기로 골라야 정확합니다.
 [scenes.56.data.title.0] 살고 계신 단지 가격은
 [scenes.56.data.title.1] 국토교통부 실거래가 공개시스템에서 본다
-[scenes.56.data.sub] 단지와 면적을 고르면 거래가 나온다
+[scenes.56.data.sub] 단지와 면적을 선택하면 거래가 나온다
 [scenes.56.data.source] 국토교통부 실거래가 공개시스템
 [scenes.56.data.chart] list
 [scenes.56.data.list.rows.0.name] 주소
 [scenes.56.data.list.rows.0.value] rt.molit.go.kr
-[scenes.56.data.list.rows.1.name] 단지, 면적 고르기
+[scenes.56.data.list.rows.1.name] 단지, 면적 선택
 [scenes.56.data.list.rows.1.value] 가진 집과 같은 크기
 [scenes.56.data.list.rows.2.name] 계약 뒤 취소된 거래
 [scenes.56.data.list.rows.2.value] 해제 표시

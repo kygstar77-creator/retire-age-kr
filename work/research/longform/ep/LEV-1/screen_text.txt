@@ -393,9 +393,9 @@
 [scenes.34.lines.1.text] 그리고 올해 5월 22일부터는, 처음 사는 사람은 기본예탁금 1천만 원을 넣어 둬야 합니다.
 [scenes.34.lines.2.text] 국내에 상장된 레버리지 ETF와 같은 기준으로 맞춘 거예요.
 [scenes.34.lines.3.text] 이미 거래하던 사람은 빼고, 새로 시작하는 사람부터입니다.
-[scenes.34.lines.4.text] 1천만 원에는 원화 예수금과 외화 예수금, 갖고 있는 주식의 대용가액이 다 들어갑니다.
+[scenes.34.lines.4.text] 1천만 원에는 원화와 외화 예수금에, 갖고 있는 주식도 일정 비율만큼 쳐서 들어갑니다.
 [scenes.34.lines.5.text] 외화는 그날 매매기준율로 원화로 환산하고요.
-[scenes.34.lines.6.text] 단계별 적용 방식은 쓰는 증권사 안내에 나옵니다.
+[scenes.34.lines.6.text] 자세한 적용 방식은 쓰는 증권사 안내에 나옵니다.
 [scenes.34.data.part] rows
 [scenes.34.data.title] 해외 레버리지 ETF를 사기 전에
 [scenes.34.data.rows.0.k] 사전교육
@@ -405,13 +405,13 @@
 [scenes.34.data.rows.2.k] 이미 거래하던 사람
 [scenes.34.data.rows.2.v] 빼고 새로 시작하는 사람부터
 [scenes.34.data.rows.3.k] 1천만 원에 들어가는 돈
-[scenes.34.data.rows.3.v] 원화·외화 예수금 · 주식 대용가액
+[scenes.34.data.rows.3.v] 원화·외화 예수금 · 주식은 일정 비율만
 [scenes.34.data.rows.4.k] 외화
 [scenes.34.data.rows.4.v] 그날 매매기준율로 환산
-[scenes.34.data.source] 금융위원회 보도자료 2026-01-30 · 금융투자협회 규정 2026년 4월 개정(2026-05-22 시행) · 단계별 적용은 쓰는 증권사 안내
+[scenes.34.data.source] 금융위원회 보도자료 2026-01-30 · 금융투자협회 규정 2026년 4월 개정(2026-05-22 시행) · 자세한 적용은 쓰는 증권사 안내
 [scenes.35.lines.0.text] 종목 하나를 두 배, 세 배로 따라가는 ETF는 기준이 더 높아서, 현금 3천만 원이에요.
-[scenes.35.lines.1.text] 갖고 있는 주식이나 ETF는 인정되지 않고, 7월 31일부터 시행됐습니다.
-[scenes.35.lines.2.text] 이미 갖고 있던 사람도 더 살 때는 이 기준이 그대로 적용돼요.
+[scenes.35.lines.1.text] 이쪽은 갖고 있는 주식이나 ETF를 쳐 주지 않고, 7월 31일부터 시행됐습니다.
+[scenes.35.lines.2.text] 1천만 원 기준과 달리, 이미 갖고 있던 사람도 더 살 때는 이 기준이 적용돼요.
 [scenes.35.lines.3.text] 이런 상품은 5월 22일부터 사전교육도 1시간을 더 들어야 합니다.
 [scenes.35.lines.4.text] 해외에서 이런 상품을 거래해 본 적이 있으면 이 교육은 면제됩니다.
 [scenes.35.lines.5.text] TQQQ와 QLD는 지수를 따라가는 상품이라 1천만 원 기준이고요.
@@ -420,7 +420,7 @@
 [scenes.35.data.rows.0.k] 기본예탁금
 [scenes.35.data.rows.0.v] 현금 3천만 원 · 주식·ETF 인정 안 됨
 [scenes.35.data.rows.1.k] 시행
-[scenes.35.data.rows.1.v] 2026년 7월 31일 · 더 살 때도 같은 기준
+[scenes.35.data.rows.1.v] 2026년 7월 31일 · 이미 가진 사람도 더 살 때 같은 기준
 [scenes.35.data.rows.2.k] 사전교육
 [scenes.35.data.rows.2.v] 1시간 더 · 2026년 5월 22일부터
 [scenes.35.data.rows.3.k] 해외에서 거래해 본 적 있으면

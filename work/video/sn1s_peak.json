@@ -1,7 +1,7 @@
 {
  "fps": 30,
  "name": "sn1s_peak",
- "v": 1,
+ "v": 2,
  "look": "live",
  "question": [
   "나스닥100 가장 비쌀 때 샀다면?",
@@ -41,9 +41,9 @@
      ],
      [
       "시작 달 371번",
-      "1986~2016 하나하나 다 셈",
+      "1986~2016 매달 시작",
       "",
-      147,
+      174,
       "ink"
      ]
     ]
@@ -57,12 +57,12 @@
     },
     {
      "n": 2,
-     "text": "아무 달에나 사서 10년을 그냥 뒀다고 치고 전부 세어 봤어요.",
-     "audio": "audio/sn1s/98a5ed9610b39163.wav",
-     "frames": 103
+     "text": "1986년부터 2016년까지, 아무 달에나 사서 10년 그대로 둔 371번을 비교했어요.",
+     "audio": "audio/sn1s/bed98146e3941b37.wav",
+     "frames": 190
     }
    ],
-   "frames": 220
+   "frames": 307
   },
   {
    "kind": "vs",
@@ -74,21 +74,21 @@
       "고점에서 시작한 달",
       "78번",
       "",
-      48,
+      54,
       "ink"
      ],
      [
       "S&P500이 이긴 건",
-      "12번 · 열에 둘이 안 됨",
+      "78번 중 12번",
       "",
-      171,
+      178,
       "accent"
      ],
      [
       "나머지는",
       "나스닥100이 더 남김",
       "",
-      218,
+      213,
       "ink"
      ]
     ]
@@ -96,9 +96,9 @@
    "lines": [
     {
      "n": 3,
-     "text": "산 달에 나스닥100이 그때까지 가장 비쌌던 때만 따로 골랐어요.",
-     "audio": "audio/sn1s/d2d3506671172e2f.wav",
-     "frames": 96
+     "text": "나스닥100이 그때까지 가장 비쌌던 달을 고점이라고 할게요.",
+     "audio": "audio/sn1s/381af43d6dc0aac9.wav",
+     "frames": 108
     },
     {
      "n": 4,
@@ -108,12 +108,12 @@
     },
     {
      "n": 5,
-     "text": "그중에 S&P500이 이긴 건 열 번 중 두 번이 안 됐어요.",
-     "audio": "audio/sn1s/e727995744ee7090.wav",
-     "frames": 95
+     "text": "그중에 S&P500이 이긴 건 12번이었어요.",
+     "audio": "audio/sn1s/e43191e52adfa17f.wav",
+     "frames": 71
     }
    ],
-   "frames": 247
+   "frames": 235
   },
   {
    "kind": "vs",
@@ -123,29 +123,29 @@
     "tiles": [
      [
       "따로, 크게 빠진 뒤",
-      "고점서 30%↓ 154번 중 S&P500 3번",
+      "고점서 30%↓ 시작 154번",
       "",
-      41,
-      "accent"
+      49,
+      "ink"
      ],
      [
-      "쉰 번에 한 번꼴",
-      "거의 늘 나스닥100",
+      "S&P500이 이긴 건",
+      "154번 중 3번",
       "",
-      97,
-      "ink"
+      114,
+      "accent"
      ]
     ]
    },
    "lines": [
     {
      "n": 6,
-     "text": "고점에서 30% 넘게 빠진 뒤 시작한 달에선 쉰 번에 한 번꼴이었어요.",
-     "audio": "audio/sn1s/f0cee53cac630900.wav",
-     "frames": 139
+     "text": "고점에서 30% 넘게 빠진 뒤 시작한 154번에선, S&P500이 3번 이겼습니다.",
+     "audio": "audio/sn1s/68e2f5ce31525207.wav",
+     "frames": 164
     }
    ],
-   "frames": 139
+   "frames": 164
   },
   {
    "kind": "vs",
@@ -239,56 +239,56 @@
    "start": 0
   },
   {
-   "src": "bg/sn1/cut/peak_6326847_0_r103.mp4",
+   "src": "bg/sn1/cut/peak_6326847_0_r190.mp4",
    "from": 117,
-   "frames": 103,
+   "frames": 190,
    "start": 0
   },
   {
-   "src": "bg/sn1/cut/peak_15671645_18_r96.mp4",
-   "from": 220,
-   "frames": 96,
+   "src": "bg/sn1/cut/peak_15671645_18_r108.mp4",
+   "from": 307,
+   "frames": 108,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/peak_34263260_0_r56.mp4",
-   "from": 316,
+   "from": 415,
    "frames": 56,
    "start": 0
   },
   {
-   "src": "bg/sn1/cut/peak_8431825_4_r95.mp4",
-   "from": 372,
-   "frames": 95,
+   "src": "bg/sn1/cut/peak_8431825_4_r71.mp4",
+   "from": 471,
+   "frames": 71,
    "start": 0
   },
   {
-   "src": "bg/sn1/cut/peak_36657225_0_r139.mp4",
-   "from": 467,
-   "frames": 139,
+   "src": "bg/sn1/cut/peak_36657225_0_r164.mp4",
+   "from": 542,
+   "frames": 164,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/peak_5197762_0_r126.mp4",
-   "from": 606,
+   "from": 706,
    "frames": 126,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/peak_6326847_8_r60.mp4",
-   "from": 732,
+   "from": 832,
    "frames": 60,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/peak_36657225_5_r111.mp4",
-   "from": 792,
+   "from": 892,
    "frames": 111,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/peak_8890683_3_r251.mp4",
-   "from": 903,
+   "from": 1003,
    "frames": 251,
    "start": 0
   }

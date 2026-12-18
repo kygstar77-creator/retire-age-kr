@@ -1,7 +1,7 @@
 {
  "fps": 30,
  "name": "ndg1s_oct",
- "v": 1,
+ "v": 2,
  "look": "live",
  "question": [
   "노도강 첫 신고가, 언제 가장 많았나?",
@@ -11,7 +11,7 @@
  "answer": {
   "label": "노원·도봉·강북 같은 단지·같은 면적",
   "items": [
-   "처음 신고가를 쓴 곳, 10월이 최다"
+   "처음 신고가가 나온 곳, 10월이 최다"
   ],
   "arrow": false
  },
@@ -26,16 +26,16 @@
     "tiles": [
      [
       "거래가 가장 많던 달",
-      "4월 1,600건",
+      "4월 1,614건",
       "",
       134,
       "ink"
      ],
      [
       "10월 거래",
-      "4월의 절반쯤",
+      "846건",
       "",
-      300,
+      305,
       "accent"
      ]
     ]
@@ -55,18 +55,18 @@
     },
     {
      "n": 3,
-     "text": "한 달에 1,600건 정도 신고됐죠.",
-     "audio": "audio/ndg-1/311e795a114f28b0.wav",
-     "frames": 53
+     "text": "4월에는 1,614건이 거래됐죠.",
+     "audio": "audio/ndg1s/815369e9415ebf01.wav",
+     "frames": 70
     },
     {
      "n": 4,
-     "text": "그런데 10월 거래는 850건 정도로, 4월의 절반쯤이었어요.",
-     "audio": "audio/ndg1s/99ed8ad8e86cde82.wav",
-     "frames": 97
+     "text": "그런데 10월 거래는 846건이었어요.",
+     "audio": "audio/ndg1s/c7797ec043de0673.wav",
+     "frames": 66
     }
    ],
-   "frames": 359
+   "frames": 345
   },
   {
    "kind": "vs",
@@ -83,9 +83,9 @@
      ],
      [
       "올해 노원·도봉·강북",
-      "370곳 가까이",
+      "369곳",
       "",
-      270,
+      253,
       "accent"
      ]
     ]
@@ -99,12 +99,12 @@
     },
     {
      "n": 6,
-     "text": "단지와 면적으로 나눠 보면, 올해 신고가를 쓴 곳이 370곳 가까이 되는데요,",
-     "audio": "audio/ndg1s/341c075adb696432.wav",
-     "frames": 160
+     "text": "올해 신고가가 나온 곳은 369곳입니다.",
+     "audio": "audio/ndg1s/db56b91b996beb22.wav",
+     "frames": 78
     }
    ],
-   "frames": 398
+   "frames": 316
   },
   {
    "kind": "vs",
@@ -113,17 +113,17 @@
    "data": {
     "tiles": [
      [
-      "처음 신고가 쓴 달",
+      "처음 신고가 나온 달",
       "10월이 최다",
       "",
-      59,
+      40,
       "ink"
      ],
      [
       "10월 한 달에만",
       "53곳",
       "",
-      137,
+      85,
       "accent"
      ]
     ]
@@ -131,18 +131,18 @@
    "lines": [
     {
      "n": 7,
-     "text": "처음 신고가를 쓴 달로 나눠 보면, 10월이 가장 많았어요.",
-     "audio": "audio/ndg1s/4f2969409225ecb4.wav",
-     "frames": 99
+     "text": "처음 신고가가 나온 달은 10월이 가장 많았어요.",
+     "audio": "audio/ndg1s/e0d83761410972bc.wav",
+     "frames": 68
     },
     {
      "n": 8,
-     "text": "그 한 달에만 53곳이고, 두 번째로 많은 달은 42곳이었어요.",
-     "audio": "audio/ndg1s/3217813608b8b0a7.wav",
-     "frames": 128
+     "text": "10월 한 달에만 53곳이었습니다.",
+     "audio": "audio/ndg1s/105b4079687172bb.wav",
+     "frames": 57
     }
    ],
-   "frames": 227
+   "frames": 125
   },
   {
    "kind": "vs",
@@ -152,16 +152,16 @@
     "tiles": [
      [
       "10월 거래",
-      "4월의 절반쯤",
+      "846건",
       "",
-      5,
+      7,
       "ink"
      ],
      [
-      "새로 신고가 쓴 곳",
+      "새로 신고가 나온 곳",
       "10월이 최다",
       "",
-      55,
+      77,
       "accent"
      ]
     ]
@@ -169,12 +169,12 @@
    "lines": [
     {
      "n": 9,
-     "text": "거래는 절반인 달에, 새로 신고가를 쓴 곳은 가장 많았던 거죠.",
-     "audio": "audio/ndg1s/7f574db27a679118.wav",
-     "frames": 100
+     "text": "거래는 4월보다 줄었는데, 새로 신고가가 나온 곳은 10월이 가장 많았던 거죠.",
+     "audio": "audio/ndg1s/9774bcc682c7fbbc.wav",
+     "frames": 141
     }
    ],
-   "frames": 136
+   "frames": 177
   }
  ],
  "bg": [
@@ -191,45 +191,45 @@
    "start": 0
   },
   {
-   "src": "bg/ndg1/cut/38259256_8_r53.mp4",
+   "src": "bg/ndg1/cut/38259256_8_r70.mp4",
    "from": 209,
-   "frames": 53,
+   "frames": 70,
    "start": 0
   },
   {
-   "src": "bg/ndg1/cut/5611884_5_r97.mp4",
-   "from": 262,
-   "frames": 97,
+   "src": "bg/ndg1/cut/5611884_5_r66.mp4",
+   "from": 279,
+   "frames": 66,
    "start": 0
   },
   {
    "src": "bg/ndg1/cut/30975009_6_r238.mp4",
-   "from": 359,
+   "from": 345,
    "frames": 238,
    "start": 0
   },
   {
-   "src": "bg/ndg1/cut/5611884_11_r160.mp4",
-   "from": 597,
-   "frames": 160,
+   "src": "bg/ndg1/cut/5611884_11_r78.mp4",
+   "from": 583,
+   "frames": 78,
    "start": 0
   },
   {
-   "src": "bg/ndg1/cut/30975009_16_r99.mp4",
-   "from": 757,
-   "frames": 99,
+   "src": "bg/ndg1/cut/30975009_16_r68.mp4",
+   "from": 661,
+   "frames": 68,
    "start": 0
   },
   {
-   "src": "bg/ndg1/cut/5611884_9_r128.mp4",
-   "from": 856,
-   "frames": 128,
+   "src": "bg/ndg1/cut/5611884_9_r57.mp4",
+   "from": 729,
+   "frames": 57,
    "start": 0
   },
   {
-   "src": "bg/ndg1/cut/30975009_14_r136.mp4",
-   "from": 984,
-   "frames": 136,
+   "src": "bg/ndg1/cut/30975009_14_r177.mp4",
+   "from": 786,
+   "frames": 177,
    "start": 0
   }
  ],

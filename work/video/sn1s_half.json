@@ -1,7 +1,7 @@
 {
  "fps": 30,
  "name": "sn1s_half",
- "v": 1,
+ "v": 2,
  "look": "live",
  "question": [
   "반씩 나누면 10년 뒤?",
@@ -74,21 +74,21 @@
       "처음 1억을",
       "반씩 넣고 그대로 10년",
       "",
-      48,
+      36,
       "ink"
      ],
      [
       "371번 가운데",
-      "반반 3.07배 · 1억이 3억 남짓",
+      "반반 3.07배 · 1억이 3억 666만원",
       "",
-      210,
+      181,
       "accent"
      ],
      [
       "하나만 들면",
       "나스닥100 3.78배 · S&P500 2.40배",
       "",
-      302,
+      273,
       "ink"
      ]
     ]
@@ -96,14 +96,14 @@
    "lines": [
     {
      "n": 3,
-     "text": "처음에 1억을 반씩 나누어 넣고 그대로 뒀다고 놓고 셌습니다.",
-     "audio": "audio/sn1s/b26011d7d2da3607.wav",
-     "frames": 120
+     "text": "처음에 1억을 반씩 넣고 10년 그대로 둔 경우입니다.",
+     "audio": "audio/sn1s/98320c1abcdfb4e0.wav",
+     "frames": 91
     },
     {
      "n": 4,
-     "text": "10년 뒤 결과를 줄 세워 딱 가운데에 선 경우, 반반은 세 배 조금 넘게 불었어요.",
-     "audio": "audio/sn1s/8aa3112ca43eb827.wav",
+     "text": "10년 뒤 가운데 값은 반반이 3.07배, 1억이 3억 666만 원이 됐어요.",
+     "audio": "audio/sn1s/a165ab46225b3085.wav",
      "frames": 150
     },
     {
@@ -113,7 +113,7 @@
      "frames": 107
     }
    ],
-   "frames": 377
+   "frames": 348
   },
   {
    "kind": "vs",
@@ -175,7 +175,7 @@
      ],
      [
       "반반은",
-      "0.62배 · 1억이 6천만원쯤",
+      "0.62배 · 1억이 6,173만원",
       "",
       168,
       "accent"
@@ -245,50 +245,50 @@
    "start": 0
   },
   {
-   "src": "bg/sn1/cut/half_34263260_0_r120.mp4",
+   "src": "bg/sn1/cut/half_34263260_0_r91.mp4",
    "from": 206,
-   "frames": 120,
+   "frames": 91,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_8431825_3_r150.mp4",
-   "from": 326,
+   "from": 297,
    "frames": 150,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_6975456_5_r107.mp4",
-   "from": 476,
+   "from": 447,
    "frames": 107,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_5197762_0_r94.mp4",
-   "from": 583,
+   "from": 554,
    "frames": 94,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_6326847_8_r117.mp4",
-   "from": 677,
+   "from": 648,
    "frames": 117,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_36657225_0_r57.mp4",
-   "from": 794,
+   "from": 765,
    "frames": 57,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_36657225_4_r148.mp4",
-   "from": 851,
+   "from": 822,
    "frames": 148,
    "start": 0
   },
   {
    "src": "bg/sn1/cut/half_15671645_12_r196.mp4",
-   "from": 999,
+   "from": 970,
    "frames": 196,
    "start": 0
   }

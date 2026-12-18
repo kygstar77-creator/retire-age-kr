@@ -96,7 +96,7 @@ def gate(ep):
         if not ok_s or hab: bad.append('대본 aitell script 실패 — ' + ' · '.join(bad_s[:3] + [f'말 습관 {len(hab)}건'] * bool(hab)) + f' — py -3.12 work/aitell.py script {ep}')
         if (m.get('publishAt') or '9') >= '2026-10-23':   # A-23(NPR Training '문장당 숫자 하나'·CDC 명확한 소통 지표 9): 말 한 줄 숫자 3개+ 실패, 2개는 비교 말 있을 때만 — 10/23 공개분부터
             sn = aitell.script_numbers(aitell.script_lines(ep, 'say'))
-            if sn: bad.append(f'말 숫자 많은 줄 {len(sn)}개(한 줄 1개 기본, 2개는 비교할 때만, 3개+ 안 됨): ' + ' / '.join(l[:30] for _, l in sn[:3]))
+            if sn: print(f'  [기록] 말 숫자 많은 줄 {len(sn)}개 — 12/18 사장님 "필요한 숫자는 써야지!"로 막지 않음(막는 건 아래 짝 숫자 몰림 pair_runs): ' + ' / '.join(l[:30] for _, l in sn[:3]))
         if (m.get('publishAt') or '9') >= '2026-12-19':   # 12/18 사장님 '숫자 나열' — 퍼센트 짝 줄이 20줄 안에 3개 넘게(경쟁 14편 중앙 2.5, aitell.pair_runs 위 실측)
             pr = aitell.pair_runs(aitell.script_lines(ep))
             if pr: bad.append(f'퍼센트 짝 몰림 {len(pr)}곳(20줄 안 {aitell.PAIR_MAX}개까지, 경쟁 자막 14편 중앙 2.5): ' + ' / '.join(f'{s}줄~ {n}개' for s, n, _ in pr[:3]))

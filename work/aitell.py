@@ -899,6 +899,14 @@ def screen_memos(p):
     return [l.strip() for l in open(f, encoding='utf-8') if l.startswith('[scenes.') and _MEMO.search(l)]
 
 
+def _tail_unit(head, tail):
+    """'12억 6천'의 천은 천만, '2조 3천'의 천은 천억, '12억 5,580'은 만 — 말에서 생략된 단위(12/18 전엔 6천원으로 셈)."""
+    if head in ('억', '조'):
+        if tail == '천': return _UNIT[head] // 10
+        if not tail: return _UNIT[head] // 10**4
+    return _UNIT[tail] if tail else 1
+
+
 def _sig(n):
     return len(str(int(round(n))).rstrip('0'))
 
@@ -912,7 +920,8 @@ def script_habits(lines, said=None, screen_titles=None):
         prec = False
         for m in _COMPOUND.finditer(l):   # '39만 7천원'·'1억 1,087만'·'2,107만 8,535명'. '3억 5천만'처럼 유효숫자 2개는 둔다
             a = float(m.group(1).replace(',', '')) * _UNIT[m.group(2)]
-            b = float(m.group(3).replace(',', '')) * (_UNIT[m.group(4)] if m.group(4) else 1)
+            b = float(m.group(3).replace(',', '')) * _tail_unit(m.group(2), m.group(4))
+            if m.group(2) in ('억', '조') and m.group(4) == '천' and len(m.group(3)) == 1: continue   # 12/18 사장님 "필요한 숫자는 써야지!" — '12억 6천'(실거래 기사 'N억 N천만원')은 값 그대로 말한다. '1억 1,087만'·'39만 7천'은 그대로 막음
             if b < _UNIT[m.group(2)] and _sig(a + b) >= 3: prec = True
         if prec or any(len(x.replace(',', '')) >= 6 for x in re.findall(r'\d[\d,]{4,}', l)): hits.append(('정밀 숫자', i, l))
         if _TAG.search(_TTSMARK.sub('', sl)): hits.append(('꼬리표 낭독', i, sl))   # [pause short] 같은 Chirp 쉼 표시는 소리 안 남(10/20 editor, T-1 22건 오탐)
@@ -974,7 +983,7 @@ def script_numbers(lines):
     one = re.compile(r'(?:\d{4}\s*년\s*)?\d{1,2}\s*월\s*\d{1,2}\s*일|\d{4}\s*년\s*\d{1,2}\s*월'   # 날짜 하나 = 값 하나
                      r'|\d[\d,.]*\s*(?:조|억|천만|백만|만|천|백)(?:\s*\d[\d,.]*\s*(?:천만|백만|만|천|백|억)?)+')   # '6천8백'·'3억 5천만' = 값 하나
     for i, l in enumerate(lines, 1):
-        x = one.sub(' N ', _COMPOUND.sub(' N ', re.sub(r'\d+(?:\s*[·,]\s*\d+)*\s*단지', 'DJ', re.sub(r'S&P\s?500|NASDAQ\s?100|나스닥\s?100', 'IDX', l))))   # 10/21 지수 이름 속 숫자는 값이 아님(S&P500 = 이름) · 12/2 youtube-loop: '6단지'·'1·2·3단지'도 이름(목동 MD-1)
+        x = one.sub(' N ', _COMPOUND.sub(' N ', re.sub(r'\d+(?:\s*[·,]\s*\d+)*\s*단지', 'DJ', NAME_ORD.sub('ORD', re.sub(r'S&P\s?500|NASDAQ\s?100|나스닥\s?100', 'IDX', l)))))   # 12/18 '선도지구 1차'의 차수도 이름(NAME_ORD)   # 10/21 지수 이름 속 숫자는 값이 아님(S&P500 = 이름) · 12/2 youtube-loop: '6단지'·'1·2·3단지'도 이름(목동 MD-1)
         n = len(re.findall(r'\d[\d,.]*', x)) + x.count(' N ')
         if n >= 3 or (n == 2 and not _CMP.search(l)): out.append((i, l))
     return out
@@ -1003,6 +1012,21 @@ def pair_runs(lines):
 
 NS_FILE = os.path.join(HERE, 'data', 'not_spoken.json')
 
+# 12/18 사장님(BD-1 v2.3 듣고): "순서가 뒤집힌단 말 이상하고, 먼저 뽑힌단지? 뽑히긴 뭘 뽑혀 아파트를 뭘 붙여봐 12억반쯤이 무슨말이야"
+#   — 숫자 세기를 피하려고 사람이 안 쓰는 말로 돌려 쓴 것. 대본에 나오면 spoken_check(= aitell script·ytlong gate)에서 걸린다. 출처: 사장님 12/18.
+OWNER_BAN = {
+    '순서가 뒤집혀요(사장님 12/18)': (r'순서가\s*(?:뒤집|바뀌)|뒤집혀|뒤집힌|뒤집혔|뒤집히', "사실 그대로 — '그다음 해에는 선도지구가 안 된 단지가 더 올랐어요'"),
+    '먼저·나중에·안 뽑힌 단지(사장님 12/18)': (r'(?:먼저|나중에|처음|안|못)\s*뽑힌', "'선도지구 1차 단지'·'2차 단지'·'선도지구가 안 된 단지'"),
+    '아파트·단지에 뽑히다(사장님 12/18)': (r'(?:단지|아파트|집|데|쪽)[이가은는도]?\s*(?:[가-힣]{1,4}\s)?뽑[히혀힌힐]|뽑[힌힐]\s*(?:단지|아파트|집|데|쪽|곳)|(?<![가-힣])뽑히면', "'선도지구가 되면'·'선도지구 1차 단지'·'선정된 구역'"),
+    '다시 붙여 봤더니(사장님 12/18)': (r'붙여\s*(?:봤|보|본|놓|놨)', "'비교해 보니'"),
+    '12억 반쯤(사장님 12/18)': (r'\d+\s*억\s*반', "사실표 값 그대로 '12억 6천쯤'"),
+}
+
+
+def owner_ban(lines):
+    """[(말, 줄 번호, 줄, 바꿀 말)] — OWNER_BAN(사장님 12/18) 걸린 줄."""
+    return [(w, i, l, to) for w, (rx, to) in OWNER_BAN.items() for i, l in enumerate(lines, 1) if re.search(rx, l)]
+
 
 def spoken_check(lines):
     """10/19 사장님 '대본에 쓰는 단어도 AI 티를 벗어야 해. 사람이 구어체로 쓰지 않는 단어를 막 쓰잖아.'
@@ -1019,6 +1043,7 @@ def spoken_check(lines):
     for w, v in d.get('ban', {}).items():
         rx = re.compile(v['rx'])
         hits += [(w, i, lines[i - 1], v['to']) for i, l in enumerate(ml, 1) if rx.search(l)]
+    hits += owner_ban(lines)
     warn, E = [], sum(len(l.split()) for l in lines)
     for w, v in d.get('over', {}).items():
         n = sum(len(re.findall(v['rx'], l)) for l in ml)
@@ -1027,17 +1052,37 @@ def spoken_check(lines):
     return sorted(hits, key=lambda h: h[1]), warn
 
 
+# 12/18 사장님 BD-1 v2.3 "먼저 뽑힌 단지? 뽑히긴 뭘 뽑혀 아파트를" — 원인: 숫자 밀도 관문이 '선도지구 1차'의 1을 값으로 세서
+#   대본이 '1차'를 '먼저 뽑힌 단지'로 돌려 썼다(script.md 8줄). 이름에 붙은 차수('1차·2차'·'1기 신도시')는 값이 아니라 이름이라 세지 않는다.
+#   가격 '12억 6천'은 값 하나다(script_numbers는 10/19부터 그렇게 셌고, 밀도는 숫자 둘로 셌다 — 같은 기준 하나로).
+#   기준(92/1,000·20%)은 그대로. 세는 대상만 바로잡는다.
+NAME_ORD = re.compile(r'(?<![\d.,])\d{1,2}(?:\s*[·,]\s*\d{1,2})*\s*차(?![이례])|(?<![\d.,])\d\s*기\s*신도시')
+PRICE_ONE = re.compile(r'\d[\d,.]*\s*(?:조|억|만)\s*\d[\d,.]*\s*(?:천만|백만|천|만|억)?')
+
+
+def num_mask(text):
+    """값이 아닌 숫자(지수 이름·이름 속 차수)는 지우고, 가격 한 값('12억 6천')은 'N' 하나로 — 밀도·줄 숫자 세기 공통."""
+    text = re.sub(r'S&P\s?500|NASDAQ\s?100|나스닥\s?100', 'IDX', text)
+    text = NAME_ORD.sub('ORD', text)
+    return PRICE_ONE.sub('N', text)
+
+
+def _count_nums(s):
+    return len(re.findall(r'\d[\d,.]*', s)) + len(re.findall(r'(?<![A-Za-z])N(?![A-Za-z])', s))
+
+
 def script_check(text):
     """(통과 여부, 숫자/1000단어, 숫자 2개 이상 문장 %, 문장 수, 메시지 목록). speechcompare.py와 같은 식."""
     # 12/3 youtube-loop: 지수 이름 속 숫자(S&P500·나스닥100)는 값이 아님 — script_numbers(10/21)와 같은 기준 하나. 두 지수를 견주는 편(SN-1)이 이름만으로 104/1,000 걸림
-    text = re.sub(r'S&P\s?500|NASDAQ\s?100|나스닥\s?100', 'IDX', text)
+    W = max(1, len(text.split()))           # 낱말 수는 원문으로
+    text = num_mask(text)                   # 12/18: 이름 속 차수는 빼고, 가격 한 값은 하나로(num_mask)
     sents = [x.strip() for x in re.split(r'(?<=[.?!])\s+', text) if len(x.strip()) > 3]
-    W = max(1, len(text.split()))
-    per = len(re.findall(r'\d[\d,.]*', text)) * 1000 / W
-    multi = 100 * sum(len(re.findall(r'\d[\d,.]*', s)) >= 2 for s in sents) / max(1, len(sents))
+    per = _count_nums(text) * 1000 / W
+    multi = 100 * sum(_count_nums(s) >= 2 for s in sents) / max(1, len(sents))
     bad = []
-    if per > SCRIPT_NUM_PER_1000: bad.append(f'숫자 {per:.1f}/1,000단어 > {SCRIPT_NUM_PER_1000}(경쟁 최대 91·중앙 52)')
-    if multi > SCRIPT_MULTI_NUM_PCT: bad.append(f'숫자 2개 이상 문장 {multi:.0f}% > {SCRIPT_MULTI_NUM_PCT}%(경쟁 최대 20%·중앙 11%)')
+    # 12/18 사장님 "필요한 숫자는 써야지!" — 숫자 개수(밀도·숫자 2개 문장 %)는 기록만 하고 막지 않는다.
+    #   이 상한을 피하려고 '1차'를 '먼저 뽑힌 단지'로 돌려 쓰는 이상한 말이 생겼다(BD-1 v2.3). 막는 결함은 짝 숫자 몰림(pair_runs) 하나.
+    #   per·multi는 그대로 돌려줘서 main이 기록으로 찍는다.
     # 10/16 사장님 "이상한 단위 할 푼 리 이런 건 쓰지 말아야 할 거고" — 할·푼·리 비율 말과 억·조 뒤 소수 둘째 자리(20.00억)는 금지.
     for m in re.finditer(r'(\d|[일이삼사오육칠팔구십한두세네])\s*할(?![인부머])|\d\s*푼|\d+\.\d{2}\s*[억조]', text):
         bad.append(f'이상한 단위 "{m.group(0)}" — 할·푼·리 대신 %·"10명 중 1명", 억은 "20억"·"23억 8천만원"처럼')
@@ -1141,7 +1186,12 @@ def main(a):
         print('썸네일 글자 AI 티'); [print('  ', b) for b in bad]; return 5
     if a[0] == 'script':
         ok, per, multi, n, bad = script_check(script_text(a[1]))
-        print(f'대본 실측 숫자 {per:.1f}/1,000단어(기준 ≤{SCRIPT_NUM_PER_1000}) · 숫자 2개 이상 문장 {multi:.0f}%(기준 ≤{SCRIPT_MULTI_NUM_PCT}%) · 문장 {n} — ' + ('통과' if ok else '실패'))
+        print(f'[기록] 대본 숫자 {per:.1f}/1,000단어(경쟁 최대 91·중앙 52) · 숫자 2개 이상 문장 {multi:.0f}%(경쟁 최대 20%) · 문장 {n} — 12/18부터 막지 않음(사장님 "필요한 숫자는 써야지!")')
+        print('대본 금지(할·푼·리·단정 표현 등) — ' + ('통과' if ok else '실패'))
+        pr = pair_runs(script_lines(a[1]))
+        print(f'짝 숫자 몰림(pair_runs, 20줄 안 퍼센트 짝 줄 {PAIR_MAX}개까지) — ' + ('통과' if not pr else f'{len(pr)}곳 걸림'))
+        for s, k, ls in pr: print(f'   {s}줄~ {k}개: ' + ' / '.join(x[:30] for x in ls))
+        ok = ok and not pr
         for b in bad: print('  ', b)
         if not ok: print('  숫자·사실 문장은 바꾸지 않는다: 말에는 숫자 하나·반올림, 정확한 값은 화면 자막으로 옮긴다.')
         habits = script_habits(script_lines(a[1]), script_lines(a[1], 'say'), screen_titles(a[1]))

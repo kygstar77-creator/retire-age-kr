@@ -2010,7 +2010,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             ch = True; log.append('덧붙인 확정·전망 단서 뗌: ' + t[:50]); continue
                         if t and '현재 공시 전' not in t and not t.startswith('이렇게 커진') and re.search(r'전망치라|예상치라|확정되지 않았|아직 확정되지', t):
                             parts[si] = ''; ch = True; log.append('덧붙인 확정·전망 단서 문장 뺌: ' + t[:50]); continue
-                        if t and '잔여 재원' in t and '잔여 재원(' not in t:   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
+                        if t and '잔여 재원' in t and '잔여 재원(' not in t and not t.startswith(('이렇게 커진 것은 회사가 주주환원 잔여 재원으로', '주주환원 잔여 재원은')):   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
                             if re.search(r'잔여 재원[^.]{0,30}(?:예상|규모로)', t) and not re.search(r'결의', t):
                                 parts[si] = ''; ch = True; log.append('잔여 재원 예상 문장 뺌: ' + t[:50]); continue
                             n = re.sub(r'(?:회사가 )?주주환원 잔여 재원으로 ', '회사가 ', t).replace('회사가 회사가', '회사가')
@@ -2212,8 +2212,9 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     # 12/18: sam47 understand는 '주주환원 잔여 재원' 낱말을 헷갈렸고(풀이 없음) sam50 끝 판정은 낱말을 뺀 '결의했기 때문'을 '공시한 이유 아님'으로 짚음
                     #   → 공시 낱말을 두고 괄호에 공시 문장의 풀이(N년간 FCF P%에서 그동안 쓴 몫을 뺀 돈)를 그대로
                     ry = next((mm for d in official.docs if '배당 사유' in d.get('title', '') for mm in [re.search(r'FCF \d+%에서 (\d{4})년~(\d{4})년 시행한', ' '.join(d.get('snippets', [])))] if mm), None)
-                    why = (f"이렇게 커진 것은 회사가 주주환원 잔여 재원({rz[1]}년간 잉여현금흐름의 {rz[2]}%에서 " + (f"{ry[1]}~{ry[2]}년에 " if ry else '') +
-                           f"이미 쓴 몫을 뺀 돈)으로 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요.")
+                    # sam51 readcheck 긴문장(94자, 기준 80) → 이유 문장과 낱말 풀이 문장 둘로
+                    why = (f"이렇게 커진 것은 회사가 주주환원 잔여 재원으로 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요. "
+                           f"주주환원 잔여 재원은 {rz[1]}년간 잉여현금흐름의 {rz[2]}%에서 " + (f"{ry[1]}~{ry[2]}년에 " if ry else '') + "이미 쓴 몫을 뺀 돈입니다.")
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):

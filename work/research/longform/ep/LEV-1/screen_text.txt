@@ -52,7 +52,7 @@
 [scenes.5.lines.4.text] 이렇게 오르내림이 되풀이되면 TQQQ는 조금씩 줄어드는데, 이걸 '음의 복리'라고 부릅니다.
 [scenes.5.data.title.0] 지수가 하루 +10%, 다음 날 −10%면
 [scenes.5.data.title.1] TQQQ는 9% 줄어든다
-[scenes.5.data.sub] 100을 넣었을 때, 산수 예, 비용 뺌
+[scenes.5.data.sub] 100을 넣었을 때, 비용을 빼고 계산한 예
 [scenes.5.data.chart] list
 [scenes.5.data.list.head.0] 하루 +10%
 [scenes.5.data.list.head.1] 다음 날 −10%
@@ -67,7 +67,7 @@
 [scenes.6.lines.1.text] 꾸준히 오를 때는 세 배보다 더 남고, 오르내릴 때는 세 배보다 덜 남습니다.
 [scenes.6.data.title.0] 지수가 사흘 내리 10% 오르면
 [scenes.6.data.title.1] TQQQ는 119.7% 오른다
-[scenes.6.data.sub] 100을 넣었을 때, 날마다 +10%, 산수 예, 비용 뺌
+[scenes.6.data.sub] 100을 넣었을 때, 날마다 +10%, 비용을 빼고 계산한 예
 [scenes.6.data.chart] list
 [scenes.6.data.list.head.0] 첫날
 [scenes.6.data.list.head.1] 둘째 날
@@ -349,15 +349,17 @@
 [scenes.27.lines.1.text] 닷컴 고점 근처에 산 날은 TQQQ가 원금 대부분을 잃었고요.
 [scenes.27.data.title.0] 20년을 보유하면 언제 샀든
 [scenes.27.data.title.1] 닷컴 붕괴나 금융위기를 한 번은 겪었다
-[scenes.27.data.sub.0] 나스닥100 지수 종가가 그날까지 가장 높았던 종가의 몇 %였나,
-[scenes.27.data.sub.1] 1985년 10월부터 2026년 11월까지
+[scenes.27.data.sub.0] 그날까지 가장 높았던 종가의 몇 %였나, 1985년 10월부터.
+[scenes.27.data.sub.1] 2010년 2월 전 TQQQ는 계산값
 [scenes.27.data.chart] line
 [scenes.27.data.line.y.unit] %
 [scenes.27.data.line.series.0.name] 나스닥100 지수
 [scenes.27.data.line.series.0.tone] g1
+[scenes.27.data.line.series.1.name] TQQQ
+[scenes.27.data.line.series.1.tone] acc
 [scenes.27.data.line.annots.0.text] 닷컴 붕괴
 [scenes.27.data.line.annots.1.text] 금융위기
-[scenes.27.data.source] Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27
+[scenes.27.data.source] Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27. 2010년 2월 전 QLD, TQQQ는 지수 하루 등락 2배, 3배에서 1년 비용 1.22%, 2.42%를 뺀 계산값
 [scenes.28.lines.0.text] 2010년 뒤에는 나스닥100이 그만큼 크게 빠진 때가 없었습니다.
 [scenes.28.data.title.0] 20년을 보유하면 언제 샀든
 [scenes.28.data.title.1] 닷컴 붕괴나 금융위기를 한 번은 겪었다
@@ -400,15 +402,16 @@
 [scenes.31.lines.2.text] 같은 기간 QLD는 98.6% 빠졌고, TQQQ는 원금이 사실상 다 사라졌습니다.
 [scenes.31.data.title.0] 가장 크게 빠졌을 때 TQQQ는
 [scenes.31.data.title.1] −99.97%, 지수는 −82.9%였다
-[scenes.31.data.sub.0] 1985년 10월부터, 고점에서 바닥까지 빠진 폭.
-[scenes.31.data.sub.1] 지수에 넣은 1억 원은 1,710만 원이 됐다
+[scenes.31.data.sub] 1985년 10월부터 고점에서 바닥까지, QLD와 TQQQ는 계산값
 [scenes.31.data.chart] list
 [scenes.31.data.list.rows.0.name] 나스닥100 지수
 [scenes.31.data.list.rows.0.value] −82.9%
-[scenes.31.data.list.rows.1.name] QLD
-[scenes.31.data.list.rows.1.value] −98.6%
-[scenes.31.data.list.rows.2.name] TQQQ
-[scenes.31.data.list.rows.2.value] −99.97%
+[scenes.31.data.list.rows.1.name] 지수에 넣은 1억 원
+[scenes.31.data.list.rows.1.value] 1,710만 원
+[scenes.31.data.list.rows.2.name] QLD
+[scenes.31.data.list.rows.2.value] −98.6%
+[scenes.31.data.list.rows.3.name] TQQQ
+[scenes.31.data.list.rows.3.value] −99.97%
 [scenes.31.data.source] Yahoo Finance ^NDX 일봉. 2010년 2월 전 QLD, TQQQ는 지수 하루 등락 2배, 3배에서 1년 비용 1.22%, 2.42%를 뺀 계산값
 [scenes.32.lines.0.text] 넣은 돈보다 적게 끝난 경우도 봤습니다.
 [scenes.32.lines.1.text] 20년 동안 갖고 있어도 TQQQ가 손해를 본 날이 23.9%였습니다.
@@ -521,10 +524,10 @@
 [scenes.43.lines.2.text] 매달 나눠 사는 경우는 결과가 다르고, 오늘 숫자에는 없습니다.
 [scenes.43.data.title.0] 목돈을 한 번에 넣었다면,
 [scenes.43.data.title.1] 언제 샀느냐에 따라 결과가 크게 달랐다
-[scenes.43.data.sub] 오늘 숫자는 한 번에 사서 그대로 둔 경우
+[scenes.43.data.sub] 2026년 11월 27일 기준, 한 번에 사서 그대로 둔 경우
 [scenes.43.data.chart] list
 [scenes.43.data.list.rows.0.name] 2000년 3월 고점
-[scenes.43.data.list.rows.0.value] TQQQ 원금의 29%
+[scenes.43.data.list.rows.0.value] TQQQ 0.29배, 지수 5.83배
 [scenes.43.data.list.rows.1.name] 2021년 11월 고점
 [scenes.43.data.list.rows.1.value] TQQQ 1.16배, QQQ 1.66배
 [scenes.43.data.list.rows.2.name] 2010년 2월 상장일

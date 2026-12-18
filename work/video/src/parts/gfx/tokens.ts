@@ -1,0 +1,49 @@
+// 영상 그래프 토큰 — work/research/design_1218/tokens.md(12/18 사장님 채택 "추천안으로 가자")와 같은 값.
+// 바꾸려면 tokens.md부터 고치고 여기를 맞춘다. 카드·그림자·둥근 모서리·알약 막대·회색 트랙은 두지 않는다(gfxgate.py가 막음).
+import React from 'react';
+import {continueRender, delayRender, staticFile} from 'remotion';
+
+export const C = {
+  bg: '#ffffff', ink: '#1a1a1a', tx2: '#5c5c5c', tx3: '#8c8c8c', grid: '#e1e1e1', shade: '#f0f0f0',
+  acc: '#ff5a00', g1: '#4d4d4d', g2: '#b4b4b4', up: '#f04452', down: '#3182f6',
+} as const;
+export type Tone = 'acc' | 'g1' | 'g2' | 'ink' | 'up' | 'down';
+export const tone = (t?: Tone) => C[t ?? 'g2'];
+
+export const FONT = 'PDV, PD, sans-serif';
+export const T = {   // px / 굵기 — tokens.md 2절
+  title: [60, 700], sub: [30, 400], labelStrong: [34, 700], valueHl: [48, 800],
+  axis: [24, 500], note: [24, 500], source: [22, 400],
+} as const;
+
+export type Orient = 'h' | 'v';   // h = 1920×1080, v = 1080×1920(쇼츠)
+export type Rect = {x0: number; x1: number; y0: number; y1: number};
+export type Layout = {
+  W: number; H: number; L: number; R: number; markY: number; titleY: number; titleLH: number; subGap: number; subLH: number;
+  plot: Rect; srcY: number;
+};
+// 가로: build_samples.py 좌표 그대로. 세로: 쇼츠 위 220·아래 420px은 화면 단추·자막 자리라 비운다.
+export const layout = (o: Orient = 'h'): Layout => o === 'h'
+  ? {W: 1920, H: 1080, L: 120, R: 1800, markY: 92, titleY: 196, titleLH: 72, subGap: 56, subLH: 40, plot: {x0: 120, x1: 1800, y0: 330, y1: 900}, srcY: 1030}
+  : {W: 1080, H: 1920, L: 64, R: 1016, markY: 228, titleY: 330, titleLH: 74, subGap: 58, subLH: 40, plot: {x0: 64, x1: 1016, y0: 0, y1: 1380}, srcY: 1470};
+
+// 제목·부제 줄 수에 따라 그래프 위 끝을 내린다(세로는 줄바꿈이 잦다).
+export const plotTop = (lo: Layout, titleLines: number, subLines: number) =>
+  Math.max(lo.plot.y0, lo.titleY + (titleLines - 1) * lo.titleLH + lo.subGap + (subLines - 1) * lo.subLH + 78);
+
+export const lines = (s?: string | string[]) => (s == null ? [] : Array.isArray(s) ? s : [s]);
+
+// 진행 0→1 (멈춤 없이 부드럽게 끝남)
+export const prog = (f: number, start: number, dur: number) => {
+  const t = Math.min(1, Math.max(0, (f - start) / Math.max(1, dur)));
+  return 1 - Math.pow(1 - t, 3);
+};
+
+// 글꼴: Pretendard 가변(OFL). 다 받은 뒤 그린다(BD1 useFont과 같은 이유).
+export const useGfxFont = () => {
+  const [h] = React.useState(() => delayRender('gfx 글꼴'));
+  React.useEffect(() => {
+    new FontFace('PDV', `url(${staticFile('fonts/PretendardVariable.woff2')})`, {weight: '100 900'}).load()
+      .then((x) => { document.fonts.add(x); continueRender(h); }).catch((e) => { console.error(e); continueRender(h); });
+  }, [h]);
+};

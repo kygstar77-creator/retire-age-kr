@@ -254,6 +254,9 @@ def gates(ep, vid=VID, write_text=True):
     c_ok, msgs = cumulative_check(props); ok &= c_ok
     out += msgs or ['통과 · 누적 구간 막대 없음']
     l_ok, l_msg = logo_check(props); ok &= l_ok; out.append(l_msg)
+    # 12/18 사장님 채택안(design_1218/tokens.md): 그래프 장면은 gfx 부품만 — 옛 카드·알약 막대·0 아닌 막대·꼬리표 제목을 막는다
+    import gfxgate as _gg
+    g_ok, g_lines = _gg.check(ep, vid, props); ok &= g_ok; out += g_lines
     vp = os.path.join(ep, 'voice.json')
     if os.path.exists(vp):
         v_ok, res = voice_check(json.load(open(vp, encoding='utf-8'))); ok &= v_ok

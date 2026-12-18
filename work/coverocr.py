@@ -91,6 +91,8 @@ def _classify(lines, spoken, fixed):
         n = norm(l)
         if len(re.findall(r'[가-힣]', n)) < 4: continue
         if any(_best(n, f)[0] >= 0.9 for f in F if len(f) >= len(n)): continue   # 칸·머리 글
+        # 12/18 sn1s_peak still: OCR이 칸 글 앞에 헛글자 둘('十쪅테500이 이긴 건' ← 칸 'S&P500이 이긴 건')을 붙여 줄이 칸 글보다 길었다 → 칸 글이 줄 안에 거의 그대로(0.9) 있고 남는 글자가 2자 이하면 칸 글
+        if any(_best(f, n)[0] >= 0.9 for f in F if len(f) < len(n) <= len(f) + 2 and len(re.findall(r'[가-힣]', f)) >= 4): continue
         cand = [(r, i) for r, i in (_best(n, x) for x in S if len(x) >= len(n) - 1) if r >= SIM]
         if not cand: continue
         r, i = max(cand)

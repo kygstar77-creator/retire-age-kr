@@ -1,0 +1,16 @@
+{
+ "mp4": "work/video/out/sn1s_peak_c1_v3ds.mp4",
+ "mp4_mtime": 1797593835.2286434,
+ "t": 17.7,
+ "frame": 531,
+ "scene": 2,
+ "caption": null,
+ "mode": "still(자막 줄 비움)",
+ "ocr": [
+  "나스닥100 가장 비쌀 때 샀다면?",
+  "그런 달78번 중 S&P500 12번十",
+  "十쪅테500이 이긴 건",
+  "8번 중 12버"
+ ],
+ "by": "covergrab.py --still"
+}

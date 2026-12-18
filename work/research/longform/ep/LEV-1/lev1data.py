@@ -288,7 +288,7 @@ _tq10 = from_(TQ, T0); chk('TQQQ 2010 끝', _tq10[-1][1], 238.1, 1)
 G['future'] = dict(title=['2010년 뒤 숫자는', '한 흐름만 담고 있다'], sub='2010년 2월 11일에 넣은 1이 몇 배가 됐나, 실제 TQQQ', chart='line',
                    line=dict(x=dict(min=yf(T0), max=2040.0, ticks=yt(2010, 2020, 2030, 2040)), y=dict(max=450, step=150, unit='배'),
                              series=[dict(name='TQQQ', end='238.1배', pts=pts(_tq10, 4), tone='acc')],
-                             shade={'from': yf(LAST), 'to': 2040.0, 'label': '이 뒤는 아무도 모른다'}),
+                             shade={'from': yf(LAST), 'to': 2040.0, 'label': '이 뒤는 아무도 모른다', 'dash': True}),
                    source='Yahoo Finance TQQQ 일봉(수정 종가), 2010-02-11 → 2026-11-27')
 G['check'] = dict(title='레버리지 ETF 수익 숫자는, 언제부터 본 숫자인지 먼저', chart='ask',
                   source='TQQQ, QLD 지난 가격: Yahoo Finance 과거 시세(수정 종가)')

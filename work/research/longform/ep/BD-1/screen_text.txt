@@ -328,11 +328,6 @@
 [scenes.26.data.d.schools.1.name] 분당초
 [scenes.26.data.d.bubbles.0.name] 시범현대 · 발표 전 1년 → 최근 1년
 [scenes.26.data.d.bubbles.0.text] +64.6%
-[scenes.26.data.d.chart.title] 전용 84㎡ 실거래
-[scenes.26.data.d.chart.sub] 점 하나 = 거래 하나 · 점선 = 선도지구 발표
-[scenes.26.data.d.chart.unit] 억
-[scenes.26.data.d.chart.marks.0.label] 14억 9천만 원
-[scenes.26.data.d.chart.marks.1.label] 20억 7천만 원
 [scenes.26.data.d.recent.title] 11월 전용 84㎡ 거래
 [scenes.26.data.d.recent.rows.0.date] 11월 16일
 [scenes.26.data.d.recent.rows.0.fl] 13층

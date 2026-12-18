@@ -225,6 +225,9 @@ SB = {'name': '시범현대', 'addr': '서현동 · 중앙공원로 20', 'tag': 
       'hi': [{'at': 0, 'key': 'f0'}, {'at': 1, 'key': 'f1'}, {'at': 2, 'key': 'f3'}, {'at': 3, 'key': 'recent'}], 'source': CREDIT_SRC}
 assert [r['amt'] for r in SB['recent']['rows']] == ['22억 4,500만 원', '21억 8,500만 원'], SB['recent']
 for m in SB['chart']['marks']: assert any(x['ym'] == m['ym'] and x['d'] == m['d'] and x['amt'] == m['amt'] for x in sb_d), m
+# 12/19 손품 세 쪽(b8c5ba9): 이 장면 말 줄은 단지 사실 3줄 + 11월 거래 1줄이라 그래프 쪽(B)까지 넣으면 B·C가 2초씩만 보임.
+#   B(84㎡ 실거래 점, 14억 9천만 → 20억 7천만)는 바로 앞 판(장면 25)과 같은 내용 → 이 장면에서는 빼고 A(사실) → C(11월 거래)만
+SB.pop('chart')
 
 # 파크타운 서안(수내동 52) — way 476887056 + 1376904947 · 수내역 node 6312484224 · 같은 구역 나머지 경계는 점선
 sa_w = [476887056, 1376904947]; sa_ll = cen(sa_w); sa_st = node(6312484224); sa_d = deals('파크타운(서안)')

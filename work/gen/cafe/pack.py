@@ -1775,7 +1775,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
             # 12/18 sam37: 굳은 개요의 어색한 소제목 — '분기 배당을 다음 수령액에 반영하면 얼마일까?'(절 내용은 분기 배당 변화·누적·연도 목록),
             #   '확정 배당과 주주환원 전망의 차이는 무엇일까?'(절 내용은 결의 총액·지급일·잔여 재원 예상치, 차이 설명 없음 → 제목·소제목 질문 아니오) → 절 내용 말로
             D = _doc(pkg); hd = {r'## 분기 배당을 다음 수령액에 반영하면 얼마일까\?': '## 분기 배당은 얼마나 달라졌을까?',
-                                 r'## 확정 배당과 주주환원 전망의 차이는 무엇일까\?': '## 3분기 배당 총액과 남은 주주환원 재원은 얼마일까?'}
+                                 r'## 확정 배당과 주주환원 전망의 차이는 무엇일까\?': '## 3분기 배당 총액은 얼마일까?', r'## 3분기 배당 총액과 남은 주주환원 재원은 얼마일까\?': '## 3분기 배당 총액은 얼마일까?'}
             for d1 in D:
                 for i, l in enumerate(d1['lines']):
                     for k, v in hd.items():
@@ -1830,8 +1830,8 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                         if not q3 or not isinstance(l, (str, list)): continue
                         for si, t in enumerate([l] if isinstance(l, str) else l):
                             mz = re.search(r'(?:이 )?누적(?:액|분)?은 1분기 ([\d,]+원)과 2분기 ([\d,]+원)에 3분기 배당(?:금)?(?: [\d,]+원)?을 더한 값(?:입니다|이에요)\.', t)
-                            if not mz or '잔여 재원' in t: continue
-                            n = t.replace(mz[0], f'이 누적액은 1분기 {mz[1]}과 2분기 {mz[2]}에, 회사가 주주환원 잔여 재원으로 결의한 3분기 {q3[1]}을 더한 값입니다.')
+                            if not mz or '결의로 정해진' in t: continue
+                            n = t.replace(mz[0], f'이 누적액은 1분기 {mz[1]}과 2분기 {mz[2]}에, 3분기 30조원 규모 현금배당 결의로 정해진 3분기 {q3[1]}을 더한 값입니다.')
                             if isinstance(l, str): d1['lines'][i] = n
                             else: l[si] = n
                             log.append('누적 구성 문장에 결의 사유 붙임: ' + t[:50])
@@ -1959,6 +1959,12 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                             my = re.search(r'(\d{4})년 [1-4]분기', t)
                             n = re.sub(r'(현재 공시 전)[^.]*\.', (r'\1이라, ' + my[1] + '년 연간 배당 합계는 아직 정해지지 않았어요.') if my else r'\1이에요.', t)
                             if n != t: parts[si] = n; ch = True; log.append('고정 한계 줄 되돌림: ' + t[:50])
+                            continue
+                        if t and '잔여 재원' in t:   # 12/18 sam47 understand 미달: 독자가 '주주환원 잔여 재원'과 실제 배당금을 헷갈리고 3분기 배당을 특별 배당으로 읽음
+                            if re.search(r'잔여 재원[^.]{0,30}(?:예상|규모로)', t) and not re.search(r'결의', t):
+                                parts[si] = ''; ch = True; log.append('잔여 재원 예상 문장 뺌: ' + t[:50]); continue
+                            n = re.sub(r'(?:회사가 )?주주환원 잔여 재원으로 ', '회사가 ', t).replace('회사가 회사가', '회사가')
+                            if n != t: parts[si] = n; ch = True; log.append('잔여 재원 말 뗌: ' + t[:50])
                             continue
                         mc = t and re.match(r'(.+?\d[\d,]*(?:원|%))(?:은|는|이며|이고)?,? [^.\d]{0,30}?(?:에 한정됩니다|에 한정돼요|[과와]는 구분돼요|[과와]는 구분됩니다)\.$', t)
                         if mc:   # sam46 끝 판정: 고치기가 '…총액은 30,003,…원이며, 실제 지급액과는 구분돼요'·'…566원은 해당 분기 배당액에 한정됩니다'를 넣어 한계가 셋 → 값만
@@ -2152,7 +2158,7 @@ def code_fix(pkg, medium='cafe', cafe_pkg=None, official=None, bases=()):
                     r'주주환원 잔여 재원\((\d)년간 총 FCF (\d+)%', ' '.join(d.get('snippets', [])))] if mm), None)
                 why2 = ''
                 if rz:   # sam28·29: 풀어 쓴 '3년간 잉여현금흐름의 50%를 … 남은 재원을 배당에 썼기 때문'은 두 번 다 '공시한 이유로 답하는가' 아니오 → 공시 낱말 그대로 '주주환원 잔여 재원'
-                    why = f"이렇게 커진 것은 회사가 주주환원 잔여 재원으로 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요."
+                    why = f"이렇게 커진 것은 회사가 {m[1].split()[-1]}에 {m[2]}을 하기로 결의했기 때문이에요."
                 at = None
                 for li, l in enumerate(ld['lines']):
                     if isinstance(l, list):

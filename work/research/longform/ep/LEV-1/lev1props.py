@@ -96,7 +96,7 @@ ASK = json.load(open(ASKF, encoding='utf-8'))['asks'] if os.path.exists(ASKF) el
 
 def ask(ch, idx):
     # 12/18 gfxgate: 옛 장 카드(kind ask)는 막힌다 → gfx ask(질문 = 대본 장 제목, 'N장' 꼬리표 없음)
-    s = S('gfx', idx, title=HEADS[ch], chart='ask')
+    s = S('gfx', idx, title=HEADS[ch], chart='ask'); s['ch'] = True   # 장 시작(값 없는 판의 ask 배치와 구별)
     if not idx: s['lines'].append(silent(ASK_SILENT)); s['frames'] += ASK_SILENT
     return s
 
@@ -175,12 +175,12 @@ for a, b in zip(scenes, scenes[1:]):
 short = [(s['data']['src'], s['data']['_need'], s['data']['_have']) for s in scenes if '_need' in s['data'] and s['data']['_need'] > s['data']['_have'] + 0.5]
 runs, cur = [], 0
 for s in scenes[:-1]:
-    if s['kind'] in ('gfx', 'lsp') and s['data'].get('chart') != 'ask': cur += s['frames']
+    if s['kind'] in ('gfx', 'lsp') and not s.get('ch'): cur += s['frames']
     else: runs.append(cur); cur = 0
 runs.append(cur)
 tot = sum(s['frames'] for s in scenes) + TAIL
 live = sum(s['frames'] for s in scenes if s['kind'] == 'broll' or s['kind'] == 'pic')
-_bstat = sorted(((s['frames'] / FPS, BOARDS[k]) for k, s in enumerate(x for x in scenes if x['kind'] in ('gfx', 'lsp') and x['data'].get('chart') != 'ask')), reverse=True)[:3]
+_bstat = sorted(((s['frames'] / FPS, BOARDS[k]) for k, s in enumerate(x for x in scenes if x['kind'] in ('gfx', 'lsp') and not x.get('ch'))), reverse=True)[:3]
 stat = (f'{tot / FPS:.1f}초({tot / FPS / 60:.2f}분){" (녹음 없는 줄 어림 포함)" if stale else ""} · 장면 {len(scenes)} · 판 {len(set(BOARDS))}장 · 실사 {live / tot * 100:.1f}%'
         f' · 판 묶음 최장 {max(runs) / FPS:.1f}초(12/3 사장님: 참고만) · 가장 긴 판 {[(round(a, 1), b.split("/")[-1]) for a, b in _bstat]} · 실사 모자람 {short}')
 if not CHECK: assert not short, stat
@@ -227,14 +227,14 @@ assert not bad, bad
 CHS = [str(k) for k in range(1, 8)]
 _st, _a = [], 0
 for s in scenes:
-    if s['data'].get('chart') == 'ask': _st.append(_a)
+    if s.get('ch'): _st.append(_a)
     _a += s['frames']
 assert len(_st) == len(CHS), _st
 _st8 = sum(s['frames'] for s in scenes[:next(k for k, s in enumerate(scenes) if s['kind'] == 'gfx' and s['data'].get('title') == LG['summary']['title'])])
-_hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x['data'].get('chart') == 'ask'])]
+_hd = [[a - 15, a + s['frames']] for a, s in zip(_st, [x for x in scenes if x.get('ch')])]
 _t = 0
 for s in scenes:   # 12/18 디자인 채택: 그래프 판 위에는 장 꼬리표를 두지 않는다(tokens.md 금지 목록)
-    if s['kind'] in ('gfx', 'lsp') and s['data'].get('chart') != 'ask': _hd.append([_t, _t + s['frames']])
+    if s['kind'] in ('gfx', 'lsp') and not s.get('ch'): _hd.append([_t, _t + s['frames']])
     _t += s['frames']
 _dk, _t = [], 0
 for s in scenes:

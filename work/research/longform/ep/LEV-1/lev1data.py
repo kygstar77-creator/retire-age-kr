@@ -147,11 +147,10 @@ G['card238'] = dict(title='TQQQ 상장일에 산 돈은 238.1배가 됐다', sub
                     barv=dict(cols=[col('QQQ', 17.2, '17.2배'), col('QLD', 87.4, '87.4배'), col('TQQQ', 238.1, '238.1배', True)], max=250, step=50, unit='배'),
                     source=SRC_Y)
 G['line1985'] = dict(title='나스닥100 지수는 1985년 112에서 2026년 26,726까지 올랐다',
-                     sub=f'1985년 10월 1일부터 2026년 11월 27일까지 종가, 거래일 {NDAYS:,}일. 거래일마다 그날 샀다고 보고 비교', chart='line',
-                     line=dict(x=dict(min=1985.75, max=2027.0, ticks=yt(1990, 2000, 2010, 2020)), y=dict(max=4, step=1, unit='만'),
+                     sub=f'1985년 10월 1일부터 2026년 11월 27일까지 종가, 세로축 단위 만, 거래일 {NDAYS:,}일', chart='line',
+                     line=dict(x=dict(min=1985.75, max=2027.0, ticks=yt(1990, 2000, 2010, 2020)), y=dict(max=4, step=1),
                                series=[dict(name='나스닥100 지수', end='26,726', pts=NDXM, tone='g1')],
-                               shade={'from': 1985.75, 'to': yf(T0), 'label': '2010년 2월 전 TQQQ는 계산값, 실제 가격 아님'},
-                               annots=[dict(t=NDXM[0][0], v=NDXM[0][1], text='1985년 10월 112', dx=40, dy=-120, at=0, late=30)]),
+                               annots=[dict(t=NDXM[0][0], v=NDXM[0][1], text='1985년 10월 112', dx=140, dy=-190, at=0, late=30)]),
                      source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
 G['eq1'] = dict(title='하루 +10%, 다음 날 −10%면 TQQQ는 9%를 잃는다', sub='100을 넣었을 때, 산수 예, 비용 뺌', chart='list',
                 list=dict(head=['처음', '하루 +10%', '다음 날 −10%', '결과'], nameW=460, rows=[
@@ -201,7 +200,7 @@ G['three'] = dict(title='고점에 산 세 번, TQQQ 결과는 모두 달랐다'
                   list=dict(head=['산 뒤 TQQQ', '같은 때 나스닥100'], nameW=460, rows=[
                       row('2000-03-10 고점', ['0.29배', '지수 5.83배']), row('2007-10-31 고점', ['49.98배', '지수 11.94배']), row('2021-11-19 고점', ['1.16배', 'QQQ 1.66배'])]),
                   source='Yahoo Finance 일봉. 2010년 2월 전 TQQQ는 계산값, 2021-11-19는 실제 가격')
-G['note'] = dict(title='지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아니다', sub='1985년 10월부터 거래일마다 샀다고 보고, 지나간 날짜 가운데 몇 %인지', chart='none',
+G['note'] = dict(title='지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아니다', chart='ask',   # 값 없는 판 = ask 배치(코디 12/18)
                  source='Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27')
 G['card736'] = dict(title='20년을 들면 TQQQ가 지수보다 적게 남은 날이 73.6%였다',
                     sub='1985년 10월부터 거래일마다 샀다고 보고, 들고 있던 기간별로 TQQQ가 나스닥100 지수보다 적게 남은 날', chart='barv',
@@ -226,7 +225,7 @@ G['mdd'] = dict(title='가장 크게 빠질 때 TQQQ는 −99.97%, 지수는 −
                 source='Yahoo Finance ^NDX 일봉. ' + CALC)
 G['under'] = dict(title='TQQQ는 20년을 들어도 23.9%의 날에 원금보다 적게 끝났다', sub='1985년 10월부터 거래일마다 사서 20년 들었을 때, 원금보다 적게 끝난 날', chart='barv',
                   barv=dict(cols=[col('TQQQ', 23.9, '23.9%', True), col('나스닥100 지수', 0, '0%')], max=30, step=10, unit='%',
-                            note='FRED 나스닥100 자료로 다시 계산하면 TQQQ 29.4%'), source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전 TQQQ는 계산값')
+), source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전 TQQQ는 계산값. FRED 나스닥100 자료로 다시 계산하면 TQQQ 29.4%')
 G['dots'] = dict(title='20년을 들면 QLD가 TQQQ보다 더 남은 날이 78.9%였다', sub='1985년 10월부터 거래일마다 산 날 가운데 QLD가 TQQQ보다 더 남은 날', chart='barv',
                  barv=dict(cols=[col('10년 들고', 52.2, '52.2%'), col('20년 들고', 78.9, '78.9%', True)], max=100, step=25, unit='%'),
                  source='1985-10-01부터 거래일마다 산 날. 2010년 2월 전은 계산값')
@@ -246,7 +245,7 @@ G['rule2'] = dict(title='종목 하나를 2배, 3배로 따라가는 ETF는 현�
 G['who'] = dict(title='목돈을 한 번에 넣었다면, 산 날이 결과를 크게 갈랐다', sub='오늘 숫자는 한 번에 사서 그대로 둔 경우', chart='list', list=dict(nameW=460, rows=[
     row('한 번에 넣은 목돈', '산 날이 고점 근처였는지가 갈랐다', hl=True), row('매달 나눠 넣는 돈', '오늘 숫자에 없음')]),
                 source='한 번에 사서 그대로 둔 경우. 환율, 세금 뺀 달러 기준')
-G['check'] = dict(title='레버리지 ETF 수익 숫자는, 언제부터 본 숫자인지 먼저', chart='none',
+G['check'] = dict(title='레버리지 ETF 수익 숫자는, 언제부터 본 숫자인지 먼저', chart='ask',
                   source='TQQQ, QLD 지난 가격: Yahoo Finance 과거 시세(수정 종가)')
 G['summary'] = dict(title='산 날에 따라 결과가 크게 갈렸다', chart='list', list=dict(nameW=460, rows=[
     row('1985년부터 산 날', '20년 들고 TQQQ가 적게 남은 날 73.6%'), row('고점에 산 날', '2000년 3월 원금의 29%, 2007년 10월 49.98배'),

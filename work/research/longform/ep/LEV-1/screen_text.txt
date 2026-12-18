@@ -34,12 +34,10 @@
 [scenes.3.lines.0.text] 그래서 1985년 10월부터 지금까지 거래일마다, 그날 샀다면 몇 년 뒤 TQQQ와 나스닥100 지수 중 어느 쪽이 더 남았는지 비교했습니다.
 [scenes.3.lines.1.text] 2010년 전에는 TQQQ가 없었으니까, 그때 가격은 나스닥100 지수의 하루 등락을 세 배로 계산한 거예요.
 [scenes.3.data.title] 나스닥100 지수는 1985년 112에서 2026년 26,726까지 올랐다
-[scenes.3.data.sub] 1985년 10월 1일부터 2026년 11월 27일까지 종가, 거래일 10,370일. 거래일마다 그날 샀다고 보고 비교
+[scenes.3.data.sub] 1985년 10월 1일부터 2026년 11월 27일까지 종가, 세로축 단위 만, 거래일 10,370일
 [scenes.3.data.chart] line
-[scenes.3.data.line.y.unit] 만
 [scenes.3.data.line.series.0.name] 나스닥100 지수
 [scenes.3.data.line.series.0.tone] g1
-[scenes.3.data.line.shade.label] 2010년 2월 전 TQQQ는 계산값, 실제 가격 아님
 [scenes.3.data.line.annots.0.text] 1985년 10월 112
 [scenes.3.data.source] Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27
 [scenes.4.data.title] 3배는 하루 단위로 움직인다
@@ -267,8 +265,7 @@
 [scenes.20.data.side] left
 [scenes.21.lines.0.text] 지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아닙니다.
 [scenes.21.data.title] 지나간 날짜에서 나온 비율이라, 앞으로의 확률은 아니다
-[scenes.21.data.sub] 1985년 10월부터 거래일마다 샀다고 보고, 지나간 날짜 가운데 몇 %인지
-[scenes.21.data.chart] none
+[scenes.21.data.chart] ask
 [scenes.21.data.source] Yahoo Finance ^NDX 일봉, 1985-10-01 → 2026-11-27
 [scenes.22.lines.0.text] 1년을 들고 있었다면 TQQQ가 적게 남은 날은 30.2%였습니다.
 [scenes.22.lines.1.text] 10년이면 37.4%였고요.
@@ -357,8 +354,7 @@
 [scenes.27.data.barv.cols.1.name] 나스닥100 지수
 [scenes.27.data.barv.cols.1.label] 0%
 [scenes.27.data.barv.unit] %
-[scenes.27.data.barv.note] FRED 나스닥100 자료로 다시 계산하면 TQQQ 29.4%
-[scenes.27.data.source] 1985-10-01부터 거래일마다 산 날. 2010년 2월 전 TQQQ는 계산값
+[scenes.27.data.source] 1985-10-01부터 거래일마다 산 날. 2010년 2월 전 TQQQ는 계산값. FRED 나스닥100 자료로 다시 계산하면 TQQQ 29.4%
 [scenes.28.lines.0.text] 다만 지금 와서 많이 오른 지수를 보고 있는 거라, 다른 지수였다면 결과가 더 나빴을 수 있습니다.
 [scenes.28.data.license] Pexels 6711918 무료(Martina Tomšič)
 [scenes.28.data.say] 다른 지수였다면
@@ -451,7 +447,7 @@
 [scenes.37.data.side] left
 [scenes.38.lines.0.text] 그래서 레버리지 ETF 수익 숫자를 볼 때는, 언제부터 본 숫자인지를 먼저 확인하면 됩니다.
 [scenes.38.data.title] 레버리지 ETF 수익 숫자는, 언제부터 본 숫자인지 먼저
-[scenes.38.data.chart] none
+[scenes.38.data.chart] ask
 [scenes.38.data.source] TQQQ, QLD 지난 가격: Yahoo Finance 과거 시세(수정 종가)
 [scenes.39.lines.0.text] TQQQ와 QLD의 지난 가격은 야후 파이낸스 과거 시세에서 상장일부터 볼 수 있습니다. 분배금을 다시 넣은 가격은 '수정 종가' 칸이고요.
 [scenes.39.lines.1.text] 오늘 숫자는 지난 가격으로 계산한 결과이고, 앞으로의 수익을 말하는 건 아닙니다.

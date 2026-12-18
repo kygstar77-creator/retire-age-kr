@@ -264,8 +264,25 @@ def gates(ep, vid=VID, write_text=True):
     return ok, out
 
 # ───────────────────────── 4. 겹침(렌더 전) · 같은 화면 8초(렌더 뒤) — U5 ─────────────────────────
+def _rel_imports(ep, vid=VID):
+    """본 tsx가 상대 경로로 가져오는 모든 tsx(./bd1s/Tour 등, 한 단계 더 따라감). 겹침 캐시 무효화용 — 12/18 bd1s/Tour.tsx를 고쳐도 옛 겹침 결과를 다시 쓰던 구멍.
+    screen_text(tsx_files)는 바꾸지 않는다(서명된 화면 글자 해시가 달라지지 않게)."""
+    main = os.path.join(vid, 'src', comp_id(ep) + '.tsx')
+    if not os.path.exists(main): return []
+    seen, todo = [], [main]
+    while todo:
+        f = todo.pop()
+        if f in seen: continue
+        seen.append(f)
+        if len(seen) > 60: break
+        for m in re.finditer(r"from\s+'(\.{1,2}/[\w./-]+)'", open(f, encoding='utf-8').read()):
+            q = os.path.normpath(os.path.join(os.path.dirname(f), m.group(1)))
+            for c in (q + '.tsx', q + '.ts', os.path.join(q, 'index.tsx')):
+                if os.path.exists(c): todo.append(c); break
+    return seen
+
 def _ov_sources(ep, vid=VID):
-    return [props_path(ep, vid)] + tsx_files(ep, vid) + glob.glob(os.path.join(vid, 'src', 'motion', '*.tsx')) + glob.glob(os.path.join(vid, 'src', 'parts', '*.tsx'))
+    return [props_path(ep, vid)] + list(dict.fromkeys(tsx_files(ep, vid) + _rel_imports(ep, vid))) + glob.glob(os.path.join(vid, 'src', 'motion', '*.tsx')) + glob.glob(os.path.join(vid, 'src', 'parts', '*.tsx'))
 
 def overlap_check(ep, vid=VID, every=OV_EVERY):
     """(ok, [줄]). node ovcheck.mjs로 렌더 중 숫자 글자 가림을 잰다. props·tsx가 overlap.json보다 새것이 아니면 다시 재지 않는다."""

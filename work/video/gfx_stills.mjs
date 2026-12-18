@@ -16,3 +16,5 @@ for (const it of items) {
   await renderStill({composition: comp, serveUrl, output: out, frame, inputProps: props, imageFormat: 'png'});
   console.log('저장', out);
 }
+// 번들은 public/ 전체(약 3.7GB)를 임시 폴더에 복사한다 — 12/18 디스크 0MB 사고. 끝나면 지운다
+fs.rmSync(serveUrl.replace(/^file:\/\/\/?/, ''), {recursive: true, force: true});

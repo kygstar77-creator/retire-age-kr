@@ -76,8 +76,15 @@ export const Line: React.FC<LineProps> = ({x, y, series, shade, annots = [], dra
         return <path key={i} d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} fill="none" stroke={tone(s.tone)}
                      strokeWidth={s.width ?? (hl ? 5 : 3)} strokeLinejoin="round" strokeLinecap="round" />;
       })}
-      {series.filter((s) => s.end).map((s, i) => {
-        const last = s.pts[s.pts.length - 1][1], yy = Y(last) + (s.dy ?? 0), hl = s.tone === 'acc';
+      {(() => {   // 끝 이름표가 겹치지 않게 위아래로 벌린다(간격 H 44 / V 66)
+        const es = series.filter((s) => s.end).map((s) => ({s, y: Y(s.pts[s.pts.length - 1][1]) + (s.dy ?? 0)})).sort((a, b) => a.y - b.y);
+        const gap = H ? 44 : 66;
+        for (let i = 1; i < es.length; i++) if (es[i].y - es[i - 1].y < gap) es[i].y = es[i - 1].y + gap;
+        const over = es.length ? es[es.length - 1].y - y1 : 0;
+        if (over > 0) es.forEach((e) => { e.y -= over; });
+        return es;
+      })().map(({s, y: yy}, i) => {
+        const hl = s.tone === 'acc';
         const col = hl ? C.acc : C.g1, op = prog(f, start + 4 + (hl ? 10 : 0) + draw - 6, 10);
         return H
           ? <text key={i} x={x1 + 20} y={yy} dominantBaseline="central" fontFamily="PDV, PD, sans-serif" opacity={op}>

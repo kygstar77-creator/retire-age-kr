@@ -28,16 +28,42 @@ BAD_KEYS = {'radius', 'rounded', 'borderRadius', 'track', 'shadow', 'boxShadow',
 BAR_START_KEYS = {'min', 'base', 'from0', 'domain', 'start0', 'yMin', 'xMin'}              # barh·barv 안에서만 막음(선의 x.min은 필수값)
 
 # 부품 tokens.ts layout·plotTop·fitBarH·fitList와 같은 식(고치면 둘 다)
-LAYOUT = {'h': dict(y0=330, y1=900, titleY=196, titleLH=72, subGap=56, subLH=40),
+CAPTION_H = (862, 962)   # 롱폼 자막(CapLift) 상자 — BD-1 스틸 실측 y 865~960 — 그래프 글자가 여기 들어오면 가림
+SOURCE_H = 1000          # 출처 줄 글자 위 끝(출처 y 1030, 22px)
+LAYOUT = {'h': dict(y0=330, y1=800, titleY=196, titleLH=72, subGap=56, subLH=40),
           'v': dict(y0=0, y1=1380, titleY=330, titleLH=74, subGap=58, subLH=40)}
 def _n(x): return 0 if x in (None, '') else (len(x) if isinstance(x, list) else 1)
+_FONTS = {}
+def text_w(s, size, bold=True):
+    """Pretendard로 잰 글자 폭(px). PIL·글꼴이 없으면 None(확인 안 함)."""
+    try:
+        from PIL import ImageFont
+        k = (size, bold)
+        if k not in _FONTS: _FONTS[k] = ImageFont.truetype(os.path.join(VID, 'public', 'fonts', 'pd700.ttf' if bold else 'pd500.ttf'), size)
+        return _FONTS[k].getlength(s)
+    except Exception: return None
+def width_check(tag, d):
+    o = 'v' if d.get('orient') == 'v' else 'h'; W = 1680 if o == 'h' else 952; out = []
+    def chk(items, size, bold, lim, what):
+        for t in (items if isinstance(items, list) else [items]):
+            if not t: continue
+            w = text_w(str(t), size, bold)
+            if w is not None and w > lim: out.append(f'{tag}: {what} "{str(t)[:24]}…" 폭 {w:.0f}px가 칸 {lim}px를 넘음 — 줄을 나누거나(배열) 줄일 것')
+    chk(d.get('title'), 60, True, W, '제목'); chk(d.get('sub'), 30, False, W, '부제')
+    ch = d.get('chart')
+    if ch == 'barh' and o == 'h':
+        for r in (d.get('barh') or {}).get('rows') or []: chk(r.get('name'), 34, True, 500, '막대 이름')
+    if ch == 'list' and o == 'h':
+        lst = d.get('list') or {}
+        for r in lst.get('rows') or []: chk(r.get('name'), 34, True, (lst.get('nameW') or 620) - 30, 'list 이름')
+    return out
 def plot_y(d):
     o = 'v' if d.get('orient') == 'v' else 'h'; L = LAYOUT[o]
     sub = d.get('sub') if d.get('chart') != 'ask' else (d.get('sub') or (d.get('ask') or {}).get('hint'))
     tl, sl = max(1, _n(d.get('title'))), max(1, _n(sub))
     return o, max(L['y0'], L['titleY'] + (tl - 1) * L['titleLH'] + L['subGap'] + (sl - 1) * L['subLH'] + 78), L['y1']
-def fit_barh(n, note, o, y0, y1):
-    top, base, minp, nh = y0 + 30, (190 if o == 'h' else 230), (84 if o == 'h' else 130), (92 if note else 0)
+def fit_barh(n, note, o, y0, y1, sub=True):
+    top, base, minp, nh = y0 + 30, (190 if o == 'h' else 230), ((84 if sub else 64) if o == 'h' else 130), (92 if note else 0)
     need = lambda p: top + 25 + p * (n - 0.5) + min(96, p / 2) / 2 + min(82, p * 0.43) + nh
     p = base
     while p > minp and need(p) > y1: p -= 1
@@ -144,6 +170,7 @@ def scene_check(i, s):
     elif CHIP.match(t): probs.append(f"{tag}: 제목 앞 'N장 ·' 꼬리표를 빼고 결론 문장만")
     elif len(t.replace(' ', '')) < 8: probs.append(f'{tag}: 제목이 너무 짧음(결론 문장 8자 이상) — "{t}"')
     elif d.get('chapter') and t == str(d['chapter']).strip(): probs.append(f'{tag}: 제목이 장 이름과 같음 — 결론 문장으로')
+    probs += width_check(tag, d)
     if not d.get('source') and ch != 'ask': probs.append(f'{tag}: 출처 없음')
     if ch in ('barh', 'barv'):
         b = d.get(ch) or {}; rows = b.get('rows' if ch == 'barh' else 'cols') or []
@@ -156,7 +183,7 @@ def scene_check(i, s):
             if isinstance(mx, (int, float)) and v > mx: probs.append(f'{tag}: {r.get("name")}={v}가 max {mx}를 넘어 잘림')
         if sum(1 for r in rows if r.get('hl') or r.get('tone') == 'acc') > 1: probs.append(f'{tag}: 주황 강조가 둘 이상(화면당 하나)')
         if ch == 'barh' and rows:
-            o, y0, y1 = plot_y(d); pch, over = fit_barh(len(rows), bool(b.get('note')), o, y0, y1)
+            o, y0, y1 = plot_y(d); pch, over = fit_barh(len(rows), bool(b.get('note')), o, y0, y1, any(r.get('sub') for r in rows))
             if over: probs.append(f'{tag}: 가로 막대 {len(rows)}줄이 그래프 칸(y {y0}~{y1})을 넘침 — 간격 하한 {pch}px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것')
     elif ch == 'line':
         ln = d.get('line') or {}; ymax = (ln.get('y') or {}).get('max')
@@ -165,6 +192,15 @@ def scene_check(i, s):
             if isinstance(ymax, (int, float)) and top > ymax: probs.append(f'{tag}: 선 {s2.get("name")} 최고 {top:.2f}가 y.max {ymax}를 넘어 잘림')
         if sum(1 for s2 in ln.get('series') or [] if s2.get('tone') == 'acc') > 1: probs.append(f'{tag}: 주황 강조 선이 둘 이상')
         ymin = (ln.get('y') or {}).get('min', 0) or 0
+        o, py0, py1 = plot_y(d); ymax = (ln.get('y') or {}).get('max') or 1; xs = ln.get('x') or {}
+        if o == 'h' and py1 + 48 > CAPTION_H[0]: probs.append(f'{tag}: x축 글자 바닥 {py1 + 48}가 자막 띠({CAPTION_H[0]}~)에 걸림')
+        for a in ln.get('annots') or []:
+            try:
+                yy = py1 - (a['v'] - ymin) / (ymax - ymin) * (py1 - py0) + a.get('dy', -110) - 8
+                xx = 200 + (a['t'] - xs['min']) / (xs['max'] - xs['min']) * (1520 - 200) + a.get('dx', 60) + 8
+            except (KeyError, TypeError, ZeroDivisionError): continue
+            if o == 'h' and (yy + 14 > CAPTION_H[0] or yy - 14 < 270 or xx < 120 or xx > 1700):
+                probs.append(f'{tag}: 주석 "{a.get("text", "")[:20]}" 글자 자리(x {xx:.0f}, y {yy:.0f})가 그래프 칸 밖·자막 띠·제목에 걸림 — dx·dy 조정')
         if ymin != 0 and not (ln.get('y') or {}).get('note'): probs.append(f'{tag}: 선 그래프 세로축이 {ymin}부터 — y.note로 0이 아님을 밝힐 것')
     elif ch == 'list':
         rows = (d.get('list') or {}).get('rows') or []

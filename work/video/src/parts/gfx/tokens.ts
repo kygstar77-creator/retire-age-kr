@@ -20,11 +20,11 @@ export type Orient = 'h' | 'v';   // h = 1920×1080, v = 1080×1920(쇼츠)
 export type Rect = {x0: number; x1: number; y0: number; y1: number};
 export type Layout = {
   W: number; H: number; L: number; R: number; markY: number; titleY: number; titleLH: number; subGap: number; subLH: number;
-  plot: Rect; srcY: number;
+  plot: Rect; srcY: number;   // 가로판 plot 아래 끝 800: 롱폼 자막 상자(CapLift, 스틸 실측 y 865~960)를 비운다 — x축 글자 바닥 ≈ y1+48 = 848
 };
 // 가로: build_samples.py 좌표 그대로. 세로: 쇼츠 위 220·아래 420px은 화면 단추·자막 자리라 비운다.
 export const layout = (o: Orient = 'h'): Layout => o === 'h'
-  ? {W: 1920, H: 1080, L: 120, R: 1800, markY: 92, titleY: 196, titleLH: 72, subGap: 56, subLH: 40, plot: {x0: 120, x1: 1800, y0: 330, y1: 900}, srcY: 1030}
+  ? {W: 1920, H: 1080, L: 120, R: 1800, markY: 92, titleY: 196, titleLH: 72, subGap: 56, subLH: 40, plot: {x0: 120, x1: 1800, y0: 330, y1: 800}, srcY: 1030}
   : {W: 1080, H: 1920, L: 64, R: 1016, markY: 228, titleY: 330, titleLH: 74, subGap: 58, subLH: 40, plot: {x0: 64, x1: 1016, y0: 0, y1: 1380}, srcY: 1470};
 
 // 제목·부제 줄 수에 따라 그래프 위 끝을 내린다(세로는 줄바꿈이 잦다).
@@ -50,8 +50,9 @@ export const useGfxFont = () => {
 
 // 줄 수에 맞춘 간격(BarH·List). 글자 크기는 줄이지 않고 간격만 줄인다 — 하한 아래면 넘침(gfxgate가 렌더 전에 막는다).
 // 같은 식을 work/gfxgate.py fit_barh·fit_list가 그대로 쓴다. 고치면 둘 다 고칠 것.
-export const fitBarH = (n: number, note: boolean, orient: Orient, y0: number, y1: number) => {
-  const top = y0 + 30, base = orient === 'h' ? 190 : 230, minP = orient === 'h' ? 84 : 130, noteH = note ? 92 : 0;
+export const fitBarH = (n: number, note: boolean, orient: Orient, y0: number, y1: number, sub = true) => {
+  // 간격 하한: 이름 34 + sub 26 두 줄이면 84, 이름만이면 64(가로판)
+  const top = y0 + 30, base = orient === 'h' ? 190 : 230, minP = orient === 'h' ? (sub ? 84 : 64) : 130, noteH = note ? 92 : 0;
   const need = (p: number) => top + 25 + p * (n - 0.5) + Math.min(96, p / 2) / 2 + Math.min(82, p * 0.43) + noteH;
   let p = base; while (p > minP && need(p) > y1) p -= 1;
   return {top, pitch: p, bh: Math.min(96, Math.round(p / 2)), gap: Math.min(82, p * 0.43), over: need(p) > y1};

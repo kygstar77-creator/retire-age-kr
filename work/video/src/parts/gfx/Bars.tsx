@@ -19,7 +19,7 @@ export const BarH: React.FC<BarHProps> = ({rows, max, step, unit = '', note, gro
   const {lo, plot, orient, f, start} = useGfx();
   const H = orient === 'h';
   const x0 = H ? plot.x0 + 520 : plot.x0, x1 = H ? plot.x1 - 160 : plot.x1 - 170;
-  const {top, pitch, bh, gap} = fitBarH(rows.length, !!note, orient, plot.y0, plot.y1);   // 줄이 많으면 간격만 줄인다
+  const {top, pitch, bh, gap} = fitBarH(rows.length, !!note, orient, plot.y0, plot.y1, rows.some((r) => !!r.sub));   // 줄이 많으면 간격만 줄인다
   const first = top + 25 + pitch / 2;
   const bottom = first + (rows.length - 1) * pitch + bh / 2 + gap;
   const X = (v: number) => x0 + v / max * (x1 - x0);
@@ -57,7 +57,8 @@ export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, gro
   const {plot, orient, f, start} = useGfx();
   const H = orient === 'h';
   const x0 = plot.x0 + 80, x1 = H ? plot.x1 - 80 : plot.x1;
-  const y0 = plot.y0 + 40, y1 = plot.y1 - (note ? 120 : 60);
+  const anySub = cols.some((c) => c.sub);
+  const y0 = plot.y0 + 40, y1 = plot.y1 - (anySub ? 100 : 62) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
   const Y = (v: number) => y1 - v / max * (y1 - y0);
   const n = cols.length, slot = (x1 - x0) / n, bw = Math.min(H ? 200 : 180, slot * 0.56);
   const tk = ticks(max, step);
@@ -77,7 +78,7 @@ export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, gro
           {c.sub && <Tx x={cx} y={y1 + 62} s={c.sub} size={26} w={500} fill={C.tx2} a="ma" />}
         </g>;
       })}
-      {note && <Tx x={x0} y={plot.y1 - 20} s={note} size={T.note[0]} w={T.note[1]} fill={C.tx3} op={prog(f, start + 6 + n * 6 + grow, 10)} />}
+      {note && <Tx x={x0} y={plot.y1 - 6} s={note} size={T.note[0]} w={T.note[1]} fill={C.tx3} op={prog(f, start + 6 + n * 6 + grow, 10)} />}
     </g>
   );
 };

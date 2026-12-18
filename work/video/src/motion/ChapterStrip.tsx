@@ -11,9 +11,12 @@ import {HandUnderline} from '../parts/human';
 
 export type StripChapter = {n: number; name: string};
 const SH = '0 2px 6px rgba(0,0,0,0.75)';
-export const ChapterStrip: React.FC<{chapters: StripChapter[]; starts: number[]; total?: number; dark?: boolean; side?: 'right' | 'left'; topic?: string | null; top?: number; fs?: number}> =
-  ({chapters, starts, total, dark = false, side = 'right', topic = null, top = 10, fs = 24}) => {
+export const ChapterStrip: React.FC<{chapters: StripChapter[]; starts: number[]; total?: number; dark?: boolean; side?: 'right' | 'left'; topic?: string | null; top?: number; fs?: number; mute?: [number, number][]}> =
+  ({chapters, starts, total, dark = false, side = 'right', topic = null, top = 10, fs = 24, mute}) => {
   const f = useCurrentFrame();
+  // 12/18 gfx 장면(흰 바탕 그래프)에선 주황을 그래프 강조 하나에만 — 띠의 'N장'·밑줄을 회색으로(design_1218/tokens.md 색 규칙)
+  const muted = !dark && !!mute && mute.some(([a, b]) => f >= a && f < b);
+  const acc = dark ? T.daccent : muted ? '#8c8c8c' : T.accent;
   let k = -1; starts.forEach((a, i) => { if (f >= a) k = i; });
   if (k < 0) return null;
   const ch = chapters[k]; const a = starts[k];
@@ -27,9 +30,9 @@ export const ChapterStrip: React.FC<{chapters: StripChapter[]; starts: number[];
       <style>{FONT_CSS}</style>
       {topic ? <div style={{...F, fontWeight: 500, fontSize: 18, color: dark ? '#e8eaee' : T.ink3, textShadow: dark ? SH : undefined, marginBottom: 2}}>{topic}</div> : null}
       <div style={{display: 'flex', alignItems: 'baseline', gap: 10, whiteSpace: 'nowrap', clipPath: `inset(-10px ${(1 - reveal) * 100}% -24px -10px)`}}>
-        <span style={{...F, fontWeight: 700, fontSize: fs, color: dark ? T.daccent : T.accent, textShadow: dark ? SH : undefined}}>{ch.n}장</span>
+        <span style={{...F, fontWeight: 700, fontSize: fs, color: acc, textShadow: dark ? SH : undefined}}>{ch.n}장</span>
         <span style={{...F, position: 'relative', fontWeight: 700, fontSize: fs, color: ink, textShadow: dark ? SH : undefined}}>{ch.name}
-          <HandUnderline x={0} y={fs + 6} w={Math.round(w * fs / 24)} p={line} stroke={4} seed={k + 3} color={dark ? T.daccent : T.accent} /></span>
+          <HandUnderline x={0} y={fs + 6} w={Math.round(w * fs / 24)} p={line} stroke={4} seed={k + 3} color={muted ? '#b4b4b4' : acc} /></span>
         <span style={{...F, fontWeight: 500, fontSize: Math.round(fs * 0.75), color: dark ? '#e8eaee' : T.ink3, textShadow: dark ? SH : undefined}}>{ch.n}/{n}</span>
       </div>
     </div>

@@ -1,0 +1,16 @@
+// 여러 장면 프레임을 번들 한 번으로: node stills_scenes.mjs BD1 bd1.json <outDir> 15:0.95 27:0.95 30:0.95  (장면 번호:장면 안 비율)
+import {bundle} from '@remotion/bundler';
+import {selectComposition, renderStill} from '@remotion/renderer';
+import fs from 'fs'; import path from 'path';
+const [id, propsFile, outDir, ...items] = process.argv.slice(2);
+const props = JSON.parse(fs.readFileSync(propsFile, 'utf-8')); fs.mkdirSync(outDir, {recursive: true});
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const comp = await selectComposition({serveUrl, id, inputProps: props});
+for (const it of items) {
+  const [si, r] = it.split(':'); let from = 0; props.scenes.slice(0, +si).forEach((s) => from += s.frames); const s = props.scenes[+si];
+  const out = path.join(outDir, `${id}_${si}_${Math.round(+r * 100)}.png`);
+  await renderStill({composition: comp, serveUrl, output: out, frame: from + Math.floor((s.frames - 1) * +r), inputProps: props, imageFormat: 'png'});
+  console.log('저장', out);
+}
+// 번들은 public/ 전체(약 3.7GB)를 임시 폴더에 복사한다 — 12/18 디스크 0MB 사고. 끝나면 지운다
+fs.rmSync(serveUrl.replace(/^file:\/\/\/?/, ''), {recursive: true, force: true});

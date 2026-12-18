@@ -100,6 +100,8 @@ def gate(ep):
         if (m.get('publishAt') or '9') >= '2026-12-19':   # 12/18 사장님 '숫자 나열' — 퍼센트 짝 줄이 20줄 안에 3개 넘게(경쟁 14편 중앙 2.5, aitell.pair_runs 위 실측)
             pr = aitell.pair_runs(aitell.script_lines(ep))
             if pr: bad.append(f'퍼센트 짝 몰림 {len(pr)}곳(20줄 안 {aitell.PAIR_MAX}개까지, 경쟁 자막 14편 중앙 2.5): ' + ' / '.join(f'{s}줄~ {n}개' for s, n, _ in pr[:3]))
+            eb, _ = aitell.script_endings(aitell.script_lines(ep))   # 12/18 사장님 '요 자가 어색' — 끝맺음 분포가 사람 부동산 영상 10편 범위 밖(data/endings_1218.json)
+            if eb: bad.append(f'끝맺음 분포 {len(eb)}건(사람 영상 10편 범위 밖): ' + ' / '.join(eb[:3]) + f' — py -3.12 work/aitell.py script {ep}')
     except Exception as e:
         bad.append(f'대본 aitell script 못 돌림({e})')
     rv = os.path.join(ep, 'review.md')

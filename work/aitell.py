@@ -1028,6 +1028,8 @@ OWNER_BAN = {
     # 12/18 사장님 "뭘 합치긴 합쳐" — 계산 과정을 말하지 말고 결과를 기간·장소·집으로
     '계산 과정 동사(사장님 12/18)': (r'합치면|합쳐서|통째로|세어\s*보|세어\s*봤|세니까|끊어서|넣고\s*다시', "결과를 기간으로 — '발표하고 2년 동안 보면'"),
     # 12/18 사장님 "쯤은 뭐야, 제대로 정보 제공해야지" — 숫자는 사실표 값 그대로
+    # 12/18 사장님(BD-1 끝 줄 '화요일 오전 11시 반에는 지수 투자 이야기입니다. 그때 뵙겠습니다'): "이런 건 지키지도 못할 거 약속 좀 하지 마" — 다음 영상 예고·일정 약속
+    '다음 영상 예고·일정 약속(사장님 12/18)': (r'(?:[월화수목금토일]요일|오전\s*\d|오후\s*\d|다음\s*주)[^.?!\n]{0,25}(?:이야기|얘기|영상|편)|다음\s*(?:시간|영상|편|회)에|그때\s*(?:뵙|만나)|다음에\s*(?:또\s*)?(?:뵙|만나)|또\s*뵙겠', "빼기 — 끝은 사실 한 줄('기준과 출처는 설명란에 적어 뒀어요')"),
     '숫자+쯤·정도·가까이·약(사장님 12/18)': (r'\d[\d,.]*\s*(?:%|퍼센트|억|천만|천|만|원|건|곳|배|년|달|개월|㎡|명|호)?\s*(?:쯤|정도|가까이|남짓)|(?<![가-힣])약\s*\d|(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*배\s*(?:쯤|정도|가까이|남짓|넘게)', "사실표 값 그대로 — '24.7%'·'2.9배'"),
 }
 
@@ -1043,6 +1045,64 @@ def owner_ban(lines):
                 out.append(('같은 말 바로 되풀이(사장님 12/18)', i, l, '되풀이 빼기'))
             prev = s
     return out
+
+
+# 12/18 사장님 "요 자가 어색한 부분들도 있는데, 유튜브 비슷한 주제들 보고 한국말 좀 연구해봐" — v2.5는 말 줄 93%가 '~어요'로 끝났다.
+#   근거: data/endings_1218.json(research/longform/loop/endings_1218.py) — 사람 목소리 부동산 분석 영상 10편(최근 1년, 자막 2,914문장)의 문장 끝 분포.
+#   막는 것: 갈래마다 경쟁 최대 넘음 · 습니다·죠·그 밖 해요·…요 합계가 경쟁 최소 아래 · 같은 끝 최대 연속과 …요 최대 연속이 경쟁 최대 넘음.
+#   물음 최소(2.4%)는 막지 않음(사장님 12/18 자문자답 금지가 먼저). 명사 끝·고요 최소는 자동 자막 끊김에 흔들려 기록만. 40문장 안 되는 대본(쇼츠)은 기록만.
+ENDINGS_FILE = os.path.join(HERE, 'data', 'endings_1218.json')
+END_CATS = ['습니다', '거든요', '는데요', '고요', '죠', '잖아요', '요(그 밖 해요)', '다(반말·글말)', '물음', '명사·그 밖']
+END_YO = {'거든요', '는데요', '고요', '죠', '잖아요', '요(그 밖 해요)'}
+END_MIN = ('습니다', '죠', '요(그 밖 해요)', 'yo_share')
+END_NMIN = 40
+
+
+def end_cat(s):
+    """문장 끝 갈래 — endings_1218.py cat()과 같은 셈."""
+    s = s.strip()
+    if s.endswith('?'): return '물음'
+    w = re.sub(r'[.!,…\s"\'」』)]+$', '', s)
+    if re.search(r'(니다|니까)$', w): return '습니다'
+    if w.endswith('거든요'): return '거든요'
+    if w.endswith('데요'): return '는데요'
+    if w.endswith('고요'): return '고요'
+    if re.search(r'(죠|지요)$', w): return '죠'
+    if w.endswith('잖아요'): return '잖아요'
+    if w.endswith('요'): return '요(그 밖 해요)'
+    if w.endswith('다'): return '다(반말·글말)'
+    return '명사·그 밖'
+
+
+def script_endings(lines):
+    """→ (막을 것 [메시지], 기록 [메시지]). 말 줄을 문장으로 끊어 끝 갈래 비율·같은 끝 연속을 경쟁 10편 범위와 맞댄다."""
+    if not os.path.exists(ENDINGS_FILE): return [], ['endings_1218.json 없음 — 끝맺음 분포 못 잼']
+    d = json.load(open(ENDINGS_FILE, encoding='utf-8'))
+    S = [x.strip() for l in lines for x in re.split(r'(?<=[.?!])\s+', _TTSMARK.sub('', l)) if len(x.strip()) > 1]
+    c = [end_cat(x) for x in S]
+    n = len(c)
+    if not n: return [], []
+    sh = {k: 100 * c.count(k) / n for k in END_CATS}
+    sh['yo_share'] = sum(sh[k] for k in END_YO)
+    run = best = 1; yr = yb = 0; bk = c[0]
+    for i, k in enumerate(c):
+        if i and k == c[i - 1]:
+            run += 1
+            if run > best: best, bk = run, k
+        elif i: run = 1
+        yr = yr + 1 if k in END_YO else 0; yb = max(yb, yr)
+    rng = d['share_range']
+    info = [f"끝맺음 {n}문장: " + ' · '.join(f"{k} {sh[k]:.0f}%" for k in END_CATS if sh[k] >= 0.5) + f" · …요 합계 {sh['yo_share']:.0f}% · 같은 끝 최대 연속 {best}({bk}) · …요 연속 {yb}"]
+    bad = []
+    for k in END_CATS + ['yo_share']:
+        nm = '…요 합계' if k == 'yo_share' else k
+        if sh[k] > rng[k]['max'] + 1e-9: bad.append(f"{nm} {sh[k]:.1f}% > 경쟁 최대 {rng[k]['max']}%")
+        if k in END_MIN and sh[k] < rng[k]['min'] - 1e-9: bad.append(f"{nm} {sh[k]:.1f}% < 경쟁 최소 {rng[k]['min']}%")
+    if best > d['max_run_same']['max']: bad.append(f"같은 끝 {best}문장 연속({bk}) > 경쟁 최대 {d['max_run_same']['max']}")
+    if yb > d['yo_max_run']['max']: bad.append(f"…요 {yb}문장 연속 > 경쟁 최대 {d['yo_max_run']['max']}")
+    if n < END_NMIN:
+        info += [f'{n}문장 — {END_NMIN}문장 안 돼 기록만: ' + x for x in bad]; bad = []
+    return bad, info
 
 
 def spoken_check(lines):
@@ -1216,6 +1276,12 @@ def main(a):
         print('말 습관(정밀 숫자·순번 3개↑·말 목차 3연속·꼬리표 낭독·A40 면책 반복/끝 3줄·A41 분이라면 5줄↑·A43 예고·A44 끝 정리·A46 한계 낱말 3번↑·A47 같은 판 제목 3장↑·A48 화면 작업 메모) — ' + ('통과' if not habits else f'{len(habits)}건 걸림'))
         for k, i, l in habits: print(f'   [{k}] {i}줄: {l[:70]}')
         if habits: print('  정밀 숫자는 말로 반올림(정확값은 화면), 순번·목차는 질문 한 줄로, 꼬리표는 말에서 지운다, 면책은 편당 1줄·끝 3줄 밖, 한계 말은 한 번만, 판 제목은 그 판 내용으로.')
+        eb, ei = script_endings(script_lines(a[1]))
+        print('끝맺음 분포(data/endings_1218.json, 사람 부동산 영상 10편 범위, 사장님 12/18) — ' + ('통과' if not eb else f'{len(eb)}건 걸림'))
+        for x in ei: print('   [기록]', x)
+        for x in eb: print('   [걸림]', x)
+        if eb: print('  ~어요만 잇지 말고 습니다·죠·거든요·고요를 섞는다. 사실·숫자는 그대로, 끝맺음과 이음말만.')
+        ok = ok and not eb
         sp, over = spoken_check(script_lines(a[1]))
         print('구어 아닌 말(data/not_spoken.json, 10/19) — ' + ('통과' if not sp else f'{len(sp)}줄 걸림'))
         for w, i, l, to in sp: print(f'   [{w} → {to}] {i}줄: {l[:70]}')

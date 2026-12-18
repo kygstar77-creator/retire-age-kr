@@ -73,16 +73,16 @@
 - 빈칸은 수요 근거가 아님(10/23) — 수요는 plan.md 검증(kwvol 아파트 월세 5,820·전세 월세 전환 1,150)과 위 표의 '전세대출 이자 vs 월세' 4/14·월세 금액 8/14가 받침. 빈칸은 '어떻게 답하나'에만 씀.
 
 # 우리 목차
+(12/19 07시 v2 — JS-1(12/26)이 월세 몫·법 상한 셈을 이미 말해서 1장·3장은 한 줄씩으로 줄이고, 전세대출 이자 vs 월세를 줄기로 — plan.md '재탕 확인 v2')
 
 | 장 | 무엇 | 근거 주소 |
 |---|---|---|
-| 0 여는 말 | 같은 집인데 전세 대신 월세라면 한 달 얼마가 더 나가나 — 질문으로 열고 2분 안에 답(1억당 41만원) | https://www.youtube.com/watch?v=iDk2SIoiIYc&t=125 · https://rt.molit.go.kr |
-| 1 새 계약 중 월세가 절반을 넘었다 | 2025년 10~11월 47.6% → 2026년 56.6%, 새 전세 계약 건수 감소, 까닭은 원문 제도만 두세 줄 | https://www.youtube.com/watch?v=twThHzH-84k&t=90 · https://www.data.go.kr/data/15126474/openapi.do |
-| 2 같은 집, 전세 대신 월세면 1억당 얼마 | 같은 단지·같은 넓이 실제 전환율 중앙 4.71→4.90%, 1억당 39→41만원 · 공표 지수와 차이 한 줄 | https://www.youtube.com/watch?v=iDk2SIoiIYc&t=125 · https://www.data.go.kr/data/15126474/openapi.do |
-| 3 법에서 정한 상한과 견주면 | 기준금리+연 2% → 2025 4.5%·2026 5.0~5.25%, 실제는 상한 위→아래로 · 새 계약 적용은 원문에 없음(한계) | https://www.law.go.kr/법령/주택임대차보호법 · https://ecos.bok.or.kr |
-| 4 내 돈이냐 대출이냐에 따라 갈린다 | 누구라면 2갈래: 보증금을 대출로 마련(전세대출 금리 vs 4.90%) / 내 돈(예금 이자 vs 4.90%) | https://www.youtube.com/watch?v=g9KoFooCQLo&t=180 · https://ecos.bok.or.kr |
-| 5 새 아파트일수록 셈이 비싸졌다 | 준공 5년 안 4.61→5.05% vs 넘음 4.74→4.90% · 함정: 구별 숫자는 새 단지 한 곳 쏠림(중랑 182/312건) | https://www.youtube.com/watch?v=4GI9j2BgfGQ&t=720 · https://www.data.go.kr/data/15126474/openapi.do |
-| 6 내 계약에 대 보는 법 | 실거래가 공개시스템에서 같은 단지·넓이 전세·월세 한 건씩 → (월세×12)÷(전세−월세 보증금) · 함정: 갱신 계약·보증금이 전세에 거의 닿은 계약·주변 절반 값 단지는 빼고 | https://www.youtube.com/watch?v=g9KoFooCQLo&t=1140 · https://rt.molit.go.kr |
+| 0 여는 말 | 보증금 1억을 전세대출로 채울까, 월세로 낼까 — 같은 집 실제 계약으로 견주면 한 달 차이는? 2분 안에 답(41만원 vs 약 39만원) | https://www.youtube.com/watch?v=iDk2SIoiIYc&t=125 · https://rt.molit.go.kr |
+| 1 같은 집, 전세 대신 월세면 1억당 얼마 | 같은 단지·같은 넓이 실제 전환율 중앙 4.71→4.90%, 1억당 39→41만원 · 새 계약 둘 중 하나 넘게 월세(한 줄, JS-1 몫) | https://www.youtube.com/watch?v=iDk2SIoiIYc&t=125 · https://www.data.go.kr/data/15126474/openapi.do |
+| 2 전세대출 이자와 견주면 | 전세자금대출 금리 3.78→4.63%(ECOS) · 차이 0.93→0.27%p — 1억당 한 달 41만 vs 약 39만원 · 원금은 양쪽 다 돌려받거나 갚는 돈이라 비김 | https://www.youtube.com/watch?v=g9KoFooCQLo&t=180 · https://ecos.bok.or.kr |
+| 3 내 돈이냐 대출이냐에 따라 갈린다 | 누구라면: 대출로 마련(내 대출 금리 vs 4.90%) / 내 돈(예금 3.56% vs 4.90%) / (보조) 집주인 쪽 차이 2.15→1.34%p · 법 상한 5.25%는 한 줄(JS-1 몫) | https://www.youtube.com/watch?v=g9KoFooCQLo&t=180 · https://ecos.bok.or.kr · https://www.law.go.kr/법령/주택임대차보호법 |
+| 4 새 아파트일수록 셈이 비싸졌다 | 준공 5년 안 4.61→5.05% vs 넘음 4.74→4.90% · 함정: 구별 숫자는 새 단지 한 곳 쏠림(중랑 182/312건) | https://www.youtube.com/watch?v=4GI9j2BgfGQ&t=720 · https://www.data.go.kr/data/15126474/openapi.do |
+| 5 내 계약에 대 보는 법 | 실거래가 공개시스템에서 같은 단지·넓이 전세·월세 한 건씩 → (월세×12)÷(전세−월세 보증금) vs 내 대출 금리 · 함정: 차액 3천만원 아래·주변 절반 값 단지는 빼고 | https://www.youtube.com/watch?v=g9KoFooCQLo&t=1140 · https://rt.molit.go.kr |
 
 # 설명 방식
 
@@ -106,6 +106,6 @@
 
 # 다음(대본 전 남은 일)
 - 공표 지수 원문: 한국부동산원 전월세전환율(서울 아파트, 월별) — SBS가 말한 9월 4.3%를 R-ONE 원문으로 확인하고 우리 셈(같은 단지 실거래 중앙)과 차이 이유 한 줄.
-- 한국은행 예금은행 전세자금대출 금리(ECOS) — 4장 '대출로 마련한다면' 비교값.
+- ~~한국은행 예금은행 전세자금대출 금리(ECOS)~~ 12/19 받음(ecos_1219.txt, research.md S5).
 - 1장 까닭 두세 줄: 대출 규제·실거주 의무 원문(금융위·국토부 보도자료) — 못 찾으면 그 줄 빼고 '까닭은 이 영상에서 다루지 않는다'.
 - research.md 8칸(질문 칸은 이 14편 댓글에서 주소 달아 3개 이상) → analysis.md → script.md.

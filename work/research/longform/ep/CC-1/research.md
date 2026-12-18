@@ -104,6 +104,10 @@
 | 2천만원 이하 신고(11/24 v1.3 더함) | 분리과세 — 원천징수로 끝 | 말 '2천만원 이하면 따로 신고할 일은 없어요' | S7 https://www.law.go.kr/법령/소득세법/제14조 |
 | TIGER 총보수(11/24 v1.3 더함) | 연 0.01%(2026-11-13) | 말 0.01% · 자막 원값 | SQ-1 S9 https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7458730009 |
 | KODEX 1년 최저 종가(11/26 v1.3 심사 때 더함) | 2026-11-20 1만 1,170원(2025-11-20~2026-11-20 중 가장 낮음, 시작 1만 2,605원) | 말 '1년 중 가장 낮던 날'(16행)·'최근 1년 중 가장 낮던 날'(185행 — 2023-06-20부터 센 기간 전체로는 2023-11-20 9,595원이 더 낮아 '최근 1년'을 붙임) · 자막 22행 | S4 https://query1.finance.yahoo.com/v8/finance/chart/441640.KS (raw/441640.KS_chart·recent_20261122.json, 2차) · S1 삼성 product-earning 종가와 0원 차이(cmp_px_out_1122.txt) |
+| 1년 세후 분배금 배수(12/18 v1.9 더함) | 771만 ÷ 279만 = 2.76배 | 말 '분배금은 커버드콜이 2.8배'(8장, 옛 '세 배 가까이') | cc1_calc_out_1217 · S1 https://m.samsungfund.com/api/v1/kodex/product-earning/2ETFH4.do?srchTerm=0 |
+| 끝날 2026-06-05 1년 차(12/18 v1.9 더함) | 44.7% − 35.8% = 8.9%p | 말 '일반형이 8.9%포인트 앞섰고요'(옛 '9%포인트 정도') | cc1_windows_out_1217 · S1 https://m.samsungfund.com/api/v1/kodex/product-earning/2ETFH4.do?srchTerm=0 · S2 미래에셋 TIGER 분배 공시 |
+| 말 어림 억 단위(12/18 v1.9 더함) | 어림 1억 1천만(1.1억)·1억 5천만(1.5억)·2억 2천만(2.2억) ← TIGER 1년 1억 1,138만 · KODEX 다시 넣음(상장일부터) 1억 4,636만 · TIGER 다시 넣음(2023-06-20부터) 1억 5,769만 · KODEX 2천만원 선 원금 2억 1,900만 | 말 '1억 1천만원이 넘었고요'·'1억 5천만원에 조금 못 미쳤고요'·'1억 5천만원이 넘었습니다'·'2억 2천만원이 조금 안 되는 돈부터' | cc1_calc_out_1217 · S1 https://m.samsungfund.com/api/v1/kodex/product-earning/2ETFH4.do?srchTerm=0 · S2 미래에셋 TIGER 분배 공시 |
+| 1년 1억 KODEX 받아 씀 합·차이·분배·낙폭 말(12/18 v1.9 고침) | 9,225만 · 차이 1,913만 · 세후 분배 771만 · 주당 −1,990원 · 분배 더한 최대 낙폭 −16.7% · 2023-06-20부터 차이 1,208만 · 세금 140.4만 | 말 '9천2백만원을 조금 넘었어요'·'2천만원이 조금 안 됐어요'·'8백만원이 조금 안 됐습니다'·'1,990원 내렸습니다'·'16.7% 내려가'·'1천2백만원 더 많았죠'·'140만원이 나갔습니다' | cc1_calc_out_1217 · S1 https://m.samsungfund.com/api/v1/kodex/product-earning/2ETFH4.do?srchTerm=0 · S2 미래에셋 TIGER 분배 공시 |
 
 # 올리기 전 확인
 ## 2026-12-17 (youtube-loop) — 12/16 종가로 다시 셈 · 공개 12/22 11:30 · 관문 12/21 11:30

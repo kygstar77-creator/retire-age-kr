@@ -128,6 +128,12 @@
 | S6 1차 최고·최저 (v1.8 말) | 시범현대 +64.6% · 최하위 +21.1% | 세 배쯤(64.6÷21.1=3.1) | https://www.data.go.kr/ · ../../loop/slot1214b/calc_out_1216_g.txt |
 | S6 동별 최고·최저 (v1.8 말) | 구미동 +59.1% · 대장동 +14.1% | 네 배 넘게(59.1÷14.1=4.2) | https://www.data.go.kr/ · ../../loop/slot1214b/calc_out_1216_f.txt |
 | S6 준공 1996 이전·1997 이후 / 면적 60㎡ 이하·85㎡ 넘음 (v1.8 말) | +50.3/+26.6 · +60.2/+29.8 | 두 배 가까이(1.9) · 두 배쯤(2.0) | https://www.data.go.kr/ · ../../loop/slot1214b/calc_out_1216_f·h.txt |
+| S13 손품 화면(12/18 견본, 화면만) 시범현대 단지정보 — 공동주택 단지정보 AptBasisInfoServiceV5 kaptCode A46377706 | 사용승인 1991-09-30 · 1,695세대 · 29개 동 · 최고 30층 · 중앙공원로 20 · 교육시설 서현초·분당초·서현중·서현고 | 화면: 1991년 9월 · 1,695세대 · 29개 동 · 30층 | https://www.data.go.kr/ (AptBasisInfoServiceV5) · sample_1218/data/kapt_sibeom.json (받은 날 2026-12-18) |
+| S14 손품 화면 서현역 직선거리 — OSM 단지 경계 way 476918936(현대아파트, 중앙공원로 20) 꼭짓점 평균 ↔ OSM 서현역 node 6312484225, 하버사인 | 919m(수내 1,305m · 이매 1,853m) | 화면: 서현역 직선 920m | https://www.openstreetmap.org/way/476918936 · sample_1218/build_props.py |
+| S6 손품 화면 시범현대 84㎡ 최근 실거래 3건(해제 뺌) | 2026-11-21 15층 218,500만원 · 2026-11-16 13층 224,500만원 · 2026-09-09 26층 217,000만원 | 화면: 21억 8,500만원 · 22억 4,500만원 · 21억 7,000만원 | https://www.data.go.kr/ · ../../loop/slot1214b/calc_out_1218_sbhd84.txt |
+| S6 손품 화면 같은 역세권 단지 오른 폭(발표 전 1년 → 최근 1년, 단지 전체 ㎡당 가운데) | 시범현대 +64.6% · 시범한양 +63.0% · 시범우성 +57.5% · 시범한신 +40.4% | 화면 말풍선·막대 | https://www.data.go.kr/ · ../../loop/slot1214b/calc_out_1216_g.txt · calc_out_1216_h.txt |
+| S1·S9 손품 화면 정비 단계 | 2024-11-27 선도지구 선정(국토부) · 2026-01-19 특별정비구역 지정 고시(성남시 고시 제2026-18호, 23구역 시범단지2) | 화면: 2024.11 선도지구 선정 · 2026.01 특별정비구역 지정 고시 | S1·S9 행 URL |
+
 # 올리기 전 확인
 - 2026-12-16 22:48 firemap-youtube-loop · 공개 12/18 11:30 목표(밀리면 12/20) · 국토교통부 실거래 48개월(분당구 41135) 다시 받음(loop/slot1214b) → 같은 식으로 다시 셈(calc_out_1216_c·e·f·h·k)
 - 다시 연 원문(모두 200): https://www.korea.kr/briefing/pressReleaseView.do?newsId=156662680 · http://snvision.seongnam.go.kr/23389 · https://snvision.seongnam.go.kr/23713 · https://www.data.go.kr/ · https://www.housingwatch.co.kr/news/article.html?no=27351 · https://www.law.go.kr/법령/노후계획도시정비및지원에관한특별법 · https://www.hankyung.com/article/202601200340h · https://kyeonggi.com/article/20260127580323 · https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=628794 (열림과 일부 낱말만 확인, 첨부 문서·법 시행일은 다시 읽지 않음)

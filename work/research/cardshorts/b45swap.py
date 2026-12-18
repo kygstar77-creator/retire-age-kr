@@ -20,6 +20,11 @@ def main(name):
     title, desc = up['title'], up['description']
     ok, msg, hits = aitell.gate_text(re.sub(r'https?://\S+', ' ', title + '\n\n' + desc), False); print(msg)
     if not ok: return 6
+    props_f = os.path.join(REPO, 'work', 'video', name + '.json')   # 12/18 관문 구멍: 사장님 금지 말(쯤·정도·가까이·세는 과정·예고)을 제목·설명·말·자막 모두에(aitell.upload_owner_gate)
+    if not os.path.exists(props_f): print('올리지 않는다: props 없음 — 말·자막을 잴 수 없다', props_f); return 6
+    ok_o, m_o = aitell.upload_owner_gate(title, desc, json.load(open(props_f, encoding='utf-8')))
+    for x in m_o: print(x)
+    if not ok_o: print('올리지 않는다: 사장님 금지 말(편집 통과로도 못 넘김)'); return 6
     if ytplaceholder.find(title + '\n' + desc): print('자리표시자'); return 7
     import shortsdaily   # 12/1 benchmark ②2: A-49·음량 관문 — 다른 쇼츠 업로더와 같은 값
     okg, ms = shortsdaily.upload_gates(mp4, os.path.join(d, 'review.md')); [print(m) for m in ms]

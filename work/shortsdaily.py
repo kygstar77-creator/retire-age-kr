@@ -321,7 +321,7 @@ def publish(sp):
     wb = whole_check(spec, sp, mp4)   # 전체 영상 점검(10/10) — 미달 공개 금지, SHORTS_FORCE로도 못 넘긴다
     if wb: print('올리지 않는다(전체 영상 점검):'); [print('  -', b) for b in wb]; sys.exit(5)
     desc = build_desc(spec)
-    vid = ytupload.upload(mp4, spec['yt_title'], desc, privacy='public', tags=','.join(spec.get('tags', spec['hashtags'])))
+    vid = ytupload.upload(mp4, spec['yt_title'], desc, privacy='public', tags=','.join(spec.get('tags', spec['hashtags'])), props=spec)   # 12/18 사장님 금지 말 관문: 말·자막까지
     import hashlib
     row = {'at': datetime.datetime.now().isoformat(timespec='seconds'), 'id': vid, 'title': spec['yt_title'],
            'audio_seed': hashlib.md5((spec['yt_title'] + spec.get('facts', '')).encode('utf-8')).hexdigest(),

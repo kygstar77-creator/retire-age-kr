@@ -28,7 +28,7 @@ def service():
 
 COUPANG_NOTE = '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
 
-def upload(path, title, desc, privacy='private', tags='', paid=False, cover=None):
+def upload(path, title, desc, privacy='private', tags='', paid=False, cover=None, props=None):
     # 유튜브는 제목·설명의 < > 를 받지 않는다(400 invalidDescription, 2026-09-28 나이키 숏폼). 전각으로 바꾼다.
     title, desc = [x.replace('<', '＜').replace('>', '＞') for x in (title, desc)]
     # 정지 스위치(12/3): research/STOP_youtube(·STOP_shorts)는 shortsdaily.gate()에만 있었는데 새 기계(gen/shorts/make.py)는 그걸 안 부른다 — 길목에서 본다.
@@ -47,6 +47,11 @@ def upload(path, title, desc, privacy='private', tags='', paid=False, cover=None
     ok_ai, msg_ai, hits_ai = aitell.gate_text(plain, os.environ.get('FIREMAP_EDITOR_OK') == '1')
     if not ok_ai: aitell.refuse(msg_ai, hits_ai); sys.exit(6)
     print(msg_ai)
+    # 사장님 금지 말 관문(12/18 관문 구멍): 쯤·정도·가까이·세는 과정·예고 — 제목·설명 + props(말·자막, 넘겨 준 경우) 모두. 편집 통과(FIREMAP_EDITOR_OK)로도 못 넘긴다.
+    if isinstance(props, str): props = json.load(open(props, encoding='utf-8'))
+    ok_o, m_o = aitell.upload_owner_gate(title, desc.replace(COUPANG_NOTE, ''), props)
+    for x in m_o: print(x)
+    if not ok_o: print('올리지 않는다: 사장님 금지 말'); sys.exit(6)
     # 자리표시자 관문(10/5, DBCBWToNFCs가 utm_campaign=VIDEOID로 공개됨). VIDEOID는 올린 뒤 실제 ID로 바꾸고, 나머지는 막는다.
     import ytplaceholder
     other = [x for x in ytplaceholder.find(title + '\n' + desc) if x != 'VIDEOID']

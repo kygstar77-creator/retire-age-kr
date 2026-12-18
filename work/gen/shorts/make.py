@@ -615,6 +615,7 @@ def gates(nm):
     try: title, desc, _ = meta(p); res.append(('쇼츠 제목 C5', True, title))
     except RuntimeError as e: title, desc = ' '.join(p['question']), ''; res.append(('쇼츠 제목 C5', False, str(e)))
     ok, msg, hits = aitell.gate_text(re.sub(r'https?://\S+', ' ', title + '\n\n' + desc), False); res.append(('AI 티(제목·설명)', ok, msg))
+    ok_o, m_o = aitell.upload_owner_gate(title, desc, p); res.append(('사장님 금지 말(제목·설명·말·자막, 12/18)', ok_o, ' / '.join(m_o[:3])))
     other = [x for x in ytplaceholder.find(title + '\n' + desc) if x != 'VIDEOID']; res.append(('자리표시자', not other, str(other)))
     res.append(('화면(롱폼)',) + tuple(lfrender.screen_ok_for_upload(mp4)))
     res.append(('안전 영역',) + tuple(safezone.gate(mp4)))
@@ -677,14 +678,14 @@ def upload_stage(nm, at, live=False):
         real = ytupload.service
         def stop(): raise DryRun()
         ytupload.service = stop
-        try: ytupload.upload(mp4, title, desc, privacy='private')
+        try: ytupload.upload(mp4, title, desc, privacy='private', props=p)
         except DryRun: return {'ok': True, 'dry': True, 'msg': 'ytupload.upload 관문 전부 통과 → videos.insert 직전에 멈춤(시험)'}
         except SystemExit as e: return {'ok': False, 'dry': True, 'msg': f'ytupload.upload 관문이 막음(exit {e.code})'}
         finally: ytupload.service = real
         return {'ok': False, 'dry': True, 'msg': 'service()를 안 부름 — 확인 필요'}
     import datetime
     sys.path.insert(0, os.path.join(WORK, 'research', 'cardshorts')); import c1clips_up
-    try: vid = ytupload.upload(mp4, title, desc, privacy='private')
+    try: vid = ytupload.upload(mp4, title, desc, privacy='private', props=p)
     except SystemExit as e: return {'ok': False, 'dry': False, 'msg': f'ytupload.upload 관문이 막음(exit {e.code})'}
     pub = datetime.datetime.strptime(at, '%Y-%m-%d %H:%M').replace(tzinfo=datetime.timezone(datetime.timedelta(hours=9))).isoformat()
     echo = c1clips_up.fix_synth(vid, {'publishAt': pub})

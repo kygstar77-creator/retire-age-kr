@@ -40,12 +40,12 @@ export type Orient = 'h' | 'v';   // h = 1920×1080, v = 1080×1920(쇼츠)
 export type Rect = {x0: number; x1: number; y0: number; y1: number};
 export type Layout = {
   W: number; H: number; L: number; R: number; markY: number; titleY: number; titleLH: number; subGap: number; subLH: number;
-  plot: Rect; srcY: number; plotPad?: number;   // 가로판 plot 아래 끝 800: 롱폼 자막 상자(CapLift, 스틸 실측 y 865~960)를 비운다 — x축 글자 바닥 ≈ y1+48 = 848
+  plot: Rect; srcY: number; plotPad?: number; capTop?: number;   // capTop: 롱폼 자막 상자 위 끝(gfxgate CAPTION_H[0]) — BarV는 글자 바닥을 여기까지 내려 그래프 칸을 채운다 · 가로판 plot 아래 끝 800: 롱폼 자막 상자(CapLift, 스틸 실측 y 865~960)를 비운다 — x축 글자 바닥 ≈ y1+48 = 848
 };
 // 가로: build_samples.py 좌표 그대로. 세로: 쇼츠 위 220·아래 420px은 화면 단추·자막 자리라 비운다.
 export const layout = (o: Orient = 'h'): Layout => o === 'h'
   // 12/19 제목 103·부제 54(minsize_1219 견본 값): 주황 띠·제목을 32px 올리고(markY 92→60), 제목 줄 124·부제 줄 70, 그래프 칸 위 여백 44
-  ? {W: 1920, H: 1080, L: 120, R: 1800, markY: 60, titleY: 186, titleLH: 124, subGap: 88, subLH: 70, plotPad: 44, plot: {x0: 120, x1: 1800, y0: 330, y1: 800}, srcY: 1030}
+  ? {W: 1920, H: 1080, L: 120, R: 1800, markY: 60, titleY: 186, titleLH: 124, subGap: 88, subLH: 70, plotPad: 44, capTop: 862, plot: {x0: 120, x1: 1800, y0: 330, y1: 800}, srcY: 1030}
   : {W: 1080, H: 1920, L: 64, R: 1016, markY: 228, titleY: 352, titleLH: 124, subGap: 88, subLH: 70, plot: {x0: 64, x1: 1016, y0: 0, y1: 1380}, srcY: 1470};
 
 // 제목·부제 줄 수에 따라 그래프 위 끝을 내린다(세로는 줄바꿈이 잦다).

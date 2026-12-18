@@ -55,12 +55,22 @@ export type BarVProps = {cols: BarRow[]; max: number; step: number; unit?: strin
 // 세로 막대(시점 비교 등). 가로 격자만, y 글자는 왼쪽 밖, 맨 위 눈금에만 단위.
 export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, grow = 20}) => {
   check(cols, max);
-  const {plot, orient, f, start} = useGfx(), Z = useT();
+  const {lo, plot, orient, f, start} = useGfx(), Z = useT();
   const H = orient === 'h';
   // 글자가 기본보다 크면(견본) 왼쪽 눈금 칸·아래 이름 칸·위 값 칸을 그만큼 넓힌다 — 기본 크기에선 0
   const x0 = plot.x0 + 80 + Math.round((Z.axis[0] - 24) * 3), x1 = H ? plot.x1 - 80 : plot.x1;
   const anySub = cols.some((c) => c.sub);
-  const y0 = plot.y0 + 40 + (Z.valueHl[0] - 48), y1 = plot.y1 - (anySub ? 100 + (Z.barSub[0] - 26) : 62) - Math.round((Z.labelStrong[0] - 34) * 1.2) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
+  // 12/19 코디(LEV-1 심사 '두 줄 제목 아래 막대가 얇은 띠, 15.1배가 0처럼 보임'): 가로판은 고정 여백 대신 남은 높이를 채운다.
+  //   아래: 이름(58)·sub(54)·note(54) 글자 바닥을 자막 상자 위 끝(lo.capTop 862) − 6까지(gfxgate CAPTION_H와 같은 값).
+  //   위: 가장 긴 막대의 값 글자 위 끝이 옛 자리(plot.y0 − 6)에 닿을 때까지 칸을 늘린다 — max 눈금이 그 위로 올라가도 눈금 글자는 plot.y0 + 24 아래.
+  //   막대 높이는 값 그대로(축 0부터, 최소 높이를 주거나 늘리지 않는다). 작은 막대가 보이는 건 칸이 커져서다.
+  const nameB = 18 + Math.round(Z.labelStrong[0] * 1.25), subB = 62 + Math.round((Z.labelStrong[0] - 34) * 1.2) + Math.round(Z.barSub[0] * 1.25), noteB = 70;
+  const labB = anySub ? subB : nameB, fill = H && lo.capTop != null;
+  const vmax = Math.max(...cols.map((c) => c.v), 1e-9), valTop = Math.round(Z.valueHl[0] * 0.75);   // 값 글자(기준선 ms) 위 끝까지
+  const y1 = fill ? lo.capTop! - 6 - labB - (note ? noteB : 0)
+                  : plot.y1 - (anySub ? 100 + (Z.barSub[0] - 26) : 62) - Math.round((Z.labelStrong[0] - 34) * 1.2) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
+  const top0 = plot.y0 - 6 + 16 + valTop;   // 가장 긴 막대 끝이 올 수 있는 가장 높은 자리
+  const y0 = fill ? Math.max(plot.y0 + 24, y1 - (y1 - top0) * max / vmax) : plot.y0 + 40 + (Z.valueHl[0] - 48);
   const Y = (v: number) => y1 - v / max * (y1 - y0);
   const n = cols.length, slot = (x1 - x0) / n, bw = Math.min(H ? 200 : 180, slot * 0.56);
   const bare = !!React.useContext(GfxSample).noAxis;   // 견본 시트만
@@ -81,7 +91,7 @@ export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, gro
           {c.sub && <Tx x={cx} y={y1 + 62 + Math.round((Z.labelStrong[0] - 34) * 1.2)} s={c.sub} size={Z.barSub[0]} w={Z.barSub[1]} fill={C.tx2} a="ma" />}
         </g>;
       })}
-      {note && <Tx x={x0} y={plot.y1 - 6} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} op={prog(f, start + 6 + n * 6 + grow, 10)} />}
+      {note && <Tx x={x0} y={fill ? y1 + labB + 58 : plot.y1 - 6} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} op={prog(f, start + 6 + n * 6 + grow, 10)} />}
     </g>
   );
 };

@@ -7,6 +7,7 @@
 import json, os, re, sys, subprocess
 sys.stdout.reconfigure(encoding='utf-8')
 CHECK = '--check' in sys.argv
+OUTP = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None   # 12/19 --draft --out <파일>: 판 스틸·관문용 사본(lev1.json·bg_used·Root는 안 건드림)
 EP = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.normpath(os.path.join(EP, '..', '..', '..', '..'))
 VID = os.path.join(WORK, 'video')
@@ -148,11 +149,11 @@ scenes += [ask('2', []), lb('since2010', [21, 22, 23]), lb('sonpum', R(24, 29))]
 scenes += [ask('3', []), broll('office', [30, 31], '닷컴 거품이 가장 컸던 때'), lb('peak2000', R(32, 37)),   # 12/18 코디: 옛 판 9·10(card29) 한 장으로
            broll('wet_road', [38], '가장 최근 고점'), lb('peak2021', R(39, 42)), lb('peak2007', [43, 44]), lb('three', [45])]
 # 4 거래일마다 샀다면 (46~61) — 73.6% 카드
-scenes += [ask('4', []), broll('calendar', [46], '거래일마다 샀다면'), lb('note', [47]), lb('card736', R(48, 52)), lb('bands', [53, 54, 55]), lb('tworow', R(56, 61))]
+scenes += [ask('4', []), broll('calendar', [46], '거래일마다 샀다면'), lb('note', [47]), lb('card736', R(48, 52)), lb('bands', [53, 54]), lb('bands2', [55]), lb('tworow', R(56, 61))]   # 12/19 글자 54px: 판 23 둘로(55줄 '2010년 뒤')
 # 5 가장 크게 빠졌을 때, 그리고 QLD와 TQQQ (62~74)
 scenes += [ask('5', []), lb('mdd', [62, 63, 64]), lb('under', [65, 66, 67]), broll('stairs', [68], '다른 지수였다면'), lb('dots', [69, 70]), lb('qlvtq', R(71, 74))]
 # 6 사기 전에 정해진 것 (75~82)
-scenes += [ask('6', []), broll('phone', [75], '해외 레버리지 ETF 거래 조건'), lb('rule', R(76, 82)), lb('rule2', R(83, 88))]
+scenes += [ask('6', []), broll('phone', [75], '해외 레버리지 ETF 거래 조건'), lb('rule', R(76, 79)), lb('rule1b', R(80, 82)), lb('rule2', R(83, 85)), lb('rule3', R(86, 88))]   # 12/19 글자 54px: 다섯 줄 판 둘을 넷으로
 # 7 누구라면 (83~87)
 scenes += [ask('7', []), lb('who', [89, 90, 91]), broll('plant', [92], '지난 숫자로 알 수 없는 것'), lb('check', [93])]
 # 12/18 말 없는 hold 뺌(8분은 실제 내용으로 — 6장 제도 줄 6개 더함)
@@ -242,7 +243,8 @@ for s in scenes:
     _t += s['frames']
 strip = {'chapters': [{'n': k + 1, 'name': HEADS[c]} for k, c in enumerate(CHS + ['8'])], 'starts': _st + [_st8], 'total': len(CHS) + 1, 'topic': None,
          'side': 'right', 'dark': _dk, 'hide': _hd, 'top': 3, 'fs': 20}
-json.dump({'fps': FPS, 'scenes': scenes, 'badge': '', 'strip': strip}, open(os.path.join(VID, 'lev1.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'fps': FPS, 'scenes': scenes, 'badge': '', 'strip': strip}, open(OUTP or os.path.join(VID, 'lev1.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+if OUTP: print(f'LEV-1 사본 {OUTP}: {stat} · numcheck {nnum}덩이 불일치 0'); sys.exit(0)
 if USEDBG:
     json.dump([{'id': CR[n].get('id'), 'file': CR[n]['file'], 'used': USEDBG[n], 'desc_line': CR[n].get('desc_line', '')} for n in sorted(USEDBG)],
               open(os.path.join(EP, 'bg_used.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

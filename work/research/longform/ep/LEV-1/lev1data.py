@@ -222,7 +222,7 @@ G['tworow'] = dict(title=['2010년 2월 뒤에 샀다면,', '10년 들고 TQQQ�
                              note='어느 해부터 본 숫자인가'),
                    source='2010년부터 = 실제 TQQQ, QQQ 가격. 1985년부터의 2010년 전 TQQQ는 계산값')
 # 편집 12/18: 말(82.9%·98.6%)과 맞춤, TQQQ만 −99.97%
-G['mdd'] = dict(title='가장 크게 빠졌을 때', sub='1985년 10월부터, 고점에서 바닥까지 빠진 폭', chart='list',
+G['mdd'] = dict(title='가장 크게 빠졌을 때 TQQQ는 −99.97%, 지수는 −82.9%였다', sub='1985년 10월부터, 고점에서 바닥까지 빠진 폭', chart='list',
                 list=dict(nameW=460, rows=[row('나스닥100 지수', '−82.9%', sub='1억 원 → 1,710만 원'), row('QLD', '−98.6%'), row('TQQQ', '−99.97%', hl=True)]),
                 source='Yahoo Finance ^NDX 일봉. ' + CALC)
 G['under'] = dict(title='20년을 들어도 TQQQ가 원금보다 적게 끝난 날이 23.9%였다', sub='1985년 10월부터 거래일마다 사서 20년 들었을 때, 원금보다 적게 끝난 날', chart='barv',

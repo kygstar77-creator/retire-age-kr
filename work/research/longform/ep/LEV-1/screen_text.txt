@@ -333,7 +333,7 @@
 [scenes.26.lines.0.text] 1985년 뒤 나스닥100 지수가 가장 크게 빠진 건, 닷컴 고점에서 바닥까지 82.9%입니다.
 [scenes.26.lines.1.text] 1억 원이 1,710만 원이 된 거죠.
 [scenes.26.lines.2.text] 같은 기간 QLD는 98.6% 빠졌고, TQQQ는 원금이 사실상 다 사라졌습니다.
-[scenes.26.data.title] 가장 크게 빠졌을 때
+[scenes.26.data.title] 가장 크게 빠졌을 때 TQQQ는 −99.97%, 지수는 −82.9%였다
 [scenes.26.data.sub] 1985년 10월부터, 고점에서 바닥까지 빠진 폭
 [scenes.26.data.chart] list
 [scenes.26.data.list.rows.0.name] 나스닥100 지수

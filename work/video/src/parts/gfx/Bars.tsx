@@ -18,7 +18,8 @@ export const BarH: React.FC<BarHProps> = ({rows, max, step, unit = '', note, gro
   check(rows, max);
   const {lo, plot, orient, f, start} = useGfx(), Z = useT();
   const H = orient === 'h';
-  const x0 = H ? plot.x0 + 520 : plot.x0, x1 = H ? plot.x1 - 160 : plot.x1 - 170;
+  // 값 글자가 막대 끝 오른쪽에 들어가게 (값 크기 − 48) × 5 만큼 막대 칸을 줄인다(옛 48px이면 0)
+  const x0 = H ? plot.x0 + 520 : plot.x0, x1 = (H ? plot.x1 - 160 : plot.x1 - 170) - Math.round((Z.valueHl[0] - 48) * 5);
   const {top, pitch, bh, gap} = fitBarH(rows.length, !!note, orient, plot.y0, plot.y1, rows.some((r) => !!r.sub));   // 줄이 많으면 간격만 줄인다
   const first = top + 25 + pitch / 2;
   const bottom = first + (rows.length - 1) * pitch + bh / 2 + gap;
@@ -35,16 +36,16 @@ export const BarH: React.FC<BarHProps> = ({rows, max, step, unit = '', note, gro
         const fill = r.tone ? tone(r.tone) : r.hl ? C.acc : C.g2, tcol = r.tone ? tone(r.tone) : r.hl ? C.acc : C.g1;
         return <g key={i}>
           <rect x={X(0)} y={yc - bh / 2} width={Math.max(0, X(r.v * p) - X(0))} height={bh} fill={fill} />
-          {H ? <><Tx x={lo.L} y={yc - 8} s={r.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} />
-                 {r.sub && <Tx x={lo.L} y={yc + 34} s={r.sub} size={Z.barSub[0]} w={Z.barSub[1]} fill={C.tx2} />}</>
+          {H ? <><Tx x={lo.L} y={r.sub ? yc - 8 - Math.round((Z.labelStrong[0] - 34) * 0.5) : yc} a={r.sub ? 'ls' : 'lm'} s={r.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} />
+                 {r.sub && <Tx x={lo.L} y={yc + 34 + Math.round((Z.barSub[0] - 26) * 0.6)} s={r.sub} size={Z.barSub[0]} w={Z.barSub[1]} fill={C.tx2} />}</>
              : <Tx x={x0} y={yc - bh / 2 - 16} s={<>{r.name}{r.sub && <tspan fontSize={Z.barSub[0]} fontWeight={Z.barSub[1]} fill={C.tx2} dx={12}>{r.sub}</tspan>}</>}
                    size={Z.labelStrong[0]} w={Z.labelStrong[1]} />}
           <Tx x={X(r.v) + 18} y={yc} s={fmt(r, unit)} size={Z.valueHl[0]} w={Z.valueHl[1]} fill={tcol} a="lm" op={q} />
         </g>;
       })}
       {note && <g opacity={prog(f, start + 6 + rows.length * 6 + grow, 10)}>
-        <path d={`M${x0} ${bottom + 50} V${bottom + 80} H${x0 + 24}`} stroke={C.tx3} strokeWidth={1.5} fill="none" />
-        <Tx x={x0 + 34} y={bottom + 80} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} a="lm" />
+        <path d={`M${x0} ${bottom + 50} V${bottom + 80 + (Z.note[0] - 24) / 2} H${x0 + 24}`} stroke={C.tx3} strokeWidth={1.5} fill="none" />
+        <Tx x={x0 + 34} y={bottom + 80 + (Z.note[0] - 24) / 2} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} a="lm" />
       </g>}
     </g>
   );
@@ -59,7 +60,7 @@ export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, gro
   // 글자가 기본보다 크면(견본) 왼쪽 눈금 칸·아래 이름 칸·위 값 칸을 그만큼 넓힌다 — 기본 크기에선 0
   const x0 = plot.x0 + 80 + Math.round((Z.axis[0] - 24) * 3), x1 = H ? plot.x1 - 80 : plot.x1;
   const anySub = cols.some((c) => c.sub);
-  const y0 = plot.y0 + 40 + (Z.valueHl[0] - 48), y1 = plot.y1 - (anySub ? 100 : 62) - Math.round((Z.labelStrong[0] - 34) * 1.2) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
+  const y0 = plot.y0 + 40 + (Z.valueHl[0] - 48), y1 = plot.y1 - (anySub ? 100 + (Z.barSub[0] - 26) : 62) - Math.round((Z.labelStrong[0] - 34) * 1.2) - (note ? 44 : 0);   // 이름·sub·note가 plot 안에 들어오게
   const Y = (v: number) => y1 - v / max * (y1 - y0);
   const n = cols.length, slot = (x1 - x0) / n, bw = Math.min(H ? 200 : 180, slot * 0.56);
   const bare = !!React.useContext(GfxSample).noAxis;   // 견본 시트만
@@ -77,7 +78,7 @@ export const BarV: React.FC<BarVProps> = ({cols, max, step, unit = '', note, gro
           <rect x={cx - bw / 2} y={Y(c.v * p)} width={bw} height={Math.max(0, Y(0) - Y(c.v * p))} fill={fill} />
           <Tx x={cx} y={Y(c.v) - 16} s={fmt(c, unit)} size={Z.valueHl[0]} w={Z.valueHl[1]} fill={tcol} a="ms" op={q} />
           <Tx x={cx} y={y1 + 18} s={c.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} a="ma" />
-          {c.sub && <Tx x={cx} y={y1 + 62} s={c.sub} size={Z.barSub[0]} w={Z.barSub[1]} fill={C.tx2} a="ma" />}
+          {c.sub && <Tx x={cx} y={y1 + 62 + Math.round((Z.labelStrong[0] - 34) * 1.2)} s={c.sub} size={Z.barSub[0]} w={Z.barSub[1]} fill={C.tx2} a="ma" />}
         </g>;
       })}
       {note && <Tx x={x0} y={plot.y1 - 6} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} op={prog(f, start + 6 + n * 6 + grow, 10)} />}

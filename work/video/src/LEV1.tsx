@@ -38,6 +38,7 @@ import {Flow3} from './motion/Flow3';
 import {ChapterStrip, StripChapter} from './motion/ChapterStrip';
 import {GfxScene, gfxSpans, askChapters} from './parts/gfx';
 import {CREDIT_H} from './parts/map';
+import {PhotoCredit} from './parts/credit';   // 12/19 사진 출처: 어두운 띠 위 흰 글자 22px
 import {ChapterAsk, ChapterAskProps} from './motion/ChapterAsk';
 import {LSonpum} from './parts/lev1kit';   // 12/18: 손품 화면 하나만(그래프 판은 gfx)
 
@@ -138,7 +139,7 @@ const Live: React.FC<{s: CScene}> = ({s}) => {
       {d.who ? <div style={{position: 'absolute', left: SAFE.left, top: 70, opacity: so, ...F, fontWeight: 700, fontSize: 26, color: '#fff', background: 'rgba(16,17,20,0.62)', borderRadius: 8, padding: '4px 14px'}}>{d.who}</div> : null}
       {d.say ? <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(10,11,14,0.6) 0%, rgba(10,11,14,0) 55%)'}} /> : null}
       {d.say ? <div style={{position: 'absolute', left: SAFE.left + 20, top: 340, width: 1300, opacity: so, transform: `translateY(${(1 - so) * 18}px)`, ...F, fontWeight: 700, fontSize: bigSize(d.say, 2400, 92), lineHeight: 1.2, color: '#fff', letterSpacing: -2, wordBreak: 'keep-all', textShadow: '0 2px 30px rgba(0,0,0,0.6)'}}>{d.say}</div> : null}
-      <div style={{position: 'absolute', right: 40, bottom: 18, ...F, fontWeight: 500, fontSize: 15, color: 'rgba(255,255,255,0.65)'}}>{d.license}</div>
+      <PhotoCredit text={d.license} />
       <TallyCaption lines={tl(s.lines)} />
     </AbsoluteFill>
   );
@@ -286,13 +287,14 @@ const Pic: React.FC<{s: CScene; badge: string}> = ({s, badge}) => {
       {d.inset ? null : <div style={{position: 'absolute', left: SAFE.left, top: 18, display: 'flex', alignItems: 'center', gap: 10}}>
         <Flame size={20} /><span style={{...F, fontWeight: 700, fontSize: 22, color: d.inset && !d.dark ? T.ink : '#fff', textShadow: d.inset && !d.dark ? undefined : '0 0 3px #000, 0 0 3px #000, 0 1px 8px rgba(0,0,0,0.6)'}}>파이어맵</span>
         {(d.badge ?? badge) ? <div style={{...F, fontWeight: 700, fontSize: 22, color: T.ink, background: 'rgba(255,255,255,0.9)', borderRadius: 8, padding: '1px 10px', marginLeft: 8}}>{d.badge ?? badge}</div> : null}</div>}
-      {d.license && !d.baked ? <div style={{position: 'absolute', right: 40, bottom: 18, ...F, fontWeight: 500, fontSize: 15, color: d.dark ? 'rgba(40,40,40,0.75)' : 'rgba(255,255,255,0.7)'}}>{d.license}</div> : null}
       {d.year ? <div style={{position: 'absolute', left: SAFE.left, top: 70, ...F, fontWeight: 800, fontSize: 104, lineHeight: 1.1, color: '#fff', background: 'rgba(16,17,20,0.82)', borderRadius: 20, padding: '4px 30px'}}>{d.year}</div> : null}
       {d.chip ? <div style={{position: 'absolute', ...(d.chipPos === 'left' ? {left: SAFE.left, top: d.year ? 230 : 90} : {right: 100, top: 250}), opacity: co, transform: `translateY(${(1 - co) * 20}px)`, background: 'rgba(255,255,255,0.95)', borderRadius: 24, padding: '20px 40px', maxWidth: 1000}}>
         <div style={{...F, fontWeight: 800, fontSize: bigSize(d.chip[0], 900, 120), color: col(d.chipC || 'accent'), lineHeight: 1.1, whiteSpace: 'nowrap'}}>{d.chip[0]}</div>
         {d.chip[1] ? <div style={{...F, fontWeight: 700, fontSize: 40, color: T.ink2, marginTop: 8, whiteSpace: 'nowrap'}}>{d.chip[1]}</div> : null}</div> : null}
       {d.quote ? <div style={{position: 'absolute', left: SAFE.left, top: 600, opacity: q, transform: `scale(${0.9 + 0.1 * q})`, transformOrigin: 'left center',
         ...F, fontWeight: 800, fontSize: bigSize(d.quote, 1150, 104), color: T.ink, background: '#fff', borderRadius: 30, padding: '22px 44px', whiteSpace: 'nowrap', boxShadow: '0 12px 40px rgba(0,0,0,0.35)'}}>“{d.quote}”</div> : null}
+      {/* 12/19 출처는 맨 위 층: 전에는 칩 그라데이션(0.82)이 출처 글자 위에 덮여 밝기 30 안팎 회색이 됐다(BD1_8_90 실측 대비 약 1.5:1) */}
+      {d.license && !d.baked ? <PhotoCredit text={d.license} /> : null}
       <TallyCaption lines={tl(s.lines)} />
     </AbsoluteFill>
   );

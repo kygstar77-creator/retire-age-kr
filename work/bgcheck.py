@@ -33,7 +33,7 @@
 import os, sys, json, datetime
 import numpy as np
 
-VERSION = 'long screen-change 1219 | shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203 | shorts⑥ ref-only 1203 | long dark-frame card 1207'
+VERSION = 'long gfx-lines14 1219 | long screen-change 1219 | shorts design-v3-1016 bg+cap540 v2 | long visual-gap-1017 v1 + add-1019 | noclaude-1019 box v1 + white-only shorts B-14 | board-len ref 1203 | shorts⑥ ref-only 1203 | long dark-frame card 1207'
 NC_ENFORCE = '2026-10-21'; NC_FRAC = 0.30
 CAP_BAND = (1100, 1240); CAP_MIN_H = 56; CAP_FRAC = 0.70
 # B-13(기준 리뉴얼 10/19, criteria/B-screen-1019.md): 자막 가운데 x 범위 — 옛 250~690은 글자 가운데 468 기준(근거 없음).
@@ -46,6 +46,10 @@ WHITE_MIN, WIDE_MAX = 200, 0.85
 BG_FRAC = 0.90; BG_RUN = 3
 # 롱폼(10/17)
 LIVE_MIN = 0.10; CUT_PM = 3.0; CHANGE_PM = 4.2; BOARD_MAX = 20.0; BIG_MIN = 9.0; LINES_MAX = 8
+# B-21 고침(12/19, registry B-21): 8줄은 10/19 '작은 글씨 여러 줄 = 클로드 티'에서 나왔다 — 원인은 줄 수가 아니라 작은 글씨.
+#   gfx 판은 gfxgate 최소 글자 54px(B-61)가 그 원인을 직접 막으므로 줄 기준을 판 위주 경쟁 9곳 중앙 14줄(B-samples 실측)로 둔다.
+#   gfx 부품으로만 판을 그린 편(props에 kind gfx가 있고 옛 그래프 칸이 없음)에만 쓴다. 다른 편은 8줄 그대로.
+LINES_MAX_GFX = 14
 FLAT_LIVE = 0.45; SCENE = 0.3
 # B-18 고침(12/19, criteria/registry.md B-18): ffmpeg 컷(scene 0.3)은 흰 바탕 판→판 전환을 못 잡는다 — LEV-1 장면 경계 41개 중 16개(1.9/분, 실제 5.0/분).
 #   → '화면 바뀜' = 3초 칸마다 ffmpeg 컷 또는 글자 배치 바뀜(screen_change). 경쟁 14편을 같은 함수로 다시 잼(B-samples/screenchange.py):
@@ -269,7 +273,34 @@ def scan_long(mp4):
     return {'frames': fr, 'cuts': cuts(mp4)}
 
 
-def judge_long(d):
+def gfx_props(mp4):
+    """영상에 맞는 편 props(json) — out/lev1_ds.mp4 → video/lev1.json, 편 폴더 안 영상 → 그 편 props. 없으면 None."""
+    import re
+    here = os.path.dirname(os.path.abspath(__file__)); vid = os.path.join(here, 'video'); d = os.path.dirname(os.path.abspath(mp4))
+    cands = []
+    m = re.match(r'[a-z]+\d+', os.path.basename(mp4).lower())
+    if m: cands.append(os.path.join(vid, m.group(0) + '.json'))
+    if os.path.exists(os.path.join(d, 'meta.json')): cands.append(os.path.join(vid, os.path.basename(d).replace('-', '').lower() + '.json'))
+    for c in cands:
+        if os.path.exists(c): return c
+    return None
+
+
+def lines_max_for(mp4):
+    """gfx 부품으로만 판을 그린 편이면 LINES_MAX_GFX, 아니면 LINES_MAX."""
+    p = gfx_props(mp4)
+    if not p: return LINES_MAX
+    try:
+        sc = json.load(open(p, encoding='utf-8')).get('scenes') or []
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path: sys.path.insert(0, here)
+        import gfxgate
+        kinds = {s.get('kind') for s in sc if isinstance(s, dict)}
+        return LINES_MAX_GFX if 'gfx' in kinds and not (kinds & gfxgate.OLD_CHART_KINDS) else LINES_MAX
+    except Exception: return LINES_MAX
+
+
+def judge_long(d, lines_max=LINES_MAX):
     fr, cs = d['frames'], d['cuts']
     n = len(fr) or 1; dur = (fr[-1]['t'] + 1) if fr else 0
     for f in fr: f['live'] = f['flat'] < FLAT_LIVE and not f.get('paper')
@@ -290,7 +321,7 @@ def judge_long(d):
     board = [f for f in fr if not f['live'] and f['maxh'] is not None]
     mh = float(np.median([f['maxh'] for f in board])) if board else 0.0
     ln = float(np.median([f['n'] for f in board])) if board else 0.0
-    small = [f['t'] for f in board if f['maxh'] < BIG_MIN]; many = [f['t'] for f in board if f['n'] > LINES_MAX]
+    small = [f['t'] for f in board if f['maxh'] < BIG_MIN]; many = [f['t'] for f in board if f['n'] > lines_max]
     why, warn = [], []
     if live < LIVE_MIN: why.append(f'실사 장면 {live:.0%} < {LIVE_MIN:.0%}(관점·사례·비유·장 머리를 TallyBroll·StockShot 꽉 찬 실사로)')
     f3 = [{'t': f['t'], 'boxes': f['bx']} for f in fr if f.get('bx') is not None]
@@ -299,19 +330,19 @@ def judge_long(d):
     # 12/3 사장님 결정: 같은 화면이 내용상 필요해서 오래 떠 있으면 괜찮다 — 같은 판 길이(20·40초)는 참고로만 찍고 거부 사유에서 뺀다(lfrender U5와 같은 결정)
     if over: warn.append(f'참고 · 같은 판 기준 넘음(움직임 없는 판 {BOARD_MAX:g}초·8초 안 요소 추가 판 {BOARD_MOVE_MAX:g}초) ' + ', '.join(f'{int(r[1] // 60)}:{r[1] % 60:02.0f}~ {r[0]:.0f}초(한도 {r[2]:g}·추가 {r[3]}번·최장 간격 {r[4]:.0f}초)' for r in over[:5]))
     if board and mh < BIG_MIN: why.append(f'판 가장 큰 글자 중앙 {mh:.1f}% < {BIG_MIN:g}%(제목 100px 위 가운데·핵심 숫자 크게)')
-    if board and ln > LINES_MAX: why.append(f'판 글자 줄 중앙 {ln:.0f}줄 > {LINES_MAX}줄(판 하나에 말 하나·숫자 둘까지)')
+    if board and ln > lines_max: why.append(f'판 글자 줄 중앙 {ln:.0f}줄 > {lines_max}줄(판 하나에 말 하나·숫자 둘까지)')
     bx = [f['box'] for f in fr if not f['live'] and f.get('box') is not None]
     box_frac = round(sum(b >= 2 for b in bx) / len(bx), 3) if bx else 0.0
     if box_frac > NC_FRAC:
         m = f'클로드 티 ⑥ 판 프레임 {box_frac:.0%}가 UI 상자 2개↑(흰 둥근 보드·알약 꼬리표·칸 — 종이 위에 바로, no-claude-look-1019)'
         (why if nc_enforced() else warn).append(m + ('' if nc_enforced() else f' [경고 — {NC_ENFORCE}부터 거부]'))
     s = {'live_frac': round(live, 3), 'cuts_pm': round(cpm, 2), 'change_pm': chg, 'layout_pm': lay, 'board_max_s': runs[0][0] if runs else 0, 'big_med': round(mh, 2), 'lines_med': ln,
-         'small_t': small[:12], 'many_t': many[:12], 'board_over': over[:12], 'board_runs': runs[:12], 'dur': dur, 'box_frac': box_frac, 'warn': warn}
+         'small_t': small[:12], 'many_t': many[:12], 'board_over': over[:12], 'board_runs': runs[:12], 'dur': dur, 'box_frac': box_frac, 'warn': warn, 'lines_max': lines_max}
     return not why, why, s
 
 
-def judge(vertical, fr):
-    if not vertical: return judge_long(fr)
+def judge(vertical, fr, lines_max=LINES_MAX):
+    if not vertical: return judge_long(fr, lines_max)
     n = len(fr) or 1
     bg_ok = sum(f['bg'] for f in fr) / n
     run = best = 0
@@ -337,7 +368,7 @@ def judge(vertical, fr):
 
 
 def gate(mp4, quiet=False):
-    st = os.stat(mp4); key = {'size': st.st_size, 'mtime': int(st.st_mtime), 'std': VERSION}
+    st = os.stat(mp4); lm = lines_max_for(mp4); key = {'size': st.st_size, 'mtime': int(st.st_mtime), 'std': VERSION, 'lines_max': lm}
     cp = mp4 + '.bgcheck.json'
     o = None
     if os.path.exists(cp):
@@ -347,13 +378,13 @@ def gate(mp4, quiet=False):
         except Exception: o = None
     if o is None:
         vertical, fr = scan(mp4)
-        ok, why, s = judge(vertical, fr)
+        ok, why, s = judge(vertical, fr, lm)
         o = {'key': key, 'ok': ok, 'why': why, 'sum': s, 'frames': fr}
         json.dump(o, open(cp, 'w', encoding='utf-8'), ensure_ascii=False)
     s = o['sum']
     if 'live_frac' in s:   # 롱폼(10/17 기준)
         msg = (f"롱폼 화면 관문 {'통과' if o['ok'] else '걸림'}: 실사 {s['live_frac']:.0%}(≥{LIVE_MIN:.0%}) · 화면 바뀜 분당 {s.get('change_pm', s['cuts_pm']):.1f}(≥{CHANGE_PM:g}, 컷만 {s['cuts_pm']:.1f}) · "
-               f"같은 판 최장 {s['board_max_s']:.0f}초(정지 ≤{BOARD_MAX:g}·추가 판 ≤{BOARD_MOVE_MAX:g}, 넘음 {len(s.get('board_over', []))} — 12/3 사장님 결정으로 참고만) · 판 큰 글자 {s['big_med']:.1f}%(≥{BIG_MIN:g}) · 판 글자 줄 {s['lines_med']:.0f}(≤{LINES_MAX})" +
+               f"같은 판 최장 {s['board_max_s']:.0f}초(정지 ≤{BOARD_MAX:g}·추가 판 ≤{BOARD_MOVE_MAX:g}, 넘음 {len(s.get('board_over', []))} — 12/3 사장님 결정으로 참고만) · 판 큰 글자 {s['big_med']:.1f}%(≥{BIG_MIN:g}) · 판 글자 줄 {s['lines_med']:.0f}(≤{s.get('lines_max', LINES_MAX)})" +
                ('' if o['ok'] else ' — ' + ' · '.join(o['why'])) + (' · ' + ' · '.join(s['warn']) if s.get('warn') else ''))
         return o['ok'], msg
     msg = (f"디자인 관문 {'통과' if o['ok'] else '걸림'}: 배경 실사 {s['bg_frac']:.0%}(연속 없음 최장 {s['bg_run']}초)" +

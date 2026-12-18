@@ -38,8 +38,8 @@ export const List: React.FC<ListProps> = ({rows, head, nameW = 620, note}) => {
         return <g key={i} opacity={o}>
           {H
             ? <>
-                <Tx x={lo.L} y={r.sub ? mid - 8 : mid} s={r.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} a={r.sub ? 'ls' : 'lm'} />
-                {r.sub && <Tx x={lo.L} y={mid + 30} s={r.sub} size={Z.axis[0]} w={500} fill={C.tx2} />}
+                <Tx x={lo.L} y={r.sub ? mid - 8 - Math.round((Z.labelStrong[0] - 34) * 0.5) : mid} s={r.name} size={Z.labelStrong[0]} w={Z.labelStrong[1]} a={r.sub ? 'ls' : 'lm'} />
+                {r.sub && <Tx x={lo.L} y={mid + 30 + Math.round((Z.axis[0] - 24) * 0.6)} s={r.sub} size={Z.axis[0]} w={500} fill={C.tx2} />}
                 {vals(r).map((v, j) => <Tx key={j} x={vx0 + j * colW} y={mid} s={v} size={vs} w={800} fill={vcol(j)} a="lm" />)}
               </>
             : <>
@@ -50,7 +50,7 @@ export const List: React.FC<ListProps> = ({rows, head, nameW = 620, note}) => {
           <line x1={lo.L} y1={y + pitch} x2={lo.R} y2={y + pitch} stroke={C.grid} strokeWidth={1.5} />
         </g>;
       })}
-      {note && <Tx x={lo.L} y={top + n * pitch + 56} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} op={op(n + 1)} />}
+      {note && <Tx x={lo.L} y={top + n * pitch + 56 + (Z.note[0] - 24) / 2} s={note} size={Z.note[0]} w={Z.note[1]} fill={C.tx3} op={op(n + 1)} />}
     </g>
   );
 };

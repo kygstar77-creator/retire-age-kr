@@ -11,16 +11,18 @@ export type Tone = 'acc' | 'g1' | 'g2' | 'ink' | 'up' | 'down';
 export const tone = (t?: Tone) => C[t ?? 'g2'];
 
 export const FONT = 'PDV, PD, sans-serif';
+// 12/19 최소 글자(registry B-61, 사장님 "글자는 잘 보이게"): 출처 줄 빼고 전부 54px 이상(휴대폰 세로 393pt 화면의 HIG 최소 11pt). 제목 103.
+//   gfxgate MIN_ENFORCE가 54px 미만 토큰·부품에 박힌 숫자를 막는다. 옛 값(12/18): 제목 60·부제 30·이름 34·값 48·눈금 24·주석 24.
 export const T = {   // px / 굵기 — tokens.md 2절
-  title: [60, 700], sub: [30, 400], labelStrong: [34, 700], valueHl: [48, 800],
-  axis: [24, 500], note: [24, 500], source: [22, 400],
+  title: [103, 700], sub: [54, 500], labelStrong: [58, 700], valueHl: [72, 800],
+  axis: [54, 500], note: [54, 600], source: [22, 400],
   ask: [84, 800], askW: [1560, 952],   // 장 카드 질문(tokens.md 2절 type.ask) · 줄 폭 가로/세로
 } as const;
 
-// 견본 전용(12/19 큰 글자 비교 시트) — preview Root의 GfxS 구성만 값을 넣는다. 편 props로는 못 바꾼다(편 Root엔 Provider 없음).
-//   titlePx: 제목 글자 크기(기본 T.title 60). noAxis: 눈금 글자·격자를 빼고 0 기준선만. 사장님 결정 전에는 공용 기본값을 바꾸지 않는다.
+// 견본 전용 — preview Root의 GfxS 구성만 값을 넣는다. 편 props로는 못 바꾼다(편 Root엔 Provider 없음).
+//   titlePx: 제목 글자 크기(기본 T.title). noAxis: 눈금 글자·격자를 빼고 0 기준선만.
 export type Sz = readonly [number, number];
-export const T_EXTRA = {endV: [34, 800], endN: [24, 600], shade: [22, 500], barSub: [26, 500]} as const;   // 부품 안에 박혀 있던 글자 크기(선 끝 이름표·음영 글·막대 sub)
+export const T_EXTRA = {endV: [64, 800], endN: [54, 600], shade: [54, 500], barSub: [54, 500]} as const;   // 선 끝 값·이름, 음영 글·y.note, 막대 sub(옛 34·24·22·26)
 export type TKey = keyof typeof T | keyof typeof T_EXTRA;
 //   T: 글자 크기 덮어쓰기 · lo: 제목·부제 자리 덮어쓰기 · fit: fitList 머리 높이·간격 하한(12/19 최소 글자 견본)
 export type GfxSampleV = {titlePx?: number; noAxis?: boolean; T?: Partial<Record<TKey, Sz>>; lo?: Partial<Layout>; fit?: FitOpt};
@@ -42,8 +44,9 @@ export type Layout = {
 };
 // 가로: build_samples.py 좌표 그대로. 세로: 쇼츠 위 220·아래 420px은 화면 단추·자막 자리라 비운다.
 export const layout = (o: Orient = 'h'): Layout => o === 'h'
-  ? {W: 1920, H: 1080, L: 120, R: 1800, markY: 92, titleY: 196, titleLH: 72, subGap: 56, subLH: 40, plot: {x0: 120, x1: 1800, y0: 330, y1: 800}, srcY: 1030}
-  : {W: 1080, H: 1920, L: 64, R: 1016, markY: 228, titleY: 330, titleLH: 74, subGap: 58, subLH: 40, plot: {x0: 64, x1: 1016, y0: 0, y1: 1380}, srcY: 1470};
+  // 12/19 제목 103·부제 54(minsize_1219 견본 값): 주황 띠·제목을 32px 올리고(markY 92→60), 제목 줄 124·부제 줄 70, 그래프 칸 위 여백 44
+  ? {W: 1920, H: 1080, L: 120, R: 1800, markY: 60, titleY: 186, titleLH: 124, subGap: 88, subLH: 70, plotPad: 44, plot: {x0: 120, x1: 1800, y0: 330, y1: 800}, srcY: 1030}
+  : {W: 1080, H: 1920, L: 64, R: 1016, markY: 228, titleY: 352, titleLH: 124, subGap: 88, subLH: 70, plot: {x0: 64, x1: 1016, y0: 0, y1: 1380}, srcY: 1470};
 
 // 제목·부제 줄 수에 따라 그래프 위 끝을 내린다(세로는 줄바꿈이 잦다).
 export const plotTop = (lo: Layout, titleLines: number, subLines: number) =>
@@ -70,14 +73,15 @@ export const useGfxFont = () => {
 // 같은 식을 work/gfxgate.py fit_barh·fit_list가 그대로 쓴다. 고치면 둘 다 고칠 것.
 export const fitBarH = (n: number, note: boolean, orient: Orient, y0: number, y1: number, sub = true) => {
   // 간격 하한: 이름 34 + sub 26 두 줄이면 84, 이름만이면 64(가로판)
-  const top = y0 + 30, base = orient === 'h' ? 190 : 230, minP = orient === 'h' ? (sub ? 84 : 64) : 130, noteH = note ? 92 : 0;
+  // 12/19 글자 54px↑: 이름 58 + sub 54 두 줄이면 136, 이름만이면 88. 위 눈금 글자 자리 top +45, note 112(옛 84·64·+30·92)
+  const top = y0 + 45, base = orient === 'h' ? 190 : 230, minP = orient === 'h' ? (sub ? 136 : 88) : (sub ? 180 : 130), noteH = note ? 112 : 0;
   const need = (p: number) => top + 25 + p * (n - 0.5) + Math.min(96, p / 2) / 2 + Math.min(82, p * 0.43) + noteH;
   let p = base; while (p > minP && need(p) > y1) p -= 1;
   return {top, pitch: p, bh: Math.min(96, Math.round(p / 2)), gap: Math.min(82, p * 0.43), over: need(p) > y1};
 };
 export const fitList = (n: number, head: boolean, note: boolean, sub: boolean, orient: Orient, y0: number, y1: number, o: FitOpt = {}) => {
-  const top = y0 + (head ? (o.head ?? 70) : 20), avail = y1 - top - (note ? 80 : 0);
-  const base = orient === 'h' ? (n <= 5 ? 128 : 96) : (n <= 5 ? 176 : 140), minP = o.minP ?? (orient === 'h' ? (sub ? 84 : 60) : 120);
+  const top = y0 + (head ? (o.head ?? 84) : 20), avail = y1 - top - (note ? 100 : 0);   // 머리글 54px 한 줄 + 선(옛 70) · note 54px(옛 80)
+  const base = orient === 'h' ? (n <= 5 ? 128 : 96) : (n <= 5 ? 176 : 140), minP = o.minP ?? (orient === 'h' ? (sub ? 130 : 74) : (sub ? 170 : 120));   // 이름 58 + sub 54 두 줄 130, 값 58 한 줄 74(= 58×1.28)
   const p = Math.max(minP, Math.min(base, Math.floor(avail / Math.max(1, n))));
-  return {top, pitch: p, big: p >= (o.bigAt ?? (orient === 'h' ? 80 : 150)), over: p * n > avail};
+  return {top, pitch: p, big: p >= (o.bigAt ?? (orient === 'h' ? 96 : 150)), over: p * n > avail};
 };

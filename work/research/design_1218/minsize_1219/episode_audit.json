@@ -1,0 +1,1049 @@
+{
+ "BD-1": [
+  {
+   "scene": 12,
+   "chart": "barh",
+   "fix": [
+    "부제 두 줄로 나눔: 단지별 ㎡당 실거래 중간값이 오른 폭, / 2022-12~2023-11 → 2023-12~2024-11"
+   ],
+   "prob": [],
+   "one_line_title": true
+  },
+  {
+   "scene": 13,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 발표 뒤 첫해, 선도지구 / 단지는 24.7% 올랐다",
+    "부제 두 줄로 나눔: 단지별 ㎡당 실거래 중간값이 오른 폭, / 2023-12~2024-11 → 2024-12~2025-11"
+   ],
+   "prob": [
+    [
+     "가로 막대 2줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 15,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 그다음 해에는 선정되지 / 않은 단지가 29.0% 올랐다",
+    "부제 두 줄로 나눔: 단지별 ㎡당 실거래 중간값이 오른 폭, / 2024-12~2025-11 → 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "가로 막대 2줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 16,
+   "chart": "line",
+   "fix": [],
+   "prob": [
+    [
+     "y 눈금 4개",
+     "눈금 3개로(step을 (max−min)/2)"
+    ]
+   ],
+   "one_line_title": true
+  },
+  {
+   "scene": 17,
+   "chart": "barh",
+   "fix": [
+    "부제 두 줄로 나눔: 단지별 ㎡당 실거래 중간값이 오른 폭, / 2023-12~2024-11 → 2025-12~2026-11"
+   ],
+   "prob": [],
+   "one_line_title": true
+  },
+  {
+   "scene": 19,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 같은 시기에 지은 아파트끼리 / 견주면 2년 동안 오른 폭이 비슷했다",
+    "부제 두 줄로 나눔: 1996년까지 지은 단지끼리, 단지별 ㎡당 실거래 중간값이 오른 폭, / 2023-12~2024-11 → 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "막대 sub \"1991~1994년에 지은 12곳…\" 폭 593px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "sub 줄이기(한 줄 500px 안)"
+    ],
+    [
+     "가로 막대 2줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 20,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 같은 시기 아파트끼리도 발표 뒤 / 첫해는 선도지구 단지가 더 올랐다",
+    "부제 두 줄로 나눔: 1996년까지 지은 단지끼리, 단지별 ㎡당 실거래 중간값이 오른 폭, / 2023-12~2024-11 → 2024-12~2025-11"
+   ],
+   "prob": [
+    [
+     "막대 sub \"1991~1994년에 지은 12곳…\" 폭 593px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "sub 줄이기(한 줄 500px 안)"
+    ],
+    [
+     "가로 막대 2줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 21,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 발표 뒤 첫해에 금리가 내렸고, / 그 뒤 분당은 규제지역이 됐다"
+   ],
+   "prob": [
+    [
+     "list 이름 \"기준금리, 2024년 11월~2025년 5월…\" 폭 880px가 칸 730px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기 또는 nameW 넓히기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 22,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 그다음 해에는 규제 / 속에서 금리가 다시 올랐다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  },
+  {
+   "scene": 24,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 선도지구 단지끼리도 / 64.6%와 21.1%로 갈렸다",
+    "부제 두 줄로 나눔: 선도지구 12곳 중 단지별 ㎡당 실거래 중간값이 오른 폭, / 2023-12~2024-11 → 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "위 눈금 5개",
+     "눈금 3개로(step 80/2)"
+    ],
+    [
+     "가로 막대 2줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 25,
+   "chart": "barh",
+   "fix": [],
+   "prob": [
+    [
+     "위 눈금 6개",
+     "눈금 3개로(step 25/2)"
+    ],
+    [
+     "가로 막대 2줄이 그래프 칸(y 442~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 28,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 추가 선정 14곳은 최근 / 1년에 31.1% 올랐다"
+   ],
+   "prob": [
+    [
+     "위 눈금 5개",
+     "눈금 3개로(step 40/2)"
+    ],
+    [
+     "막대 sub \"2022-12~2023-11 → 2023-1…\" 폭 969px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "sub 줄이기(한 줄 500px 안)"
+    ],
+    [
+     "막대 sub \"2023-12~2024-11 → 2024-1…\" 폭 970px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "sub 줄이기(한 줄 500px 안)"
+    ],
+    [
+     "막대 sub \"2024-12~2025-11 → 2025-1…\" 폭 969px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "sub 줄이기(한 줄 500px 안)"
+    ],
+    [
+     "가로 막대 3줄이 그래프 칸(y 442~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "판 나누기(줄을 두 판으로) — 줄은 빼지 않음"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 29,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 파크타운 구역에서는 서안이 / 55.1%로 가장 많이 올랐다",
+    "부제 두 줄로 나눔: 파크타운 구역 네 단지, / ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "막대 이름 \"다른 세 단지 중 가장 높은 곳…\" 폭 628px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기"
+    ],
+    [
+     "막대 sub \"가장 낮은 곳은 +30.4%…\" 폭 519px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "sub 줄이기(한 줄 500px 안)"
+    ],
+    [
+     "가로 막대 2줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 31,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 거래가 많은 단지 중 한솔마을 주공 / 4단지가 81.5%로 가장 많이 올랐다",
+    "부제 두 줄로 나눔: 해마다 20건 넘게 거래된 단지, / ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "위 눈금 5개",
+     "눈금 3개로(step 100/2)"
+    ],
+    [
+     "막대 이름 \"무지개마을 주공 12단지…\" 폭 539px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기"
+    ],
+    [
+     "가로 막대 4줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 88px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "판 나누기(줄을 두 판으로) — 줄은 빼지 않음"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 34,
+   "chart": "barh",
+   "fix": [
+    "부제 두 줄로 나눔: 지은 해에 따라, 단지별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → / 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "막대 이름 \"1996년까지 지은 단지…\" 폭 517px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기"
+    ],
+    [
+     "막대 이름 \"1997년 이후 지은 단지…\" 폭 525px가 칸 500px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기"
+    ]
+   ],
+   "one_line_title": true
+  },
+  {
+   "scene": 36,
+   "chart": "barh",
+   "fix": [
+    "부제 두 줄로 나눔: 146곳, 집 크기별 ㎡당 실거래 중간값이 오른 폭, 2023-12~2024-11 → / 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "위 눈금 5개",
+     "눈금 3개로(step 80/2)"
+    ]
+   ],
+   "one_line_title": true
+  },
+  {
+   "scene": 37,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 1996년까지 지은 단지만 / 봐도 작은 집이 더 올랐다",
+    "부제 두 줄로 나눔: 1996년까지 지은 단지, 집 크기별 ㎡당 실거래 중간값이 오른 폭, / 2023-12~2024-11 → 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "위 눈금 5개",
+     "눈금 3개로(step 80/2)"
+    ],
+    [
+     "가로 막대 3줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 88px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "부제를 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 38,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 작은 집과 큰 집이 같이 있는 / 8곳 모두 작은 집이 더 올랐다",
+    "부제 두 줄로 나눔: 같은 단지 안 전용 60㎡ 이하와 85㎡ 넘는 집, / 8곳 중간값, 2023-12~2024-11 → 2025-12~2026-11"
+   ],
+   "prob": [
+    [
+     "위 눈금 5개",
+     "눈금 3개로(step 80/2)"
+    ],
+    [
+     "가로 막대 2줄이 그래프 칸(y 512~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 40,
+   "chart": "barh",
+   "fix": [
+    "제목 두 줄로 나눔: 발표 뒤 첫해 거래는 선정되지 / 않은 단지에서 더 늘었다"
+   ],
+   "prob": [
+    [
+     "가로 막대 2줄이 그래프 칸(y 442~800)을 넘침 — 간격 하한 136px에서도 안 들어감. 줄을 나누거나 note·부제 줄을 줄일 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 43,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 파이어맵 신호등 노란 칸, 1년 / 뒤에도 올라 있던 달이 70%였다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  },
+  {
+   "scene": 44,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 2010년 초와 2021년 / 말 고점 앞도 이 칸이었다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  },
+  {
+   "scene": 45,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 분당에 집이 있다면 세 / 가지를 먼저 확인한다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  },
+  {
+   "scene": 46,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 성남시는 2027년 특별정비구역 / 일정을 이미 발표했다"
+   ],
+   "prob": [
+    [
+     "list 이름 \"평가 제안, 새 구역은 동의서 함께…\" 폭 732px가 칸 730px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기 또는 nameW 넓히기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 47,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 추가 선정 단지는 12월 구역 / 지정 고시부터 확인한다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  },
+  {
+   "scene": 49,
+   "chart": "line",
+   "fix": [],
+   "prob": [
+    [
+     "y 눈금 4개",
+     "눈금 3개로(step을 (max−min)/2)"
+    ]
+   ],
+   "one_line_title": true
+  },
+  {
+   "scene": 51,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 분당동 66번지 장안타운 / 건영은 선도지구가 아니다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  }
+ ],
+ "LEV-1": [
+  {
+   "scene": 2,
+   "chart": "barv",
+   "fix": [],
+   "prob": [
+    [
+     "y 눈금 6개",
+     "눈금 3개로(step 250/2)"
+    ]
+   ],
+   "one_line_title": true
+  },
+  {
+   "scene": 3,
+   "chart": "line",
+   "fix": [
+    "제목 두 줄로 나눔: 나스닥100 지수는 1985년 112에서 / 2026년 26,726까지 올랐다",
+    "부제 두 줄로 나눔: 1985년 10월 1일부터 2026년 11월 27일까지 종가, / 거래일 10,370일. 세로축 단위는 만"
+   ],
+   "prob": [
+    [
+     "y 눈금 5개",
+     "눈금 3개로(step을 (max−min)/2)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 5,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 지수가 하루 +10%, 다음 날 / −10%면 TQQQ는 9%를 잃는다"
+   ],
+   "prob": [
+    [
+     "list 머리 \"다음 날 −10%…\" 폭 308px가 칸 285.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 6,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 지수가 사흘 내리 10% 오르면 / TQQQ는 119.7% 오른다"
+   ],
+   "prob": [
+    [
+     "list 값 \"+33.1%…\" 폭 262px가 칸 224.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ],
+    [
+     "list 값 \"+119.7%…\" 폭 290px가 칸 224.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ],
+    [
+     "list 머리 \"첫날 +10%…\" 폭 248px가 칸 224.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ],
+    [
+     "list 머리 \"둘째 날 +10%…\" 폭 308px가 칸 224.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ],
+    [
+     "list 머리 \"셋째 날 +10%…\" 폭 308px가 칸 224.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 8,
+   "chart": "barv",
+   "fix": [
+    "제목 두 줄로 나눔: 비용이 없었다면 357배, / 실제 TQQQ는 238.1배였다",
+    "부제 두 줄로 나눔: 2010년 2월 11일부터 2026년 11월 27일까지 몇 배가 됐나. 1년 비용 TQQQ / 2.42%, QLD 1.22%"
+   ],
+   "prob": [
+    [
+     "y 눈금 5개",
+     "눈금 3개로(step 400/2)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 10,
+   "chart": "barv",
+   "fix": [
+    "제목 두 줄로 나눔: 2010년 상장일부터는 TQQQ가 / QQQ의 13.8배 남았다"
+   ],
+   "prob": [
+    [
+     "y 눈금 6개",
+     "눈금 3개로(step 250/2)"
+    ],
+    [
+     "막대 이름 \"나스닥100 지수…\" 폭 368px가 칸 347.5px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 14,
+   "chart": "line",
+   "fix": [
+    "제목 두 줄로 나눔: 2000년 고점에 산 TQQQ, / 원금의 29%가 남았다"
+   ],
+   "prob": [
+    [
+     "y 눈금 8개",
+     "눈금 3개로(step을 (max−min)/2)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 16,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 2021년 고점에 샀다면 / TQQQ가 QQQ보다 적게 남았다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  },
+  {
+   "scene": 17,
+   "chart": "barv",
+   "fix": [
+    "제목 두 줄로 나눔: 2007년 고점에 산 / TQQQ는 49.98배가 됐다"
+   ],
+   "prob": [
+    [
+     "y 눈금 6개",
+     "눈금 3개로(step 50/2)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 18,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 고점에 산 세 번, TQQQ / 결과는 모두 달랐다"
+   ],
+   "prob": [
+    [
+     "list 이름 \"2000-03-10 고점…\" 폭 462px가 칸 430px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기 또는 nameW 넓히기"
+    ],
+    [
+     "list 이름 \"2007-10-31 고점…\" 폭 444px가 칸 430px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기 또는 nameW 넓히기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 22,
+   "chart": "barv",
+   "fix": [
+    "제목 두 줄로 나눔: 20년을 들면 TQQQ가 지수보다 / 적게 남은 날이 73.6%였다",
+    "부제 두 줄로 나눔: 1985년 10월부터 거래일마다 샀다고 보고, / 들고 있던 기간별로 TQQQ가 나스닥100 지수보다 적게 남은 날"
+   ],
+   "prob": [
+    [
+     "y 눈금 5개",
+     "눈금 3개로(step 100/2)"
+    ],
+    [
+     "막대 값 \"33.4%…\" 폭 229px가 칸 228.33333333333334px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기(단위·소수 자리) 또는 막대 수 줄이기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 23,
+   "chart": "line",
+   "fix": [
+    "제목 두 줄로 나눔: 20년을 들면 닷컴 붕괴나 / 금융위기를 지나간다",
+    "부제 두 줄로 나눔: 나스닥100 지수 종가가 그날까지 가장 높았던 종가의 몇 %였나, / 1985년 10월부터 2026년 11월까지"
+   ],
+   "prob": [
+    [
+     "y 눈금 5개",
+     "눈금 3개로(step을 (max−min)/2)"
+    ],
+    [
+     "주석 \"2010년 뒤, 새로 이만큼 빠진 때\" 글자 자리(x 1042, y 732)가 그래프 칸 밖·자막 띠·제목에 걸림 — dx·dy 조정",
+     "주석 dx·dy 옮기기, 안 되면 주석별로 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 24,
+   "chart": "barv",
+   "fix": [
+    "부제 두 줄로 나눔: 거래일마다 샀다고 보고 TQQQ가 비교 상대보다 적게 남은 날. 1985년부터는 / 나스닥100 지수, 2010년부터는 QQQ와 비교"
+   ],
+   "prob": [
+    [
+     "y 눈금 5개",
+     "눈금 3개로(step 40/2)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 26,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 가장 크게 빠졌을 때 TQQQ는 / −99.97%, 지수는 −82.9%였다"
+   ],
+   "prob": [
+    [
+     "list 3줄이 그래프 칸(y 442~800)을 넘침 — 간격 하한 130px. 장면을 나눌 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 27,
+   "chart": "barv",
+   "fix": [
+    "제목 두 줄로 나눔: 20년을 들어도 TQQQ가 원금보다 / 적게 끝난 날이 23.9%였다"
+   ],
+   "prob": [
+    [
+     "y 눈금 4개",
+     "눈금 3개로(step 30/2)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 29,
+   "chart": "barv",
+   "fix": [
+    "제목 두 줄로 나눔: 20년을 들면 QLD가 TQQQ보다 / 더 남은 날이 78.9%였다"
+   ],
+   "prob": [
+    [
+     "y 눈금 5개",
+     "눈금 3개로(step 100/2)"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 30,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: QLD와 TQQQ, 언제부터 / 들었나에 따라 갈렸다"
+   ],
+   "prob": [
+    [
+     "list 이름 \"2010-02-11 상장일부터…\" 폭 587px가 칸 530px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기 또는 nameW 넓히기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 33,
+   "chart": "list",
+   "fix": [],
+   "prob": [
+    [
+     "list 이름 \"1천만 원에 들어가는 돈…\" 폭 516px가 칸 490px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기 또는 nameW 넓히기"
+    ],
+    [
+     "list 값 \"처음 사는 사람 1천만 원, 2026년 5월…\" 폭 1377px가 칸 1140.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ]
+   ],
+   "one_line_title": true
+  },
+  {
+   "scene": 34,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 종목 하나를 2배, 3배로 / 따라가는 ETF는 현금 3천만 원"
+   ],
+   "prob": [
+    [
+     "list 값 \"2026년 7월 31일, 이미 가진 사람도 …\" 폭 1266px가 칸 1140.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ],
+    [
+     "list 5줄이 그래프 칸(y 442~800)을 넘침 — 간격 하한 74px. 장면을 나눌 것",
+     "제목을 한 줄(1680px 안)로 줄이면 들어감 — 안 되면 판 나누기"
+    ]
+   ],
+   "one_line_title": false
+  },
+  {
+   "scene": 36,
+   "chart": "list",
+   "fix": [
+    "제목 두 줄로 나눔: 목돈을 한 번에 넣었다면, / 산 날이 결과를 크게 갈랐다"
+   ],
+   "prob": [],
+   "one_line_title": false
+  },
+  {
+   "scene": 39,
+   "chart": "list",
+   "fix": [],
+   "prob": [
+    [
+     "list 이름 \"2010년 2월 뒤 산 날…\" 폭 479px가 칸 430px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "이름 줄이기 또는 nameW 넓히기"
+    ],
+    [
+     "list 값 \"20년 들고 TQQQ가 지수보다 적게 남은 …\" 폭 1448px가 칸 1200.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ],
+    [
+     "list 값 \"2000년 3월 원금의 29%, 2007년 …\" 폭 1477px가 칸 1200.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ],
+    [
+     "list 값 \"10년 들고 QQQ보다 적게 남은 날은 없었…\" 폭 1212px가 칸 1200.0px를 넘음 — 줄을 나누거나(배열) 줄일 것",
+     "값 글자 줄이기 또는 칸 수 줄이기(칸이 3개 넘으면 판 나누기)"
+    ]
+   ],
+   "one_line_title": true
+  }
+ ],
+ "BD-1 화면 글자": [
+  {
+   "where": "BD1.tsx:296",
+   "px": 44.0,
+   "part": "Pic",
+   "code": "{d.chip[1] ? <div style={{...F, fontWeight: 700, fontSize: 44, color: '#fff', marginTop: 1"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:101",
+   "px": 24.0,
+   "part": "Sonpum",
+   "code": "<div key={x.name} style={{position: 'absolute', left: q.x, top: q.y, transform: 'translate"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:106",
+   "px": 20.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: main ? 24 : 20, opacity: 0.9}}>{n.name}</div"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:106",
+   "px": 24.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: main ? 24 : 20, opacity: 0.9}}>{n.name}</div"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:107",
+   "px": 30.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: main ? 40 : 30, lineHeight: 1.05}}>{n.text}<"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:107",
+   "px": 40.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: main ? 40 : 30, lineHeight: 1.05}}>{n.text}<"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:116",
+   "px": 22.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: 22, color: T.accent, background: T.soft, bor"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:117",
+   "px": 22.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 500, fontSize: 22, color: T.ink3, whiteSpace: 'nowrap'}}>{d"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:119",
+   "px": 50.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: 50, color: T.ink, marginTop: 4, whiteSpace: "
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:121",
+   "px": 20.0,
+   "part": "Sonpum",
+   "code": "{d.facts.map((x, i) => <div key={x.k} style={{padding: '4px 12px', ...box(`f${i}`)}}><div "
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:121",
+   "px": 30.0,
+   "part": "Sonpum",
+   "code": "{d.facts.map((x, i) => <div key={x.k} style={{padding: '4px 12px', ...box(`f${i}`)}}><div "
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:127",
+   "px": 24.0,
+   "part": "Sonpum",
+   "code": "<div style={{width: 130, ...F, fontWeight: 700, fontSize: 24, color: T.ink, whiteSpace: 'n"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:129",
+   "px": 24.0,
+   "part": "Sonpum",
+   "code": "<div style={{width: 90, textAlign: 'right', ...F, fontWeight: 700, fontSize: 24, color: T."
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:133",
+   "px": 24.0,
+   "part": "Sonpum",
+   "code": "<div key={r.date + r.fl} style={{display: 'flex', ...F, fontSize: 24, lineHeight: '36px', "
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:38",
+   "px": 20.0,
+   "part": "Chart",
+   "code": "{c.ticks.map((v) => <g key={v}><line x1={L} x2={W} y1={ty(v)} y2={ty(v)} stroke={T.line} s"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:39",
+   "px": 20.0,
+   "part": "Chart",
+   "code": "{[2023, 2024, 2025, 2026].map((y) => <text key={y} x={tx(`${y}-07`, 1)} y={H - 4} textAnch"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:44",
+   "px": 22.0,
+   "part": "Chart",
+   "code": "<text x={Math.min(tx(m.ym, m.d) - 14, W - 4)} y={i % 2 ? Math.min(H - B - 6, ty(m.amt) + 3"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:74",
+   "px": 26.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: 26, color: T.ink}}>{title}</div>"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:75",
+   "px": 20.0,
+   "part": "Sonpum",
+   "code": "{sub ? <div style={{...F, fontWeight: 500, fontSize: 20, color: T.ink3}}>{sub}</div> : nul"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:91",
+   "px": 22.0,
+   "part": "Sonpum",
+   "code": "<div style={{position: 'absolute', left: sx.x + 30, top: sx.y - 30, background: T.ink, col"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:91",
+   "px": 28.0,
+   "part": "Sonpum",
+   "code": "<div style={{position: 'absolute', left: sx.x + 30, top: sx.y - 30, background: T.ink, col"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:92",
+   "px": 26.0,
+   "part": "Sonpum",
+   "code": "<div style={{position: 'absolute', left: c.x + (sx.x - c.x) * 0.7 + 18, top: c.y + (sx.y -"
+  },
+  {
+   "where": "bd1s\\Sonpum.tsx:97",
+   "px": 22.0,
+   "part": "Sonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: 22, color: T.ink2, background: 'rgba(255,255"
+  },
+  {
+   "where": "bd1s\\Tour.tsx:45",
+   "px": 28.0,
+   "part": "Tour",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: big ? 36 : 28, color: T.ink}}>{z.name}</div>"
+  },
+  {
+   "where": "bd1s\\Tour.tsx:45",
+   "px": 36.0,
+   "part": "Tour",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: big ? 36 : 28, color: T.ink}}>{z.name}</div>"
+  },
+  {
+   "where": "bd1s\\Tour.tsx:46",
+   "px": 20.0,
+   "part": "Tour",
+   "code": "{tag ? <div style={{...F, fontWeight: 700, fontSize: big ? 24 : 20, color: color}}>{tag}</"
+  },
+  {
+   "where": "bd1s\\Tour.tsx:46",
+   "px": 24.0,
+   "part": "Tour",
+   "code": "{tag ? <div style={{...F, fontWeight: 700, fontSize: big ? 24 : 20, color: color}}>{tag}</"
+  },
+  {
+   "where": "bd1s\\Tour.tsx:64",
+   "px": 28.0,
+   "part": "Tour",
+   "code": "<div style={{position: 'absolute', right: 64, top: 64, opacity: z2p, background: '#fff', b"
+  },
+  {
+   "where": "motion\\DongMap.tsx:110",
+   "px": 40.0,
+   "part": "DongMap",
+   "code": "return <div key={i} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left: c.x + "
+  },
+  {
+   "where": "motion\\DongMap.tsx:125",
+   "px": 40.0,
+   "part": "DongMap",
+   "code": "return <div key={'lg' + k} style={{position: 'absolute', ...F, whiteSpace: 'nowrap', left:"
+  },
+  {
+   "where": "motion\\TallyFrame.tsx:162",
+   "px": 30.0,
+   "part": "TallyFrame",
+   "code": "<div style={{...F, position: 'relative', fontWeight: 700, fontSize: 30, color: T.ink2, whi"
+  },
+  {
+   "where": "parts\\map.tsx:173",
+   "px": 52.0,
+   "part": "MapChip",
+   "code": "<div style={{position: 'absolute', left: 64, top: 56, opacity: p, transform: `translateY($"
+  },
+  {
+   "where": "props strip.fs",
+   "px": 20.0,
+   "part": "ChapterStrip",
+   "code": "장 띠 글자 fs=20(쪽수 15)"
+  }
+ ],
+ "LEV-1 화면 글자": [
+  {
+   "where": "parts\\lev1kit.tsx:41",
+   "px": 22.0,
+   "part": "LSonpum",
+   "code": "{d.tags.map((t: string) => <div key={t} style={{...F, fontWeight: 700, fontSize: 22, color"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:43",
+   "px": 22.0,
+   "part": "LSonpum",
+   "code": "<div style={{position: 'absolute', left: 42, top: 108, ...F, fontWeight: 500, fontSize: 22"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:46",
+   "px": 22.0,
+   "part": "LSonpum",
+   "code": "<div style={{...F, fontWeight: 500, fontSize: 22, color: MUTE}}>{d.priceSub}</div>"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:49",
+   "px": 20.0,
+   "part": "LSonpum",
+   "code": "{d.tabs.map((t: string, i: number) => <div key={t} style={{...F, fontWeight: 700, fontSize"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:51",
+   "px": 18.0,
+   "part": "LSonpum",
+   "code": "<div style={{position: 'absolute', right: 40, top: 232, ...F, fontWeight: 500, fontSize: 1"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:55",
+   "px": 26.0,
+   "part": "LSonpum",
+   "code": "<text x={(X(c.band[0]) + X(c.band[1])) / 2} y={30} textAnchor=\"middle\" style={{...F, fontW"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:56",
+   "px": 18.0,
+   "part": "LSonpum",
+   "code": "<text x={(X(c.band[0]) + X(c.band[1])) / 2} y={58} textAnchor=\"middle\" style={{...F, fontW"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:58",
+   "px": 18.0,
+   "part": "LSonpum",
+   "code": "{c.xticks.map((y: number) => <text key={y} x={X(Math.max(y, x0))} y={H + 28} textAnchor=\"m"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:60",
+   "px": 26.0,
+   "part": "LSonpum",
+   "code": "<g opacity={show(0, 46)}><circle cx={X(end[0])} cy={Y(end[1])} r={8} fill={T.accent} /><te"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:62",
+   "px": 24.0,
+   "part": "LSonpum",
+   "code": "<text x={40} y={0} style={{...F, fontWeight: 700, fontSize: 24}} fill={T.ink}>{u.title}</t"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:63",
+   "px": 18.0,
+   "part": "LSonpum",
+   "code": "<text x={40 + 130} y={0} style={{...F, fontWeight: 500, fontSize: 18}} fill={MUTE}>{u.sub}"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:68",
+   "px": 22.0,
+   "part": "LSonpum",
+   "code": "<text x={X(u.lowAt) + 12} y={30 + UY(-0.817) + 6} style={{...F, fontWeight: 700, fontSize:"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:74",
+   "px": 28.0,
+   "part": "LSonpum",
+   "code": "<div style={{...F, fontWeight: 700, fontSize: 28, color: T.ink}}>{d.table.title}</div>"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:75",
+   "px": 18.0,
+   "part": "LSonpum",
+   "code": "<div style={{...F, fontWeight: 500, fontSize: 18, color: MUTE}}>{d.table.sub}</div>"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:77",
+   "px": 20.0,
+   "part": "LSonpum",
+   "code": "<div style={{display: 'flex', marginTop: 18, ...F, fontWeight: 700, fontSize: 20}}>"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:81",
+   "px": 22.0,
+   "part": "LSonpum",
+   "code": "<div style={{width: 160, fontWeight: 500, fontSize: 22, color: T.ink2}}>{r.k}</div>"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:82",
+   "px": 22.0,
+   "part": "LSonpum",
+   "code": "{r.v.map((t: string, j: number) => <div key={j} style={{flex: 1, textAlign: 'right', fontW"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:86",
+   "px": 22.0,
+   "part": "LSonpum",
+   "code": "<div style={{fontWeight: 500, fontSize: 22, color: MUTE}}>{x.k}</div>"
+  },
+  {
+   "where": "parts\\lev1kit.tsx:87",
+   "px": 28.0,
+   "part": "LSonpum",
+   "code": "<div style={{fontWeight: 700, fontSize: 28, color: x.down ? DOWN : T.ink}}>{x.v}</div>"
+  },
+  {
+   "where": "props strip.fs",
+   "px": 20.0,
+   "part": "ChapterStrip",
+   "code": "장 띠 글자 fs=20(쪽수 15)"
+  }
+ ]
+}

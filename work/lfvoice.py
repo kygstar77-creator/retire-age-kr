@@ -90,6 +90,18 @@ def speak(ep, t):
         if v2 and cfg.get('markup'): t = korsay.phrase(t)
     return t
 
+# B-62(12/19 사장님 "m 은 엠이 아니라 미터야"): BD-1 '920m'를 Chirp이 '구백이십 엠'으로, '84㎡'를 '팔십사 엠'으로 읽었다(받아쓰기 확인).
+#   말할 글(speak 뒤)에 숫자 바로 뒤 라틴 단위·단위 기호가 남아 있으면 녹음 안 함 → 편 say.json 읽기표에 '920m'→'920미터', '㎡'→'제곱미터'처럼 넣는다.
+#   12/19 40편 말할 글 전부에서 숫자 뒤 라틴 글자는 ㎡·m 둘뿐(다른 글자 0) — 오탐 없음.
+#   단위 기호(㎡ 등)는 숫자 없이 '㎡당'처럼 와도 못 읽으니 어디 있든 막는다(BD-1 4:1 '㎡당'→'엠당').
+UNIT_LEFT = re.compile(r'(?:[0-9][0-9,.]*|[영일이삼사오육칠팔구십백천만억점]+)\s*'
+                       r'(?:km|cm|mm|m|kg|mg|g|ha|ml|mL|l|L|kWh|kW|MW|GW|GB|MB|TB|KB)(?![A-Za-z])|[㎡㎢㎥㎞㎝㎜㎏㎎㎖ℓ]|m²|m³')
+def unit_left(say):
+    return [m.group(0) for m in UNIT_LEFT.finditer(say)]
+def unit_gate(ep):
+    """녹음 전 편 전체: 읽기표 없이 남은 숫자+라틴 단위 → ['장:줄 920 m', ...] (빈 목록 = 통과)."""
+    return [f'{si}:{li} {u}' for si, s in enumerate(sections(ep)) for li, t in enumerate(s['lines']) for u in unit_left(speak(ep, t))]
+
 def sections(ep):
     body = open(os.path.join(ep, 'script.md'), encoding='utf-8').read().split('\n---', 1)[0]
     out, cur = [], None
@@ -266,7 +278,9 @@ def pack(secs, maxreq, cap=0):
     return groups
 
 def request(cfg, texts):
-    body = {'contents': [{'parts': [{'text': cfg.get('prompt', PROMPT) + '\n'.join(texts)}]}],
+    _u = [u for t in texts for u in unit_left(t)]
+    if _u: sys.exit(f'녹음 안 함 — 단위 읽기표 없음(B-62) {_u} → say.json에 "920m"→"920미터"·"㎡"→"제곱미터"')
+    body ={'contents': [{'parts': [{'text': cfg.get('prompt', PROMPT) + '\n'.join(texts)}]}],
             'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': cfg['voice']}}}}}
     r = json.load(urllib.request.urlopen(urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{cfg['model']}:generateContent?key={key()}",
@@ -321,6 +335,7 @@ def make(ep, maxreq, dry=False, first=0, cap=0, gate=0.0, budget=0):
 def chirp_one(ep, cfg, say, fn, tag):
     # 한 줄 → cloudtts.synth(Chirp 3 HD). 앞뒤 무음은 Chirp이 0.1~0.8초로 들쭉날쭉이라 소리 앞뒤 0.06초만 남기고 자른 뒤 pad(0.08초)를 붙인다 — 문장 사이 간격을 고르게(말 자체는 손대지 않음).
     sys.path.insert(0, HERE); import cloudtts
+    if unit_left(say): sys.exit(f'녹음 안 함 — 단위 읽기표 없음(B-62) {unit_left(say)} | {say[:40]} → say.json에 "920m"→"920미터"·"㎡"→"제곱미터"')
     pcm = np.frombuffer(cloudtts.synth(say if cfg.get('markup') else cloudtts.plain(say), cfg['voice'], tag, cfg.get('speakingRate'), mark=bool(cfg.get('markup')),
                                        sent_tag=None if cfg.get('pause_v') == 2 else '[pause]'), dtype=np.int16).astype(np.float32)   # B-31: pause_v 2는 줄 안 문장 끝 태그 없음
     m, win = loud_mask(pcm, SR); idx = np.where(m)[0]
@@ -934,6 +949,8 @@ if __name__ == '__main__':
     if cmd in ('make', 'retake', 'fixcut', 'cutat') and '--dry' not in sys.argv:
         _sg = signed_ok(ep)
         if _sg: sys.exit('녹음 안 함 — ' + _sg)
+        _ug = unit_gate(ep)   # B-62: 한 줄이라도 단위 읽기표가 없으면 아무 줄도 받지 않는다(반쯤 받은 편이 남지 않게)
+        if _ug: sys.exit('녹음 안 함 — 단위 읽기표 없음(B-62): ' + ' · '.join(_ug[:8]) + (f' 외 {len(_ug) - 8}' if len(_ug) > 8 else '') + ' → 편 say.json에 "920m"→"920미터"·"㎡"→"제곱미터"')
     cap = int(sys.argv[sys.argv.index('--cap') + 1]) if '--cap' in sys.argv else 0
     if cmd == 'readback': sys.exit(0 if readback(ep, sys.argv[3].split(',') if len(sys.argv) > 3 and not sys.argv[3].startswith('--') else None, resume='--resume' in sys.argv, batch='--batch' in sys.argv, offline='--offline' in sys.argv) else 1)
     elif cmd == 'fixcut': fixcut(ep, int(sys.argv[3]), mr, dry='--dry' in sys.argv, cap=cap)

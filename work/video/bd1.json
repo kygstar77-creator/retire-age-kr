@@ -7424,12 +7424,12 @@
     },
     {
      "text": "가장 많이 오른 서현동 시범현대는 ㎡당 가격이 64.6% 올라서, 가장 덜 오른 선도지구 단지의 3.1배였어요.",
-     "audio": "audio/bd-1/fc3adf0f9ce63ec0.wav",
-     "frames": 256,
+     "audio": "audio/bd-1/ca7f7cc35305f8ab.wav",
+     "frames": 233,
      "cap": null
     }
    ],
-   "frames": 340,
+   "frames": 317,
    "data": {
     "title": [
      "선도지구 단지끼리도",
@@ -7466,12 +7466,12 @@
    "lines": [
     {
      "text": "그중 전용 84㎡는 2024년 8월에 14억 9천만 원, 2026년 3월에 20억 7천만 원에 팔렸습니다.",
-     "audio": "audio/bd-1/0fd20bc595cd7bf1.wav",
-     "frames": 210,
+     "audio": "audio/bd-1/4c8d029bd86a4c86.wav",
+     "frames": 229,
      "cap": null
     }
    ],
-   "frames": 210,
+   "frames": 229,
    "data": {
     "title": [
      "시범현대 84㎡, 14억 9천만 원에서",
@@ -7517,18 +7517,18 @@
     },
     {
      "text": "서현역까지는 직선으로 920m입니다.",
-     "audio": "audio/bd-1/e06ad7f9f80842fc.wav",
-     "frames": 84,
+     "audio": "audio/bd-1/7159791bcb98b17d.wav",
+     "frames": 90,
      "cap": null
     },
     {
      "text": "11월에 신고된 전용 84㎡ 두 건은 모두 21억 원이 넘었습니다.",
-     "audio": "audio/bd-1/a3147941a737a2b3.wav",
-     "frames": 125,
+     "audio": "audio/bd-1/338094fcfd7cc710.wav",
+     "frames": 139,
      "cap": null
     }
    ],
-   "frames": 423,
+   "frames": 443,
    "data": {
     "d": {
      "name": "시범현대",
@@ -7912,14 +7912,14 @@
     },
     {
      "text": "수내역에서는 직선으로 1,060m 떨어져 있어요.",
-     "audio": "audio/bd-1/5bdc6a0a0dbc754d.wav",
-     "frames": 96,
+     "audio": "audio/bd-1/f2221695758962b9.wav",
+     "frames": 94,
      "cap": null
     },
     {
      "text": "11월에 거래된 전용 84㎡ 세 건은 가장 낮은 가격과 높은 가격이 3억 원 넘게 차이 났어요.",
-     "audio": "audio/bd-1/096950f936fd3d36.wav",
-     "frames": 182,
+     "audio": "audio/bd-1/87b1e9c42010e966.wav",
+     "frames": 191,
      "cap": null
     },
     {
@@ -7929,7 +7929,7 @@
      "cap": null
     }
    ],
-   "frames": 464,
+   "frames": 471,
    "data": {
     "d": {
      "name": "파크타운 서안",
@@ -8685,14 +8685,14 @@
     },
     {
      "text": "정자역과는 직선으로 900m 거리입니다.",
-     "audio": "audio/bd-1/c85e7651eaeac386.wav",
-     "frames": 78,
+     "audio": "audio/bd-1/fc27abef7708d47f.wav",
+     "frames": 72,
      "cap": null
     },
     {
      "text": "4년 동안 거래된 416건이 모두 전용 43㎡ 미만이었어요.",
-     "audio": "audio/bd-1/5dab5df2f3b40c76.wav",
-     "frames": 134,
+     "audio": "audio/bd-1/1fda768e56317557.wav",
+     "frames": 150,
      "cap": null
     },
     {
@@ -8703,8 +8703,8 @@
     },
     {
      "text": "가장 최근인 11월 25일에는 전용 41.85㎡가 11억 2천만 원에 팔렸고요.",
-     "audio": "audio/bd-1/0cfd6d139b117a75.wav",
-     "frames": 156,
+     "audio": "audio/bd-1/700f8226dd6eecd1.wav",
+     "frames": 179,
      "cap": null
     },
     {
@@ -8714,7 +8714,7 @@
      "cap": null
     }
    ],
-   "frames": 762,
+   "frames": 795,
    "data": {
     "d": {
      "name": "한솔마을 주공 4단지",
@@ -9011,12 +9011,12 @@
    "lines": [
     {
      "text": "작은 집이 더 올랐습니다. 전용 60㎡ 이하는 60.2%, 85㎡ 넘는 집은 29.8% 올랐어요.",
-     "audio": "audio/bd-1/36921b3839108b26.wav",
-     "frames": 216,
+     "audio": "audio/bd-1/b66761faada7abb9.wav",
+     "frames": 236,
      "cap": null
     }
    ],
-   "frames": 216,
+   "frames": 236,
    "data": {
     "title": [
      "작은 집일수록",
@@ -10355,12 +10355,12 @@
    1487,
    2275,
    5050,
-   6098,
-   8706,
-   9219,
-   9811,
-   11816,
-   13190
+   6114,
+   8762,
+   9295,
+   9887,
+   11892,
+   13266
   ],
   "total": 10,
   "topic": null,
@@ -10383,12 +10383,12 @@
     3641
    ],
    [
-    7546,
-    7639
+    7569,
+    7662
    ],
    [
-    13705,
-    14521
+    13781,
+    14597
    ]
   ],
   "hide": [],

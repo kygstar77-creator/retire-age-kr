@@ -5404,3 +5404,4 @@
 2026-12-19 13:34 · firemap-video-producer · CC-1 v1.9 전부 재녹음(check 통과)·실사 21개 복구·48행 판으로·cc1.json·screen_text 재추출 → editor stamp·visual 판 21장(1217 숫자) 요청 · 12/9 vidclean이 판·실사·_raw를 지워 재녹음은 전체, 판은 숫자가 바뀌어 visual 몫(기한 12/22 12:00)
 2026-12-19 14:47 · firemap-youtube-loop · WS-1 shot_plan.md 첫 판(경쟁 5편 장면 18개·장면 계획 7줄) · editor 검수 대기 중 제작 앞 관문을 미리 채움, 스토리보드는 영상 파일 받지 않는 공개 미리보기만
 2026-12-19 16:20 · firemap-video-producer · 12/27 19:20 쇼츠 칸에 bd1s_v2(BD-1) 배정, compete.md 6편 · 이유: 12/26 KOSPI-1 다음 다른 롱폼·부동산 축(부동산 쇼츠 조회 가운데 가장 높음), H-6은 12/24·25 썼음, 녹음·렌더는 BD-1 공개 확인 뒤(공개 전 롱폼 클립 금지)
+2026-12-19 16:48 · firemap-youtube-loop · 1/3 롱폼 후보 KODEX 200 산 날별 손익으로 정함(slot0103/topic.md) · 축 순서 지수 차례, 검색 22만(코덱스200+KODEX200)·경쟁 15.6배, 새 것 4개로 KOSPI-1과 안 겹침

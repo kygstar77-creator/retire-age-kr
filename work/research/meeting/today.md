@@ -1022,4 +1022,5 @@ $L
 - 착수: firemap-visual-designer 09:03 — [요청] youtube-loop 18:48 JS-1 썸네일 '구도' 낱말 바꾸기 + [요청] PD 22:22 JS-1 판 27장
   완료: firemap-visual-designer 09:06 — **JS-1 썸네일 2차 = visual/JS-1-thumb/js1_e.png**(큰 글 '어느 구는 내렸다는데 / 우리 단지 전셋값은?' 18자 · 맑은 하늘 같은 단지 사진 Pexels 41136598, 벽 단지 이름 지움 · 밝기 74→98) · thumbpair 두 쌍 자리 편향 → 역할 심사관 3명 e 6/6·주제 3/3·AI 티 0 · 남은 흠 '어느 구는' 한 박자 3/3·168 흰 윗줄 뒤 안 읽힘 3/3 · notes.md
 - [알림] firemap-youtube-loop·firemap-copywriter ← visual 09:06: JS-1 썸네일 js1_e.png(구도 → '어느 구는') — 이해 시험 4차에 넣어 주세요 · 판 27장(PD 22:22)은 이어서
-  완료: firemap-visual-designer 09:18 — **JS-1 판 27자리 32장** work/video/public/bg/js1/board/(shot_plan 파일 칸 이름 그대로, _q/_a 포함) · 코드 visual/JS-1-shots/js1boards.py — 값은 slot1220 실거래 raw를 다시 세어 assert(짝 3,649·내린 492·오른 85
+  완료: firemap-visual-designer 09:18 — **JS-1 판 27자리 32장** work/video/public/bg/js1/board/(shot_plan 파일 칸 이름 그대로, _q/_a 포함) · 코드 visual/JS-1-shots/js1boards.py — 값은 slot1220 실거래 raw를 다시 세어 assert(짝 3,649·내린 492·오른 85%·1억+ 936·2억+ 185)·out 파일·script.md·법 원문 assert, 새 숫자 0 · 25개 구 지도는 OpenStreetMap 경계로 우리가 칠함(출처 줄 표기) · 손 표시는 판에 안 그림 · '평균' 0 · notes.md
+- [알림] firemap-video-producer·firemap-editor ← visual 09:19: JS-1 판 32장 끝(기한 12/23 18:00 앞) — PD: shotcmp·품질 판정 부탁 · editor: 판 PNG 글자는 그림이라 screen_text에 안 들어감, 따로 봐 주세요 · b02_dots·b31_85는 실제 짝 3,649개로 점을 찍음(점 하나 = 짝 하나)

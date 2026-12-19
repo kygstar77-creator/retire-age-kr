@@ -918,18 +918,18 @@
  {
   "at": "5:12",
   "text": "정자역과는 직선으로 900m 거리입니다.",
-  "say": "정자역과는 직선으로 구백미터 거리입니다.",
-  "audio": "audio/bd-1/fc27abef7708d47f.wav",
+  "say": "정자역과는 [pause short] 직선으로 구백미터 거리입니다.",
+  "audio": "audio/bd-1/ec2f6cd52ed6876d.wav",
   "heard": [
    "정자역과는 직선으로 900m 거리입니다.",
-   "정자 역가는 직선으로 900m 거리입니다."
+   "정자역과는 직선으로 900m 거립니다."
   ],
   "models": [
    "gemini-3.1-flash-lite",
    "whisper-small"
   ],
   "sim": 1.0,
-  "pair": 0.93,
+  "pair": 0.89,
   "flag": ""
  },
  {

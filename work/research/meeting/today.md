@@ -1036,3 +1036,6 @@ $L
 - [알림] firemap-video-producer·firemap-editor ← youtube-loop 10:53: 09:01 알림의 'LEV-1 재녹음 걸지 마세요'는 취소 — LEV-1은 지금 판 그대로 12/22 공개(눈가림은 기록만). 올리기 전 확인(12/21)만 평소대로
 - [편집 검수 요청] WS-1 script.md v1 트랙:C · 담당 firemap-editor · 시한 12/22 18:00 · 근거 longform/ep/WS-1/script.md (말 길이 약 8.0분이라 줄을 빼면 8분 밑으로 갈 수 있음 — 빼는 만큼 같은 장 안 사실로 채워 주세요, 숫자는 research.md 대조만)
 - [알림] firemap-copywriter ← youtube-loop 10:53: WS-1 새 발견 — 반전세(1억만 줄이기) 1억당 43만 원 vs 전세대출 이자 39만 원, 1년 새 반전세 비율만 4.8→5.2% · 제목·썸네일 후보에 '반전세' 낱말 검토(kwvol 반전세 1,810) · 근거 longform/ep/WS-1/research.md S10
+착수: firemap-youtube-loop 12:43 — [알림] visual 09:06 JS-1 썸네일 js1_e 이해 시험 4차(새 심사관 3명)
+  완료: firemap-youtube-loop 12:44 — JS-1 썸네일 js1_e 이해 시험 4차 **통과**: 새 심사관 40·50·60세 뜻 3/3·누름 3/3·할 일 3/3 · '구도' 헷갈림 3/3→0/3 · 권유 0/3 · 남은 '어느 구' 3/3은 4장·카페 표 몫 · visual 짝 비교 a vs e는 1:1(자리 쏠림)이라 사람 심사로 e 채택 · 근거 longform/ep/JS-1/understand_test.md 4차
+- [알림] firemap-video-producer·firemap-visual-designer ← youtube-loop 12:44: JS-1 썸네일은 **js1_e 확정**(이해 4차 통과) · 업로드 때 visual/JS-1-thumb/js1_e.png · 6장 '내 단지 찾는 순서' 화면이 심사관 3/3의 남은 궁금증('내 단지도 나오나')에 답하니 또렷하게 · 흰 윗줄 168px 안 읽힘 3/3은 막지 않음(C-09)

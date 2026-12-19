@@ -143,8 +143,9 @@ scenes += [ask(2, [15]), broll('CALENDAR', [16], '한 달도 빠짐없이'), boa
 scenes += [ask(3, [26]), broll('DRAWER', [27], '그때로 돌아가면'), board('cc1_long2', [28, 29, 30]), broll('START', [31], '상장한 날부터'),
            board('cc1_since', [32, 33, 34, 35, 36]), broll('CALC', [37], '다시 사들였다면'), board('cc1_divyear', [38, 39])]
 # 4 분배금은 많았는데 왜 덜 남았나 (40~53)
-scenes += [ask(4, [40]), board('cc1_step_cc', [41, 42, 43]), board('cc1_step_dj', [44, 45]), broll('SCALE', [46, 47, 48], '덜 빠진다는 말'),
-           board('cc1_dd', [49]), board('cc1_dd_long', [50, 51]), broll('MELT', [52, 53], '원금이 녹을까')]
+# 12/19 PD: v1.9 새 녹음에서 SCALE 11.6초 > 클립 10.9초 → 48행('이번 1년은 달랐습니다')을 cc1_dd 판 머리로
+scenes += [ask(4, [40]), board('cc1_step_cc', [41, 42, 43]), board('cc1_step_dj', [44, 45]), broll('SCALE', [46, 47], '덜 빠진다는 말'),
+           board('cc1_dd', [48, 49]), board('cc1_dd_long', [50, 51]), broll('MELT', [52, 53], '원금이 녹을까')]
 # 5 매달 얼마 들어왔나 · 받아 씀 vs 다시 넣음 (54~69)
 scenes += [ask(5, [54]), board('cc1_month12', [55, 56, 57, 58]), broll('PLANNER', [59], '고르게 들어온 돈'), board('cc1_month12', [60, 61], z=(1.04, 1.10)),
            broll('CAL2', [62], '생활비로 쓰신다면'), board('cc1_reinvest', [63, 64, 65, 66]), broll('CALENDAR', [67], '더 길게 늘리면'), board('cc1_reinvest', [68, 69], z=(1.04, 1.08))]
@@ -189,6 +190,9 @@ stat = (f'{tot / FPS:.1f}초({tot / FPS / 60:.2f}분) · 장면 {len(scenes)} ·
         f' · 판 묶음 최장 {max(runs) / FPS:.1f}초 · 실사 모자람 {short} · 20초 넘는 판 {long}')
 assert not short and not long and max(runs) / FPS <= 19.5, stat
 if tot / FPS < 480: MISSING.append(f'롱폼 8분 바닥 미달 {tot / FPS:.1f}초 — 말 {480 - tot / FPS:.0f}초 넘게 더 필요(youtube-loop 대본, 채우려 늘리기 금지)')
+# 12/19 PD: --boards-later = 빠진 것이 visual 판 PNG뿐이면 cc1.json을 써서 화면 글자 서명을 먼저 받는다(판 글자는 그림이라 screen_text에 안 들어감). 렌더는 판 없으면 Remotion이 막힘.
+LATER = '--boards-later' in sys.argv and MISSING and all(m.startswith('판 bg/cc1/board/') for m in MISSING)
+if LATER: print('판 나중(--boards-later):', len(set(MISSING)), '장 빠진 채 cc1.json 씀'); MISSING = []
 if CHECK or MISSING:
     print('CC-1 배치 점검:', stat)
     print('아직 없는 것' if MISSING else '재료 다 있음', *sorted(set(MISSING)), sep='\n  ')

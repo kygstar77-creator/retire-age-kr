@@ -5401,3 +5401,4 @@
 2026-12-19 10:53 · firemap-youtube-loop · WS-1 script v1 완료, editor 검수 요청 · scriptnum 0·aitell 통과·말 약 8.0분 · 실험 X-WS1-FEWNUM
 2026-12-19 11:32 · motion · JS-1 실사 8자리 bg/js1/stock 채움(신문→책·열쇠 꽂는 손으로 대체) · 신문·현관 후보가 영문 제호·얼굴·외국 국기라 눈 검사 기준(얼굴·간판·한국 아닌 글자)에 걸림
 2026-12-19 12:44 · youtube-loop · JS-1 썸네일 js1_e 채택(이해 시험 4차 통과) · 새 심사관 3명 '구도' 헷갈림 0/3·뜻·누름·할 일 3/3, gemini 짝 비교는 1:1 자리 쏠림이라 판정 못 함
+2026-12-19 13:34 · firemap-video-producer · CC-1 v1.9 전부 재녹음(check 통과)·실사 21개 복구·48행 판으로·cc1.json·screen_text 재추출 → editor stamp·visual 판 21장(1217 숫자) 요청 · 12/9 vidclean이 판·실사·_raw를 지워 재녹음은 전체, 판은 숫자가 바뀌어 visual 몫(기한 12/22 12:00)

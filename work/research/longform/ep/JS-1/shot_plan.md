@@ -33,38 +33,38 @@
 | 장 | 대본 줄(요지) | 구상 | 따라 한 경쟁 장면 # | 도구 | 파일 | 비교 그림 | 품질 판정 |
 |---|---|---|---|---|---|---|---|
 | 0 | 1년 사이 가장 크게 바뀐 건? | 저녁, 멀리서 본 아파트 창문 불빛 실사 — 동 번호·간판 없음, 오른쪽 아래 작은 줄 '서울 아파트 전월세 · 7~10월' | #9 · #4 | Pexels 영상(TallyBroll) | bg/js1/stock/open_windows.mp4 | | |
-| 0 | 월세 낀 계약 절반 넘음 | 큰 글 '?' → 말 닿을 때 '절반 넘음'만 주황으로 열기 + 손 밑줄 | #5 | Remotion TallyFrame + HandUnderline | bg/js1/board/b00_half_q.png · b00_half_a.png | | |
-| 0 | 전셋값 올랐다? 내렸다? | 식 조각 '전셋값 · 올랐다? 내렸다?' 두 낱말 앞→뒤 박자 | #8 | Remotion TallyFrame | bg/js1/board/b01_updown.png | | |
-| 0 | 25개 구 모두 오름 | 점 3,649개 왼쪽부터 깔리고 주황 점이 대부분, 큰 글 '25개 구 모두 ↑' | #11 | Remotion 점 격자(parts) | bg/js1/board/b02_dots.png | | |
+| 0 | 월세 낀 계약 절반 넘음 | 큰 글 '?' → 말 닿을 때 '절반 넘음'만 주황으로 열기 + 손 밑줄 | #5 | Remotion TallyFrame + HandUnderline | bg/js1/board/b00_half_q.png · b00_half_a.png | shotcmp/cmp_js1_ch0.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 0 | 전셋값 올랐다? 내렸다? | 식 조각 '전셋값 · 올랐다? 내렸다?' 두 낱말 앞→뒤 박자 | #8 | Remotion TallyFrame | bg/js1/board/b01_updown.png | shotcmp/cmp_js1_ch0.png | 같음 · 새 심사관(Agent, 12/19 10:22) |
+| 0 | 25개 구 모두 오름 | 점 3,649개 왼쪽부터 깔리고 주황 점이 대부분, 큰 글 '25개 구 모두 ↑' | #11 | Remotion 점 격자(parts) | bg/js1/board/b02_dots.png | shotcmp/cmp_js1_ch0.png | 못함 — 제목 '25개 구 모두 ↑'와 점(짝, 15% 회색) 안 맞음 → visual 다시 · 새 심사관(Agent, 12/19 10:22) |
 | 1 | 먼저 서울 전체(장 머리) | 바랜 색 — 계약서 위 펜 든 손, 글자 흐림 | #6 | Pexels 영상 + 바랜 색 | bg/js1/stock/contract_pen.mp4 | | |
-| 1 | 계약 수 13~27% 줄음, 9월 가장 | 달마다 막대 2025·2026 나란히 넉 쌍, 9월 줄어든 폭에만 주황 | #2 | Remotion 막대(parts) | bg/js1/board/b10_count.png | | |
-| 1 | 신고 기한 30일 | 종이 판 조문 한 줄 '계약 체결일부터 30일 이내' · '30일'에 손 동그라미 | #17 | Remotion TallyFrame + HandCircle | bg/js1/board/b11_30days.png | | |
-| 1 | 월세 낀 몫 커짐 | 원 두 개('전세만'·'월세 낀 계약') 2025 → 2026 크기 바뀜 | #5 | Remotion 원(parts) | bg/js1/board/b12_circles.png | | |
-| 1 | 84㎡ 순수 전세 6억 대 중반 → 7억 안팎 | 큰 글 두 줄 앞→뒤, 작은 줄 '전용 84㎡ · 순수 전세 · 가운데 값' | #5 | Remotion TallyFrame | bg/js1/board/b13_84.png | | |
+| 1 | 계약 수 13~27% 줄음, 9월 가장 | 달마다 막대 2025·2026 나란히 넉 쌍, 9월 줄어든 폭에만 주황 | #2 | Remotion 막대(parts) | bg/js1/board/b10_count.png | shotcmp/cmp_js1_ch1.png | 못함(9월 주황 상자 숫자 겹침) → PD 고침 12/19, 재판정 대기 · 새 심사관(Agent, 12/19 10:22) |
+| 1 | 신고 기한 30일 | 종이 판 조문 한 줄 '계약 체결일부터 30일 이내' · '30일'에 손 동그라미 | #17 | Remotion TallyFrame + HandCircle | bg/js1/board/b11_30days.png | shotcmp/cmp_js1_ch1.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 1 | 월세 낀 몫 커짐 | 원 두 개('전세만'·'월세 낀 계약') 2025 → 2026 크기 바뀜 | #5 | Remotion 원(parts) | bg/js1/board/b12_circles.png | shotcmp/cmp_js1_ch1.png | 못함 — 원 크기 차 안 보임·범위 숫자 → visual 다시 · 새 심사관(Agent, 12/19 10:22) |
+| 1 | 84㎡ 순수 전세 6억 대 중반 → 7억 안팎 | 큰 글 두 줄 앞→뒤, 작은 줄 '전용 84㎡ · 순수 전세 · 가운데 값' | #5 | Remotion TallyFrame | bg/js1/board/b13_84.png | shotcmp/cmp_js1_ch1.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
 | 2 | 어느 동네가 월세 쪽으로(장 머리) | 아래에서 올려다본 베란다들·빨래·화분 실사, 얼굴·간판 없음 | #4 · #18 | Pexels 영상(TallyBroll) | bg/js1/stock/balcony_up.mp4 | | |
-| 2 | 구로 49.8→72.2% · 관악 · 중랑 · 은평 | 25개 구 지도(자체 그림), 늘어난 폭만큼 진하게 — 구로·관악 가장 진함, 서초·강서 회색 | #1 | Remotion 지도(parts, 자체 경계 SVG) | bg/js1/board/b20_map.png | | |
-| 2 | 거꾸로 간 곳 서초·강서 | 같은 지도에서 두 구만 남기고 23곳 흐리게 | #1 | Remotion 지도 | bg/js1/board/b21_map_two.png | | |
+| 2 | 구로 49.8→72.2% · 관악 · 중랑 · 은평 | 25개 구 지도(자체 그림), 늘어난 폭만큼 진하게 — 구로·관악 가장 진함, 서초·강서 회색 | #1 | Remotion 지도(parts, 자체 경계 SVG) | bg/js1/board/b20_map.png | shotcmp/cmp_js1_ch2.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 2 | 거꾸로 간 곳 서초·강서 | 같은 지도에서 두 구만 남기고 23곳 흐리게 | #1 | Remotion 지도 | bg/js1/board/b21_map_two.png | shotcmp/cmp_js1_ch2.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
 | 3 | 2억 올랐다는 댓글(장 머리) | 엘리베이터 앞 이삿짐 상자 드는 손만 실사 | #7 | Pexels 영상(TallyBroll) | bg/js1/stock/moving_box.mp4 | | |
-| 3 | 같은 단지·같은 넓이 짝 | 짝 그림 '2025 가운데 ↔ 2026 가운데' 앞→뒤 | #11 | Remotion TallyFrame | bg/js1/board/b30_pair.png | | |
-| 3 | 짝 100개 중 85개 오름 | 점 격자 오른 짝 주황·내린 짝 회색, 답 자리 '?' → '85%' 손 동그라미 | #11 | Remotion 점 격자 + HandCircle | bg/js1/board/b31_85_q.png · b31_85_a.png | | |
-| 3 | 1억 넘게 넷에 하나 · 2억 넘게 스물에 하나 | 막대 둘, 주황은 '2억 넘게'에만 | #2 | Remotion 막대 | bg/js1/board/b32_1e2e.png | | |
-| 3 | 노원 17.1% … 강남 6.3% | 구별 가로 막대 다섯, 옆에 짝 수 작게 | #2 | Remotion 막대 | bg/js1/board/b33_gu.png | | |
+| 3 | 같은 단지·같은 넓이 짝 | 짝 그림 '2025 가운데 ↔ 2026 가운데' 앞→뒤 | #11 | Remotion TallyFrame | bg/js1/board/b30_pair.png | shotcmp/cmp_js1_ch3.png | 못함 — '짝' 뜻 3초에 안 잡힘 → visual 다시 · 새 심사관(Agent, 12/19 10:22) |
+| 3 | 짝 100개 중 85개 오름 | 점 격자 오른 짝 주황·내린 짝 회색, 답 자리 '?' → '85%' 손 동그라미 | #11 | Remotion 점 격자 + HandCircle | bg/js1/board/b31_85_q.png · b31_85_a.png | shotcmp/cmp_js1_ch3.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 3 | 1억 넘게 넷에 하나 · 2억 넘게 스물에 하나 | 막대 둘, 주황은 '2억 넘게'에만 | #2 | Remotion 막대 | bg/js1/board/b32_1e2e.png | shotcmp/cmp_js1_ch3.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 3 | 노원 17.1% … 강남 6.3% | 구별 가로 막대 다섯, 옆에 짝 수 작게 | #2 | Remotion 막대 | bg/js1/board/b33_gu.png | shotcmp/cmp_js1_ch3.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
 | 4 | 이상한 게 하나(장 머리) | 창가 책상 신문 넘기는 손 실사, 글자 흐림 | #6 · #18 | Pexels 영상(TallyBroll) | bg/js1/stock/newspaper.mp4 | | |
-| 4 | 서초 −12%/+8% · 은평 · 도봉 | 두 줄 판(위 '구 가운데 값' 회색 · 아래 '같은 단지 짝' 주황), 구마다 앞→뒤 | #5 | Remotion TallyFrame | bg/js1/board/b40_flip.png | | |
-| 4 | 서초 메이플자이 177→3 · 원베일리 120→7 | 단지별 막대 둘이 줄어드는 움직임(우리 빈칸) | #2 | Remotion 막대 | bg/js1/board/b41_seocho.png | | |
-| 4 | 도봉 한 단지 258→0 · 은평 임대 21→163 | 두 칸 앞→뒤 박자(도봉 막대 사라짐 → 은평 막대 솟음) | #11 | Remotion 막대 | bg/js1/board/b42_dobong_ep.png | | |
-| 4 | 구 전체 값 ≠ 우리 단지 · 양천 | 큰 글 한 줄 + 작은 줄 '양천 +18% → 짝 +10%' | #10 | Remotion TallyFrame | bg/js1/board/b43_ne.png | | |
+| 4 | 서초 −12%/+8% · 은평 · 도봉 | 두 줄 판(위 '구 가운데 값' 회색 · 아래 '같은 단지 짝' 주황), 구마다 앞→뒤 | #5 | Remotion TallyFrame | bg/js1/board/b40_flip.png | shotcmp/cmp_js1_ch4.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 4 | 서초 메이플자이 177→3 · 원베일리 120→7 | 단지별 막대 둘이 줄어드는 움직임(우리 빈칸) | #2 | Remotion 막대 | bg/js1/board/b41_seocho.png | shotcmp/cmp_js1_ch4.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 4 | 도봉 한 단지 258→0 · 은평 임대 21→163 | 두 칸 앞→뒤 박자(도봉 막대 사라짐 → 은평 막대 솟음) | #11 | Remotion 막대 | bg/js1/board/b42_dobong_ep.png | shotcmp/cmp_js1_ch4.png | 못함 — '가운데 8.84억' 몇 년·무엇인지 없음 → visual 다시 · 새 심사관(Agent, 12/19 10:22) |
+| 4 | 구 전체 값 ≠ 우리 단지 · 양천 | 큰 글 한 줄 + 작은 줄 '양천 +18% → 짝 +10%' | #10 | Remotion TallyFrame | bg/js1/board/b43_ne.png | shotcmp/cmp_js1_ch4.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
 | 5 | 갱신 이야기(장 머리) | 저녁 빛 현관문 손잡이 잡은 손 실사 | #6 | Pexels 영상(TallyBroll) | bg/js1/stock/door_handle.mp4 | | |
-| 5 | 갱신 열에 넷 → 다섯 가까이 · 건수 그대로 | 열 칸 넷 칠함 → 다섯 가까이 칠함, 아래 '건수 그대로' 작은 줄 | #5 | Remotion 칸(parts) | bg/js1/board/b50_ten.png | | |
-| 5 | 6조의3 '1회에 한하여' | 조문 한 줄, '1회'에만 주황 + 손 밑줄 | #17 | Remotion TallyFrame + HandUnderline | bg/js1/board/b51_once.png | | |
-| 5 | 6개월 전 ~ 2개월 전 | 달력 한 줄, 그 칸만 칠함 — 경쟁 16 큰 글을 달력 그림으로 | #16 | Remotion 달력(parts) | bg/js1/board/b52_window.png | | |
-| 5 | 6억 5천 × 5% = 3,250만원 | 손글씨 식 조각, 답 '?' → 말 닿을 때 열고 손 동그라미 | #12 · #13 | Remotion TallyFrame + HandCircle | bg/js1/board/b53_5pct_q.png · b53_5pct_a.png | | |
-| 5 | 묵시적 갱신 — 같은 조건 2년 | 두 열 짝(요구권 · 묵시적 갱신) 앞→뒤, 상자 없이 가운데 선 | #15 | Remotion TallyFrame | bg/js1/board/b54_implied.png | | |
+| 5 | 갱신 열에 넷 → 다섯 가까이 · 건수 그대로 | 열 칸 넷 칠함 → 다섯 가까이 칠함, 아래 '건수 그대로' 작은 줄 | #5 | Remotion 칸(parts) | bg/js1/board/b50_ten.png | shotcmp/cmp_js1_ch5.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 5 | 6조의3 '1회에 한하여' | 조문 한 줄, '1회'에만 주황 + 손 밑줄 | #17 | Remotion TallyFrame + HandUnderline | bg/js1/board/b51_once.png | shotcmp/cmp_js1_ch5.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 5 | 6개월 전 ~ 2개월 전 | 달력 한 줄, 그 칸만 칠함 — 경쟁 16 큰 글을 달력 그림으로 | #16 | Remotion 달력(parts) | bg/js1/board/b52_window.png | shotcmp/cmp_js1_ch5.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 5 | 6억 5천 × 5% = 3,250만원 | 손글씨 식 조각, 답 '?' → 말 닿을 때 열고 손 동그라미 | #12 · #13 | Remotion TallyFrame + HandCircle | bg/js1/board/b53_5pct_q.png · b53_5pct_a.png | shotcmp/cmp_js1_ch5.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 5 | 묵시적 갱신 — 같은 조건 2년 | 두 열 짝(요구권 · 묵시적 갱신) 앞→뒤, 상자 없이 가운데 선 | #15 | Remotion TallyFrame | bg/js1/board/b54_implied.png | shotcmp/cmp_js1_ch5.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
 | 6 | 반전세로 돌리자면(장 머리) | 식탁 위 계산기 누르는 손가락 실사, 오후 빛 | #7 | Pexels 영상(TallyBroll) | bg/js1/stock/calculator.mp4 | | |
-| 6 | 연 10% vs 기준금리+2%p → 낮은 쪽 | 두 값 앞→뒤, 낮은 쪽 5.25%에 주황, 아래 '기준금리 11월 3.25%' 작은 줄 | #13 | Remotion TallyFrame | bg/js1/board/b60_cap.png | | |
-| 6 | 1억 × 5.25% ÷ 12 = 43만 7,500원 | 식 조각 쌓고 '?' → 열기 + 손 동그라미 | #14 · #12 | Remotion TallyFrame + HandCircle | bg/js1/board/b61_437_q.png · b61_437_a.png | | |
-| 6 | 우리 단지 값 보는 곳 | 우리 그림(남의 화면 캡처 아님) — '국토교통부 실거래가 공개시스템' 순서 ①단지 ②넓이 ③전월세 ④지난 1년 써지듯 | #15 | Remotion TallyFrame | bg/js1/board/b62_howto.png | | |
-| 7 | 세 줄 정리 | 종이 판 세 줄 써지듯, 주황 없음 | #15 | Remotion TallyFrame | bg/js1/board/b70_summary.png | | |
-| 7 | 계약 전 확인 세 가지 | 세 줄 + 줄마다 손 체크 | #13 | Remotion TallyFrame + HandCheck | bg/js1/board/b71_check.png | | |
-| 7 | 한계 네 가지 | 작은 판 네 줄(넉 달·신고된 계약만·층·향·이유 없음) | #13 | Remotion TallyFrame | bg/js1/board/b72_limits.png | | |
+| 6 | 연 10% vs 기준금리+2%p → 낮은 쪽 | 두 값 앞→뒤, 낮은 쪽 5.25%에 주황, 아래 '기준금리 11월 3.25%' 작은 줄 | #13 | Remotion TallyFrame | bg/js1/board/b60_cap.png | shotcmp/cmp_js1_ch6.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 6 | 1억 × 5.25% ÷ 12 = 43만 7,500원 | 식 조각 쌓고 '?' → 열기 + 손 동그라미 | #14 · #12 | Remotion TallyFrame + HandCircle | bg/js1/board/b61_437_q.png · b61_437_a.png | shotcmp/cmp_js1_ch6.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 6 | 우리 단지 값 보는 곳 | 우리 그림(남의 화면 캡처 아님) — '국토교통부 실거래가 공개시스템' 순서 ①단지 ②넓이 ③전월세 ④지난 1년 써지듯 | #15 | Remotion TallyFrame | bg/js1/board/b62_howto.png | shotcmp/cmp_js1_ch6.png | 못함(화살표가 '지난 1년'에 겹침) → PD 고침 12/19, 재판정 대기 · 새 심사관(Agent, 12/19 10:22) |
+| 7 | 세 줄 정리 | 종이 판 세 줄 써지듯, 주황 없음 | #15 | Remotion TallyFrame | bg/js1/board/b70_summary.png | shotcmp/cmp_js1_ch7.png | 같음 · 새 심사관(Agent, 12/19 10:22) |
+| 7 | 계약 전 확인 세 가지 | 세 줄 + 줄마다 손 체크 | #13 | Remotion TallyFrame + HandCheck | bg/js1/board/b71_check.png | shotcmp/cmp_js1_ch7.png | 나음 · 새 심사관(Agent, 12/19 10:22) |
+| 7 | 한계 네 가지 | 작은 판 네 줄(넉 달·신고된 계약만·층·향·이유 없음) | #13 | Remotion TallyFrame | bg/js1/board/b72_limits.png | shotcmp/cmp_js1_ch7.png | 같음 · 새 심사관(Agent, 12/19 10:22) |
 | 7 | 끝 — 해 질 녘 놀이터 빈 그네 3초+ | 실사, 말 없이 3초 이상, 마지막 20초 최종 화면 자리(글자 없음) | #9 | Pexels 영상(TallyBroll) | bg/js1/stock/swing_dusk.mp4 | | |

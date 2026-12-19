@@ -164,8 +164,7 @@ def b10_count(im):
     for (m, a, b), x, dp in zip(CNT, xs, DROP):
         ya = base - (base - top) * a / vmax; yb = base - (base - top) * b / vmax
         hatch_bar(im, (x - bw - 8, ya, x - 8, base), PALE, seed=m, step=16, width=6)
-        hatch_bar(im, (x + 8, yb, x + bw + 8, base), DG, seed=m + 20, step=14, width=7)
-        if m == 9: hatch_bar(im, (x + 8, ya, x + bw + 8, yb), OR, seed=99, step=12, width=6)
+        hatch_bar(im, (x + 8, yb, x + bw + 8, base), OR if m == 9 else DG, seed=m + 20, step=14, width=7)  # PD 12/19: 9월 위 빈 주황 상자(숫자 겹침) 빼고 막대 자체를 주황
         d = ImageDraw.Draw(im)
         T(d, (x - bw / 2 - 8, ya - 34), f'{a:,}', 38, GREY, F_B); T(d, (x + bw / 2 + 8, yb - 34), f'{b:,}', 38, INK, F_B)
         T(d, (x, base + 60), f'{m}월', 64, INK, F_X)
@@ -248,7 +247,7 @@ def mix(c0, c1, t): return tuple(int(a + (b - a) * t) for a, b in zip(c0, c1))
 
 
 @board
-def b20_map(im):
+def b20_map(im):  # PD 12/19: 관악 흰 글자 → 짙은 글자(갈색 위 안 읽힘)
     d = ImageDraw.Draw(im); ttl(d, '월세 낀 계약, 1년 사이 늘어난 폭', 100, 80)
     dl = {g: v['wb'] - v['wa'] for g, v in PR.items()}
     top = max(dl, key=dl.get); assert top == '구로구' and sorted(dl, key=dl.get)[-2] == '관악구'
@@ -260,7 +259,7 @@ def b20_map(im):
         return mix((236, 224, 204), (110, 78, 46), dl[g] / mx)
     for g, (a, b) in (('구로구', (49.8, 72.2)), ('관악구', (45.1, 59.7)), ('중랑구', (42.9, 54.5)), ('은평구', (37.8, 48.0))):
         assert (PR[g]['wa'], PR[g]['wb']) == (a, b); S(f'{g[:-1]} {a}% → {b}%')
-    gumap(im, (560, 200, 1440, 980), fill, {'구로구': ('구로', 46, INK), '관악구': ('관악', 46, (250, 246, 238)),
+    gumap(im, (560, 200, 1440, 980), fill, {'구로구': ('구로', 46, INK), '관악구': ('관악', 46, INK),
                                             '중랑구': ('중랑', 40, INK), '은평구': ('은평', 40, INK),
                                             '서초구': ('서초', 40, INK), '강서구': ('강서', 40, INK)})
     d = ImageDraw.Draw(im)
@@ -317,10 +316,10 @@ def b32_1e2e(im):
     for i, (k, say, f, c) in enumerate(rows):
         y = 400 + i * 300
         T(d, (x0 - 40, y), k, 90, INK, F_X, 'rm')
-        hatch_bar(im, (x0, y - 60, x0 + (x1 - x0) * f / 0.3, y + 60), c, seed=31 + i, step=14, width=7)
+        hatch_bar(im, (x0, y - 60, x0 + (x1 - x0) * f / 0.4, y + 60), c, seed=31 + i, step=14, width=7)
         d = ImageDraw.Draw(im)
-        T(d, (x0 + (x1 - x0) * f / 0.3 + 40, y), say, 90, c if c == OR else INK, F_X, 'lm')
-        T(d, (x0 + (x1 - x0) * f / 0.3 + 40, y + 80), f'{f * 100:.1f}%', 46, GREY, F_B, 'lm')
+        T(d, (x0 + (x1 - x0) * f / 0.4 + 40, y), say, 90, c if c == OR else INK, F_X, 'lm')
+        T(d, (x0 + (x1 - x0) * f / 0.4 + 40, y + 80), f'{f * 100:.1f}%', 46, GREY, F_B, 'lm')
     source(d, f'같은 단지 짝 {NP:,}개의 원 단위 변화 · ' + SRC_RT, 24)
 
 
@@ -351,7 +350,7 @@ def b40_flip(im):
     d = ImageDraw.Draw(im)
     rows = (('서초', -11.7, 8.0), ('은평', -14.3, 8.8), ('도봉', -10.2, 15.4))
     for g, a, b in rows: assert (PR[g + '구']['g84'], PR[g + '구']['pm']) == (a, b); S(f'{g} {a:+.1f}% / {b:+.1f}%'.replace('-', '−'))
-    cx = [830, 1210, 1590]
+    cx = [790, 1220, 1650]  # PD 12/19: +8.8%·+15.4% 사이 30px → 넓힘
     T(d, (560, 420), '구 가운데 값', 60, GREY, F_X, 'rm'); T(d, (560, 760), '같은 단지 짝', 60, OR, F_X, 'rm')
     for x, (g, a, b) in zip(cx, rows):
         T(d, (x, 220), g, 100, INK, F_X)
@@ -520,7 +519,7 @@ def b62_howto(im):
         x = W * (0.16 + 0.227 * k)
         T(d, (x, 470), '①②③④'[k], 120, GREY, F_X)
         T(d, (x, 640), s, 110, OR if s == '지난 1년' else INK, F_X)
-        if k < 3: hand_arrow(d, (x + 160, 560), (x + 270, 560), GREY, 6)
+        if k < 3: hand_arrow(d, (x + 100, 470), (x + 330, 470), GREY, 6)  # PD 12/19: 화살표를 번호 줄로(글자 줄에서 '지난 1년'과 겹침)
     source(d, '우리가 그린 순서(사이트 화면 아님) · rt.molit.go.kr')
 
 

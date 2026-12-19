@@ -1,0 +1,331 @@
+{
+ "fps": 30,
+ "name": "k1s_updays",
+ "v": 1,
+ "look": "live",
+ "question": [
+  "코스피 가장 많이 오른 8일, 그 앞엔?",
+  "8번 모두 −5% 빠진 날 뒤였다"
+ ],
+ "hot": "8번 모두",
+ "answer": {
+  "label": "코스피 하루 상승 상위 8일 · 1995년 1월~2026년 12월 18일 마감 값",
+  "items": [
+   "8번 모두 앞 7거래일 안에 하루 −5% 이상 빠진 날 · 7번은 4거래일 안",
+   "거꾸로 −5% 이상 빠진 84번 중 7거래일 안에 +5% 날이 안 온 것 30번 · 하락 상위 8일 중 7번은 앞뒤 7거래일 안에 +5% 날"
+  ],
+  "arrow": false
+ },
+ "base": "한국은행 ECOS 코스피 일별 종가(12/19 받음) · 파이어맵 계산",
+ "long": "bBoh8J1Ru_4",
+ "scenes": [
+  {
+   "kind": "vs",
+   "label": "질문",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "코스피 마감 값",
+      "1995년~올해 12월 18일",
+      "",
+      0,
+      "ink"
+     ],
+     [
+      "하루 상승 상위 8일",
+      "8번 모두 앞에 −5% 날",
+      "",
+      148,
+      "accent"
+     ],
+     [
+      "−5% 날 → 오른 날",
+      "길어야 7거래일",
+      "",
+      278,
+      "ink"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 1,
+     "text": "1995년 이후 코스피가 하루 가장 많이 오른 8번, 그 앞엔?",
+     "audio": "audio/k1su/4f1b914f53047767.wav",
+     "frames": 117
+    },
+    {
+     "n": 2,
+     "text": "여덟 번 모두, 하루 5% 이상 빠진 날이 먼저 있었어요.",
+     "audio": "audio/k1su/191aff519efc1b41.wav",
+     "frames": 102
+    },
+    {
+     "n": 3,
+     "text": "빠진 날과 오른 날 사이는, 길어야 7거래일이었어요.",
+     "audio": "audio/k1su/3ec399a15e10e0b5.wav",
+     "frames": 100
+    }
+   ],
+   "frames": 319
+  },
+  {
+   "kind": "vs",
+   "label": "7월",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "2026년 7월 31일",
+      "+17.91%",
+      "",
+      91,
+      "accent"
+     ],
+     [
+      "7월 28일 · 29일",
+      "−10.84% · −5.98%",
+      "",
+      171,
+      "ink"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 4,
+     "text": "가장 크게 오른 날은 올해 7월 31일이에요.",
+     "audio": "audio/k1su/e5280914b4d0483b.wav",
+     "frames": 80
+    },
+    {
+     "n": 5,
+     "text": "하루에 17.91% 올랐어요.",
+     "audio": "audio/k1su/867418e9ff65c2c1.wav",
+     "frames": 69
+    },
+    {
+     "n": 6,
+     "text": "사흘 전인 7월 28일부터, 이틀 연달아 크게 빠진 뒤였어요.",
+     "audio": "audio/k1su/ad78661a27942c40.wav",
+     "frames": 108
+    }
+   ],
+   "frames": 257
+  },
+  {
+   "kind": "vs",
+   "label": "3월",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "3월 4일→5일",
+      "−12.06% → +9.63%",
+      "",
+      113,
+      "accent"
+     ],
+     [
+      "2008년·2020년",
+      "빠진 며칠 뒤 크게 오름",
+      "",
+      163,
+      "ink"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 7,
+     "text": "올해 3월 4일엔 12.06% 빠졌는데, 바로 다음 날 9.63% 올랐어요.",
+     "audio": "audio/k1su/a910a14ebbc1c552.wav",
+     "frames": 167
+    },
+    {
+     "n": 8,
+     "text": "2008년 10월과 2020년 3월에도, 크게 빠진 며칠 뒤에 크게 올랐어요.",
+     "audio": "audio/k1su/98d6e3fa34a3858b.wav",
+     "frames": 137
+    }
+   ],
+   "frames": 304
+  },
+  {
+   "kind": "vs",
+   "label": "거꾸로",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "하락 상위 8일",
+      "일곱 번은 앞뒤에 큰 상승",
+      "",
+      58,
+      "ink"
+     ],
+     [
+      "−5% 이상 빠진 날",
+      "84번",
+      "",
+      202,
+      "ink"
+     ],
+     [
+      "84번 중 7거래일 안",
+      "+5% 날 안 온 게 30번",
+      "",
+      335,
+      "accent"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 9,
+     "text": "거꾸로 가장 크게 빠진 여덟 번도, 일곱 번은 앞뒤로 크게 오른 날이 붙어 있었어요.",
+     "audio": "audio/k1su/b6d1cedcf40967ae.wav",
+     "frames": 153
+    },
+    {
+     "n": 10,
+     "text": "하루 5% 이상 빠진 날은 84번 있었어요.",
+     "audio": "audio/k1su/c9ba6dace04a1c5c.wav",
+     "frames": 93
+    },
+    {
+     "n": 11,
+     "text": "그 뒤 7거래일 안에 크게 오른 날이 오지 않은 것도 30번이에요.",
+     "audio": "audio/k1su/b996dab8a2abb4e6.wav",
+     "frames": 123
+    }
+   ],
+   "frames": 369
+  },
+  {
+   "kind": "vs",
+   "label": "찾아보기",
+   "source": null,
+   "data": {
+    "tiles": [
+     [
+      "빠진 뒤 언제 오를지",
+      "이 숫자로는 모름",
+      "",
+      16,
+      "ink"
+     ],
+     [
+      "직접 보기",
+      "한국은행 경제통계시스템",
+      "",
+      81,
+      "accent"
+     ]
+    ],
+    "fixAt": true
+   },
+   "lines": [
+    {
+     "n": 12,
+     "text": "크게 빠진 뒤 언제 오를지는, 이 숫자로 알 수 없어요.",
+     "audio": "audio/k1su/044ba97d610dce84.wav",
+     "frames": 85
+    },
+    {
+     "n": 13,
+     "text": "한국은행 경제통계시스템에서, 코스피 일별 종가를 찾아 보시면 돼요.",
+     "audio": "audio/k1su/ba5bafc9f631052a.wav",
+     "frames": 129
+    }
+   ],
+   "frames": 250
+  }
+ ],
+ "bg": [
+  {
+   "src": "bg/k1su/cut/u_18680290_0_r117.mp4",
+   "from": 0,
+   "frames": 117,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_19722743_2_r102.mp4",
+   "from": 117,
+   "frames": 102,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_32194802_3_r100.mp4",
+   "from": 219,
+   "frames": 100,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_37259189_4_r80.mp4",
+   "from": 319,
+   "frames": 80,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_37259189_12_r69.mp4",
+   "from": 399,
+   "frames": 69,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_18986541_1_r108.mp4",
+   "from": 468,
+   "frames": 108,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_18680290_20_r167.mp4",
+   "from": 576,
+   "frames": 167,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_11736935_4_r137.mp4",
+   "from": 743,
+   "frames": 137,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_41574181_0_r153.mp4",
+   "from": 880,
+   "frames": 153,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_32194802_30_r93.mp4",
+   "from": 1033,
+   "frames": 93,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_19722743_20_r123.mp4",
+   "from": 1126,
+   "frames": 123,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_12079562_2_r85.mp4",
+   "from": 1249,
+   "frames": 85,
+   "start": 0
+  },
+  {
+   "src": "bg/k1su/cut/u_11736935_14_r165.mp4",
+   "from": 1334,
+   "frames": 165,
+   "start": 0
+  }
+ ],
+ "credits": "Alex Kad · Brice Loubeau — Monde Ouvert Vidéo · Destiny  Finn · Eclipse Chasers · Engin Akyurt · FREE VIDEO HAPPY · Mario Krimer · 정규송 Nui MALAMA (Pexels License)"
+}

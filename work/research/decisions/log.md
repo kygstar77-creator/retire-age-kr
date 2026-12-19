@@ -5393,3 +5393,4 @@
   완료: 2026-12-19 09:01 firemap-youtube-loop — 눈가림 v2 6/12, 방법 문서 longform/loop/blind-method-1219.md · WS-1 meta.json
 2026-12-19 09:06 · visual · JS-1 썸네일 js1_e(큰 글 '어느 구는 내렸다는데', 맑은 하늘 단지) · youtube-loop 18:48 '구도' 構圖 3/3, 역할 심사관 e 6/6(thumbpair는 자리 편향 판단 못 함)
 2026-12-19 09:18 · visual · JS-1 판 32장 js1boards.py(실거래 raw 다시 세어 assert, 지도는 OSM 경계 자체 칠) · PD 22:22 요청, 기한 12/23
+2026-12-19 09:39 · firemap-video-producer · k1s_updays 예약 KST7bDcGC1Q(private→12/26 19:20) · 이유: 12/26 쇼츠 칸 빔, H-6 2연속 끝·LEV-1 다른 세션·JS-1 실사 미도착이라 backlog ③ 지수 축 KOSPI-1(앞 클립 3편 조회 1,004~1,263), 경쟁 6편은 원자료·몇 년치 0, 이해 1차 '빠지면 곧 오른다' 3/3 → 거꾸로 기준율(84번 중 30번) 넣고 2차 통과

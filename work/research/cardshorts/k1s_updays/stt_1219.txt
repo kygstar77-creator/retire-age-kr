@@ -1,0 +1,54 @@
+Q gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+Q gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+Q gemini-3.1-flash-lite | 1995년부터 코스피가 하루에 가장 많이 오른 8번, 그 앞엔 무슨 일이 있었을까요?
+   원문 | 1995년부터 코스피가 하루에 가장 많이 오른 여덟 번, 그 앞엔 무슨 일이 있었을까요?
+A8 gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+A8 gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+A8 gemini-3.1-flash-lite | 여덟 번 모두 하루 5% 이상 빠진 날이 먼저 있었어요.
+   원문 | 여덟 번 모두, 하루 5% 이상 빠진 날이 먼저 있었어요.
+GAP7 gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+GAP7 gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+GAP7 gemini-3.1-flash-lite | 빠진 날과 오른 날 사이는 길어야 7 거래일이었어요.
+   원문 | 빠진 날과 오른 날 사이는, 길어야 7거래일이었어요.
+J31 gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+J31 gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+J31 gemini-3.1-flash-lite | 가장 크게 오른 날은 올해 7월 31일이에요.
+   원문 | 가장 크게 오른 날은 올해 7월 31일이에요.
+J31V gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+J31V gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+J31V gemini-3.1-flash-lite | 하루에 17.91% 올랐어요.
+   원문 | 하루에 17.91% 올랐어요.
+J28 gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+J28 gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+J28 gemini-3.1-flash-lite | 살 전인 7월 28일부터 이틀 연달아 크게 빠진 뒤였어요.
+   원문 | 사흘 전인 7월 28일부터, 이틀 연달아 크게 빠진 뒤였어요.
+M5 gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+M5 gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+M5 gemini-3.1-flash-lite | 올해 3월 4일엔 12.06% 빠졌는데 바로 다음 날 9.63% 올랐어요.
+   원문 | 올해 3월 4일엔 12.06% 빠졌는데, 바로 다음 날 9.63% 올랐어요.
+OLD gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+OLD gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+OLD gemini-3.1-flash-lite | 2008년 10월과 2020년 3월에도 크게 빠진 며칠 뒤에 크게 올랐어요.
+   원문 | 2008년 10월과 2020년 3월에도, 크게 빠진 며칠 뒤에 크게 올랐어요.
+REV gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+REV gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+REV gemini-3.1-flash-lite | 거꾸로 가장 크게 빠진 8번도 7번은 앞뒤로 크게 오른 날이 붙어 있었어요.
+   원문 | 거꾸로 가장 크게 빠진 여덟 번도, 일곱 번은 앞뒤로 크게 오른 날이 붙어 있었어요.
+BASE gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+BASE gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+BASE gemini-3.1-flash-lite | 하루 5% 이상 빠진 날은 84번 있었어요.
+   원문 | 하루 5% 이상 빠진 날은 84번 있었어요.
+NOT gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+NOT gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+NOT gemini-3.1-flash-lite | 그리 7거래일 안에 크게 오른 날이 오지 않은 것도 30번이에요.
+   원문 | 그 뒤 7거래일 안에 크게 오른 날이 오지 않은 것도 30번이에요.
+WHY gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+WHY gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+WHY gemini-3.1-flash-lite | 크게 빠진 뒤 언제 오를지는 이 숫자로 알 수 없어요.
+   원문 | 크게 빠진 뒤 언제 오를지는, 이 숫자로 알 수 없어요.
+END gemini-3-flash-preview ERR HTTP Error 429: Too Many Requests
+END gemini-flash-latest ERR HTTP Error 429: Too Many Requests
+END gemini-3.1-flash-lite | 한국은행 경제통계시스템에서 코스피 일별 종가를 찾아보시면 돼요.
+   원문 | 한국은행 경제통계시스템에서, 코스피 일별 종가를 찾아 보시면 돼요.
+Q gemini-3.1-flash-lite | 1995년 이후 코스피가 하루 가장 많이 오른 8번 그 앞엔
+   원문 | 1995년 이후 코스피가 하루 가장 많이 오른 8번, 그 앞엔?

@@ -11,6 +11,7 @@ import {AbsoluteFill, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {T, F, FONT_CSS, CL} from '../parts/fm';
 import {FrameMap, CreditBar, project, Cam, CREDIT_H, textW} from '../parts/map';
 import {camFor, pathOf, hideAllText} from './geo';
+import {PK, sonpumSeg, pageWin} from '../parts/pagefade';
 
 type LL = [number, number];
 type Pt = {ym: string; d: number; amt: number};
@@ -60,8 +61,6 @@ const Chart: React.FC<{c: NonNullable<SonpumData['chart']>; p: number; H: number
   );
 };
 
-type PK = 'A' | 'B' | 'C';
-const pageOf = (key: string): PK | null => key.startsWith('f') ? 'A' : key === 'chart' ? 'B' : key === 'areas' || key === 'recent' ? 'C' : null;
 
 export const Sonpum: React.FC<{d: SonpumData; beats?: number[]; total?: number}> = ({d, beats = [0], total = 150}) => {
   const f = useCurrentFrame();
@@ -83,18 +82,9 @@ export const Sonpum: React.FC<{d: SonpumData; beats?: number[]; total?: number}>
   let cur = ''; let curAt = 0;
   for (const h of d.hi ?? []) { const a = beats[h.at] ?? 1e9; if (f >= a) { cur = h.key; curAt = a; } }
   const hiO = interpolate(f, [curAt, curAt + 10], [0, 1], CL);
-  // 쪽 나누기: hi 순서대로 쪽을 넘기고, hi에 없는 쪽은 마지막 쪽 시간을 나눠 그 앞에
-  const have: PK[] = ['A', ...(d.chart ? ['B' as PK] : []), ...(d.areas || d.recent ? ['C' as PK] : [])];
-  let seg: {p: PK; a: number}[] = [{p: 'A', a: 0}];
-  for (const h of d.hi ?? []) { const pk = pageOf(h.key); if (!pk || !have.includes(pk)) continue; if (seg[seg.length - 1].p !== pk) seg.push({p: pk, a: beats[h.at] ?? 1e9}); }
-  const miss = have.filter((pk) => !seg.some((x) => x.p === pk));
-  if (miss.length && seg.length === 1) {   // hi로 넘기는 쪽이 없으면: 칸이 열린 뒤(64) 남은 시간을 쪽 수로 나눔
-    const span = (total - 64) / (1 + miss.length); miss.forEach((pk, i) => seg.push({p: pk, a: Math.round(64 + span * (i + 1))}));
-  } else if (miss.length) {                // 마지막 쪽 시간을 나눠 빠진 쪽을 그 앞에
-    const last = seg.pop()!; const span = (total - last.a) / (miss.length + 1);
-    miss.forEach((pk, i) => seg.push({p: pk, a: Math.round(last.a + span * i)})); seg.push({p: last.p, a: Math.round(last.a + span * miss.length)});
-  }
-  const winO = (i: number) => { const a = seg[i].a, b = seg[i + 1]?.a ?? 1e9; return (i === 0 ? 1 : interpolate(f, [a, a + 10], [0, 1], CL)) * (1 - interpolate(f, [b, b + 10], [0, 1], CL)); };
+  // 쪽 나누기·순서 페이드는 parts/pagefade(ovcheck가 같은 식으로 쪽 바뀜 프레임을 구해 한 프레임씩 잰다)
+  const seg = sonpumSeg(d, beats, total);
+  const winO = (i: number) => pageWin(f, seg[i].a, seg[i + 1]?.a ?? null, i === 0);
   const pageO = (pk: PK) => Math.max(0, ...seg.map((x, i) => x.p === pk ? winO(i) : 0));
   const firstAt = (pk: PK) => seg.find((x) => x.p === pk)?.a ?? 1e9;
   const chartP = interpolate(f, [firstAt('B') + 6, firstAt('B') + 54], [0, 1], CL);

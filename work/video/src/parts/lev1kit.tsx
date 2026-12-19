@@ -6,6 +6,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {T, F, FONT_CSS, CL} from './fm';
 import {TallyCaption, TallyLine} from '../motion/TallyFrame';
+import {lspPageStarts, pageWin} from './pagefade';
 
 type CLine = {text: string; audio: string | null; frames: number; cap?: string | null};
 type CScene = {kind: string; lines: CLine[]; frames: number; data: any};
@@ -29,9 +30,8 @@ const useBeat = (s: CScene) => {
 //   글자는 모두 54px↑, 출처 한 줄만 예외(fit 22~16, B-61 예외 목록).
 export const LSonpum: React.FC<{s: CScene}> = ({s}) => {
   const {f, show} = useBeat(s); const d = s.data; const c = d.chart; const u = d.under;
-  const st = starts(s.lines); const pg: number[] = d.pages ?? [0, 2, 3];
-  const pa = pg.map((k) => st[Math.min(k, st.length - 1)] ?? 0);
-  const pageO = (i: number) => (i === 0 ? 1 : interpolate(f, [pa[i], pa[i] + 10], [0, 1], CL)) * (i + 1 < pa.length ? 1 - interpolate(f, [pa[i + 1], pa[i + 1] + 10], [0, 1], CL) : 1);
+  const pa = lspPageStarts(s.lines, d.pages);   // 쪽 넘김은 순서 페이드(parts/pagefade, 12/19): 옛 쪽이 다 사라진 뒤 새 쪽
+  const pageO = (i: number) => pageWin(f, pa[i], i + 1 < pa.length ? pa[i + 1] : null, i === 0);
   const PW = 1856, PX = 48, S = 54;
   const x0 = 2010.11, x1 = 2027.0;
   // 1쪽 그래프

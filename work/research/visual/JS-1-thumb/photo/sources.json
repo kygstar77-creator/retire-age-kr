@@ -31,5 +31,14 @@
   "alt": "Aerial view of modern apartment buildings in Goyang-si, South Korea.",
   "license": "Pexels License(무료·상업 이용 가능·출처 표기 의무 없음)",
   "note": "clean_sign.py로 벽 단지 이름·동 번호·건설사 표시·상가 영문 간판 지움"
+ },
+ "apt_day_clean_41136598.jpg": {
+  "site": "Pexels",
+  "id": 41136598,
+  "by": "FREE VIDEO HAPPY",
+  "url": "https://www.pexels.com/photo/high-rise-residential-apartments-in-goyang-si-41136598/",
+  "alt": "Modern high-rise apartment buildings under a clear blue sky in Goyang-si, South Korea.",
+  "license": "Pexels License(무료·상업 이용 가능·출처 표기 의무 없음)",
+  "note": "make_js1_1219.py로 벽 단지 이름·동 번호·건설사 표시(후곡 906 롯데) 지움"
  }
 }

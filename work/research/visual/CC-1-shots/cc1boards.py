@@ -1,7 +1,9 @@
 """CC-1 장면 판 — visual-designer 2026-11-26. SQ-1 sq1boards.py와 같은 꼴·같은 부품(k1boards):
 구겨진 종이 바탕 · 펜 빗금 막대(hatch_bar) · 주황 #FF5A00은 그 화면의 답 하나 · 손 동그라미·밑줄 · 상자·카드 판 없음.
-숫자는 ep/CC-1 cc1_calc_out_1122·cc1_windows_out_1122·cmp_div_out_1122 출력을 그대로 읽고 assert(옮겨 적지 않음),
-자막에만 있는 값(포털 차트 1만 1,520원·총보수)은 script.md v1.3 자막 줄과 글자 그대로 대조.
+숫자는 ep/CC-1 cc1_calc_out_1217·cc1_windows_out_1217(12/16 종가 새 셈, 대본 v1.9) 출력을 그대로 읽고 assert(옮겨 적지 않음),
+2022~2025 연도 분배 합만 cmp_div_out_1122(지난 해라 그대로), 2026은 1217 '1년 주당 분배' 12번 합.
+자막에만 있는 값(포털 차트 1만 1,754원·총보수·주식 수)은 script.md v1.9 자막 줄과 글자 그대로 대조.
+12/19 visual: 12/9 vidclean으로 board 통째 삭제 → 1217 셈으로 다시(PD 13:34 요청). 옛 판 코드 cc1boards.py.pre1219vd.
 판은 '답이 열린 마지막 모습' — '?' → 열림은 PD가 Remotion에서. 파일 이름 = shot_plan.md '파일' 칸.
 cc1_ends6는 만들지 않음(motion 11/26 EndFlip 움직이는 판으로 대체, today.md [알림] 11:59).
 사용: py -3.12 cc1boards.py [이름 ...]   (없으면 전부) → work/video/public/bg/cc1/board/<이름>.png
@@ -19,43 +21,51 @@ EP = os.path.join(WORK, 'research', 'longform', 'ep', 'CC-1')
 OUT = os.path.join(WORK, 'video', 'public', 'bg', 'cc1', 'board')
 LINE = (206, 198, 186)
 rd = lambda fn: open(os.path.join(EP, fn), encoding='utf-8').read()
-_calc, _win, _div, _sc = rd('cc1_calc_out_1122.txt'), rd('cc1_windows_out_1122.txt'), rd('cmp_div_out_1122.txt'), rd('script.md')
+_calc, _win, _div, _sc = rd('cc1_calc_out_1217.txt'), rd('cc1_windows_out_1217.txt'), rd('cmp_div_out_1122.txt'), rd('script.md')
 
 # ── calc 출력에서 그대로 읽기 ─────────────────────────────────────────
 R = {}
 for nm, st, how, dic in re.findall(r'^(KODEX|TIGER) \S+ (\d{4}-\d\d-\d\d) (받아 씀|다시 넣음) (\{.*\})$', _calc, re.M):
     R[(nm, st, how)] = ast.literal_eval(dic)
-K1, T1 = R[('KODEX', '2025-11-20', '받아 씀')], R[('TIGER', '2025-11-20', '받아 씀')]
-K1r, T1r = R[('KODEX', '2025-11-20', '다시 넣음')], R[('TIGER', '2025-11-20', '다시 넣음')]
+S1 = '2025-12-16'
+K1, T1 = R[('KODEX', S1, '받아 씀')], R[('TIGER', S1, '받아 씀')]
+K1r, T1r = R[('KODEX', S1, '다시 넣음')], R[('TIGER', S1, '다시 넣음')]
 K3, T3 = R[('KODEX', '2023-06-20', '받아 씀')], R[('TIGER', '2023-06-20', '받아 씀')]
 K3r, T3r = R[('KODEX', '2023-06-20', '다시 넣음')], R[('TIGER', '2023-06-20', '다시 넣음')]
 K0, K0r = R[('KODEX', '2022-09-27', '받아 씀')], R[('KODEX', '2022-09-27', '다시 넣음')]
-assert (K1['합만원'], T1['합만원'], K1['받은분배금_세후만원'], K1['평가액만원'], T1['받은분배금_세후만원'], T1['평가액만원']) == (9654, 11793, 793, 8862, 294, 11498)
-assert (K3['합만원'], T3['합만원'], K3['받은분배금_세후만원'], K3['평가액만원'], T3['받은분배금_세후만원'], T3['평가액만원']) == (14524, 15783, 3056, 11468, 1220, 14563)
-assert (K1r['합만원'], T1r['합만원'], K3r['합만원'], T3r['합만원'], K0['합만원'], K0r['합만원']) == (9580, 11798, 14790, 16069, 14498, 14921)
-assert (K1['시작가'], K1['끝가'], K1['주당분배합'], T1['시작가'], T1['끝가'], T1['주당분배합']) == (12605, 11170, 1181, 12615, 14505, 439)
-assert (K0['끝가'], K0['주당분배합'], K0['분배횟수']) == (11170, 3934, 50)
+assert (K1['합만원'], T1['합만원'], K1['받은분배금_세후만원'], K1['평가액만원'], T1['받은분배금_세후만원'], T1['평가액만원']) == (9225, 11138, 771, 8454, 279, 10860)
+assert (K3['합만원'], T3['합만원'], K3['받은분배금_세후만원'], K3['평가액만원'], T3['받은분배금_세후만원'], T3['평가액만원']) == (14304, 15512, 3134, 11170, 1245, 14267)
+assert (K1r['합만원'], T1r['합만원'], K3r['합만원'], T3r['합만원'], K0['합만원'], K0r['합만원']) == (9144, 11134, 14507, 15769, 14284, 14636)
+assert (K1['시작가'], K1['끝가'], K1['주당분배합'], T1['시작가'], T1['끝가'], T1['주당분배합']) == (12870, 10880, 1173, 13085, 14210, 431)
+assert (K0['끝가'], K0['주당분배합'], K0['분배횟수']) == (10880, 4024, 51)
 
 def _dd(nm, st):
     m = re.search(rf'^{nm} {st} 합계 최대 낙폭\(%·고점일·바닥일\) \((-[\d.]+), \'([\d-]+)\', \'([\d-]+)\'\) 값만 최대 낙폭 \((-[\d.]+),', _calc, re.M)
     return float(m[1]), m[2], m[3], float(m[4])
-DD = {(n, s): _dd(n, s) for n in ('KODEX', 'TIGER') for s in ('2025-11-20', '2023-06-20')}
-assert DD[('KODEX', '2025-11-20')][0] == -15.1 and DD[('TIGER', '2025-11-20')][0] == -11.9
-assert DD[('KODEX', '2023-06-20')][0] == -13.3 and DD[('TIGER', '2023-06-20')][0] == -12.6
-assert DD[('KODEX', '2023-06-20')][3] == -19.3 and DD[('TIGER', '2023-06-20')][3] == -14.1
-assert DD[('KODEX', '2025-11-20')][3] == -19.3 and DD[('TIGER', '2025-11-20')][3] == -12.8
+DD = {(n, s): _dd(n, s) for n in ('KODEX', 'TIGER') for s in (S1, '2023-06-20')}
+assert DD[('KODEX', S1)][0] == -16.7 and DD[('TIGER', S1)][0] == -11.9
+assert DD[('KODEX', '2023-06-20')][0] == -14.6 and DD[('TIGER', '2023-06-20')][0] == -12.6
+assert DD[('KODEX', '2023-06-20')][3] == -21.4 and DD[('TIGER', '2023-06-20')][3] == -14.1
+assert DD[('KODEX', S1)][3] == -21.4 and DD[('TIGER', S1)][3] == -12.8
 
 MK = ast.literal_eval(re.search(r'^KODEX 1억\(.*?\) 매달 세후 만원: (\[.*\])$', _calc, re.M)[1])
 MT = ast.literal_eval(re.search(r'^TIGER 1억 매달 세후 만원: (\[.*\])$', _calc, re.M)[1])
 assert len(MK) == len(MT) == 12
 mk, mt = [x[2] for x in MK], [x[2] for x in MT]
-assert (min(mk), max(mk), min(mt), max(mt)) == (61.7, 69.1, 20.1, 30.2)
+assert (min(mk), max(mk), min(mt), max(mt)) == (59.2, 67.7, 19.4, 29.1)
+NK = int(re.search(r'^KODEX 1억\(\S+ [\d,]+원에 ([\d,]+)주쯤\)', _calc, re.M)[1].replace(',', ''))
+NT = int(1e8 // T1['시작가'])
+assert (NK, NT) == (7770, 7642) and NK == int(1e8 // K1['시작가'])
 
-DY = {int(y): int(v) for y, v in re.findall(r'(\d{4}) (\d+)', re.search(r'^삼성 annualTrend (.*)$', _div, re.M)[1])}
-assert DY == {2022: 153, 2023: 634, 2024: 934, 2025: 1130, 2026: 1083} and sum(DY.values()) == K0['주당분배합']
+DY = {int(y): int(v) for y, v in re.findall(r'(\d{4}) (\d+)', re.search(r'^삼성 annualTrend (.*)$', _div, re.M)[1]) if int(y) < 2026}
+P26 = ast.literal_eval(re.search(r'^1년 주당 분배 KODEX (\[.*\])$', _calc, re.M)[1])
+assert len(P26) == 12 and all(d.startswith('2026-') for d, _ in P26)
+DY[2026] = int(sum(v for _, v in P26))
+assert DY == {2022: 153, 2023: 634, 2024: 934, 2025: 1130, 2026: 1173} and sum(DY.values()) == K0['주당분배합']
 
-for s in ("네이버 금융 일별 시세 1만 1,520원", "삼성자산운용 종가 1만 2,605원", "연 0.190%(삼성자산운용)", "연 0.01%(미래에셋자산운용",
-          "KODEX 약 2억 1,300만원", "TIGER 약 5억 7,500만원", "= 144.3만원", "= 53.6만원", "7,933주", "TIGER 7,927주", "차이 1,259만원"):
+for s in ("네이버 금융 일별 시세 1만 1,754원", "삼성자산운용 종가 1만 2,870원", "연 0.190%(삼성자산운용)", "연 0.01%(미래에셋자산운용",
+          "KODEX 약 2억 1,900만원", "TIGER 약 6억 700만원", "= 140.4만원", "= 50.7만원", "7,770주", "TIGER 7,642주", "차이 1,208만원",
+          "60만원 안팎 vs 20만원대", "2026(12번) 1,173원", "−7.8%(세후)", "= 9.11%", "= 3.29%", "−15.5%", "+8.8%, 분배금 포함 +42.8%"):
     assert s in _sc, s
 
 def man(v):
@@ -66,7 +76,7 @@ def won(v): return f'{v // 10000}만 {v % 10000:,}원' if v >= 10000 else f'{v:,
 assert won(12605) == '1만 2,605원'
 pct = lambda v, d=1: (f'{v:+.{d}f}%').replace('-', '−')
 NAME_K, NAME_T = 'KODEX 미국배당커버드콜액티브', 'TIGER 미국배당다우존스'
-SRC_1Y = '2025-11-20 → 2026-11-20 종가 · 1억 · 분배금 15.4% 뗌 · 수수료·판 때 세금 뺌 · 삼성자산운용·미래에셋자산운용 공시'
+SRC_1Y = '2025-12-16 → 2026-12-16 종가 · 1억 · 분배금 15.4% 뗌 · 수수료·판 때 세금 뺌 · 삼성자산운용·미래에셋자산운용 공시'
 
 B = {}
 def board(fn):
@@ -163,17 +173,17 @@ def _acct(im, title, r, nm, months_vals, coin_col, seed):
 @board
 def cc1_acct_cc(im):
     _acct(im, '커버드콜 통장, 1년 뒤', K1, NAME_K, mk, KRAFT, 31)
-    source(ImageDraw.Draw(im), f'{NAME_K} · 7,933주쯤(1만 2,605원) · 1년 분배 12번 주당 1,181원 · ' + SRC_1Y.split(' · ', 1)[1])
+    source(ImageDraw.Draw(im), f'{NAME_K} · {NK:,}주쯤({won(K1["시작가"])}) · 1년 분배 12번 주당 {K1["주당분배합"]:,}원 · ' + SRC_1Y.split(' · ', 1)[1])
 
 @board
 def cc1_acct_dj(im):
     _acct(im, '일반형 통장, 1년 뒤', T1, NAME_T, mt, KRAFT, 41)
-    source(ImageDraw.Draw(im), f'{NAME_T} · 1년 분배 12번 주당 439원 · ' + SRC_1Y.split(' · ', 1)[1])
+    source(ImageDraw.Draw(im), f'{NAME_T} · 1년 분배 12번 주당 {T1["주당분배합"]:,}원 · ' + SRC_1Y.split(' · ', 1)[1])
 
 @board
 def cc1_gap(im):            # 합계 막대 둘 + 차이 2,139만원
     d = ImageDraw.Draw(im); TF(d, (W // 2, 110), '같은 날, 같은 1억', 100, INK, F_X)
-    gap = T1['합만원'] - K1['합만원']; assert gap == 2139
+    gap = T1['합만원'] - K1['합만원']; assert gap == 1913
     tops = bars(im, [('커버드콜', K1['합만원'], KRAFT, man(K1['합만원']), INK), ('일반형', T1['합만원'], KRAFT, man(T1['합만원']), INK)],
                 top_y=330, bw=260, gap=700, nsize=96, seed=51, vmax=12500)
     d = ImageDraw.Draw(im); (ax, ay, ax1), (bx, by, bx1) = tops
@@ -186,14 +196,14 @@ def cc1_gap(im):            # 합계 막대 둘 + 차이 2,139만원
 @board
 def cc1_yield(im):          # 분배율 9.37% vs 1년 남은 돈 −3.5% — 동그라미는 총수익 쪽
     d = ImageDraw.Draw(im); TF(d, (W // 2, 120), '커버드콜, 분배율과 남은 돈', 96, INK, F_X)
-    y = K1['주당분배합'] / K1['시작가'] * 100; assert f'{y:.2f}' == '9.37'
-    tr = (K1['합만원'] / 10000 - 1) * 100; assert f'{tr:.1f}' == '-3.5'
+    y = K1['주당분배합'] / K1['시작가'] * 100; assert f'{y:.2f}' == '9.11'
+    tr = (K1['합만원'] / 10000 - 1) * 100; assert f'{tr:.1f}' == '-7.8'
     for cx, h, v, sub, col in ((560, '한 해 분배율', f'{y:.2f}%', '받은 돈만 셈', INK), (1360, '1년 남은 돈', pct(tr), '가격 + 분배금', OR)):
         T(d, (cx, 330), h, 76, INK, F_X); T(d, (cx, 570), v, 190, col, F_X); T(d, (cx, 760), sub, 56, GREY, F_B)
     hand_ellipse(d, (1360 - 330, 460, 1360 + 330, 680), seed=61)
     d.line([(W // 2, 280), (W // 2, 800)], fill=LINE, width=3)
     T(d, (W // 2, 920), '분배율 하나만 보지 말고 총수익을 따로', 64, INK, F_X)
-    source(d, 'KODEX 1년 분배(세전) 1,181원 ÷ 1만 2,605원 = 9.37% · 받아 씀 합 9,654만원 = 1억 대비 −3.5%(세후)')
+    source(d, f'KODEX 1년 분배(세전) {K1["주당분배합"]:,}원 ÷ {won(K1["시작가"])} = {y:.2f}% · 받아 씀 합 {man(K1["합만원"])} = 1억 대비 {pct(tr)}(세후)')
 
 # ── 3. 더 길게 보면 ─────────────────────────────────────────────────
 @board
@@ -207,38 +217,37 @@ def cc1_long2(im):          # 2023-06-20부터 막대 둘 — 분배금 몫(아�
         T(d, (cx, base - h_d - h_v - 70), man(r['합만원']), 96, col, F_X)
         T(d, (cx + bw // 2 + 24, base - h_d / 2), f'분배금 {man(r["받은분배금_세후만원"])}', 38, INK, F_B, 'lm')
         T(d, (cx, base + 60), nm, 56)
-    assert T3['합만원'] - K3['합만원'] == 1259
+    g3 = T3['합만원'] - K3['합만원']; assert g3 == 1208
     assert round(K3['받은분배금_세후만원'] / T3['받은분배금_세후만원'], 1) == 2.5
-    T(d, (W // 2, 960), '분배금은 커버드콜이 2.5배, 남은 돈은 일반형이 1,259만원 더', 54, INK, F_X)
-    source(d, '2023-06-20 → 2026-11-20 · 받아 씀 · 아래 진한 칸 = 받은 분배금(세후), 위 옅은 칸 = 평가액 · TIGER 시작 종가 야후 파이낸스(2차)')
+    T(d, (W // 2, 960), f'분배금은 커버드콜이 2.5배, 남은 돈은 일반형이 {man(g3)} 더', 54, INK, F_X)
+    source(d, '2023-06-20 → 2026-12-16 · 받아 씀 · 아래 진한 칸 = 받은 분배금(세후), 위 옅은 칸 = 평가액 · TIGER 시작 종가 야후 파이낸스(2차)')
 
 @board
 def cc1_since(im):          # 상장일부터 — 가격만 +11.7% · 분배금 포함 +45.0% · 한 주 3,934원 = 상장가의 39%
     d = ImageDraw.Draw(im); TF(d, (W // 2, 120), '커버드콜, 상장한 날부터 4년', 96, INK, F_X)
     p = (K0['끝가'] / K0['시작가'] - 1) * 100; t = (K0['합만원'] / 10000 - 1) * 100
-    assert f'{p:.1f}' == '11.7' and f'{t:.1f}' == '45.0'
+    assert f'{p:.1f}' == '8.8' and f'{t:.1f}' == '42.8'
     for cx, h, v, col in ((560, '가격만', pct(p), INK), (1360, '분배금까지 더하면', pct(t), OR)):
         T(d, (cx, 330), h, 76, INK, F_X); T(d, (cx, 560), v, 200, col, F_X)
     hand_ellipse(d, (1360 - 360, 450, 1360 + 360, 670), seed=81)
     d.line([(W // 2, 280), (W // 2, 720)], fill=LINE, width=3)
-    r39 = K0['주당분배합'] / K0['시작가'] * 100; assert f'{r39:.1f}' == '39.3'
+    r39 = K0['주당분배합'] / K0['시작가'] * 100; assert f'{r39:.1f}' == '40.2'
     T(d, (W // 2, 860), f'한 주가 받은 분배금 {K0["주당분배합"]:,}원 = 상장가의 {r39:.0f}%', 70, INK, F_X)
-    source(d, f'{NAME_K} 2022-09-27(1만원) → 2026-11-20 · 분배 {K0["분배횟수"]}번 · 세후 분배금 3,328만 + 평가액 1억 1,170만 · 삼성자산운용 공시')
+    source(d, f'{NAME_K} 2022-09-27(1만원) → 2026-12-16 · 분배 {K0["분배횟수"]}번 · 세후 분배금 {man(K0["받은분배금_세후만원"])[:-1]} + 평가액 {man(K0["평가액만원"])[:-1]} · 삼성자산운용 공시')
 
 @board
 def cc1_divyear(im):        # 연도 막대 5개 — 한 주 분배금 연도 합
     d = ImageDraw.Draw(im); TF(d, (W // 2, 110), '커버드콜 한 주가 받은 분배금, 해마다', 88, INK, F_X)
-    labs = {2022: '2022\n(석 달)', 2023: '2023', 2024: '2024', 2025: '2025', 2026: '2026\n(11월까지)'}
     items = [(str(y), DY[y], OR if y == 2025 else KRAFT, f'{DY[y]:,}원', OR if y == 2025 else INK) for y in sorted(DY)]
     tops = bars(im, items, top_y=420, bw=200, gap=110, nsize=72, seed=91, vmax=1200)
     d = ImageDraw.Draw(im)
     for (x, y, x1), yr in zip(tops, sorted(DY)):
-        if yr in (2022, 2026): T(d, ((x + x1) // 2, 980), '석 달' if yr == 2022 else '11월까지', 38, GREY, F_B)
+        if yr in (2022, 2026): T(d, ((x + x1) // 2, 980), '석 달' if yr == 2022 else '12번', 38, GREY, F_B)
     assert round(DY[2025] / DY[2023], 1) == 1.8
     (a, ay, a1), (b, by, b1) = tops[1], tops[3]
     hand_arrow(d, ((a + a1) // 2, ay - 100), ((b + b1) // 2 - 30, by - 100), INK, 6)
     T(d, ((a1 + b) // 2, 250), '2년 사이 1.8배', 66, OR, F_X)
-    source(d, '삼성자산운용 분배 이력(연도 합, 세전) · 2022년은 10~12월 · 2026년은 11월까지 11번')
+    source(d, '삼성자산운용 분배 이력(연도 합, 세전) · 2022년은 10~12월 · 2026년은 1~12월 12번')
 
 # ── 4. 분배금은 많았는데 왜 덜 남았나 ──────────────────────────────
 def _step(im, title, r, seed):
@@ -247,13 +256,13 @@ def _step(im, title, r, seed):
     Y = lambda v: y0 - (y0 - y1) * (v - lo) / (hi - lo)
     a, b = r['시작가'], r['끝가']; xa0, xa1, xb1 = 240, 760, 1280
     d.line([(xa0, Y(a)), (xa1, Y(a)), (xa1, Y(b)), (xb1, Y(b))], fill=INK, width=9, joint='curve')
-    T(d, ((xa0 + xa1) // 2, Y(a) - 60), won(a), 76, INK, F_X); T(d, (xa0 + 10, Y(a) + 44), '2025-11-20', 38, GREY, F_B, 'lm')
-    T(d, ((xa1 + xb1) // 2, Y(b) - 60), won(b), 76, INK, F_X); T(d, (xb1 - 10, Y(b) + 44), '2026-11-20', 38, GREY, F_B, 'rm')
+    T(d, ((xa0 + xa1) // 2, Y(a) - 60), won(a), 76, INK, F_X); T(d, (xa0 + 10, Y(a) + 44), r['시작'], 38, GREY, F_B, 'lm')
+    T(d, ((xa1 + xb1) // 2, Y(b) - 60), won(b), 76, INK, F_X); T(d, (xb1 - 10, Y(b) + 44), r['끝'], 38, GREY, F_B, 'rm')
     diff = b - a
     hand_arrow(d, (xa1 + 40, Y(a)), (xa1 + 40, Y(b)), OR, 7)
     lab = f'{diff:+,}원'.replace('-', '−')
     if diff < 0: T(d, (xa1 - 30, Y(a) + 130), lab, 84, OR, F_X, 'rm')
-    else: T(d, (xa1 + 70, (Y(a) + Y(b)) / 2), lab, 84, OR, F_X, 'lm')
+    else: T(d, (xa1 + 70, Y(a) + 70), lab, 84, OR, F_X, 'lm')   # 12/19 visual: 오름폭이 작아 가운데 두면 끝 날짜와 겹침 → 시작 선 아래로
     # 옆 동전 기둥 — 같은 눈금(원 → px)
     hh = (y0 - y1) * r['주당분배합'] / (hi - lo)
     top = coins(im, 1620, 860, 12, hh / 12, KRAFT, rw=110, seed=seed); d = ImageDraw.Draw(im)
@@ -261,14 +270,15 @@ def _step(im, title, r, seed):
     return diff
 
 @board
-def cc1_step_cc(im):        # 커버드콜 한 주 12,605 → 11,170 · 분배 1,181원 (같은 눈금)
-    diff = _step(im, '커버드콜 한 주, 1년 사이', K1, 101); assert diff == -1435
-    source(ImageDraw.Draw(im), 'KODEX 종가 2025-11-20 → 2026-11-20(−11.4%) · 1년 분배 주당 1,181원(세전) · 삼성자산운용 공시 · 막대·동전 같은 눈금')
+def cc1_step_cc(im):        # 커버드콜 한 주 12,870 → 10,880 · 분배 1,173원 (같은 눈금)
+    diff = _step(im, '커버드콜 한 주, 1년 사이', K1, 101); assert diff == -1990
+    pc = diff / K1['시작가'] * 100; assert f'{pc:.1f}' == '-15.5'
+    source(ImageDraw.Draw(im), f'KODEX 종가 2025-12-16 → 2026-12-16({pct(pc)}) · 1년 분배 주당 {K1["주당분배합"]:,}원(세전) · 삼성자산운용 공시, 12/16 종가 야후·네이버(2차) · 막대·동전 같은 눈금')
 
 @board
-def cc1_step_dj(im):        # 일반형 한 주 12,615 → 14,505 · 분배 439원
-    diff = _step(im, '일반형 한 주, 1년 사이', T1, 111); assert diff == 1890
-    source(ImageDraw.Draw(im), 'TIGER 종가 2025-11-20(야후, 2차) → 2026-11-20(미래에셋 공시) · 1년 분배 주당 439원(세전) · 같은 눈금')
+def cc1_step_dj(im):        # 일반형 한 주 13,085 → 14,210 · 분배 431원
+    diff = _step(im, '일반형 한 주, 1년 사이', T1, 111); assert diff == 1125
+    source(ImageDraw.Draw(im), f'TIGER 종가 2025-12-16 → 2026-12-16(야후·네이버, 2차) · 1년 분배 주당 {T1["주당분배합"]:,}원(세전) · 같은 눈금')
 
 def _valleys(im, title, kv, tv, ksub, tsub, note=None, seed=121, circle=False):
     d = ImageDraw.Draw(im); TF(d, (W // 2, 110), title, 92, INK, F_X)
@@ -282,17 +292,17 @@ def _valleys(im, title, kv, tv, ksub, tsub, note=None, seed=121, circle=False):
 
 @board
 def cc1_dd(im):             # 1년 최대 낙폭(분배 더한 합계) −15.1% vs −11.9%
-    k, t = DD[('KODEX', '2025-11-20')], DD[('TIGER', '2025-11-20')]
+    k, t = DD[('KODEX', S1)], DD[('TIGER', S1)]
     _valleys(im, '최근 1년, 가장 많이 빠졌을 때', k[0], t[0], f'{k[1][2:]} → {k[2][2:]}', f'{t[1][2:]} → {t[2][2:]}', circle=True)
     d = ImageDraw.Draw(im)
-    source(d, '분배금을 더한 합계 기준 · 가격만 KODEX −19.3% · TIGER −12.8% · 삼성·미래에셋자산운용 공시로 계산')
+    source(d, f'2025-12-16 → 2026-12-16 · 분배금을 더한 합계 기준 · 가격만 KODEX {pct(k[3])} · TIGER {pct(t[3])} · 삼성·미래에셋자산운용 공시로 계산')
 
 @board
 def cc1_dd_long(im):        # 2023-06-20부터 −13.3% vs −12.6%, 아래 가격만 −19.3% vs −14.1%
     k, t = DD[('KODEX', '2023-06-20')], DD[('TIGER', '2023-06-20')]
     _valleys(im, '2023년 6월부터, 가장 많이 빠졌을 때', k[0], t[0], f'{k[1][2:]} → {k[2][2:]}', f'{t[1][2:]} → {t[2][2:]}',
              note=f'가격만 보면 {pct(k[3]).replace("+", "")} vs {pct(t[3]).replace("+", "")}', seed=141)
-    source(ImageDraw.Draw(im), '2023-06-20 → 2026-11-20 · 분배금을 더한 합계 기준 · 삼성·미래에셋자산운용 공시로 계산')
+    source(ImageDraw.Draw(im), '2023-06-20 → 2026-12-16 · 분배금을 더한 합계 기준 · 삼성·미래에셋자산운용 공시로 계산')
 
 # ── 5. 매달 얼마 들어왔나 ───────────────────────────────────────────
 @board
@@ -310,7 +320,7 @@ def cc1_month12(im):        # 막대 12개 두 줄 — 1억 매달 세후 분배
                 T(d, (x + bw // 2, base - h - 34), f'{v:g}만', 40, INK, F_X)
                 if row == 0: hand_ellipse(d, (x - 30, base - h - 74, x + bw + 30, base - h + 2), INK, 5, seed=170 + i)
         T(d, (x0 + 12 * (bw + gap) + 10, base - 60), f'{min(vals):g}만~{max(vals):g}만원', 50, col if row == 0 else INK, F_X, 'lm')
-    source(d, '1억 기준 매달 세후 · KODEX 7,933주(2025-12~2026-11) · TIGER(2025-11~2026-10 지급) · 삼성·미래에셋 분배 공시')
+    source(d, f'1억 기준 매달 세후 · KODEX {NK:,}주(2026-01~12) · TIGER(2025-12~2026-11 지급) · 삼성·미래에셋 분배 공시')
 
 @board
 def cc1_reinvest(im):       # 갈림길 — 받아 씀 vs 다시 넣음, 끝값 셋 줄
@@ -327,29 +337,29 @@ def cc1_reinvest(im):       # 갈림길 — 받아 씀 vs 다시 넣음, 끝값 
         if i < 2: d.line([(160, y + 72), (1760, y + 72)], fill=LINE, width=2)
     hand_ellipse(d, (cx[2] - 260, 490 + 300 - 66, cx[2] + 260, 490 + 300 + 66), seed=181)
     T(d, (W // 2, 960), '두 기간 모두 남은 돈은 일반형이 더 많았다', 60, INK, F_X)
-    source(d, '다시 넣음 = 분배금 세후로 그날 종가에 되삼 · 최근 1년 TIGER 받아 씀 1억 1,793만 · 다시 넣음 1억 1,798만 · 삼성·미래에셋자산운용 공시로 계산')
+    source(d, f'다시 넣음 = 분배금 세후로 그날 종가에 되삼 · 최근 1년 TIGER 받아 씀 {man(T1["합만원"])[:-1]} · 다시 넣음 {man(T1r["합만원"])[:-1]} · 삼성·미래에셋자산운용 공시로 계산')
 
 # ── 6. 세금 한 장 ───────────────────────────────────────────────────
 @board
 def cc1_tax(im):            # 분배금 × 15.4% → 144.3만 vs 53.6만
     d = ImageDraw.Draw(im); T(d, (W // 2, 150), '분배금 × 15.4%', 130, INK, F_X)
     hand_under(d, W // 2 - 420, W // 2 + 420, 240, INK, 7, seed=191)
-    tk = 7933 * K1['주당분배합'] * 0.154 / 1e4; tt = 7927 * T1['주당분배합'] * 0.154 / 1e4
-    assert f'{tk:.1f}' == '144.3' and f'{tt:.1f}' == '53.6'
+    tk = NK * K1['주당분배합'] * 0.154 / 1e4; tt = NT * T1['주당분배합'] * 0.154 / 1e4
+    assert f'{tk:.1f}' == '140.4' and f'{tt:.1f}' == '50.7'
     T(d, (W // 2, 360), '1억 넣고 1년, 세금으로 떼인 돈', 64, GREY, F_B)
     for x, nm, v, col in ((560, '커버드콜', tk, OR), (1360, '일반형', tt, INK)):
         T(d, (x, 520), nm, 80, INK, F_X); T(d, (x, 720), f'{v:.1f}만원', 160, col, F_X)
     d.line([(W // 2, 460), (W // 2, 820)], fill=LINE, width=3)
     T(d, (W // 2, 930), '운용사 설명: 과세는 현금분배금과 과표 늘어난 몫 중 작은 쪽', 46, GREY, F_B)
-    source(d, '세전 분배 KODEX 7,933주 × 1,181원 · TIGER 7,927주 × 439원 · 이 계산은 분배금 전부 × 15.4% · 소득세법 제17조·제129조')
+    source(d, f'세전 분배 KODEX {NK:,}주 × {K1["주당분배합"]:,}원 · TIGER {NT:,}주 × {T1["주당분배합"]}원 · 이 계산은 분배금 전부 × 15.4% · 소득세법 제17조·제129조')
 
 @board
 def cc1_ruler(im):          # 눈금자 — 한 해 분배금 2천만원에 닿는 원금
     d = ImageDraw.Draw(im); TF(d, (W // 2, 110), '한 해 분배금 2천만원, 얼마부터 닿나', 92, INK, F_X)
     yk = K1['주당분배합'] / K1['시작가']; yt = T1['주당분배합'] / T1['시작가']
     pk, pt = 2000 / yk, 2000 / yt
-    assert round(pk / 100) * 100 == 21300 and round(pt / 100) * 100 == 57500
-    x0, x1, y = 240, 1640, 600; vmax = 60000; X = lambda v: x0 + (x1 - x0) * v / vmax
+    assert round(pk / 100) * 100 == 21900 and round(pt / 100) * 100 == 60700
+    x0, x1, y = 240, 1640, 600; vmax = 70000; X = lambda v: x0 + (x1 - x0) * v / vmax
     d.line([(x0, y), (x1, y)], fill=INK, width=6)
     for v in range(0, vmax + 1, 10000):
         d.line([(X(v), y - 24), (X(v), y + 24)], fill=INK, width=5); T(d, (X(v), y + 70), f'{v // 10000}억', 44, GREY, F_B)
@@ -358,18 +368,18 @@ def cc1_ruler(im):          # 눈금자 — 한 해 분배금 2천만원에 닿�
         x = X(v); d.line([(x, y - 150), (x, y + 30)], fill=col, width=8)
         T(d, (x, y - 300), nm, 60, INK, F_X); T(d, (x, y - 235), '약 ' + man(round(v / 100) * 100), 64, col, F_X)
     T(d, (W // 2, 860), '이자·다른 배당이 있으면 더 일찍 닿는다', 60, INK, F_X)
-    source(d, '세전 분배금 2,000만원 닿는 원금 · 이번 1년 분배율 KODEX 9.37% · TIGER 3.48% · 다른 이자·배당 없을 때 · 소득세법 제14조·제62조')
+    source(d, f'세전 분배금 2,000만원 닿는 원금 · 이번 1년 분배율 KODEX {yk*100:.2f}% · TIGER {yt*100:.2f}% · 다른 이자·배당 없을 때 · 소득세법 제14조·제62조')
 
 # ── 7. 함정 ─────────────────────────────────────────────────────────
 @board
 def cc1_chart2(im):         # 같은 날 가격 둘 — 포털 차트 1만 1,520원 · 운용사 종가 1만 2,605원
-    d = ImageDraw.Draw(im); TF(d, (W // 2, 120), '2025년 11월 20일, 같은 날 가격 둘', 92, INK, F_X)
-    for x, h, v, sub, col in ((560, '포털 차트', 11520, '분배금만큼 지난 값을 낮춘 값', INK), (1360, '운용사 종가', K1['시작가'], '그날 실제로 사고판 값', OR)):
+    d = ImageDraw.Draw(im); TF(d, (W // 2, 120), '2025년 12월 16일, 같은 날 가격 둘', 92, INK, F_X)
+    for x, h, v, sub, col in ((560, '포털 차트', 11754, '분배금만큼 지난 값을 낮춘 값', INK), (1360, '운용사 종가', K1['시작가'], '그날 실제로 사고판 값', OR)):
         T(d, (x, 330), h, 80, INK, F_X); T(d, (x, 560), won(v), 140, col, F_X); T(d, (x, 720), sub, 46, GREY, F_B)
     hand_under(d, 1360 - 340, 1360 + 340, 655, seed=201)
     d.line([(W // 2, 280), (W // 2, 780)], fill=LINE, width=3)
     T(d, (W // 2, 900), '수익률을 셀 때는 한쪽 가격으로만', 70, INK, F_X)
-    source(d, '네이버 금융 일별 시세(분배 반영 수정 값) · 삼성자산운용 상품 화면 수익률 표(2026-11-22 확인)')
+    source(d, '네이버 금융 일별 시세(분배 반영 수정 값) · 삼성자산운용 상품 화면 수익률 표(2026-12-17 확인)')
 
 @board
 def cc1_fee(im):            # 총보수 0.19% vs 0.01% — 이미 가격에 빠짐
@@ -388,20 +398,19 @@ def cc1_summary(im):        # 정리 표 다섯 줄
     cx = (560, 1040, 1530)
     T(d, (cx[1], 230), '커버드콜', 56, GREY); T(d, (cx[2], 230), '일반형', 56, GREY)
     d.line([(160, 275), (1760, 275)], fill=INK, width=4)
-    win = re.findall(r'^\d{4}-\d\d-\d\d [\d.]+ [\d.]+ (커버드콜|일반형)$', _win, re.M); assert len(win) == 6
+    win = re.findall(r'^\d{4}-\d\d-\d\d -?[\d.]+ -?[\d.]+ (커버드콜|일반형)$', _win, re.M); assert len(win) == 6
     nk, nt = win.count('커버드콜'), win.count('일반형'); assert (nk, nt) == (4, 2)
-    assert int(min(mk) // 10) == 6 and int(min(mt) // 10) == 2 and int(max(mt) // 10) == 3
     rows = (('최근 1년 1억', man(K1['합만원']), man(T1['합만원'])),
             ('2023년 6월부터 1억', man(K3['합만원']), man(T3['합만원'])),
-            ('1억 매달 세후', '60만원대', '20만원대'),
-            ('가격만 가장 크게 빠짐(1년)', pct(DD[('KODEX', '2025-11-20')][3]).replace('+', ''), pct(DD[('TIGER', '2025-11-20')][3]).replace('+', '')),
+            ('1억 매달 세후', '60만원 안팎', '20만원대'),
+            ('가격만 가장 크게 빠짐(1년)', pct(DD[('KODEX', S1)][3]).replace('+', ''), pct(DD[('TIGER', S1)][3]).replace('+', '')),
             ('끝날 6개 중 앞선 횟수', f'{nk}번', f'{nt}번'))
     for i, (k, a, b) in enumerate(rows):
         y = 340 + i * 120
         T(d, (cx[0] + 190, y), k, 50, INK, F_B, 'rm'); T(d, (cx[1], y), a, 62, INK, F_X); T(d, (cx[2], y), b, 62, INK, F_X)
         d.line([(160, y + 64), (1760, y + 64)], fill=LINE, width=2)
     T(d, (W // 2, 950), '받는 돈과 남는 돈은 다른 숫자', 60, OR, F_X)
-    source(d, '삼성자산운용·미래에셋자산운용 공시, 야후 파이낸스(2차) · 기준 2026-11-20 종가 · 계산·비교 자료이며 매수·매도 권유가 아닙니다')
+    source(d, '삼성자산운용·미래에셋자산운용 공시, 야후 파이낸스(2차) · 기준 2026-12-16 종가 · 계산·비교 자료이며 매수·매도 권유가 아닙니다')
 
 def main(names):
     os.makedirs(OUT, exist_ok=True)

@@ -10,7 +10,7 @@ LEV-1 판(lev1boards)·BD-1 판과 같은 꼴·같은 부품(k1boards): 구겨�
 import os, sys, re, math, json, statistics as st
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'K-1-shots'))
-from k1boards import (W, H, INK, GREY, OR, KRAFT, KRAFT_L, F_B, F_M, F_X, font, canvas, T, TF, hand_arrow, hatch_bar)
+from k1boards import (W, H, INK, GREY, OR, KRAFT, KRAFT_L, F_B, F_M, F_X, font, canvas, T, TF, hand_arrow, hatch_bar, obj)
 from PIL import ImageDraw
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -145,16 +145,6 @@ def dots(im, box, items, r, cols=None):
     return cols, rows
 
 
-@board
-def b02_dots(im):
-    d = ImageDraw.Draw(im); S("25개 구 모두 ↑")
-    TM(d, 130, [('25개 구 모두 ', INK), ('↑', OR)], 120)
-    srt = sorted(PAIR, key=lambda p: -p[1])
-    dots(im, (150, 250, 1770, 960), [OR if r > 0 else PALE for _, r, _ in srt], 6.2)
-    d = ImageDraw.Draw(im)
-    source(d, f'같은 단지·같은 넓이 순수 전세 짝 {NP:,}개(점 하나 = 짝 하나, 주황 = 오른 짝) · ' + SRC_RT, 24)
-
-
 # ── 1. 서울 전체 ──────────────────────────────────────────────────────
 @board
 def b10_count(im):
@@ -185,20 +175,25 @@ def b11_30days(im):
 
 
 @board
-def b12_circles(im):
-    d = ImageDraw.Draw(im)
-    for i, (yr, w, lo, hi) in enumerate(((2025, WA25, min(W25), max(W25)), (2026, WA26, min(W26), max(W26)))):
-        cx = W * (0.27 + 0.46 * i); cy = 560
-        T(d, (cx, 170), f'{yr}년', 96, INK, F_X)
-        R = 250
-        rj, rw = R * math.sqrt((100 - w) / 100), R * math.sqrt(w / 100)
-        jx, wx = cx - rj - 14, cx + rw + 14
-        d.ellipse((jx - rj, cy - rj, jx + rj, cy + rj), fill=PALE)
-        d.ellipse((wx - rw, cy - rw, wx + rw, cy + rw), fill=OR if yr == 2026 else DG)
-        T(d, (jx, cy + rj + 50), '전세만', 52, GREY, F_X); T(d, (wx, cy + rw + 50), '월세 낀 계약', 52, INK, F_X)
-        T(d, (cx, 960), f'월세 낀 계약 {lo}~{hi}%', 56, OR if yr == 2026 else GREY, F_X)
-    d.line([(W // 2, 240), (W // 2, 990)], fill=LINE, width=3)
-    source(d, '원 넓이 = 넉 달 합친 몫 · ' + SRC_RT, 24)
+def b12_circles(im):  # 12/19 visual 다시(PD 10:23 ②): 원 크기 차 안 보임·범위 숫자 헷갈림 → 달마다 막대 + 절반 선, 숫자는 '절반' 하나(대본 17·46행 말 그대로)
+    d = ImageDraw.Draw(im); ttl(d, '월세 낀 계약, 몫', 110, 96)
+    S('작년엔 넉 달 내내 절반이 안 됐습니다'); S('올해는 넉 달 모두 절반 위였고요')
+    assert max(W25) < 50 < min(W26)
+    base, top = 840, 300; bw = 120; Y = lambda v: base - (base - top) * v / 100
+    for i, (yr, ws, col, msg) in enumerate(((2025, W25, DG, '넉 달 내내 절반 아래'), (2026, W26, OR, '넉 달 모두 절반 위'))):
+        cx = W * (0.27 + 0.46 * i); x0 = cx - 2 * bw - 45
+        T(d, (cx, 230), f'{yr}년', 80, INK, F_X)
+        for k, (m, v) in enumerate(zip((7, 8, 9, 10), ws)):
+            x = x0 + k * (bw + 30)
+            hatch_bar(im, (x, Y(100), x + bw, base), PALE, seed=90 + 10 * i + k, step=18, width=4)
+            hatch_bar(im, (x, Y(v), x + bw, base), col, seed=80 + 10 * i + k, step=12, width=7)
+            d = ImageDraw.Draw(im); T(d, (x + bw / 2, base + 40), f'{m}월', 40, GREY, F_B)
+        xx = x0 - 40
+        while xx < x0 + 4 * bw + 3 * 30 + 40: d.line([(xx, Y(50)), (min(xx + 24, x0 + 4 * bw + 130), Y(50))], fill=INK, width=5); xx += 40
+        T(d, (x0 - 55, Y(50)), '절반', 44, INK, F_X, 'rm')
+        T(d, (cx, base + 130), msg, 62, OR if yr == 2026 else INK, F_X)
+    d.line([(W // 2, 220), (W // 2, 1000)], fill=LINE, width=3)
+    source(d, '막대 = 그달 계약 중 월세 낀 계약 몫(옅은 칸 = 100%) · ' + SRC_RT, 24)
 
 
 @board
@@ -282,15 +277,35 @@ def b21_map_two(im):
     source(d, '월세 낀 계약 몫 · 두 해 모두 계약 있는 단지만 · ' + SRC_RT + ' · 지도 © OpenStreetMap', 22)
 
 
+@board
+def b02_dots(im):  # 12/19 visual 다시(PD 10:23 ①): 짝 점(15% 회색)은 '모두'와 안 맞음 → 25개 구 지도 전부 주황 + 구 이름 · 짝 점은 b31
+    d = ImageDraw.Draw(im); S("25개 구 모두 ↑")
+    assert len(PR) == 25 and all(v['pm'] > 0 for v in PR.values())
+    TM(d, 120, [('25개 구 모두 ', INK), ('↑', OR)], 110)
+    P = gumap(im, (380, 210, 1540, 990), lambda g: OR, {})
+    d = ImageDraw.Draw(im)
+    for g in GU:
+        cx, cy = centroid(g, P); nm = g[:-1]
+        d.text((cx, cy), nm, font=font(F_X, 30), fill=(255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(150, 60, 10))
+    T(d, (1600, 560), '같은 단지', 50, GREY, F_X, 'lm'); T(d, (1600, 625), '같은 넓이', 50, GREY, F_X, 'lm')
+    T(d, (1600, 690), '가운데 값', 50, GREY, F_X, 'lm')
+    source(d, f'같은 단지·같은 넓이 순수 전세 짝 {NP:,}개의 구별 가운데 변화 — 25개 구 모두 + · ' + SRC_RT + ' · 지도 © OpenStreetMap', 22)
+
+
 # ── 3. 같은 단지 짝 ───────────────────────────────────────────────────
 @board
-def b30_pair(im):
-    d = ImageDraw.Draw(im); S('같은 단지 · 같은 넓이')
-    T(d, (W // 2, 200), '같은 단지 · 같은 넓이', 110, INK, F_X)
-    T(d, (W * 0.3, 520), '2025년', 90, GREY, F_X); T(d, (W * 0.3, 650), '가운데 값', 110, GREY, F_X)
-    T(d, (W * 0.7, 520), '2026년', 90, INK, F_X); T(d, (W * 0.7, 650), '가운데 값', 110, INK, F_X)
-    hand_arrow(d, (W * 0.44, 590), (W * 0.56, 590), INK, 7)
-    T(d, (W // 2, 880), f'짝 {NP:,}개', 90, OR, F_X)
+def b30_pair(im):  # 12/19 visual 다시(PD 10:23 ③): '짝'이 3초에 안 잡힘 → 같은 아파트 그림 두 번(2025·2026) + 주황 이음 '짝 하나'
+    d = ImageDraw.Draw(im); S('같은 단지 · 같은 넓이'); S('같은 단지, 같은 넓이 집끼리 짝을 지었습니다')
+    T(d, (W // 2, 120), '같은 단지 · 같은 넓이', 100, INK, F_X)
+    for i, yr in enumerate((2025, 2026)):
+        cx = W * (0.25 + 0.5 * i)
+        T(d, (cx, 270), f'{yr}년 전세 계약', 64, INK, F_X)
+        obj(im, 'apt', cx, 560, size=400, rot=-2 if i == 0 else 2, seed=31); d = ImageDraw.Draw(im)
+        T(d, (cx, 810), '순수 전세 2건 이상', 50, GREY, F_X)
+    for xx in range(int(W * 0.25) + 230, int(W * 0.75) - 230, 34): d.line([(xx, 560), (xx + 18, 560)], fill=OR, width=8)
+    T(d, (W // 2, 500), '짝 하나', 76, OR, F_X)
+    assert '3,649개' in SC
+    T(d, (W // 2, 940), f'이런 짝 {NP:,}개', 84, INK, F_X)
     source(d, '짝 = 국토부 단지 번호 + 전용면적(㎡ 반올림) · 두 해 7~10월 순수 전세 각 2건 이상 · ' + SRC_RT, 22)
 
 
@@ -388,7 +403,7 @@ def b42_dobong_ep(im):
     assert re.search(r'^구파발9단지래미안\(901~915동\)임대BL3-3 \| 21건 3\.43억 \| 163건 2\.17억', MIX, re.M)
     S('도봉 한 단지 258 → 0'); S("은평 '임대' 단지 21 → 163")
     base, top = 800, 400
-    for i, (g, k, a, b, note) in enumerate((('도봉', '한 단지', 258, 0, '가운데 8.84억'), ('은평', "'임대' 붙은 한 단지", 21, 163, '가운데 2.17억'))):
+    for i, (g, k, a, b, note) in enumerate((('도봉', '한 단지', 258, 0, ('이 단지 2025년 전세', '가운데 값 8.84억')), ('은평', "'임대' 붙은 한 단지", 21, 163, ('이 단지 2026년 전세', '가운데 값 2.17억')))):
         x = W * (0.27 + 0.46 * i)
         T(d, (x, 150), g, 110, INK, F_X); T(d, (x, 250), k, 56, GREY, F_X)
         ya, yb = base - (base - top) * a / 260, base - (base - top) * b / 260
@@ -397,7 +412,7 @@ def b42_dobong_ep(im):
         d = ImageDraw.Draw(im)
         T(d, (x - 110, ya - 50), f'{a}건', 66, INK, F_X); T(d, (x + 110, yb - 50), f'{b}건', 66, OR if g == '은평' else INK, F_X)
         T(d, (x - 110, base + 46), '2025', 40, GREY, F_B); T(d, (x + 110, base + 46), '2026', 40, GREY, F_B)
-        T(d, (x, base + 120), note, 50, GREY, F_X)
+        T(d, (x, base + 110), note[0], 46, GREY, F_X); T(d, (x, base + 170), note[1], 50, INK, F_X)  # 12/19 visual(PD 10:23 ④): 몇 년·무엇의 가운데인지
         d.line([(x - 260, base), (x + 260, base)], fill=GREY, width=4)
     d.line([(W // 2, 160), (W // 2, 960)], fill=LINE, width=3)
     source(d, '7~10월 84㎡ 순수 전세 · ' + SRC_RT, 24)
